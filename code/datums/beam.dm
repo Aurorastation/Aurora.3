@@ -209,6 +209,115 @@
 /datum/beam/held/get_y_translation_vector()
 	return (world.icon_size * target_oldloc.y) - (world.icon_size * origin_oldloc.y)
 
+
+// The uniform cable sprite can stretch between two gliding endpoints without rebuilding its segments.
+/datum/beam/access_cable
+	var/datum/cable_glide/origin_glide
+	var/datum/cable_glide/target_glide
+	var/obj/effect/ebeam/access_cable/visual
+
+/datum/beam/access_cable/Start()
+	if(QDELETED(src))
+		return
+	origin_glide = new
+	target_glide = new
+	RegisterSignal(origin, COMSIG_MOVABLE_MOVED, PROC_REF(endpoint_moved))
+	RegisterSignal(target, COMSIG_MOVABLE_MOVED, PROC_REF(endpoint_moved))
+	RegisterSignal(origin, COMSIG_QDELETING, PROC_REF(endpoint_deleted))
+	RegisterSignal(target, COMSIG_QDELETING, PROC_REF(endpoint_deleted))
+	Draw()
+
+/datum/beam/access_cable/Destroy()
+	QDEL_NULL(origin_glide)
+	QDEL_NULL(target_glide)
+	visual = null // The parent deletes the beam elements.
+	return ..()
+
+/datum/beam/access_cable/proc/endpoint_moved(atom/movable/endpoint, atom/old_loc, forced)
+	SIGNAL_HANDLER
+	if(QDELETED(src))
+		return
+	var/datum/cable_glide/glide = endpoint == origin ? origin_glide : target_glide
+	glide.update(endpoint, old_loc, forced)
+	Draw()
+
+/datum/beam/access_cable/proc/endpoint_deleted()
+	SIGNAL_HANDLER
+	if(!QDELETED(src))
+		End()
+
+/datum/beam/access_cable/Draw()
+	var/turf/origin_turf = get_turf(origin)
+	var/turf/target_turf = get_turf(target)
+	var/distance = get_dist(origin_turf, target_turf)
+	if(!origin_turf || !target_turf || origin_turf.z != target_turf.z || (distance == -1 && origin_turf != target_turf) || distance >= max_distance)
+		End()
+		return
+
+	if(!visual)
+		visual = new(origin_turf)
+		visual.icon = base_icon
+		visual.owner = src
+		elements += visual
+	else if(visual.loc != origin_turf)
+		visual.forceMove(origin_turf)
+
+	var/origin_remaining = max(0, origin_glide.end_time - world.time)
+	var/target_remaining = max(0, target_glide.end_time - world.time)
+	var/first_stop = min(origin_remaining, target_remaining)
+	var/last_stop = max(origin_remaining, target_remaining)
+
+	animate(visual)
+	visual.transform = cable_transform(origin_turf, target_turf, 0)
+	// When one endpoint stops first, hold it still for the rest of the other endpoint's glide.
+	if(first_stop > 0 && first_stop < last_stop)
+		animate(visual, transform = cable_transform(origin_turf, target_turf, first_stop), time = first_stop, flags = ANIMATION_LINEAR_TRANSFORM)
+		animate(transform = cable_transform(origin_turf, target_turf, last_stop), time = last_stop - first_stop, flags = ANIMATION_LINEAR_TRANSFORM)
+	else if(last_stop > 0)
+		animate(visual, transform = cable_transform(origin_turf, target_turf, last_stop), time = last_stop, flags = ANIMATION_LINEAR_TRANSFORM)
+
+/datum/beam/access_cable/proc/cable_transform(turf/origin_turf, turf/target_turf, elapsed)
+	var/origin_offset = origin_glide.remaining_fraction(elapsed)
+	var/target_offset = target_glide.remaining_fraction(elapsed)
+	var/start_x = origin.pixel_x + origin_glide.offset_x * origin_offset
+	var/start_y = origin.pixel_y + origin_glide.offset_y * origin_offset
+	var/end_x = (target_turf.x - origin_turf.x) * world.icon_size + target.pixel_x + target_glide.offset_x * target_offset
+	var/end_y = (target_turf.y - origin_turf.y) * world.icon_size + target.pixel_y + target_glide.offset_y * target_offset
+	var/delta_x = end_x - start_x
+	var/delta_y = end_y - start_y
+	var/cable_length = max(0.001, sqrt(delta_x ** 2 + delta_y ** 2))
+	// The Y axis spans the endpoints and the perpendicular X axis preserves the cable width.
+	return matrix(delta_y / cable_length, delta_x / world.icon_size, (start_x + end_x) / 2, -delta_x / cable_length, delta_y / world.icon_size, (start_y + end_y) / 2)
+
+/datum/cable_glide
+	var/offset_x = 0
+	var/offset_y = 0
+	var/duration = 0
+	var/end_time = 0
+
+/datum/cable_glide/proc/update(atom/movable/endpoint, turf/old_turf, forced)
+	var/turf/new_turf = endpoint.loc
+	if(forced || endpoint.animate_movement == NO_STEPS || endpoint.glide_size <= 0 || !istype(old_turf) || !istype(new_turf) || old_turf.z != new_turf.z || get_dist(old_turf, new_turf) != 1)
+		end_time = world.time
+		return
+
+	// A diagonal Move emits two cardinal movement signals in the same tick.
+	var/continuing_diagonal = endpoint.moving_diagonally == SECOND_DIAG_STEP && end_time > world.time
+	offset_x = (old_turf.x - new_turf.x) * world.icon_size + (continuing_diagonal ? offset_x : 0)
+	offset_y = (old_turf.y - new_turf.y) * world.icon_size + (continuing_diagonal ? offset_y : 0)
+	var/distance = (endpoint.appearance_flags & LONG_GLIDE) ? max(abs(offset_x), abs(offset_y)) : sqrt(offset_x ** 2 + offset_y ** 2)
+	duration = distance / endpoint.glide_size * world.tick_lag
+	end_time = world.time + duration
+
+/datum/cable_glide/proc/remaining_fraction(elapsed)
+	if(end_time <= world.time + elapsed)
+		return 0
+	return (end_time - world.time - elapsed) / duration
+
+/obj/effect/ebeam/access_cable
+	animate_movement = NO_STEPS
+	appearance_flags = PIXEL_SCALE
+
 /obj/effect/ebeam
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	anchored = 1

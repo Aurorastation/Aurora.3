@@ -1,0 +1,7 @@
+author: geeves
+delete-after: True
+changes:
+  - rscadd: "EMSI service jack augments now have built-in retractable access cables. Their action buttons use the same icon as the IPC access port."
+  - rscadd: "IPC and EMSI access cables can plug into IPCs, prosthetic limbs, and EMSI service jacks. Either connected person can use Check Cable Diagnostics in the Abilities tab if they have a compatible interface. Humans need a working EMSI jack or a pseudoneuron-assisted brain. IPC diagnostics respect the target IPC's firewall."
+  - rscadd: "Use Send Cable Message in the Abilities tab to exchange private messages over the cable. Both people need a compatible interface, and receiving IPCs must have Virtual Communication enabled."
+  - bugfix: "Access cables between characters now follow both ends smoothly as the characters move, including diagonally."
