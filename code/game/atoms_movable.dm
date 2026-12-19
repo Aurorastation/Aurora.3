@@ -100,6 +100,9 @@
 	/// Generic blocker kept separate from machinery's emissive light overlays.
 	var/mutable_appearance/generic_emissive_blocker
 
+	/// Cached result of COMSIG_PSI_CHECK_SENSITIVITY; nulled when listeners are added or removed.
+	var/cached_psi_sensitivity
+
 	/// Whether this atom should have its dir automatically changed when it moves. Setting this to FALSE allows for things such as directional windows to retain dir on moving without snowflake code all of the place.
 	var/set_dir_on_move = TRUE
 

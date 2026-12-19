@@ -90,6 +90,28 @@
 /// Raised on a mob to check it's psi-sensitivity rating. This is not the same thing as checking if someone is psionic, but psionic people have an innate bonus to the check.
 #define COMSIG_PSI_CHECK_SENSITIVITY "psi_check_sensitivity"
 
+/// Registers a listener for COMSIG_PSI_CHECK_SENSITIVITY on target and invalidates its cached psi sensitivity.
+#define REGISTER_PSI_CHECK(target, proctype) \
+	do { \
+		var/datum/__psi_target = target; \
+		RegisterSignal(__psi_target, COMSIG_PSI_CHECK_SENSITIVITY, proctype, override = TRUE); \
+		if(ismovable(__psi_target)) { \
+			var/atom/movable/__psi_movable = __psi_target; \
+			__psi_movable.cached_psi_sensitivity = null; \
+		} \
+	} while(FALSE)
+
+/// Unregisters a listener for COMSIG_PSI_CHECK_SENSITIVITY on target and invalidates its cached psi sensitivity.
+#define UNREGISTER_PSI_CHECK(target) \
+	do { \
+		var/datum/__psi_target = target; \
+		UnregisterSignal(__psi_target, COMSIG_PSI_CHECK_SENSITIVITY); \
+		if(ismovable(__psi_target)) { \
+			var/atom/movable/__psi_movable = __psi_target; \
+			__psi_movable.cached_psi_sensitivity = null; \
+		} \
+	} while(FALSE)
+
 // directional input signals.
 // TODO: Please rework these if you are porting actual keybindings.
 /// Raised on a mob when receiving a "Northeast" input key, typically the 'e' key.
