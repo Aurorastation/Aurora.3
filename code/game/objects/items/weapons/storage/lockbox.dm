@@ -61,7 +61,7 @@
 		if(visual_feedback)
 			visual_feedback = SPAN_WARNING("[visual_feedback]")
 		else
-			visual_feedback = SPAN_WARNING("The locker has been sliced open by [user] with an electromagnetic card!")
+			visual_feedback = SPAN_WARNING("The locker has been sliced open by [visual_actor(user)] with an electromagnetic card!")
 		if(audible_feedback)
 			audible_feedback = SPAN_WARNING("[audible_feedback]")
 		else

@@ -26,8 +26,8 @@
 /mob/living/simple_animal/capybara/attack_hand(mob/living/carbon/M)
 	if(!stat && M.a_intent == I_HELP && icon_state != icon_dead)
 		M.visible_message(
-			SPAN_WARNING("\The [M] pets \the [src]."),
-			SPAN_NOTICE("You eagerly pet \the [src].")
+			SPAN_WARNING("\The [visual_actor(M)] pets \the [visual_actor(src)]."),
+			SPAN_NOTICE("You eagerly pet \the [visual_actor(src)].")
 		)
 		addtimer(CALLBACK(src, PROC_REF(pet_response)), rand(2 SECONDS, 5 SECONDS))
 	..()

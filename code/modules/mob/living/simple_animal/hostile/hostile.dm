@@ -113,7 +113,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 		set_last_found_target(T)
 		FoundTarget()
 		if(isliving(T))
-			visible_message(SPAN_WARNING("\The [src] [attack_emote] [T]."))
+			visible_message(SPAN_WARNING("\The [visual_actor(src)] [attack_emote] [visual_actor(T)]."))
 			if(istype(T, /mob/living/simple_animal/hostile))
 				var/mob/living/simple_animal/hostile/H = T
 				H.being_targeted(src)
@@ -128,7 +128,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	set_last_found_target(H)
 	FoundTarget()
 	change_stance(HOSTILE_STANCE_ATTACKING)
-	visible_message(SPAN_WARNING("\The [src] gets taunted by \the [H] and begins to retaliate!"))
+	visible_message(SPAN_WARNING("\The [visual_actor(src)] gets taunted by \the [visual_actor(H)] and begins to retaliate!"))
 
 /mob/living/simple_animal/hostile/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
 	. = ..()
@@ -248,7 +248,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 
 	for(var/obj/item/grab/G as anything in grabbed_by)
 		if(G.has_grab_flags(GRAB_RESTRAINS))
-			visible_message(SPAN_WARNING("\The [G.grabber] restrains \the [src] from attacking!"))
+			visible_message(SPAN_WARNING("\The [visual_actor(G.grabber)] restrains \the [visual_actor(src)] from attacking!"))
 			resist_grab()
 			return
 	var/atom/target
@@ -269,7 +269,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 		face_atom(T)
 		src.do_attack_animation(T)
 		T.add_damage(max(melee_damage_lower, melee_damage_upper) / 2, armor_penetration = armor_penetration)
-		visible_message(SPAN_DANGER("\The [src] [attacktext] \the [T]!"))
+		visible_message(SPAN_DANGER("\The [visual_actor(src)] [attacktext] \the [visual_actor(T)]!"))
 		return T // no need to take a step back here
 	if(loc && attack_sound)
 		playsound(loc, attack_sound, 50, 1, 1)
@@ -382,7 +382,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 		return
 	if(ON_ATTACK_COOLDOWN(src))
 		return
-	visible_message(SPAN_DANGER("[capitalize_first_letters(src.name)] fires at \the [target]!"))
+	visible_message(SPAN_DANGER("[capitalize_first_letters(src.name)] fires at \the [visual_actor(target)]!"))
 	hostile_last_attack = world.time
 
 	if(rapid)

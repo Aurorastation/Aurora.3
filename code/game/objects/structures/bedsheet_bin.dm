@@ -136,7 +136,7 @@ LINEN BINS
 			user.do_attack_animation(src)
 		playsound(get_turf(loc), SFX_RUSTLE, 15, 1, -5)
 		var/folds = fold
-		user.visible_message(SPAN_NOTICE("\The [user] [folds ? "unfolds" : "folds"] \the [src]."),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] [folds ? "unfolds" : "folds"] \the [src]."),
 				SPAN_NOTICE("You [fold ? "unfold" : "fold"] \the [src]."))
 		if(!fold)
 			fold = TRUE
@@ -170,7 +170,7 @@ LINEN BINS
 			user.do_attack_animation(src)
 		playsound(get_turf(loc), SFX_RUSTLE, 15, 1, -5)
 		var/rolls = roll
-		user.visible_message(SPAN_NOTICE("\The [user] [rolls ? "unrolls" : "rolls"] \the [src]."),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] [rolls ? "unrolls" : "rolls"] \the [src]."),
 							SPAN_NOTICE("You [roll ? "unroll" : "roll"] \the [src]."))
 		if(!roll)
 			roll = TRUE
@@ -197,7 +197,7 @@ LINEN BINS
 
 /obj/item/bedsheet/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
-		user.visible_message(SPAN_NOTICE("\The [user] begins poking eyeholes in \the [src] with \the [attacking_item]."),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins poking eyeholes in \the [src] with \the [attacking_item]."),
 							SPAN_NOTICE("You begin poking eyeholes in \the [src] with \the [attacking_item]."))
 		if(attacking_item.use_tool(src, user, 50, volume = 50))
 			to_chat(user, SPAN_NOTICE("You poke eyeholes in \the [src]!"))
@@ -205,7 +205,7 @@ LINEN BINS
 			qdel(src)
 		return TRUE
 	else if(is_sharp(attacking_item))
-		user.visible_message(SPAN_NOTICE("\The [user] begins cutting up \the [src] with \the [attacking_item]."),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins cutting up \the [src] with \the [attacking_item]."),
 							SPAN_NOTICE("You begin cutting up \the [src] with \the [attacking_item]."))
 		if(attacking_item.use_tool(src, user, 50, volume = 50))
 			to_chat(user, SPAN_NOTICE("You cut \the [src] into pieces!"))

@@ -435,7 +435,7 @@
 				penetrating += 1
 				projectile_piercing = PASSMOB
 				pierce_chance = 100
-				M.visible_message(SPAN_WARNING("\The [M] tries to use [affecting] as a shield, but the shot punches through their limp body!"))
+				M.visible_message(SPAN_WARNING("\The [visual_actor(M)] tries to use [visual_actor(affecting)] as a shield, but the shot punches through their limp body!"))
 				return affecting
 			else
 				if(ishuman(affecting))
@@ -445,11 +445,11 @@
 						penetrating += 1
 						projectile_piercing = PASSMOB
 						pierce_chance = 100
-						M.visible_message(SPAN_WARNING("\The [M] tries to use [affecting] as a shield, but the shot punches through their mangled [organ.name]!"))
+						M.visible_message(SPAN_WARNING("\The [visual_actor(M)] tries to use [visual_actor(affecting)] as a shield, but the shot punches through their mangled [organ.name]!"))
 						return affecting
-			M.visible_message(SPAN_WARNING("\The [M] uses [affecting] as a shield!"))
+			M.visible_message(SPAN_WARNING("\The [visual_actor(M)] uses [visual_actor(affecting)] as a shield!"))
 			return affecting
-		M.visible_message(SPAN_WARNING("\The [M] tries to use [affecting] as a shield but their [M.organs_by_name[def_zone]] is exposed!"))
+		M.visible_message(SPAN_WARNING("\The [visual_actor(M)] tries to use [visual_actor(affecting)] as a shield but their [M.organs_by_name[def_zone]] is exposed!"))
 	return FALSE
 
 /obj/projectile/Collide(atom/A)
@@ -505,7 +505,7 @@
 		var/miss_modifier = max(15*(distance-1) - round(25*accuracy), 0)
 		def_zone = get_zone_with_miss_chance(aimed_zone, selected_target, miss_modifier, (distance > 1 || original != selected_target), point_blank)
 		if (!def_zone)
-			selected_target.visible_message(SPAN_NOTICE("\The [src] misses [selected_target] narrowly!"), visible_message_flags = (ismob(selected_target) ? NONE : LOCAL_MESSAGE))
+			selected_target.visible_message(SPAN_NOTICE("\The [src] misses [visual_actor(selected_target)] narrowly!"), visible_message_flags = (ismob(selected_target) ? NONE : LOCAL_MESSAGE))
 			impacted[WEAKREF(selected_target)] = TRUE
 			selected_target = select_target(T, selected_target, A)
 			if(!selected_target)

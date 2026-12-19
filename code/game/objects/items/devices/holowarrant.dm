@@ -101,11 +101,11 @@
 			to_chat(user, SPAN_WARNING("There is no warrant loaded."))
 			return
 
-		user.visible_message("<b>[user]</b> holds \the [src] up to \the [target_mob].", SPAN_NOTICE("You hold up \the [src] to \the [target_mob]."))
+		user.visible_message("<b>[visual_actor(user)]</b> holds \the [src] up to \the [visual_actor(target_mob)].", SPAN_NOTICE("You hold up \the [src] to \the [visual_actor(target_mob)]."))
 		show_content(target_mob)
 
 	if(awaiting_payment && fine_incident)
-		user.visible_message("<b>[user]</b> holds \the [src] up to \the [target_mob].", SPAN_NOTICE("You show the pending fine on \the [src] to \the [target_mob]."))
+		user.visible_message("<b>[visual_actor(user)]</b> holds \the [src] up to \the [visual_actor(target_mob)].", SPAN_NOTICE("You show the pending fine on \the [src] to \the [visual_actor(target_mob)]."))
 		show_fine_content(target_mob)
 		return
 

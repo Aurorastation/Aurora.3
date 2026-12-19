@@ -340,10 +340,10 @@
 	if(attacking_item.tool_behaviour == TOOL_WRENCH)
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 		if(anchored)
-			user.visible_message("<b>[user]</b> begins unsecuring \the [src] from the floor.", \
+			user.visible_message("<b>[visual_actor(user)]</b> begins unsecuring \the [src] from the floor.", \
 								SPAN_NOTICE("You start unsecuring \the [src] from the floor."))
 		else
-			user.visible_message("<b>[user]</b> begins securing \the [src] to the floor.", \
+			user.visible_message("<b>[visual_actor(user)]</b> begins securing \the [src] to the floor.", \
 								SPAN_NOTICE("You start securing \the [src] to the floor."))
 		if(attacking_item.use_tool(src, user, 20, volume = 50))
 			if(!src)
@@ -399,9 +399,9 @@
 		cash = id_container
 	if(id_card)
 		if(id_card == id_container || !id_container)
-			visible_message("<span class='info'>\The [usr] swipes \the [id_card] through \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
+			visible_message("<span class='info'>\The [visual_actor(usr)] swipes \the [id_card] through \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message("<span class='info'>\The [usr] swipes \the [id_container] through \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
+			visible_message("<span class='info'>\The [visual_actor(usr)] swipes \the [id_container] through \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
 		playsound(src.loc, 'sound/machines/id_swipe.ogg', 50, 1)
 		//Allow BSTs to take stuff from vendors, for debugging and adminbus purposes
 		if(istype(id_card, /obj/item/card/id/bst))
@@ -442,7 +442,7 @@
 			ping("Insufficient funds!")
 			return FALSE
 		else
-			visible_message(SPAN_INFO("\The [usr] inserts [cash] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_INFO("\The [visual_actor(usr)] inserts [cash] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 			playsound(src.loc, SFX_PRINT, 50, 1)
 			var/change = credit_value - total_price
 			if(cash.is_bundle())

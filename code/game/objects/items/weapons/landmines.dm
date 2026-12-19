@@ -43,13 +43,13 @@
 		return
 	if(!deployed && !use_check(user, USE_DISALLOW_SILICONS))
 		user.visible_message(
-			SPAN_DANGER("[user] starts to deploy \the [src]."),
+			SPAN_DANGER("[visual_actor(user)] starts to deploy \the [src]."),
 			SPAN_DANGER("You begin deploying \the [src]!")
 			)
 
 		if (do_after(user, 6 SECONDS, do_flags = DO_REPAIR_CONSTRUCT))
 			user.visible_message(
-				SPAN_DANGER("[user] has deployed \the [src]."),
+				SPAN_DANGER("[visual_actor(user)] has deployed \the [src]."),
 				SPAN_DANGER("You have deployed \the [src]!")
 				)
 
@@ -100,7 +100,7 @@
 				if(try_xenoarch_trap_evasion(L, src))
 					return
 				L.visible_message(
-					SPAN_DANGER("[L] steps on \the [src]."),
+					SPAN_DANGER("[visual_actor(L)] steps on \the [src]."),
 					SPAN_DANGER("You step on \the [src]!"),
 					SPAN_DANGER("You hear a mechanical click!")
 					)
@@ -120,7 +120,7 @@
  */
 /obj/item/landmine/proc/attack_hand_trigger(mob/user)
 	user.visible_message(
-			SPAN_DANGER("[user] triggers \the [src]."),
+			SPAN_DANGER("[visual_actor(user)] triggers \the [src]."),
 			SPAN_DANGER("You trigger \the [src]!"),
 			SPAN_DANGER("You hear a mechanical click!")
 			)
@@ -170,7 +170,7 @@
 		SEND_SIGNAL(user, COMSIG_GET_TRAP_DISARM_MODIFIERS, src, &defusal_chance, &defusal_time)
 		defusal_time = max(1 SECOND, round(defusal_time))
 		defusal_chance = clamp(defusal_chance, 0, 100)
-		user.visible_message(SPAN_WARNING("\The [user] starts snipping some wires in \the [src] with \the [W]..."), \
+		user.visible_message(SPAN_WARNING("\The [visual_actor(user)] starts snipping some wires in \the [src] with \the [W]..."), \
 							SPAN_NOTICE("You start snipping some wires in \the [src] with \the [W]..."))
 		if(attacking_item.use_tool(src, user, defusal_time, volume = 50))
 			if(prob(defusal_chance))

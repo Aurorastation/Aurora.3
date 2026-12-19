@@ -147,8 +147,8 @@
 		to_chat(user,SPAN_DANGER("Your hand slips from clumsiness!"))
 		if(H.eyes_protected(src, FALSE))
 			eyestab(H,user)
-		user.visible_message(SPAN_NOTICE("[user] accidentally sticks \the [src] in [H]'s eye!"),
-								SPAN_NOTICE("You accidentally stick the [src] in [H]'s eye!"))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] accidentally sticks \the [src] in [visual_actor(H)]'s eye!"),
+								SPAN_NOTICE("You accidentally stick the [src] in [visual_actor(H)]'s eye!"))
 
 		return
 
@@ -165,18 +165,18 @@
 	user.do_attack_animation(H)
 
 	if(user == H)
-		user.visible_message(SPAN_NOTICE("[user] sticks \the [src] in their mouth and presses the injection button."),
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] sticks \the [src] in their mouth and presses the injection button."),
 								SPAN_NOTICE("You stick \the [src] in your mouth and press the injection button."))
 
 	else
-		user.visible_message(SPAN_WARNING("[user] attempts to administer \the [src] to [H]..."),
-								SPAN_NOTICE("You attempt to administer \the [src] to [H]..."))
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] attempts to administer \the [src] to [visual_actor(H)]..."),
+								SPAN_NOTICE("You attempt to administer \the [src] to [visual_actor(H)]..."))
 		if (!do_after(user, 1 SECONDS, H))
 			to_chat(user,SPAN_NOTICE("You and \the [H.get_name_for(user)] need to be standing still in order to inject \the [src]."))
 			return
 
-		user.visible_message(SPAN_NOTICE("[user] sticks \the [src] in [H]'s mouth and presses the injection button."),
-								SPAN_NOTICE("You stick \the [src] in [H]'s mouth and press the injection button."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] sticks \the [src] in [visual_actor(H)]'s mouth and presses the injection button."),
+								SPAN_NOTICE("You stick \the [src] in [visual_actor(H)]'s mouth and press the injection button."))
 
 
 	if(H.reagents)

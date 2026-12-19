@@ -121,17 +121,17 @@
 /obj/item/toy/balloon/attack_self(mob/user as mob)
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	if(user.a_intent == I_HELP)
-		user.visible_message(SPAN_NOTICE("<b>\The [user]</b> pokes [src]!"), SPAN_NOTICE("You poke [src]!"))
+		user.visible_message(SPAN_NOTICE("<b>\The [visual_actor(user)]</b> pokes [src]!"), SPAN_NOTICE("You poke [src]!"))
 	else if (user.a_intent == I_HURT)
-		user.visible_message(SPAN_WARNING("<b>\The [user]</b> punches [src]!"), SPAN_WARNING("You punch [src]!"))
+		user.visible_message(SPAN_WARNING("<b>\The [visual_actor(user)]</b> punches [src]!"), SPAN_WARNING("You punch [src]!"))
 	else if (user.a_intent == I_GRAB)
 		if(prob(66))
-			user.visible_message(SPAN_WARNING("<b>\The [user]</b> attempts to pop [src]!"), SPAN_WARNING("You attempt to pop [src]!"))
+			user.visible_message(SPAN_WARNING("<b>\The [visual_actor(user)]</b> attempts to pop [src]!"), SPAN_WARNING("You attempt to pop [src]!"))
 		else
-			user.visible_message(SPAN_WARNING("<b>\The [user]</b> pops [src]!"), SPAN_WARNING("You pop [src]!"))
+			user.visible_message(SPAN_WARNING("<b>\The [visual_actor(user)]</b> pops [src]!"), SPAN_WARNING("You pop [src]!"))
 			burst()
 	else
-		user.visible_message(SPAN_NOTICE("<b>\The [user]</b> lightly bats the [src]."),
+		user.visible_message(SPAN_NOTICE("<b>\The [visual_actor(user)]</b> lightly bats the [src]."),
 								SPAN_NOTICE("You lightly bat the [src]."))
 
 /obj/item/toy/balloon/update_icon()
@@ -523,7 +523,7 @@
 						continue
 
 					for(var/mob/O in viewers(world.view, D))
-						O.show_message(SPAN_WARNING("\The [M] was hit by the foam dart!"), 1)
+						O.show_message(SPAN_WARNING("\The [visual_actor(M)] was hit by the foam dart!"), 1)
 					new /obj/item/toy/ammo/crossbow(M.loc)
 					qdel(D)
 					return
@@ -551,8 +551,8 @@
 	if (src.dart_count > 0 && target_mob.lying) // Check
 		for(var/mob/O in viewers(target_mob, null))
 			if(O.client)
-				O.show_message(SPAN_NOTICE("\The [user] casually lines up a shot with [target_mob]'s head and pulls the trigger."), 1)
-				O.show_message(SPAN_WARNING("\The [target_mob] was hit in the head by the foam dart!"), 1)
+				O.show_message(SPAN_NOTICE("\The [visual_actor(user)] casually lines up a shot with [visual_actor(target_mob)]'s head and pulls the trigger."), 1)
+				O.show_message(SPAN_WARNING("\The [visual_actor(target_mob)] was hit in the head by the foam dart!"), 1)
 
 		playsound(src, 'sound/items/syringeproj.ogg', 50, TRUE)
 		new /obj/item/toy/ammo/crossbow(target_mob.loc)
@@ -666,7 +666,7 @@
 
 /obj/item/toy/snappop/attack_self(mob/user)
 	user.drop_from_inventory(src)
-	user.visible_message(SPAN_WARNING("\The [user] throws \the [src] at their feet!"), SPAN_NOTICE("You throw \the [src] at your feet."))
+	user.visible_message(SPAN_WARNING("\The [visual_actor(user)] throws \the [src] at their feet!"), SPAN_NOTICE("You throw \the [src] at your feet."))
 	do_pop()
 
 /obj/item/toy/snappop/throw_impact(atom/hit_atom)
@@ -1041,15 +1041,15 @@
 		return
 	poke_cooldown = world.time + 2 SECONDS
 	if(user.a_intent == I_HELP)
-		user.visible_message(SPAN_NOTICE("<b>\The [user]</b> hugs [src]!"),
+		user.visible_message(SPAN_NOTICE("<b>\The [visual_actor(user)]</b> hugs [src]!"),
 								SPAN_NOTICE("You hug [src]!"))
 
 	else if (user.a_intent == I_HURT)
-		user.visible_message(SPAN_WARNING("<b>\The [user]</b> punches [src]!"), SPAN_WARNING("You punch [src]!"))
+		user.visible_message(SPAN_WARNING("<b>\The [visual_actor(user)]</b> punches [src]!"), SPAN_WARNING("You punch [src]!"))
 	else if (user.a_intent == I_GRAB)
-		user.visible_message(SPAN_WARNING("<b>\The [user]</b> attempts to strangle [src]!"), SPAN_WARNING("You attempt to strangle [src]!"))
+		user.visible_message(SPAN_WARNING("<b>\The [visual_actor(user)]</b> attempts to strangle [src]!"), SPAN_WARNING("You attempt to strangle [src]!"))
 	else
-		user.visible_message(SPAN_NOTICE("<b>\The [user]</b> pokes the [src]."),
+		user.visible_message(SPAN_NOTICE("<b>\The [visual_actor(user)]</b> pokes the [src]."),
 								SPAN_NOTICE("You poke the [src]."))
 
 		playsound(src, poke_sound, 25, 0)
@@ -1315,22 +1315,22 @@
 /obj/item/toy/plushie/herring_gull/attack_self(mob/user)
 	if(user.a_intent == I_HELP)
 		user.visible_message(
-			SPAN_NOTICE("<b>\The [user]</b> pets \the [src]."),
+			SPAN_NOTICE("<b>\The [visual_actor(user)]</b> pets \the [src]."),
 			SPAN_NOTICE("You pet \the [src].")
 		)
 	else if(user.a_intent == I_DISARM)
 		user.visible_message(
-			SPAN_NOTICE("<b>\The [user]</b> squeezes \the [src]."),
+			SPAN_NOTICE("<b>\The [visual_actor(user)]</b> squeezes \the [src]."),
 			SPAN_NOTICE("You squeeze \the [src].")
 		)
 	else if(user.a_intent == I_GRAB)
 		user.visible_message(
-			SPAN_NOTICE("<b>\The [user]</b> hugs \the [src]."),
+			SPAN_NOTICE("<b>\The [visual_actor(user)]</b> hugs \the [src]."),
 			SPAN_NOTICE("You hug \the [src].")
 		)
 	else if(user.a_intent == I_HURT)
 		user.visible_message(
-			SPAN_NOTICE("<b>\The [user]</b> pokes \the [src]."),
+			SPAN_NOTICE("<b>\The [visual_actor(user)]</b> pokes \the [src]."),
 			SPAN_NOTICE("You poke \the [src].")
 		)
 		playsound(src, 'sound/items/plushies/herring_gull/alarm_call.ogg', 75, FALSE)
@@ -1340,7 +1340,7 @@
 	if(lying)
 		lying = !lying
 		user.visible_message(
-			SPAN_NOTICE("<b>\The [user]</b> extends \the [src]'s legs."),
+			SPAN_NOTICE("<b>\The [visual_actor(user)]</b> extends \the [src]'s legs."),
 			SPAN_NOTICE("You extend \the [src]'s legs.")
 		)
 		icon_state = "herring_gull"
@@ -1348,7 +1348,7 @@
 	else
 		lying = !lying
 		user.visible_message(
-			SPAN_NOTICE("<b>\The [user]</b> tucks in \the [src]'s legs."),
+			SPAN_NOTICE("<b>\The [visual_actor(user)]</b> tucks in \the [src]'s legs."),
 			SPAN_NOTICE("You tuck in \the [src]'s legs.")
 		)
 		icon_state = "herring_gull_lying"
@@ -1418,13 +1418,13 @@
 	. = ..()
 	switch(user.a_intent)
 		if (I_HELP)
-			user.visible_message(FONT_LARGE(SPAN_NOTICE("[user] rings \the [src], signalling the beginning of the contest.")), SPAN_NOTICE("You ring \the [src] to signal the beginning of the contest!"))
+			user.visible_message(FONT_LARGE(SPAN_NOTICE("[visual_actor(user)] rings \the [src], signalling the beginning of the contest.")), SPAN_NOTICE("You ring \the [src] to signal the beginning of the contest!"))
 			playsound(user.loc, 'sound/items/oneding.ogg', 60, 1)
 		if (I_DISARM)
-			user.visible_message(FONT_LARGE(SPAN_NOTICE("[user] rings \the [src] three times, signalling the end of the contest!")), SPAN_NOTICE("You ring \the [src] to signal the end of the contest!"))
+			user.visible_message(FONT_LARGE(SPAN_NOTICE("[visual_actor(user)] rings \the [src] three times, signalling the end of the contest!")), SPAN_NOTICE("You ring \the [src] to signal the end of the contest!"))
 			playsound(user.loc, 'sound/items/threedings.ogg', 60, 1)
 		if (I_HURT)
-			user.visible_message(FONT_LARGE(SPAN_WARNING("[user] rings \the [src] repeatedly, signalling a disqualification!")), SPAN_WARNING("You ring \the [src] to signal a disqualification!"))
+			user.visible_message(FONT_LARGE(SPAN_WARNING("[visual_actor(user)] rings \the [src] repeatedly, signalling a disqualification!")), SPAN_WARNING("You ring \the [src] to signal a disqualification!"))
 			playsound(user.loc, 'sound/items/manydings.ogg', 60, 1)
 
 //baystation desk toys
@@ -1487,7 +1487,7 @@
 /obj/item/toy/partypopper/attack_self(mob/user)
 	if(icon_state == "partypopper")
 		spark(src, 1, user.dir)
-		user.visible_message(SPAN_NOTICE("[user] pulls on the string, releasing a burst of confetti!"), SPAN_NOTICE("You pull on the string, releasing a burst of confetti!"))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] pulls on the string, releasing a burst of confetti!"), SPAN_NOTICE("You pull on the string, releasing a burst of confetti!"))
 		playsound(src, 'sound/effects/snap.ogg', 50, TRUE)
 		icon_state = "partypopper_e"
 		var/turf/T = get_step(src, user.dir)
@@ -1588,15 +1588,15 @@
 	var/volume = 0
 	switch(user.a_intent)
 		if(I_HELP)
-			user.visible_message(SPAN_NOTICE("[SPAN_BOLD("\The [user]")] plays with \the [src]!"), SPAN_NOTICE("You play with \the [src]!"))
+			user.visible_message(SPAN_NOTICE("[SPAN_BOLD("\The [visual_actor(user)]")] plays with \the [src]!"), SPAN_NOTICE("You play with \the [src]!"))
 		if(I_DISARM)
-			user.visible_message(SPAN_NOTICE("[SPAN_BOLD("\The [user]")] squeezes \the [src]!"), SPAN_NOTICE("You squeeze \the [src]!"))
+			user.visible_message(SPAN_NOTICE("[SPAN_BOLD("\The [visual_actor(user)]")] squeezes \the [src]!"), SPAN_NOTICE("You squeeze \the [src]!"))
 			volume = 30
 		if(I_GRAB)
-			user.visible_message(SPAN_NOTICE(SPAN_BOLD("\The [user] pinches \the [src]!")), SPAN_NOTICE(SPAN_BOLD("You pinch \the [src]!")))
+			user.visible_message(SPAN_NOTICE(SPAN_BOLD("\The [visual_actor(user)] pinches \the [src]!")), SPAN_NOTICE(SPAN_BOLD("You pinch \the [src]!")))
 			volume = 40
 		if(I_HURT)
-			user.visible_message(SPAN_WARNING(SPAN_BOLD("\The [user] crushes \the [src]!")), SPAN_WARNING(SPAN_BOLD("You crush \the [src]!")))
+			user.visible_message(SPAN_WARNING(SPAN_BOLD("\The [visual_actor(user)] crushes \the [src]!")), SPAN_WARNING(SPAN_BOLD("You crush \the [src]!")))
 			volume = 50
 	if(volume)
 		playsound(src.loc, squeeze_sound, volume, TRUE)
@@ -1636,11 +1636,11 @@
 		return
 
 	if(!(user?.a_intent == I_HELP))
-		user.visible_message(SPAN_WARNING("[user] forcefully kicks \the [src]!"))
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] forcefully kicks \the [src]!"))
 		throw_at(get_edge_target_turf(user, get_dir(old_loc, src)), base_kick_distance+(rand(2,5)), 1)
 		return
 
-	user.visible_message(SPAN_NOTICE("[user] kicks \the [src]."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] kicks \the [src]."))
 	throw_at(get_edge_target_turf(user, get_dir(old_loc, src)), base_kick_distance+(rand(1,2)), 1)
 
 /obj/item/toy/football/AltClick(var/mob/user)
@@ -1651,7 +1651,7 @@
 		to_chat(user, SPAN_NOTICE("\The [src] has to be on the floor to kick it!"))
 		return
 
-	user.visible_message(SPAN_WARNING("[user] forcefully kicks \the [src]!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)] forcefully kicks \the [src]!"))
 	throw_at(get_edge_target_turf(user, get_dir(user, src)), base_kick_distance+(rand(2,5)), 1)
 
 /obj/item/toy/football/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params) //ripped from box/fancy/tray

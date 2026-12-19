@@ -127,7 +127,7 @@
 				if(health > maxhealth)
 					health = maxhealth
 				add_fingerprint(user)
-				src.visible_message(SPAN_NOTICE("\The [user] has spot-welded some of the damage to \the [src]!"))
+				src.visible_message(SPAN_NOTICE("\The [visual_actor(user)] has spot-welded some of the damage to \the [visual_actor(src)]!"))
 			else
 				to_chat(user, SPAN_WARNING("\The [src] is undamaged!"))
 		else
@@ -191,7 +191,7 @@
 	src.voice_name = src.name
 
 /mob/living/simple_animal/spiderbot/proc/explode() //When emagged.
-	src.visible_message(SPAN_DANGER("\The [src] makes an odd warbling noise, fizzles, and explodes!"))
+	src.visible_message(SPAN_DANGER("\The [visual_actor(src)] makes an odd warbling noise, fizzles, and explodes!"))
 	explosion(get_turf(loc), -1, -1, 3, 5)
 	eject_brain()
 	death()
@@ -256,7 +256,7 @@
 		return 0
 
 	if(istype(held_item, /obj/item/grenade))
-		visible_message(SPAN_DANGER("\The [src] launches \the [held_item]!"), \
+		visible_message(SPAN_DANGER("\The [visual_actor(src)] launches \the [held_item]!"), \
 			SPAN_DANGER("You launch \the [held_item]!"), \
 			"You hear a skittering noise and a thump!")
 		var/obj/item/grenade/G = held_item
@@ -265,7 +265,7 @@
 		held_item = null
 		return 1
 
-	visible_message(SPAN_NOTICE("\The [src] drops \the [held_item]."), \
+	visible_message(SPAN_NOTICE("\The [visual_actor(src)] drops \the [held_item]."), \
 		SPAN_NOTICE("You drop \the [held_item]."), \
 		"You hear a skittering noise and a soft thump.")
 
@@ -297,7 +297,7 @@
 			if(selection == I)
 				held_item = selection
 				selection.forceMove(src)
-				visible_message(SPAN_NOTICE("\The [src] scoops up \the [held_item]."), \
+				visible_message(SPAN_NOTICE("\The [visual_actor(src)] scoops up \the [held_item]."), \
 					SPAN_NOTICE("You grab \the [held_item]."), \
 					"You hear a skittering noise and a clink.")
 				return held_item

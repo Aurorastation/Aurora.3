@@ -52,19 +52,19 @@
 			if(buckled.buckled_to == src)
 				if(buckled != user)
 					buckled.visible_message(\
-						SPAN_NOTICE("[user.name] frees [buckled.name] from \the [src]."),\
-						SPAN_NOTICE("[user.name] frees you from \the [src]."),\
+						SPAN_NOTICE("[visual_actor(user, user.name)] frees [visual_actor(buckled, buckled.name)] from \the [src]."),\
+						SPAN_NOTICE("[visual_actor(user, user.name)] frees you from \the [src]."),\
 						SPAN_WARNING("You hear shredding and ripping."))
 				else
 					buckled.visible_message(\
-						SPAN_NOTICE("[buckled.name] struggles free of \the [src]."),\
+						SPAN_NOTICE("[visual_actor(buckled, buckled.name)] struggles free of \the [src]."),\
 						SPAN_NOTICE("You untangle \the [src] from around yourself."),\
 						SPAN_WARNING("You hear shredding and ripping."))
 			unbuckle()
 		else
 			var/text = pick("rip","tear","pull")
 			user.visible_message(\
-				SPAN_NOTICE("[user.name] [text]s at \the [src]."),\
+				SPAN_NOTICE("[visual_actor(user, user.name)] [text]s at \the [src]."),\
 				SPAN_NOTICE("You [text] at \the [src]."),\
 				SPAN_WARNING("You hear shredding and ripping."))
 	return
@@ -92,7 +92,7 @@
 			if(H.Check_Shoegrip(FALSE))
 				can_grab = 0
 		if(can_grab)
-			src.visible_message(SPAN_DANGER("Tendrils lash out from \the [src] and drag \the [victim] in!"), visible_message_flags = LOCAL_MESSAGE)
+			src.visible_message(SPAN_DANGER("Tendrils lash out from \the [src] and drag \the [visual_actor(victim)] in!"), visible_message_flags = LOCAL_MESSAGE)
 			victim.forceMove(src.loc)
 
 	//entangling people

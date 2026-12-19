@@ -52,7 +52,7 @@
 	if(attacking_item.force <= 15)
 		visible_message(SPAN_WARNING("\The [attacking_item] bounces off \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 		return
-	visible_message(SPAN_WARNING("\The [user] strikes \the [src] with \the [attacking_item]!"), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_WARNING("\The [visual_actor(user)] strikes \the [src] with \the [attacking_item]!"), visible_message_flags = LOCAL_MESSAGE)
 	do_integrity_check(attacking_item.force)
 
 /obj/structure/hadii_statue/proc/do_integrity_check(damage)

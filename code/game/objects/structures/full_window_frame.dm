@@ -109,7 +109,7 @@
 			return
 		playsound(src, 'sound/items/Welder.ogg', 50, TRUE)
 		user.visible_message(
-			SPAN_WARNING("\The [user] starts welding \the [src] apart!"),
+			SPAN_WARNING("\The [visual_actor(user)] starts welding \the [src] apart!"),
 			SPAN_NOTICE("You start welding \the [src] apart..."),
 			"You hear deconstruction."
 		)

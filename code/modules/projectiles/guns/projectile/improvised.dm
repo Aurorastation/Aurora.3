@@ -36,7 +36,7 @@
 
 /obj/item/gun/projectile/shotgun/improvised/special_check(var/mob/living/carbon/human/M)
 	if(prob(fail_chance))
-		M.visible_message(SPAN_DANGER("[M]'s weapon blows up, shattering into pieces!"),
+		M.visible_message(SPAN_DANGER("[visual_actor(M)]'s weapon blows up, shattering into pieces!"),
 								SPAN_DANGER("[src] blows up in your face!"),
 								"You hear a loud bang!")
 

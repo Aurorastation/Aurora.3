@@ -193,13 +193,13 @@
 	if(stat & (BROKEN|NOPOWER))
 		if(damage >= 10)
 			if(src.density)
-				visible_message(SPAN_DANGER("\The [user] forces \the [src] open!"), visible_message_flags = LOCAL_MESSAGE)
+				visible_message(SPAN_DANGER("\The [visual_actor(user)] forces \the [src] open!"), visible_message_flags = LOCAL_MESSAGE)
 				open(1)
 			else
-				visible_message(SPAN_DANGER("\The [user] forces \the [src] closed!"), visible_message_flags = LOCAL_MESSAGE)
+				visible_message(SPAN_DANGER("\The [visual_actor(user)] forces \the [src] closed!"), visible_message_flags = LOCAL_MESSAGE)
 				close(1)
 		else
-			visible_message(SPAN_NOTICE("\The [user] strains fruitlessly to force \the [src] [density ? "open" : "closed"]."), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_NOTICE("\The [visual_actor(user)] strains fruitlessly to force \the [src] [density ? "open" : "closed"]."), visible_message_flags = LOCAL_MESSAGE)
 		return
 	..()
 
@@ -236,10 +236,10 @@
 		var/mob/living/carbon/human/H = user
 		if(H.species.can_shred(H) || H.default_attack?.crowbar_door)
 			if(src.density)
-				visible_message(SPAN_DANGER("\The [H] forces \the [src] open!"), visible_message_flags = LOCAL_MESSAGE)
+				visible_message(SPAN_DANGER("\The [visual_actor(H)] forces \the [src] open!"), visible_message_flags = LOCAL_MESSAGE)
 				open(1)
 			else
-				visible_message(SPAN_DANGER("\The [H] forces \the [src] closed!"), visible_message_flags = LOCAL_MESSAGE)
+				visible_message(SPAN_DANGER("\The [visual_actor(H)] forces \the [src] closed!"), visible_message_flags = LOCAL_MESSAGE)
 				close(1)
 			return
 
@@ -252,7 +252,7 @@
 		to_chat(user, SPAN_WARNING("Access denied.  Please wait for authorities to arrive, or for the alert to clear."))
 		return
 	else if(Adjacent(user))
-		user.visible_message("[user] [density ? "open" : "close"]s \an [src].",\
+		user.visible_message("[visual_actor(user)] [density ? "open" : "close"]s \an [src].",\
 		"You [density ? "open" : "close"] \the [src].",\
 		"You hear a beep, and a door opening.")
 
@@ -292,7 +292,7 @@
 		var/obj/item/weldingtool/WT = attacking_item
 		if(WT.isOn())
 			user.visible_message(
-				SPAN_WARNING("[user] begins welding [src] [blocked ? "open" : "shut"]."),
+				SPAN_WARNING("[visual_actor(user)] begins welding [src] [blocked ? "open" : "shut"]."),
 				SPAN_NOTICE("You begin welding [src] [blocked ? "open" : "shut"]."),
 				SPAN_ITALIC("You hear a welding torch on metal.")
 			)
@@ -308,7 +308,7 @@
 		return TRUE
 	if(density && attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 		hatch_open = !hatch_open
-		user.visible_message(SPAN_DANGER("[user] has [hatch_open ? "opened" : "closed"] \the [src] maintenance panel."),
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] has [hatch_open ? "opened" : "closed"] \the [src] maintenance panel."),
 									"You have [hatch_open ? "opened" : "closed"] the [src] maintenance panel.")
 		update_icon()
 		return TRUE
@@ -317,11 +317,11 @@
 		if(!hatch_open)
 			to_chat(user, SPAN_DANGER("You must open the maintenance panel first!"))
 		else
-			user.visible_message(SPAN_DANGER("[user] is removing the electronics from \the [src]."),
+			user.visible_message(SPAN_DANGER("[visual_actor(user)] is removing the electronics from \the [src]."),
 									"You start to remove the electronics from [src].")
 			if(attacking_item.use_tool(src, user, 30, volume = 50))
 				if(blocked && density && hatch_open)
-					user.visible_message(SPAN_DANGER("[user] has removed the electronics from \the [src]."),
+					user.visible_message(SPAN_DANGER("[visual_actor(user)] has removed the electronics from \the [src]."),
 										"You have removed the electronics from [src].")
 
 					if (stat & BROKEN)
@@ -346,7 +346,7 @@
 			return TRUE
 
 		if(blocked && attacking_item.tool_behaviour == TOOL_CROWBAR)
-			user.visible_message(SPAN_DANGER("\The [user] pries at \the [src] with \a [attacking_item], but \the [src] is welded in place!"),\
+			user.visible_message(SPAN_DANGER("\The [visual_actor(user)] pries at \the [src] with \a [attacking_item], but \the [src] is welded in place!"),\
 			"You try to pry \the [src] [density ? "open" : "closed"], but it is welded in place!",\
 			"You hear someone struggle and metal straining.")
 			return TRUE
@@ -356,17 +356,17 @@
 			if(!F.wielded)
 				return TRUE
 
-		user.visible_message(SPAN_DANGER("\The [user] starts to force \the [src] [density ? "open" : "closed"] with \a [attacking_item]!"),\
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] starts to force \the [src] [density ? "open" : "closed"] with \a [attacking_item]!"),\
 				"You start forcing \the [src] [density ? "open" : "closed"] with \the [attacking_item]!",\
 				"You hear metal strain.")
 		if(attacking_item.use_tool(src, user, 30, volume = 50))
 			if(attacking_item.tool_behaviour == TOOL_CROWBAR || attacking_item.tool_behaviour == TOOL_HAMMER)
 				if(stat & (BROKEN|NOPOWER) || !density)
-					user.visible_message(SPAN_DANGER("\The [user] forces \the [src] [density ? "open" : "closed"] with \a [attacking_item]!"),\
+					user.visible_message(SPAN_DANGER("\The [visual_actor(user)] forces \the [src] [density ? "open" : "closed"] with \a [attacking_item]!"),\
 					"You force \the [src] [density ? "open" : "closed"] with \the [attacking_item]!",\
 					"You hear metal strain, and a door [density ? "open" : "close"].")
 			else
-				user.visible_message(SPAN_DANGER("\The [user] forces \the [ blocked ? "welded" : "" ] [src] [density ? "open" : "closed"] with \a [attacking_item]!"),\
+				user.visible_message(SPAN_DANGER("\The [visual_actor(user)] forces \the [ blocked ? "welded" : "" ] [src] [density ? "open" : "closed"] with \a [attacking_item]!"),\
 					"You force \the [ blocked ? "welded" : "" ] [src] [density ? "open" : "closed"] with \the [attacking_item]!",\
 					"You hear metal strain and groan, and a door [density ? "opening" : "closing"].")
 			if(density)

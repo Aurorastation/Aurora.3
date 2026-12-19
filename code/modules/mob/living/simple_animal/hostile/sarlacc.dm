@@ -35,7 +35,7 @@
 		if(deployed && isliving(arrived) && !originator.eating)
 			var/mob/living/L = arrived
 			L.visible_message(
-				SPAN_DANGER("[L] steps into \the [src]."),
+				SPAN_DANGER("[visual_actor(L)] steps into \the [src]."),
 				SPAN_DANGER("You step into \the [src]!"),
 				"<b>You hear a loud organic snap!</b>"
 				)
@@ -57,7 +57,7 @@
 	if(istype(L,/mob/living/carbon/human))
 		var/mob/living/carbon/human/H = L
 		H.visible_message(
-			SPAN_DANGER("\The [src] snaps tight across [H]'s upper body, swallowing it in three grisly gulps."),
+			SPAN_DANGER("\The [src] snaps tight across [visual_actor(H)]'s upper body, swallowing it in three grisly gulps."),
 			SPAN_DANGER("You feel a searing pain as \the [src] severs your lower body and sends you careening into its grotesque gullet!"),
 			"<b>You hear a sick crunch!</b>"
 			)
@@ -72,14 +72,14 @@
 	else if(istype(L,/mob/living/silicon/robot))
 		var/mob/living/silicon/robot/R = L
 		L.visible_message(
-			SPAN_DANGER("\The [src] spits [R] out with a frustrated screech after failing to swallow."),
+			SPAN_DANGER("\The [src] spits [visual_actor(R)] out with a frustrated screech after failing to swallow."),
 			SPAN_DANGER("\The [src] scrapes and gnashes against your exoskeleton before spitting you out!"),
 			"<b>You hear several metallic scrapes!</b>"
 			)
 		R.apply_damage(60,DAMAGE_BRUTE)
 	else
 		L.visible_message(
-			SPAN_DANGER("\The [src] eviscerates [L] with its teeth, swallowing what little remains whole!"),
+			SPAN_DANGER("\The [src] eviscerates [visual_actor(L)] with its teeth, swallowing what little remains whole!"),
 			SPAN_DANGER("\The [src] turns you into a slightly viscuous and very bloody paste."),
 			"<b>You hear a grisly splat!</b>"
 			)
@@ -153,7 +153,7 @@
 		asleep = 0
 		icon_state = "sarlacc"
 		visible_message(
-			SPAN_DANGER("\The [src] awakens!"),
+			SPAN_DANGER("\The [visual_actor(src)] awakens!"),
 			SPAN_DANGER("You awaken! You're so HUNGRY!"),
 			"<b>You hear a deep, rumbling roar in the earth!</b>"
 			)
@@ -186,15 +186,15 @@
 					if(L)
 						L.apply_damage(rand(3,10),DAMAGE_BRUTE)
 						L.visible_message(
-							SPAN_DANGER("\The [src] tears at [L]'s flesh with its gruesome jaws."),
-							SPAN_DANGER("You feel a searing pain as \the [src] tears at your flesh!"),
+							SPAN_DANGER("\The [visual_actor(src)] tears at [visual_actor(L)]'s flesh with its gruesome jaws."),
+							SPAN_DANGER("You feel a searing pain as \the [visual_actor(src)] tears at your flesh!"),
 							"<b>You hear a sick tear!</b>"
 							)
 
 
 /mob/living/simple_animal/hostile/greatworm/death()
 	..()
-	visible_message(SPAN_DANGER("With a frenzy of tooth and tendril, \the [src] slides deep into the earth, leaving a gaping hole in its place!"))
+	visible_message(SPAN_DANGER("With a frenzy of tooth and tendril, \the [visual_actor(src)] slides deep into the earth, leaving a gaping hole in its place!"))
 	var/turf/T = src.loc
 	T.ChangeTurf(/turf/space)
 	qdel(src)
@@ -205,7 +205,7 @@
 		asleep = 1
 	icon_state = "sarlacc_asleep"
 	sarlacc.deployed = 0
-	visible_message(SPAN_DANGER("With a contented heave, \the [src] slides into the earth and begins regurgitating several treasures before shutting tight."))
+	visible_message(SPAN_DANGER("With a contented heave, \the [visual_actor(src)] slides into the earth and begins regurgitating several treasures before shutting tight."))
 	new/obj/random/loot(get_turf(src))
 
 /mob/living/simple_animal/hostile/greatworm/FindTarget()
@@ -243,7 +243,7 @@
 	active_tentacles += L
 	L.originator = src
 	L.faction = src.faction
-	visible_message(SPAN_DANGER("\The [L] bursts from the earth under [target]."))
+	visible_message(SPAN_DANGER("\The [visual_actor(L)] bursts from the earth under [visual_actor(target)]."))
 
 /mob/living/simple_animal/hostile/greatworm/Move()
 	return

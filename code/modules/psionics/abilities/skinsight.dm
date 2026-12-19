@@ -57,14 +57,14 @@
 		return
 
 	if(!body_scan_mode)
-		user.visible_message(SPAN_NOTICE("[user] passes [user.get_pronoun("his")] hand over [target]."), SPAN_NOTICE("You pass your hand over [target]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] passes [user.get_pronoun("his")] hand over [visual_actor(target)]."), SPAN_NOTICE("You pass your hand over [visual_actor(target)]."))
 		var/datum/component/health_analyzer/h_analyzer = src.GetComponent(/datum/component/health_analyzer)
 		if(!h_analyzer)
 			return
 		h_analyzer.health_scan_mob(target, user, TRUE, FALSE)
 	else
-		user.visible_message(SPAN_NOTICE("[user] slowly passes [user.get_pronoun("his")] hand over [target]..."),
-							SPAN_NOTICE("You slowly pass your hand over [target]..."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] slowly passes [user.get_pronoun("his")] hand over [visual_actor(target)]..."),
+							SPAN_NOTICE("You slowly pass your hand over [visual_actor(target)]..."))
 		if(do_mob(user, target, 10 SECONDS))
 			for(var/obj/item/organ/internal/I in target.internal_organs)
 				if(I.is_bruised())

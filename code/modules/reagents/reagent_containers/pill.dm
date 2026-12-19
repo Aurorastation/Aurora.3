@@ -53,7 +53,7 @@
 		if(!target_mob.can_eat(src))
 			return
 
-		target_mob.visible_message("<b>[target_mob]</b> swallows a pill.", SPAN_NOTICE("You swallow \the [src]."), null, 2)
+		target_mob.visible_message("<b>[visual_actor(target_mob)]</b> swallows a pill.", SPAN_NOTICE("You swallow \the [src]."), null, 2)
 		SEND_SIGNAL(src, COMSIG_PILL_SWALLOWED, target_mob, user)
 		if(reagents.total_volume)
 			reagents.trans_to_mob(target_mob, reagents.total_volume, CHEM_INGEST)
@@ -64,13 +64,13 @@
 		if(!target_mob.can_force_feed(user, src))
 			return
 
-		user.visible_message(SPAN_WARNING("[user] attempts to force [target_mob] to swallow \the [src]!"))
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] attempts to force [visual_actor(target_mob)] to swallow \the [src]!"))
 
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 		if(!do_mob(user, target_mob))
 			return
 
-		user.visible_message(SPAN_WARNING("[user] forces [target_mob] to swallow \the [src]."))
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] forces [visual_actor(target_mob)] to swallow \the [src]."))
 
 		var/contained = reagentlist()
 		target_mob.attack_log +="\[[time_stamp()]\] <font color='orange'>Has been fed [name] by [key_name(user)] Reagents: [contained]</font>"
@@ -98,7 +98,7 @@
 
 		reagents.trans_to(target, reagents.total_volume)
 		for(var/mob/O in viewers(2, user))
-			O.show_message(SPAN_WARNING("[user] puts something in \the [target]."), 1)
+			O.show_message(SPAN_WARNING("[visual_actor(user)] puts something in \the [target]."), 1)
 
 		qdel(src)
 		return
@@ -109,7 +109,7 @@
 	if(is_sharp(attacking_item) || istype(attacking_item, /obj/item/card/id))
 		var/obj/item/reagent_containers/powder/J = new /obj/item/reagent_containers/powder(loc)
 		user.visible_message(
-			SPAN_WARNING("\The [user] gently cuts up \the [src] with \a [attacking_item]!"),
+			SPAN_WARNING("\The [visual_actor(user)] gently cuts up \the [src] with \a [attacking_item]!"),
 			SPAN_NOTICE("You gently cut up \the [src] with \the [attacking_item]."),
 			SPAN_WARNING("You hear quiet grinding.")
 		)

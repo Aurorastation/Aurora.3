@@ -90,7 +90,7 @@
 		var/mob/living/carbon/human/M = user
 		M.apply_damage(45, DAMAGE_BRUTE, user.get_active_hand())
 		M.apply_damage(45, DAMAGE_PAIN)
-		M.visible_message(SPAN_DANGER("[user]'s hand catches in the [src]!"),
+		M.visible_message(SPAN_DANGER("[visual_actor(user)]'s hand catches in the [src]!"),
 							SPAN_DANGER("Your hand gets caught in the [src]!"))
 
 		M.say("*scream")

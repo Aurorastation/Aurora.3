@@ -111,7 +111,7 @@
 					H.updatehealth()
 				else
 					src.take_organ_damage(d)
-				user.visible_message(SPAN_DANGER("[user] attacks [src]'s stomach wall with the [I.name]!"))
+				user.visible_message(SPAN_DANGER("[visual_actor(user)] attacks [visual_actor(src)]'s stomach wall with the [I.name]!"))
 				playsound(user.loc, 'sound/effects/attackblob.ogg', 50, 1)
 
 				if(prob(src.getBruteLoss() - 50))
@@ -120,7 +120,7 @@
 /mob/living/carbon/gib()
 	for(var/mob/M in contents)
 		M.dropInto(loc)
-		visible_message(SPAN_DANGER("\The [M] bursts out of \the [src]!"))
+		visible_message(SPAN_DANGER("\The [visual_actor(M)] bursts out of \the [visual_actor(src)]!"))
 	..()
 
 /mob/living/carbon/attack_hand(mob/M)
@@ -138,7 +138,7 @@
 				action = "pushed"
 			if(I_HURT)
 				action = "punched"
-		visible_message(SPAN_NOTICE("[M] [action] [src], waking [get_pronoun("him")] up!"))
+		visible_message(SPAN_NOTICE("[visual_actor(M)] [action] [visual_actor(src)], waking [get_pronoun("him")] up!"))
 		sleeping = 0
 		willfully_sleeping = FALSE
 
@@ -154,7 +154,7 @@
 	playsound(loc, SFX_SPARKS, 50, 1, -1)
 	if(shock_damage > 15 || tesla_shock)
 		src.visible_message(
-			SPAN_WARNING("[src] was shocked by the [source]!"), \
+			SPAN_WARNING("[visual_actor(src)] was shocked by the [source]!"), \
 			SPAN_DANGER("You feel a powerful shock course through your body!"), \
 			SPAN_WARNING("You hear a heavy electrical crack.") \
 		)
@@ -162,7 +162,7 @@
 		Weaken(10)
 	else
 		src.visible_message(
-			SPAN_WARNING("[src] was mildly shocked by the [source]."), \
+			SPAN_WARNING("[visual_actor(src)] was mildly shocked by the [source]."), \
 			SPAN_WARNING("You feel a mild shock course through your body."), \
 			SPAN_WARNING("You hear a light zapping.") \
 		)

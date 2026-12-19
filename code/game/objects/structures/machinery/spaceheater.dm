@@ -96,7 +96,7 @@
 				user.drop_from_inventory(attacking_item,src)
 				cell = attacking_item
 				attacking_item.add_fingerprint(user)
-				visible_message(SPAN_NOTICE("[user] inserts a power cell into [src]."),
+				visible_message(SPAN_NOTICE("[visual_actor(user)] inserts a power cell into [src]."),
 				SPAN_NOTICE("You insert \the [cell] into [src]."), visible_message_flags = LOCAL_MESSAGE)
 				power_change()
 		else
@@ -115,7 +115,7 @@
 	src.add_fingerprint(user)
 	if(panel_open)
 		if(cell)
-			user.visible_message(SPAN_NOTICE("\The [user] removes a power cell from \the [src]."),
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] removes a power cell from \the [src]."),
 				SPAN_NOTICE("You remove \the [cell] from \the [src]."))
 			cell.update_icon()
 			user.put_in_hands(cell)

@@ -81,12 +81,12 @@
 	if(manipulating)
 		return
 	manipulating = TRUE
-	user.visible_message("<b>[user]</b> begins dismantling \the [src].",
+	user.visible_message("<b>[visual_actor(user)]</b> begins dismantling \the [src].",
 						SPAN_NOTICE("You begin dismantling \the [src]."))
 	if(!W.use_tool(src, user, 2 SECONDS, volume = 50))
 		manipulating = FALSE
 		return
-	user.visible_message("\The [user] dismantles \the [src].",
+	user.visible_message("\The [visual_actor(user)] dismantles \the [src].",
 						SPAN_NOTICE("You dismantle \the [src]."))
 	new dismantle_mat(src.loc, 10)
 	qdel(src)
@@ -113,7 +113,7 @@
 		return FALSE
 	user.forceMove(get_turf(src))
 	user.visible_message(
-		SPAN_NOTICE("\The [user] climbs down from \the [src]."),
+		SPAN_NOTICE("\The [visual_actor(user)] climbs down from \the [src]."),
 		SPAN_NOTICE("You climb down from \the [src].")
 	)
 	return TRUE
@@ -131,22 +131,22 @@
 		balloon_alert(user, "shelf full!")
 		return FALSE
 	user.face_atom(src, TRUE)
-	visible_message("\The [user] starts to put \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
+	visible_message("\The [visual_actor(user)] starts to put \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	if(do_after(user, use_delay, target = crate))
 		if(shelf_contents[next_free] != null)
 			// Something has been added to the shelf while we were waiting, abort!
-			visible_message("\The [user] stops putting \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
+			visible_message("\The [visual_actor(user)] stops putting \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
 			to_chat(user, SPAN_NOTICE("Something else was added to the shelf first."))
 			return FALSE
 		if(crate.opened) // If the crate is open, try to close it.
 			if(!crate.close())
-				visible_message("\The [user] stops putting \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
+				visible_message("\The [visual_actor(user)] stops putting \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
 				to_chat(user, SPAN_NOTICE("The crate couldn't be closed."))
 				return FALSE // If we fail to close it, don't load it into the shelf.
 		put_in(crate, next_free)
-		visible_message("\The [user] puts \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
+		visible_message("\The [visual_actor(user)] puts \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
 		return TRUE
-	visible_message("\The [user] stops putting \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
+	visible_message("\The [visual_actor(user)] stops putting \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	return FALSE // If the do_after() is interrupted, return FALSE!
 
 /obj/structure/crate_shelf/proc/load_carried(obj/item/package/carried_crate/carrier, mob/living/carbon/human/user)
@@ -159,9 +159,9 @@
 		return FALSE
 	var/obj/structure/closet/crate/crate = carrier.stored_crate
 	user.face_atom(src, TRUE)
-	visible_message("\The [user] starts to put \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
+	visible_message("\The [visual_actor(user)] starts to put \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	if(!do_after(user, use_delay, target = carrier) || carrier.loc != user || carrier.stored_crate != crate || !user.Adjacent(src))
-		visible_message("\The [user] stops putting \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
+		visible_message("\The [visual_actor(user)] stops putting \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
 		return FALSE
 	if(shelf_contents[next_free] != null)
 		to_chat(user, SPAN_NOTICE("Something else was added to the shelf first."))
@@ -170,7 +170,7 @@
 	carrier.stored_crate = null
 	user.drop_from_inventory(carrier, src)
 	qdel(carrier)
-	visible_message("\The [user] puts \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
+	visible_message("\The [visual_actor(user)] puts \the [crate] on \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	return TRUE
 
 /obj/structure/crate_shelf/proc/put_in(obj/structure/closet/crate/crate, var/next_free)
@@ -188,10 +188,10 @@
 		to_chat(user, SPAN_NOTICE("There is no room for the crate."))
 		return FALSE
 	user.face_atom(src, TRUE)
-	visible_message("\The [user] starts unloading \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
+	visible_message("\The [visual_actor(user)] starts unloading \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	if(do_after(user, use_delay, target = crate))
 		if(!LAZYFIND(shelf_contents, crate))
-			visible_message("\The [user] stops unloading \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
+			visible_message("\The [visual_actor(user)] stops unloading \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
 			to_chat(user, SPAN_NOTICE("The crate can't be moved."))
 			return FALSE // If something has happened to the crate while we were waiting, abort!
 		crate.layer = initial(crate.layer) // Reset the crate back to having the default layer, otherwise we might get strange interactions.
@@ -199,9 +199,9 @@
 		crate.forceMove(unload_turf)
 		shelf_contents[shelf_contents.Find(crate)] = null // We do this instead of removing it from the list to preserve the order of the shelf.
 		handle_visuals()
-		visible_message("\The [user] unloads \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
+		visible_message("\The [visual_actor(user)] unloads \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
 		return TRUE
-	visible_message("\The [user] stops unloading \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
+	visible_message("\The [visual_actor(user)] stops unloading \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	return FALSE  // If the do_after() is interrupted, return FALSE!
 
 /obj/structure/crate_shelf/proc/lift_to_hands(obj/structure/closet/crate/crate, mob/living/carbon/human/user)
@@ -214,9 +214,9 @@
 		to_chat(user, SPAN_WARNING("\The [crate] is too heavy for you to lift."))
 		return FALSE
 	user.face_atom(src, TRUE)
-	visible_message("\The [user] starts lifting \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
+	visible_message("\The [visual_actor(user)] starts lifting \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	if(!do_after(user, use_delay, target = crate) || !user.Adjacent(src) || crate.loc != src || !LAZYFIND(shelf_contents, crate))
-		visible_message("\The [user] stops lifting \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
+		visible_message("\The [visual_actor(user)] stops lifting \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
 		return FALSE
 	if(length(user.get_empty_hand_slots()) < 2 || user.get_lift_capacity() < crate.get_effective_mass())
 		return FALSE
@@ -231,5 +231,5 @@
 		return FALSE
 	carrier.wield(user)
 	handle_visuals()
-	visible_message("\The [user] lifts \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
+	visible_message("\The [visual_actor(user)] lifts \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	return TRUE

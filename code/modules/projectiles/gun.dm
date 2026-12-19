@@ -351,7 +351,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 			if(process_projectile(P, user, user, pick(BP_L_FOOT, BP_R_FOOT)))
 				post_fire(user, user)
 				user.visible_message(
-					SPAN_DANGER("\The [user] shoots [user.get_pronoun("himself")] in the foot with \the [src]!"),
+					SPAN_DANGER("\The [visual_actor(user)] shoots [user.get_pronoun("himself")] in the foot with \the [src]!"),
 					SPAN_DANGER("You shoot yourself in the foot with \the [src]!")
 					)
 				M.drop_item()
@@ -579,8 +579,8 @@ ABSTRACT_TYPE(/obj/item/gun)
 	if(!suppressed)
 		if(user && announce_reflex)
 			user.visible_message(
-				SPAN_DANGER("\The [user] fires \the [src][pointblank ? " point blank at [target]" : ""] by reflex!"),
-				SPAN_DANGER("You fire \the [src][pointblank ? " point blank at [target]" : ""] by reflex!")
+				SPAN_DANGER("\The [visual_actor(user)] fires \the [src][pointblank ? " point blank at [visual_actor(target)]" : ""] by reflex!"),
+				SPAN_DANGER("You fire \the [src][pointblank ? " point blank at [visual_actor(target)]" : ""] by reflex!")
 			)
 
 		if(muzzle_flash)
@@ -694,13 +694,13 @@ ABSTRACT_TYPE(/obj/item/gun)
 	var/mob/living/carbon/human/M = user
 
 	mouthshoot = TRUE
-	M.visible_message(SPAN_DANGER("\The [user] sticks \the [src] in their mouth, their finger ready to pull the trigger..."))
+	M.visible_message(SPAN_DANGER("\The [visual_actor(user)] sticks \the [src] in their mouth, their finger ready to pull the trigger..."))
 	if(!do_after(user, 4 SECONDS))
-		M.visible_message(SPAN_GOOD("\The [user] takes \the [src] out of their mouth."))
+		M.visible_message(SPAN_GOOD("\The [visual_actor(user)] takes \the [src] out of their mouth."))
 		mouthshoot = FALSE
 		return
 
-	user.visible_message(SPAN_DANGER("\The [user] pulls the trigger."))
+	user.visible_message(SPAN_DANGER("\The [visual_actor(user)] pulls the trigger."))
 	if (!pin && needspin) // Checks the pin of the gun.
 		handle_click_empty(user)
 		mouthshoot = FALSE
@@ -1147,16 +1147,16 @@ ABSTRACT_TYPE(/obj/item/gun)
 		return TRUE
 
 	if(pin && attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
-		visible_message(SPAN_WARNING("\The [user] begins to try and pry out \the [src]'s firing pin!"), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_WARNING("\The [visual_actor(user)] begins to try and pry out \the [src]'s firing pin!"), visible_message_flags = LOCAL_MESSAGE)
 		if(attacking_item.use_tool(src, user, 45, volume = 50))
 			if(pin.durable || prob(50))
-				visible_message(SPAN_NOTICE("\The [user] pops \the [pin] out of \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
+				visible_message(SPAN_NOTICE("\The [visual_actor(user)] pops \the [pin] out of \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 				pin.forceMove(get_turf(src))
 				user.put_in_hands(pin)
 				pin = null//clear it out.
 			else
 				user.visible_message(
-				SPAN_WARNING("\The [user] breaks some electronics free from \the [src] with a crack."),
+				SPAN_WARNING("\The [visual_actor(user)] breaks some electronics free from \the [src] with a crack."),
 				SPAN_ALERT("You apply a bit too much force to \the [pin], and it breaks in two. Oops."),
 				"You hear a metallic crack.")
 				qdel(pin)
@@ -1164,7 +1164,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 		return TRUE
 
 	if(is_sharp(attacking_item))
-		user.visible_message("<b>[user]</b> carves a notched mark into \the [src].", SPAN_NOTICE("You carve a notched mark into \the [src]."))
+		user.visible_message("<b>[visual_actor(user)]</b> carves a notched mark into \the [src].", SPAN_NOTICE("You carve a notched mark into \the [src]."))
 		markings++
 		return TRUE
 

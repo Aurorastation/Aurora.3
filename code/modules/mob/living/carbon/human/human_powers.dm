@@ -25,7 +25,7 @@
 		if(selected_string && h_style != selected_string)
 			h_style = selected_string
 			regenerate_icons()
-			visible_message(SPAN_NOTICE("[src] pauses a moment to style their hair."))
+			visible_message(SPAN_NOTICE("[visual_actor(src)] pauses a moment to style their hair."))
 		else
 			to_chat(src, "<span class ='notice'>You're already using that style.</span>")
 
@@ -50,7 +50,7 @@
 		if(selected_string && h_style != selected_string)
 			h_style = selected_string
 			regenerate_icons()
-			visible_message(SPAN_NOTICE("[src] adjusts [src.get_pronoun("his")] headtails."))
+			visible_message(SPAN_NOTICE("[visual_actor(src)] adjusts [src.get_pronoun("his")] headtails."))
 		else
 			to_chat(src, "<span class ='notice'>You're already using that style.</span>")
 
@@ -71,7 +71,7 @@
 		if(selected_string && f_style != selected_string)
 			f_style = selected_string
 			regenerate_icons()
-			visible_message(SPAN_NOTICE("[src]'s screen switches to a different display."))
+			visible_message(SPAN_NOTICE("[visual_actor(src)]'s screen switches to a different display."))
 		else
 			to_chat(src, "<span class ='notice'>You're already using that screen.</span>")
 
@@ -121,7 +121,7 @@
 
 	for(var/mob/O in viewers(src, null))
 		if ((O.client && !( O.blinded )))
-			O.show_message(SPAN_DANGER("[src] [failed ? "tried to tackle" : "has tackled"] down [T]!"), 1)
+			O.show_message(SPAN_DANGER("[visual_actor(src)] [failed ? "tried to tackle" : "has tackled"] down [visual_actor(T)]!"), 1)
 
 /mob/living/carbon/human/proc/leap(mob/living/T as mob in oview(4))
 	set category = "Abilities"
@@ -175,8 +175,8 @@
 	setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	status_flags |= LEAPING
 
-	visible_message(SPAN_DANGER("[src] leaps at [T]!"),
-					SPAN_DANGER("You leap at [T]!"))
+	visible_message(SPAN_DANGER("[visual_actor(src)] leaps at [visual_actor(T)]!"),
+					SPAN_DANGER("You leap at [visual_actor(T)]!"))
 
 	var/turf/destination = get_step_towards(get_turf(T), get_turf(src))
 	if(!throw_at(destination, max_range, 1, src, spin = FALSE, callback = CALLBACK(src, PROC_REF(finish_leap_grab), WEAKREF(T))))
@@ -205,8 +205,8 @@
 	if(QDELETED(G))
 		return FALSE
 	T.Weaken(3)
-	visible_message(SPAN_WARNING("<b>[src]</b> seizes [T] aggressively!"),
-					SPAN_WARNING("You aggressively seize [T]!"))
+	visible_message(SPAN_WARNING("<b>[visual_actor(src)]</b> seizes [visual_actor(T)] aggressively!"),
+					SPAN_WARNING("You aggressively seize [visual_actor(T)]!"))
 	return TRUE
 
 /mob/living/carbon/human/proc/gut()
@@ -233,7 +233,7 @@
 
 	last_special = world.time + (5 SECONDS)
 
-	visible_message(SPAN_WARNING("<b>[src]</b> rips viciously at \the [grabbed]'s body with its claws!"))
+	visible_message(SPAN_WARNING("<b>[visual_actor(src)]</b> rips viciously at \the [visual_actor(grabbed)]'s body with its claws!"))
 
 	grabbed.apply_damage(50, DAMAGE_BRUTE)
 	if(grabbed.stat == 2)
@@ -280,7 +280,7 @@
 
 	last_special = world.time + 100
 
-	visible_message(SPAN_NOTICE("[src] touches their fingers to their temple."))
+	visible_message(SPAN_NOTICE("[visual_actor(src)] touches their fingers to their temple."))
 
 	var/list/targets = list()
 	for(var/mob/living/M in view(client.view, client.eye))
@@ -399,14 +399,14 @@
 			return
 
 		H.apply_damage(25, DAMAGE_BRUTE, hit_zone, damage_flags = DAMAGE_FLAG_SHARP|DAMAGE_FLAG_EDGE)
-		visible_message(SPAN_WARNING("<b>[src]</b> rips viciously at \the [G.grabbed]'s [affected] with its mandibles!"))
+		visible_message(SPAN_WARNING("<b>[visual_actor(src)]</b> rips viciously at \the [visual_actor(G.grabbed)]'s [affected] with its mandibles!"))
 		msg_admin_attack("[key_name_admin(src)] mandible'd [key_name_admin(H)] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[src.x];Y=[src.y];Z=[src.z]'>JMP</a>)",ckey=key_name(src),ckey_target=key_name(H))
 	else
 		var/mob/living/M = G.grabbed
 		if(!istype(M))
 			return
 		M.apply_damage(25, DAMAGE_BRUTE, damage_flags = DAMAGE_FLAG_SHARP|DAMAGE_FLAG_EDGE)
-		visible_message(SPAN_WARNING("<b>[src]</b> rips viciously at \the [G.grabbed]'s flesh with its mandibles!"))
+		visible_message(SPAN_WARNING("<b>[visual_actor(src)]</b> rips viciously at \the [visual_actor(G.grabbed)]'s flesh with its mandibles!"))
 		msg_admin_attack("[key_name_admin(src)] mandible'd [key_name_admin(M)] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[src.x];Y=[src.y];Z=[src.z]'>JMP</a>)",ckey=key_name(src),ckey_target=key_name(M))
 	playsound(get_turf(src), 'sound/weapons/slash.ogg', 50, TRUE)
 	last_special = world.time + 100
@@ -493,18 +493,18 @@
 			to_chat(src, SPAN_WARNING("\The [H] does not have a head!"))
 			return
 
-		visible_message(SPAN_DANGER("\The [src] pulls \the [H] close, sticking \the [H]'s head into its maw!"))
+		visible_message(SPAN_DANGER("\The [visual_actor(src)] pulls \the [visual_actor(H)] close, sticking \the [visual_actor(H)]'s head into its maw!"))
 		sleep(10)
 		if(!src.Adjacent(H))
 			return
-		visible_message(SPAN_DANGER("\The [src] closes their jaws around \the [H]'s head!"))
+		visible_message(SPAN_DANGER("\The [visual_actor(src)] closes their jaws around \the [visual_actor(H)]'s head!"))
 		playsound(H.loc, 'sound/effects/blobattack.ogg', 50, 1)
 		affecting.droplimb(0, DROPLIMB_BLUNT)
 
 	else
 		var/mob/living/M = G.grabbed
 		if(istype(M))
-			visible_message(SPAN_DANGER("\The [src] rips viciously at \the [M]'s body with its claws!"))
+			visible_message(SPAN_DANGER("\The [visual_actor(src)] rips viciously at \the [visual_actor(M)]'s body with its claws!"))
 			playsound(M.loc, 'sound/effects/blobattack.ogg', 50, 1)
 			M.gib()
 
@@ -520,7 +520,7 @@
 		return
 
 	src.visible_message(
-	SPAN_DANGER("\The [src] begins to beep ominously!"),
+	SPAN_DANGER("\The [visual_actor(src)] begins to beep ominously!"),
 	SPAN_DANGER("WARNING: SELF-DESTRUCT ENGAGED. Unit termination finalized in three seconds!")
 	)
 	sleep(10)
@@ -592,7 +592,7 @@
 
 	last_special = world.time + 30
 
-	visible_message(SPAN_WARNING("<b>[src]</b> launches a spine-quill at [target]!"))
+	visible_message(SPAN_WARNING("<b>[visual_actor(src)]</b> launches a spine-quill at [visual_actor(target)]!"))
 
 	src.apply_damage(10,DAMAGE_BRUTE)
 	playsound(src.loc, 'sound/weapons/bladeslice.ogg', 50, 1)
@@ -607,7 +607,7 @@
 
 	if(tgui_alert(usr, "This ability kills you, are you sure you want to do this?", "Dissolve Self", list("Yes", "No")) == "No")
 		return
-	visible_message(SPAN_DANGER("[src] dissolves!"), SPAN_WARNING("You dissolve yourself, rejoining your brethren in bluespace."))
+	visible_message(SPAN_DANGER("[visual_actor(src)] dissolves!"), SPAN_WARNING("You dissolve yourself, rejoining your brethren in bluespace."))
 	death()
 
 /mob/living/carbon/human/proc/shatter_light()
@@ -621,7 +621,7 @@
 
 	last_special = world.time + 50
 
-	visible_message(SPAN_DANGER("\The [src] shrieks!"))
+	visible_message(SPAN_DANGER("\The [visual_actor(src)] shrieks!"))
 	playsound(src.loc, 'sound/species/revenant/grue_screech.ogg', 100, 1)
 	for (var/mob/living/carbon/human/T in hearers(4, src) - src)
 		if(T.get_hearing_protection() >= EAR_PROTECTION_MAJOR)
@@ -693,7 +693,7 @@
 
 	last_special = world.time + 200
 
-	visible_message(SPAN_DANGER("\The [src] vanishes into the shadows!"))
+	visible_message(SPAN_DANGER("\The [visual_actor(src)] vanishes into the shadows!"))
 
 	anim(get_turf(loc), loc,'icons/mob/mob.dmi',,"shadow", null ,loc.dir)
 
@@ -717,11 +717,11 @@
 
 	last_special = world.time + 100
 
-	src.visible_message(SPAN_WARNING("\The [src] takes a step backwards and rears up."),
+	src.visible_message(SPAN_WARNING("\The [visual_actor(src)] takes a step backwards and rears up."),
 			SPAN_NOTICE("You take a step backwards and then..."))
 	if(do_after(src,5))
 		playsound(loc, 'sound/species/revenant/grue_screech.ogg', 100, 1)
-		src.visible_message(SPAN_DANGER("\The [src] charges!"))
+		src.visible_message(SPAN_DANGER("\The [visual_actor(src)] charges!"))
 		trampling()
 
 
@@ -767,7 +767,7 @@
 		step(src, dir)
 		playsound(src,'sound/mecha/mechstep.ogg',25,1)
 		if (brokesomething)
-			src.visible_message(SPAN_DANGER("[src.name] breaks through!"))
+			src.visible_message(SPAN_DANGER("[visual_actor(src, src.name)] breaks through!"))
 		addtimer(CALLBACK(src, PROC_REF(trampling)), 1, TIMER_STOPPABLE|TIMER_DELETE_ME)
 
 	else
@@ -790,7 +790,7 @@
 
 	sleep(1)
 	if (A && !(A.gc_destroyed) && A.type == oldtype)
-		src.visible_message(SPAN_DANGER("[src.name] plows into \the [aname]!"))
+		src.visible_message(SPAN_DANGER("[visual_actor(src, src.name)] plows into \the [aname]!"))
 		return 0
 
 	return 1
@@ -810,7 +810,7 @@
 
 	last_special = world.time + 100
 
-	visible_message(SPAN_DANGER("[src.name] lets out an ear piercing shriek!"),
+	visible_message(SPAN_DANGER("[visual_actor(src, src.name)] lets out an ear piercing shriek!"),
 			SPAN_DANGER("You let out an ear-shattering shriek!"),
 			SPAN_DANGER("You hear a painfully loud shriek!"))
 
@@ -862,7 +862,7 @@
 
 	last_special = world.time + 100
 	playsound(loc, 'sound/species/revenant/grue_screech.ogg', 100, 1)
-	visible_message(SPAN_DANGER("\The [src] unleashes a torrent of raging flame!"),
+	visible_message(SPAN_DANGER("\The [visual_actor(src)] unleashes a torrent of raging flame!"),
 			SPAN_DANGER("You unleash a gust of fire!"),
 			SPAN_DANGER("You hear the roar of an inferno!"))
 
@@ -902,7 +902,7 @@
 		to_chat(src,SPAN_WARNING("You cannot do that in your current state!"))
 		return
 
-	visible_message(SPAN_DANGER("\The [src] crackles with energy!"))
+	visible_message(SPAN_DANGER("\The [visual_actor(src)] crackles with energy!"))
 
 	playsound(src, 'sound/magic/LightningShock.ogg', 75, 1)
 
@@ -1022,8 +1022,8 @@
 
 	if(detachment_delay)
 		user.visible_message(
-			SPAN_NOTICE("\The [user] starts disconnecting [src == user ? user.get_pronoun("his") : "[src]'s"] [limb]."),
-			SPAN_NOTICE("You start disconnecting [src == user ? "your" : "[src]'s"] [limb].")
+			SPAN_NOTICE("\The [visual_actor(user)] starts disconnecting [src == user ? user.get_pronoun("his") : "[visual_actor(src)]'s"] [limb]."),
+			SPAN_NOTICE("You start disconnecting [src == user ? "your" : "[visual_actor(src)]'s"] [limb].")
 		)
 		if(!do_after(user, detachment_delay, src))
 			return FALSE
@@ -1057,8 +1057,8 @@
 	user.put_in_hands(limb)
 
 	user.visible_message(
-		SPAN_NOTICE("\The [user] detaches [src == user ? user.get_pronoun("his") : "[src]'s"] [limb]!"),
-		SPAN_NOTICE("You detach [src == user ? "your" : "[src]'s"] [limb]!")
+		SPAN_NOTICE("\The [visual_actor(user)] detaches [src == user ? user.get_pronoun("his") : "[visual_actor(src)]'s"] [limb]!"),
+		SPAN_NOTICE("You detach [src == user ? "your" : "[visual_actor(src)]'s"] [limb]!")
 	)
 	return TRUE
 
@@ -1094,7 +1094,7 @@
 
 	if(attachment_delay)
 		visible_message(
-			SPAN_NOTICE("\The [src] starts connecting [get_pronoun("his")] [limb]."),
+			SPAN_NOTICE("\The [visual_actor(src)] starts connecting [get_pronoun("his")] [limb]."),
 			SPAN_NOTICE("You start connecting your [limb].")
 		)
 		if(!do_after(src, attachment_delay, src))
@@ -1116,7 +1116,7 @@
 	UpdateDamageIcon()
 
 	visible_message(
-		SPAN_NOTICE("\The [src] attaches [get_pronoun("his")] [limb] to its socket!"),
+		SPAN_NOTICE("\The [visual_actor(src)] attaches [get_pronoun("his")] [limb] to its socket!"),
 		SPAN_NOTICE("You attach your [limb] to its socket!")
 	)
 	return TRUE
@@ -1162,7 +1162,7 @@
 		updatehealth()
 		UpdateDamageIcon()
 
-		visible_message(SPAN_NOTICE("\The [src] attaches \the [O] to [get_pronoun("his")] body!"),
+		visible_message(SPAN_NOTICE("\The [visual_actor(src)] attaches \the [O] to [get_pronoun("his")] body!"),
 				SPAN_NOTICE("You attach \the [O] to your body!"))
 
 /mob/living/carbon/human/proc/check_tag()
@@ -1368,12 +1368,12 @@
 
 /mob/living/carbon/human/proc/start_listening()
 	if (!is_listening())
-		visible_message("<b>[src]</b> begins to listen intently.")
+		visible_message("<b>[visual_actor(src)]</b> begins to listen intently.")
 		GLOB.intent_listener |= src
 
 /mob/living/carbon/human/proc/stop_listening()
 	if (is_listening())
-		visible_message("<b>[src]</b> stops listening intently.")
+		visible_message("<b>[visual_actor(src)]</b> stops listening intently.")
 		GLOB.intent_listener -= src
 
 /mob/living/carbon/human/proc/open_tail_storage()
@@ -2238,11 +2238,11 @@
 			to_chat(src, SPAN_WARNING("\The [H] is already infected!"))
 			return
 
-		src.visible_message(SPAN_DANGER("[src] leans towards [H], exhaling a cloud of black spores into their face."), \
-		SPAN_GOOD("You lean towards [H], placing your face close to theirs, and exhale. They will become Us, soon."))
+		src.visible_message(SPAN_DANGER("[visual_actor(src)] leans towards [visual_actor(H)], exhaling a cloud of black spores into their face."), \
+		SPAN_GOOD("You lean towards [visual_actor(H)], placing your face close to theirs, and exhale. They will become Us, soon."))
 		if(!do_after(src, 2 SECONDS))
-			src.visible_message(SPAN_DANGER("[src] is interrupted before their target can breathe in the spores!"), \
-			SPAN_WARNING("You are interrupted, unable to deliver [H] to Our embrace!"))
+			src.visible_message(SPAN_DANGER("[visual_actor(src)] is interrupted before their target can breathe in the spores!"), \
+			SPAN_WARNING("You are interrupted, unable to deliver [visual_actor(H)] to Our embrace!"))
 		var/obj/item/organ/external/affected = H.get_organ(BP_HEAD)
 		var/obj/item/organ/internal/parasite/blackkois/infest = new()
 		infest.replaced(H, affected)

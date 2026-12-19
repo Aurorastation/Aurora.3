@@ -71,7 +71,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 /obj/item/trash/match/attack_self(mob/user)
 	var/turf/location = get_turf(src)
 	new /obj/effect/decal/cleanable/ash(location)
-	user.visible_message("<b>[user]</b> crushes \the [src] into a fine ash.", vision_distance = 3)
+	user.visible_message("<b>[visual_actor(user)]</b> crushes \the [src] into a fine ash.", vision_distance = 3)
 	qdel(src)
 
 /obj/item/flame/match/process()
@@ -89,7 +89,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 /obj/item/flame/match/attack_self(mob/user as mob)
 	if(lit)
-		user.visible_message("<b>[user]</b> waves out \the [src], extinguishing it.", vision_distance = 3)
+		user.visible_message("<b>[visual_actor(user)]</b> waves out \the [src], extinguishing it.", vision_distance = 3)
 		die(TRUE)
 	return ..()
 
@@ -97,7 +97,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	..()
 	if(attacking_item.isFlameSource() && !src.lit)
 		playsound(src, 'sound/items/cigs_lighters/cig_light.ogg', 75, 1, -1)
-		user.visible_message("In a feat of redundancy, <b>[user]</b> lights \the [src] using \the [attacking_item].", vision_distance = 3)
+		user.visible_message("In a feat of redundancy, <b>[visual_actor(user)]</b> lights \the [src] using \the [attacking_item].", vision_distance = 3)
 		light()
 
 /obj/item/flame/match/dropped(mob/user)
@@ -209,7 +209,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 	if(location)
 		location.hotspot_expose(700, 5)
 
-/obj/item/clothing/mask/smokable/proc/light(var/flavor_text = "[usr] lights the [name].")
+/obj/item/clothing/mask/smokable/proc/light(var/flavor_text = "[visual_actor(usr)] lights the [name].")
 	if(!src.lit)
 		src.lit = TRUE
 		playsound(src, 'sound/items/cigs_lighters/cig_light.ogg', 75, 1, -1)
@@ -297,7 +297,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 			text = ignitermes
 		else
 			text = genericmes
-		text = replacetext(text, "USER", "\the [user]")
+		text = replacetext(text, "USER", "\the [visual_actor(user)]")
 		text = replacetext(text, "NAME", "\the [name]")
 		text = replacetext(text, "FLAME", "\the [attacking_item.name]")
 		light(text)
@@ -336,7 +336,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 	if(istype(attacking_item, /obj/item/melee/energy/sword))
 		var/obj/item/melee/energy/sword/S = attacking_item
 		if(S.active)
-			light(SPAN_WARNING("[user] swings their [attacking_item], barely missing themselves. They light their [name] in the process."))
+			light(SPAN_WARNING("[visual_actor(user)] swings their [attacking_item], barely missing themselves. They light their [name] in the process."))
 		return TRUE
 
 /obj/item/clothing/mask/smokable/cigarette/catch_fire()
@@ -357,7 +357,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 			return 1
 		if(last_drag <= world.time - 30) //Spam limiter. Only for messages/sound.
 			last_drag = world.time
-			H.visible_message(SPAN_NOTICE("[H.name] takes a drag of their [name]."))
+			H.visible_message(SPAN_NOTICE("[visual_actor(H, H.name)] takes a drag of their [name]."))
 			playsound(H, 'sound/items/cigs_lighters/inhale.ogg', 50, 0, -1)
 			reagents.trans_to_mob(H, (rand(5,10)/10), CHEM_BREATHE) //Smokes it faster. Slightly random amount.
 			return 1
@@ -380,11 +380,11 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 
 /obj/item/clothing/mask/smokable/cigarette/attack_self(mob/user as mob)
 	if(lit)
-		user.visible_message(SPAN_NOTICE("<b>[user]</b> calmly drops and treads on the lit [src], putting it out instantly."), SPAN_NOTICE("You calmly drop and tread on the lit [src], putting it out instantly."))
+		user.visible_message(SPAN_NOTICE("<b>[visual_actor(user)]</b> calmly drops and treads on the lit [src], putting it out instantly."), SPAN_NOTICE("You calmly drop and tread on the lit [src], putting it out instantly."))
 		playsound(src.loc, 'sound/items/cigs_lighters/cig_snuff.ogg', 50, 1)
 		die(TRUE, TRUE)
 	else // Cigarette packing. For compulsive smokers.
-		user.visible_message(SPAN_NOTICE("<b>[user]</b> taps \the [src] against their palm."), SPAN_NOTICE("You tap \the [src] against your palm."))
+		user.visible_message(SPAN_NOTICE("<b>[visual_actor(user)]</b> taps \the [src] against their palm."), SPAN_NOTICE("You tap \the [src] against your palm."))
 	return ..()
 
 
@@ -614,7 +614,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 	name = "empty [initial(name)]"
 	burn_rate = 0
 
-/obj/item/clothing/mask/smokable/pipe/light(var/flavor_text = "[usr] lights the [name].")
+/obj/item/clothing/mask/smokable/pipe/light(var/flavor_text = "[visual_actor(usr)] lights the [name].")
 	if(!src.lit && burn_rate)
 		src.lit = TRUE
 		damtype = "fire"
@@ -630,7 +630,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 
 /obj/item/clothing/mask/smokable/pipe/attack_self(mob/user as mob)
 	if(lit == TRUE)
-		user.visible_message(SPAN_NOTICE("[user] puts out [src]."), SPAN_NOTICE("You put out [src]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] puts out [src]."), SPAN_NOTICE("You put out [src]."))
 		playsound(src.loc, 'sound/items/cigs_lighters/cig_snuff.ogg', 50, 1)
 		lit = 0
 		icon_state = icon_off
@@ -638,7 +638,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 		STOP_PROCESSING(SSprocessing, src)
 	else if (burn_rate)
 		var/turf/location = get_turf(user)
-		user.visible_message(SPAN_NOTICE("[user] empties out [src]."), SPAN_NOTICE("You empty out [src]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] empties out [src]."), SPAN_NOTICE("You empty out [src]."))
 		new /obj/effect/decal/cleanable/ash(location)
 		burn_rate = 0
 		reagents.clear_reagents()
@@ -668,15 +668,15 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 	else if(istype(attacking_item, /obj/item/flame/lighter))
 		var/obj/item/flame/lighter/L = attacking_item
 		if(L.lit)
-			light(SPAN_NOTICE("[user] manages to light their [name] with [attacking_item]."))
+			light(SPAN_NOTICE("[visual_actor(user)] manages to light their [name] with [attacking_item]."))
 
 	else if(istype(attacking_item, /obj/item/flame/match))
 		var/obj/item/flame/match/M = attacking_item
 		if(M.lit)
-			light(SPAN_NOTICE("[user] lights their [name] with their [attacking_item]."))
+			light(SPAN_NOTICE("[visual_actor(user)] lights their [name] with their [attacking_item]."))
 
 	else if(istype(attacking_item, /obj/item/assembly/igniter))
-		light(SPAN_NOTICE("[user] fiddles with [attacking_item], and manages to light their [name] with the power of science."))
+		light(SPAN_NOTICE("[visual_actor(user)] fiddles with [attacking_item], and manages to light their [name] with the power of science."))
 
 	user.update_inv_wear_mask(0)
 	user.update_inv_hands()
@@ -943,20 +943,20 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 			if(istype(src, /obj/item/flame/lighter/zippo))
 				if(last_open <= world.time - 20) //Spam limiter.
 					last_open = world.time
-					user.visible_message(SPAN_NOTICE("Without even breaking stride, <b>[user]</b> flips open and lights \the [src] in one smooth movement."), vision_distance = 3)
+					user.visible_message(SPAN_NOTICE("Without even breaking stride, <b>[visual_actor(user)]</b> flips open and lights \the [src] in one smooth movement."), vision_distance = 3)
 			else // cheap lighter.
 				if(prob(95))
 					if(last_open <= world.time - 20) //Spam limiter.
 						last_open = world.time
-						user.visible_message(SPAN_NOTICE("After a few attempts, <b>[user]</b> manages to light \the [src]."), vision_distance = 3)
+						user.visible_message(SPAN_NOTICE("After a few attempts, <b>[visual_actor(user)]</b> manages to light \the [src]."), vision_distance = 3)
 				else
 					to_chat(user, SPAN_DANGER("You burn yourself while lighting the lighter.")) // shouldn't be a problem - you got hurt, after all.
 					if(user.IgniteMob())
-						user.visible_message(SPAN_DANGER("<b>[user]</b> accidentally sets themselves on fire!"))
+						user.visible_message(SPAN_DANGER("<b>[visual_actor(user)]</b> accidentally sets themselves on fire!"))
 					user.apply_damage(2, DAMAGE_BURN, user.get_bp_holding(src))
 					if(last_open <= world.time - 20) //Spam limiter.
 						last_open = world.time
-						user.visible_message(SPAN_DANGER("After a few attempts, <b>[user]</b> manages to light \the [src], they however burn their finger in the process."), vision_distance = 3)
+						user.visible_message(SPAN_DANGER("After a few attempts, <b>[visual_actor(user)]</b> manages to light \the [src], they however burn their finger in the process."), vision_distance = 3)
 		else
 			lit = FALSE
 			update_icon()
@@ -964,9 +964,9 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 			if(last_close <= world.time - 20) //Spam limiter.
 				last_close = world.time
 				if(istype(src, /obj/item/flame/lighter/zippo))
-					user.visible_message(SPAN_NOTICE("You hear a quiet click, as <b>[user]</b> shuts off \the [src] without even looking at what they're doing."), vision_distance = 3)
+					user.visible_message(SPAN_NOTICE("You hear a quiet click, as <b>[visual_actor(user)]</b> shuts off \the [src] without even looking at what they're doing."), vision_distance = 3)
 				else
-					user.visible_message(SPAN_NOTICE("<b>[user]</b> quietly shuts off \the [src]."), vision_distance = 3)
+					user.visible_message(SPAN_NOTICE("<b>[visual_actor(user)]</b> quietly shuts off \the [src]."), vision_distance = 3)
 
 			set_light_on(FALSE)
 			STOP_PROCESSING(SSprocessing, src)
@@ -992,7 +992,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 		return
 
 	if(lit && M.IgniteMob())
-		M.visible_message(SPAN_DANGER("\The [user] ignites \the [M] with \the [src]!"))
+		M.visible_message(SPAN_DANGER("\The [visual_actor(user)] ignites \the [visual_actor(M)] with \the [src]!"))
 
 	if(istype(M.wear_mask, /obj/item/clothing/mask/smokable/cigarette) && user.zone_sel.selecting == BP_MOUTH && lit)
 		var/obj/item/clothing/mask/smokable/cigarette/cig = M.wear_mask
@@ -1000,19 +1000,19 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 			cig.attackby(src, user)
 		else
 			var/response = ""
-			user.visible_message(SPAN_NOTICE("\The <b>[user]</b> holds up \the [src] to \the [M]'s mouth."), SPAN_NOTICE("You hold up \the [src] to \the [M]'s mouth, waiting for them to accept."))
+			user.visible_message(SPAN_NOTICE("\The <b>[visual_actor(user)]</b> holds up \the [src] to \the [visual_actor(M)]'s mouth."), SPAN_NOTICE("You hold up \the [src] to \the [visual_actor(M)]'s mouth, waiting for them to accept."))
 			response = tgui_alert(M, "\The [user.get_name_for(M)] offers to light your [cig.name]. Do you accept?", "Lighter offer", list("Accept", "Decline"))
 			if(response != "Accept")
-				M.visible_message(SPAN_NOTICE("<b>[M]</b> pushes [user]'s [src] away."))
+				M.visible_message(SPAN_NOTICE("<b>[visual_actor(M)]</b> pushes [visual_actor(user)]'s [src] away."))
 				return
 			if(!M.Adjacent(user))
 				to_chat(user, SPAN_WARNING("You need to stay in reaching distance to do that."))
 				to_chat(M, SPAN_WARNING("\The [user.get_name_for(M)] moved too far away."))
 				return
 			if(istype(src, /obj/item/flame/lighter/zippo))
-				cig.light(SPAN_NOTICE("In one smooth motion, \the <b>[user]</b> whips \the [name] out and lights \the [M]'s [cig.name]."))
+				cig.light(SPAN_NOTICE("In one smooth motion, \the <b>[visual_actor(user)]</b> whips \the [name] out and lights \the [visual_actor(M)]'s [cig.name]."))
 			else
-				cig.light(SPAN_NOTICE("\The <b>[user]</b> holds \the [name] out for [M], and lights the [cig.name]."))
+				cig.light(SPAN_NOTICE("\The <b>[visual_actor(user)]</b> holds \the [name] out for [visual_actor(M)], and lights the [cig.name]."))
 	else
 		..()
 
@@ -1020,7 +1020,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 	. = ..()
 	var/mob/living/carbon/M = hit_atom
 	if(istype(M) && lit && M.IgniteMob())
-		M.visible_message(SPAN_DANGER("\The [M] is ignited by \the [src]!"))
+		M.visible_message(SPAN_DANGER("\The [visual_actor(M)] is ignited by \the [src]!"))
 
 /obj/item/flame/lighter/process()
 	var/turf/location = get_turf(src)
@@ -1030,7 +1030,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 	if(lit && prob(10) && isliving(src.loc))
 		var/mob/living/M = src.loc
 		if(M.IgniteMob())
-			M.visible_message(SPAN_DANGER("\The [M] is ignited by \the [src]!"))
+			M.visible_message(SPAN_DANGER("\The [visual_actor(M)] is ignited by \the [src]!"))
 
 	if (istype(loc, /obj/item/storage))//A lighter shouldn't stay lit inside a closed container
 		lit = 0
@@ -1149,7 +1149,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 			to_chat(user, SPAN_WARNING("\The [src] is lit already!"))
 			return
 		if(user.unEquip(attacking_item))
-			user.visible_message(SPAN_NOTICE("[user] sticks a cigarette filter into \the [src]."), SPAN_NOTICE("You stick a cigarette filter into \the [src]."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] sticks a cigarette filter into \the [src]."), SPAN_NOTICE("You stick a cigarette filter into \the [src]."))
 			playsound(src, 'sound/items/drop/gloves.ogg', 25, 1)
 			filter = TRUE
 			name = "filtered [name]"

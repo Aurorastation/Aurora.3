@@ -37,7 +37,7 @@
 	attack_damage = clamp(attack_damage, 1, 5)
 
 	if(target == user)
-		user.visible_message(SPAN_DANGER("[user] [pick(attack_verb)] [user.get_pronoun("himself")] in the [affecting.name]!"))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] [pick(attack_verb)] [user.get_pronoun("himself")] in the [affecting.name]!"))
 		return 0
 
 	switch(zone)
@@ -45,20 +45,20 @@
 			// ----- HEAD ----- //
 			switch(attack_damage)
 				if(1 to 2)
-					user.visible_message(SPAN_DANGER("[user] scratched [target] across [target.get_pronoun("his")] cheek!"))
+					user.visible_message(SPAN_DANGER("[visual_actor(user)] scratched [visual_actor(target)] across [target.get_pronoun("his")] cheek!"))
 				if(3 to 4)
-					user.visible_message(SPAN_DANGER("[user] [pick(attack_verb)] [target]'s [pick(BP_HEAD, "neck")]!")) //'with spread claws' sounds a little bit odd, just enough that conciseness is better here I think
+					user.visible_message(SPAN_DANGER("[visual_actor(user)] [pick(attack_verb)] [visual_actor(target)]'s [pick(BP_HEAD, "neck")]!")) //'with spread claws' sounds a little bit odd, just enough that conciseness is better here I think
 				if(5)
 					user.visible_message(pick(
-						SPAN_DANGER("[user] rakes [user.get_pronoun("his")] [pick(attack_noun)] across [target]'s face!"),
-						SPAN_DANGER("[user] tears [user.get_pronoun("his")] [pick(attack_noun)] into [target]'s face!"),
+						SPAN_DANGER("[visual_actor(user)] rakes [user.get_pronoun("his")] [pick(attack_noun)] across [visual_actor(target)]'s face!"),
+						SPAN_DANGER("[visual_actor(user)] tears [user.get_pronoun("his")] [pick(attack_noun)] into [visual_actor(target)]'s face!"),
 						))
 		else
 			// ----- BODY ----- //
 			switch(attack_damage)
-				if(1 to 2)	user.visible_message(SPAN_DANGER("[user] scratched [target]'s [affecting.name]!"))
-				if(3 to 4)	user.visible_message(SPAN_DANGER("[user] [pick(attack_verb)] [pick("", "", "the side of")] [target]'s [affecting.name]!"))
-				if(5)		user.visible_message(SPAN_DANGER("[user] tears [user.get_pronoun("his")] [pick(attack_noun)] [pick("deep into", "into", "across")] [target]'s [affecting.name]!"))
+				if(1 to 2)	user.visible_message(SPAN_DANGER("[visual_actor(user)] scratched [visual_actor(target)]'s [affecting.name]!"))
+				if(3 to 4)	user.visible_message(SPAN_DANGER("[visual_actor(user)] [pick(attack_verb)] [pick("", "", "the side of")] [visual_actor(target)]'s [affecting.name]!"))
+				if(5)		user.visible_message(SPAN_DANGER("[visual_actor(user)] tears [user.get_pronoun("his")] [pick(attack_noun)] [pick("deep into", "into", "across")] [visual_actor(target)]'s [affecting.name]!"))
 
 /datum/unarmed_attack/claws/unathi
 	sparring_variant_type = /datum/unarmed_attack/pain_strike/heavy // unathi have heavier pain hits in this mode
@@ -116,7 +116,7 @@
 
 /datum/unarmed_attack/stomp/weak/show_attack(var/mob/living/carbon/human/user, var/mob/living/carbon/human/target, var/zone, var/attack_damage)
 	var/obj/item/organ/external/affecting = target.get_organ(zone)
-	user.visible_message(SPAN_WARNING("[user] jumped up and down on \the [target]'s [affecting.name]!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)] jumped up and down on \the [visual_actor(target)]'s [affecting.name]!"))
 	playsound(user.loc, attack_sound, 25, 1, -1)
 
 /datum/unarmed_attack/punch/ipc
@@ -160,7 +160,7 @@
 	..()
 	if(prob(25) && target.mob_size <= 30)
 		playsound(user, 'sound/weapons/push_connect.ogg', 50, 1, -1)
-		user.visible_message(SPAN_DANGER("[user] shoves hard, sending [target] flying!"))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] shoves hard, sending [visual_actor(target)] flying!"))
 		var/T = get_turf(user)
 		spark(T, 3, GLOB.alldirs)
 		step_away(target,user,15)
@@ -288,7 +288,7 @@
 	if(target.species.mob_size < user.species.mob_size)
 		if(prob(25))
 			playsound(user, 'sound/weapons/push_connect.ogg', 50, 1, -1)
-			user.visible_message(SPAN_DANGER("[user] sends \the [target] flying with the impact!"))
+			user.visible_message(SPAN_DANGER("[visual_actor(user)] sends \the [visual_actor(target)] flying with the impact!"))
 			var/turf/target_turf = get_ranged_target_turf(target, user.dir, 4)
 			target.throw_at(target_turf, 4, 1, user)
 			target.apply_effect(4, WEAKEN, armor)
@@ -311,7 +311,7 @@
 
 /datum/unarmed_attack/tesla_body/apply_effects(var/mob/living/carbon/human/user,var/mob/living/carbon/human/target,var/armor,var/attack_damage,var/zone)
 	..()
-	user.visible_message(SPAN_DANGER("\The [user] crackles with energy!"))
+	user.visible_message(SPAN_DANGER("\The [visual_actor(user)] crackles with energy!"))
 	if(iscarbon(target))
 		var/mob/living/carbon/L = target
 		L.electrocute_act(20,user, 1, user.zone_sel.selecting)

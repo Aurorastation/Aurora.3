@@ -370,11 +370,11 @@
 			if(meat.name == "meat")
 				meat.name = "[src.name] [meat.name]"
 		if(issmall(src))
-			user.visible_message(SPAN_WARNING("[user] chops up \the [src]!"))
+			user.visible_message(SPAN_WARNING("[visual_actor(user)] chops up \the [visual_actor(src)]!"))
 			new/obj/effect/decal/cleanable/blood/splatter(get_turf(src))
 			qdel(src)
 		else
-			user.visible_message(SPAN_WARNING("[user] butchers \the [src] messily!"))
+			user.visible_message(SPAN_WARNING("[visual_actor(user)] butchers \the [visual_actor(src)] messily!"))
 			gib()
 
 

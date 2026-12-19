@@ -203,12 +203,12 @@
 		return FALSE
 
 	if(zoom)
-		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses retract.", vision_distance = 3)
+		owner.visible_message("<b>[visual_actor(user)]'s</b> eyes whirrs loudly as the zoom lenses retract.", vision_distance = 3)
 	else
-		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses begin sliding into place...", vision_distance = 3)
+		owner.visible_message("<b>[visual_actor(user)]'s</b> eyes whirrs loudly as the zoom lenses begin sliding into place...", vision_distance = 3)
 		if(!do_after(user, 1.5 SECONDS, incapacitation_flags = activation_incapacitation_flags))
 			return
-		owner.visible_message("<b>[user]'s</b> eyes clicks loudly as they focus ahead.", vision_distance = 3)
+		owner.visible_message("<b>[visual_actor(user)]'s</b> eyes clicks loudly as they focus ahead.", vision_distance = 3)
 
 	zoom(owner, 6, 7, FALSE, FALSE)
 
@@ -317,7 +317,7 @@
 		owner.last_special = world.time + 100
 		var/obj/item/M = new augment_type(owner)
 		owner.put_in_active_hand(M)
-		owner.visible_message(SPAN_NOTICE("\The [M] slides out of \the [owner]'s [src]."),
+		owner.visible_message(SPAN_NOTICE("\The [M] slides out of \the [visual_actor(owner)]'s [src]."),
 								SPAN_NOTICE("You deploy \the [M]!"))
 
 /obj/item/combitool/robotic
@@ -453,7 +453,7 @@
 /obj/item/organ/external/hand/right/autakh/security/activate(atom/target)
 	var/obj/item/M = new augment_type(owner)
 	owner.put_in_active_hand(M)
-	owner.visible_message(SPAN_NOTICE("\The [M] slides out of \the [owner]'s [src]."),
+	owner.visible_message(SPAN_NOTICE("\The [M] slides out of \the [visual_actor(owner)]'s [src]."),
 							SPAN_NOTICE("You deploy \the [M]!"))
 
 /obj/item/melee/baton/autakh

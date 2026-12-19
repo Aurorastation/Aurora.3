@@ -84,7 +84,7 @@
 			attack_generic(user, 25, "slices")
 
 	if(LAZYLEN(climbers) && !(user in climbers))
-		user.visible_message(SPAN_WARNING("[user] shakes \the [src]."), \
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] shakes \the [src]."), \
 					SPAN_NOTICE("You shake \the [src]."))
 		structure_shaken()
 
@@ -201,7 +201,7 @@
 	if (!can_climb(user))
 		return FALSE
 
-	user.visible_message(SPAN_WARNING("[user] starts [atom_flags & ATOM_FLAG_CHECKS_BORDER ? "leaping over" : "climbing onto"] \the [src]!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)] starts [atom_flags & ATOM_FLAG_CHECKS_BORDER ? "leaping over" : "climbing onto"] \the [src]!"))
 	LAZYADD(climbers, user)
 
 	if(!do_after(user, user.get_conditioning_action_delay(5 SECONDS), src, DO_DEFAULT | DO_USER_UNIQUE_ACT))
@@ -218,7 +218,7 @@
 		if(user.loc == TT)
 			TT = get_turf(src)
 
-	user.visible_message(SPAN_WARNING("[user] [atom_flags & ATOM_FLAG_CHECKS_BORDER ? "leaps over" : "climbs onto"] \the [src]!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)] [atom_flags & ATOM_FLAG_CHECKS_BORDER ? "leaps over" : "climbs onto"] \the [src]!"))
 	user.forceMove(TT)
 	LAZYREMOVE(climbers, user)
 
@@ -309,13 +309,13 @@
 			victim.Weaken(5)
 
 		victim.apply_damage(8, DAMAGE_BRUTE, BP_HEAD)
-		visible_message(SPAN_DANGER("[user] slams [victim]'s face against \the [src]!"))
+		visible_message(SPAN_DANGER("[visual_actor(user)] slams [visual_actor(victim)]'s face against \the [src]!"))
 		var/shard_count = 0
 		for(var/obj/item/material/shard/S in get_turf(src))
 			if(S.sharp && prob(50))
 				shard_count++
 			if(shard_count == 1) // this is so we only message once
-				victim.visible_message(SPAN_DANGER("\The [S] slices [victim]'s face messily!"),
+				victim.visible_message(SPAN_DANGER("\The [S] slices [visual_actor(victim)]'s face messily!"),
 									SPAN_DANGER("\The [S] slices your face messily!"))
 			if(shard_count >= 3)
 				break
@@ -328,7 +328,7 @@
 		qdel(G)
 		return TRUE
 	else if(can_buckle && !buckled && istype(victim) && istype(user))
-		user.visible_message(SPAN_NOTICE("\The [user] attempts to put \the [victim] onto \the [src]!"))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] attempts to put \the [visual_actor(victim)] onto \the [src]!"))
 		if(do_after(user, 2 SECONDS, src) && !QDELETED(victim) && !QDELETED(user) && !QDELETED(G) && user_buckle(victim, user))
 			qdel(G)
 		return TRUE
@@ -340,6 +340,6 @@
 		G.grabbed.forceMove(src.loc)
 		if(victim)
 			victim.Weaken(rand(2, 5))
-		visible_message(SPAN_DANGER("\The [user] puts \the [G.grabbed] on \the [src]."))
+		visible_message(SPAN_DANGER("\The [visual_actor(user)] puts \the [visual_actor(G.grabbed)] on \the [src]."))
 		qdel(G)
 		return TRUE

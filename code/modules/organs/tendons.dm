@@ -101,10 +101,10 @@
 		parent.owner.emote("scream")
 		parent.owner.flash_strong_pain()
 		parent.owner.custom_pain(FONT_LARGE("You feel something [pick(messages)] in your [parent.name]!"), 25)
-		parent.owner.visible_message(SPAN_WARNING("You hear a loud snapping sound coming from [parent.owner]!"),
+		parent.owner.visible_message(SPAN_WARNING("You hear a loud snapping sound coming from [visual_actor(parent.owner)]!"),
 		blind_message = "You hear a sickening snap!")
 	else
-		parent.owner.visible_message(SPAN_WARNING("You hear a loud snapping sound coming from [parent.owner]!"),\
+		parent.owner.visible_message(SPAN_WARNING("You hear a loud snapping sound coming from [visual_actor(parent.owner)]!"),\
 		SPAN_DANGER("Something feels like it [pick(messages)] in your [parent.name]!"),\
 		"You hear a sickening snap!")
 

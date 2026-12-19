@@ -158,7 +158,7 @@
 		user.drop_item(src)
 		crystals += attacking_item
 		attacking_item.forceMove(null)
-		user.visible_message("[user] inserts [attacking_item] into \the [src]'s crystal slot.",
+		user.visible_message("[visual_actor(user)] inserts [attacking_item] into \the [src]'s crystal slot.",
 								SPAN_NOTICE("You insert [attacking_item] into \the [src]'s crystal slot."))
 		updateDialog()
 
@@ -168,7 +168,7 @@
 			inserted_gps = attacking_item
 			user.unEquip(attacking_item)
 			attacking_item.forceMove(src)
-			user.visible_message("[user] inserts [attacking_item] into \the [src]'s GPS device slot.",
+			user.visible_message("[visual_actor(user)] inserts [attacking_item] into \the [src]'s GPS device slot.",
 									SPAN_NOTICE("You insert [attacking_item] into \the [src]'s GPS device slot."))
 
 	else if(attacking_item.tool_behaviour == TOOL_MULTITOOL)

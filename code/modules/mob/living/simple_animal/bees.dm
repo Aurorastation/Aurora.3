@@ -216,7 +216,7 @@
 		if (!(DirBlocked(get_step(src, get_dir(src,target_turf)),get_dir(src,target_turf)))) // Check for windows and doors!
 			Move(get_step(src, get_dir(src,target_turf)))
 			if(prob(10))
-				visible_message(SPAN_NOTICE("The bees swarm after [target_mob]!"))
+				visible_message(SPAN_NOTICE("The bees swarm after [visual_actor(target_mob)]!"))
 		if(get_turf(src) == target_turf)
 			target_turf = null
 			wander = TRUE

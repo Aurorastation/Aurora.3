@@ -157,7 +157,7 @@
 	if(!is_landmark_hit)
 		if(ismob(target))
 			var/mob/M = target
-			M.visible_message(SPAN_DANGER("<font size=6>[M] evaporates as they are engulfed by the beam!</font>"))
+			M.visible_message(SPAN_DANGER("<font size=6>[visual_actor(M)] evaporates as they are engulfed by the beam!</font>"))
 			M.dust()
 			return
 		explosion(get_turf(target), 6, 6, 6, spreading = TRUE)
@@ -192,7 +192,7 @@
 	. = ..()
 	if(!use_check_and_message(user, USE_DISALLOW_SILICONS) && !stat && (cooldown + 10 SECONDS < world.time))
 		if(do_after(user, 1 SECOND))
-			visible_message(SPAN_DANGER("[user] pulls \the [src] [toggled ? "up" : "down"]!"), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_DANGER("[visual_actor(user)] pulls \the [src] [toggled ? "up" : "down"]!"), visible_message_flags = LOCAL_MESSAGE)
 			toggled = !toggled
 			switch(toggled)
 				if(FALSE)
@@ -240,13 +240,13 @@
 		return
 	open = !open
 	if(open)
-		user.visible_message(SPAN_NOTICE("[user] opens \the [src]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] opens \the [src]."))
 		if(LK)
 			icon_state = "key_case-o"
 		else
 			icon_state = "key_case-e"
 	else
-		user.visible_message(SPAN_NOTICE("[user] closes \the [src]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] closes \the [src]."))
 		icon_state = "key_case"
 
 /obj/item/leviathan_case/attack_hand(mob/user)
@@ -256,7 +256,7 @@
 	if(use_check_and_message(user, USE_FORCE_SRC_IN_USER))
 		return
 	if(LK)
-		user.visible_message(SPAN_NOTICE("[user] retrieves \the [LK]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] retrieves \the [LK]."))
 		user.put_in_hands(LK)
 		LK = null
 		icon_state = "key_case-e"
@@ -268,7 +268,7 @@
 	if(!LK && open)
 		if(istype(attacking_item, /obj/item/leviathan_key))
 			var/obj/item/leviathan_key/key = attacking_item
-			user.visible_message(SPAN_NOTICE("[user] puts \the [key] back into \the [src]."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] puts \the [key] back into \the [src]."))
 			LK = key
 			user.drop_from_inventory(key, src)
 			icon_state = "key_case-o"
@@ -332,7 +332,7 @@
 		if(use_check_and_message(user))
 			return
 		if(do_after(user, 1 SECOND))
-			visible_message(SPAN_WARNING("[user] places \the [LK] inside \the [src]'s keyhole!"), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_WARNING("[visual_actor(user)] places \the [LK] inside \the [src]'s keyhole!"), visible_message_flags = LOCAL_MESSAGE)
 			key = LK
 			user.drop_from_inventory(attacking_item, src)
 			icon_state = "safeguard_open"
@@ -344,7 +344,7 @@
 		if(use_check_and_message(user))
 			return
 		if(do_after(user, 1 SECOND))
-			visible_message(SPAN_WARNING("[user] twists \the [key]!"), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_WARNING("[visual_actor(user)] twists \the [key]!"), visible_message_flags = LOCAL_MESSAGE)
 			flick("safeguard_locking", src)
 			icon_state = "safeguard_locked"
 			locked = TRUE
@@ -408,7 +408,7 @@
 				landmark = possible_entry_points[targeted_landmark]
 			if(do_after(user, 1 SECOND) && !use_check_and_message(user))
 				playsound(src, 'sound/effects/ship_weapons/levi_button_press.ogg', 50)
-				visible_message(SPAN_DANGER("[user] presses \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
+				visible_message(SPAN_DANGER("[visual_actor(user)] presses \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 				for(var/obj/structure/machinery/ship_weapon/leviathan/LT in linked.ship_weapons)
 					if(istype(LT))
 						LT.firing_command(linked.targeting, landmark)

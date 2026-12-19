@@ -419,17 +419,17 @@
 	if(buckle_delay)
 		if(MA == user)
 			MA.visible_message(\
-				"<b>[MA.name]</b> starts buckling themselves to [src].",\
-				SPAN_NOTICE("You start buckling yourself to [src]."),\
+				"<b>[visual_actor(MA, MA.name)]</b> starts buckling themselves to [visual_actor(src)].",\
+				SPAN_NOTICE("You start buckling yourself to [visual_actor(src)]."),\
 				SPAN_NOTICE("You hear metal clanking."))
 		else if(isliving(MA))
 			MA.visible_message(\
-				SPAN_DANGER("[MA.name] is starting to be buckled to [src] by [user.name]!"),\
-				SPAN_DANGER("You are starting to be buckled to [src] by [user.name]!"),\
+				SPAN_DANGER("[visual_actor(MA, MA.name)] is starting to be buckled to [visual_actor(src)] by [visual_actor(user, user.name)]!"),\
+				SPAN_DANGER("You are starting to be buckled to [visual_actor(src)] by [visual_actor(user, user.name)]!"),\
 				SPAN_NOTICE("You hear metal clanking."))
 		else
 			MA.visible_message(\
-				SPAN_DANGER("\The [MA] is starting to be buckled to [src] by [user.name]!"),\
+				SPAN_DANGER("\The [visual_actor(MA)] is starting to be buckled to [visual_actor(src)] by [visual_actor(user, user.name)]!"),\
 				SPAN_NOTICE("You hear metal clanking."))
 
 		if(!do_after(user, buckle_delay, src))
@@ -437,17 +437,17 @@
 	if(buckle(MA, user))
 		if(MA == user)
 			MA.visible_message(\
-				"<b>[MA.name]</b> buckles themselves to [src].",\
-				SPAN_NOTICE("You buckle yourself to [src]."),\
+				"<b>[visual_actor(MA, MA.name)]</b> buckles themselves to [visual_actor(src)].",\
+				SPAN_NOTICE("You buckle yourself to [visual_actor(src)]."),\
 				SPAN_NOTICE("You hear metal clanking."))
 		else if(isliving(MA))
 			MA.visible_message(\
-				SPAN_DANGER("[MA.name] is buckled to [src] by [user.name]!"),\
-				SPAN_DANGER("You are buckled to [src] by [user.name]!"),\
+				SPAN_DANGER("[visual_actor(MA, MA.name)] is buckled to [visual_actor(src)] by [visual_actor(user, user.name)]!"),\
+				SPAN_DANGER("You are buckled to [visual_actor(src)] by [visual_actor(user, user.name)]!"),\
 				SPAN_NOTICE("You hear metal clanking."))
 		else
 			MA.visible_message(\
-				SPAN_DANGER("\The [MA] is buckled to [src] by [user.name]!"),\
+				SPAN_DANGER("\The [visual_actor(MA)] is buckled to [visual_actor(src)] by [visual_actor(user, user.name)]!"),\
 				SPAN_NOTICE("You hear metal clanking."))
 
 /atom/movable/proc/user_unbuckle(mob/user)
@@ -455,22 +455,22 @@
 	if(MA)
 		if(MA == user)
 			MA.visible_message(\
-				"<b>[MA.name]</b> unbuckles themselves.",\
-				SPAN_NOTICE("You unbuckle yourself from [src]."),\
+				"<b>[visual_actor(MA, MA.name)]</b> unbuckles themselves.",\
+				SPAN_NOTICE("You unbuckle yourself from [visual_actor(src)]."),\
 				SPAN_NOTICE("You hear metal clanking."))
 		else if(isliving(MA))
 			MA.visible_message(\
-				"<b>[user.name]</b> unbuckles [MA.name].", \
-				SPAN_NOTICE("You were unbuckled from [src] by [user.name]."),\
+				"<b>[visual_actor(user, user.name)]</b> unbuckles [visual_actor(MA, MA.name)].", \
+				SPAN_NOTICE("You were unbuckled from [visual_actor(src)] by [visual_actor(user, user.name)]."),\
 				SPAN_NOTICE("You hear metal clanking."))
 		else if(isliving(user) && isobj(MA))
 			user.visible_message(\
-				"<b>[user]</b> unbuckles \the [MA] from [src].",\
-				SPAN_NOTICE("You unbuckle \the [MA] from [src]."),\
+				"<b>[visual_actor(user)]</b> unbuckles \the [visual_actor(MA)] from [visual_actor(src)].",\
+				SPAN_NOTICE("You unbuckle \the [visual_actor(MA)] from [visual_actor(src)]."),\
 				SPAN_NOTICE("You hear metal clanking."))
 		else
 			MA.visible_message(\
-				"<b>[MA.name]</b> unbuckles themselves.",\
+				"<b>[visual_actor(MA, MA.name)]</b> unbuckles themselves.",\
 				SPAN_NOTICE("You hear metal clanking."))
 		add_fingerprint(user)
 	return MA

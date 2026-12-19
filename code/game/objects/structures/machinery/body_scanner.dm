@@ -153,7 +153,7 @@
 			return ..()
 		if(!victim.bucklecheck(user))
 			return ..()
-		user.visible_message(SPAN_NOTICE("\The [user] begins putting \the [victim] into \the [src]."), SPAN_NOTICE("You start putting \the [victim] into \the [src]."), vision_distance = 3)
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins putting \the [visual_actor(victim)] into \the [src]."), SPAN_NOTICE("You start putting \the [visual_actor(victim)] into \the [src]."), vision_distance = 3)
 		if (do_mob(user, victim, 3 SECONDS, needhand = FALSE))
 			if (victim.client)
 				victim.client.perspective = EYE_PERSPECTIVE
@@ -184,9 +184,9 @@
 		return
 
 	if(L == user)
-		user.visible_message("\The <b>[user]</b> starts climbing into \the [src].", SPAN_NOTICE("You start climbing into \the [src]."), vision_distance = 3)
+		user.visible_message("\The <b>[visual_actor(user)]</b> starts climbing into \the [src].", SPAN_NOTICE("You start climbing into \the [src]."), vision_distance = 3)
 	else
-		user.visible_message("\The <b>[user]</b> starts putting \the [L] into \the [src].", SPAN_NOTICE("You start putting \the [L] into \the [src]."), vision_distance = 3)
+		user.visible_message("\The <b>[visual_actor(user)]</b> starts putting \the [visual_actor(L)] into \the [src].", SPAN_NOTICE("You start putting \the [visual_actor(L)] into \the [src]."), vision_distance = 3)
 
 	if (do_mob(user, L, 30, needhand = 0))
 		if (bucklestatus == 2)

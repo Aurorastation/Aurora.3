@@ -107,7 +107,7 @@
 			to_chat(user, SPAN_WARNING("\The [src] buzzes!"))
 			return
 		playsound(user, 'sound/weapons/beartrap_shut.ogg', 50, 1, -1)
-		user.visible_message(SPAN_DANGER("\The [user] slams \the [target_mob] away with \the [src]!"))
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] slams \the [visual_actor(target_mob)] away with \the [src]!"))
 		var/T = get_turf(user)
 		spark(T, 3, GLOB.alldirs)
 		step_away(target_mob,user,15)
@@ -160,7 +160,7 @@
 		if(prob(25))
 			if(target_zone in list(BP_L_HAND, BP_R_HAND, BP_L_ARM, BP_R_ARM))
 				target_mob.drop_held_items()
-			user.visible_message(SPAN_DANGER("\The [user] disarms \the [target_mob] with \the [src]!"))
+			user.visible_message(SPAN_DANGER("\The [visual_actor(user)] disarms \the [visual_actor(target_mob)] with \the [src]!"))
 		return
 
 /obj/item/melee/ceremonial_sword
@@ -223,6 +223,6 @@
 
 	// Visible messages for either result.
 	if(drop_result)
-		user.visible_message(SPAN_DANGER("\The [user] disarms \the [target_mob] with \the [src]!"), SPAN_NOTICE("You successfully disarm \the [target_mob] with \the [src]!"))
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] disarms \the [visual_actor(target_mob)] with \the [src]!"), SPAN_NOTICE("You successfully disarm \the [visual_actor(target_mob)] with \the [src]!"))
 	else
-		user.visible_message(SPAN_DANGER("\The [user] fail to disarm \the [target_mob] with \the [src]!"), SPAN_NOTICE("You fail to disarm \the [target_mob] with \the [src]!"))
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] fail to disarm \the [visual_actor(target_mob)] with \the [src]!"), SPAN_NOTICE("You fail to disarm \the [visual_actor(target_mob)] with \the [src]!"))

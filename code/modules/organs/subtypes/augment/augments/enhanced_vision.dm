@@ -19,7 +19,7 @@
 
 	zoom(owner, 6, 7, FALSE, FALSE)
 	owner.visible_message(
-		zoom ? "<b>[owner]</b>'s pupils narrow..." : "<b>[owner]</b>'s pupils return to normal.",
+		zoom ? "<b>[visual_actor(owner)]</b>'s pupils narrow..." : "<b>[visual_actor(owner)]</b>'s pupils return to normal.",
 		vision_distance = 3
 	)
 

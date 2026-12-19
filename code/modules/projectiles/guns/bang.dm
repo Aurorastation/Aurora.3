@@ -80,7 +80,7 @@ ABSTRACT_TYPE(/obj/item/gun/bang)
 /obj/item/gun/bang/attack_self(mob/user)
 	. = ..()
 	if(fired_gun)
-		user.visible_message(SPAN_NOTICE("\The [user] pushes the flag back into the barrel of \the [src.name]."),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] pushes the flag back into the barrel of \the [src.name]."),
 								SPAN_NOTICE("You push the flag back into the barrel of \the [src.name]."))
 		bang_flag.icon_state = "bang_flag_rew"
 		addtimer(CALLBACK(src, PROC_REF(remove_flag)), FRAME_ANIM_TIME)

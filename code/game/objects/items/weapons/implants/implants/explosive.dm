@@ -186,8 +186,8 @@
 		if(part.vital && !istype(part, /obj/item/organ/external/head)) //Head explodes
 			part.createwound(INJURY_TYPE_BRUISE, 70)
 			part.add_pain(50)
-			imp_in.visible_message(SPAN_WARNING("\The [imp_in]'s [part.name] bursts open with a horrible ripping noise!"),
-									SPAN_DANGER("Your [part.name] bursts open with a horrible ripping noise!"),
+			imp_in.visible_message(SPAN_WARNING("\The [imp_in]'s [visual_actor(part, part.name)] bursts open with a horrible ripping noise!"),
+									SPAN_DANGER("Your [visual_actor(part, part.name)] bursts open with a horrible ripping noise!"),
 									SPAN_WARNING("You hear a horrible ripping noise."))
 		else
 			part.droplimb(0,DROPLIMB_EDGE)

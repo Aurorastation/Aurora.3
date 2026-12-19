@@ -290,7 +290,7 @@
 			blood_max *= 0.8
 
 		if(world.time >= next_blood_squirt && istype(owner.loc, /turf) && do_spray.len)
-			owner.visible_message(SPAN_DANGER("Blood squirts from \the [owner]'s [pick(do_spray)]!"), \
+			owner.visible_message(SPAN_DANGER("Blood squirts from \the [visual_actor(owner)]'s [pick(do_spray)]!"), \
 								SPAN_DANGER("<font size=5>Blood sprays out of your [pick(do_spray)]!</font>"))
 			owner.eye_blurry = 2
 			owner.Stun(1)

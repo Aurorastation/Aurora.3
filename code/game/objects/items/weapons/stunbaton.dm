@@ -164,17 +164,17 @@
 				target_zone = get_zone_with_miss_chance(user.zone_sel.selecting, target_mob)
 
 			if(!target_zone)
-				target_mob.visible_message(SPAN_WARNING("[user] misses [target_mob] with \the [src]!"))
+				target_mob.visible_message(SPAN_WARNING("[visual_actor(user)] misses [visual_actor(target_mob)] with \the [src]!"))
 				return 0
 
 			var/mob/living/carbon/human/H = target_mob
 			var/obj/item/organ/external/affecting = H.get_organ(target_zone)
 			if (affecting)
 				if(!status)
-					target_mob.visible_message(SPAN_WARNING("[target_mob] has been prodded in the [affecting.name] with \the [src] by [user]. Luckily it was off."))
+					target_mob.visible_message(SPAN_WARNING("[visual_actor(target_mob)] has been prodded in the [affecting.name] with \the [src] by [visual_actor(user)]. Luckily it was off."))
 					return 1
 				else
-					H.visible_message(SPAN_DANGER("[target_mob] has been prodded in the [affecting.name] with \the [src] by [user]!"))
+					H.visible_message(SPAN_DANGER("[visual_actor(target_mob)] has been prodded in the [affecting.name] with \the [src] by [visual_actor(user)]!"))
 					var/intent = "(INTENT: [user? uppertext(user.a_intent) : "N/A"])"
 					admin_attack_log(user, target_mob, "was stunned by this mob with [src] [intent]", "stunned this mob with [src] [intent]", "stunned with [src]")
 					if(!sheathed)
@@ -182,10 +182,10 @@
 		if(isslime(target_mob))
 			var/mob/living/carbon/slime/S =  target_mob
 			if(!status)
-				target_mob.visible_message(SPAN_WARNING("[S] has been prodded with \the [src] by [user]. Too bad it was off."))
+				target_mob.visible_message(SPAN_WARNING("[visual_actor(S)] has been prodded with \the [src] by [visual_actor(user)]. Too bad it was off."))
 				return TRUE
 			else
-				target_mob.visible_message(SPAN_DANGER("[S] has been prodded with \the [src] by [user]!"))
+				target_mob.visible_message(SPAN_DANGER("[visual_actor(S)] has been prodded with \the [src] by [visual_actor(user)]!"))
 
 			S.discipline++
 			if(prob(1))
@@ -194,10 +194,10 @@
 
 		else
 			if(!status)
-				target_mob.visible_message(SPAN_WARNING("[target_mob] has been prodded with \the [src] by [user]. Luckily it was off."))
+				target_mob.visible_message(SPAN_WARNING("[visual_actor(target_mob)] has been prodded with \the [src] by [visual_actor(user)]. Luckily it was off."))
 				return TRUE
 			else
-				target_mob.visible_message(SPAN_DANGER("[target_mob] has been prodded with \the [src] by [user]!"))
+				target_mob.visible_message(SPAN_DANGER("[visual_actor(target_mob)] has been prodded with \the [src] by [visual_actor(user)]!"))
 
 	//stun effects
 	target_mob.stun_effect_act(stun, agony, DAMAGE_PAIN, target_zone, src)

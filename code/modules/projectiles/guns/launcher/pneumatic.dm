@@ -80,7 +80,7 @@
 	if(!tank && istype(attacking_item,/obj/item/tank))
 		user.drop_from_inventory(attacking_item, src)
 		tank = attacking_item
-		user.visible_message("[user] jams [attacking_item] into [src]'s valve and twists it closed.",
+		user.visible_message("[visual_actor(user)] jams [attacking_item] into [src]'s valve and twists it closed.",
 								"You jam [attacking_item] into [src]'s valve and twist it closed.")
 		update_icon()
 	else if(istype(attacking_item) && item_storage.can_be_inserted(attacking_item))

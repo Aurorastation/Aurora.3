@@ -27,8 +27,8 @@
 		if(G.seed && G.seed.kitchen_tag == "nfrihi")
 			if(!stat && eggsleft < 8)
 				user.visible_message(
-					SPAN_NOTICE("\The [user] feeds \the [attacking_item] to \the [name]! It whistles happily."),
-					SPAN_NOTICE("You feed \the [attacking_item] to \the [name]! It whistles happily."),
+					SPAN_NOTICE("\The [visual_actor(user)] feeds \the [attacking_item] to \the [visual_actor(src, name)]! It whistles happily."),
+					SPAN_NOTICE("You feed \the [attacking_item] to \the [visual_actor(src, name)]! It whistles happily."),
 					"You hear a cluck.")
 				user.drop_from_inventory(attacking_item,get_turf(src))
 				qdel(attacking_item)
@@ -45,7 +45,7 @@
 	if(!.)
 		return
 	if(!stat && prob(3) && eggsleft > 0 && (gender = FEMALE))
-		visible_message("[src] lays an egg.")
+		visible_message("[visual_actor(src)] lays an egg.")
 		eggsleft--
 		var/obj/item/reagent_containers/food/snacks/egg/ice_tunnelers/egg = new /obj/item/reagent_containers/food/snacks/egg/ice_tunnelers(get_turf(src))
 		egg.fertilize()
@@ -215,7 +215,7 @@
 	anchored = TRUE
 	name = "rock"
 	desc = "A rock."
-	visible_message(SPAN_NOTICE("\The [src] burrows into the ground!"))
+	visible_message(SPAN_NOTICE("\The [visual_actor(src)] burrows into the ground!"))
 
 /mob/living/simple_animal/ice_catcher/Move()
 	if(burrowed)
@@ -230,7 +230,7 @@
 	anchored = FALSE
 	name = "sfahn'zamhir"
 	desc = "An animal often mistaken for a rock due its shell. Its main body is made up of large tentacles. Also known as an \"Ice Catcher\"."
-	visible_message(SPAN_NOTICE("\The [src] emerges from the ground!"))
+	visible_message(SPAN_NOTICE("\The [visual_actor(src)] emerges from the ground!"))
 
 /mob/living/simple_animal/ice_catcher/attack_hand(mob/living/carbon/human/M as mob)
 	if(burrowed && (stat != DEAD))

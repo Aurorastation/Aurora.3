@@ -157,7 +157,7 @@ By design, d1 is the smallest direction and d2 is the highest
 			new/obj/item/stack/cable_coil(T, 1, color)
 
 		for(var/mob/O in viewers(src, null))
-			O.show_message(SPAN_WARNING("[user] cuts the cable."), 1)
+			O.show_message(SPAN_WARNING("[visual_actor(user)] cuts the cable."), 1)
 			playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
 
 		if(d1 == 11 || d2 == 11)
@@ -548,15 +548,15 @@ By design, d1 is the smallest direction and d2 is the highest
 						if(W.bandaged)
 							continue
 						if(W.current_stage <= W.max_bleeding_stage)
-							user.visible_message(SPAN_NOTICE("\The [user] starts carefully suturing the open wound on [target_mob]'s [affecting.name]..."), \
-												SPAN_NOTICE("You start carefully suturing the open wound on [target_mob]'s [affecting.name]... This will take a while."))
+							user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts carefully suturing the open wound on [visual_actor(target_mob)]'s [affecting.name]..."), \
+												SPAN_NOTICE("You start carefully suturing the open wound on [visual_actor(target_mob)]'s [affecting.name]... This will take a while."))
 							if(!do_mob(user, target_mob, 200))
-								user.visible_message(SPAN_DANGER("[user]'s hand slips and tears open the wound on [target_mob]'s [affecting.name]!"), \
+								user.visible_message(SPAN_DANGER("[visual_actor(user)]'s hand slips and tears open the wound on [visual_actor(target_mob)]'s [affecting.name]!"), \
 														SPAN_DANGER("<font size=2>The wound on your [affecting.name] is torn open!</font>"))
 								target_mob.apply_damage(rand(1,10), DAMAGE_BRUTE)
 								break
-							user.visible_message(SPAN_NOTICE("\The [user] barely manages to stitch \a [W.desc] on [target_mob]'s [affecting.name]."), \
-														SPAN_NOTICE("You barely manage to stitch \a [W.desc] on [target_mob]'s [affecting.name].") )
+							user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] barely manages to stitch \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name]."), \
+														SPAN_NOTICE("You barely manage to stitch \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name].") )
 							W.bandage()
 							use(10)
 							affecting.add_pain(25)
@@ -599,7 +599,7 @@ By design, d1 is the smallest direction and d2 is the highest
 
 /obj/item/stack/cable_coil/proc/repair_organ(var/mob/living/user, var/mob/living/carbon/human/target, var/obj/item/organ/external/affecting)
 	if(!LIMB_GET_BURN_DAMAGE(affecting))
-		user.visible_message(SPAN_NOTICE("\The [user] finishes mending the burnt wiring in [target]'s [affecting]."))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] finishes mending the burnt wiring in [visual_actor(target)]'s [affecting]."))
 		return
 
 	if(do_mob(user, target, 30))
@@ -610,7 +610,7 @@ By design, d1 is the smallest direction and d2 is the highest
 				"splices some cables"
 			)
 			affecting.heal_damage(burn = 15, robo_repair = TRUE)
-			user.visible_message(SPAN_NOTICE("\The [user] [pick(repair_messages)] in [target]'s [affecting.name] with \the [src]."))
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] [pick(repair_messages)] in [visual_actor(target)]'s [affecting.name] with \the [src]."))
 			playsound(target, 'sound/items/Wirecutter.ogg', 15)
 			repair_organ(user, target, affecting)
 		else
@@ -1009,7 +1009,7 @@ By design, d1 is the smallest direction and d2 is the highest
 	if(amount < 25)
 		to_chat(usr, SPAN_WARNING("You need at least 25 lengths to make a noose!"))
 		return
-	usr.visible_message(SPAN_WARNING("[usr] starts winding some cable together to make a noose, tying it to the ceiling!"),
+	usr.visible_message(SPAN_WARNING("[visual_actor(usr)] starts winding some cable together to make a noose, tying it to the ceiling!"),
 							SPAN_NOTICE("You start to wind some cable together to make a noose, tying it to the ceiling."))
 	if(do_after(usr, 250))
 		new /obj/structure/noose(usr.loc, color)
@@ -1045,11 +1045,11 @@ By design, d1 is the smallest direction and d2 is the highest
 
 /obj/structure/noose/attackby(obj/item/attacking_item, mob/user, params)
 	if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
-		user.visible_message("<b>[user]</b> cuts \the [src].", SPAN_NOTICE("You cut \the [src]."))
+		user.visible_message("<b>[visual_actor(user)]</b> cuts \the [src].", SPAN_NOTICE("You cut \the [src]."))
 		playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
 		if(istype(buckled, /mob/living))
 			var/mob/living/M = buckled
-			M.visible_message(SPAN_DANGER("[M] falls over and hits the ground!"),
+			M.visible_message(SPAN_DANGER("[visual_actor(M)] falls over and hits the ground!"),
 								SPAN_DANGER("You fall over and hit the ground!"))
 			M.adjustBruteLoss(10)
 		new /obj/item/stack/cable_coil(get_turf(src), 25, color)
@@ -1080,16 +1080,16 @@ By design, d1 is the smallest direction and d2 is the highest
 	if(buckled && buckled.buckled_to == src)
 		var/mob/living/M = buckled
 		if(M != user)
-			user.visible_message(SPAN_NOTICE("[user] begins to untie the noose over [M]'s neck..."),\
-									SPAN_NOTICE("You begin to untie the noose over [M]'s neck..."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] begins to untie the noose over [visual_actor(M)]'s neck..."),\
+									SPAN_NOTICE("You begin to untie the noose over [visual_actor(M)]'s neck..."))
 			if(do_mob(user, M, 100))
-				user.visible_message(SPAN_NOTICE("[user] unties the noose over [M]'s neck!"),\
-										SPAN_NOTICE("You untie the noose over [M]'s neck!"))
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] unties the noose over [visual_actor(M)]'s neck!"),\
+										SPAN_NOTICE("You untie the noose over [visual_actor(M)]'s neck!"))
 			else
 				return
 		else
 			M.visible_message(\
-				SPAN_WARNING("[M] struggles to untie the noose over their neck!"),\
+				SPAN_WARNING("[visual_actor(M)] struggles to untie the noose over their neck!"),\
 				SPAN_NOTICE("You struggle to untie the noose over your neck."))
 			if(!do_after(M, 150))
 				if(M && M.buckled_to)
@@ -1098,7 +1098,7 @@ By design, d1 is the smallest direction and d2 is the highest
 			if(!M.buckled_to)
 				return
 			M.visible_message(\
-				SPAN_WARNING("[M] unties the noose over their neck!"),\
+				SPAN_WARNING("[visual_actor(M)] unties the noose over their neck!"),\
 				SPAN_NOTICE("You untie the noose over your neck!"))
 			M.Weaken(3)
 		unbuckle()
@@ -1128,22 +1128,22 @@ By design, d1 is the smallest direction and d2 is the highest
 
 	if(M == user && buckle(M, user))
 		M.visible_message(\
-			SPAN_WARNING("[M] ties \the [src] over their neck!"),\
+			SPAN_WARNING("[visual_actor(M)] ties \the [src] over their neck!"),\
 			SPAN_WARNING("You tie \the [src] over your neck!"))
 		playsound(user.loc, 'sound/effects/noosed.ogg', 50, 1, -1)
 		SSstatistics.IncrementSimpleStat("hangings")
 		return TRUE
 
 	else
-		M.visible_message(SPAN_DANGER("[user] attempts to tie \the [src] over [M]'s neck!"),
-							SPAN_DANGER("[user] ties \the [src] over your neck!"))
+		M.visible_message(SPAN_DANGER("[visual_actor(user)] attempts to tie \the [src] over [visual_actor(M)]'s neck!"),
+							SPAN_DANGER("[visual_actor(user)] ties \the [src] over your neck!"))
 
 		to_chat(user, SPAN_NOTICE("It will take 20 seconds and you have to stand still."))
 
 		if(do_after(user, 200))
 			if(buckle(M, user))
-				M.visible_message(SPAN_DANGER("[user] ties \the [src] over [M]'s neck!"),
-									SPAN_DANGER("[user] ties \the [src] over your neck!"))
+				M.visible_message(SPAN_DANGER("[visual_actor(user)] ties \the [src] over [visual_actor(M)]'s neck!"),
+									SPAN_DANGER("[visual_actor(user)] ties \the [src] over your neck!"))
 
 				playsound(user.loc, 'sound/effects/noosed.ogg', 50, 1, -1)
 
@@ -1152,15 +1152,15 @@ By design, d1 is the smallest direction and d2 is the highest
 				return TRUE
 
 			else
-				user.visible_message(SPAN_WARNING("[user] fails to tie \the [src] over [M]'s neck!"),
-										SPAN_WARNING("You fail to tie \the [src] over [M]'s neck!"))
+				user.visible_message(SPAN_WARNING("[visual_actor(user)] fails to tie \the [src] over [visual_actor(M)]'s neck!"),
+										SPAN_WARNING("You fail to tie \the [src] over [visual_actor(M)]'s neck!"))
 
 				return FALSE
 
 		else
 
-			user.visible_message(SPAN_WARNING("[user] fails to tie \the [src] over [M]'s neck!"),
-									SPAN_WARNING("You fail to tie \the [src] over [M]'s neck!"))
+			user.visible_message(SPAN_WARNING("[visual_actor(user)] fails to tie \the [src] over [visual_actor(M)]'s neck!"),
+									SPAN_WARNING("You fail to tie \the [src] over [visual_actor(M)]'s neck!"))
 
 			return FALSE
 
@@ -1189,12 +1189,12 @@ By design, d1 is the smallest direction and d2 is the highest
 					if (H.species && (H.species.flags & NO_BREATHE))
 						return
 				if(prob(15))
-					var/flavor_text = list(SPAN_WARNING("[B]'s legs flail for anything to stand on."),\
-											SPAN_WARNING("[B]'s hands are desperately clutching the noose."),\
-											SPAN_WARNING("[B]'s limbs sway back and forth with diminishing strength."))
+					var/flavor_text = list(SPAN_WARNING("[visual_actor(B)]'s legs flail for anything to stand on."),\
+											SPAN_WARNING("[visual_actor(B)]'s hands are desperately clutching the noose."),\
+											SPAN_WARNING("[visual_actor(B)]'s limbs sway back and forth with diminishing strength."))
 					if(B.stat == DEAD)
-						flavor_text = list(SPAN_WARNING("[B]'s limbs lifelessly sway back and forth."),\
-											SPAN_WARNING("[B]'s eyes stare straight ahead."))
+						flavor_text = list(SPAN_WARNING("[visual_actor(B)]'s limbs lifelessly sway back and forth."),\
+											SPAN_WARNING("[visual_actor(B)]'s eyes stare straight ahead."))
 					B.visible_message(pick(flavor_text))
 				playsound(B.loc, 'sound/effects/noose_idle.ogg', 50, 1, -3)
 		if(4)

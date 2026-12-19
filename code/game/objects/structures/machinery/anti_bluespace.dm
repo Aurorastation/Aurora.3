@@ -66,9 +66,9 @@ GLOBAL_LIST_INIT_TYPED(bluespace_inhibitors, /obj/structure/machinery/anti_blues
 
 /obj/structure/machinery/anti_bluespace/attackby(obj/item/attacking_item, mob/user)
 	if(user.a_intent == I_HURT)
-		visible_message(SPAN_WARNING("\The [user] hits \the [src] with \the [attacking_item]!"), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_WARNING("\The [visual_actor(user)] hits \the [src] with \the [attacking_item]!"), visible_message_flags = LOCAL_MESSAGE)
 	else
-		visible_message(SPAN_NOTICE("\The [user] [pick("touches","pokes","prods")] \the [src] with \the [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_NOTICE("\The [visual_actor(user)] [pick("touches","pokes","prods")] \the [src] with \the [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
 		if(prob(66))
 			return TRUE
 
@@ -135,4 +135,4 @@ GLOBAL_LIST_INIT_TYPED(bluespace_inhibitors, /obj/structure/machinery/anti_blues
 		var/turf/target = A.random_space()
 		to_chat(AM, SPAN_WARNING("Bluespace energy teleports you somewhere else!"))
 		do_teleport(AM, target)
-		AM.visible_message("\The [AM] phases in!", visible_message_flags = (ismob(AM) ? NONE : LOCAL_MESSAGE))
+		AM.visible_message("\The [visual_actor(AM)] phases in!", visible_message_flags = (ismob(AM) ? NONE : LOCAL_MESSAGE))

@@ -32,7 +32,7 @@
 	if(!.)
 		return
 
-	user.visible_message(SPAN_NOTICE("[user] lays both palms on [target]..."), SPAN_NOTICE("You lay your palms on [target] and get to work."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] lays both palms on [visual_actor(target)]..."), SPAN_NOTICE("You lay your palms on [visual_actor(target)] and get to work."))
 	if(do_mob(user, target, 10 SECONDS))
 		target.restore_blood()
-	user.visible_message(SPAN_NOTICE("[user] removes their palms from [target]."), SPAN_NOTICE("You remove your palms from [target], having restored their blood."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] removes their palms from [visual_actor(target)]."), SPAN_NOTICE("You remove your palms from [visual_actor(target)], having restored their blood."))

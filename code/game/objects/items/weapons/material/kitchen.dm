@@ -51,10 +51,10 @@
 				return
 			to_chat(M, SPAN_NOTICE("You [is_liquid ? "drink" : "eat"] some [loaded] from \the [src]."))
 		else
-			user.visible_message(SPAN_WARNING("\The [user] begins to feed \the [M]!"), SPAN_WARNING("You begin to feed \the [M]!"))
+			user.visible_message(SPAN_WARNING("\The [visual_actor(user)] begins to feed \the [visual_actor(M)]!"), SPAN_WARNING("You begin to feed \the [visual_actor(M)]!"))
 			if(!(M.can_force_feed(user, loaded) && do_mob(user, M, 5 SECONDS)))
 				return
-			M.visible_message(SPAN_NOTICE("\The [user] feeds some [loaded] to \the [M] with \the [src]."), SPAN_NOTICE("You feed some [loaded] to \the [M] with \the [src]."))
+			M.visible_message(SPAN_NOTICE("\The [visual_actor(user)] feeds some [loaded] to \the [visual_actor(M)] with \the [src]."), SPAN_NOTICE("You feed some [loaded] to \the [visual_actor(M)] with \the [src]."))
 		reagents.trans_to_mob(M, reagents.total_volume, CHEM_INGEST)
 		SEND_SIGNAL(src, COMSIG_FOOD_EATEN, M, user)
 		qdel(GetComponent(/datum/component/food_moodlet_provider))

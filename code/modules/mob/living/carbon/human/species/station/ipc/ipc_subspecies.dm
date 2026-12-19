@@ -223,7 +223,7 @@
 	if(!organ.is_externally_accessible())
 		to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)]'s internal storage hatch is locked."))
 		return
-	H.visible_message(SPAN_WARNING("\The [user] is trying to search \the [H]'s internal storage!"))
+	H.visible_message(SPAN_WARNING("\The [visual_actor(user)] is trying to search \the [visual_actor(H)]'s internal storage!"))
 	if(!do_after(user, HUMAN_STRIP_DELAY, H, do_flags = DO_EQUIP))
 		return
 	if(!H.can_strip(user) || H.species != src || QDELETED(organ) || QDELETED(storage) || !organ.is_externally_accessible() || H.internal_organs_by_name[BP_INTERNAL_STORAGE] != organ || organ.storage != storage || storage.loc != organ)
@@ -460,7 +460,7 @@
 		return
 
 	var/obj/item/organ/external/oopsie = limb_list[chosen_limb]
-	visible_message(SPAN_DANGER("[src] ejects [get_pronoun("his")] [oopsie] with a hiss!"))
+	visible_message(SPAN_DANGER("[visual_actor(src)] ejects [get_pronoun("his")] [oopsie] with a hiss!"))
 	oopsie.droplimb(TRUE, DROPLIMB_EDGE)
 
 /mob/living/carbon/human/proc/attach_hephaestus_limb()
@@ -491,7 +491,7 @@
 		to_chat(src,SPAN_WARNING("You are missing the appropriate joint to attach that limb!"))
 		return
 
-	visible_message(SPAN_NOTICE("[src] begins attaching \the [limb] to the appropriate joint..."))
+	visible_message(SPAN_NOTICE("[visual_actor(src)] begins attaching \the [limb] to the appropriate joint..."))
 	if(!do_after(src, 10 SECONDS))
 		return
 
@@ -499,7 +499,7 @@
 	drop_from_inventory(limb)
 	limb.replaced(src)
 
-	visible_message(SPAN_NOTICE("[src] attaches \the [limb] to their body!"))
+	visible_message(SPAN_NOTICE("[visual_actor(src)] attaches \the [limb] to their body!"))
 	update_body()
 	updatehealth()
 	UpdateDamageIcon()

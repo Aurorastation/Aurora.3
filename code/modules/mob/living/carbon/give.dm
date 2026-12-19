@@ -19,10 +19,10 @@
 		return FALSE
 
 	face_atom(target, TRUE)
-	usr.visible_message(SPAN_NOTICE("\The [src] holds out \the [I] to \the [target]."), SPAN_NOTICE("You hold out \the [I] to \the [target], waiting for them to accept it."))
+	usr.visible_message(SPAN_NOTICE("\The [visual_actor(src)] holds out \the [I] to \the [visual_actor(target)]."), SPAN_NOTICE("You hold out \the [I] to \the [visual_actor(target)], waiting for them to accept it."))
 
 	if(tgui_alert(target, "[src.get_name_for(target)] wants to give you \a [I]. Will you accept it?", "Give", list("Yes","No")) == "No")
-		target.visible_message("<b>[target]</b> pushes [src]'s hand away.")
+		target.visible_message("<b>[visual_actor(target)]</b> pushes [visual_actor(src)]'s hand away.")
 		return
 
 	if(!I)
@@ -48,4 +48,4 @@
 		I.on_give(src, target)
 		if(!QDELETED(I)) // if on_give deletes the item, we don't want runtimes below
 			target.put_in_hands(I) // If this fails it will just end up on the floor, but that's fitting for things like dionaea.
-			src.visible_message("<b>[src]</b> hands \the [target] \a [I].", SPAN_NOTICE("You give \the [target] \a [I]."))
+			src.visible_message("<b>[visual_actor(src)]</b> hands \the [visual_actor(target)] \a [I].", SPAN_NOTICE("You give \the [visual_actor(target)] \a [I]."))

@@ -66,10 +66,10 @@
 	ghost.client.transfer_key_to_mob(corpse_to_raise)	//the corpse will keep its old mind! but a new player takes ownership of it (they are essentially possessed)
 									//This means, should that player leave the body, the original may re-enter
 	user.say("Pasnar val'keriam usinar. Savrae ines amutan. Yam'toth remium il'tarat!")
-	corpse_to_raise.visible_message(SPAN_WARNING("[corpse_to_raise]'s eyes glow with a faint red as [corpse_to_raise.get_pronoun("he")] stands up, slowly starting to breathe again."), \
+	corpse_to_raise.visible_message(SPAN_WARNING("[visual_actor(corpse_to_raise)]'s eyes glow with a faint red as [corpse_to_raise.get_pronoun("he")] stands up, slowly starting to breathe again."), \
 	SPAN_WARNING("Life... I'm alive again..."), \
 	SPAN_WARNING("You hear a faint, slightly familiar whisper."))
-	body_to_maim.visible_message(SPAN_DANGER("[body_to_maim] is torn apart, a black smoke swiftly dissipating from [body_to_maim.get_pronoun("his")] wounds!"), \
+	body_to_maim.visible_message(SPAN_DANGER("[visual_actor(body_to_maim)] is torn apart, a black smoke swiftly dissipating from [body_to_maim.get_pronoun("his")] wounds!"), \
 	SPAN_DANGER("You feel as your blood boils, tearing you apart."), \
 	SPAN_DANGER("You hear a thousand voices, all crying in pain."))
 

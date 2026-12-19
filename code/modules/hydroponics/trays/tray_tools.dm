@@ -115,7 +115,7 @@
 
 	form_title = "[grown_seed.seed_name] (#[grown_seed.uid])"
 	var/dat = "<h3>Plant data for [form_title]</h3>"
-	user.visible_message(SPAN_NOTICE("[user] runs the scanner over \the [target]."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] runs the scanner over \the [target]."))
 
 	dat += "<h2>General Data</h2>"
 

@@ -1033,12 +1033,12 @@
 		return
 
 	if(self)
-		visible_message(SPAN_WARNING("<b>[src] rips [selection] out of their body!</b>"),
+		visible_message(SPAN_WARNING("<b>[visual_actor(src)] rips [selection] out of their body!</b>"),
 						SPAN_WARNING("<b>You rip [selection] out of your body!</b>"))
 
 	else
-		visible_message(SPAN_WARNING("<b>[usr] rips [selection] out of [src]'s body!</b>"),
-						SPAN_WARNING("<b>[usr] rips [selection] out of your body!</b>"))
+		visible_message(SPAN_WARNING("<b>[visual_actor(usr)] rips [selection] out of [visual_actor(src)]'s body!</b>"),
+						SPAN_WARNING("<b>[visual_actor(usr)] rips [selection] out of your body!</b>"))
 
 	valid_objects = get_visible_implants(0)
 
@@ -1235,7 +1235,7 @@
 		return
 
 	SetWeakened(200)
-	visible_message("<span class='info'><b>OOC Information:</b></span> <span class='warning'>[src] has been winded by a member of staff! Please freeze all roleplay involving their character until the matter is resolved! Adminhelp if you have further questions.</span>", SPAN_WARNING("<b>You have been winded by a member of staff! Please stand by until they contact you!</b>"))
+	visible_message("<span class='info'><b>OOC Information:</b></span> <span class='warning'>[visual_actor(src)] has been winded by a member of staff! Please freeze all roleplay involving their character until the matter is resolved! Adminhelp if you have further questions.</span>", SPAN_WARNING("<b>You have been winded by a member of staff! Please stand by until they contact you!</b>"))
 	log_admin("[key_name(admin)] winded [key_name(src)]!")
 	message_admins("[key_name_admin(admin)] winded [key_name_admin(src)]!", 1)
 
@@ -1251,7 +1251,7 @@
 		return
 
 	SetWeakened(0)
-	visible_message("<span class='info'><b>OOC Information:</b></span> <span class='good'>[src] has been unwinded by a member of staff!</span>", SPAN_WARNING("<b>You have been unwinded by a member of staff!</b>"))
+	visible_message("<span class='info'><b>OOC Information:</b></span> <span class='good'>[visual_actor(src)] has been unwinded by a member of staff!</span>", SPAN_WARNING("<b>You have been unwinded by a member of staff!</b>"))
 	log_admin("[key_name(admin)] unwinded [key_name(src)]!")
 	message_admins("[key_name_admin(admin)] unwinded [key_name_admin(src)]!", 1)
 

@@ -296,12 +296,12 @@
 		return
 
 	if(voidproofed)
-		usr.visible_message(SPAN_NOTICE("[usr] unfastens the straps of their racing jacket."),
+		usr.visible_message(SPAN_NOTICE("[visual_actor(usr)] unfastens the straps of their racing jacket."),
 							SPAN_NOTICE("You unfasten the straps of your racing jacket. Much comfier and more mobile!"))
 		playsound(usr, 'sound/items/zip.ogg', 50, 1)
 		loosen_straps(usr)
 	else
-		usr.visible_message(SPAN_NOTICE("[usr] fastens the straps of their racing jacket tight."),
+		usr.visible_message(SPAN_NOTICE("[visual_actor(usr)] fastens the straps of their racing jacket tight."),
 							SPAN_NOTICE("You fasten the straps of your racing jacket tight, providing some moderate void/heat protection. This is going to slow you down a bit..."))
 		playsound(usr, 'sound/items/zip.ogg', 50, 1)
 		fasten_straps(usr)

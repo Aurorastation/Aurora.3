@@ -247,7 +247,7 @@
 		return FALSE
 
 	if(display_loading_message)
-		user.visible_message(SPAN_NOTICE("[user] starts putting [victim] into \the [src]."), SPAN_NOTICE("You start putting [victim] into \the [src]."), vision_distance = 3)
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts putting [visual_actor(victim)] into \the [src]."), SPAN_NOTICE("You start putting [visual_actor(victim)] into \the [src]."), vision_distance = 3)
 
 	if(do_mob(user, victim, 2 SECONDS, needhand = FALSE))
 		if(occupant)
@@ -272,7 +272,7 @@
 		if(!beaker)
 			beaker = attacking_item
 			user.drop_from_inventory(attacking_item, src)
-			user.visible_message(SPAN_NOTICE("\The [user] adds \a [attacking_item] to \the [src]."),
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] adds \a [attacking_item] to \the [src]."),
 									SPAN_NOTICE("You add \a [attacking_item] to \the [src]."))
 
 		else
@@ -351,9 +351,9 @@
 
 	if(display_loading_message)
 		if(M == user)
-			visible_message("\The [user] starts climbing into \the [src].", visible_message_flags = LOCAL_MESSAGE)
+			visible_message("\The [visual_actor(user)] starts climbing into \the [src].", visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message("\The [user] starts putting [M] into \the [src].", visible_message_flags = LOCAL_MESSAGE)
+			visible_message("\The [visual_actor(user)] starts putting [visual_actor(M)] into \the [src].", visible_message_flags = LOCAL_MESSAGE)
 
 	if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
 		if(occupant)

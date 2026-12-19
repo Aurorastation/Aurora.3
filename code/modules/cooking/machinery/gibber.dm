@@ -80,7 +80,7 @@
 		return FALSE
 
 	if(istype(victim_mob, /mob) && victim_mob.loc == input_plate)
-		visible_message(SPAN_DANGER("[victim_mob] gets automatically fed into \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_DANGER("[visual_actor(victim_mob)] gets automatically fed into \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 	else
 		return FALSE
 	if(victim_human.client)
@@ -141,7 +141,7 @@
 		user.drop_from_inventory(attacking_item)
 		//TODO: Gibber Animations
 		qdel(attacking_item)
-		user.visible_message(SPAN_DANGER("[user] feeds [attacking_item] into [src], obliterating it."))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] feeds [attacking_item] into [src], obliterating it."))
 
 	do_hair_pull(user)
 
@@ -176,12 +176,12 @@
 		to_chat(user, SPAN_DANGER("[victim.get_name_for(user)] may not have abiotic items on."))
 		return FALSE
 
-	user.visible_message(SPAN_DANGER("[user] starts to put [victim] into [src]!"))
+	user.visible_message(SPAN_DANGER("[visual_actor(user)] starts to put [visual_actor(victim)] into [src]!"))
 	add_fingerprint(user)
 	if(!do_mob(user, victim, 30 SECONDS) || occupant || !victim.Adjacent(src) || !user.Adjacent(src) || !victim.Adjacent(user))
 		return
 
-	user.visible_message(SPAN_DANGER("[user] stuffs [victim] into [src]!"))
+	user.visible_message(SPAN_DANGER("[visual_actor(user)] stuffs [visual_actor(victim)] into [src]!"))
 
 	if(victim.client)
 		victim.client.perspective = EYE_PERSPECTIVE

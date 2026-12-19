@@ -140,7 +140,7 @@
 			to_chat(user, SPAN_WARNING("A strange force prevents you from doing this.")) //there is no way to justify this icly
 			return
 		if(can_tamper && user.a_intent == I_HURT)
-			user.visible_message(SPAN_WARNING("\The [user] wrenches \the [src]'s faucet [is_leaking ? "closed" : "open"]."),
+			user.visible_message(SPAN_WARNING("\The [visual_actor(user)] wrenches \the [src]'s faucet [is_leaking ? "closed" : "open"]."),
 									SPAN_WARNING("You wrench \the [src]'s faucet [is_leaking ? "closed" : "open"]"))
 			is_leaking = !is_leaking
 			if (is_leaking)
@@ -150,10 +150,10 @@
 
 		else if(accept_any_reagent)
 			if(atom_flags & ATOM_FLAG_OPEN_CONTAINER)
-				user.visible_message(SPAN_NOTICE("[user] wrenches the inlet cap on \the [src] shut."),
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] wrenches the inlet cap on \the [src] shut."),
 										SPAN_NOTICE("You wrench the inlet cap back on \the [src]."))
 			else
-				user.visible_message(SPAN_NOTICE("[user] unwrenches the inlet cap from \the [src]."),
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] unwrenches the inlet cap from \the [src]."),
 										SPAN_NOTICE("You unwrench the inlet cap from \the [src]."))
 			atom_flags ^= ATOM_FLAG_OPEN_CONTAINER
 			return
@@ -238,9 +238,9 @@
 /obj/structure/reagent_dispensers/fueltank/attack_hand(mob/user)
 	. = ..()
 	if (rig)
-		user.visible_message("[user] begins to detach [rig] from \the [src].", "You begin to detach [rig] from \the [src]")
+		user.visible_message("[visual_actor(user)] begins to detach [rig] from \the [src].", "You begin to detach [rig] from \the [src]")
 		if(do_after(user, 20))
-			user.visible_message(SPAN_NOTICE("[user] detaches [rig] from \the [src]."),
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] detaches [rig] from \the [src]."),
 									SPAN_NOTICE("You detach [rig] from \the [src]"))
 
 			rig.forceMove(get_turf(user))
@@ -251,7 +251,7 @@
 /obj/structure/reagent_dispensers/fueltank/attackby(obj/item/attacking_item, mob/user)
 	src.add_fingerprint(user)
 	if(istype(attacking_item, /obj/item/wirecutters/bomb) && rig)
-		user.visible_message(SPAN_WARNING("\The [user] carefully removes \the [rig] from \the [src]."), \
+		user.visible_message(SPAN_WARNING("\The [visual_actor(user)] carefully removes \the [rig] from \the [src]."), \
 							SPAN_NOTICE("You carefully remove \the [rig] from \the [src]."))
 		rig.forceMove(get_turf(user))
 		rig.detached()
@@ -266,9 +266,9 @@
 		if(!H.secured)
 			to_chat(user, SPAN_WARNING("The assembly must be secured with a screwdriver."))
 			return TRUE
-		user.visible_message("[user] begins rigging [attacking_item] to \the [src].", "You begin rigging [attacking_item] to \the [src]")
+		user.visible_message("[visual_actor(user)] begins rigging [attacking_item] to \the [src].", "You begin rigging [attacking_item] to \the [src]")
 		if(do_after(user, 20))
-			user.visible_message(SPAN_NOTICE("[user] rigs [attacking_item] to \the [src]."),
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] rigs [attacking_item] to \the [src]."),
 									SPAN_NOTICE("You rig [attacking_item] to \the [src]"))
 
 			if (istype(H.a_left,/obj/item/assembly/igniter) || istype(H.a_right,/obj/item/assembly/igniter))
@@ -430,7 +430,7 @@
 		to_chat(user, SPAN_WARNING(RejectionMessage(user)))
 
 /obj/structure/reagent_dispensers/water_cooler/proc/DispenserMessages(var/mob/user)
-	return list("\The [user] grabs a paper cup from \the [src].", "You grab a paper cup from \the [src]'s cup compartment.")
+	return list("\The [visual_actor(user)] grabs a paper cup from \the [src].", "You grab a paper cup from \the [src]'s cup compartment.")
 
 /obj/structure/reagent_dispensers/water_cooler/proc/RejectionMessage(var/mob/user)
 	return "[src]'s cup dispenser is empty."
@@ -444,10 +444,10 @@
 			switch (anchored)
 				if (0)
 					anchored = 1
-					user.visible_message("\The [user] tightens the screws securing \the [src] to the floor.",
+					user.visible_message("\The [visual_actor(user)] tightens the screws securing \the [src] to the floor.",
 											"You tighten the screws securing \the [src] to the floor.")
 				if (1)
-					user.visible_message("\The [user] unfastens the screws securing \the [src] to the floor.",
+					user.visible_message("\The [visual_actor(user)] unfastens the screws securing \the [src] to the floor.",
 											"You unfasten the screws securing \the [src] to the floor.")
 					anchored = 0
 		return

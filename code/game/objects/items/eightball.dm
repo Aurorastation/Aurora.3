@@ -51,7 +51,7 @@
 	else
 		return
 
-	user.visible_message(SPAN_NOTICE("\The [user] starts shaking \the [src]."),
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts shaking \the [src]."),
 							SPAN_NOTICE("You start shaking \the [src]."),
 							"You hear shaking and sloshing.")
 

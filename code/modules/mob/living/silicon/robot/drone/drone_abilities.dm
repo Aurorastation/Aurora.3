@@ -38,7 +38,7 @@
 	else if(H.a_intent == "grab" && hat && H.get_empty_hand_slot())
 		hat.forceMove(get_turf(src))
 		H.put_in_hands(hat)
-		H.visible_message(SPAN_WARNING("\The [H] removes \the [src]'s [hat]."))
+		H.visible_message(SPAN_WARNING("\The [visual_actor(H)] removes \the [visual_actor(src)]'s [hat]."))
 		hat = null
 		CutOverlays(hat_overlay)
 		QDEL_NULL(hat_overlay)

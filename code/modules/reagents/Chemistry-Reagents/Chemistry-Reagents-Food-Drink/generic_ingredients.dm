@@ -312,7 +312,7 @@
 	if(M.chem_doses[type] >= agony_dose && prob(5))
 		to_chat(M, discomfort_message)
 
-		M.visible_message("<b>[M]</b> [pick("dry heaves!", "coughs!", "splutters!")]")
+		M.visible_message("<b>[visual_actor(M)]</b> [pick("dry heaves!", "coughs!", "splutters!")]")
 		M.apply_effect(agony_amount, DAMAGE_PAIN, 0)
 
 	if(istype(M, /mob/living/carbon/slime))
@@ -390,7 +390,7 @@
 	else if(!no_pain)
 		message = SPAN_DANGER("Your face and throat burn!")
 		if(prob(25))
-			M.visible_message("<b>[M]</b> [pick("coughs!","coughs hysterically!","splutters!")]")
+			M.visible_message("<b>[visual_actor(M)]</b> [pick("coughs!","coughs hysterically!","splutters!")]")
 		M.apply_effect(30, DAMAGE_PAIN)
 
 /singleton/reagent/capsaicin/condensed/affect_ingest(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
@@ -400,7 +400,7 @@
 			return
 	M.apply_effect(10, DAMAGE_PAIN)
 	if(prob(5))
-		M.visible_message(SPAN_WARNING("[M] [pick("dry heaves!","coughs!","splutters!")]"),
+		M.visible_message(SPAN_WARNING("[visual_actor(M)] [pick("dry heaves!","coughs!","splutters!")]"),
 							SPAN_DANGER("You feel like your insides are burning!"))
 	if(istype(M, /mob/living/carbon/slime))
 		M.bodytemperature += rand(15, 30)

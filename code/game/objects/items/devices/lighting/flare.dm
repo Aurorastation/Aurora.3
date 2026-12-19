@@ -64,7 +64,7 @@
 /obj/item/flashlight/flare/proc/activate(mob/user)
 	if(istype(user))
 		user.visible_message(
-			SPAN_NOTICE("\The [user] activates the flare."),
+			SPAN_NOTICE("\The [visual_actor(user)] activates the flare."),
 			SPAN_NOTICE("You twist the cap off the flare, activating it!"),
 			SPAN_NOTICE("You hear a flare sparking to life.")
 		)
@@ -114,7 +114,7 @@
 	if (on)
 		turn_off()
 		update_damage()
-		user.visible_message("<b>[user]</b> extinguishes \the [src].", SPAN_NOTICE("You extinguish \the [src]."))
+		user.visible_message("<b>[visual_actor(user)]</b> extinguishes \the [src].", SPAN_NOTICE("You extinguish \the [src]."))
 	return
 
 /obj/item/flashlight/flare/torch/update_icon()
@@ -125,7 +125,7 @@
 		H.update_inv_hands()
 
 /obj/item/flashlight/flare/torch/proc/light(mob/user)
-	user.visible_message(SPAN_NOTICE("\The [user] lights \the [src]."),	SPAN_NOTICE("You light \the [src]."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] lights \the [src]."),	SPAN_NOTICE("You light \the [src]."))
 	force = on_damage
 	damtype = "fire"
 	on = TRUE

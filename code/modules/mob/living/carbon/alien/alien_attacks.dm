@@ -19,12 +19,12 @@
 		playsound(loc, SFX_PUNCH, 25, 1, -1)
 		for(var/mob/O in viewers(src, null))
 			if ((O.client && !( O.blinded )))
-				O.show_message(SPAN_DANGER("[user] has punched [src]!"), 1)
+				O.show_message(SPAN_DANGER("[visual_actor(user)] has punched [visual_actor(src)]!"), 1)
 		if (damage > 4.9)
 			Weaken(rand(10,15))
 			for(var/mob/O in viewers(user, null))
 				if ((O.client && !( O.blinded )))
-					O.show_message(SPAN_DANGER("[user] has weakened [src]!"), 1,
+					O.show_message(SPAN_DANGER("[visual_actor(user)] has weakened [visual_actor(src)]!"), 1,
 									SPAN_WARNING(" You hear someone fall."), 2)
 
 		adjustBruteLoss(damage)
@@ -33,4 +33,4 @@
 		playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
 		for(var/mob/O in viewers(src, null))
 			if ((O.client && !( O.blinded )))
-				O.show_message(SPAN_DANGER("[user] has attempted to punch [src]!"), 1)
+				O.show_message(SPAN_DANGER("[visual_actor(user)] has attempted to punch [visual_actor(src)]!"), 1)

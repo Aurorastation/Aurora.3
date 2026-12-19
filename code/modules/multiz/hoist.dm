@@ -14,7 +14,7 @@
 
 /obj/item/hoist_kit/attack_self(mob/user)
 	new /obj/structure/hoist (get_turf(user), user.dir)
-	user.visible_message(SPAN_NOTICE("[user] deploys the hoist kit!"), SPAN_NOTICE("You deploy the hoist kit!"), SPAN_NOTICE("You hear the sound of parts snapping into place."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] deploys the hoist kit!"), SPAN_NOTICE("You deploy the hoist kit!"), SPAN_NOTICE("You hear the sound of parts snapping into place."))
 	qdel(src)
 
 /obj/effect/hoist_hook
@@ -40,7 +40,7 @@
 		if(!source_hoist.hoistee)
 			return
 		source_hoist.hoistee.forceMove(get_turf(src))
-		user.visible_message(SPAN_NOTICE("[user] detaches \the [source_hoist.hoistee] from the hoist clamp."), SPAN_NOTICE("You detach \the [source_hoist.hoistee] from the hoist clamp."), SPAN_NOTICE("You hear something unclamp."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] detaches \the [visual_actor(source_hoist.hoistee)] from the hoist clamp."), SPAN_NOTICE("You detach \the [visual_actor(source_hoist.hoistee)] from the hoist clamp."), SPAN_NOTICE("You hear something unclamp."))
 		source_hoist.release_hoistee()
 
 /obj/effect/hoist_hook/mouse_drop_receive(atom/dropped, mob/user, params)
@@ -59,7 +59,7 @@
 		return
 	if(!source_hoist.attach_hoistee(AM, user))
 		return
-	user.visible_message(SPAN_NOTICE("[user] attaches \the [AM] to \the [src]."), SPAN_NOTICE("You attach \the [AM] to \the [src]."), SPAN_NOTICE("You hear something clamp into place."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] attaches \the [visual_actor(AM)] to \the [src]."), SPAN_NOTICE("You attach \the [visual_actor(AM)] to \the [src]."), SPAN_NOTICE("You hear something clamp into place."))
 
 /obj/structure/hoist/proc/attach_hoistee(atom/movable/AM, mob/user)
 	if (user && AM.loc == user)
@@ -96,7 +96,7 @@
 
 	var/turf/desturf = over
 	source_hoist.hoistee.forceMove(desturf)
-	user.visible_message(SPAN_NOTICE("[user] detaches \the [source_hoist.hoistee] from the hoist clamp."), SPAN_NOTICE("You detach \the [source_hoist.hoistee] from the hoist clamp."), SPAN_NOTICE("You hear something unclamp."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] detaches \the [visual_actor(source_hoist.hoistee)] from the hoist clamp."), SPAN_NOTICE("You detach \the [visual_actor(source_hoist.hoistee)] from the hoist clamp."), SPAN_NOTICE("You hear something unclamp."))
 	source_hoist.release_hoistee()
 
 /// This will handle mobs unbuckling themselves.
@@ -224,7 +224,7 @@
 			load_mass = hoistee.get_effective_mass()
 
 	if(load_mass) // A defined load means we're hoisting and it'll take time.
-		user.visible_message(SPAN_NOTICE("[user] begins to [movtext] \the [hoistee]!"), SPAN_NOTICE("You begin to [movtext] \the [hoistee]!"), SPAN_NOTICE("You hear the sound of a crank."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] begins to [movtext] \the [visual_actor(hoistee)]!"), SPAN_NOTICE("You begin to [movtext] \the [visual_actor(hoistee)]!"), SPAN_NOTICE("You hear the sound of a crank."))
 
 	// The pulley permits loads above the user's normal capacity, but the
 	// relative strain determines how long the crank takes to operate.
@@ -234,9 +234,9 @@
 
 	if(.)
 		if(hoistee)
-			user.visible_message(SPAN_NOTICE("[user] [movtext]s \the [hoistee]!"), SPAN_NOTICE("You [movtext] \the [hoistee]!"), SPAN_NOTICE("You hear the sound of a crank."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] [movtext]s \the [visual_actor(hoistee)]!"), SPAN_NOTICE("You [movtext] \the [visual_actor(hoistee)]!"), SPAN_NOTICE("You hear the sound of a crank."))
 		else
-			user.visible_message(SPAN_NOTICE("[user] [movtext]s the clamp."), SPAN_NOTICE("You [movtext] the clamp."), SPAN_NOTICE("You hear the sound of a crank."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] [movtext]s the clamp."), SPAN_NOTICE("You [movtext] the clamp."), SPAN_NOTICE("You hear the sound of a crank."))
 
 /obj/structure/hoist/proc/collapse_kit()
 	new /obj/item/hoist_kit(get_turf(src))

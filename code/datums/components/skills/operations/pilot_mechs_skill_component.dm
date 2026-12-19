@@ -89,6 +89,6 @@
 	if(!prob(avoidance_chance))
 		return
 
-	mech.visible_message(SPAN_NOTICE("\The [mech] sharply twists its torso, turning its armor into the incoming attack and shielding the cockpit!"))
+	mech.visible_message(SPAN_NOTICE("\The [visual_actor(mech)] sharply twists its torso, turning its armor into the incoming attack and shielding the cockpit!"))
 	to_chat(user, SPAN_NOTICE("You instinctively execute a torso twist, shielding yourself from the incoming attack with \the [mech]'s armor!"))
 	*cancelled = TRUE

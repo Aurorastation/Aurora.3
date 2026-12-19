@@ -9,7 +9,9 @@
  *
  * Use for atoms performing visible actions
  *
- * message is output to anyone who can see, e.g. `"The [src] does something!"`
+ * message is output to anyone who can see, e.g. `"[visual_actor(src)] does something!"`
+ * Mark actor references with visual_actor() so each viewer's facial recognition
+ * can resolve them. Leave written names and other literal text unmarked.
  *
  * Vars:
  * * message is the message output to anyone who can see.
@@ -47,7 +49,7 @@
 			emote_message = process_chat_markup(emote_message)
 	if(visible_message_flags & EMOTE_MESSAGE)
 		langchat_drop_images()
-		message = span("emote", (isnull(emote_message) ? "<b>[src]</b> [message]" : emote_message))
+		message = span("emote", (isnull(emote_message) ? "<b>[visual_actor(src)]</b> [message]" : emote_message))
 
 	var/list/delivered_mobs = list()
 	var/list/objects = list()
@@ -101,7 +103,7 @@
 			if(!isghost(observer) || !observer.client || (observer in delivered_mobs) || (observer in ignored_mobs) || (self_message && observer == src))
 				continue
 			if(observer.client.prefs.toggles & CHAT_GHOSTSIGHT && message)
-				to_chat(observer, "[ghost_follow_link(src, observer)] [message]")
+				to_chat(observer, "[ghost_follow_link(src, observer)] [render_visual_actors(message, observer)]")
 	if(visible_message_flags & EMOTE_MESSAGE)
 		addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, langchat_drop_images)), 4 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)
 	if(intent_message && T)

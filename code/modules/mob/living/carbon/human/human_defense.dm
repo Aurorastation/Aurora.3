@@ -16,7 +16,7 @@ emp_act
 	if(!MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
 		var/deflection_chance = check_martial_deflection_chance()
 		if(prob(deflection_chance))
-			visible_message(SPAN_WARNING("\The [src] deftly dodges \the [hitting_projectile]!"), SPAN_NOTICE("You deftly dodge \the [hitting_projectile]!"))
+			visible_message(SPAN_WARNING("\The [visual_actor(src)] deftly dodges \the [hitting_projectile]!"), SPAN_NOTICE("You deftly dodge \the [hitting_projectile]!"))
 			playsound(src, SFX_BULLET_MISS, 75, TRUE)
 			return BULLET_ACT_FORCE_PIERCE
 
@@ -80,10 +80,10 @@ emp_act
 
 				drop_from_inventory(held)
 				if (affected.status & ORGAN_ROBOT)
-					visible_message("<b>[src]</b> drops what they were holding, their [affected.name] malfunctioning!")
+					visible_message("<b>[visual_actor(src)]</b> drops what they were holding, their [affected.name] malfunctioning!")
 				else
 					var/emote_scream = pick("screams in pain and ", "lets out a sharp cry and ", "cries out and ")
-					visible_message("<b>[src]</b> [(!can_feel_pain()) ? "" : emote_scream ]drops what they were holding in their [affected.name]!")
+					visible_message("<b>[visual_actor(src)]</b> [(!can_feel_pain()) ? "" : emote_scream ]drops what they were holding in their [affected.name]!")
 
 	..(stun_after_armor, agony_after_armor, damage_type, def_zone, used_weapon, damage_flags)
 
@@ -214,7 +214,7 @@ emp_act
 		for(var/obj/item/grab/G as anything in get_active_grabs())
 			var/successful_block = active_hand == G ? 60 : 40
 			if(G.grabbed && prob(successful_block) && G.grabbed != user && G.has_grab_flags(GRAB_SHIELDS_YOU))
-				visible_message(SPAN_WARNING("[src] repositions \the [G.grabbed] to block \the [I]'s attack!"), SPAN_NOTICE("You reposition \the [G.grabbed] to block \the [I]'s attack!"))
+				visible_message(SPAN_WARNING("[visual_actor(src)] repositions \the [visual_actor(G.grabbed)] to block \the [I]'s attack!"), SPAN_NOTICE("You reposition \the [visual_actor(G.grabbed)] to block \the [I]'s attack!"))
 				return G.grabbed
 	return src
 
@@ -229,7 +229,7 @@ emp_act
 	var/hit_zone = get_zone_with_miss_chance(target_zone, src)
 
 	if(!hit_zone)
-		visible_message(SPAN_DANGER("[user] misses [src] with \the [I]!"))
+		visible_message(SPAN_DANGER("[visual_actor(user)] misses [visual_actor(src)] with \the [I]!"))
 		return
 
 	if(check_shields(I.force, I, user, target_zone, "the [I.name]") != BULLET_ACT_HIT)
@@ -247,7 +247,7 @@ emp_act
 	if(!affecting)
 		return //should be prevented by attacked_with_item() but for sanity.
 
-	visible_message(SPAN_DANGER("[src] has been [LAZYPICK(I.attack_verb, "attacked")] in the [affecting.name] with [I] by [user]!"))
+	visible_message(SPAN_DANGER("[visual_actor(src)] has been [LAZYPICK(I.attack_verb, "attacked")] in the [affecting.name] with [I] by [visual_actor(user)]!"))
 	return standard_weapon_hit_effects(I, user, effective_force, hit_zone)
 
 /mob/living/carbon/human/standard_weapon_hit_effects(obj/item/I, mob/living/user, var/effective_force, var/hit_zone)
@@ -284,7 +284,7 @@ emp_act
 			if(headcheck(hit_zone))
 				//Harder to score a stun but if you do it lasts a bit longer
 				if(prob(effective_force) && head && !istype(head, /obj/item/clothing/head/helmet))
-					visible_message(SPAN_DANGER("[src] [species.knockout_message]"))
+					visible_message(SPAN_DANGER("[visual_actor(src)] [species.knockout_message]"))
 					apply_effect(20, PARALYZE, GLOB.blocked)
 
 		//Apply blood
@@ -335,7 +335,7 @@ emp_act
 
 	var/blocked_ratio = get_blocked_ratio(organ.limb_name, W.damtype, W.damage_flags(), W.armor_penetration, W.force)
 	if(prob(W.force * (1 - blocked_ratio)))
-		visible_message(SPAN_DANGER("[src]'s [organ.joint] [pick("gives way","caves in","crumbles","collapses")]!"))
+		visible_message(SPAN_DANGER("[visual_actor(src)]'s [organ.joint] [pick("gives way","caves in","crumbles","collapses")]!"))
 		organ.dislocate(1)
 		return 1
 	return 0
@@ -361,7 +361,7 @@ emp_act
 			if(canmove && !restrained())
 				if(isturf(O.loc))
 					put_in_active_hand(O)
-					visible_message(SPAN_WARNING("[src] catches [O]!"))
+					visible_message(SPAN_WARNING("[visual_actor(src)] catches [O]!"))
 					throw_mode_off()
 					return
 
@@ -390,14 +390,14 @@ emp_act
 				zone = null
 
 		if(!zone)
-			visible_message(SPAN_NOTICE("\The [O] misses [src] narrowly!"))
+			visible_message(SPAN_NOTICE("\The [O] misses [visual_actor(src)] narrowly!"))
 			playsound(src, 'sound/effects/throw_miss.ogg', rand(10, 50), 1)
 			return
 
 		var/obj/item/organ/external/affecting = get_organ(zone)
 		var/hit_area = affecting.name
 
-		src.visible_message(SPAN_WARNING("[src] has been hit in the [hit_area] by [O]."),
+		src.visible_message(SPAN_WARNING("[visual_actor(src)] has been hit in the [hit_area] by [O]."),
 							SPAN_WARNING("<font size=2>You're hit in the [hit_area] by [O]!</font>"))
 		apply_damage(throw_damage, dtype, zone, used_weapon = O, damage_flags = O.damage_flags(), armor_pen = O.armor_penetration)
 
@@ -440,7 +440,7 @@ emp_act
 		if(O.throwing?.thrower?.resolve() && momentum >= THROWNOBJ_KNOCKBACK_SPEED)
 			var/dir = get_dir(O.throwing?.thrower?.resolve(), src)
 
-			visible_message(SPAN_WARNING("[src] staggers under the impact!"),
+			visible_message(SPAN_WARNING("[visual_actor(src)] staggers under the impact!"),
 							SPAN_WARNING("You stagger under the impact!"))
 			src.throw_at(get_edge_target_turf(src,dir),1,momentum)
 
@@ -453,7 +453,7 @@ emp_act
 					if(T)
 						src.forceMove(T)
 						visible_message(
-							SPAN_WARNING("\The [src] is pinned to the wall by \the [O]!"),
+							SPAN_WARNING("\The [visual_actor(src)] is pinned to the wall by \the [O]!"),
 							SPAN_WARNING("You are pinned to the wall by \the [O]!")
 						)
 						src.anchored = TRUE
@@ -462,7 +462,7 @@ emp_act
 		var/mob/living/carbon/human/H = hitting_atom
 		H.Weaken(3)
 		Weaken(3)
-		visible_message(SPAN_WARNING("[src] gets knocked over by [H]!"), SPAN_WARNING("You get knocked over by [H]!"))
+		visible_message(SPAN_WARNING("[visual_actor(src)] gets knocked over by [visual_actor(H)]!"), SPAN_WARNING("You get knocked over by [visual_actor(H)]!"))
 
 /mob/living/carbon/human/embed(obj/O, def_zone=null, datum/wound/supplied_wound)
 	if(!def_zone) ..()

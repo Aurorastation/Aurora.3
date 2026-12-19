@@ -16,10 +16,10 @@
 	var/is_rock = FALSE
 
 /obj/structure/flora/proc/dig_up(mob/user)
-	user.visible_message(SPAN_NOTICE("\The [user] begins digging up \the [src]..."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins digging up \the [src]..."))
 	if(do_after(user, 150))
 		if(Adjacent(user))
-			user.visible_message(SPAN_NOTICE("\The [user] removes \the [src]!"))
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] removes \the [src]!"))
 			qdel(src)
 
 /obj/structure/flora/proc/can_dig()

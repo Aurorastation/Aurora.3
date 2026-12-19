@@ -21,7 +21,7 @@
 	if(!grabbed)
 		return
 	if(grabbed.incapacitated(INCAPACITATION_UNRESISTING) || grabbed.a_intent == I_HELP)
-		grabbed.visible_message(SPAN_DANGER("\The [grabbed] isn't prepared to fight back as [grabber] tightens [grabber.get_pronoun("his")] grip!"))
+		grabbed.visible_message(SPAN_DANGER("\The [visual_actor(grabbed)] isn't prepared to fight back as [visual_actor(grabber)] tightens [grabber.get_pronoun("his")] grip!"))
 		G.done_struggle = TRUE
 		G.upgrade(TRUE)
 
@@ -36,11 +36,11 @@
 		return
 
 	if(grabbed.incapacitated(INCAPACITATION_UNRESISTING) || grabbed.a_intent == I_HELP)
-		grabbed.visible_message(SPAN_DANGER("\The [grabbed] isn't prepared to fight back as [grabber] tightens [grabber.get_pronoun("his")] grip!"))
+		grabbed.visible_message(SPAN_DANGER("\The [visual_actor(grabbed)] isn't prepared to fight back as [visual_actor(grabber)] tightens [grabber.get_pronoun("his")] grip!"))
 		G.done_struggle = TRUE
 		G.upgrade(TRUE)
 	else
-		grabbed.visible_message(SPAN_WARNING("[grabbed] struggles against [grabber]!"))
+		grabbed.visible_message(SPAN_WARNING("[visual_actor(grabbed)] struggles against [visual_actor(grabber)]!"))
 		G.done_struggle = FALSE
 		addtimer(CALLBACK(G, TYPE_PROC_REF(/obj/item/grab, handle_resist), G.state_version), 1 SECOND)
 		resolve_struggle(G)

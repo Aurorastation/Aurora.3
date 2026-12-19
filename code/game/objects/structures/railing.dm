@@ -253,7 +253,7 @@
 		return FALSE
 
 	if(user.a_intent == I_HURT)
-		visible_message(SPAN_DANGER("[G.grabber] slams [G.grabbed]'s face against \the [src]!"))
+		visible_message(SPAN_DANGER("[visual_actor(G.grabber)] slams [visual_actor(G.grabbed)]'s face against \the [src]!"))
 		playsound(get_turf(src), 'sound/effects/grillehit.ogg', 50, TRUE)
 		if(prob(30))
 			L.Weaken(5)
@@ -261,7 +261,7 @@
 	else
 		L.forceMove(get_step(src, get_dir(user, src)))
 		L.Weaken(5)
-		visible_message(SPAN_DANGER("[G.grabber] throws [G.grabbed] over \the [src]!"))
+		visible_message(SPAN_DANGER("[visual_actor(G.grabber)] throws [visual_actor(G.grabbed)] over \the [src]!"))
 
 	qdel(G)
 	return TRUE
@@ -273,11 +273,11 @@
 			to_chat(user, SPAN_WARNING("This [src] cannot be adjusted."))
 			return
 		if(!anchored)
-			user.visible_message(SPAN_NOTICE("\The [user] starts dismantling \the [src]..."), SPAN_NOTICE("You start dismantling \the [src]..."))
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts dismantling \the [src]..."), SPAN_NOTICE("You start dismantling \the [src]..."))
 			if(attacking_item.use_tool(src, user, 20, volume = 50))
 				if(anchored)
 					return
-				user.visible_message(SPAN_NOTICE("\The [user] dismantles \the [src]."), SPAN_NOTICE("You dismantle \the [src]."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] dismantles \the [src]."), SPAN_NOTICE("You dismantle \the [src]."))
 				dismantle()
 				qdel(src)
 			return
@@ -285,10 +285,10 @@
 		else
 			attacking_item.play_tool_sound(get_turf(src), 50)
 			if(density)
-				user.visible_message(SPAN_NOTICE("\The [user] wrenches \the [src] open."), SPAN_NOTICE("You wrench \the [src] open."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] wrenches \the [src] open."), SPAN_NOTICE("You wrench \the [src] open."))
 				density = FALSE
 			else
-				user.visible_message(SPAN_NOTICE("\The [user] wrenches \the [src] closed."), SPAN_NOTICE("You wrench \the [src] closed."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] wrenches \the [src] closed."), SPAN_NOTICE("You wrench \the [src] closed."))
 				density = TRUE
 			update_icon()
 			return
@@ -303,7 +303,7 @@
 			if(do_after(user, 20, src))
 				if(health >= maxhealth)
 					return
-				user.visible_message(SPAN_NOTICE("\The [user] repairs some damage to \the [src]."), SPAN_NOTICE("You repair some damage to \the [src]."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] repairs some damage to \the [src]."), SPAN_NOTICE("You repair some damage to \the [src]."))
 				add_health(maxhealth * 0.5)
 			return
 
@@ -315,7 +315,7 @@
 		if(!density)
 			to_chat(user, SPAN_NOTICE("You need to wrench \the [src] from back into place first."))
 			return
-		user.visible_message(anchored ? SPAN_NOTICE("\The [user] begins unscrewing \the [src].") : SPAN_NOTICE("\The [user] begins fastening \the [src].") )
+		user.visible_message(anchored ? SPAN_NOTICE("\The [visual_actor(user)] begins unscrewing \the [src].") : SPAN_NOTICE("\The [visual_actor(user)] begins fastening \the [src].") )
 		attacking_item.play_tool_sound(get_turf(src), 75)
 		if(do_after(user, 10, src) && density)
 			to_chat(user, (anchored ? SPAN_NOTICE("You have unfastened \the [src] from the floor.") : SPAN_NOTICE("You have fastened \the [src] to the floor.")))
@@ -351,7 +351,7 @@
 	return TRUE
 
 /obj/structure/railing/do_climb(mob/living/user)
-	user.visible_message(SPAN_WARNING("\The [user] starts climbing over \the [src]!"))
+	user.visible_message(SPAN_WARNING("\The [visual_actor(user)] starts climbing over \the [src]!"))
 	LAZYADD(climbers, user)
 
 	if(!do_after(user, user.get_conditioning_action_delay(2 SECONDS)))
@@ -364,7 +364,7 @@
 
 	var/turf/destination_turf = get_destination_turf(user)
 	user.forceMove(destination_turf)
-	user.visible_message(SPAN_WARNING("\The [user] climbs over \the [src]!"))
+	user.visible_message(SPAN_WARNING("\The [visual_actor(user)] climbs over \the [src]!"))
 	LAZYREMOVE(climbers, user)
 
 	if(!anchored || material.is_brittle())

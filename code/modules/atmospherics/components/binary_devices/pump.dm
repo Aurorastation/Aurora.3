@@ -279,7 +279,7 @@ Thus, the two variables affect pump operation are set in New():
 		return FALSE
 	if(attempt_unfasten(attacking_item, user))
 		user.visible_message( \
-			SPAN_NOTICE("\The [user] unfastens \the [src]."), \
+			SPAN_NOTICE("\The [visual_actor(user)] unfastens \the [src]."), \
 			SPAN_NOTICE("You have unfastened \the [src]."), \
 			"You hear a ratchet.")
 		new /obj/item/pipe(loc, make_from=src)

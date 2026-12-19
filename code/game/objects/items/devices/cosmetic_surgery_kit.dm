@@ -24,7 +24,7 @@
 	if(!istype(user))
 		return
 	user.visible_message(
-		SPAN_WARNING("\The [user] places \the [src] up to [user.get_pronoun("his")] face."),
+		SPAN_WARNING("\The [visual_actor(user)] places \the [src] up to [user.get_pronoun("his")] face."),
 		SPAN_WARNING("You place \the [src] up to your face."),
 		vision_distance = 3
 	)
@@ -33,7 +33,7 @@
 	user.visible_message(SPAN_DANGER("\The [src] purrs maliciously and unfurls its armatures with frightening speed!"), vision_distance = 3)
 	playsound(user, 'sound/items/crank.ogg', 50, TRUE)
 	user.visible_message(
-		SPAN_DANGER("\The [src]'s armatures begin chipping away at \the [user]'s face!"),
+		SPAN_DANGER("\The [src]'s armatures begin chipping away at \the [visual_actor(user)]'s face!"),
 		SPAN_DANGER("\The [src]'s armatures begin chipping away at your face!"),
 		vision_distance = 3
 	)

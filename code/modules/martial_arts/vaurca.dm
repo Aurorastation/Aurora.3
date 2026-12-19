@@ -47,8 +47,8 @@
 		return 0
 	A.do_attack_animation(D, ATTACK_EFFECT_CLAW)
 	var/atk_verb = pick("slices", "pinches", "chops", "bites", "claws")
-	D.visible_message(SPAN_DANGER("[A] [atk_verb] [D]!"), \
-						SPAN_DANGER("[A] [atk_verb] you!"))
+	D.visible_message(SPAN_DANGER("[visual_actor(A)] [atk_verb] [visual_actor(D)]!"), \
+						SPAN_DANGER("[visual_actor(A)] [atk_verb] you!"))
 	D.apply_damage(rand(5,15), DAMAGE_BRUTE, damage_flags = DAMAGE_FLAG_SHARP)
 	playsound(get_turf(D), 'sound/weapons/slash.ogg', 25, 1, -1)
 
@@ -66,7 +66,7 @@
 		return 0
 	var/obj/item/grab/G = A.make_grab(D, /singleton/grab/normal/aggressive, FALSE)
 	if(G && !QDELETED(G))
-		A.visible_message(SPAN_WARNING("[A] crushes [D] with its mandibles!"))
+		A.visible_message(SPAN_WARNING("[visual_actor(A)] crushes [visual_actor(D)] with its mandibles!"))
 		D.apply_damage(30, DAMAGE_BRUTE)
 		D.apply_effect(6, WEAKEN)
 		qdel(G)

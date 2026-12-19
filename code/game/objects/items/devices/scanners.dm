@@ -453,7 +453,7 @@ BREATH ANALYZER
 		return
 
 	var/value = get_value(target)
-	user.visible_message(SPAN_NOTICE("\The [user] scans \the [target] with \the [src]."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] scans \the [visual_actor(target)] with \the [src]."))
 	to_chat(user, SPAN_NOTICE("\The [src] estimates the price of \the [target] at <b>[value ? value : "N/A"]电</b>."))
 
 /obj/item/breath_analyzer
@@ -499,8 +499,8 @@ BREATH ANALYZER
 
 	user.setClickCooldown(DEFAULT_QUICK_COOLDOWN)
 
-	user.visible_message(SPAN_NOTICE("[user] is trying to take a breath sample from [H]."),
-							SPAN_NOTICE("You gently insert \the [src] into [H]'s mouth."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] is trying to take a breath sample from [visual_actor(H)]."),
+							SPAN_NOTICE("You gently insert \the [src] into [visual_actor(H)]'s mouth."))
 
 	if (!LAZYLEN(src.other_DNA))
 		LAZYADD(src.other_DNA, H.dna.unique_enzymes)
@@ -509,8 +509,8 @@ BREATH ANALYZER
 	if (!do_after(user, 2 SECONDS, H, DO_UNIQUE & ~DO_BOTH_CAN_TURN))
 		return
 
-	user.visible_message(SPAN_NOTICE("[user] takes a breath sample from [H]."),
-							SPAN_NOTICE("\The [src] clicks as it finishes reading [H]'s breath sample."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] takes a breath sample from [visual_actor(H)]."),
+							SPAN_NOTICE("\The [src] clicks as it finishes reading [visual_actor(H)]'s breath sample."))
 
 	to_chat(user,"<b>Breath Sample Results:</b>")
 
@@ -607,7 +607,7 @@ BREATH ANALYZER
 	if(!connected)
 		return
 	user.setClickCooldown(DEFAULT_QUICK_COOLDOWN)
-	user.visible_message("<b>[user]</b> starts scanning \the [target_mob] with \the [src].", SPAN_NOTICE("You start scanning \the [target_mob] with \the [src]."))
+	user.visible_message("<b>[visual_actor(user)]</b> starts scanning \the [visual_actor(target_mob)] with \the [src].", SPAN_NOTICE("You start scanning \the [visual_actor(target_mob)] with \the [src]."))
 	flick("[icon_state]-scan", src)
 	if(do_after(user, 7 SECONDS, target_mob, DO_UNIQUE))
 		print_scan(target_mob, user)

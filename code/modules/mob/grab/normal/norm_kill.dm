@@ -36,7 +36,7 @@
 			return
 		G.choking = FALSE
 		if(completed)
-			grabbed.visible_message(SPAN_WARNING("[grabbed] falls unconscious..."), FONT_LARGE(SPAN_DANGER("The world goes dark as you fall unconscious...")))
+			grabbed.visible_message(SPAN_WARNING("[visual_actor(grabbed)] falls unconscious..."), FONT_LARGE(SPAN_DANGER("The world goes dark as you fall unconscious...")))
 			grabbed.Paralyse(20)
 	else if(istype(grabbed, /mob/living/simple_animal) && grabbed.stat != DEAD)
 		grabbed.health -= 1

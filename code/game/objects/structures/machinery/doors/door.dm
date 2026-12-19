@@ -73,11 +73,11 @@
 
 /obj/structure/machinery/door/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
 	if(damage >= 10)
-		visible_message(SPAN_DANGER("\The [user] smashes into the [src]!"), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_DANGER("\The [visual_actor(user)] smashes into the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src.loc, hitsound, 60, 1)
 		add_damage(damage)
 	else
-		visible_message(SPAN_NOTICE("\The [user] bonks \the [src] harmlessly."), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_NOTICE("\The [visual_actor(user)] bonks \the [src] harmlessly."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src.loc, hitsound_light, 8, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
 	user.do_attack_animation(src)
 
@@ -390,9 +390,9 @@
 		if(W.damtype == DAMAGE_BRUTE || W.damtype == DAMAGE_BURN)
 			user.do_attack_animation(src)
 			if(W.force < min_force)
-				user.visible_message(SPAN_DANGER("\The [user] hits \the [src] with \the [W] with no visible effect."))
+				user.visible_message(SPAN_DANGER("\The [visual_actor(user)] hits \the [src] with \the [W] with no visible effect."))
 			else
-				user.visible_message(SPAN_DANGER("\The [user] forcefully strikes \the [src] with \the [W]!"))
+				user.visible_message(SPAN_DANGER("\The [visual_actor(user)] forcefully strikes \the [src] with \the [W]!"))
 				playsound(src.loc, hitsound, W.get_clamped_volume(), TRUE, extrarange = MEDIUM_RANGE_SOUND_EXTRARANGE)
 				add_damage(W.force, W.damage_flags(), W.damtype, W.armor_penetration, W)
 		return TRUE

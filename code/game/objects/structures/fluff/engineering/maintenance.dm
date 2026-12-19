@@ -78,9 +78,9 @@ ABSTRACT_TYPE(/obj/structure/engineer_maintenance)
 			to_chat(user, SPAN_WARNING("\The [attacking_item] must have its wrenchbit inserted to remove \the [src]'s bolts!"))
 			return
 		if (istype(attacking_item, /obj/item/powerdrill))
-			user.visible_message("[SPAN_BOLD("[user]")] starts [panel_open ? "closing" : "opening"] \the [src]...", SPAN_NOTICE("You start [panel_open ? "closing" : "opening"] \the [src]..."), SPAN_NOTICE("You hear the whirr of an impact drill..."))
+			user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] starts [panel_open ? "closing" : "opening"] \the [src]...", SPAN_NOTICE("You start [panel_open ? "closing" : "opening"] \the [src]..."), SPAN_NOTICE("You hear the whirr of an impact drill..."))
 		else
-			user.visible_message("[SPAN_BOLD("[user]")] starts manually [panel_open ? "closing" : "opening"] \the [src]...", SPAN_NOTICE("You start manually [panel_open ? "closing" : "opening"] \the [src]..."))
+			user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] starts manually [panel_open ? "closing" : "opening"] \the [src]...", SPAN_NOTICE("You start manually [panel_open ? "closing" : "opening"] \the [src]..."))
 		if(attacking_item.usesound)
 			playsound(get_turf(src), attacking_item.usesound, 30, TRUE)
 		if (istype(attacking_item, /obj/item/powerdrill))
@@ -89,7 +89,7 @@ ABSTRACT_TYPE(/obj/structure/engineer_maintenance)
 		else
 			if(!do_after(user, rand(5, 7) SECONDS, src))
 				return
-		user.visible_message("[SPAN_BOLD("[user]")] [panel_open ? "closes" : "opens"] \the [src]!", SPAN_NOTICE("You [panel_open ? "close" : "open"] \the [src]!"))
+		user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] [panel_open ? "closes" : "opens"] \the [src]!", SPAN_NOTICE("You [panel_open ? "close" : "open"] \the [src]!"))
 		panel_open = !panel_open
 		update_icon()
 		playsound(get_turf(src), panel_open ? SFX_HATCH_OPEN : SFX_HATCH_CLOSE, 30, TRUE)
@@ -188,7 +188,7 @@ ABSTRACT_TYPE(/obj/structure/engineer_maintenance)
 
 /singleton/engineer_maintenance_tool/proc/perform_action(var/mob/user, var/obj/item/tool, var/obj/structure/engineer_maintenance/target)
 	var/message_start = action_message_start
-	message_start = replacetext(message_start, "%USER%", SPAN_BOLD("[user]"))
+	message_start = replacetext(message_start, "%USER%", SPAN_BOLD("[visual_actor(user)]"))
 	message_start = replacetext(message_start, "%TOOL%", tool.name)
 	message_start = replacetext(message_start, "%TARGET%", target.name)
 
@@ -207,7 +207,7 @@ ABSTRACT_TYPE(/obj/structure/engineer_maintenance)
 		return
 
 	var/message_end = action_message_end
-	message_end = replacetext(message_end, "%USER%", SPAN_BOLD("[user]"))
+	message_end = replacetext(message_end, "%USER%", SPAN_BOLD("[visual_actor(user)]"))
 	message_end = replacetext(message_end, "%TOOL%", tool.name)
 	message_end = replacetext(message_end, "%TARGET%", target.name)
 

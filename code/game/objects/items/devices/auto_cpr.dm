@@ -185,7 +185,7 @@
 		if(H.wear_suit)
 			to_chat(user, SPAN_WARNING("Their [H.wear_suit] is in the way, remove it first!"))
 			return 1
-		user.visible_message(SPAN_NOTICE("[user] starts fitting \the [src] onto [H]'s chest."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts fitting \the [src] onto [visual_actor(H)]'s chest."))
 
 		if(!do_after(user, 2 SECONDS, H))
 			to_chat(user, SPAN_DANGER("Failed fitting \the [src] onto [H.get_name_for(user)]! Both you and [H.get_name_for(user)] must remain still for you to do that!"))
@@ -206,7 +206,7 @@
 				to_chat(user, SPAN_WARNING("You must unequip \the [src] before doing that!"))
 				return TRUE
 		panel_open = !panel_open
-		user.visible_message(SPAN_NOTICE("[user] screws \the [src]'s panel [panel_open ? "open" : "closed"]."), SPAN_NOTICE("You screw \the [src]'s panel [panel_open ? "open" : "closed"]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] screws \the [src]'s panel [panel_open ? "open" : "closed"]."), SPAN_NOTICE("You screw \the [src]'s panel [panel_open ? "open" : "closed"]."))
 		update_icon()
 		return TRUE
 
@@ -215,7 +215,7 @@
 			if(!tank)
 				to_chat(user, "There isn't a tank to remove!")
 				return TRUE
-			user.visible_message(SPAN_NOTICE("[user] removes \the [tank] from \the [src]."), SPAN_NOTICE("You remove \the [tank] from \the [src]."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] removes \the [tank] from \the [src]."), SPAN_NOTICE("You remove \the [tank] from \the [src]."))
 			tank.forceMove(user.loc)
 			user.put_in_hands(tank)
 			tank = null
@@ -225,7 +225,7 @@
 			if(!battery)
 				to_chat(user, "There isn't a battery to remove!")
 				return TRUE
-			user.visible_message(SPAN_NOTICE("[user] removes \the [battery] from \the [src]."), SPAN_NOTICE("You remove \the [battery] from \the [src]."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] removes \the [battery] from \the [src]."), SPAN_NOTICE("You remove \the [battery] from \the [src]."))
 			battery.forceMove(user.loc)
 			user.put_in_hands(battery)
 			battery = null
@@ -237,7 +237,7 @@
 				return TRUE
 			user.drop_from_inventory(attacking_item, src)
 			battery = attacking_item
-			user.visible_message(SPAN_NOTICE("[user] places \the [attacking_item] in \the [src]."), SPAN_NOTICE("You place \the [attacking_item] in \the [src]."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] places \the [attacking_item] in \the [src]."), SPAN_NOTICE("You place \the [attacking_item] in \the [src]."))
 			update_icon()
 			return TRUE
 		if(istype(attacking_item, /obj/item/clothing/mask/breath))
@@ -249,7 +249,7 @@
 				return TRUE
 			user.drop_from_inventory(attacking_item, src)
 			breath_mask = attacking_item
-			user.visible_message(SPAN_NOTICE("[user] places \the [attacking_item] in \the [src]."), SPAN_NOTICE("You place \the [attacking_item] in \the [src]."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] places \the [attacking_item] in \the [src]."), SPAN_NOTICE("You place \the [attacking_item] in \the [src]."))
 			update_icon()
 			return TRUE
 		if(istype(attacking_item, /obj/item/tank/emergency_oxygen))
@@ -258,7 +258,7 @@
 				return TRUE
 			user.drop_from_inventory(attacking_item, src)
 			tank = attacking_item
-			user.visible_message(SPAN_NOTICE("[user] places \the [attacking_item] in \the [src]."), SPAN_NOTICE("You place \the [attacking_item] in \the [src]."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] places \the [attacking_item] in \the [src]."), SPAN_NOTICE("You place \the [attacking_item] in \the [src]."))
 			update_icon()
 			return TRUE
 
@@ -267,7 +267,7 @@
 		if(!breath_mask)
 			to_chat(user, "There isn't an installed mask to remove!")
 			return
-		user.visible_message(SPAN_NOTICE("[user] removes \the [breath_mask] from \the [src]."), SPAN_NOTICE("You remove \the [breath_mask] from \the [src]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] removes \the [breath_mask] from \the [src]."), SPAN_NOTICE("You remove \the [breath_mask] from \the [src]."))
 		breath_mask.forceMove(user.loc)
 		user.put_in_hands(breath_mask)
 		breath_mask = null
@@ -425,7 +425,7 @@
 		src.visible_message(SPAN_WARNING("Error! Access to patient's mouth is obstructed!"), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src, 'sound/machines/buzz-sigh.ogg', 50)
 		return
-	src.visible_message(SPAN_INFO("\The [src] automatically fastens \the [breath_mask] onto \the [H]."), visible_message_flags = LOCAL_MESSAGE)
+	src.visible_message(SPAN_INFO("\The [src] automatically fastens \the [breath_mask] onto \the [visual_actor(H)]."), visible_message_flags = LOCAL_MESSAGE)
 	playsound(H, 'sound/effects/buckle.ogg', 50)
 	breath_mask.forceMove(H.loc)
 	H.equip_to_slot(breath_mask, slot_wear_mask_str)

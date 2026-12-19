@@ -50,10 +50,10 @@ ABSTRACT_TYPE(/obj/item/package)
 		to_chat(user, SPAN_WARNING("You need a free hand!"))
 		return
 
-	user.visible_message("<b>[user]</b> tightens their grip on \the [src] and starts heaving...", SPAN_NOTICE("You tighten your grip on \the [src] and start heaving..."))
+	user.visible_message("<b>[visual_actor(user)]</b> tightens their grip on \the [src] and starts heaving...", SPAN_NOTICE("You tighten your grip on \the [src] and start heaving..."))
 	var/pickup_time = clamp((get_effective_mass() / user.get_lift_capacity()) * 1 SECOND, 0.5 SECONDS, 5 SECONDS)
 	if(do_after(user, pickup_time, src, DO_UNIQUE))
-		user.visible_message("<b>[user]</b> heaves \the [src] up!", SPAN_NOTICE("You heave \the [src] up!"))
+		user.visible_message("<b>[visual_actor(user)]</b> heaves \the [src] up!", SPAN_NOTICE("You heave \the [src] up!"))
 		return configure_carry(user)
 	return FALSE
 

@@ -51,7 +51,7 @@
 	if(!gibbed)
 		for (var/mob/living/A in contents)
 			A.forceMove(get_turf(src))
-		visible_message(SPAN_WARNING("\The [src] vanishes!"))
+		visible_message(SPAN_WARNING("\The [visual_actor(src)] vanishes!"))
 		dust()
 		return TRUE
 
@@ -73,8 +73,8 @@
 		to_chat(src, SPAN_WARNING("You must wait a little while before you can use this ability again!"))
 		return
 
-	src.visible_message(SPAN_DANGER("\The [src] starts stuffing \the [target] inside his bag!"), \
-						SPAN_DANGER("You begin to drag \the [target] to the depths of hell!"))
+	src.visible_message(SPAN_DANGER("\The [visual_actor(src)] starts stuffing \the [visual_actor(target)] inside his bag!"), \
+						SPAN_DANGER("You begin to drag \the [visual_actor(target)] to the depths of hell!"))
 	src.is_punishing = TRUE
 
 	if(!do_mob(src, target, 60))
@@ -82,7 +82,7 @@
 		src.is_punishing = FALSE
 		return
 
-	src.visible_message(SPAN_DANGER("\The [target] vanishes into \the [src]'s bag!"))
+	src.visible_message(SPAN_DANGER("\The [visual_actor(target)] vanishes into \the [visual_actor(src)]'s bag!"))
 	target.forceMove(src)
 	to_chat(target, SPAN_DANGER("You have been captured by \the [src], you will soon be punished due to your misdeeds!"))
 	addtimer(CALLBACK(src, PROC_REF(send_to_hell), target), 5 MINUTES)
@@ -103,7 +103,7 @@
 
 	last_special = world.time + 30
 
-	visible_message(SPAN_DANGER("\The [src] vomits a cloud of rancid smoke and neatly wrapped gifts!"))
+	visible_message(SPAN_DANGER("\The [visual_actor(src)] vomits a cloud of rancid smoke and neatly wrapped gifts!"))
 
 	var/datum/effect/effect/system/smoke_spread/bad/smoke = new /datum/effect/effect/system/smoke_spread/bad
 	smoke.attach(src)

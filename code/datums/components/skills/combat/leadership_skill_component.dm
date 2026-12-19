@@ -39,10 +39,10 @@
 	if (!istype(owner))
 		return
 
-	owner.visible_message(SPAN_NOTICE("[owner] prepares to deliver a speech."))
+	owner.visible_message(SPAN_NOTICE("[visual_actor(owner)] prepares to deliver a speech."))
 	var/speech_text = GET_SPEECH_TEXT(owner)
 	if (!speech_text)
-		owner.visible_message(SPAN_NOTICE("[owner] has stopped speaking."))
+		owner.visible_message(SPAN_NOTICE("[visual_actor(owner)] has stopped speaking."))
 		return
 
 	if (!owner.say(speech_text))
@@ -78,14 +78,14 @@
 		to_chat(owner, SPAN_NOTICE("[target.get_name_for(owner)] cannot hear your speech."))
 		return
 
-	owner.visible_message(SPAN_NOTICE("[owner] prepares to deliver a speech."))
+	owner.visible_message(SPAN_NOTICE("[visual_actor(owner)] prepares to deliver a speech."))
 	var/speech_type = GET_SPEECH_TYPE(owner)
 	if (!speech_type)
-		owner.visible_message(SPAN_NOTICE("[owner] has stopped speaking."))
+		owner.visible_message(SPAN_NOTICE("[visual_actor(owner)] has stopped speaking."))
 		return
 	var/speech_text = GET_SPEECH_TEXT(owner)
 	if (!speech_text)
-		owner.visible_message(SPAN_NOTICE("[owner] has stopped speaking."))
+		owner.visible_message(SPAN_NOTICE("[visual_actor(owner)] has stopped speaking."))
 		return
 
 	switch(speech_type)

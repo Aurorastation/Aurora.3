@@ -109,8 +109,8 @@
 	if(istype(M))
 		switch(src.a_intent)
 			if (I_HELP) // We just poke the other
-				M.visible_message(SPAN_NOTICE("[src] gently pokes [M]!"),
-									SPAN_NOTICE("[src] gently pokes you!"))
+				M.visible_message(SPAN_NOTICE("[visual_actor(src)] gently pokes [visual_actor(M)]!"),
+									SPAN_NOTICE("[visual_actor(src)] gently pokes you!"))
 
 			if (I_DISARM) // We stun the target, with the intention to feed
 				var/stunprob = 1
@@ -138,8 +138,8 @@
 
 				if(prob(stunprob))
 					powerlevel = max(0, powerlevel-3)
-					M.visible_message(SPAN_DANGER("[src] has shocked [M]!"),
-										SPAN_DANGER("[src] has shocked you!"))
+					M.visible_message(SPAN_DANGER("[visual_actor(src)] has shocked [visual_actor(M)]!"),
+										SPAN_DANGER("[visual_actor(src)] has shocked you!"))
 
 					M.Weaken(power)
 					M.Stun(power)
@@ -150,13 +150,13 @@
 					if(prob(stunprob) && powerlevel >= 8)
 						M.adjustFireLoss(powerlevel * rand(6,10))
 				else if(prob(40))
-					M.visible_message(SPAN_DANGER("[src] has pounced at [M]!"),
-										SPAN_DANGER("[src] has pounced at you!"))
+					M.visible_message(SPAN_DANGER("[visual_actor(src)] has pounced at [visual_actor(M)]!"),
+										SPAN_DANGER("[visual_actor(src)] has pounced at you!"))
 
 					M.Weaken(power)
 				else
-					M.visible_message(SPAN_DANGER("[src] has tried to pounce at [M]!"),
-										SPAN_DANGER("[src] has tried to pounce at you!"))
+					M.visible_message(SPAN_DANGER("[visual_actor(src)] has tried to pounce at [visual_actor(M)]!"),
+										SPAN_DANGER("[visual_actor(src)] has tried to pounce at you!"))
 
 				M.updatehealth()
 			if (I_GRAB) // We feed

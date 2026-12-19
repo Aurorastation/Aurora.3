@@ -95,7 +95,7 @@
 			return TRUE
 		if(!welder.use(0, user))
 			return TRUE
-		visible_message(SPAN_NOTICE("[user] starts cutting [src] apart."))
+		visible_message(SPAN_NOTICE("[visual_actor(user)] starts cutting [src] apart."))
 		if(welder.use_tool(src, user, SUPPLY_POD_DISMANTLE_TIME, amount = 1, volume = 50, extra_checks = CALLBACK(src, PROC_REF(can_salvage))))
 			salvage_pod(user)
 		return TRUE
@@ -115,7 +115,7 @@
 	var/refund = FLOOR(max(construction_metal_cost, 0) / 2, 1)
 	if(refund)
 		new /obj/item/stack/material/steel(get_turf(src), refund)
-	visible_message(SPAN_NOTICE("[user] finishes dismantling [src], recovering [refund] steel sheet\s."))
+	visible_message(SPAN_NOTICE("[visual_actor(user)] finishes dismantling [src], recovering [refund] steel sheet\s."))
 	qdel(src)
 	return TRUE
 
@@ -127,7 +127,7 @@
 	density = FALSE
 	update_icon()
 
-	visible_message(SPAN_NOTICE("[user] opens [src]."))
+	visible_message(SPAN_NOTICE("[visual_actor(user)] opens [src]."))
 	if(one_way_delivery)
 		unload_delivery(user)
 
@@ -143,7 +143,7 @@
 	density = TRUE
 	update_icon()
 
-	visible_message(SPAN_NOTICE("[user] closes [src]."))
+	visible_message(SPAN_NOTICE("[visual_actor(user)] closes [src]."))
 
 /obj/structure/supply_pod/update_icon()
 	. = ..()
@@ -676,7 +676,7 @@
 	var/list/reserved_turfs = list()
 	for(var/mob/living/victim in docking_turf.contents.Copy())
 		docking_turf.visible_message(
-			SPAN_DANGER("[victim] is struck by an arriving supply pod!"),
+			SPAN_DANGER("[visual_actor(victim)] is struck by an arriving supply pod!"),
 			SPAN_DANGER("You are struck by an arriving supply pod!")
 		)
 		if(ishuman(victim))
@@ -737,7 +737,7 @@
 				continue
 			if(obstacle.Move(clear_turf, get_dir(target, clear_turf)) && obstacle.loc != target)
 				moved = TRUE
-				target.visible_message(SPAN_WARNING("[src] shoves [obstacle] aside as it lands!"))
+				target.visible_message(SPAN_WARNING("[src] shoves [visual_actor(obstacle)] aside as it lands!"))
 				break
 		if(!moved)
 			return FALSE

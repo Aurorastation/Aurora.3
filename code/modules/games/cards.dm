@@ -207,7 +207,7 @@
 /obj/item/hand/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/hand))
 		var/obj/item/hand/H = attacking_item
-		user.visible_message("<b>\The [user]</b> adds \the [H] to their hand.", SPAN_NOTICE("You add \the [H] to your hand."))
+		user.visible_message("<b>\The [visual_actor(user)]</b> adds \the [H] to their hand.", SPAN_NOTICE("You add \the [H] to your hand."))
 		for(var/datum/playingcard/P in cards)
 			H.cards += P
 		H.concealed = src.concealed
@@ -253,7 +253,7 @@
 	var/list/cards = list()
 
 /obj/item/pack/attack_self(var/mob/user as mob)
-	user.visible_message("<b>\The [user]</b> rips open \the [src]!")
+	user.visible_message("<b>\The [visual_actor(user)]</b> rips open \the [src]!")
 	var/obj/item/hand/H = new()
 
 	H.cards += cards
@@ -447,7 +447,7 @@
 		return
 
 	D.cards = cards
-	user.visible_message(SPAN_NOTICE("<b>\The [user]</b> turns his hand into a deck."), SPAN_NOTICE("You turn your hand into a deck."))
+	user.visible_message(SPAN_NOTICE("<b>\The [visual_actor(user)]</b> turns his hand into a deck."), SPAN_NOTICE("You turn your hand into a deck."))
 	qdel(src)
 	user.put_in_hands(D)
 

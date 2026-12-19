@@ -581,7 +581,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 			return TRUE
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 		attacking_item.play_tool_sound(get_turf(src), 50)
-		user.visible_message("<b>[user]</b> begins [anchored? "un" : ""]securing \the [src] [anchored? "from" : "to"] the floor.", SPAN_NOTICE("You start [anchored? "un" : ""]securing \the [src] [anchored? "from" : "to"] the floor."))
+		user.visible_message("<b>[visual_actor(user)]</b> begins [anchored? "un" : ""]securing \the [src] [anchored? "from" : "to"] the floor.", SPAN_NOTICE("You start [anchored? "un" : ""]securing \the [src] [anchored? "from" : "to"] the floor."))
 		if(attacking_item.use_tool(src, user, 20, volume = 50))
 			if(!src) return
 			to_chat(user, SPAN_NOTICE("You [anchored? "un" : ""]secured \the [src]!"))
@@ -595,7 +595,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 			if(VR.charges)
 				if(VR.vend_id == vend_id)
 					VR.restock_inventory(src)
-					user.visible_message(SPAN_NOTICE("<b>[usr]</b> has restocked \the [src] with \the [VR]!"),
+					user.visible_message(SPAN_NOTICE("<b>[visual_actor(usr)]</b> has restocked \the [src] with \the [VR]!"),
 						SPAN_NOTICE("You restock \the [src] with \the [VR]!"))
 					playsound(src.loc, 'sound/machines/hydraulic_long.ogg', 10, 1)
 
@@ -646,7 +646,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 	if(cashmoney.is_bundle())
 		// Bundles can just have money subtracted, and will work
 
-		visible_message("<span class='info'>\The [user] inserts some cash into \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
+		visible_message("<span class='info'>\The [visual_actor(user)] inserts some cash into \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
 		cashmoney.deduct_credit_value(currently_vending.price)
 
 		if(cashmoney.worth <= 0)
@@ -656,7 +656,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 		// Individual currency pieces cannot have worth different from their face value,
 		// so consume the piece and return change in the same currency.
 
-		visible_message("<span class='info'>\The [user] inserts a bill into \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
+		visible_message("<span class='info'>\The [visual_actor(user)] inserts a bill into \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
 		var/left = credit_value - currently_vending.price
 		user.drop_from_inventory(cashmoney,get_turf(src))
 
@@ -675,7 +675,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
  * successful, 0 if failed.
  */
 /obj/structure/machinery/vending/proc/pay_with_ewallet(var/obj/item/spacecash/ewallet/wallet, var/mob/user)
-	visible_message("<span class='info'>\The [usr] swipes \the [wallet] through \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
+	visible_message("<span class='info'>\The [visual_actor(usr)] swipes \the [wallet] through \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
 	playsound(src.loc, 'sound/machines/id_swipe.ogg', 50, 1)
 	if(currently_vending.price > wallet.worth)
 		src.status_message = "Insufficient funds on chargecard."
@@ -696,9 +696,9 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
  */
 /obj/structure/machinery/vending/proc/pay_with_card(var/obj/item/card/id/I, var/obj/item/ID_container)
 	if(I==ID_container || ID_container == null)
-		visible_message("<span class='info'>\The [usr] swipes \the [I] through \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
+		visible_message("<span class='info'>\The [visual_actor(usr)] swipes \the [I] through \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
 	else
-		visible_message("<span class='info'>\The [usr] swipes \the [ID_container] through \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
+		visible_message("<span class='info'>\The [visual_actor(usr)] swipes \the [ID_container] through \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
 	playsound(src.loc, 'sound/machines/id_swipe.ogg', 50, 1)
 	var/datum/money_account/vendor_account = SSeconomy.get_department_account("Vendor")
 	var/datum/money_account/customer_account = SSeconomy.get_account(I.associated_account_number)
@@ -1279,7 +1279,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 	intent_message(MACHINE_SOUND)
 	throw_item.vendor_action(src)
 	INVOKE_ASYNC(throw_item, TYPE_PROC_REF(/atom/movable, throw_at), target, rand(3, 10), rand(1, 3))
-	src.visible_message(SPAN_WARNING("[src] launches [throw_item.name] at [target.name]!"), visible_message_flags = LOCAL_MESSAGE)
+	src.visible_message(SPAN_WARNING("[src] launches [throw_item.name] at [visual_actor(target, target.name)]!"), visible_message_flags = LOCAL_MESSAGE)
 	return TRUE
 
 /// Screens go over the lighting layer. Sorry.

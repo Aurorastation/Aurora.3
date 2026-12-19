@@ -19,13 +19,13 @@
 	if(H.has_stethoscope_active())
 		var/obj/item/organ/organ = src.get_organ(user.zone_sel.selecting)
 		if(organ && do_mob(user, src, 1.5 SECONDS))
-			user.visible_message("<b>[user]</b> checks [src] with a stethoscope.", "You check [src] with the stethoscope on your person.")
+			user.visible_message("<b>[visual_actor(user)]</b> checks [visual_actor(src)] with a stethoscope.", "You check [visual_actor(src)] with the stethoscope on your person.")
 			to_chat(user, EXAMINE_BLOCK("You place the stethoscope against [get_name_for(user)]'s [organ.name]. You hear <b>[english_list(organ.listen())]</b>."))
 		else
 			to_chat(user, SPAN_WARNING("[get_name_for(user)] is missing that limb!"))
 
 	else if(src.stat && !(src.species.flags & NO_BLOOD))
-		user.visible_message("<b>[user]</b> checks [src]'s pulse.", "You check [src]'s pulse.")
+		user.visible_message("<b>[visual_actor(user)]</b> checks [visual_actor(src)]'s pulse.", "You check [visual_actor(src)]'s pulse.")
 		if(do_mob(user, src, 2 SECONDS))
 			if(pulse() == PULSE_NONE || (status_flags & FAKEDEATH))
 				to_chat(user, "<span class='deadsay'>[get_pronoun("He")] [get_pronoun("has")] no pulse.</span>")

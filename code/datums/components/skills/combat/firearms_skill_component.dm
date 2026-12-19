@@ -214,7 +214,7 @@
 	if((warmup_tier == 1 && prob(55)) || (warmup_tier == 2 && prob(65))) // Last to go as its effect is least common, & unpredictable
 		if(skill_level < SKILL_LEVEL_TRAINED || skill_level >= SKILL_LEVEL_PROFESSIONAL)
 			playsound(shooter, 'sound/weapons/ammo_load.ogg', 90) // Actually tough to notice with gun fire
-			shooter.visible_message(SPAN_WARNING("[shooter] adjusts [shooter.get_pronoun("his")] angling!"),
+			shooter.visible_message(SPAN_WARNING("[visual_actor(shooter)] adjusts [shooter.get_pronoun("his")] angling!"),
 			SPAN_WARNING("You micro-adjust for better aim before firing."))
 		if(skill_level >= SKILL_LEVEL_PROFESSIONAL)
 			*accuracy_decrease = *accuracy_decrease - 1
@@ -236,7 +236,7 @@
 		return // if they pass the skill check.
 	*cancelled = TRUE
 	shooter.visible_message(
-		SPAN_DANGER("\The [shooter] fumbles with \the [shoota]!"),
+		SPAN_DANGER("\The [visual_actor(shooter)] fumbles with \the [shoota]!"),
 		SPAN_DANGER("You fumble with \the [shoota]!"))
 	if(signaltype == COMSIG_GUN_SCOPE && skill_level < SKILL_LEVEL_FAMILIAR)
 		shooter.adjustHalLoss(rand(5, 15))

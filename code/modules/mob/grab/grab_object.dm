@@ -50,8 +50,8 @@
 		return
 
 	grabber_human.visible_message(
-		SPAN_NOTICE("[SPAN_BOLD("[grabber_human]")] starts lifting \the [grabbed] onto their shoulders..."),
-		SPAN_NOTICE("You start lifting \the [grabbed] onto your shoulders...")
+		SPAN_NOTICE("[SPAN_BOLD("[visual_actor(grabber_human)]")] starts lifting \the [visual_actor(grabbed)] onto their shoulders..."),
+		SPAN_NOTICE("You start lifting \the [visual_actor(grabbed)] onto your shoulders...")
 	)
 
 	var/version = state_version
@@ -86,7 +86,7 @@
 	hand_reservation.support.name = "supporting carry grip"
 	hand_reservation.support.desc = "Your second grip on the person you are carrying. Releasing it puts them down."
 	playsound(passenger.loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
-	carrier.visible_message(SPAN_NOTICE("\The [carrier] lifts \the [passenger] onto [carrier.get_pronoun("his")] shoulders!"), SPAN_NOTICE("You lift \the [passenger] onto your shoulders!"))
+	carrier.visible_message(SPAN_NOTICE("\The [visual_actor(carrier)] lifts \the [visual_actor(passenger)] onto [carrier.get_pronoun("his")] shoulders!"), SPAN_NOTICE("You lift \the [visual_actor(passenger)] onto your shoulders!"))
 	return TRUE
 
 /obj/item/grab/on_support_lost()
@@ -137,14 +137,14 @@
 		organ_signal_target = grabbed_mob
 		RegisterSignal(organ_signal_target, COMSIG_ORGAN_DISMEMBERED, PROC_REF(on_organ_loss))
 		if(grabbed_mob != grabber)
-			visible_message(SPAN_DANGER("\The [grabber] grabs [grabbed_mob]'s [O.name]!"))
+			visible_message(SPAN_DANGER("\The [visual_actor(grabber)] grabs [visual_actor(grabbed_mob)]'s [O.name]!"))
 		else
-			visible_message(SPAN_NOTICE("\The [grabber] grabs [grabber.get_pronoun("his")] [O.name]."))
+			visible_message(SPAN_NOTICE("\The [visual_actor(grabber)] grabs [grabber.get_pronoun("his")] [O.name]."))
 	else
 		if(grabbed != grabber)
-			visible_message(SPAN_NOTICE("\The [grabber] grabs \the [grabbed]."))
+			visible_message(SPAN_NOTICE("\The [visual_actor(grabber)] grabs \the [visual_actor(grabbed)]."))
 		else
-			visible_message(SPAN_NOTICE("\The [grabber] grabs [grabber.get_pronoun("himself")]."))
+			visible_message(SPAN_NOTICE("\The [visual_actor(grabber)] grabs [grabber.get_pronoun("himself")]."))
 
 	update_grip_name()
 	if(grabbed_mob && grabber?.a_intent == I_HURT)
@@ -612,8 +612,8 @@
 	bench_pressing = TRUE
 
 	user.visible_message(
-		SPAN_NOTICE("\The [user] braces and starts bench pressing \the [grabbed]!"),
-		SPAN_NOTICE("You brace and start bench pressing \the [grabbed]!")
+		SPAN_NOTICE("\The [visual_actor(user)] braces and starts bench pressing \the [visual_actor(grabbed)]!"),
+		SPAN_NOTICE("You brace and start bench pressing \the [visual_actor(grabbed)]!")
 	)
 	animate(grabbed, pixel_y = starting_pixel_y + lift_height, time = 0.5 SECONDS, easing = QUAD_EASING | EASE_OUT)
 	if(!do_after(user, 0.5 SECONDS, grabbed, DO_EXERCISE))
@@ -644,8 +644,8 @@
 
 	if(lift_capacity < carried_mass)
 		user.visible_message(
-			SPAN_NOTICE("\The [user] only manages to lift \the [grabbed] part of the way before lowering them again."),
-			SPAN_NOTICE("You only manage to lift \the [grabbed] part of the way before lowering them again.")
+			SPAN_NOTICE("\The [visual_actor(user)] only manages to lift \the [visual_actor(grabbed)] part of the way before lowering them again."),
+			SPAN_NOTICE("You only manage to lift \the [visual_actor(grabbed)] part of the way before lowering them again.")
 		)
 		return FALSE
 
@@ -665,7 +665,7 @@
 		user.adjustNutritionLoss(exertion_level * 5 * HUNGER_FACTOR)
 		user.adjustHydrationLoss(exertion_level * 5 * THIRST_FACTOR)
 	user.visible_message(
-		SPAN_NOTICE("\The [user] bench presses \the [grabbed] [effort_message]!"),
-		SPAN_NOTICE("You bench press \the [grabbed] [effort_message]!")
+		SPAN_NOTICE("\The [visual_actor(user)] bench presses \the [visual_actor(grabbed)] [effort_message]!"),
+		SPAN_NOTICE("You bench press \the [visual_actor(grabbed)] [effort_message]!")
 	)
 	return TRUE

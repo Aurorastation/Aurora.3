@@ -40,7 +40,7 @@
 			var/drink_moodlet_value = 5 * bar_skill.skill_level
 			var/drink_quality = rand(1, 20) + 3 * bar_skill.skill_level
 			if (!isnull(drink_moodlet_value))
-				src.visible_message(SPAN_NOTICE("[user] stirs \the [src] with \the [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
+				src.visible_message(SPAN_NOTICE("[visual_actor(user)] stirs \the [src] with \the [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
 				src.LoadComponent(/datum/component/drink_moodlet_provider, drink_moodlet_value, FALSE, drink_quality)
 	return ..()
 
@@ -57,15 +57,15 @@
 			to_chat(user, SPAN_WARNING("[H.get_name_for(user)] needs to be holding a glass to perform a toast."))
 			return
 		else
-			user.visible_message("<b>[user]</b> holds \the [src] out for a toast with [H].")
+			user.visible_message("<b>[visual_actor(user)]</b> holds \the [src] out for a toast with [visual_actor(H)].")
 			if(tgui_alert(H, "[user.get_name_for(H)] wants to do a toast with you. Will you accept it?", , list("Yes", "No")) == "No")
-				H.visible_message("<b>[H]</b> pushes [user]'s hand away.")
+				H.visible_message("<b>[visual_actor(H)]</b> pushes [visual_actor(user)]'s hand away.")
 				return
 			if(!user.Adjacent(H))
 				to_chat(user, SPAN_WARNING("You need to remain next to [H.get_name_for(user)]!"))
 				to_chat(H, SPAN_WARNING("You need to remain next to [user.get_name_for(H)]!"))
 				return
-			user.visible_message("<b>[user]</b> clinks \the [src] with [H]'s [glass.name].")
+			user.visible_message("<b>[visual_actor(user)]</b> clinks \the [src] with [visual_actor(H)]'s [glass.name].")
 			playsound(user.loc, pick('sound/items/glass_clink_1.ogg', 'sound/items/glass_clink_2.ogg', 'sound/items/glass_clink_3.ogg'), 50, 0, vary = FALSE)
 			return
 	..()

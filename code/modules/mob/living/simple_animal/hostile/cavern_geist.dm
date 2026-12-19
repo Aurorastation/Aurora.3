@@ -71,7 +71,7 @@
 		to_chat(src, SPAN_WARNING("You must wait a little while before we can use this ability again!"))
 		return
 
-	visible_message(SPAN_WARNING("\The [src] begins ripping apart and feasting on [target]!"))
+	visible_message(SPAN_WARNING("\The [visual_actor(src)] begins ripping apart and feasting on [visual_actor(target)]!"))
 	is_devouring = TRUE
 
 	target.adjustBruteLoss(35)
@@ -81,7 +81,7 @@
 		src.is_devouring = FALSE
 		return FALSE
 
-	visible_message(SPAN_WARNING("[src] tears a chunk from \the [target]'s flesh!"))
+	visible_message(SPAN_WARNING("[visual_actor(src)] tears a chunk from \the [visual_actor(target)]'s flesh!"))
 
 	target.adjustBruteLoss(35)
 
@@ -90,8 +90,8 @@
 		is_devouring = FALSE
 		return FALSE
 
-	visible_message(SPAN_WARNING("[target] is completely devoured by [src]!"), \
-						SPAN_WARNING("You completely devour \the [target]!"))
+	visible_message(SPAN_WARNING("[visual_actor(target)] is completely devoured by [visual_actor(src)]!"), \
+						SPAN_WARNING("You completely devour \the [visual_actor(target)]!"))
 	target.gib()
 	rejuvenate()
 	updatehealth()

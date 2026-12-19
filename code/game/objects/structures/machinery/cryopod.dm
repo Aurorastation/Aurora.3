@@ -388,7 +388,7 @@
 
 	if(force_announce || is_station_level(z))
 		GLOB.global_announcer.autosay("[occupant.real_name], [occupant.mind.role_alt_title], [on_store_message] [on_store_location].", "[on_store_name]")
-	visible_message(SPAN_NOTICE("\The [src] hums and hisses as it moves [occupant] to [on_store_location]."), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_NOTICE("\The [src] hums and hisses as it moves [visual_actor(occupant)] to [on_store_location]."), visible_message_flags = LOCAL_MESSAGE)
 	playsound(loc, on_store_sound, 25)
 	if(ishuman(occupant))
 		var/mob/living/carbon/human/H = occupant
@@ -459,7 +459,7 @@
 	if(!willing)
 		return
 
-	user.visible_message(SPAN_NOTICE("\The [user] starts [M == user ? "climbing into" : "putting \the [M] into"] \the [name]."), SPAN_NOTICE("You start [M == user ? "climbing into" : "putting \the [M] into"] \the [name]."), vision_distance = 3)
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts [M == user ? "climbing into" : "putting \the [visual_actor(M)] into"] \the [name]."), SPAN_NOTICE("You start [M == user ? "climbing into" : "putting \the [visual_actor(M)] into"] \the [name]."), vision_distance = 3)
 	if(do_after(user, 2 SECOND, M, DO_UNIQUE))
 		if(!M)
 			return TRUE

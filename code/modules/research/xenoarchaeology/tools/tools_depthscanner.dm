@@ -84,7 +84,7 @@
 	if(!power_supply.use_per_use(scan_power_cost))
 		balloon_alert(user, "not enough charge!")
 		return
-	user.visible_message(SPAN_NOTICE("[user] scans [A], the air around them humming gently."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] scans [visual_actor(A)], the air around them humming gently."))
 	var/arch_skill = GET_SKILL_LEVEL(user, ARCHAOLOGY_SKILL_COMPONENT) || SKILL_LEVEL_UNFAMILIAR
 	if(istype(A,/turf/simulated/mineral))
 		var/turf/simulated/mineral/M = A

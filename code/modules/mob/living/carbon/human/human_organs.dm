@@ -118,7 +118,7 @@
 		if(!E)
 			continue
 		if(BP_IS_ROBOTIC(E))
-			visible_message("<B>\The [src]</B> drops what they were holding, [get_pronoun("his")] [E.name] malfunctioning!")
+			visible_message("<B>\The [visual_actor(src)]</B> drops what they were holding, [get_pronoun("his")] [E.name] malfunctioning!")
 			spark(5)
 			continue
 
@@ -131,13 +131,13 @@
 			var/emote_scream = pick("screams in pain", "lets out a sharp cry", "cries out")
 			var/emote_scream_alt = pick("scream in pain", "let out a sharp cry", "cry out")
 			visible_message(
-				"<B>\The [src]</B> [emote_scream] and drops what they were holding in their [grasp_name]!",
+				"<B>\The [visual_actor(src)]</B> [emote_scream] and drops what they were holding in their [grasp_name]!",
 				null,
 				"You hear someone [emote_scream_alt]!"
 			)
 			custom_pain("The sharp pain in your [E.name] forces you to drop what you were holding in your [grasp_name]!", 30)
 		else
-			visible_message("<B>\The [src]</B> drops what they were holding in their [grasp_name]!")
+			visible_message("<B>\The [visual_actor(src)]</B> drops what they were holding in their [grasp_name]!")
 
 /// Handles chem traces
 /mob/living/carbon/human/proc/handle_trace_chems()

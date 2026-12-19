@@ -165,7 +165,7 @@
 	var/damage = rand(0, 9)
 	if(!damage)
 		playsound(user.loc, SFX_PUNCH_MISS, 25, 1, -1)
-		visible_message(SPAN_DANGER("[user] has attempted to punch [target]!"))
+		visible_message(SPAN_DANGER("[visual_actor(user)] has attempted to punch [visual_actor(target)]!"))
 		return FALSE
 
 	var/obj/item/organ/external/limb = target.get_organ(ran_zone(target, user.zone_sel?.selecting))
@@ -175,11 +175,11 @@
 
 	playsound(user.loc, SFX_PUNCH, 25, 1, -1)
 
-	visible_message(SPAN_DANGER("[user] has punched [target]!"))
+	visible_message(SPAN_DANGER("[visual_actor(user)] has punched [visual_actor(target)]!"))
 
 	target.apply_damage(damage, DAMAGE_PAIN, limb)
 	if(damage >= 9)
-		visible_message(SPAN_DANGER("[user] has weakened [target]!"))
+		visible_message(SPAN_DANGER("[visual_actor(user)] has weakened [visual_actor(target)]!"))
 		target.apply_effect(4, WEAKEN)
 
 	return TRUE
@@ -300,7 +300,7 @@
 
 /obj/item/holo/esword/handle_shield(mob/user, var/on_back, var/damage, atom/damage_source = null, mob/attacker = null, var/def_zone = null, var/attack_text = "the attack")
 	if(active && default_parry_check(user, attacker, damage_source) && prob(50))
-		user.visible_message(SPAN_DANGER("\The [user] parries [attack_text] with \the [src]!"))
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] parries [attack_text] with \the [src]!"))
 
 		spark(user.loc, 5)
 		playsound(user.loc, 'sound/weapons/blade.ogg', 50, 1)
@@ -363,7 +363,7 @@
 
 /obj/item/holo/practicesword/handle_shield(mob/user, var/on_back, var/damage, atom/damage_source = null, mob/attacker = null, var/def_zone = null, var/attack_text = "the attack")
 	if(default_parry_check(user, attacker, damage_source) && prob(50))
-		user.visible_message(SPAN_DANGER("\The [user] parries [attack_text] with \the [src]!"))
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] parries [attack_text] with \the [src]!"))
 		playsound(user.loc, 'sound/weapons/bladeparry.ogg', 50, 1)
 		return BULLET_ACT_BLOCK
 	return BULLET_ACT_HIT
@@ -403,14 +403,14 @@
 
 	L.forceMove(src.loc)
 	L.Weaken(5)
-	visible_message(SPAN_WARNING("[G.grabber] dunks [L] into \the [src]!"), vision_distance = 3)
+	visible_message(SPAN_WARNING("[visual_actor(G.grabber)] dunks [visual_actor(L)] into \the [src]!"), vision_distance = 3)
 	qdel(G)
 	return TRUE
 
 /obj/structure/holohoop/attackby(obj/item/attacking_item, mob/user)
 	if (istype(attacking_item, /obj/item) && get_dist(src,user)<2)
 		user.drop_from_inventory(attacking_item, get_turf(src))
-		visible_message(SPAN_NOTICE("[user] dunks [attacking_item] into the [src]!"), vision_distance = 3, visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_NOTICE("[visual_actor(user)] dunks [attacking_item] into the [src]!"), vision_distance = 3, visible_message_flags = LOCAL_MESSAGE)
 		return
 
 /obj/structure/holohoop/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)

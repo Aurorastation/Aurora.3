@@ -367,7 +367,7 @@ Nymphs have 100 health, so without armor there is a small possibility for each n
 	//In this unfathomably rare case, the gestalt player simply dies as its mob is qdel'd.
 	//We will generally prevent this from happening by ensuring any nymph-joining functions leave one free for the host
 
-	visible_message(SPAN_WARNING("\The [src] quivers slightly, then splits apart with a wet slithering noise."))
+	visible_message(SPAN_WARNING("\The [visual_actor(src)] quivers slightly, then splits apart with a wet slithering noise."))
 	qdel(src)
 
 // Miscellaneous abilities
@@ -407,7 +407,7 @@ Slows you down while being used, and will be automatically retracted if both fee
 /mob/living/carbon/human/proc/root_enable()
 	RegisterSignal(src, COMSIG_LIMB_LOSS, PROC_REF(check_roots))
 
-	visible_message(SPAN_NOTICE("[src] extends an array of roots out from their feet, clutching at any available surface!")
+	visible_message(SPAN_NOTICE("[visual_actor(src)] extends an array of roots out from their feet, clutching at any available surface!")
 	, SPAN_NOTICE("You extend strong roots from your feet, serving as natural braces to keep your footing secure."))
 	ADD_TRAIT(src, TRAIT_SHOE_GRIP, TRAIT_SOURCE_SPECIES_VERB)
 	add_movespeed_modifier(/datum/movespeed_modifier/root_to_ground)
@@ -417,7 +417,7 @@ Slows you down while being used, and will be automatically retracted if both fee
 /mob/living/carbon/human/proc/root_disable()
 	UnregisterSignal(src, COMSIG_LIMB_LOSS)
 
-	visible_message(SPAN_NOTICE("[src] retracts the roots growing from their body.")
+	visible_message(SPAN_NOTICE("[visual_actor(src)] retracts the roots growing from their body.")
 	, SPAN_NOTICE("You retract your roots back into your body."))
 	REMOVE_TRAIT(src, TRAIT_SHOE_GRIP, TRAIT_SOURCE_SPECIES_VERB)
 	remove_movespeed_modifier(/datum/movespeed_modifier/root_to_ground)

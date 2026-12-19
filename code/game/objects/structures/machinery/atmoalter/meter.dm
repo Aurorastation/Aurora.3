@@ -148,7 +148,7 @@
 	to_chat(user, SPAN_NOTICE("You begin to unfasten \the [src]..."))
 	if(attacking_item.use_tool(src, user, unfasten_delay, volume = 50))
 		user.visible_message( \
-			SPAN_NOTICE("\The [user] unfastens \the [src]."), \
+			SPAN_NOTICE("\The [visual_actor(user)] unfastens \the [src]."), \
 			SPAN_NOTICE("You have unfastened \the [src]."), \
 			"You hear ratchet.")
 		new /obj/item/pipe_meter(src.loc)

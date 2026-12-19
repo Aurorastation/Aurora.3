@@ -104,17 +104,17 @@
 						return
 				if(!attacking_item.use_tool(src, user, 10, volume = 50))
 					return
-				user.visible_message(SPAN_NOTICE("[user] removes [src]'s protection panel."),
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] removes [src]'s protection panel."),
 				SPAN_NOTICE("You remove [src]'s protection panels, exposing the anchor bolts."))
 				build_state = BARRICADE_BSTATE_UNSECURED
 				return
 			if(attacking_item.tool_behaviour == TOOL_CROWBAR)
 				playsound(src.loc, 'sound/items/crowbar_pry.ogg', 25, 1)
 				if(linked)
-					user.visible_message(SPAN_NOTICE("[user] removes the linking on [src]."),
+					user.visible_message(SPAN_NOTICE("[visual_actor(user)] removes the linking on [src]."),
 					SPAN_NOTICE("You remove the linking on [src]."))
 				else if(linkable)
-					user.visible_message(SPAN_NOTICE("[user] sets up [src] for linking."),
+					user.visible_message(SPAN_NOTICE("[visual_actor(user)] sets up [src] for linking."),
 					SPAN_NOTICE("You set up [src] for linking."))
 				else
 					to_chat(user, SPAN_WARNING("The [src] has no linking points."))
@@ -131,7 +131,7 @@
 				tool_cooldown = world.time + 10
 				if(!attacking_item.use_tool(src, user, 10, volume = 50))
 					return
-				user.visible_message(SPAN_NOTICE("[user] set [src]'s protection panel back."),
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] set [src]'s protection panel back."),
 				SPAN_NOTICE("You set [src]'s protection panel back."))
 				build_state = BARRICADE_BSTATE_SECURED
 				return
@@ -140,7 +140,7 @@
 					return
 				if(!attacking_item.use_tool(src, user, 10, volume = 50))
 					return
-				user.visible_message(SPAN_NOTICE("[user] loosens [src]'s anchor bolts."),
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] loosens [src]'s anchor bolts."),
 				SPAN_NOTICE("You loosen [src]'s anchor bolts."))
 				anchored = FALSE
 				build_state = BARRICADE_BSTATE_MOVABLE
@@ -158,7 +158,7 @@
 					return
 				if(!attacking_item.use_tool(src, user, 10, volume = 50))
 					return
-				user.visible_message(SPAN_NOTICE("[user] secures [src]'s anchor bolts."),
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] secures [src]'s anchor bolts."),
 				SPAN_NOTICE("You secure [src]'s anchor bolts."))
 				anchored = TRUE
 				build_state = BARRICADE_BSTATE_UNSECURED
@@ -168,13 +168,13 @@
 				if(busy || tool_cooldown > world.time)
 					return
 				tool_cooldown = world.time + 10
-				user.visible_message(SPAN_NOTICE("[user] starts unseating [src]'s panels."),
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts unseating [src]'s panels."),
 				SPAN_NOTICE("You start unseating [src]'s panels."))
 				playsound(src.loc, 'sound/items/crowbar_pry.ogg', 25, 1)
 				busy = 1
 				if(attacking_item.use_tool(src, user, 8 SECONDS, volume = 50))
 					busy = 0
-					user.visible_message(SPAN_NOTICE("[user] takes [src]'s panels apart."),
+					user.visible_message(SPAN_NOTICE("[visual_actor(user)] takes [src]'s panels apart."),
 					SPAN_NOTICE("You take [src]'s panels apart."))
 					playsound(loc, 'sound/items/Deconstruct.ogg', 25, 1)
 					barricade_deconstruct(TRUE) //Note : Handles deconstruction too !
@@ -193,7 +193,7 @@
 		if(recentlyflipped)
 			to_chat(user, SPAN_NOTICE("\The [src] has been flipped too recently!"))
 			return
-		user.visible_message(SPAN_NOTICE("[user] flips [src] open."),
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] flips [src] open."),
 		SPAN_NOTICE("You flip [src] open."))
 		open(src)
 		recentlyflipped = TRUE
@@ -203,7 +203,7 @@
 		if(recentlyflipped)
 			to_chat(user, SPAN_NOTICE("\The [src] has been flipped too recently!"))
 			return
-		user.visible_message(SPAN_NOTICE("[user] flips [src] closed."),
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] flips [src] closed."),
 		SPAN_NOTICE("You flip [src] closed."))
 		close(src)
 		recentlyflipped = TRUE

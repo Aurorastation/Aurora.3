@@ -407,7 +407,7 @@
 		icon_state = base_state
 		anchored = FALSE
 		set_light(0)
-		src.visible_message(SPAN_NOTICE("<b>[user]</b> turns \the [src] off."), visible_message_flags = LOCAL_MESSAGE)
+		src.visible_message(SPAN_NOTICE("<b>[visual_actor(user)]</b> turns \the [src] off."), visible_message_flags = LOCAL_MESSAGE)
 	else
 		..()
 
@@ -426,7 +426,7 @@
 	newflag.anchored = TRUE
 	newflag.name = newflag.singular_name
 	newflag.icon_state = "[newflag.base_state]_open"
-	newflag.visible_message(SPAN_NOTICE("<b>[user]</b> plants \the [newflag] firmly in the ground."), visible_message_flags = LOCAL_MESSAGE)
+	newflag.visible_message(SPAN_NOTICE("<b>[visual_actor(user)]</b> plants \the [newflag] firmly in the ground."), visible_message_flags = LOCAL_MESSAGE)
 	newflag.set_light(2)
 	src.use(1)
 
@@ -662,7 +662,7 @@
 	origin_tech = list(TECH_BLUESPACE = 2, TECH_PHORON = 4, TECH_ENGINEERING = 4)
 
 /obj/item/wormhole_jaunter/attack_self(mob/user)
-	user.visible_message(SPAN_NOTICE("\The [user] activates \the [src]!"))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] activates \the [src]!"))
 	feedback_add_details("jaunter", "U") // user activated
 	activate(user)
 
@@ -796,7 +796,7 @@
 			M.icon_state = M.icon_living
 			M.desc = initial(M.desc)
 			loaded = FALSE
-			user.visible_message(SPAN_NOTICE("\The [user] revives \the [M] by injecting it with \the [src]."))
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] revives \the [visual_actor(M)] by injecting it with \the [src]."))
 			feedback_add_details("lazarus_injector", "[M.type]")
 			playsound(src, 'sound/effects/refill.ogg', 50, TRUE)
 			update_icon()
@@ -1190,7 +1190,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 
 /obj/structure/sculpting_block/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.tool_behaviour == TOOL_WRENCH)
-		visible_message("<b>[user]</b> starts to [anchored ? "un" : ""]anchor \the [src].", SPAN_NOTICE("You start to [anchored ? "un" : ""]anchor \the [src]."), visible_message_flags = LOCAL_MESSAGE)
+		visible_message("<b>[visual_actor(user)]</b> starts to [anchored ? "un" : ""]anchor \the [src].", SPAN_NOTICE("You start to [anchored ? "un" : ""]anchor \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		if(attacking_item.use_tool(src, user, 50, volume = 50))
 			anchored = !anchored
 
@@ -1214,7 +1214,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 			busy_sculpting = FALSE
 			return
 
-		user.visible_message(SPAN_NOTICE("\The [user] begins sculpting."), SPAN_NOTICE("You begin sculpting."))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins sculpting."), SPAN_NOTICE("You begin sculpting."))
 
 		if(prob(25))
 			playsound(loc, 'sound/items/Screwdriver.ogg', 20, TRUE)
@@ -1235,7 +1235,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 		if(!successfully_sculpted)
 			return
 
-		user.visible_message(SPAN_NOTICE("\The [user] finishes sculpting their magnum opus!"), SPAN_NOTICE("You finish sculpting a masterpiece."))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] finishes sculpting their magnum opus!"), SPAN_NOTICE("You finish sculpting a masterpiece."))
 		sculpted = finish_sculpture(choice, user)
 		if(sculpted == TRUE_QDEL)
 			qdel(src)
@@ -1475,7 +1475,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 	var/lift_height = strain <= 1 ? 8 : 3
 
 	being_lifted = TRUE
-	user.visible_message(SPAN_NOTICE("\The [user] starts a repetition with \the [src]."), SPAN_NOTICE("You start lifting \the [src]."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts a repetition with \the [src]."), SPAN_NOTICE("You start lifting \the [src]."))
 
 	if(!do_after(user, half_rep_time, src, DO_DEFAULT | DO_BOTH_UNIQUE_ACT) || !set_lift_height(user, lift_height))
 		finish_lift(user)
@@ -1487,7 +1487,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 
 	finish_lift(user)
 	if(strain > 1)
-		user.visible_message(SPAN_WARNING("\The [user] only manages a partial repetition with \the [src]."), SPAN_WARNING("The weight is beyond your lifting capacity; you only manage a partial repetition."))
+		user.visible_message(SPAN_WARNING("\The [visual_actor(user)] only manages a partial repetition with \the [src]."), SPAN_WARNING("The weight is beyond your lifting capacity; you only manage a partial repetition."))
 		return
 
 	if(!synth)
@@ -1504,7 +1504,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 		effort_message = "without much trouble"
 	else
 		effort_message = "with ease"
-	user.visible_message(SPAN_NOTICE("\The [user] completes a repetition with \the [src] [effort_message]."), SPAN_NOTICE("You complete the repetition [effort_message]."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] completes a repetition with \the [src] [effort_message]."), SPAN_NOTICE("You complete the repetition [effort_message]."))
 
 /// Keep the lift on this item's image, including redraws for scaled or prone mobs.
 /obj/item/gym_dumbbell/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot, main_call = TRUE)
@@ -1586,7 +1586,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 
 	weight = new_weight
 
-	usr.visible_message(SPAN_NOTICE("\The [usr] adjusts \the [src]'s weight level."), SPAN_NOTICE("You set \the [src] to [weight * weight_per_level] kg."))
+	usr.visible_message(SPAN_NOTICE("\The [visual_actor(usr)] adjusts \the [src]'s weight level."), SPAN_NOTICE("You set \the [src] to [weight * weight_per_level] kg."))
 
 	playsound(src, 'sound/machines/click.ogg', 50, TRUE)
 	return TRUE
@@ -1627,7 +1627,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 				else
 					var/failure_index = clamp(1 + round(shortfall / weight_per_level), 1, length(fail_message))
 					message = fail_message[failure_index]
-				user.visible_message(SPAN_NOTICE("\The [user] fails to lift the weights[message]."), SPAN_NOTICE("You fail to lift the weights[message]."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] fails to lift the weights[message]."), SPAN_NOTICE("You fail to lift the weights[message]."))
 			else
 				if(!synth)
 					var/adj_weight = weight * 5
@@ -1635,7 +1635,7 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 					user.adjustHydrationLoss(adj_weight * THIRST_FACTOR)
 				var/success_index = clamp(1 + round((lift_capacity - selected_mass) / weight_per_level), 1, length(success_message))
 				message = success_message[success_index]
-				user.visible_message(SPAN_NOTICE("\The [user] lift\s the weights [message]."), SPAN_NOTICE("You lift the weights [message]."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] lift\s the weights [message]."), SPAN_NOTICE("You lift the weights [message]."))
 		being_used = FALSE
 
 /******************************Seismic Charge*******************************/

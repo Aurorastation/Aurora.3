@@ -67,7 +67,7 @@
 		return
 
 	is_in_use = TRUE
-	user.visible_message("<b>[user]</b> begins waving \the [src] around \the [target]...", SPAN_NOTICE("You prepare to wirelessly charge \the [target]..."), vision_distance = 3)
+	user.visible_message("<b>[visual_actor(user)]</b> begins waving \the [src] around \the [visual_actor(target)]...", SPAN_NOTICE("You prepare to wirelessly charge \the [visual_actor(target)]..."), vision_distance = 3)
 	if(!do_after(user, 50, target))
 		is_in_use = FALSE
 		return

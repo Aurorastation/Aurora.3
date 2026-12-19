@@ -44,7 +44,7 @@
 
 /obj/structure/gore/hitby(atom/movable/hitting_atom, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	. = ..()
-	visible_message(SPAN_WARNING("\The [src] was hit by \the [hitting_atom]."), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_WARNING("\The [src] was hit by \the [visual_actor(hitting_atom)]."), visible_message_flags = LOCAL_MESSAGE)
 	playsound(loc, 'sound/effects/attackblob.ogg', 100, TRUE)
 	var/throw_force = 0
 	if(isobj(hitting_atom))

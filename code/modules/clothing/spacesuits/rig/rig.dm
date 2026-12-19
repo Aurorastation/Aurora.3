@@ -346,7 +346,7 @@
 
 	if(!seal_target && !suit_is_deployed())
 		wearer.visible_message(
-			SPAN_DANGER("[wearer]'s suit flashes an error light."),
+			SPAN_DANGER("[visual_actor(wearer)]'s suit flashes an error light."),
 			SPAN_DANGER("Your suit flashes an error light. It can't function properly without being fully deployed.")
 		)
 		playsound(src, 'sound/items/rfd_empty.ogg', 20, FALSE)
@@ -364,7 +364,7 @@
 
 	if(!failed_to_seal)
 		if(!instant)
-			wearer.visible_message(SPAN_NOTICE("[wearer]'s suit emits a quiet hum as it begins to adjust its seals."),
+			wearer.visible_message(SPAN_NOTICE("[visual_actor(wearer)]'s suit emits a quiet hum as it begins to adjust its seals."),
 									SPAN_NOTICE("With a quiet hum, the suit begins running checks and adjusting components."))
 
 			if(seal_delay && !wait_for_adjustment(seal_delay))
@@ -907,14 +907,14 @@
 /obj/item/rig/check_equipped(mob/living/carbon/human/M, slot, assisted_equip = FALSE)
 	if(istype(M) && slot == slot_back_str)
 		if(!assisted_equip && seal_delay > 0)
-			M.visible_message(SPAN_NOTICE("[M] starts putting on \the [src]..."), SPAN_NOTICE("You start putting on \the [src]..."))
+			M.visible_message(SPAN_NOTICE("[visual_actor(M)] starts putting on \the [src]..."), SPAN_NOTICE("You start putting on \the [src]..."))
 			if(!do_after(M, seal_delay))
 				return FALSE
 
 		if(wearer && wearer != M)
 			unregister_wearer_signals(wearer)
 
-		M.visible_message(SPAN_NOTICE("<b>[M] struggles into \the [src].</b>"), SPAN_NOTICE("<b>You struggle into \the [src].</b>"))
+		M.visible_message(SPAN_NOTICE("<b>[visual_actor(M)] struggles into \the [src].</b>"), SPAN_NOTICE("<b>You struggle into \the [src].</b>"))
 		wearer = M
 		wearer.wearing_rig = src
 		register_wearer_signals(wearer)

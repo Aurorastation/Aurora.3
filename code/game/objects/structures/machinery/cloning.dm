@@ -251,9 +251,9 @@
 				anchored = 1
 			attacking_item.play_tool_sound(get_turf(src), 100)
 			if(anchored)
-				user.visible_message("[user] secures [src] to the floor.", "You secure [src] to the floor.")
+				user.visible_message("[visual_actor(user)] secures [src] to the floor.", "You secure [src] to the floor.")
 			else
-				user.visible_message("[user] unsecures [src] from the floor.", "You unsecure [src] from the floor.")
+				user.visible_message("[visual_actor(user)] unsecures [src] from the floor.", "You unsecure [src] from the floor.")
 		return TRUE
 	else
 		return ..()

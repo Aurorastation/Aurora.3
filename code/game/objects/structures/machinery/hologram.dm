@@ -107,7 +107,7 @@ Possible to do for anyone motivated enough:
 /obj/structure/machinery/hologram/holopad/attack_hand(var/mob/user)
 	. = ..()
 	if(user.Adjacent(src))
-		user.visible_message("<b>[user]</b> presses their foot down on \the [src]'s easy-select multi-function button.", SPAN_NOTICE("You press your foot down on \the [src]'s easy-select multi-function button."))
+		user.visible_message("<b>[visual_actor(user)]</b> presses their foot down on \the [src]'s easy-select multi-function button.", SPAN_NOTICE("You press your foot down on \the [src]'s easy-select multi-function button."))
 	if(incoming_connection)
 		audible_message("The pad hums quietly as it establishes a connection.", audible_message_flags = LOCAL_MESSAGE)
 		take_call()
@@ -308,7 +308,7 @@ Possible to do for anyone motivated enough:
 		user.eyeobj.setLoc(get_turf(src))
 
 	if(!LAZYISIN(active_holograms, user)) //If there is no hologram, possibly make one.
-		visible_message("A holographic image of [user] flicks to life right before your eyes!", visible_message_flags = LOCAL_MESSAGE)
+		visible_message("A holographic image of [visual_actor(user)] flicks to life right before your eyes!", visible_message_flags = LOCAL_MESSAGE)
 		user.holo = src
 		create_holo(user)
 	else //If there is a hologram, remove it.

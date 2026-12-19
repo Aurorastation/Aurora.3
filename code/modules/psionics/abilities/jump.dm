@@ -30,5 +30,5 @@
 	. = ..()
 	if(!.)
 		return
-	user.visible_message(SPAN_WARNING("[user] warps and disappears!"), SPAN_WARNING("You weave the Nlom to bring you to your destination!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)] warps and disappears!"), SPAN_WARNING("You weave the Nlom to bring you to your destination!"))
 	do_teleport(user, hit_atom)

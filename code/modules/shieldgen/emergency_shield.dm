@@ -185,13 +185,13 @@
 		return
 
 	if(active)
-		user.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [user] deactivates the shield generator."), \
+		user.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [visual_actor(user)] deactivates the shield generator."), \
 			SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] You deactivate the shield generator."), \
 			"You hear heavy droning fade out.")
 		shields_down()
 
 	else
-		user.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [user] activate the shield generator."), \
+		user.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [visual_actor(user)] activate the shield generator."), \
 			SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] You activate the shield generator."), \
 			"You hear heavy droning.")
 		shields_up()
@@ -235,7 +235,7 @@
 			add_fingerprint(user)
 			if(!anchored && active)
 				shields_down()
-			var/others_msg = anchored ? "<b>[user]</b> secures the external reinforcing bolts to the floor." : "<b>[user]</b> unsecures the external reinforcing bolts."
+			var/others_msg = anchored ? "<b>[visual_actor(user)]</b> secures the external reinforcing bolts to the floor." : "<b>[visual_actor(user)]</b> unsecures the external reinforcing bolts."
 			var/self_msg = anchored ? "You secure the external reinforcing bolts to the floor." : "You unsecure the external reinforcing bolts."
 			user.visible_message(others_msg, SPAN_NOTICE(self_msg), SPAN_NOTICE("You hear a ratcheting noise."))
 			update_icon()
@@ -397,7 +397,7 @@
 
 /obj/structure/machinery/shield/hitby(atom/movable/hitting_atom, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	//Let everyone know we've been hit!
-	visible_message(SPAN_NOTICE("<B>\[src] was hit by [hitting_atom].</B>"), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_NOTICE("<B>\[src] was hit by [visual_actor(hitting_atom)].</B>"), visible_message_flags = LOCAL_MESSAGE)
 
 	//Super realistic, resource-intensive, real-time damage calculations.
 	var/tforce = 0

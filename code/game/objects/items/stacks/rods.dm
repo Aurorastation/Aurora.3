@@ -97,7 +97,7 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 		var/obj/item/stack/medical/splint/makeshift/new_splint = new(user.loc)
 		new_splint.add_fingerprint(user)
 
-		user.visible_message(SPAN_NOTICE("\The [user] constructs \a [new_splint] out of a [singular_name]."), \
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] constructs \a [new_splint] out of a [singular_name]."), \
 				SPAN_NOTICE("You use make \a [new_splint] out of a [singular_name]."))
 		use(1)
 		return
@@ -154,7 +154,7 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 		return
 
 	user.visible_message(
-		SPAN_NOTICE("[user] starts unrolling and setting up a section of chainlink fencing."),
+		SPAN_NOTICE("[visual_actor(user)] starts unrolling and setting up a section of chainlink fencing."),
 		SPAN_NOTICE("You start unrolling and setting up a section of chainlink fencing.")
 	)
 
@@ -174,7 +174,7 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 	fence.add_fingerprint(user)
 	playsound(fence, 'sound/effects/barbed_wire_movement.ogg', 40, TRUE)
 	user.visible_message(
-		SPAN_NOTICE("[user] finishes setting up a section of chainlink fencing."),
+		SPAN_NOTICE("[visual_actor(user)] finishes setting up a section of chainlink fencing."),
 		SPAN_NOTICE("You finish setting up a section of chainlink fencing.")
 	)
 	use(1)
@@ -206,7 +206,7 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 		to_chat(user, SPAN_WARNING("The liquidbag barricade must be constructed on a proper surface!"))
 		return
 
-	user.visible_message(SPAN_NOTICE("[user] starts assembling a liquidbag barricade."),
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts assembling a liquidbag barricade."),
 	SPAN_NOTICE("You start assembling a liquidbag barricade."))
 
 	if(!do_after(user, 3 SECONDS, do_flags = DO_REPAIR_CONSTRUCT))
@@ -222,7 +222,7 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 		build_stack = 5
 
 	var/obj/structure/barricade/liquid/SB = new(user.loc, user, user.dir, build_stack)
-	user.visible_message(SPAN_NOTICE("[user] assembles a liquidbag barricade."),
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] assembles a liquidbag barricade."),
 	SPAN_NOTICE("You assemble a liquidbag barricade."))
 	SB.set_dir(user.dir)
 	SB.add_fingerprint(user)

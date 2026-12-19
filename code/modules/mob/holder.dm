@@ -155,11 +155,11 @@
 			var/mob/living/carbon/human/H = M
 			switch(H.a_intent)
 				if(I_HELP)
-					H.visible_message(SPAN_NOTICE("[H] pets [contained]."))
+					H.visible_message(SPAN_NOTICE("[visual_actor(H)] pets [visual_actor(contained)]."))
 
 				if(I_HURT)
 					contained.adjustBruteLoss(3)
-					H.visible_message(SPAN_ALERT("[H] crushes [contained]."))
+					H.visible_message(SPAN_ALERT("[visual_actor(H)] crushes [visual_actor(contained)]."))
 	else
 		to_chat(M, "[contained] is dead.")
 
@@ -190,7 +190,7 @@
 		//We have to play it as a visible message on the grabber, because the normal death message played on the dying mob won't show if it's being held
 		var/mob/M = get_holding_mob()
 		if (M)
-			M.visible_message("<b>[contained.name]</b> dies.")
+			M.visible_message("<b>[visual_actor(contained, contained.name)]</b> dies.")
 	//update_icon()
 
 

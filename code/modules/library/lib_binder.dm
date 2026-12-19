@@ -22,7 +22,7 @@
 		var/turf/work_turf = get_turf(src)
 		user.drop_from_inventory(paper, src)
 		user.visible_message(
-			SPAN_NOTICE("\The [user] loads some paper into \the [src]."),
+			SPAN_NOTICE("\The [visual_actor(user)] loads some paper into \the [src]."),
 			SPAN_NOTICE("You load some paper into \the [src]."))
 		visible_message(SPAN_NOTICE("\The [src] begins to hum as it warms up its printing drums."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(work_turf, 'sound/items/bureaucracy/binder.ogg', 75, 1)
@@ -47,12 +47,12 @@
 		attacking_item.play_tool_sound(get_turf(src), 75)
 		if(anchored)
 			user.visible_message(
-				SPAN_NOTICE("\The [user] unsecures \the [src] from the floor."),
+				SPAN_NOTICE("\The [visual_actor(user)] unsecures \the [src] from the floor."),
 				SPAN_NOTICE("You unsecure \the [src] from the floor."),
 				SPAN_WARNING("You hear a ratcheting noise."))
 		else
 			user.visible_message(
-				SPAN_NOTICE("\The [user] secures \the [src] to the floor."),
+				SPAN_NOTICE("\The [visual_actor(user)] secures \the [src] to the floor."),
 				SPAN_NOTICE("You secure \the [src] to the floor."),
 				SPAN_WARNING("You hear a ratcheting noise."))
 		anchored = !anchored

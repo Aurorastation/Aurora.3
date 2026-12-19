@@ -5,7 +5,7 @@
 /obj/item/evidencebag/plasticbag/attack_self(mob/user)
 	if(contents.len)
 		var/obj/item/I = contents[1]
-		user.visible_message("<b>[user]</b> takes \the [I] out of \the [src].", SPAN_NOTICE("You take \the [I] out of \the [src]."),\
+		user.visible_message("<b>[visual_actor(user)]</b> takes \the [I] out of \the [src].", SPAN_NOTICE("You take \the [I] out of \the [src]."),\
 		"You hear someone rustle around in a plastic bag, and remove something.")
 		ClearOverlays()	//remove the overlays
 

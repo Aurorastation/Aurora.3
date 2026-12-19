@@ -147,7 +147,7 @@
 				to_chat(usr, SPAN_NOTICE("[H.get_name_for(usr)]'s ribs are already punctured!"))
 				return
 			last_jab = world.time
-			user.visible_message("<b>[user]</b> aims \the [src] between [P] ribs!", SPAN_NOTICE("You aim \the [src] between [SM] ribs!"))
+			user.visible_message("<b>[visual_actor(user)]</b> aims \the [src] between [P] ribs!", SPAN_NOTICE("You aim \the [src] between [SM] ribs!"))
 			var/med_skill = get_medical_injection_skill(user)
 			var/rib_delay = 1.5 SECONDS
 			var/rib_damage = 3
@@ -163,13 +163,13 @@
 					rib_damage = 1
 			if(!do_mob(user, target, rib_delay))
 				last_jab = 0 //Resets to try again immediately
-				user.visible_message("<b>[user]</b> fumbles with \the [src]!", SPAN_NOTICE("You fumble with \the [src]!"))
+				user.visible_message("<b>[visual_actor(user)]</b> fumbles with \the [src]!", SPAN_NOTICE("You fumble with \the [src]!"))
 				return
 			var/blocked = H.get_blocked_ratio(BP_CHEST, DAMAGE_BRUTE, DAMAGE_FLAG_SHARP, damage = 5)
 			if(blocked > 20)
-				user.visible_message("<b>[user]</b> jabs \the [src] into [H], but their armor blocks it!", SPAN_WARNING("You jab \the [src] into [H], but their armor blocks it!"))
+				user.visible_message("<b>[visual_actor(user)]</b> jabs \the [src] into [visual_actor(H)], but their armor blocks it!", SPAN_WARNING("You jab \the [src] into [visual_actor(H)], but their armor blocks it!"))
 				return
-			user.visible_message("<b>[user]</b> jabs \the [src] between [P] ribs!", SPAN_NOTICE("You jab \the [src] between [SM] ribs!"))
+			user.visible_message("<b>[visual_actor(user)]</b> jabs \the [src] between [P] ribs!", SPAN_NOTICE("You jab \the [src] between [SM] ribs!"))
 			H.apply_damage(rib_damage, DAMAGE_BRUTE, BP_CHEST)
 			H.custom_pain("The pain in your chest is living hell!", 50, affecting = H.organs_by_name[BP_CHEST])
 			L.oxygen_deprivation = 0
@@ -212,7 +212,7 @@
 
 					to_chat(user, SPAN_NOTICE("You take a blood sample from [target.get_name_for(user)]."))
 					for(var/mob/O in viewers(4, user))
-						O.show_message(SPAN_NOTICE("[user] takes a blood sample from [target]."), 1)
+						O.show_message(SPAN_NOTICE("[visual_actor(user)] takes a blood sample from [visual_actor(target)]."), 1)
 
 			else //if not mob
 				if(!target.reagents.total_volume)
@@ -280,9 +280,9 @@
 
 				if(!do_mob(user, target, inject_time))
 					last_jab = 0
-					user.visible_message("<b>[user]</b> fumbles with \the [src]!", SPAN_NOTICE("You fumble with \the [src]!"))
+					user.visible_message("<b>[visual_actor(user)]</b> fumbles with \the [src]!", SPAN_NOTICE("You fumble with \the [src]!"))
 					return
-				user.visible_message(SPAN_WARNING("[user] injects [target] with \the [src]!"))
+				user.visible_message(SPAN_WARNING("[visual_actor(user)] injects [visual_actor(target)] with \the [src]!"))
 				if(med_skill <= SKILL_LEVEL_UNFAMILIAR && isliving(target))
 					var/mob/living/L = target
 					L.apply_damage(1, DAMAGE_BRUTE, user.zone_sel.selecting)
@@ -301,7 +301,7 @@
 				admin_inject_log(user, target, src, contained, reagents.get_temperature(), trans)
 			else
 				trans = reagents.trans_to(target, amount_per_transfer_from_this)
-			user.visible_message(SPAN_WARNING("[user] injects [target] with \the [src]!"),SPAN_NOTICE("You inject [trans] units of the solution. \The [src] now contains [src.reagents.total_volume] units."),2)
+			user.visible_message(SPAN_WARNING("[visual_actor(user)] injects [visual_actor(target)] with \the [src]!"),SPAN_NOTICE("You inject [trans] units of the solution. \The [src] now contains [src.reagents.total_volume] units."),2)
 			if (reagents.total_volume <= 0 && mode == SYRINGE_INJECT)
 				mode = SYRINGE_DRAW
 				update_icon()
@@ -359,7 +359,7 @@
 
 		var/armor = H.get_blocked_ratio(target_zone, DAMAGE_BRUTE, damage_flags = DAMAGE_FLAG_SHARP, damage = 5)*100
 		if (target != user && armor > 50)
-			user.visible_message(SPAN_DANGER("[user] tries to stab \the [target] in the [hit_area] with \the [src], but the attack is deflected by [target.get_pronoun("his")] armor!"), SPAN_WARNING("You try to stab \the [target] in the [hit_area] with \the [src], but the attack is deflected by [target.get_pronoun("his")] armor!"))
+			user.visible_message(SPAN_DANGER("[visual_actor(user)] tries to stab \the [visual_actor(target)] in the [hit_area] with \the [src], but the attack is deflected by [target.get_pronoun("his")] armor!"), SPAN_WARNING("You try to stab \the [visual_actor(target)] in the [hit_area] with \the [src], but the attack is deflected by [target.get_pronoun("his")] armor!"))
 			user.remove_from_mob(src)
 			qdel(src)
 
@@ -369,13 +369,13 @@
 
 			return
 
-		user.visible_message(SPAN_DANGER("[user] stabs [target] in \the [hit_area] with [src.name]!"))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] stabs [visual_actor(target)] in \the [hit_area] with [src.name]!"))
 
 		if(affecting.take_damage(3))
 			H.UpdateDamageIcon()
 
 	else
-		user.visible_message(SPAN_DANGER("[user] stabs [target] with [src.name]!"))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] stabs [visual_actor(target)] with [src.name]!"))
 		target.take_organ_damage(3)// 7 is the same as crowbar punch
 
 	var/syringestab_amount_transferred = rand(0, (reagents.total_volume / 2)) //nerfed by popular demand

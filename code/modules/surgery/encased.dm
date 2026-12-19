@@ -37,8 +37,8 @@
 		return
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
-	user.visible_message("[user] begins to cut through [target]'s [affected.encased] with \the [tool].", \
-		"You begin to cut through [target]'s [affected.encased] with \the [tool].")
+	user.visible_message("[visual_actor(user)] begins to cut through [visual_actor(target)]'s [affected.encased] with \the [tool].", \
+		"You begin to cut through [visual_actor(target)]'s [affected.encased] with \the [tool].")
 	target.custom_pain("Something hurts horribly in your [affected.name]!", 75)
 	..()
 
@@ -47,8 +47,8 @@
 		return
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
-	user.visible_message("<b>[user]</b> has cut [target]'s [affected.encased] open with \the [tool].",		\
-		SPAN_NOTICE("You have cut [target]'s [affected.encased] open with \the [tool]."))
+	user.visible_message("<b>[visual_actor(user)]</b> has cut [visual_actor(target)]'s [affected.encased] open with \the [tool].",		\
+		SPAN_NOTICE("You have cut [visual_actor(target)]'s [affected.encased] open with \the [tool]."))
 	affected.open = ORGAN_ENCASED_OPEN
 
 /singleton/surgery_step/open_encased/saw/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -56,8 +56,8 @@
 		return
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, cracking [target]'s [affected.encased] with \the [tool]!") , \
-		SPAN_WARNING("Your hand slips, cracking [target]'s [affected.encased] with \the [tool]!") )
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, cracking [visual_actor(target)]'s [affected.encased] with \the [tool]!") , \
+		SPAN_WARNING("Your hand slips, cracking [visual_actor(target)]'s [affected.encased] with \the [tool]!") )
 
 	target.apply_damage(20, DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
 	affected.fracture()
@@ -83,8 +83,8 @@
 		return
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
-	var/msg = "[user] starts to force open the [affected.encased] in [target]'s [affected.name] with \the [tool]."
-	var/self_msg = "You start to force open the [affected.encased] in [target]'s [affected.name] with \the [tool]."
+	var/msg = "[visual_actor(user)] starts to force open the [affected.encased] in [visual_actor(target)]'s [affected.name] with \the [tool]."
+	var/self_msg = "You start to force open the [affected.encased] in [visual_actor(target)]'s [affected.name] with \the [tool]."
 	user.visible_message(msg, self_msg)
 	target.custom_pain("Something hurts horribly in your [affected.name]!", 75)
 	..()
@@ -94,8 +94,8 @@
 		return
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	var/msg = "<b>[user]</b> forces open [target]'s [affected.encased] with \the [tool]."
-	var/self_msg = "You force open [target]'s [affected.encased] with \the [tool]."
+	var/msg = "<b>[visual_actor(user)]</b> forces open [visual_actor(target)]'s [affected.encased] with \the [tool]."
+	var/self_msg = "You force open [visual_actor(target)]'s [affected.encased] with \the [tool]."
 	user.visible_message(msg, SPAN_NOTICE(self_msg))
 	..()
 
@@ -109,8 +109,8 @@
 		return
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
-	var/msg = SPAN_WARNING("[user]'s hand slips, cracking [target]'s [affected.encased]!")
-	var/self_msg = SPAN_WARNING("Your hand slips, cracking [target]'s [affected.encased]!")
+	var/msg = SPAN_WARNING("[visual_actor(user)]'s hand slips, cracking [visual_actor(target)]'s [affected.encased]!")
+	var/self_msg = SPAN_WARNING("Your hand slips, cracking [visual_actor(target)]'s [affected.encased]!")
 	user.visible_message(msg, self_msg)
 
 	target.apply_damage(20, DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
@@ -136,8 +136,8 @@
 		return
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
-	var/msg = "[user] starts bending [target]'s [affected.encased] back into place with \the [tool]."
-	var/self_msg = "You start bending [target]'s [affected.encased] back into place with \the [tool]."
+	var/msg = "[visual_actor(user)] starts bending [visual_actor(target)]'s [affected.encased] back into place with \the [tool]."
+	var/self_msg = "You start bending [visual_actor(target)]'s [affected.encased] back into place with \the [tool]."
 	user.visible_message(msg, self_msg)
 	target.custom_pain("Something hurts horribly in your [affected.name]!", 75)
 	..()
@@ -147,8 +147,8 @@
 		return
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
-	var/msg = "<b>[user]</b> bends [target]'s [affected.encased] back into place with \the [tool]."
-	var/self_msg = "You bend [target]'s [affected.encased] back into place with \the [tool]."
+	var/msg = "<b>[visual_actor(user)]</b> bends [visual_actor(target)]'s [affected.encased] back into place with \the [tool]."
+	var/self_msg = "You bend [visual_actor(target)]'s [affected.encased] back into place with \the [tool]."
 	user.visible_message(msg, SPAN_NOTICE(self_msg))
 	target.custom_pain("Something hurts horribly in your [affected.name]!", 75)
 	..()
@@ -160,8 +160,8 @@
 		return
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
-	var/msg = SPAN_WARNING("[user]'s hand slips, bending [target]'s [affected.encased] the wrong way!")
-	var/self_msg = SPAN_WARNING("Your hand slips, bending [target]'s [affected.encased] the wrong way!")
+	var/msg = SPAN_WARNING("[visual_actor(user)]'s hand slips, bending [visual_actor(target)]'s [affected.encased] the wrong way!")
+	var/self_msg = SPAN_WARNING("Your hand slips, bending [visual_actor(target)]'s [affected.encased] the wrong way!")
 	user.visible_message(msg, self_msg)
 
 	target.apply_damage(20, DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
@@ -170,7 +170,7 @@
 	if(affected.internal_organs && affected.internal_organs.len)
 		if(prob(40))
 			var/obj/item/organ/O = pick(affected.internal_organs) //TODO weight by organ size
-			user.visible_message(SPAN_DANGER("A wayward piece of [target]'s [affected.encased] pierces [target.get_pronoun("his")] [O.name]!"))
+			user.visible_message(SPAN_DANGER("A wayward piece of [visual_actor(target)]'s [affected.encased] pierces [target.get_pronoun("his")] [O.name]!"))
 			O.bruise()
 
 /singleton/surgery_step/open_encased/mend
@@ -193,8 +193,8 @@
 		return
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
-	var/msg = "[user] starts applying \the [tool] to [target]'s [affected.encased]."
-	var/self_msg = "You start applying \the [tool] to [target]'s [affected.encased]."
+	var/msg = "[visual_actor(user)] starts applying \the [tool] to [visual_actor(target)]'s [affected.encased]."
+	var/self_msg = "You start applying \the [tool] to [visual_actor(target)]'s [affected.encased]."
 	user.visible_message(msg, self_msg)
 	target.custom_pain("Something hurts horribly in your [affected.name]!", 75)
 	..()
@@ -204,8 +204,8 @@
 		return
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
-	var/msg = "<b>[user]</b> applies some of \the [tool] to [target]'s [affected.encased]."
-	var/self_msg = "You apply some of \the [tool] to [target]'s [affected.encased]."
+	var/msg = "<b>[visual_actor(user)]</b> applies some of \the [tool] to [visual_actor(target)]'s [affected.encased]."
+	var/self_msg = "You apply some of \the [tool] to [visual_actor(target)]'s [affected.encased]."
 	user.visible_message(msg, SPAN_NOTICE(self_msg))
 	target.custom_pain("Something hurts horribly in your [affected.name]!", 75)
 	..()

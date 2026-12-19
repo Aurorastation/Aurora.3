@@ -43,12 +43,12 @@
 	if(attacking_item.tool_behaviour == TOOL_WIRECUTTER || attacking_item.sharp && !attacking_item.noslice)
 		if(manipulating)	return
 		manipulating = TRUE
-		visible_message(SPAN_NOTICE("[user] begins cutting down \the [src]."),
+		visible_message(SPAN_NOTICE("[visual_actor(user)] begins cutting down \the [src]."),
 					SPAN_NOTICE("You begin cutting down \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		if(!attacking_item.use_tool(src, user, 30, volume = 50))
 			manipulating = FALSE
 			return
-		visible_message(SPAN_NOTICE("[user] cuts down \the [src]."),
+		visible_message(SPAN_NOTICE("[visual_actor(user)] cuts down \the [src]."),
 					SPAN_NOTICE("You cut down \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		dismantle()
 
@@ -60,7 +60,7 @@
 				to_chat(user, "There is already a curtain secured here!")
 				return
 		attacking_item.play_tool_sound(get_turf(src), 50)
-		visible_message(SPAN_NOTICE("\The [src] has been [anchored ? "secured in place" : "unsecured"] by \the [user]."), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_NOTICE("\The [src] has been [anchored ? "secured in place" : "unsecured"] by \the [visual_actor(user)]."), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/structure/curtain/proc/toggle()
 	src.set_opacity(!src.opacity)

@@ -332,7 +332,7 @@
 		return 0
 	playsound(src, 'sound/weapons/saw/chainsawstart.ogg', 90, 1)
 	user.visible_message(
-					SPAN_DANGER("\The [user] begins spinning [src]'s barrels!"),
+					SPAN_DANGER("\The [visual_actor(user)] begins spinning [src]'s barrels!"),
 					SPAN_DANGER("You begin spinning [src]'s barrels!"),
 					SPAN_DANGER("You hear the spin of a rotary gun!")
 					)
@@ -420,7 +420,7 @@
 		to_chat(user, SPAN_DANGER("You could never fire this weapon with merely one hand!"))
 		return 0
 	user.visible_message(
-					SPAN_DANGER("\The [user] begins charging the [src]!"),
+					SPAN_DANGER("\The [visual_actor(user)] begins charging the [src]!"),
 					SPAN_DANGER("You begin charging the [src]!"),
 					SPAN_DANGER("You hear a low pulsing roar!")
 					)
@@ -510,7 +510,7 @@
 		return FALSE
 	if(can_autofire)
 		return ..()
-	user.visible_message(SPAN_DANGER("\The [user] begins charging \the [src]!"), SPAN_DANGER("You begin charging \the [src]!"), SPAN_DANGER("You hear a low pulsing roar!"))
+	user.visible_message(SPAN_DANGER("\The [visual_actor(user)] begins charging \the [src]!"), SPAN_DANGER("You begin charging \the [src]!"), SPAN_DANGER("You hear a low pulsing roar!"))
 	is_charging = TRUE
 	if(!do_after(user, 4 SECONDS))
 		is_charging = FALSE

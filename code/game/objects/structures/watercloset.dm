@@ -21,7 +21,7 @@
 	. = ..()
 	if(swirlie)
 		usr.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-		usr.visible_message(SPAN_DANGER("[user] slams the toilet seat onto [swirlie.name]'s head!"), SPAN_NOTICE("You slam the toilet seat onto [swirlie.name]'s head!"), "You hear reverberating porcelain.")
+		usr.visible_message(SPAN_DANGER("[visual_actor(user)] slams the toilet seat onto [visual_actor(swirlie, swirlie.name)]'s head!"), SPAN_NOTICE("You slam the toilet seat onto [visual_actor(swirlie, swirlie.name)]'s head!"), "You hear reverberating porcelain.")
 		swirlie.adjustBruteLoss(8)
 		return
 
@@ -59,17 +59,17 @@
 		return FALSE
 
 	if(open && !swirlie)
-		user.visible_message(SPAN_DANGER("[user] starts to give [grabbed.name] a swirlie!"), SPAN_NOTICE("You start to give [grabbed.name] a swirlie!"))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] starts to give [visual_actor(grabbed, grabbed.name)] a swirlie!"), SPAN_NOTICE("You start to give [visual_actor(grabbed, grabbed.name)] a swirlie!"))
 		swirlie = grabbed
 		if(do_after(user, 3 SECONDS, grabbed, do_flags = DO_UNIQUE))
-			user.visible_message(SPAN_DANGER("[user] gives [grabbed.name] a swirlie!"), SPAN_NOTICE("You give [grabbed.name] a swirlie!"), "You hear a toilet flushing.")
+			user.visible_message(SPAN_DANGER("[visual_actor(user)] gives [visual_actor(grabbed, grabbed.name)] a swirlie!"), SPAN_NOTICE("You give [visual_actor(grabbed, grabbed.name)] a swirlie!"), "You hear a toilet flushing.")
 			if(!grabbed.internal)
 				grabbed.adjustOxyLoss(5)
 			SSstatistics.IncrementSimpleStat("swirlies")
 			return TRUE
 		swirlie = null
 	else
-		user.visible_message(SPAN_DANGER("[user] slams [grabbed.name] into \the [src]!"), SPAN_NOTICE("You slam [grabbed.name] into \the [src]!"))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] slams [visual_actor(grabbed, grabbed.name)] into \the [src]!"), SPAN_NOTICE("You slam [visual_actor(grabbed, grabbed.name)] into \the [src]!"))
 		grabbed.adjustBruteLoss(8)
 		return TRUE
 	return FALSE
@@ -79,7 +79,7 @@
 		to_chat(user, SPAN_NOTICE("You start to [cistern ? "replace the lid on the cistern" : "lift the lid off the cistern"]."))
 		playsound(loc, 'sound/effects/stonedoor_openclose.ogg', 50, 1)
 		if(attacking_item.use_tool(src, user, 30, volume = 0))
-			user.visible_message(SPAN_NOTICE("[user] [cistern ? "replaces the lid on the cistern" : "lifts the lid off the cistern"]!"), SPAN_NOTICE("You [cistern ? "replace the lid on the cistern" : "lift the lid off the cistern"]!"), "You hear grinding porcelain.")
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] [cistern ? "replaces the lid on the cistern" : "lifts the lid off the cistern"]!"), SPAN_NOTICE("You [cistern ? "replace the lid on the cistern" : "lift the lid off the cistern"]!"), "You hear grinding porcelain.")
 			cistern = !cistern
 			update_icon()
 			return
@@ -126,7 +126,7 @@
 		to_chat(user, SPAN_NOTICE("[grabbed.get_name_for(user)] needs to be on the urinal to do that!"))
 		return FALSE
 
-	user.visible_message(SPAN_DANGER("[user] slams [grabbed] into \the [src]!"), SPAN_NOTICE("You slam [grabbed] into \the [src]!"))
+	user.visible_message(SPAN_DANGER("[visual_actor(user)] slams [visual_actor(grabbed)] into \the [src]!"), SPAN_NOTICE("You slam [visual_actor(grabbed)] into \the [src]!"))
 	grabbed.apply_damage(8, def_zone = BP_HEAD, used_weapon = "blunt force")
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN * 1.5)
 	return TRUE
@@ -205,7 +205,7 @@
 		to_chat(user, SPAN_NOTICE("You begin to adjust the temperature valve with \the [attacking_item]."))
 		if(attacking_item.use_tool(src, user, 50, volume = 50))
 			watertemp = newtemp
-			user.visible_message(SPAN_NOTICE("[user] adjusts the shower with \the [attacking_item]."), SPAN_NOTICE("You adjust the shower with \the [attacking_item]."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] adjusts the shower with \the [attacking_item]."), SPAN_NOTICE("You adjust the shower with \the [attacking_item]."))
 			add_fingerprint(user)
 
 /obj/structure/machinery/shower/update_icon()	//this is terribly unreadable, but basically it makes the shower mist up
@@ -382,7 +382,7 @@
 
 	user.clean_blood()
 	user.visible_message( \
-		SPAN_NOTICE("[user] washes their hands using \the [src]."), \
+		SPAN_NOTICE("[visual_actor(user)] washes their hands using \the [src]."), \
 		SPAN_NOTICE("You wash your hands using \the [src]."))
 
 /obj/structure/sink/attackby(obj/item/attacking_item, mob/user)
@@ -408,19 +408,19 @@
 				return
 
 			RG.reagents.add_reagent(/singleton/reagent/water, min(RG.volume - RG.reagents.total_volume, amount_per_transfer_from_this))
-			user.visible_message("<b>[user]</b> fills \a [RG] using \the [src].", SPAN_NOTICE("You fill \a [RG] using \the [src]."))
+			user.visible_message("<b>[visual_actor(user)]</b> fills \a [RG] using \the [src].", SPAN_NOTICE("You fill \a [RG] using \the [src]."))
 			playsound(loc, 'sound/effects/sink.ogg', 75, 1)
 			return
 		if(user.a_intent == I_DISARM)
 			if(!RG.reagents.total_volume)
 				busy = TRUE
-				user.visible_message(SPAN_NOTICE("[user] starts washing \a [RG] in \the [src]."))
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts washing \a [RG] in \the [src]."))
 				if(!do_after(user, 25, src))
 					playsound(loc, 'sound/effects/sink.ogg', 75, TRUE)
 					busy = FALSE
 					return TRUE
 				busy = FALSE
-				user.visible_message(SPAN_NOTICE("[user] finishes washing \a [RG] in \the [src]."))
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] finishes washing \a [RG] in \the [src]."))
 			else
 				to_chat(user, SPAN_WARNING("\The [RG] still has something in it."))
 				return
@@ -431,7 +431,7 @@
 
 			var/empty_amount = RG.reagents.trans_to(src, RG.amount_per_transfer_from_this)
 			var/max_reagents = RG.reagents.maximum_volume
-			user.visible_message("<b>[user]</b> empties [empty_amount == max_reagents ? "all of \the [RG]" : "some of \the [RG]"] into \a [src].")
+			user.visible_message("<b>[visual_actor(user)]</b> empties [empty_amount == max_reagents ? "all of \the [RG]" : "some of \the [RG]"] into \a [src].")
 			playsound(src.loc, SFX_POUR, 10, 1)
 		return
 
@@ -446,7 +446,7 @@
 
 				var/trans = min(S.volume - S.reagents.total_volume, S.amount_per_transfer_from_this)
 				S.reagents.add_reagent(/singleton/reagent/water, trans)
-				user.visible_message(SPAN_NOTICE("[usr] uses \the [S] to draw water from \the [src]."), SPAN_NOTICE("You draw [trans] units of water from \the [src]. \The [S] now contains [S.reagents.total_volume] units."))
+				user.visible_message(SPAN_NOTICE("[visual_actor(usr)] uses \the [S] to draw water from \the [src]."), SPAN_NOTICE("You draw [trans] units of water from \the [src]. \The [S] now contains [S.reagents.total_volume] units."))
 			if(1) // inject
 				if(!S.reagents.total_volume)
 					to_chat(usr, SPAN_WARNING("\The [S] is already empty."))
@@ -454,7 +454,7 @@
 
 				var/trans = min(S.amount_per_transfer_from_this, S.reagents.total_volume)
 				S.reagents.remove_any(trans)
-				user.visible_message(SPAN_NOTICE("[usr] empties \the [S] into \the [src]."), SPAN_NOTICE("You empty [trans] units of water into \the [src]. \The [S] now contains [S.reagents.total_volume] units."))
+				user.visible_message(SPAN_NOTICE("[visual_actor(usr)] empties \the [S] into \the [src]."), SPAN_NOTICE("You empty [trans] units of water into \the [src]. \The [S] now contains [S.reagents.total_volume] units."))
 		return
 
 	else if (istype(attacking_item, /obj/item/melee/baton))
@@ -470,7 +470,7 @@
 					R.cell.charge -= 20
 				else
 					B.deductcharge(B.hitcost)
-				user.visible_message(SPAN_DANGER("[user] was stunned by \the [attacking_item]!"))
+				user.visible_message(SPAN_DANGER("[visual_actor(user)] was stunned by \the [attacking_item]!"))
 				return 1
 	// Short of a rewrite, this is necessary to stop monkeycubes being washed.
 	else if(istype(attacking_item, /obj/item/reagent_containers/food/snacks/monkeycube))
@@ -508,7 +508,7 @@
 
 	I.clean_blood()
 	user.visible_message( \
-		SPAN_NOTICE("[user] washes \a [I] using \the [src]."), \
+		SPAN_NOTICE("[visual_actor(user)] washes \a [I] using \the [src]."), \
 		SPAN_NOTICE("You wash \a [I] using \the [src]."))
 
 /obj/structure/sink/kitchen

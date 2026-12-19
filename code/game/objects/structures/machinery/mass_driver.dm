@@ -58,13 +58,13 @@
 	if(attacking_item.tool_behaviour == TOOL_WRENCH)
 		if(!anchored)
 			attacking_item.play_tool_sound(get_turf(src), 75)
-			user.visible_message("[user.name] secures [src] to the floor.", \
+			user.visible_message("[visual_actor(user, user.name)] secures [src] to the floor.", \
 				"You secure the external reinforcing bolts to the floor.", \
 				"You hear a ratchet")
 			src.anchored = 1
 		else
 			attacking_item.play_tool_sound(get_turf(src), 75)
-			user.visible_message("[user.name] unsecures [src] from the floor.", \
+			user.visible_message("[visual_actor(user, user.name)] unsecures [src] from the floor.", \
 				"You unsecure the external reinforcing bolts from the floor.", \
 				"You hear a ratchet")
 			src.anchored = 0
@@ -86,7 +86,7 @@
 		R.power = 2.0
 		var/obj/item/mass_driver_button/B = new /obj/item/mass_driver_button(user.loc)
 		B.id = master_id
-		user.visible_message("<span class='notice'>[user] assembles \a [R].\
+		user.visible_message("<span class='notice'>[visual_actor(user)] assembles \a [R].\
 			</span>", SPAN_NOTICE("You assemble \a [R]."))
 		R.add_fingerprint(user)
 		qdel(src)

@@ -252,12 +252,12 @@
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	user.do_attack_animation(src)
 	if(prob(20))
-		visible_message(SPAN_WARNING("\The [user] tries to stomp on \the [src], but misses!"), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_WARNING("\The [visual_actor(user)] tries to stomp on \the [src], but misses!"), visible_message_flags = LOCAL_MESSAGE)
 		var/list/nearby = oview(2, src)
 		if(length(nearby))
 			GLOB.move_manager.move_to(src, pick(nearby), 0, 2)
 			return
-	visible_message(SPAN_WARNING("\The [user] stomps \the [src] dead!"), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_WARNING("\The [visual_actor(user)] stomps \the [src] dead!"), visible_message_flags = LOCAL_MESSAGE)
 	die()
 
 /obj/effect/spider/spiderling/attackby(obj/item/attacking_item, mob/user)

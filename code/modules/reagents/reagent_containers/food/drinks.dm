@@ -65,7 +65,7 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 	if(!is_open_container())
 		if(user.a_intent == I_HURT && !shaken)
 			shaken = 1
-			user.visible_message("[user] shakes \the [src]!", "You shake \the [src]!")
+			user.visible_message("[visual_actor(user)] shakes \the [src]!", "You shake \the [src]!")
 			playsound(loc,'sound/items/soda_shaking.ogg', rand(10,50), 1)
 			return
 		if(shaken)
@@ -78,11 +78,11 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 
 /obj/item/reagent_containers/food/drinks/proc/open(mob/user as mob)
 	playsound(loc,'sound/items/soda_open.ogg', rand(10,50), 1)
-	user.visible_message("<b>[user]</b> opens \the [src].", SPAN_NOTICE("You open \the [src] with an audible pop!"), "You can hear a pop.")
+	user.visible_message("<b>[visual_actor(user)]</b> opens \the [src].", SPAN_NOTICE("You open \the [src] with an audible pop!"), "You can hear a pop.")
 	atom_flags |= ATOM_FLAG_OPEN_CONTAINER
 
 /obj/item/reagent_containers/food/drinks/proc/boom(mob/user as mob)
-	user.visible_message(SPAN_DANGER("\The [src] explodes all over [user] as they open it!"),
+	user.visible_message(SPAN_DANGER("\The [src] explodes all over [visual_actor(user)] as they open it!"),
 							SPAN_DANGER("\The [src] explodes all over you as you open it!"),
 							"You can hear a soda can explode.")
 
@@ -354,7 +354,7 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 			var/drink_moodlet_value = 5 * bar_skill.skill_level
 			var/drink_quality = rand(1, 20) + 3 * bar_skill.skill_level
 			if (!isnull(drink_moodlet_value))
-				src.visible_message(SPAN_NOTICE("[user] stirs \the [src] with \the [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
+				src.visible_message(SPAN_NOTICE("[visual_actor(user)] stirs \the [src] with \the [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
 				src.LoadComponent(/datum/component/drink_moodlet_provider, drink_moodlet_value, FALSE, drink_quality)
 	return ..()
 

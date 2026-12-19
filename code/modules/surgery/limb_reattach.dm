@@ -33,13 +33,13 @@
 
 /singleton/surgery_step/limb/attach/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/E = tool
-	user.visible_message("<b>[user]</b> starts attaching [E.name] to [target]'s [E.amputation_point].", \
-		SPAN_NOTICE("You start attaching [E.name] to [target]'s [E.amputation_point]."))
+	user.visible_message("<b>[visual_actor(user)]</b> starts attaching [E.name] to [visual_actor(target)]'s [E.amputation_point].", \
+		SPAN_NOTICE("You start attaching [E.name] to [visual_actor(target)]'s [E.amputation_point]."))
 
 /singleton/surgery_step/limb/attach/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/E = tool
-	user.visible_message("<b>[user]</b> attaches [target]'s [E.name] to the [E.amputation_point].",	\
-		SPAN_NOTICE("You have attached [target]'s [E.name] to the [E.amputation_point]."))
+	user.visible_message("<b>[visual_actor(user)]</b> attaches [visual_actor(target)]'s [E.name] to the [E.amputation_point].",	\
+		SPAN_NOTICE("You have attached [visual_actor(target)]'s [E.name] to the [E.amputation_point]."))
 	user.drop_from_inventory(E)
 	E.replaced(target)
 	target.update_body()
@@ -48,8 +48,8 @@
 
 /singleton/surgery_step/limb/attach/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/E = tool
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, damaging [target]'s [E.amputation_point]!"), \
-		SPAN_WARNING("Your hand slips, damaging [target]'s [E.amputation_point]!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, damaging [visual_actor(target)]'s [E.amputation_point]!"), \
+		SPAN_WARNING("Your hand slips, damaging [visual_actor(target)]'s [E.amputation_point]!"))
 	target.apply_damage(10, DAMAGE_BRUTE, null, damage_flags = DAMAGE_FLAG_EDGE)
 
 /singleton/surgery_step/limb/connect
@@ -72,14 +72,14 @@
 
 /singleton/surgery_step/limb/connect/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/E = target.get_organ(target_zone)
-	user.visible_message("[user] starts connecting tendons and muscles in [target]'s [E.amputation_point] with [tool].", \
-		"You start connecting tendons and muscle in [target]'s [E.amputation_point].")
+	user.visible_message("[visual_actor(user)] starts connecting tendons and muscles in [visual_actor(target)]'s [E.amputation_point] with [tool].", \
+		"You start connecting tendons and muscle in [visual_actor(target)]'s [E.amputation_point].")
 	..()
 
 /singleton/surgery_step/limb/connect/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/E = target.get_organ(target_zone)
-	user.visible_message("<b>[user]</b> has connected tendons and muscles in [target]'s [E.amputation_point] with [tool].",	\
-		SPAN_NOTICE("You have connected tendons and muscles in [target]'s [E.amputation_point] with [tool]."))
+	user.visible_message("<b>[visual_actor(user)]</b> has connected tendons and muscles in [visual_actor(target)]'s [E.amputation_point] with [tool].",	\
+		SPAN_NOTICE("You have connected tendons and muscles in [visual_actor(target)]'s [E.amputation_point] with [tool]."))
 	E.status &= ~ORGAN_DESTROYED
 	if(E.children)
 		for(var/obj/item/organ/external/C in E.children)
@@ -90,8 +90,8 @@
 
 /singleton/surgery_step/limb/connect/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/E = tool
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, damaging [target]'s [E.amputation_point]!"), \
-		SPAN_WARNING("Your hand slips, damaging [target]'s [E.amputation_point]!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, damaging [visual_actor(target)]'s [E.amputation_point]!"), \
+		SPAN_WARNING("Your hand slips, damaging [visual_actor(target)]'s [E.amputation_point]!"))
 	target.apply_damage(10, DAMAGE_BRUTE, null, damage_flags = DAMAGE_FLAG_SHARP)
 
 /singleton/surgery_step/limb/mechanize
@@ -110,13 +110,13 @@
 	return isnull(target.get_organ(target_zone))
 
 /singleton/surgery_step/limb/mechanize/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> starts attaching \the [tool] to [target].", \
-		SPAN_NOTICE("You start attaching \the [tool] to [target]."))
+	user.visible_message("<b>[visual_actor(user)]</b> starts attaching \the [tool] to [visual_actor(target)].", \
+		SPAN_NOTICE("You start attaching \the [tool] to [visual_actor(target)]."))
 
 /singleton/surgery_step/limb/mechanize/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/robot_parts/L = tool
-	user.visible_message("<b>[user]</b> has attached \the [tool] to [target].",	\
-		SPAN_NOTICE("You have attached \the [tool] to [target]."))
+	user.visible_message("<b>[visual_actor(user)]</b> has attached \the [tool] to [visual_actor(target)].",	\
+		SPAN_NOTICE("You have attached \the [tool] to [visual_actor(target)]."))
 
 	if(L.part)
 		for(var/part_name in L.part)
@@ -138,6 +138,6 @@
 	qdel(tool)
 
 /singleton/surgery_step/limb/mechanize/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, damaging [target]'s flesh!"), \
-		SPAN_WARNING("Your hand slips, damaging [target]'s flesh!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, damaging [visual_actor(target)]'s flesh!"), \
+		SPAN_WARNING("Your hand slips, damaging [visual_actor(target)]'s flesh!"))
 	target.apply_damage(10, DAMAGE_BRUTE, null, damage_flags = DAMAGE_FLAG_SHARP)

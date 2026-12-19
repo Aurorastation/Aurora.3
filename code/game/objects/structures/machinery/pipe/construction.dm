@@ -1584,8 +1584,8 @@
 
 	attacking_item.play_tool_sound(get_turf(src), 50)
 	user.visible_message( \
-		"[user] fastens the [src].", \
-		SPAN_NOTICE("You have fastened the [src]."), \
+		"[visual_actor(user)] fastens the [visual_actor(src)].", \
+		SPAN_NOTICE("You have fastened the [visual_actor(src)]."), \
 		"You hear ratchet.")
 	qdel(src)	// remove the pipe item
 

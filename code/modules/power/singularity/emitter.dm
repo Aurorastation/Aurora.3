@@ -219,14 +219,14 @@
 			if(EMITTER_LOOSE)
 				state = EMITTER_BOLTED
 				attacking_item.play_tool_sound(get_turf(src), 75)
-				user.visible_message(SPAN_NOTICE("\The [user] secures \the [src] to the floor."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] secures \the [src] to the floor."), \
 					SPAN_NOTICE("You secure \the [src]'s external reinforcing bolts to the floor."), \
 					SPAN_WARNING("You hear a ratcheting noise."))
 				anchored = TRUE
 			if(EMITTER_BOLTED)
 				state = EMITTER_LOOSE
 				attacking_item.play_tool_sound(get_turf(src), 75)
-				user.visible_message(SPAN_NOTICE("\The [user] unsecures \the [src]'s reinforcing bolts from the floor."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] unsecures \the [src]'s reinforcing bolts from the floor."), \
 					SPAN_NOTICE("You undo \the [src]'s external reinforcing bolts."), \
 					SPAN_WARNING("You hear a ratcheting noise."))
 				anchored = FALSE
@@ -246,7 +246,7 @@
 			if(EMITTER_BOLTED)
 				if(WT.use(0, user))
 					playsound(get_turf(src), 'sound/items/welder_pry.ogg', 50, TRUE)
-					user.visible_message(SPAN_NOTICE("\The [user] starts to weld \the [src] to the floor."), \
+					user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts to weld \the [src] to the floor."), \
 						SPAN_NOTICE("You start to weld \the [src] to the floor."), \
 						SPAN_WARNING("You hear the sound of metal being welded."))
 					if(attacking_item.use_tool(src, user, 20, volume = 50))
@@ -262,7 +262,7 @@
 			if(EMITTER_WELDED)
 				if(WT.use(0, user))
 					playsound(get_turf(src), 'sound/items/welder_pry.ogg', 50, TRUE)
-					user.visible_message(SPAN_NOTICE("\The [user] starts to cut \the [src] free from the floor."), \
+					user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts to cut \the [src] free from the floor."), \
 						SPAN_NOTICE("You start to cut \the [src] free from the floor."), \
 						SPAN_WARNING("You hear the sound of metal being welded."))
 					if(attacking_item.use_tool(src, user, 20, volume = 50))

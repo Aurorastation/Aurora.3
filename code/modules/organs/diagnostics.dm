@@ -62,7 +62,7 @@
 
 
 /obj/item/organ/external/proc/inspect(mob/user)
-	user.visible_message(SPAN_NOTICE("[user] starts inspecting [owner]'s [name] carefully."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts inspecting [visual_actor(owner)]'s [name] carefully."))
 	// for(var/ailment in has_diagnosable_ailments(user, scanner = FALSE))
 	// 	if(!do_mob(user, owner, 5))
 	// 		return

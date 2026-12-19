@@ -373,7 +373,7 @@
 		if(amount < 5)
 			to_chat(user, SPAN_WARNING("You need at least five sheets of steel to do this!"))
 			return
-		user.visible_message("<b>[user]</b> starts carving some steel wool out of \the [src].", SPAN_NOTICE("You start carving some steel wool out of \the [src]."))
+		user.visible_message("<b>[visual_actor(user)]</b> starts carving some steel wool out of \the [src].", SPAN_NOTICE("You start carving some steel wool out of \the [src]."))
 		if(do_after(user, 10 SECONDS))
 			if(amount < 5)
 				return
@@ -530,7 +530,7 @@
 	if(attacking_item.can_woodcut() && isturf(loc) && !chopping)
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 		chopping = TRUE
-		visible_message(SPAN_NOTICE("\The [user] begins chopping \the [src] into planks."),
+		visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins chopping \the [src] into planks."),
 				SPAN_NOTICE("You begin chopping \the [src] into planks."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(get_turf(src), 'sound/effects/woodcutting.ogg', 50, 1)
 		if(do_after(user, 70))
@@ -580,7 +580,7 @@
 
 /obj/item/stack/material/cloth/attackby(obj/item/attacking_item, mob/user)
 	if(is_sharp(attacking_item))
-		user.visible_message(SPAN_NOTICE("\The [user] begins cutting up [src] with [attacking_item]."),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins cutting up [src] with [attacking_item]."),
 							SPAN_NOTICE("You begin cutting up [src] with [attacking_item]."))
 		if(attacking_item.use_tool(src, user, 20, volume = 50)) // takes less time than bedsheets, a second per rag produced on average
 			to_chat(user, SPAN_NOTICE("You cut [src] into pieces!"))

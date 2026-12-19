@@ -165,7 +165,7 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 	var/obj/item/storage/internal/tail/storage = G?.tail_storage
 	if(!storage || !H.tail_style || H.tail_style == "No Tail")
 		return
-	H.visible_message(SPAN_WARNING("\The [user] is trying to search \the [H]'s tail!"))
+	H.visible_message(SPAN_WARNING("\The [visual_actor(user)] is trying to search \the [visual_actor(H)]'s tail!"))
 	if(!do_after(user, HUMAN_STRIP_DELAY, H, do_flags = DO_EQUIP))
 		return
 	if(!H.can_strip(user) || H.species != src || QDELETED(storage) || H.organs_by_name[BP_GROIN] != G || G.tail_storage != storage || storage.loc != G)
@@ -247,7 +247,7 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 	return TRUE
 
 /datum/species/diona/sleep_msg(var/mob/M)
-	M.visible_message(SPAN_NOTICE("\The [M] creaks, entering an introspective state."))
+	M.visible_message(SPAN_NOTICE("\The [visual_actor(M)] creaks, entering an introspective state."))
 	to_chat(M, SPAN_NOTICE("You creak, entering an introspective state."))
 
 /datum/species/diona/sleep_examine_msg(var/mob/M)

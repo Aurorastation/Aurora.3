@@ -207,7 +207,7 @@
 		user.drop_from_inventory(C,src)
 		C.add_fingerprint(user)
 		cell = C
-		user.visible_message(SPAN_NOTICE("[user] opens the panel on [src] and inserts [C]."),
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] opens the panel on [src] and inserts [C]."),
 								SPAN_NOTICE("You open the panel on [src] and insert [C]."))
 
 		power_change()
@@ -219,7 +219,7 @@
 			to_chat(user, SPAN_WARNING("There is no power cell installed."))
 			return TRUE
 
-		user.visible_message(SPAN_NOTICE("[user] opens the panel on [src] and removes [cell]."),
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] opens the panel on [src] and removes [cell]."),
 								SPAN_NOTICE("You open the panel on [src] and remove [cell]."))
 
 		cell.add_fingerprint(user)

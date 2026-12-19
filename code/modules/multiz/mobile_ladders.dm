@@ -23,8 +23,8 @@
 		if (!below_loc || (istype(/turf/space, below_loc)))
 			to_chat(user, SPAN_NOTICE("Why would you do that?! There is only infinite space there..."))
 			return
-		user.visible_message(SPAN_WARNING("[user] begins to lower \the [src] into \the [A]."),
-			SPAN_WARNING("You begin to lower \the [src] into \the [A]."))
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] begins to lower \the [src] into \the [visual_actor(A)]."),
+			SPAN_WARNING("You begin to lower \the [src] into \the [visual_actor(A)]."))
 		if (!handle_action(A, user))
 			return
 		// Create the lower ladder first. ladder/Initialize() will make the upper
@@ -43,8 +43,8 @@
 		if (!upper_loc || !isopenturf(upper_loc))
 			to_chat(user, SPAN_NOTICE("There is something above. You can't deploy!"))
 			return
-		user.visible_message(SPAN_WARNING("[user] begins deploying \the [src] on \the [A]."),
-			SPAN_WARNING("You begin to deploy \the [src] on \the [A]."))
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] begins deploying \the [src] on \the [visual_actor(A)]."),
+			SPAN_WARNING("You begin to deploy \the [src] on \the [visual_actor(A)]."))
 		if (!handle_action(A, user))
 			return
 		// Ditto here. Create the lower ladder first.
@@ -89,7 +89,7 @@
 	if(use_check_and_message(user))
 		return
 
-	user.visible_message(SPAN_NOTICE("\The [user] starts folding up \the [src]."),
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts folding up \the [src]."),
 		SPAN_NOTICE("You start folding up \the [src]."))
 
 	if(!do_after(user, 30, src))
@@ -102,7 +102,7 @@
 	transfer_fingerprints_to(R)
 	user.put_in_hands(R)
 
-	user.visible_message(SPAN_NOTICE("\The [user] folds \the [src] up into \the [R]!"),
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] folds \the [src] up into \the [R]!"),
 		SPAN_NOTICE("You fold \the [src] up into \the [R]!"))
 
 	if(target_down)

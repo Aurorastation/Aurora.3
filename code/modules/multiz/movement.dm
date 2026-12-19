@@ -6,7 +6,7 @@
 	set category = "IC.Maneuver"
 
 	if(zMove(UP))
-		visible_message(SPAN_NOTICE("[src] has moved upwards."), SPAN_NOTICE("You move upwards."))
+		visible_message(SPAN_NOTICE("[visual_actor(src)] has moved upwards."), SPAN_NOTICE("You move upwards."))
 
 /**
  * Verb for the mob to move down a z-level if possible.
@@ -16,7 +16,7 @@
 	set category = "IC.Maneuver"
 
 	if(zMove(DOWN))
-		visible_message(SPAN_NOTICE("[src] has moved downwards."), SPAN_NOTICE("You move downwards."))
+		visible_message(SPAN_NOTICE("[visual_actor(src)] has moved downwards."), SPAN_NOTICE("You move downwards."))
 
 /**
  * Used to check if a mob can move up or down a Z-level and to then actually do the move.
@@ -216,7 +216,7 @@
 		to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
 		return
 
-	visible_message(SPAN_NOTICE("The [src] begins to climb [(direction == UP) ? "upwards" : "downwards"]."),
+	visible_message(SPAN_NOTICE("The [visual_actor(src)] begins to climb [(direction == UP) ? "upwards" : "downwards"]."),
 		SPAN_NOTICE("You begin to climb [(direction == UP) ? "upwards" : "downwards"]."))
 	var/climb_chance = 50
 	var/climb_speed = 45 SECONDS
@@ -251,12 +251,12 @@
 			to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
 			return
 		if(will_succeed)
-			visible_message(SPAN_NOTICE("\The [src] climbs [(direction == UP) ? "upwards" : "downwards"]."),
+			visible_message(SPAN_NOTICE("\The [visual_actor(src)] climbs [(direction == UP) ? "upwards" : "downwards"]."),
 				SPAN_NOTICE("You climb [(direction == UP) ? "upwards" : "downwards"]."))
 			forceMove(destination)
 			return
 		else
-			visible_message(SPAN_WARNING("\The [src] slips and falls as they climb [(direction == UP) ? "upwards" : "downwards"]!"),
+			visible_message(SPAN_WARNING("\The [visual_actor(src)] slips and falls as they climb [(direction == UP) ? "upwards" : "downwards"]!"),
 				SPAN_DANGER("You slip and fall as you climb [(direction == UP) ? "upwards" : "downwards"]!"))
 			if(direction == DOWN)
 				Move(destination)
@@ -266,7 +266,7 @@
 	if((last_special < world.time) && !success) //if you will succeed you can't fail
 		last_special = world.time + speed/10
 		if(prob(100 - climb_chance)) //The worse you are the sooner you'll fail.
-			visible_message(SPAN_WARNING("\The [src] slips and falls as they climb [(direction == UP) ? "upwards" : "downwards"]!"),
+			visible_message(SPAN_WARNING("\The [visual_actor(src)] slips and falls as they climb [(direction == UP) ? "upwards" : "downwards"]!"),
 				SPAN_DANGER("You slip and fall as you climb [(direction == UP) ? "upwards" : "downwards"]!"))
 			if(direction == DOWN)
 				Move(destination)
@@ -484,22 +484,22 @@
  * src.loc can be assumed to be of type /turf/simulated/open.
  */
 /atom/movable/proc/fall_through()
-	visible_message("\The [src] falls from the level above through \the [loc]!",
+	visible_message("\The [visual_actor(src)] falls from the level above through \the [visual_actor(loc)]!",
 		blind_message = "You hear a whoosh of displaced air.", visible_message_flags = LOCAL_MESSAGE)
 
 /mob/fall_through()
-	visible_message("\The [src] falls from the level above through \the [loc]!",
-		"You fall through \the [loc]!", "You hear a whoosh of displaced air.")
+	visible_message("\The [visual_actor(src)] falls from the level above through \the [visual_actor(loc)]!",
+		"You fall through \the [visual_actor(loc)]!", "You hear a whoosh of displaced air.")
 
 /mob/living/heavy_vehicle/fall_through()
 	var/obj/structure/lattice/L = locate() in loc
 	if (L)
-		visible_message(SPAN_DANGER("\The [src] crushes \the [L] with its weight!"))
+		visible_message(SPAN_DANGER("\The [visual_actor(src)] crushes \the [L] with its weight!"))
 		qdel(L)
 
 	var/obj/structure/stairs/S = locate() in loc
 	if (S)
-		visible_message(SPAN_DANGER("\The [src] crushes \the [S] with its weight!"))
+		visible_message(SPAN_DANGER("\The [visual_actor(src)] crushes \the [S] with its weight!"))
 		qdel(S)
 /**
  * Invoked when an atom has landed on a tile through which they can no longer fall.
@@ -521,7 +521,7 @@
 	if (istype(loc, /turf/space) || (area && !area.has_gravity()))
 		return FALSE
 
-	visible_message("\The [src] falls and lands on \the [loc]!", blind_message = "You hear a thud!", visible_message_flags = LOCAL_MESSAGE)
+	visible_message("\The [visual_actor(src)] falls and lands on \the [visual_actor(loc)]!", blind_message = "You hear a thud!", visible_message_flags = LOCAL_MESSAGE)
 
 	return TRUE
 
@@ -533,12 +533,12 @@
 		return FALSE
 
 	if(status_flags & GODMODE) // Godmode
-		visible_message(SPAN_NOTICE("\The [src] lands flawlessly on their legs, bending their knee to the floor. They promptly stand up."))
+		visible_message(SPAN_NOTICE("\The [visual_actor(src)] lands flawlessly on their legs, bending their knee to the floor. They promptly stand up."))
 		playsound(src.loc, SFX_SWING_HIT, 50, 1)
 		return FALSE
 
-	visible_message("\The [src] falls and lands on \the [loc]!",
-		"With a loud thud, you land on \the [loc]!", "You hear a thud!")
+	visible_message("\The [visual_actor(src)] falls and lands on \the [visual_actor(loc)]!",
+		"With a loud thud, you land on \the [visual_actor(loc)]!", "You hear a thud!")
 
 	var/z_velocity = 5*(levels_fallen**2)
 
@@ -573,11 +573,11 @@
 	if (istype(rig))
 		for (var/obj/item/rig_module/actuators/A in rig.installed_modules)
 			if (A.active && rig.check_power_cost(src, 10, A, 0))
-				visible_message(SPAN_NOTICE("\The [src] lands flawlessly with [src.get_pronoun("his")] [rig.name]."), SPAN_NOTICE("You land flawlessly with your [rig.name]."), SPAN_NOTICE("You hear an electric <i>*whirr*</i> right after a loud slam!"))
+				visible_message(SPAN_NOTICE("\The [visual_actor(src)] lands flawlessly with [src.get_pronoun("his")] [rig.name]."), SPAN_NOTICE("You land flawlessly with your [rig.name]."), SPAN_NOTICE("You hear an electric <i>*whirr*</i> right after a loud slam!"))
 				return FALSE
 
 	if(status_flags & GODMODE) // Godmode
-		visible_message(SPAN_NOTICE("\The [src] lands flawlessly on their legs, bending their knee to the floor. They promptly stand up."))
+		visible_message(SPAN_NOTICE("\The [visual_actor(src)] lands flawlessly on their legs, bending their knee to the floor. They promptly stand up."))
 		playsound(src.loc, SFX_SWING_HIT, 50, 1)
 		return FALSE
 
@@ -586,8 +586,8 @@
 		combat_roll = 0.8 //If you're sleeping, you take less damage because your body is less rigid. It's science 'n shit.
 		if(!sleeping)
 			combat_roll = 0.6 //Combat roll!
-			visible_message(SPAN_NOTICE("\The [src] tucks into a roll as they hit \the [loc]!"),
-				SPAN_NOTICE("You tuck into a roll as you hit \the [loc], minimizing damage!"))
+			visible_message(SPAN_NOTICE("\The [visual_actor(src)] tucks into a roll as they hit \the [visual_actor(loc)]!"),
+				SPAN_NOTICE("You tuck into a roll as you hit \the [visual_actor(loc)], minimizing damage!"))
 
 	var/aug_mod = 1
 	var/obj/item/organ/internal/augment/suspension/suspension = internal_organs_by_name[BP_AUG_SUSPENSION]
@@ -617,7 +617,7 @@
 		if(prob(50))
 			apply_damage(groin_damage, DAMAGE_BRUTE, BP_GROIN)
 
-		visible_message(SPAN_WARNING("\The [src] falls and lands directly on their legs!"),
+		visible_message(SPAN_WARNING("\The [visual_actor(src)] falls and lands directly on their legs!"),
 			SPAN_DANGER("You land on your feet, and the impact brings you to your knees."))
 
 		if(prob(20))
@@ -660,8 +660,8 @@
 
 		limb_damage = left_damage + right_damage + lefth_damage + righth_damage
 
-		visible_message(SPAN_WARNING("\The [src] falls and lands arms first!"),
-			SPAN_DANGER("You brace your fall with your arms, hitting \the [loc] with a loud thud."), "You hear a thud!")
+		visible_message(SPAN_WARNING("\The [visual_actor(src)] falls and lands arms first!"),
+			SPAN_DANGER("You brace your fall with your arms, hitting \the [visual_actor(loc)] with a loud thud."), "You hear a thud!")
 
 		if(prob(20))
 			var/obj/item/organ/external/l_hand = get_organ(BP_L_HAND)
@@ -686,7 +686,7 @@
 
 	else if(prob(30) && combat_roll >= 1)//landed on their head
 		apply_damage(limb_damage, DAMAGE_BRUTE, BP_HEAD)
-		visible_message(SPAN_WARNING("\The [src] falls and lands on their face!"),
+		visible_message(SPAN_WARNING("\The [visual_actor(src)] falls and lands on their face!"),
 			SPAN_DANGER("With a loud thud, you land on your head. Hard."), "You hear a thud!")
 
 		var/obj/item/organ/external/head = get_organ(BP_HEAD)
@@ -697,8 +697,8 @@
 	else
 		limb_damage = 0
 		if(combat_roll >= 0.5)
-			visible_message("\The [src] falls and lands on \the [loc]!",
-				"With a loud thud, you land on \the [loc]!", "You hear a thud!")
+			visible_message("\The [visual_actor(src)] falls and lands on \the [visual_actor(loc)]!",
+				"With a loud thud, you land on \the [visual_actor(loc)]!", "You hear a thud!")
 
 	if(!limb_damage)
 		apply_damage(damage, DAMAGE_BRUTE, BP_CHEST)
@@ -728,7 +728,7 @@
 	return TRUE
 
 /mob/living/carbon/human/proc/fall_message(var/location, var/descriptor)
-	visible_message(SPAN_WARNING("There's a sickening popping noise as [src]'s [location] [descriptor]!"),
+	visible_message(SPAN_WARNING("There's a sickening popping noise as [visual_actor(src)]'s [location] [descriptor]!"),
 		SPAN_DANGER("Grueling pain shoots through your mind as your [location] [descriptor]!"))
 
 /mob/living/carbon/human/proc/post_fall_death_check()
@@ -815,8 +815,8 @@
 	else
 		L.apply_damage(damage, DAMAGE_BRUTE)
 
-	L.visible_message(SPAN_DANGER("\The [L] had \the [src] fall onto [src.get_pronoun("him")]!"),
-		SPAN_DANGER("You had \the [src] fall onto you and strike you!"))
+	L.visible_message(SPAN_DANGER("\The [visual_actor(L)] had \the [visual_actor(src)] fall onto [src.get_pronoun("him")]!"),
+		SPAN_DANGER("You had \the [visual_actor(src)] fall onto you and strike you!"))
 
 	if(istype(src, /mob/living/heavy_vehicle))
 		var/mob/living/heavy_vehicle/HV = src

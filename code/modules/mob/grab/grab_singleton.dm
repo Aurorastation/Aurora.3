@@ -237,10 +237,10 @@ ABSTRACT_TYPE(/singleton/grab)
 
 	if(prob(break_chance))
 		if(!(grab_flags & GRAB_BLOCK_RESIST) && !prob((break_chance + 100) / 2))
-			grabbed.visible_message(SPAN_WARNING("\The [grabbed] has loosened \the [grabber]'s grip!"))
+			grabbed.visible_message(SPAN_WARNING("\The [visual_actor(grabbed)] has loosened \the [visual_actor(grabber)]'s grip!"))
 			G.downgrade()
 			return
-		grabbed.visible_message(SPAN_WARNING("\The [grabbed] has broken free of \the [grabber]'s grip!"))
+		grabbed.visible_message(SPAN_WARNING("\The [visual_actor(grabbed)] has broken free of \the [visual_actor(grabber)]'s grip!"))
 		let_go(G)
 
 /// Lifting uses kilograms; resisting uses mob strength, size and the state's chance table.

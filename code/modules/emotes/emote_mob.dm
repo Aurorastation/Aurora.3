@@ -93,7 +93,7 @@
 			return custom_emote(m_type, message)
 	return emote(act)
 
-/mob/proc/format_emote(var/emoter = null, var/message = null)
+/mob/proc/format_emote(var/emoter = null, var/message = null, visual = FALSE)
 	var/pretext
 	var/subtext
 	var/nametext
@@ -145,7 +145,7 @@
 	nametext = html_encode(nametext)
 	subtext = html_encode(subtext)
 	// Store the player's name in a nice bold, naturalement
-	nametext = "<B>[emoter]</B>"
+	nametext = "<B>[visual ? visual_actor(emoter) : emoter]</B>"
 	return pretext + nametext + subtext
 
 /mob/proc/custom_emote(var/m_type = VISIBLE_MESSAGE, var/message = null, var/do_show_observers = TRUE)
@@ -160,7 +160,7 @@
 		log_emote("[name]/[key] : [message]")
 
 	var/langchat_message = process_chat_markup(message, list("~", "_"))
-	message = format_emote(src, message)
+	message = format_emote(src, message, visual = (m_type == VISIBLE_MESSAGE))
 	message = process_chat_markup(message, list("~", "_"))
 	var/message_flags = EMOTE_MESSAGE | (do_show_observers ? NONE : LOCAL_MESSAGE)
 	if(m_type == VISIBLE_MESSAGE)

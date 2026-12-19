@@ -98,7 +98,7 @@
 
 		user.drop_from_inventory(attacking_item, src)
 		charging = attacking_item
-		user.visible_message("[user] inserts \the [charging.name] into \the [src].", "You insert \the [charging.name] into \the [src].")
+		user.visible_message("[visual_actor(user)] inserts \the [charging.name] into \the [src].", "You insert \the [charging.name] into \the [src].")
 
 		update_icon()
 		START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
@@ -132,7 +132,7 @@
 		user.put_in_hands(charging, TRUE)
 		charging.add_fingerprint(user)
 		charging.update_icon()
-		user.visible_message("[user] removes \the [charging.name] from \the [src].", "You remove \the [charging.name] from \the [src].")
+		user.visible_message("[visual_actor(user)] removes \the [charging.name] from \the [src].", "You remove \the [charging.name] from \the [src].")
 
 		charging = null
 		update_icon()
@@ -143,7 +143,7 @@
 	if(isrobot(user) && charging) // Borgs can remove the cell if they are near enough
 		user.put_in_hands(charging, TRUE)
 		charging.update_icon()
-		user.visible_message("[user] removes \the [charging.name] from \the [src].", "You remove \the [charging.name] from \the [src].")
+		user.visible_message("[visual_actor(user)] removes \the [charging.name] from \the [src].", "You remove \the [charging.name] from \the [src].")
 
 		charging = null
 		charge_level = -1
@@ -417,7 +417,7 @@
 		if(container.remove_from_storage(battery_item, src))
 			loaded++
 
-	user.visible_message("[user] loads batteries from \the [container] into \the [src].", "You load [loaded] batter[loaded == 1 ? "y" : "ies"] from \the [container] into \the [src].")
+	user.visible_message("[visual_actor(user)] loads batteries from \the [container] into \the [src].", "You load [loaded] batter[loaded == 1 ? "y" : "ies"] from \the [container] into \the [src].")
 	restart_charging()
 	return TRUE
 
@@ -439,7 +439,7 @@
 			return TRUE
 
 		user.drop_from_inventory(attacking_item, src)
-		user.visible_message("[user] inserts \the [attacking_item] into \the [src].", "You insert \the [attacking_item] into \the [src].")
+		user.visible_message("[visual_actor(user)] inserts \the [attacking_item] into \the [src].", "You insert \the [attacking_item] into \the [src].")
 		restart_charging()
 		return TRUE
 

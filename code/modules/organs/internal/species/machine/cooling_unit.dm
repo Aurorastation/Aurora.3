@@ -241,7 +241,7 @@
 	if(burst)
 		new /obj/effect/decal/cleanable/blood/oil/coolant(T)
 		owner.visible_message(
-			SPAN_WARNING("Coolant sprays from [owner]'s damaged chassis!"),
+			SPAN_WARNING("Coolant sprays from [visual_actor(owner)]'s damaged chassis!"),
 			SPAN_WARNING("Coolant sprays from your ruptured cooling unit!")
 		)
 		return

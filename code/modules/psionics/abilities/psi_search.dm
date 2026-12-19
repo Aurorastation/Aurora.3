@@ -23,7 +23,7 @@
 	if(!isliving(user))
 		return
 	var/mob/living/L = user
-	L.visible_message(SPAN_NOTICE("[L] puts two fingers to [L.get_pronoun("his")] forehead and focuses..."),
+	L.visible_message(SPAN_NOTICE("[visual_actor(L)] puts two fingers to [L.get_pronoun("his")] forehead and focuses..."),
 					SPAN_NOTICE("You put two fingers to your temple and focus on locating Nlom signatures..."))
 	if(do_after(L, 3 SECONDS))
 		var/list/level_humans = list()

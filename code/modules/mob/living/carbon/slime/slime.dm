@@ -298,10 +298,10 @@
 	if(victim)
 		if(victim == M)
 			if(prob(60))
-				visible_message(SPAN_WARNING("[M] attempts to wrestle \the [name] off!"))
+				visible_message(SPAN_WARNING("[visual_actor(M)] attempts to wrestle \the [visual_actor(src, name)] off!"))
 				playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
 			else
-				visible_message(SPAN_WARNING("[M] manages to wrestle \the [name] off!"))
+				visible_message(SPAN_WARNING("[visual_actor(M)] manages to wrestle \the [visual_actor(src, name)] off!"))
 				playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
 
 				if(prob(90) && !client)
@@ -319,10 +319,10 @@
 
 		else
 			if(prob(30))
-				visible_message(SPAN_WARNING("[M] attempts to wrestle \the [name] off of [victim]!"))
+				visible_message(SPAN_WARNING("[visual_actor(M)] attempts to wrestle \the [visual_actor(src, name)] off of [visual_actor(victim)]!"))
 				playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
 			else
-				visible_message(SPAN_WARNING("[M] manages to wrestle \the [name] off of [victim]!"))
+				visible_message(SPAN_WARNING("[visual_actor(M)] manages to wrestle \the [visual_actor(src, name)] off of [visual_actor(victim)]!"))
 				playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
 
 				if(prob(80) && !client)
@@ -373,14 +373,14 @@
 				step_away(src,M,15)
 
 		playsound(loc, SFX_PUNCH, 25, 1, -1)
-		visible_message(SPAN_DANGER("[M] has punched [src]!"), \
-				SPAN_DANGER("[M] has punched [src]!"))
+		visible_message(SPAN_DANGER("[visual_actor(M)] has punched [visual_actor(src)]!"), \
+				SPAN_DANGER("[visual_actor(M)] has punched [visual_actor(src)]!"))
 
 		adjustBruteLoss(damage)
 		updatehealth()
 	else
 		playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
-		visible_message(SPAN_DANGER("[M] has attempted to punch [src]!"))
+		visible_message(SPAN_DANGER("[visual_actor(M)] has attempted to punch [visual_actor(src)]!"))
 
 	return TRUE
 

@@ -180,12 +180,12 @@
 		to_chat(user, SPAN_WARNING("There's no space in \the [src] for you!"))
 		return
 
-	user.visible_message("<b>\The [M]</b> starts climbing into \the [src]...", SPAN_NOTICE("You start climbing into \the [src]..."), vision_distance = 3)
+	user.visible_message("<b>\The [visual_actor(M)]</b> starts climbing into \the [src]...", SPAN_NOTICE("You start climbing into \the [src]..."), vision_distance = 3)
 	if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
 		if(M.client)
 			M.client.perspective = EYE_PERSPECTIVE
 			M.client.eye = src
-		user.visible_message("<b>\The [user]</b> climbs into \the [src].", SPAN_NOTICE("You climb into \the [src]."), vision_distance = 3)
+		user.visible_message("<b>\The [visual_actor(user)]</b> climbs into \the [src].", SPAN_NOTICE("You climb into \the [src]."), vision_distance = 3)
 		M.forceMove(src)
 		occupant = M
 		START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
@@ -211,7 +211,7 @@
 		to_chat(user, SPAN_WARNING("There is no room inside \the [src] for \the [target.get_name_for(user)]."))
 		return FALSE
 
-	visible_message(SPAN_WARNING("\The [user] starts putting \the [target] into \the [src]."))
+	visible_message(SPAN_WARNING("\The [visual_actor(user)] starts putting \the [visual_actor(target)] into \the [src]."))
 	if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
 		if(!istype(target) || locked || (contents.len > 0) || !target.Adjacent(user) || !user.Adjacent(src) || user.incapacitated())
 			return FALSE

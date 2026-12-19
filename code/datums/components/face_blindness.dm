@@ -84,7 +84,16 @@
 /datum/component/face_blindness/proc/get_identified_name(mob/living/carbon/human/person)
 	if(person == owner || recognizes_face(person))
 		return person.name
-	return get_hud_record_name(person.get_id_name("") || person.get_visible_name())
+	var/obj/item/card/id/worn_id = person.get_idcard()
+	if(worn_id?.registered_name)
+		return get_hud_record_name(worn_id.registered_name)
+	// Never use get_visible_name() here: it can obtain an identity from a held card.
+	if((person.wear_mask?.flags_inv & HIDEFACE) || (person.head?.flags_inv & HIDEFACE))
+		return null
+	if(istype(person.wear_suit, /obj/item/clothing/suit/vaurca/shaper))
+		return null
+	var/face_name = person.get_face_name()
+	return face_name == "Unknown" ? null : get_hud_record_name(face_name)
 
 /datum/component/face_blindness/proc/on_login()
 	SIGNAL_HANDLER
@@ -174,54 +183,36 @@
 	viewing_client = null
 
 /**
- * Legacy visible messages have already interpolated their actors' names. Replace
- * those display names only in visual text, never in HTML attributes, speech,
- * radio, records, or ID cards. Match all names in one pass so replacements cannot
- * rewrite one another, and prefer longer names when one is a prefix of another.
+ * Mark an actor while constructing a visual message. Literal text, including
+ * player-written names, must remain ordinary strings. Non-human values retain
+ * their original display text; fallback preserves explicitly requested fields.
  */
-/datum/component/face_blindness/proc/obscure_message(message)
-	if(!istext(message))
+/proc/visual_actor(value, fallback = null)
+	if(!ishuman(value))
+		return isnull(fallback) ? "[value]" : "[fallback]"
+	var/atom/actor = value
+	var/display_name = isnull(fallback) ? actor.name : fallback
+	return "\proper <span data-visual-actor='[REF(actor)]'>[html_encode(display_name)]</span>"
+
+/// Resolve explicit actors only. Never infer identity from words in the message.
+/proc/render_visual_actors(message, mob/viewer = null)
+	if(ishuman(message))
+		var/mob/living/carbon/human/actor = message
+		return html_encode(actor.get_name_for(viewer))
+	if(!istext(message) || !findtextEx(message, "data-visual-actor="))
 		return message
-	var/list/replacements = list()
-	var/list/display_names = list()
-	var/has_obscured_name = FALSE
-	for(var/mob/living/carbon/human/human as anything in GLOB.human_mob_list)
-		var/person_name = human.name
-		if(!length(person_name))
-			continue
-		var/encoded_name = html_encode(person_name)
-		// Avoid record lookups for the many people absent from this message.
-		if(!findtextEx(message, person_name) && !findtextEx(message, encoded_name))
-			continue
-		var/identified_name = get_identified_name(human)
-		var/replacement_name = identified_name || "Unknown"
-		for(var/display_name in list(person_name, encoded_name))
-			if(!findtextEx(message, display_name))
-				continue
-			// If two people share a name, do not erase the viewer's own name or
-			// the name of someone whose face they can recognize.
-			if(!(display_name in replacements))
-				var/insert_at = 1
-				while(insert_at <= length(display_names) && length(display_names[insert_at]) >= length(display_name))
-					insert_at++
-				display_names.Insert(insert_at, display_name)
-				replacements[display_name] = display_name == person_name ? replacement_name : html_encode(replacement_name)
-			else if(identified_name == person_name)
-				replacements[display_name] = display_name
-			if(identified_name != person_name)
-				has_obscured_name = TRUE
-	if(!has_obscured_name)
-		return message
-	var/list/patterns = list()
-	for(var/display_name in display_names)
-		patterns += REGEX_QUOTE(display_name)
-	var/regex/name_pattern = regex(@{"(<[^>]*>)|(?<!\w)("} + jointext(patterns, "|") + @{")(?!\w)"}, "g")
+	var/static/regex/actor_pattern = regex(@"<span data-visual-actor='(\[0x[0-9a-f]+\])'>([\s\S]*?)</span>", "g")
+	var/datum/component/face_blindness/recognition = viewer?.GetComponent(/datum/component/face_blindness)
 	var/list/result = list()
 	var/position = 1
-	while(name_pattern.Find(message, position))
-		result += copytext(message, position, name_pattern.index)
-		result += name_pattern.group[1] || replacements[name_pattern.group[2]]
-		position = name_pattern.index + length(name_pattern.match)
+	while(actor_pattern.Find(message, position))
+		result += copytext(message, position, actor_pattern.index)
+		if(!recognition)
+			result += actor_pattern.group[2]
+		else
+			var/atom/actor = locate(actor_pattern.group[1])
+			result += QDELETED(actor) ? "Unknown" : html_encode(actor.get_name_for(viewer))
+		position = actor_pattern.index + length(actor_pattern.match)
 	result += copytext(message, position)
 	return result.Join()
 
@@ -240,10 +231,9 @@
 	var/identified_name = recognition.get_identified_name(src)
 	if(identified_name)
 		return identified_name
-	var/id_name = include_id ? get_id_name("") : null
-	return id_name ? "Unknown (as [id_name])" : "Unknown"
+	var/obj/item/card/id/worn_id = include_id ? get_idcard() : null
+	return worn_id?.registered_name ? "Unknown (as [worn_id.registered_name])" : "Unknown"
 
 /// Apply facial recognition only after a message's perceived sense is known.
 /mob/proc/obscure_visible_message(message)
-	var/datum/component/face_blindness/recognition = GetComponent(/datum/component/face_blindness)
-	return recognition ? recognition.obscure_message(message) : message
+	return render_visual_actors(message, src)

@@ -11,15 +11,15 @@
 	var/clinch = prob(50)
 	var/obj/item/grab/G = A.make_grab(D, clinch ? /singleton/grab/normal/aggressive : null, FALSE)
 	if(G && clinch)
-		D.visible_message(SPAN_DANGER("[A] has [D] in a clinch!"))
+		D.visible_message(SPAN_DANGER("[visual_actor(A)] has [visual_actor(D)] in a clinch!"))
 	else
-		D.visible_message(SPAN_DANGER("[A] fails to get [D] in a clinch!"))
+		D.visible_message(SPAN_DANGER("[visual_actor(A)] fails to get [visual_actor(D)] in a clinch!"))
 	return 1
 
 
 /datum/martial_art/wrestling/proc/Suplex(var/mob/living/carbon/human/A, var/mob/living/carbon/human/D)
 
-	D.visible_message(SPAN_DANGER("[A] suplexes [D]!"))
+	D.visible_message(SPAN_DANGER("[visual_actor(A)] suplexes [visual_actor(D)]!"))
 	D.forceMove(A.loc)
 	D.apply_damage(15, DAMAGE_BRUTE)
 	D.apply_effect(6, WEAKEN)
@@ -42,7 +42,7 @@
 
 /datum/martial_art/wrestling/grab_act(var/mob/living/carbon/human/A, var/mob/living/carbon/human/D)
 	A.make_grab(D, /singleton/grab/normal/aggressive, FALSE)
-	D.visible_message(SPAN_DANGER("[A] holds [D] down!"))
+	D.visible_message(SPAN_DANGER("[visual_actor(A)] holds [visual_actor(D)] down!"))
 	var/obj/item/organ/external/affecting = D.get_organ(ran_zone(D, A.zone_sel.selecting))
 	affecting.jointlock(A, 40)
 	return 1

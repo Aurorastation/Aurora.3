@@ -260,7 +260,7 @@
 			return TRUE
 		stored_charge += charge_per_sheet
 
-		user.visible_message(SPAN_NOTICE("\The [user] inserts a sheet of [fuel_name] into \the [src]."), \
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] inserts a sheet of [fuel_name] into \the [src]."), \
 			SPAN_NOTICE("You insert a sheet of [fuel_name] into \the [src], charging it to [stored_charge]/[cell_increase]."), \
 			SPAN_NOTICE("You hear mechanical whirring."))
 		return TRUE

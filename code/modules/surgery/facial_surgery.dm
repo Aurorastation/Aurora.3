@@ -31,18 +31,18 @@
 	return ..() && target_zone == BP_MOUTH && target.op_stage.face == FACE_CUT_OPEN
 
 /singleton/surgery_step/generic/prepare_face/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("[user] starts to retract [target]'s face with \the [tool].", \
-		"You start to retract [target]'s face with \the [tool].")
+	user.visible_message("[visual_actor(user)] starts to retract [visual_actor(target)]'s face with \the [tool].", \
+		"You start to retract [visual_actor(target)]'s face with \the [tool].")
 	..()
 
 /singleton/surgery_step/generic/prepare_face/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> has retracted [target]'s face with \the [tool] for his facial alteration." , \
-		SPAN_NOTICE("You have retracted [target]'s face and neck with \the [tool] for plastic surgery."),)
+	user.visible_message("<b>[visual_actor(user)]</b> has retracted [visual_actor(target)]'s face with \the [tool] for his facial alteration." , \
+		SPAN_NOTICE("You have retracted [visual_actor(target)]'s face and neck with \the [tool] for plastic surgery."),)
 	target.op_stage.face = FACE_RETRACTED
 
 /singleton/surgery_step/generic/prepare_face/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, slicing [target]'s throat wth \the [tool]!") , \
-		SPAN_WARNING("Your hand slips, slicing [target]'s throat wth \the [tool]!") )
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") , \
+		SPAN_WARNING("Your hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") )
 	target.apply_damage(40, DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
 	target.apply_damage(20, DAMAGE_OXY)
 	target.losebreath += 10
@@ -63,8 +63,8 @@
 	return ..() && target_zone == BP_MOUTH && target.op_stage.face == FACE_RETRACTED
 
 /singleton/surgery_step/generic/alter_face/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> starts to adjust [target]'s face with \the [tool].", \
-		SPAN_NOTICE("You start to alter [target]'s face and neck with \the [tool]."))
+	user.visible_message("<b>[visual_actor(user)]</b> starts to adjust [visual_actor(target)]'s face with \the [tool].", \
+		SPAN_NOTICE("You start to alter [visual_actor(target)]'s face and neck with \the [tool]."))
 	..()
 
 /singleton/surgery_step/generic/alter_face/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -73,7 +73,7 @@
 		head.disfigured = FALSE
 		target.mutations &= ~HUSK
 		target.update_body()
-		user.visible_message("<b>[user]</b> finishes adjusting the skin [target]'s face.", SPAN_NOTICE("You successfully restore [target]'s appearance."))
+		user.visible_message("<b>[visual_actor(user)]</b> finishes adjusting the skin [visual_actor(target)]'s face.", SPAN_NOTICE("You successfully restore [visual_actor(target)]'s appearance."))
 
 	var/getName = sanitize(input(user, "What is your patient's new identity?", "Name change") as null|text, MAX_NAME_LEN)
 	if(getName)
@@ -87,8 +87,8 @@
 
 
 /singleton/surgery_step/generic/alter_face/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, slicing [target]'s throat wth \the [tool]!") , \
-		SPAN_WARNING("Your hand slips, slicing [target]'s throat wth \the [tool]!") )
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") , \
+		SPAN_WARNING("Your hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") )
 	target.apply_damage(40, DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
 	target.apply_damage(20, DAMAGE_OXY)
 	target.losebreath += 10
@@ -110,14 +110,14 @@
 	return ..() && target.op_stage.face > FACE_NORMAL
 
 /singleton/surgery_step/face/cauterize/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("[user] is beginning to cauterize the incision on [target]'s face and neck with \the [tool]." , \
-		"You are beginning to cauterize the incision on [target]'s face and neck with \the [tool].")
+	user.visible_message("[visual_actor(user)] is beginning to cauterize the incision on [visual_actor(target)]'s face and neck with \the [tool]." , \
+		"You are beginning to cauterize the incision on [visual_actor(target)]'s face and neck with \the [tool].")
 	..()
 
 /singleton/surgery_step/face/cauterize/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	user.visible_message("<b>[user]</b> cauterizes the incision on [target]'s face and neck with \the [tool].", \
-		SPAN_NOTICE("You cauterize the incision on [target]'s face and neck with \the [tool]."))
+	user.visible_message("<b>[visual_actor(user)]</b> cauterizes the incision on [visual_actor(target)]'s face and neck with \the [tool].", \
+		SPAN_NOTICE("You cauterize the incision on [visual_actor(target)]'s face and neck with \the [tool]."))
 	affected.open = ORGAN_CLOSED
 	affected.status &= ~ORGAN_BLEEDING
 	if(target.op_stage.face == 3)
@@ -127,8 +127,8 @@
 
 /singleton/surgery_step/face/cauterize/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, leaving a small burn on [target]'s face with \the [tool]!"), \
-		SPAN_WARNING("Your hand slips, leaving a small burn on [target]'s face with \the [tool]!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, leaving a small burn on [visual_actor(target)]'s face with \the [tool]!"), \
+		SPAN_WARNING("Your hand slips, leaving a small burn on [visual_actor(target)]'s face with \the [tool]!"))
 	target.apply_damage(5, DAMAGE_BURN, affected)
 
 /singleton/surgery_step/robotics/face
@@ -160,8 +160,8 @@
 
 /singleton/surgery_step/robotics/face/reconstruct_chassis/begin_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	user.visible_message(
-		SPAN_NOTICE("[user] begins reshaping a steel sheet to reconstruct [target]'s mangled face plating."),
-		SPAN_NOTICE("You begin reshaping a steel sheet to reconstruct [target]'s mangled face plating.")
+		SPAN_NOTICE("[visual_actor(user)] begins reshaping a steel sheet to reconstruct [visual_actor(target)]'s mangled face plating."),
+		SPAN_NOTICE("You begin reshaping a steel sheet to reconstruct [visual_actor(target)]'s mangled face plating.")
 	)
 	..()
 
@@ -175,13 +175,13 @@
 	head.disfigured = FALSE
 	target.update_body()
 	user.visible_message(
-		SPAN_NOTICE("[user] finishes reconstructing [target]'s faceplate."),
-		SPAN_NOTICE("You successfully reconstruct [target]'s faceplate.")
+		SPAN_NOTICE("[visual_actor(user)] finishes reconstructing [visual_actor(target)]'s faceplate."),
+		SPAN_NOTICE("You successfully reconstruct [visual_actor(target)]'s faceplate.")
 	)
 
 /singleton/surgery_step/robotics/face/reconstruct_chassis/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	user.visible_message(
-		SPAN_WARNING("[user] fails to properly shape the replacement plating for [target]'s faceplate."),
+		SPAN_WARNING("[visual_actor(user)] fails to properly shape the replacement plating for [visual_actor(target)]'s faceplate."),
 		SPAN_WARNING("You fail to properly shape the replacement facial plating.")
 	)
 
@@ -200,18 +200,18 @@
 	return ..() && target.op_stage.face == FACE_NORMAL && target.get_species() == SPECIES_IPC_SHELL
 
 /singleton/surgery_step/robotics/face/synthskinopen/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("[user] starts to cut open [target]'s synthskin face and neck with \the [tool].", \
-		"You start to cut open [target]'s synthskin face and neck with \the [tool].")
+	user.visible_message("[visual_actor(user)] starts to cut open [visual_actor(target)]'s synthskin face and neck with \the [tool].", \
+		"You start to cut open [visual_actor(target)]'s synthskin face and neck with \the [tool].")
 	..()
 
 /singleton/surgery_step/robotics/face/synthskinopen/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> has cut open [target]'s synthskin face and neck with \the [tool]." , \
-		SPAN_NOTICE("You have cut open [target]'s synthskin face and neck with \the [tool]."),)
+	user.visible_message("<b>[visual_actor(user)]</b> has cut open [visual_actor(target)]'s synthskin face and neck with \the [tool]." , \
+		SPAN_NOTICE("You have cut open [visual_actor(target)]'s synthskin face and neck with \the [tool]."),)
 	target.op_stage.face = FACE_CUT_OPEN
 
 /singleton/surgery_step/robotics/face/synthskinopen/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, slicing [target]'s throat wth \the [tool]!") , \
-		SPAN_WARNING("Your hand slips, slicing [target]'s throat wth \the [tool]!") )
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") , \
+		SPAN_WARNING("Your hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") )
 	target.apply_damage(40, DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
 
 /singleton/surgery_step/robotics/face/prepare_face
@@ -228,18 +228,18 @@
 	return ..() && target_zone == BP_MOUTH && target.op_stage.face == FACE_CUT_OPEN
 
 /singleton/surgery_step/robotics/face/prepare_face/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("[user] starts to retract [target]'s synthskin face with \the [tool].", \
-		"You start to retract [target]'s face with \the [tool].")
+	user.visible_message("[visual_actor(user)] starts to retract [visual_actor(target)]'s synthskin face with \the [tool].", \
+		"You start to retract [visual_actor(target)]'s face with \the [tool].")
 	..()
 
 /singleton/surgery_step/robotics/face/prepare_face/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> has retracted [target]'s synthskin face with \the [tool] for thier facial alteration." , \
-		SPAN_NOTICE("You have retracted [target]'s synthskin face and neck with \the [tool] for plastic surgery."),)
+	user.visible_message("<b>[visual_actor(user)]</b> has retracted [visual_actor(target)]'s synthskin face with \the [tool] for thier facial alteration." , \
+		SPAN_NOTICE("You have retracted [visual_actor(target)]'s synthskin face and neck with \the [tool] for plastic surgery."),)
 	target.op_stage.face = FACE_RETRACTED
 
 /singleton/surgery_step/robotics/face/prepare_face/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, slicing [target]'s throat wth \the [tool]!") , \
-		SPAN_WARNING("Your hand slips, slicing [target]'s throat wth \the [tool]!") )
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") , \
+		SPAN_WARNING("Your hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") )
 	target.apply_damage(40, DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
 
 /singleton/surgery_step/robotics/face/alter_synthface
@@ -257,8 +257,8 @@
 	return ..() && target_zone == BP_MOUTH && target.op_stage.face == FACE_RETRACTED
 
 /singleton/surgery_step/robotics/face/alter_synthface/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> starts to alter [target]'s synthskin face with \the [tool].", \
-		SPAN_NOTICE("You start to alter [target]'s synthskin face and neck with \the [tool]."))
+	user.visible_message("<b>[visual_actor(user)]</b> starts to alter [visual_actor(target)]'s synthskin face with \the [tool].", \
+		SPAN_NOTICE("You start to alter [visual_actor(target)]'s synthskin face and neck with \the [tool]."))
 	..()
 
 /singleton/surgery_step/robotics/face/alter_synthface/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -267,8 +267,8 @@
 		head.disfigured = FALSE
 		target.mutations &= ~HUSK
 		target.update_body()
-		user.visible_message("<b>[user]</b> finishes adjusting [target]'s synthetic face.", \
-								SPAN_NOTICE("You successfully adjust [target]'s appearance."))
+		user.visible_message("<b>[visual_actor(user)]</b> finishes adjusting [visual_actor(target)]'s synthetic face.", \
+								SPAN_NOTICE("You successfully adjust [visual_actor(target)]'s appearance."))
 
 	var/getName = sanitize(input(user, "What is your patient's new identity?", "Name change") as null|text, MAX_NAME_LEN)
 	if(getName)
@@ -282,8 +282,8 @@
 
 
 /singleton/surgery_step/robotics/face/alter_synthface/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, slicing [target]'s throat wth \the [tool]!") , \
-		SPAN_WARNING("Your hand slips, slicing [target]'s throat wth \the [tool]!") )
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") , \
+		SPAN_WARNING("Your hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") )
 	target.apply_damage(40, DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
 
 /singleton/surgery_step/robotics/face/seal_face
@@ -302,14 +302,14 @@
 	return ..() && target.op_stage.face > FACE_NORMAL
 
 /singleton/surgery_step/robotics/face/seal_face/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("[user] is beginning to seal the incision on [target]'s synthskin face and neck with \the [tool]." , \
-		"You are beginning to seal the incision on [target]'s synthskin face and neck with \the [tool].")
+	user.visible_message("[visual_actor(user)] is beginning to seal the incision on [visual_actor(target)]'s synthskin face and neck with \the [tool]." , \
+		"You are beginning to seal the incision on [visual_actor(target)]'s synthskin face and neck with \the [tool].")
 	..()
 
 /singleton/surgery_step/robotics/face/seal_face/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	user.visible_message(SPAN_NOTICE("[user] seals the incision on [target]'s synthskin face and neck with \the [tool]."), \
-		SPAN_NOTICE("You seal the incision on [target]'s synthskin face and neck with \the [tool]."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] seals the incision on [visual_actor(target)]'s synthskin face and neck with \the [tool]."), \
+		SPAN_NOTICE("You seal the incision on [visual_actor(target)]'s synthskin face and neck with \the [tool]."))
 	affected.open = ORGAN_CLOSED
 	if(target.op_stage.face == FACE_ALTERED)
 		var/obj/item/organ/external/head/h = affected
@@ -318,6 +318,6 @@
 
 /singleton/surgery_step/robotics/face/seal_face/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, leaving a small burn on [target]'s synthskin face with \the [tool]!"), \
-		SPAN_WARNING("Your hand slips, leaving a small burn on [target]'s synthskin face with \the [tool]!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, leaving a small burn on [visual_actor(target)]'s synthskin face with \the [tool]!"), \
+		SPAN_WARNING("Your hand slips, leaving a small burn on [visual_actor(target)]'s synthskin face with \the [tool]!"))
 	target.apply_damage(5, DAMAGE_BURN, affected)

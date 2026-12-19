@@ -37,10 +37,10 @@
 
 	stunned = 10 // No more moving or talking for now
 	playsound(src.loc, 'sound/species/diona/gestalt_grow.ogg', 100, 1)
-	visible_message(SPAN_WARNING("[src] begins to shift and quiver."),
+	visible_message(SPAN_WARNING("[visual_actor(src)] begins to shift and quiver."),
 	SPAN_WARNING("You begin to shift and quiver, feeling your awareness splinter."))
 	sleep(52)
-	visible_message(SPAN_WARNING("[src] erupts in a shower of shed bark as it splits into a tangle of new gestalt."),
+	visible_message(SPAN_WARNING("[visual_actor(src)] erupts in a shower of shed bark as it splits into a tangle of new gestalt."),
 	SPAN_WARNING("All at once, we consume our stored nutrients to surge with growth, splitting into a tangle of new gestalt. We have attained a new form."))
 
 	var/mob/living/carbon/human/adult = new adult_form(get_turf(src))

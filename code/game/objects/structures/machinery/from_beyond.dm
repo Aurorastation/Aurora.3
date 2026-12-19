@@ -36,12 +36,12 @@
 /obj/structure/machinery/from_beyond/attack_hand(var/mob/living/carbon/human/user as mob)
 	. = ..()
 	if(!active)
-		src.visible_message(SPAN_WARNING("[user] switches \the [src] on."), visible_message_flags = LOCAL_MESSAGE)
+		src.visible_message(SPAN_WARNING("[visual_actor(user)] switches \the [src] on."), visible_message_flags = LOCAL_MESSAGE)
 		to_chat(user, SPAN_WARNING("The world beyond opens to your eyes."))
 		active = TRUE
 
 	else
-		src.visible_message(SPAN_WARNING("[user] switches \the [src] off."), visible_message_flags = LOCAL_MESSAGE)
+		src.visible_message(SPAN_WARNING("[visual_actor(user)] switches \the [src] off."), visible_message_flags = LOCAL_MESSAGE)
 		to_chat(user, SPAN_WARNING("The world beyond vanishes before your eyes."))
 		active = FALSE
 

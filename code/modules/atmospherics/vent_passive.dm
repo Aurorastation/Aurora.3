@@ -113,7 +113,7 @@
 				welded = !welded
 				update_icon()
 				playsound(src, 'sound/items/welder_pry.ogg', 50, 1)
-				user.visible_message(SPAN_NOTICE("\The [user] [welded ? "welds \the [src] shut" : "unwelds \the [src]"]."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] [welded ? "welds \the [src] shut" : "unwelds \the [src]"]."), \
 										SPAN_NOTICE("You [welded ? "weld \the [src] shut" : "unweld \the [src]"]."), \
 										"You hear welding.")
 			else
@@ -127,7 +127,7 @@
 		if(!welded)
 			to_chat(user, SPAN_WARNING("\The [attacking_item] can only be used to tear open welded air vents!"))
 			return TRUE
-		user.visible_message(SPAN_WARNING("\The [user] starts using \the [attacking_item] to hack open \the [src]!"), SPAN_NOTICE("You start hacking open \the [src] with \the [attacking_item]..."))
+		user.visible_message(SPAN_WARNING("\The [visual_actor(user)] starts using \the [attacking_item] to hack open \the [src]!"), SPAN_NOTICE("You start hacking open \the [src] with \the [attacking_item]..."))
 		user.do_attack_animation(src, used_item = attacking_item)
 		playsound(loc, 'sound/weapons/smash.ogg', 60, TRUE)
 		var/cut_amount = 3
@@ -135,7 +135,7 @@
 			if(!attacking_item || !do_after(user, 30, src))
 				return TRUE
 			user.do_attack_animation(src, used_item = attacking_item)
-			user.visible_message(SPAN_WARNING("\The [user] smashes \the [attacking_item] into \the [src]!"), SPAN_NOTICE("You smash \the [attacking_item] into \the [src]."))
+			user.visible_message(SPAN_WARNING("\The [visual_actor(user)] smashes \the [attacking_item] into \the [src]!"), SPAN_NOTICE("You smash \the [attacking_item] into \the [src]."))
 			playsound(loc, 'sound/weapons/smash.ogg', 60, TRUE)
 			if(i == cut_amount)
 				welded = FALSE
@@ -150,7 +150,7 @@
 			to_chat(user, SPAN_WARNING("You must remove the plating first."))
 
 		else if(loc && attempt_unfasten(attacking_item, user))
-			user.visible_message(SPAN_NOTICE("\The [user] unfastens \the [src]."), \
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] unfastens \the [src]."), \
 									SPAN_NOTICE("You have unfastened \the [src]."), \
 									"You hear a ratchet.")
 			new /obj/item/pipe(loc, make_from=src)

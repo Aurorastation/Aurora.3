@@ -116,7 +116,7 @@
 	var/list/session = pocket_sessions[user]
 	if(!session || session["revealed"] || !target.can_strip(user) || target.is_strip_slot_obscured(slot_l_store_str))
 		return FALSE
-	target.visible_message(SPAN_DANGER("\The [user] is trying to search \the [target]'s pockets!"))
+	target.visible_message(SPAN_DANGER("\The [visual_actor(user)] is trying to search \the [visual_actor(target)]'s pockets!"))
 	if(!do_after(user, HUMAN_STRIP_DELAY, target, do_flags = DO_EQUIP))
 		return FALSE
 	if(QDELETED(src) || QDELETED(target) || pocket_sessions[user] != session || !target.can_strip(user) || target.is_strip_slot_obscured(slot_l_store_str))
@@ -303,7 +303,7 @@
 	if(!storage.can_open_from_strip(user))
 		to_chat(user, SPAN_WARNING("\The [storage] is locked."))
 		return FALSE
-	target.visible_message(SPAN_WARNING("\The [user] is trying to open \the [target]'s [storage.name]!"))
+	target.visible_message(SPAN_WARNING("\The [visual_actor(user)] is trying to open \the [visual_actor(target)]'s [storage.name]!"))
 	if(!do_after(user, HUMAN_STRIP_DELAY, target, do_flags = DO_EQUIP))
 		return FALSE
 	if(QDELETED(storage) || QDELETED(src) || !target.can_strip(user) || target.get_strip_item(slot) != src || target.is_strip_slot_obscured(slot) || !(storage in get_strip_storages()) || !storage.can_open_from_strip(user))
@@ -393,7 +393,7 @@
 	for(var/slot in target.get_strip_slots(TRUE))
 		if(target.get_strip_item(slot) != src || target.is_strip_slot_obscured(slot))
 			continue
-		target.visible_message(SPAN_WARNING("\The [user] is trying to access \the [target]'s [name] controls!"))
+		target.visible_message(SPAN_WARNING("\The [visual_actor(user)] is trying to access \the [visual_actor(target)]'s [name] controls!"))
 		if(!do_after(user, HUMAN_STRIP_DELAY, target, do_flags = DO_EQUIP))
 			return FALSE
 		if(QDELETED(src) || !target.can_strip(user) || target.get_strip_item(slot) != src || target.is_strip_slot_obscured(slot))
@@ -418,7 +418,7 @@
 	var/obj/item/radio/headset/wrist/clip/radio = attached_radio
 	if(!radio || !target.can_strip(user) || target.get_strip_item(slot) != src || target.is_strip_slot_obscured(slot))
 		return FALSE
-	target.visible_message(SPAN_DANGER("\The [user] is trying to remove \the [target]'s [radio.name]!"))
+	target.visible_message(SPAN_DANGER("\The [visual_actor(user)] is trying to remove \the [visual_actor(target)]'s [radio.name]!"))
 	if(!do_after(user, HUMAN_STRIP_DELAY, target, do_flags = DO_EQUIP))
 		return FALSE
 	if(QDELETED(src) || QDELETED(radio) || !target.can_strip(user) || target.get_strip_item(slot) != src || target.is_strip_slot_obscured(slot) || attached_radio != radio || radio.attached_clothing != src)
@@ -476,7 +476,7 @@
 	if(!target.can_strip(user) || !actions[action])
 		return FALSE
 	var/operation = action == "activate_rig" ? "activate" : "deactivate"
-	target.visible_message(SPAN_WARNING("\The [user] is trying to [operation] \the [target]'s [name]!"))
+	target.visible_message(SPAN_WARNING("\The [visual_actor(user)] is trying to [operation] \the [visual_actor(target)]'s [name]!"))
 	if(!do_after(user, HUMAN_STRIP_DELAY, target, do_flags = DO_EQUIP) || QDELETED(src) || !target.can_strip(user))
 		return FALSE
 	actions = get_strip_actions(target, user)

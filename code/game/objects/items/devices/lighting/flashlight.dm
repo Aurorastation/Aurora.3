@@ -223,8 +223,8 @@
 				to_chat(user, SPAN_WARNING("You can't find any [H.species.vision_organ ? H.species.vision_organ : "eyes"] on [H]!"))
 
 			user.visible_message(
-				SPAN_NOTICE("\The [user] directs [src] to [H]'s eyes."),
-				SPAN_NOTICE("You direct [src] to [H]'s eyes.")
+				SPAN_NOTICE("\The [visual_actor(user)] directs [src] to [visual_actor(H)]'s eyes."),
+				SPAN_NOTICE("You direct [src] to [visual_actor(H)]'s eyes.")
 			)
 
 			inspect_vision(vision, user)

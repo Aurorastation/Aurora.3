@@ -34,7 +34,7 @@
 		if(length(get_line(hit_atom, user)))
 			if(H.put_in_hands(hit_atom))
 				return
-	user.visible_message(SPAN_WARNING("[user] extends [user.get_pronoun("his")] hand at [hit_atom] and pulls!"), SPAN_WARNING("You mimic pulling at [hit_atom]!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)] extends [user.get_pronoun("his")] hand at [visual_actor(hit_atom)] and pulls!"), SPAN_WARNING("You mimic pulling at [visual_actor(hit_atom)]!"))
 	if(ismob(hit_atom))
 		to_chat(hit_atom, SPAN_WARNING("A psychic force pulls you!"))
 	AM.throw_at(user, 10, 7)

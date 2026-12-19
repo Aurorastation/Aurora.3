@@ -62,11 +62,11 @@
 			anchored = TRUE
 
 /obj/item/trap/proc/deploy(mob/user)
-	user.visible_message("[SPAN_BOLD("[user]")] starts deploying \the [src]...", SPAN_NOTICE("You begin deploying \the [src]!"), SPAN_WARNING("You hear the slow creaking of a spring."))
+	user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] starts deploying \the [src]...", SPAN_NOTICE("You begin deploying \the [src]!"), SPAN_WARNING("You hear the slow creaking of a spring."))
 
 	if(do_after(user, 5 SECONDS))
 		playsound(src, 'sound/items/crank.ogg', 50, TRUE)
-		user.visible_message("[SPAN_BOLD("[user]")] deploys \the [src].", SPAN_WARNING("You deploy \the [src]!"), SPAN_WARNING("You hear a latch click loudly."))
+		user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] deploys \the [src].", SPAN_WARNING("You deploy \the [src]!"), SPAN_WARNING("You hear a latch click loudly."))
 		deployed = TRUE
 		update_icon()
 		return TRUE
@@ -77,10 +77,10 @@
 	if(!buckled || !can_use(user))
 		return
 
-	user.visible_message("[SPAN_BOLD("[user]")] begins freeing \the [buckled] from \the [src]...", SPAN_NOTICE("You carefully begin to free \the [buckled] from \the [src]..."), SPAN_NOTICE("You hear metal creaking."))
+	user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] begins freeing \the [visual_actor(buckled)] from \the [src]...", SPAN_NOTICE("You carefully begin to free \the [visual_actor(buckled)] from \the [src]..."), SPAN_NOTICE("You hear metal creaking."))
 
 	if(do_after(user, round(time_to_escape * get_xenoarch_dig_multiplier(user))))
-		user.visible_message("[SPAN_BOLD("[user]")] frees \the [buckled] from \the [src].", SPAN_NOTICE("You free \the [buckled] from \the [src]."))
+		user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] frees \the [visual_actor(buckled)] from \the [src].", SPAN_NOTICE("You free \the [visual_actor(buckled)] from \the [src]."))
 		unbuckle()
 		anchored = FALSE
 
@@ -101,12 +101,12 @@
 	disarm_duration = max(1 SECOND, round(disarm_duration))
 	disarm_chance = clamp(disarm_chance, 0, 100)
 
-	user.visible_message("[SPAN_BOLD("[user]")] starts disarming \the [src]...", SPAN_NOTICE("You begin disarming \the [src]..."), SPAN_WARNING("You hear a latch click followed by the slow creaking of a spring."))
+	user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] starts disarming \the [src]...", SPAN_NOTICE("You begin disarming \the [src]..."), SPAN_WARNING("You hear a latch click followed by the slow creaking of a spring."))
 	if(do_after(user, disarm_duration))
 		if(!prob(disarm_chance))
 			to_chat(user, SPAN_WARNING("You fumble with \the [src] and fail to disarm it!"))
 			return
-		user.visible_message("[SPAN_BOLD("[user]")] disarms \the [src]!", SPAN_NOTICE("You disarm \the [src]!"))
+		user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] disarms \the [src]!", SPAN_NOTICE("You disarm \the [src]!"))
 		deployed = FALSE
 		if(unsecure_on_disarm)
 			anchored = FALSE
@@ -119,7 +119,7 @@
 	if(!success)
 		return FALSE
 
-	L.visible_message(SPAN_DANGER("\The [L] steps on \the [src]!"), FONT_LARGE(SPAN_DANGER("You step on \the [src]!")), SPAN_WARNING("<b>You hear a loud metallic snap!</b>"))
+	L.visible_message(SPAN_DANGER("\The [visual_actor(L)] steps on \the [src]!"), FONT_LARGE(SPAN_DANGER("You step on \the [src]!")), SPAN_WARNING("<b>You hear a loud metallic snap!</b>"))
 
 	var/did_trap = TRUE
 	if(ishuman(L))
@@ -211,10 +211,10 @@
 	underlays = list(I)
 
 /obj/item/trap/tripwire/deploy(mob/user)
-	user.visible_message(SPAN_WARNING("\The [user] starts to deploy \the [src]."), SPAN_WARNING("You begin deploying \the [src]!"))
+	user.visible_message(SPAN_WARNING("\The [visual_actor(user)] starts to deploy \the [src]."), SPAN_WARNING("You begin deploying \the [src]!"))
 	if(do_after(user, 5 SECONDS))
 		playsound(src, 'sound/items/crank.ogg', 50, TRUE)
-		user.visible_message(SPAN_WARNING("\The [user] deploys \the [src]."), SPAN_WARNING("You deploy \the [src]!"))
+		user.visible_message(SPAN_WARNING("\The [visual_actor(user)] deploys \the [src]."), SPAN_WARNING("You deploy \the [src]!"))
 		deployed = TRUE
 		update_icon()
 		return TRUE
@@ -227,7 +227,7 @@
 	disarm_duration = max(1 SECOND, round(disarm_duration))
 	disarm_chance = clamp(disarm_chance, 0, 100)
 
-	user.visible_message(SPAN_NOTICE("\The [user] starts to take \the [src] down..."), SPAN_NOTICE("You begin taking \the [src] down..."), SPAN_WARNING("You hear a latch click followed by the slow creaking of a spring."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts to take \the [src] down..."), SPAN_NOTICE("You begin taking \the [src] down..."), SPAN_WARNING("You hear a latch click followed by the slow creaking of a spring."))
 	if(do_after(user, disarm_duration))
 		if(!prob(disarm_chance))
 			to_chat(user, SPAN_WARNING("You fumble with \the [src] and fail to take it down!"))
@@ -253,7 +253,7 @@
 			return
 
 	if(!L.lying && (L.m_intent == M_RUN) || prob(5))
-		L.visible_message(SPAN_DANGER("\The [L] trips over \the [src]!"), FONT_LARGE(SPAN_DANGER("You trip over \the [src]!")))
+		L.visible_message(SPAN_DANGER("\The [visual_actor(L)] trips over \the [src]!"), FONT_LARGE(SPAN_DANGER("You trip over \the [src]!")))
 		L.Weaken(3)
 
 /**
@@ -307,7 +307,7 @@
 
 		//Give a simple message and return if it's not a human
 		if(!ishuman(L))
-			L.visible_message(SPAN_DANGER("[L] steps on \the [src]!"))
+			L.visible_message(SPAN_DANGER("[visual_actor(L)] steps on \the [src]!"))
 			return
 
 		var/mob/living/carbon/human/human = L
@@ -318,7 +318,7 @@
 		else
 			playsound(src, 'sound/weapons/heavysmash.ogg', 100, TRUE)
 
-		human.visible_message(SPAN_DANGER("\The [human] steps on \the [src]!"),
+		human.visible_message(SPAN_DANGER("\The [visual_actor(human)] steps on \the [src]!"),
 								SPAN_WARNING(FONT_LARGE(SPAN_DANGER("You step on \the [src], feel your body fall, and something sharp penetrate your [organ.name]!"))),
 								SPAN_WARNING("<b>You feel your body fall, and something sharp penetrate your [organ.name]!</b>"))
 
@@ -403,7 +403,7 @@
 /obj/item/trap/jagged_rock/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/pickaxe) || istype(attacking_item, /obj/item/shovel))
 		user.visible_message(
-			SPAN_NOTICE("\The [user] starts breaking apart \the [src] with \the [attacking_item]."),
+			SPAN_NOTICE("\The [visual_actor(user)] starts breaking apart \the [src] with \the [attacking_item]."),
 			SPAN_NOTICE("You start breaking apart the hazardous outcropping of \the [src] with \the [attacking_item].")
 		)
 		if(do_after(user, round((4 SECONDS) * get_xenoarch_dig_multiplier(user)), src))
@@ -439,7 +439,7 @@
 
 		//Give a simple message and return if it's not a human
 		if(!ishuman(L))
-			L.visible_message(SPAN_DANGER("[L] slams into \the [src]!"))
+			L.visible_message(SPAN_DANGER("[visual_actor(L)] slams into \the [src]!"))
 			return
 
 		var/mob/living/carbon/human/human = L
@@ -450,7 +450,7 @@
 		else
 			playsound(src, 'sound/weapons/heavysmash.ogg', 100, TRUE)
 
-		human.visible_message(SPAN_DANGER("\The [human] slams into \the [src]!"),
+		human.visible_message(SPAN_DANGER("\The [visual_actor(human)] slams into \the [src]!"),
 								SPAN_WARNING(FONT_LARGE(SPAN_DANGER("You crash on \the [src], feel your body crumble, and something sharp penetrate your [organ.name]!"))),
 								SPAN_WARNING("<b>You feel your body crumble, and something sharp penetrate your [organ.name]!</b>"))
 
@@ -560,7 +560,7 @@
 		return
 
 	if(msg)
-		capturing_mob.visible_message(SPAN_DANGER("[capturing_mob] enters \the [src], and it snaps shut with a clatter!"), SPAN_DANGER("You enter \the [src], and it snaps shut with a clatter!"), SPAN_DANGER("You hear a loud metallic snap!"))
+		capturing_mob.visible_message(SPAN_DANGER("[visual_actor(capturing_mob)] enters \the [src], and it snaps shut with a clatter!"), SPAN_DANGER("You enter \the [src], and it snaps shut with a clatter!"), SPAN_DANGER("You hear a loud metallic snap!"))
 
 	if(capturing_mob.loc != loc)
 		capturing_mob.forceMove(loc)
@@ -617,7 +617,7 @@
 
 	breakout = FALSE
 	to_chat(escapee, SPAN_WARNING("You successfully break out!"))
-	visible_message(SPAN_DANGER("\The [escapee] successfully breaks out of \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_DANGER("\The [visual_actor(escapee)] successfully breaks out of \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 	playsound(loc, 'sound/effects/grillehit.ogg', 100, 1)
 
 	release()
@@ -727,7 +727,7 @@
 	if(!target)
 		target = src.loc
 	if(user && !transferring)
-		visible_message(SPAN_NOTICE("[user] opens \the [src]."), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_NOTICE("[visual_actor(user)] opens \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 
 	var/mob/captured_mob = captured ? captured.resolve() : null
 	if (!captured_mob)
@@ -737,7 +737,7 @@
 	var/msg
 	if (isliving(captured_mob))
 		var/mob/living/living_mob = captured_mob
-		msg = SPAN_WARNING("[living_mob] runs out of \the [src].")
+		msg = SPAN_WARNING("[visual_actor(living_mob)] runs out of \the [src].")
 
 	captured_mob.captured = FALSE
 	unbuckle()
@@ -761,7 +761,7 @@
 		to_chat(user, SPAN_WARNING("\The [capturing] won't fit in \the [src]!"))
 		return FALSE
 
-	user.visible_message(SPAN_NOTICE("[user] starts putting \the [capturing] into \the [src]."), SPAN_NOTICE("You start putting \the [capturing] into \the [src]."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts putting \the [visual_actor(capturing)] into \the [src]."), SPAN_NOTICE("You start putting \the [visual_actor(capturing)] into \the [src]."))
 
 	if(do_mob(user, capturing, 3 SECONDS, needhand = FALSE))
 		if(captured?.resolve())
@@ -777,11 +777,11 @@
 			to_chat(user, SPAN_WARNING("\The [WT] is off!"))
 			return
 
-		user.visible_message(SPAN_NOTICE("[user] is trying to slice \the [src] open!"), SPAN_NOTICE("You are trying to slice \the [src] open!"))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] is trying to slice \the [src] open!"), SPAN_NOTICE("You are trying to slice \the [src] open!"))
 
 		if(WT.use_tool(src, user, 6 SECONDS, volume = 50))
 			if(WT.use(2, user))
-				user.visible_message(SPAN_NOTICE("[user] slices \the [src] open!"), SPAN_NOTICE("You slice \the [src] open!"))
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] slices \the [src] open!"), SPAN_NOTICE("You slice \the [src] open!"))
 				for(var/resource_path in resources)
 					new resource_path(loc, resources[resource_path])
 				release(user)
@@ -793,14 +793,14 @@
 			to_chat(user, SPAN_WARNING("There is nothing to secure \the [src] to!"))
 			return
 
-		user.visible_message("[SPAN_BOLD("[user]")] starts [anchored ? "un" : "" ]securing \the [src]...", SPAN_NOTICE("You start [anchored ? "un" : "" ]securing \the [src]..."))
+		user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] starts [anchored ? "un" : "" ]securing \the [src]...", SPAN_NOTICE("You start [anchored ? "un" : "" ]securing \the [src]..."))
 
 		if(attacking_item.use_tool(src, user, 3 SECONDS, volume = 50))
 			density = !density
 			anchored = !anchored
 			if(!anchored)
 				deployed = FALSE
-			user.visible_message("[SPAN_BOLD("[user]")] [anchored ? "" : "un" ]secures \the [src]!", SPAN_NOTICE("You [anchored ? "" : "un" ]secure \the [src]!"))
+			user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] [anchored ? "" : "un" ]secures \the [src]!", SPAN_NOTICE("You [anchored ? "" : "un" ]secure \the [src]!"))
 			update_icon()
 
 	else
@@ -856,15 +856,15 @@
 		..()
 
 /obj/item/trap/animal/proc/pass_without_trace(var/mob/user, var/chance_to_trigger = 0)
-	user.visible_message("[SPAN_BOLD("[user]")] tries moving around \the [src] without triggering it.", SPAN_NOTICE("You try to carefully move around \the [src] without triggering it."))
+	user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] tries moving around \the [src] without triggering it.", SPAN_NOTICE("You try to carefully move around \the [src] without triggering it."))
 	if(do_after(user, 2 SECONDS, src))
 		if(chance_to_trigger && prob(chance_to_trigger))
 			user.forceMove(loc)
-			user.visible_message(SPAN_WARNING("[user] accidentally triggers \the [src]!"), SPAN_WARNING("You accidentally trigger \the [src]!"))
+			user.visible_message(SPAN_WARNING("[visual_actor(user)] accidentally triggers \the [src]!"), SPAN_WARNING("You accidentally trigger \the [src]!"))
 			capture(user)
 		else
 			user.forceMove(loc)
-			user.visible_message("[SPAN_BOLD("[user]")] successfully moves around \the [src] without triggering it.", SPAN_NOTICE("You successfully move around \the [src] without triggering it."))
+			user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] successfully moves around \the [src] without triggering it.", SPAN_NOTICE("You successfully move around \the [src] without triggering it."))
 
 /obj/item/trap/animal/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
 	if(over != user)
@@ -903,7 +903,7 @@
 		if(capturing_mob.mob_size > max_mob_size)
 			to_chat(user, SPAN_WARNING("\The [capturing_mob] doesn't fit in \the [src]!"))
 			return
-		user.visible_message(SPAN_WARNING("[user] traps \the [capturing_mob] inside of \the [src]."), SPAN_WARNING("You trap [capturing_mob] inside of the \the [src]!"), SPAN_DANGER("You hear a loud metallic snap!"))
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] traps \the [visual_actor(capturing_mob)] inside of \the [src]."), SPAN_WARNING("You trap [visual_actor(capturing_mob)] inside of the \the [src]!"), SPAN_DANGER("You hear a loud metallic snap!"))
 		capture(capturing_mob, FALSE)
 	else
 		..()
@@ -978,12 +978,12 @@
 			to_chat(user, SPAN_WARNING("You can't do that while \the [src] is deployed! Undeploy it first."))
 			return
 
-		user.visible_message(SPAN_NOTICE("[user] begins [anchored ? "un" : "" ]securing \the [src]!"),
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] begins [anchored ? "un" : "" ]securing \the [src]!"),
 								SPAN_NOTICE("You begin [anchored ? "un" : "" ]securing \the [src]!"))
 
 		if(attacking_item.use_tool(src, user, 30, volume = 50))
 			anchored = !anchored
-			user.visible_message(SPAN_NOTICE("[user] [anchored ? "" : "un" ]secures \the [src]!"),
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] [anchored ? "" : "un" ]secures \the [src]!"),
 								SPAN_NOTICE("You [anchored ? "" : "un" ]secure \the [src]!"))
 
 	else if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
@@ -1041,14 +1041,14 @@
 	if(istype(attacking_item, /obj/item/stack/rods))
 		var/obj/item/stack/rods/O = attacking_item
 		if(O.get_amount() >= 12)
-			user.visible_message("[SPAN_BOLD("[user]")] starts adding metal bars to \the [src]...", SPAN_NOTICE("You start adding metal bars to \the [src]..."))
+			user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] starts adding metal bars to \the [src]...", SPAN_NOTICE("You start adding metal bars to \the [src]..."))
 
 			if (!do_after(user, 2 SECONDS, src))
 				return
 			O.use(12)
 
 			var/obj/item/trap/animal/large/new_trap = new /obj/item/trap/animal/large(src.loc)
-			user.visible_message("[SPAN_BOLD("[user]")] finishes constructing \the [new_trap].", SPAN_NOTICE("You finish constructing \the [new_trap]."))
+			user.visible_message("[SPAN_BOLD("[visual_actor(user)]")] finishes constructing \the [new_trap].", SPAN_NOTICE("You finish constructing \the [new_trap]."))
 
 			qdel(src)
 			return

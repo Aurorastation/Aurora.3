@@ -19,7 +19,7 @@
 		return FALSE
 
 	if(iscarbon(G.grabbed) && spike(G.grabbed))
-		visible_message(SPAN_DANGER("[user] has forced [G.grabbed] onto the spike, killing [G.grabbed.get_pronoun("him")] instantly!"))
+		visible_message(SPAN_DANGER("[visual_actor(user)] has forced [visual_actor(G.grabbed)] onto the spike, killing [G.grabbed.get_pronoun("him")] instantly!"))
 		qdel(G.grabbed)
 		qdel(G)
 		return TRUE

@@ -85,24 +85,24 @@
 
 		if(prob(25))
 			C.emp_act(EMP_LIGHT)
-			selfmsg = SPAN_NOTICE("You hit the lens of \the [C] with \the [src], temporarily disabling the camera!")
+			selfmsg = SPAN_NOTICE("You hit the lens of \the [visual_actor(C)] with \the [src], temporarily disabling the camera!")
 
 			admin_attack_log(user, src,"hits the  camera with a laser pointer",  "EMPd a camera with a laser pointer")
 
 		else
-			selfmsg = SPAN_NOTICE("You fail to hit the lens of \the [C] with \the [src].")
-		othermsg = "<b>[user]</b> shines \the [src] at \the [C]."
+			selfmsg = SPAN_NOTICE("You fail to hit the lens of \the [visual_actor(C)] with \the [src].")
+		othermsg = "<b>[visual_actor(user)]</b> shines \the [src] at \the [visual_actor(C)]."
 
 	if(iscarbon(target))
 		if(user.zone_sel.selecting == BP_EYES)
 			var/mob/living/carbon/C = target
 			if(prob(30) && C.flash_act())
-				selfmsg = SPAN_NOTICE("You blind \the [C] with \the [src].")
-				othermsg = "<b>[user]</b> shines \the [src] at \the [C]'s eyes'."
+				selfmsg = SPAN_NOTICE("You blind \the [visual_actor(C)] with \the [src].")
+				othermsg = "<b>[visual_actor(user)]</b> shines \the [src] at \the [visual_actor(C)]'s eyes'."
 				C.eye_blind = 3
 			else
-				selfmsg = SPAN_NOTICE("You fail to blind \the [C] with \the [src].")
-				othermsg = "<b>[user]</b> fails to blind \the [C] with \the [src]."
+				selfmsg = SPAN_NOTICE("You fail to blind \the [visual_actor(C)] with \the [src].")
+				othermsg = "<b>[visual_actor(user)]</b> fails to blind \the [visual_actor(C)] with \the [src]."
 
 	//laser pointer image
 	icon_state = "pointer_[pointer_icon_state]"
@@ -117,7 +117,7 @@
 	if(selfmsg)
 		user.visible_message(othermsg, selfmsg)
 	else
-		user.visible_message("<b>[user]</b> points \the [src] at \the [target].", SPAN_NOTICE("You point \the [src] at \the [target]."))
+		user.visible_message("<b>[visual_actor(user)]</b> points \the [src] at \the [visual_actor(target)].", SPAN_NOTICE("You point \the [src] at \the [visual_actor(target)]."))
 
 
 	flick_overlay(I, showto, 15)

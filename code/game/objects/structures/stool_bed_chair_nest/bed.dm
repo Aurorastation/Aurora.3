@@ -165,7 +165,7 @@
 	var/mob/living/grabbed = G.grabbed
 	if(!istype(grabbed))
 		return FALSE
-	user.visible_message(SPAN_NOTICE("[user] attempts to buckle [grabbed] into \the [src]!"))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] attempts to buckle [visual_actor(grabbed)] into \the [src]!"))
 	if(do_after(user, 2 SECONDS, grabbed, DO_UNIQUE))
 		if(grabbed != G.grabbed)
 			return FALSE
@@ -173,8 +173,8 @@
 		spawn(0)
 			if(buckle(grabbed, user))
 				grabbed.visible_message(\
-					SPAN_DANGER("[grabbed.name] is buckled to [src] by [user.name]!"),\
-					SPAN_DANGER("You are buckled to [src] by [user.name]!"),\
+					SPAN_DANGER("[visual_actor(grabbed, grabbed.name)] is buckled to [src] by [visual_actor(user, user.name)]!"),\
+					SPAN_DANGER("You are buckled to [src] by [visual_actor(user, user.name)]!"),\
 					SPAN_NOTICE("You hear metal clanking."))
 		qdel(G)
 		return TRUE
@@ -263,9 +263,9 @@
 
 /obj/structure/bed/dismantle(obj/item/W, mob/user)
 	if(user)
-		user.visible_message("<b>[user]</b> begins dismantling \the [src].", SPAN_NOTICE("You begin dismantling \the [src]."))
+		user.visible_message("<b>[visual_actor(user)]</b> begins dismantling \the [src].", SPAN_NOTICE("You begin dismantling \the [src]."))
 		if(W.use_tool(src, user, 20, volume = 50))
-			user.visible_message("\The [user] dismantles \the [src].", SPAN_NOTICE("You dismantle \the [src]."))
+			user.visible_message("\The [visual_actor(user)] dismantles \the [src].", SPAN_NOTICE("You dismantle \the [src]."))
 		else
 			return FALSE
 	if(padding_material)
@@ -336,12 +336,12 @@
 			victim.apply_damage(10, DAMAGE_BRUTE, def_zone)
 
 		if(harm_intent)
-			occupant.visible_message(SPAN_DANGER("[grabber] has thrusted \the [name] into \the [A], throwing \the [occupant] out of it!"))
+			occupant.visible_message(SPAN_DANGER("[visual_actor(grabber)] has thrusted \the [name] into \the [visual_actor(A)], throwing \the [visual_actor(occupant)] out of it!"))
 			grabber.attack_log += "\[[time_stamp()]\]<span class='warning'> Crashed [occupant.name]'s ([occupant.ckey]) [name] into \a [A]</span>"
 			occupant.attack_log += "\[[time_stamp()]\]<font color='orange'> Thrusted into \a [A] by [grabber.name] ([grabber.ckey]) with \the [name]</font>"
 			msg_admin_attack("[grabber.name] ([grabber.ckey]) has thrusted [occupant.name]'s ([occupant.ckey]) [name] into \a [A] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[grabber.x];Y=[grabber.y];Z=[grabber.z]'>JMP</a>)",ckey=key_name(grabber),ckey_target=key_name(occupant))
 		else
-			occupant.visible_message(SPAN_DANGER("[occupant] crashed into \the [A]!"))
+			occupant.visible_message(SPAN_DANGER("[visual_actor(occupant)] crashed into \the [visual_actor(A)]!"))
 
 /obj/structure/bed/psych
 	name = "psychiatrist's couch"
@@ -515,14 +515,14 @@
 /obj/structure/bed/roller/AltClick(mob/user)
 	if(density && !use_check_and_message(user))
 		anchored = !anchored
-		user.visible_message(SPAN_NOTICE("[user] [anchored ? "locks" : "releases"] \the [src]'s brakes."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] [anchored ? "locks" : "releases"] \the [src]'s brakes."))
 		update_icon()
 
 /obj/structure/bed/roller/proc/collapse()
 	if(buckled)
 		to_chat(usr, SPAN_WARNING("\The [buckled] is on \the [src]. Remove them first."))
 		return
-	usr.visible_message(SPAN_NOTICE("<b>[usr]</b> collapses \the [src]."), SPAN_NOTICE("You collapse \the [src]"))
+	usr.visible_message(SPAN_NOTICE("<b>[visual_actor(usr)]</b> collapses \the [src]."), SPAN_NOTICE("You collapse \the [src]"))
 	new held_item(get_turf(src))
 	qdel(src)
 
@@ -567,13 +567,13 @@
 	if(!beaker)
 		return
 	if(do_mob(user, target, 1 SECOND))
-		user.visible_message(SPAN_NOTICE("<b>[user]</b> attaches [target] to the IV on \the [src]."), SPAN_NOTICE("You attach the IV to \the [target]."))
+		user.visible_message(SPAN_NOTICE("<b>[visual_actor(user)]</b> attaches [visual_actor(target)] to the IV on \the [src]."), SPAN_NOTICE("You attach the IV to \the [visual_actor(target)]."))
 		iv_attached = TRUE
 		update_icon()
 		START_PROCESSING(SSprocessing, src)
 
 /obj/structure/bed/roller/proc/detach_iv(mob/living/carbon/human/target, mob/user)
-	user.visible_message(SPAN_NOTICE("<b>[user]</b> takes [target] off the IV on \the [src]."), SPAN_NOTICE("You take the IV off \the [target]."))
+	user.visible_message(SPAN_NOTICE("<b>[visual_actor(user)]</b> takes [visual_actor(target)] off the IV on \the [src]."), SPAN_NOTICE("You take the IV off \the [visual_actor(target)]."))
 	iv_attached = FALSE
 	update_icon()
 	STOP_PROCESSING(SSprocessing, src)

@@ -239,8 +239,8 @@
 		if(!K.health)
 			return
 
-		src.visible_message(SPAN_WARNING("[src] joins the [K.swarm_name] of \the [K]"), \
-							SPAN_NOTICE("We join our brethren in \the [K.swarm_name]. Long live \the [K]."))
+		src.visible_message(SPAN_WARNING("[visual_actor(src)] joins the [K.swarm_name] of \the [visual_actor(K)]"), \
+							SPAN_NOTICE("We join our brethren in \the [K.swarm_name]. Long live \the [visual_actor(K)]."))
 		K.absorb(src)
 
 /mob/living/simple_animal/rat/death()

@@ -126,7 +126,7 @@
 
 		shock_damage *= 0.75	//take reduced damage
 		take_overall_damage(0, shock_damage)
-		visible_message(SPAN_WARNING("\The [src] was shocked by \the [source]!"), \
+		visible_message(SPAN_WARNING("\The [visual_actor(src)] was shocked by \the [source]!"), \
 			SPAN_DANGER("Energy pulse detected, system damaged!"), \
 			SPAN_WARNING("You hear an electrical crack."))
 		if(prob(20))

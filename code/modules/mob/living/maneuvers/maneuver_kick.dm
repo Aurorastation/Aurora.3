@@ -65,18 +65,18 @@
 				living_target.throw_at(get_edge_target_turf(user, get_dir(user, living_target)), kick_distance, 1, user)
 			else
 				user.visible_message(
-					SPAN_WARNING("\The [user] kicks \the [movable_target], but the blow fails to knock \the [movable_target] back!"),
-					SPAN_WARNING("You kick \the [movable_target], but the blow fails to knock \the [movable_target] back!")
+					SPAN_WARNING("\The [visual_actor(user)] kicks \the [visual_actor(movable_target)], but the blow fails to knock \the [visual_actor(movable_target)] back!"),
+					SPAN_WARNING("You kick \the [visual_actor(movable_target)], but the blow fails to knock \the [visual_actor(movable_target)] back!")
 				)
 	else if(movable_target.anchored || !can_kick_away)
 		user.visible_message(
-			SPAN_WARNING("\The [user] kicks \the [movable_target], but it does not budge!"),
-			SPAN_WARNING("You kick \the [movable_target], but it does not budge!")
+			SPAN_WARNING("\The [visual_actor(user)] kicks \the [visual_actor(movable_target)], but it does not budge!"),
+			SPAN_WARNING("You kick \the [visual_actor(movable_target)], but it does not budge!")
 		)
 	else
 		user.visible_message(
-			SPAN_WARNING("\The [user] kicks \the [movable_target], sending it flying!"),
-			SPAN_WARNING("You kick \the [movable_target], sending it flying!")
+			SPAN_WARNING("\The [visual_actor(user)] kicks \the [visual_actor(movable_target)], sending it flying!"),
+			SPAN_WARNING("You kick \the [visual_actor(movable_target)], sending it flying!")
 		)
 		movable_target.throw_at(get_edge_target_turf(user, get_dir(user, movable_target)), kick_distance, 1, user, FALSE)
 	user.post_maneuver()

@@ -32,12 +32,12 @@
 
 	if(icon_state == "stack") //Deck form
 		user.visible_message(\
-			SPAN_NOTICE("\The [user] draws a card from their [src]."),\
+			SPAN_NOTICE("\The [visual_actor(user)] draws a card from their [src]."),\
 			SPAN_NOTICE("You draw a card from their [src].")\
 		)
 	else
 		user.visible_message(\
-			SPAN_NOTICE("\The [user] takes a card from their hand."),\
+			SPAN_NOTICE("\The [visual_actor(user)] takes a card from their hand."),\
 			SPAN_NOTICE("You take a card from your hand.")\
 		)
 
@@ -69,7 +69,7 @@
 		stored_card_names += added_deck.stored_card_names
 
 		user.visible_message(\
-			SPAN_NOTICE("\The [user] combines two decks together."),\
+			SPAN_NOTICE("\The [visual_actor(user)] combines two decks together."),\
 			SPAN_NOTICE("You combine two decks together.")\
 		)
 
@@ -96,13 +96,13 @@
 
 	if(icon_state == "hand")
 		usr.visible_message(\
-			SPAN_NOTICE("\The [usr] turns their hand into a stack of cards."),\
+			SPAN_NOTICE("\The [visual_actor(usr)] turns their hand into a stack of cards."),\
 			SPAN_NOTICE("You turn your hand into a stack of cards.")\
 		)
 		icon_state = "stack"
 	else
 		usr.visible_message(\
-			SPAN_NOTICE("\The [usr] turns their stack of cards into a hand."),\
+			SPAN_NOTICE("\The [visual_actor(usr)] turns their stack of cards into a hand."),\
 			SPAN_NOTICE("You turn your stack of cards into a hand.")\
 		)
 		icon_state = "hand"
@@ -118,7 +118,7 @@
 		return
 
 	usr.visible_message(\
-		SPAN_NOTICE("\The [usr] shuffles \the [src]."),\
+		SPAN_NOTICE("\The [visual_actor(usr)] shuffles \the [src]."),\
 		SPAN_NOTICE("You shuffle \the [src].")\
 	)
 
@@ -145,12 +145,12 @@
 
 	if(icon_state != "hand")
 		user.visible_message(\
-			SPAN_NOTICE("\The [usr] begins searching through \the [src]..."),\
+			SPAN_NOTICE("\The [visual_actor(usr)] begins searching through \the [src]..."),\
 			SPAN_NOTICE("You begin searching through your deck...")\
 		)
 		if(!do_after(user, 5 + stored_card_names.len, src))
 			user.visible_message(\
-				SPAN_NOTICE("\The [usr] stops and thinks better of it."),\
+				SPAN_NOTICE("\The [visual_actor(usr)] stops and thinks better of it."),\
 				SPAN_NOTICE("You stop and think better of it.")\
 			)
 			return

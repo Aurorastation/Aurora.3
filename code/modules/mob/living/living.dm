@@ -7,7 +7,7 @@
 	. = ..()
 
 	if(.)
-		visible_message("<b>\The [src]</b> points to \the [pointing_at].")
+		visible_message("<b>\The [visual_actor(src)]</b> points to \the [visual_actor(pointing_at)].")
 
 /mob/living/drop_from_inventory(var/obj/item/item, var/atom/target, update_icons = TRUE, force = FALSE)
 	. = ..()
@@ -833,7 +833,7 @@ default behaviour is:
 		resisting = TRUE
 		G.handle_resist()
 	if(resisting)
-		visible_message(SPAN_WARNING("[src] resists!"))
+		visible_message(SPAN_WARNING("[visual_actor(src)] resists!"))
 		setClickCooldown(2.5 SECONDS)
 
 /mob/living/verb/lay_down()
@@ -1059,7 +1059,7 @@ default behaviour is:
 
 /mob/living/proc/seizure(var/severity_multiplier = 1)
 	if(!paralysis && stat == CONSCIOUS)
-		visible_message(SPAN_HIGHDANGER("\The [src] starts having a seizure!"))
+		visible_message(SPAN_HIGHDANGER("\The [visual_actor(src)] starts having a seizure!"))
 		Paralyse(24*severity_multiplier)
 		make_jittery(200*severity_multiplier)
 		adjustHalLoss(60*severity_multiplier)

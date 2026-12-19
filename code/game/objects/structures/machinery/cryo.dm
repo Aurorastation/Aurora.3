@@ -244,7 +244,7 @@
 	if(!istype(victim) || !victim.bucklecheck(user))
 		return FALSE
 
-	user.visible_message(SPAN_NOTICE("[user] starts putting [victim] into \the [src]."), SPAN_NOTICE("You start putting [victim] into \the [src]."), vision_distance = 3)
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts putting [visual_actor(victim)] into \the [src]."), SPAN_NOTICE("You start putting [visual_actor(victim)] into \the [src]."), vision_distance = 3)
 
 	if(do_mob(user, victim, 3 SECONDS, needhand = FALSE))
 		for(var/mob/living/carbon/slime/M in range(1, victim))
@@ -252,7 +252,7 @@
 				to_chat(user, SPAN_WARNING("[victim.get_name_for(user)] will not fit into \the [src] because they have a slime latched onto their head."))
 				return FALSE
 		if(put_mob(victim))
-			user.visible_message(SPAN_NOTICE("[user] puts [victim] into \the [src]."), SPAN_NOTICE("You put [victim] into \the [src]."), vision_distance = 3)
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] puts [visual_actor(victim)] into \the [src]."), SPAN_NOTICE("You put [visual_actor(victim)] into \the [src]."), vision_distance = 3)
 			qdel(G)
 			addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, update_icon)), 2.5 SECONDS)
 			return TRUE
@@ -266,7 +266,7 @@
 
 		beaker =  attacking_item
 		user.drop_from_inventory(attacking_item,src)
-		user.visible_message("[user] adds \a [attacking_item] to \the [src]!", "You add \a [attacking_item] to \the [src]!")
+		user.visible_message("[visual_actor(user)] adds \a [attacking_item] to \the [src]!", "You add \a [attacking_item] to \the [src]!")
 
 	else if(default_deconstruction_screwdriver(user, attacking_item))
 		return TRUE
@@ -293,12 +293,12 @@
 		return
 
 	if(L == user)
-		user.visible_message(SPAN_NOTICE("[user] starts climbing into [src]."),
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts climbing into [src]."),
 								SPAN_NOTICE("<span class='notice'>You start climbing into [src]."), vision_distance = 3)
 
 	else
-		user.visible_message(SPAN_NOTICE("[user] starts putting [L] into the cryopod."),
-								SPAN_NOTICE("<span class='notice'>You start putting [L] into [src]."), vision_distance = 3)
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts putting [visual_actor(L)] into the cryopod."),
+								SPAN_NOTICE("<span class='notice'>You start putting [visual_actor(L)] into [src]."), vision_distance = 3)
 
 	if (do_mob(user, L, 30, needhand = 0))
 		if (bucklestatus == 2)
@@ -306,12 +306,12 @@
 			LB.user_unbuckle(user)
 		if(put_mob(L))
 			if(L == user)
-				user.visible_message(SPAN_NOTICE("[user] climbs into [src]."),
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] climbs into [src]."),
 										SPAN_NOTICE("<span class='notice'>You climb into [src]."), vision_distance = 3)
 
 			else
-				user.visible_message(SPAN_NOTICE("[user] puts [L] into [src]."),
-										SPAN_NOTICE("<span class='notice'>You put [L] into [src]."), vision_distance = 3)
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] puts [visual_actor(L)] into [src]."),
+										SPAN_NOTICE("<span class='notice'>You put [visual_actor(L)] into [src]."), vision_distance = 3)
 
 			addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, update_icon)), 2.5 SECONDS)
 
@@ -458,7 +458,7 @@
 			return
 	if (usr.stat != 0)
 		return
-	usr.visible_message(SPAN_NOTICE("[usr] climbs into [src]."),
+	usr.visible_message(SPAN_NOTICE("[visual_actor(usr)] climbs into [src]."),
 						SPAN_NOTICE("You climb into [src]."), vision_distance = 3)
 
 	put_mob(usr)

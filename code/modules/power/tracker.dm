@@ -61,14 +61,14 @@
 
 	if(attacking_item.tool_behaviour == TOOL_CROWBAR)
 		playsound(src.loc, 'sound/machines/click.ogg', 50, 1)
-		user.visible_message(SPAN_NOTICE("[user] begins to take the glass off the solar tracker."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] begins to take the glass off the solar tracker."))
 		if(attacking_item.use_tool(src, user, 50, volume = 50))
 			var/obj/item/solar_assembly/S = locate() in src
 			if(S)
 				S.forceMove(src.loc)
 				S.give_glass()
 			playsound(src.loc, 'sound/items/Deconstruct.ogg', 50, 1)
-			user.visible_message(SPAN_NOTICE("[user] takes the glass off the tracker."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] takes the glass off the tracker."))
 			qdel(src)
 		return
 	..()

@@ -137,12 +137,12 @@
 	if(started_move_crawling && (old_table || new_table))
 		if(!old_table && new_table)
 			visible_message(
-				SPAN_NOTICE("[src] starts crawling underneath \the [new_table]."),
+				SPAN_NOTICE("[visual_actor(src)] starts crawling underneath \the [new_table]."),
 				SPAN_NOTICE("You start crawling underneath \the [new_table].")
 			)
 		else if(old_table && !new_table)
 			visible_message(
-				SPAN_NOTICE("[src] starts crawling out from underneath \the [old_table]."),
+				SPAN_NOTICE("[visual_actor(src)] starts crawling out from underneath \the [old_table]."),
 				SPAN_NOTICE("You start crawling out from underneath \the [old_table].")
 			)
 		var/obj/structure/table/delay_target = new_table || old_table
@@ -243,7 +243,7 @@
 
 	next_table_search = world.time + 5 SECONDS
 	visible_message(
-		SPAN_NOTICE("[src] begins carefully searching the nearby area."),
+		SPAN_NOTICE("[visual_actor(src)] begins carefully searching the nearby area."),
 		SPAN_NOTICE("You begin carefully searching the nearby area.")
 	)
 	if(!do_after(src, 2 SECONDS, do_flags = DO_DEFAULT | DO_USER_UNIQUE_ACT))

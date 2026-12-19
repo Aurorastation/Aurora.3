@@ -26,15 +26,15 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 	var/mob/living/grabber = G.grabber
 
 	if(grabbed && A && A == grabbed && !grabbed.lying && istype(grabber))
-		grabbed.visible_message(SPAN_DANGER("\The [grabber] is trying to pin \the [grabbed] to the ground!"))
+		grabbed.visible_message(SPAN_DANGER("\The [visual_actor(grabber)] is trying to pin \the [visual_actor(grabbed)] to the ground!"))
 		var/version = G.state_version
 		var/zone = G.target_zone
 		if(do_mob(grabber, grabbed, action_cooldown - 1) && !QDELETED(G) && G.action_is_valid(grabber, grabbed, version, zone))
 			G.action_used()
 			grabbed.Weaken(2)
-			grabbed.visible_message(SPAN_DANGER("\The [grabber] pins \the [grabbed] to the ground!"))
+			grabbed.visible_message(SPAN_DANGER("\The [visual_actor(grabber)] pins \the [visual_actor(grabbed)] to the ground!"))
 			return TRUE
-		grabbed.visible_message(SPAN_WARNING("\The [grabber] fails to pin \the [grabbed] to the ground."))
+		grabbed.visible_message(SPAN_WARNING("\The [visual_actor(grabber)] fails to pin \the [visual_actor(grabbed)] to the ground."))
 
 	return FALSE
 
@@ -57,17 +57,17 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 		to_chat(grabber, SPAN_WARNING("\The [grabbed.get_name_for(grabber)] is missing that body part!"))
 		return FALSE
 
-	grabber.visible_message(SPAN_DANGER("\The [grabber] begins to [pick("bend", "twist")] \the [grabbed]'s [limb.joint] into a jointlock!"))
+	grabber.visible_message(SPAN_DANGER("\The [visual_actor(grabber)] begins to [pick("bend", "twist")] \the [visual_actor(grabbed)]'s [limb.joint] into a jointlock!"))
 	var/version = G.state_version
 	var/zone = G.target_zone
 	if(do_mob(grabber, grabbed, action_cooldown - 1) && !QDELETED(G) && G.action_is_valid(grabber, grabbed, version, zone))
 		G.action_used()
 		limb.jointlock(grabber)
-		grabber.visible_message(SPAN_DANGER("\The [grabbed]'s [limb.joint] is twisted!"))
+		grabber.visible_message(SPAN_DANGER("\The [visual_actor(grabbed)]'s [limb.joint] is twisted!"))
 		playsound(grabber.loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
 		return TRUE
 
-	grabbed.visible_message(SPAN_WARNING("\The [grabber] fails to jointlock \the [grabbed]'s [limb.joint]."))
+	grabbed.visible_message(SPAN_WARNING("\The [visual_actor(grabber)] fails to jointlock \the [visual_actor(grabbed)]'s [limb.joint]."))
 	return FALSE
 
 /singleton/grab/normal/on_hit_harm(obj/item/grab/G, atom/A, proximity)
@@ -88,16 +88,16 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 		return FALSE
 
 	if(!ORGAN_IS_DISLOCATED(limb) && LIMB_GET_DISLOCATED(limb) != -1) // mfw
-		grabber.visible_message(SPAN_DANGER("\The [grabber] begins to dislocate \the [grabbed]'s [limb.joint]!"))
+		grabber.visible_message(SPAN_DANGER("\The [visual_actor(grabber)] begins to dislocate \the [visual_actor(grabbed)]'s [limb.joint]!"))
 		var/version = G.state_version
 		var/zone = G.target_zone
 		if(do_mob(grabber, grabbed, action_cooldown - 1) && !QDELETED(G) && G.action_is_valid(grabber, grabbed, version, zone))
 			G.action_used()
 			limb.dislocate(TRUE)
-			grabber.visible_message(SPAN_DANGER("\The [grabbed]'s [limb.joint] [pick("gives way", "caves in", "crumbles", "collapses")]!"))
+			grabber.visible_message(SPAN_DANGER("\The [visual_actor(grabbed)]'s [limb.joint] [pick("gives way", "caves in", "crumbles", "collapses")]!"))
 			playsound(grabber.loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
 			return TRUE
-		grabbed.visible_message(SPAN_WARNING("\The [grabber] fails to dislocate \the [grabbed]'s [limb.joint]."))
+		grabbed.visible_message(SPAN_WARNING("\The [visual_actor(grabber)] fails to dislocate \the [visual_actor(grabbed)]'s [limb.joint]."))
 		return FALSE
 
 	if(ORGAN_IS_DISLOCATED(limb))
@@ -155,11 +155,11 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 
 	if(damage_flags & DAMAGE_FLAG_SHARP)
 		if(istype(hat))
-			attacker.visible_message(SPAN_DANGER("\The [attacker] gores \the [target] with \the [hat]!"))
+			attacker.visible_message(SPAN_DANGER("\The [visual_actor(attacker)] gores \the [visual_actor(target)] with \the [hat]!"))
 		else
-			attacker.visible_message(SPAN_DANGER("\The [attacker] gores \the [target]!"))
+			attacker.visible_message(SPAN_DANGER("\The [visual_actor(attacker)] gores \the [visual_actor(target)]!"))
 	else
-		attacker.visible_message(SPAN_DANGER("\The [attacker] thrusts [attacker.get_pronoun("his")] head into \the [target]'s skull!"))
+		attacker.visible_message(SPAN_DANGER("\The [visual_actor(attacker)] thrusts [attacker.get_pronoun("his")] head into \the [visual_actor(target)]'s skull!"))
 
 	var/armor = target.get_blocked_ratio(BP_HEAD, DAMAGE_BRUTE, damage = 10)
 	target.apply_damage(damage, DAMAGE_BRUTE, BP_HEAD, damage_flags = damage_flags)
@@ -167,7 +167,7 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 
 	if(armor < 0.5 && target.headcheck(BP_HEAD) && prob(damage))
 		target.apply_effect(20, PARALYZE)
-		target.visible_message(SPAN_DANGER("\The [target] [target.species.knockout_message]"))
+		target.visible_message(SPAN_DANGER("\The [visual_actor(target)] [target.species.knockout_message]"))
 
 	playsound(attacker.loc, "swing_hit", 25, 1, -1)
 
@@ -191,9 +191,9 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 		return
 	switch(new_zone)
 		if(BP_MOUTH)
-			G.grabber.visible_message(SPAN_DANGER("\The [G.grabber] covers [G.grabbed]'s mouth!"))
+			G.grabber.visible_message(SPAN_DANGER("\The [visual_actor(G.grabber)] covers [visual_actor(G.grabbed)]'s mouth!"))
 		if(BP_EYES)
-			G.grabber.visible_message(SPAN_DANGER("\The [G.grabber] covers [G.grabbed]'s eyes!"))
+			G.grabber.visible_message(SPAN_DANGER("\The [visual_actor(G.grabber)] covers [visual_actor(G.grabbed)]'s eyes!"))
 
 /singleton/grab/normal/check_special_target(var/obj/item/grab/G)
 	var/mob/living/grabbed_mob = G.get_grabbed_mob()
@@ -225,7 +225,7 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 	if(!(damage_flags & (DAMAGE_FLAG_SHARP|DAMAGE_FLAG_EDGE)) || W.damtype != DAMAGE_BRUTE)
 		return FALSE //unsuitable weapon
 
-	user.visible_message(SPAN_DANGER("\The [user] begins to slit [grabbed]'s throat with \the [W]!"))
+	user.visible_message(SPAN_DANGER("\The [visual_actor(user)] begins to slit [visual_actor(grabbed)]'s throat with \the [W]!"))
 
 	user.next_move = world.time + 20 //also should prevent user from triggering this repeatedly
 	var/version = G.state_version
@@ -257,9 +257,9 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 
 	if(total_damage)
 		if(grabbed.getOxyLoss() >= 40)
-			user.visible_message(SPAN_DANGER("\The [user] slices [grabbed]'s throat open with \the [W]!"))
+			user.visible_message(SPAN_DANGER("\The [visual_actor(user)] slices [visual_actor(grabbed)]'s throat open with \the [W]!"))
 		else
-			user.visible_message(SPAN_DANGER("\The [user] cuts [grabbed]'s neck open with \the [W]!"))
+			user.visible_message(SPAN_DANGER("\The [visual_actor(user)] cuts [visual_actor(grabbed)]'s neck open with \the [W]!"))
 
 		if(W.hitsound)
 			playsound(user.loc, W.hitsound, W.get_clamped_volume(), 1, -1)
@@ -289,7 +289,7 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 	var/obj/item/organ/external/O = G.get_targeted_organ()
 	if(!O || !(O.limb_flags & ORGAN_HAS_TENDON) || (O.tendon_status() & TENDON_CUT))
 		return FALSE
-	user.visible_message(SPAN_DANGER("\The [user] begins to cut \the [grabbed]'s [O.tendon_name] with \the [used_item]!"))
+	user.visible_message(SPAN_DANGER("\The [visual_actor(user)] begins to cut \the [visual_actor(grabbed)]'s [O.tendon_name] with \the [used_item]!"))
 	user.next_move = world.time + 20
 	var/version = G.state_version
 	var/zone = G.target_zone
@@ -299,7 +299,7 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 		return 0
 	if(!O || !O.tendon?.sever())
 		return 0
-	user.visible_message(SPAN_DANGER("\The [user] cut \the [grabbed]'s [O.tendon_name] with \the [used_item]!"))
+	user.visible_message(SPAN_DANGER("\The [visual_actor(user)] cut \the [visual_actor(grabbed)]'s [O.tendon_name] with \the [used_item]!"))
 	if(used_item.hitsound) playsound(grabbed.loc, used_item.hitsound, 50, 1, -1)
 	G.last_action = world.time
 	admin_attack_log(user, grabbed, "hamstrung their victim", "was hamstrung", "hamstrung")

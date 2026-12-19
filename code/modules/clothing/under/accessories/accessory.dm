@@ -314,8 +314,8 @@ ABSTRACT_TYPE(/obj/item/clothing/accessory/tie/ribbon)
 		if(user.a_intent == I_HELP)
 			var/obj/item/organ/organ = M.get_organ(user.zone_sel.selecting)
 			if(organ)
-				user.visible_message(SPAN_NOTICE("[user] places \the [src] against [M]'s [organ.name] and listens attentively."),
-										EXAMINE_BLOCK("You place \the [src] against [M]'s [organ.name]. You hear <b>[english_list(organ.listen())]</b>."))
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] places \the [src] against [visual_actor(M)]'s [organ.name] and listens attentively."),
+										EXAMINE_BLOCK("You place \the [src] against [visual_actor(M)]'s [organ.name]. You hear <b>[english_list(organ.listen())]</b>."))
 				return
 	return ..(M,user)
 
@@ -941,7 +941,7 @@ ABSTRACT_TYPE(/obj/item/clothing/accessory/tie/ribbon)
 	if(can_be_broken)
 		if(!separated)
 			if(user.a_intent == I_HURT)
-				user.visible_message(SPAN_NOTICE("[user] yanks apart \the [src]!"))
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] yanks apart \the [src]!"))
 				separated = TRUE
 				var/obj/item/dogtag/tag = new tag_type(get_turf(user))
 				user.put_in_hands(tag)

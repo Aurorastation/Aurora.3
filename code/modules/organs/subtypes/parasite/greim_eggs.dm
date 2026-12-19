@@ -69,7 +69,7 @@
 			if(world.time > last_crawling_msg + 20 SECONDS)
 				last_crawling_msg = world.time
 				owner.visible_message(
-					SPAN_WARNING("You think you see something moving around in \the [owner.name]'s [affecting_organ.name]."),
+					SPAN_WARNING("You think you see something moving around in \the [visual_actor(owner, owner.name)]'s [affecting_organ.name]."),
 					SPAN_WARNING("You [prob(25) ? "see" : "feel"] something large move around in your [affecting_organ.name]!"))
 		if(prob(1))
 			owner.seizure(0.4)
@@ -96,7 +96,7 @@
 			owner.seizure()
 			src.owner.emote("scream")
 			owner.visible_message(
-				SPAN_DANGER("You can see the flesh of [owner.name]'s [affecting_organ.name] begin rippling violently!"),
+				SPAN_DANGER("You can see the flesh of [visual_actor(owner, owner.name)]'s [affecting_organ.name] begin rippling violently!"),
 				SPAN_DANGER("An <b>extreme</b>, nauseating pain erupts from your [affecting_organ.name]; you feel something burst inside it. The flesh begins to ripple violently!"))
 			addtimer(CALLBACK(src, PROC_REF(rupture)), rand(2 SECONDS, 4 SECONDS))
 
@@ -117,7 +117,7 @@
 	var/obj/item/organ/external/victim_external_organ = owner.organs_by_name[parent_organ]
 	if(src.owner)
 		src.owner.visible_message(
-			SPAN_DANGER("A group of [src] burst out of [owner]'s [victim_external_organ.name]!"),
+			SPAN_DANGER("A group of [src] burst out of [visual_actor(owner)]'s [victim_external_organ.name]!"),
 			SPAN_DANGER("A group of [src] burst out of your [victim_external_organ.name]!"))
 		src.owner.emote("scream")
 

@@ -119,7 +119,7 @@
 		var/datum/effect/effect/system/smoke_spread/S = new /datum/effect/effect/system/smoke_spread()
 		S.set_up(5, 0, src.loc)
 		S.start()
-		visible_message(SPAN_DANGER("[src] warps in!"))
+		visible_message(SPAN_DANGER("[visual_actor(src)] warps in!"))
 		playsound(src.loc, 'sound/effects/EMPulse.ogg', 25, 1)
 		addtimer(CALLBACK(src, PROC_REF(activate_beacon)), 450)
 
@@ -199,7 +199,7 @@
 /mob/living/simple_animal/hostile/hivebotbeacon/proc/activate_beacon()
 	if(QDELETED(src) || stat != CONSCIOUS || activated != 0 || activation_timer)
 		return
-	visible_message(SPAN_WARNING("[src] suddenly activates!"))
+	visible_message(SPAN_WARNING("[visual_actor(src)] suddenly activates!"))
 	icon_state = "hivebotbeacon_raising"
 	activation_timer = addtimer(CALLBACK(src, PROC_REF(advance_activation), FALSE), 16, TIMER_STOPPABLE | TIMER_DELETE_ME)
 
@@ -240,7 +240,7 @@
 	S.start()
 
 	if(random_turf)
-		visible_message(SPAN_DANGER("[src] disappears in a cloud of smoke!"))
+		visible_message(SPAN_DANGER("[visual_actor(src)] disappears in a cloud of smoke!"))
 		playsound(src.loc, 'sound/effects/teleport.ogg', 25, 1)
 		do_teleport(src, random_turf)
 
@@ -262,14 +262,14 @@
 		return
 
 	if(!total_hivebots_to_spawn)
-		visible_message(SPAN_DANGER("[src] disappears in a cloud of smoke!"))
+		visible_message(SPAN_DANGER("[visual_actor(src)] disappears in a cloud of smoke!"))
 		playsound(src.loc, 'sound/effects/teleport.ogg', 25, 1)
 		new /obj/effect/decal/cleanable/greenglow(src.loc)
 		QDEL_IN(src, 0)
 		return
 
 	if(linked_bots.len < maximum_linked_and_alive_hivebots)
-		visible_message(SPAN_WARNING("[src] radiates with energy!"))
+		visible_message(SPAN_WARNING("[visual_actor(src)] radiates with energy!"))
 
 		var/bot_type
 

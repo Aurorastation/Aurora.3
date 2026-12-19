@@ -612,7 +612,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 			if(!(def_zone in list(BP_CHEST, BP_GROIN)))
 				reflectchance /= 2
 			if(P.starting && prob(reflectchance))
-				visible_message(SPAN_DANGER("\The [user]'s [src.name] reflects [attack_text]!"), visible_message_flags = LOCAL_MESSAGE)
+				visible_message(SPAN_DANGER("\The [visual_actor(user)]'s [src.name] reflects [attack_text]!"), visible_message_flags = LOCAL_MESSAGE)
 
 				// Find a turf near or on the original location to bounce to
 				var/new_x = P.starting.x + pick(0, 0, 0, 0, 0, -1, 1, -2, 2)
@@ -799,7 +799,7 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 		return FALSE
 	if(cell && user.a_intent == I_HURT)
 		. = TRUE
-		visible_message(SPAN_DANGER("[user] touches [src] with \the [src]!"))
+		visible_message(SPAN_DANGER("[visual_actor(user)] touches [src] with \the [src]!"))
 		if(!cell.checked_use(2500))
 			to_chat(user, SPAN_WARNING("Not enough charge!"))
 		else
@@ -813,7 +813,7 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 
 			if(prob(15))
 				playsound(user.loc, 'sound/weapons/flash.ogg', 100, 1)
-				user.visible_message(SPAN_WARNING("The power source on [user]'s [src] overloads in a terrific fashion!"), SPAN_WARNING("Your jury rigged [src] malfunction!"), SPAN_WARNING("You hear a loud sparking."))
+				user.visible_message(SPAN_WARNING("The power source on [visual_actor(user)]'s [src] overloads in a terrific fashion!"), SPAN_WARNING("Your jury rigged [src] malfunction!"), SPAN_WARNING("You hear a loud sparking."))
 				if(prob(50))
 					user.apply_damage(rand(1, 5), DAMAGE_BURN)
 				for(var/mob/M in viewers(3, user))
@@ -1199,10 +1199,10 @@ ABSTRACT_TYPE(/obj/item/clothing/mask)
 		item_state = initial(item_state)
 
 /obj/item/clothing/mask/proc/lower_message(mob/user)
-	user.visible_message("<b>[user]</b> pulls \the [src] down to hang around their neck.", SPAN_NOTICE("You pull \the [src] down to hang around your neck."))
+	user.visible_message("<b>[visual_actor(user)]</b> pulls \the [src] down to hang around their neck.", SPAN_NOTICE("You pull \the [src] down to hang around your neck."))
 
 /obj/item/clothing/mask/proc/raise_message(mob/user)
-	user.visible_message("<b>[user]</b> pulls \the [src] up to cover their face.", SPAN_NOTICE("You pull \the [src] up to cover your face."))
+	user.visible_message("<b>[visual_actor(user)]</b> pulls \the [src] up to cover their face.", SPAN_NOTICE("You pull \the [src] up to cover your face."))
 
 /obj/item/clothing/mask/attack_self(mob/user)
 	if(adjustable)
@@ -1252,7 +1252,7 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes)
 	holding.forceMove(get_turf(usr))
 
 	if(usr.put_in_hands(holding))
-		usr.visible_message(SPAN_DANGER("\The [usr] pulls \a [holding] out of their boot!"))
+		usr.visible_message(SPAN_DANGER("\The [visual_actor(usr)] pulls \a [holding] out of their boot!"))
 		holding = null
 		playsound(get_turf(src), 'sound/weapons/holster/unholster_knife.ogg', 25)
 	else
@@ -1274,7 +1274,7 @@ ABSTRACT_TYPE(/obj/item/clothing/shoes)
 		user.unEquip(attacking_item)
 		attacking_item.forceMove(src)
 		holding = attacking_item
-		user.visible_message(SPAN_NOTICE("\The [user] shoves \the [attacking_item] into \the [src]."))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] shoves \the [attacking_item] into \the [src]."))
 		playsound(get_turf(src), 'sound/weapons/holster/holster_knife.ogg', 25)
 		verbs |= /obj/item/clothing/shoes/proc/draw_knife
 		update_icon()
@@ -1630,20 +1630,20 @@ ABSTRACT_TYPE(/obj/item/clothing/under)
 	if (src.loc == user)
 		switch(sensor_mode)
 			if(SUIT_SENSOR_OFF)
-				user.visible_message("[user] adjusts the tracking sensor on [get_pronoun("him")] [src.name].", "You disable your suit's remote sensing equipment.")
+				user.visible_message("[visual_actor(user)] adjusts the tracking sensor on [get_pronoun("him")] [src.name].", "You disable your suit's remote sensing equipment.")
 			if(SUIT_SENSOR_BINARY)
-				user.visible_message("[user] adjusts the tracking sensor on [get_pronoun("him")] [src.name].", "Your suit will now report your pulse.")
+				user.visible_message("[visual_actor(user)] adjusts the tracking sensor on [get_pronoun("him")] [src.name].", "Your suit will now report your pulse.")
 			if(SUIT_SENSOR_VITAL)
-				user.visible_message("[user] adjusts the tracking sensor on [get_pronoun("him")] [src.name].", "Your suit will now report your pulse and vital lifesigns.")
+				user.visible_message("[visual_actor(user)] adjusts the tracking sensor on [get_pronoun("him")] [src.name].", "Your suit will now report your pulse and vital lifesigns.")
 			if(SUIT_SENSOR_TRACKING)
-				user.visible_message("[user] adjusts the tracking sensor on [get_pronoun("him")] [src.name].", "Your suit will now report your pulse, vital lifesigns, and your coordinate position.")
+				user.visible_message("[visual_actor(user)] adjusts the tracking sensor on [get_pronoun("him")] [src.name].", "Your suit will now report your pulse, vital lifesigns, and your coordinate position.")
 	else if (ismob(src.loc))
 		if(sensor_mode == SUIT_SENSOR_OFF)
-			user.visible_message(SPAN_WARNING("[user] disables [src.loc]'s remote sensing equipment."), "You disable [src.loc]'s remote sensing equipment.")
+			user.visible_message(SPAN_WARNING("[visual_actor(user)] disables [visual_actor(src.loc)]'s remote sensing equipment."), "You disable [visual_actor(src.loc)]'s remote sensing equipment.")
 		else
-			user.visible_message("[user] adjusts the tracking sensor on [src.loc]'s [src.name].", "You adjust [src.loc]'s sensors.")
+			user.visible_message("[visual_actor(user)] adjusts the tracking sensor on [visual_actor(src.loc)]'s [src.name].", "You adjust [visual_actor(src.loc)]'s sensors.")
 	else
-		user.visible_message("[user] adjusts the tracking sensor on [src]", "You adjust the sensor on [src].")
+		user.visible_message("[visual_actor(user)] adjusts the tracking sensor on [src]", "You adjust the sensor on [src].")
 
 /obj/item/clothing/under/emp_act(severity)
 	..()

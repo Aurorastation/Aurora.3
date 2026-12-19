@@ -28,7 +28,7 @@
 		anim(get_turf(user), user, 'icons/effects/effects.dmi', "electricity",null,20,null)
 
 		for(var/mob/O in oviewers(user))
-			O.show_message("[user.name] appears from thin air!",1)
+			O.show_message("[visual_actor(user, user.name)] appears from thin air!",1)
 		playsound(get_turf(user), 'sound/effects/stealthoff.ogg', 75, 1)
 
 
@@ -235,7 +235,7 @@
 
 
 	if(H.resting && src.help_up_offer)
-		H.visible_message(SPAN_WARNING("[H] slaps away [src]'s hand!"))
+		H.visible_message(SPAN_WARNING("[visual_actor(H)] slaps away [visual_actor(src)]'s hand!"))
 		src.help_up_offer = 0
 
 	return TRUE
@@ -357,7 +357,7 @@
 	if(damage < 15 && (check_shields(damage, null, user, null, "\the [user]") != BULLET_ACT_HIT))
 		return
 
-	visible_message(SPAN_DANGER("[user] has [attack_message] [src]!"))
+	visible_message(SPAN_DANGER("[visual_actor(user)] has [attack_message] [visual_actor(src)]!"))
 
 	var/dam_zone = user.zone_sel?.selecting
 	var/obj/item/organ/external/affecting = dam_zone ? get_organ(dam_zone) : pick(organs)
@@ -373,16 +373,16 @@
 		return 0
 
 	if(organ.applied_pressure)
-		var/message = SPAN_WARNING("[ismob(organ.applied_pressure)? "Someone" : "\A [organ.applied_pressure]"] is already applying pressure to [user == src? "your [organ.name]" : "[src]'s [organ.name]"].")
+		var/message = SPAN_WARNING("[ismob(organ.applied_pressure)? "Someone" : "\A [organ.applied_pressure]"] is already applying pressure to [user == src? "your [organ.name]" : "[visual_actor(src)]'s [organ.name]"].")
 		to_chat(user, user.obscure_visible_message(message))
 		return 0
 
 	if(user == src)
-		user.visible_message(SPAN_NOTICE("\The [user] starts applying pressure to [user.get_pronoun("his")] [organ.name]!"),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts applying pressure to [user.get_pronoun("his")] [organ.name]!"),
 								SPAN_NOTICE("You start applying pressure to your [organ.name]!"))
 	else
-		user.visible_message(SPAN_NOTICE("\The [user] starts applying pressure to [src]'s [organ.name]!"),
-								SPAN_NOTICE("You start applying pressure to [src]'s [organ.name]!"))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts applying pressure to [visual_actor(src)]'s [organ.name]!"),
+								SPAN_NOTICE("You start applying pressure to [visual_actor(src)]'s [organ.name]!"))
 	spawn(0)
 		organ.applied_pressure = user
 
@@ -392,11 +392,11 @@
 		organ.applied_pressure = null
 
 		if(user == src)
-			user.visible_message(SPAN_NOTICE("\The [user] stops applying pressure to [user.get_pronoun("his")] [organ.name]!"),
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] stops applying pressure to [user.get_pronoun("his")] [organ.name]!"),
 									SPAN_NOTICE("You stop applying pressure to your [organ.name]!"))
 		else
-			user.visible_message(SPAN_NOTICE("\The [user] stops applying pressure to [src]'s [organ.name]!"),
-									SPAN_NOTICE("You stop applying pressure to [src]'s [organ.name]!"))
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] stops applying pressure to [visual_actor(src)]'s [organ.name]!"),
+									SPAN_NOTICE("You stop applying pressure to [visual_actor(src)]'s [organ.name]!"))
 
 	return 1
 
@@ -440,7 +440,7 @@
 /mob/living/carbon/human/proc/check_self_injuries(include_pain = TRUE, include_visible = TRUE)
 	if (!is_asystole())
 		src.visible_message(
-			SPAN_NOTICE("[src] examines [src.get_pronoun("himself")]."), \
+			SPAN_NOTICE("[visual_actor(src)] examines [src.get_pronoun("himself")]."), \
 			SPAN_NOTICE("You start checking yourself for injuries.") \
 			)
 

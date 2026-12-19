@@ -447,7 +447,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 	if(!.)
 		return
 
-	src.visible_message("<span class='deadsay'><b>[src]</b> points to [pointing_at]</span>")
+	src.visible_message("<span class='deadsay'><b>[visual_actor(src)]</b> points to [visual_actor(pointing_at)]</span>")
 
 /mob/abstract/ghost/observer/proc/manifest(mob/user)
 	is_manifest = 0
@@ -459,13 +459,13 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 	if(src.invisibility != 0)
 		user.visible_message( \
-			SPAN_WARNING("\The [user] drags ghost, [src], to our plane of reality!"), \
-			SPAN_WARNING("You drag [src] to our plane of reality!") \
+			SPAN_WARNING("\The [visual_actor(user)] drags ghost, [visual_actor(src)], to our plane of reality!"), \
+			SPAN_WARNING("You drag [visual_actor(src)] to our plane of reality!") \
 		)
 		toggle_visibility(1)
 	else
 		user.visible_message( \
-			SPAN_WARNING("\The [user] just tried to smash [user.get_pronoun("his")] book into that ghost!  It's not very effective."), \
+			SPAN_WARNING("\The [visual_actor(user)] just tried to smash [user.get_pronoun("his")] book into that ghost!  It's not very effective."), \
 			SPAN_WARNING("You get the feeling that the ghost can't become any more visible.") \
 		)
 

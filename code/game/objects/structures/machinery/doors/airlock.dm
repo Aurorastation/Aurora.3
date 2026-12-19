@@ -269,13 +269,13 @@
 	if(stat & (BROKEN|NOPOWER))
 		if(damage >= 10)
 			if(src.density)
-				visible_message(SPAN_DANGER("\The [user] forces \the [src] open!"), visible_message_flags = LOCAL_MESSAGE)
+				visible_message(SPAN_DANGER("\The [visual_actor(user)] forces \the [src] open!"), visible_message_flags = LOCAL_MESSAGE)
 				open(1)
 			else
-				visible_message(SPAN_DANGER("\The [user] forces \the [src] closed!"), visible_message_flags = LOCAL_MESSAGE)
+				visible_message(SPAN_DANGER("\The [visual_actor(user)] forces \the [src] closed!"), visible_message_flags = LOCAL_MESSAGE)
 				close(1)
 		else
-			visible_message(SPAN_NOTICE("\The [user] strains fruitlessly to force \the [src] [density ? "open" : "closed"]."), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_NOTICE("\The [visual_actor(user)] strains fruitlessly to force \the [src] [density ? "open" : "closed"]."), visible_message_flags = LOCAL_MESSAGE)
 		return
 	..()
 
@@ -1422,14 +1422,14 @@ About the new airlock wires panel:
 			if(prob(40) && src.density)
 				playsound(src.loc, 'sound/effects/bang.ogg', 25, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
 				if(!istype(H.head, /obj/item/clothing/head/helmet))
-					user.visible_message(SPAN_WARNING("[user] headbutts the airlock."))
+					user.visible_message(SPAN_WARNING("[visual_actor(user)] headbutts the airlock."))
 					var/obj/item/organ/external/affecting = H.get_organ(BP_HEAD)
 					H.Stun(8)
 					H.Weaken(5)
 					if(affecting.take_damage(10, 0))
 						H.UpdateDamageIcon()
 				else
-					user.visible_message(SPAN_WARNING("[user] headbutts the airlock. Good thing they're wearing a helmet."))
+					user.visible_message(SPAN_WARNING("[visual_actor(user)] headbutts the airlock. Good thing they're wearing a helmet."))
 				return
 
 		if(H.a_intent == I_HURT)
@@ -1439,7 +1439,7 @@ About the new airlock wires panel:
 				if(!density)
 					return
 
-				H.visible_message("<b>[H]</b> begins to pry open \the [src]!", SPAN_NOTICE("You begin to pry open \the [src]!"), SPAN_WARNING("You hear the sound of an airlock being forced open."))
+				H.visible_message("<b>[visual_actor(H)]</b> begins to pry open \the [src]!", SPAN_NOTICE("You begin to pry open \the [src]!"), SPAN_WARNING("You hear the sound of an airlock being forced open."))
 
 				if(!do_after(H, 12 SECONDS, src, DO_UNIQUE))
 					return
@@ -1449,10 +1449,10 @@ About the new airlock wires panel:
 				if(shredding)
 					src.do_animate("spark")
 					src.stat |= BROKEN
-					H.visible_message("<b>[H]</b> slices \the [src]'s controls, [check ? "ripping it open" : "breaking it"]!", SPAN_NOTICE("You slice \the [src]'s controls, [check ? "ripping it open" : "breaking it"]!"), SPAN_WARNING("You hear something sparking."))
+					H.visible_message("<b>[visual_actor(H)]</b> slices \the [src]'s controls, [check ? "ripping it open" : "breaking it"]!", SPAN_NOTICE("You slice \the [src]'s controls, [check ? "ripping it open" : "breaking it"]!"), SPAN_WARNING("You hear something sparking."))
 				return
 			if(H.default_attack?.attack_door && !(stat & (BROKEN|NOPOWER)))
-				user.visible_message(SPAN_DANGER("\The [user] forcefully strikes \the [src] with their [H.default_attack.attack_name]!"))
+				user.visible_message(SPAN_DANGER("\The [visual_actor(user)] forcefully strikes \the [src] with their [H.default_attack.attack_name]!"))
 				user.do_attack_animation(src, H.default_attack.attack_effect)
 				playsound(loc, hitsound, 60, TRUE)
 				add_damage(H.default_attack.attack_door)
@@ -1466,7 +1466,7 @@ About the new airlock wires panel:
 
 	if((ishuman(user) || istype(usr, /mob/living/silicon)) && src.density && (stat & NOPOWER) && user.Adjacent(src))
 		user.visible_message(
-			SPAN_NOTICE("<b>[user]</b> attempts to open \the [src]."),
+			SPAN_NOTICE("<b>[visual_actor(user)]</b> attempts to open \the [src]."),
 			SPAN_ITALIC("It seems like the door isn't opening. You try to locate and unlock the manual override...")
 		)
 
@@ -1478,7 +1478,7 @@ About the new airlock wires panel:
 				to_chat(user, SPAN_WARNING("The override handle doesn't move an inch..."))
 				return
 			user.visible_message(
-				SPAN_WARNING("<b>[user]</b> begins to crank the manual override handle of \the [src]!"),
+				SPAN_WARNING("<b>[visual_actor(user)]</b> begins to crank the manual override handle of \the [src]!"),
 				SPAN_NOTICE("You start to crank the manual override lever of \the [src]! This might take a moment..."),
 				SPAN_WARNING("You hear the sound of a ratchet being used!")
 			)
@@ -1554,7 +1554,7 @@ About the new airlock wires panel:
 			cutting = TRUE
 	else if(istype(tool, /obj/item/crowbar/hydraulic_rescue_tool))
 		if(bolt_cut_state == BOLTS_FINE)
-			user.visible_message(SPAN_DANGER("[user] starts using the [tool] on the airlock's bolt cover!"),
+			user.visible_message(SPAN_DANGER("[visual_actor(user)] starts using the [tool] on the airlock's bolt cover!"),
 				SPAN_WARNING("You start applying pressure on the airlock's bolt cover using the [tool]..."),
 				SPAN_NOTICE("You hear metal cracking and deforming...")\
 			)
@@ -1563,7 +1563,7 @@ About the new airlock wires panel:
 				playsound(src, 'sound/weapons/smash.ogg', 100, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
 				bolt_cut_state = BOLTS_EXPOSED
 		else if(bolt_cut_state != BOLTS_FINE)
-			user.visible_message(SPAN_DANGER("[user] starts using the [tool] on the airlock's bolts!"),
+			user.visible_message(SPAN_DANGER("[visual_actor(user)] starts using the [tool] on the airlock's bolts!"),
 				SPAN_WARNING("You start applying pressure on the airlock's bolts using the [tool]..."),
 				SPAN_NOTICE("You hear metal cracking and deforming...")
 			)
@@ -1782,7 +1782,7 @@ About the new airlock wires panel:
 		var/obj/item/weldingtool/WT = attacking_item
 		if(WT.isOn())
 			user.visible_message(
-				SPAN_WARNING("[user] begins welding [src] [welded ? "open" : "shut"]."),
+				SPAN_WARNING("[visual_actor(user)] begins welding [src] [welded ? "open" : "shut"]."),
 				SPAN_NOTICE("You begin welding [src] [welded ? "open" : "shut"]."),
 				"You hear a welding torch on metal."
 			)
@@ -1832,9 +1832,9 @@ About the new airlock wires panel:
 			if(locked)
 				to_chat(user, SPAN_WARNING("The airlock bolts are in the way of the electronics, you need to raise them before you can reach them."))
 				return
-			user.visible_message("<b>[user]</b> starts removing the electronics from the airlock assembly.", SPAN_NOTICE("You start removing the electronics from the airlock assembly."))
+			user.visible_message("<b>[visual_actor(user)]</b> starts removing the electronics from the airlock assembly.", SPAN_NOTICE("You start removing the electronics from the airlock assembly."))
 			if(attacking_item.use_tool(src, user, 40, volume = 50))
-				user.visible_message("<b>[user]</b> removes the electronics from the airlock assembly.", SPAN_NOTICE("You remove the electronics from the airlock assembly."))
+				user.visible_message("<b>[visual_actor(user)]</b> removes the electronics from the airlock assembly.", SPAN_NOTICE("You remove the electronics from the airlock assembly."))
 				CreateAssembly()
 				return
 		else if(arePowerSystemsOn() && !istype(attacking_item, /obj/item/crowbar/hydraulic_rescue_tool))
@@ -1847,7 +1847,7 @@ About the new airlock wires panel:
 		else
 			if(density)
 				if(arePowerSystemsOn() && istype(attacking_item, /obj/item/crowbar/hydraulic_rescue_tool))
-					user.visible_message(SPAN_DANGER("[user] starts using the [attacking_item] on the airlock!"),
+					user.visible_message(SPAN_DANGER("[visual_actor(user)] starts using the [attacking_item] on the airlock!"),
 						SPAN_WARNING("You start applying pressure on the airlock using the [attacking_item]..."),
 						SPAN_NOTICE("You hear metal cracking and deforming...")
 					)
@@ -1897,13 +1897,13 @@ About the new airlock wires panel:
 		else if(!arePowerSystemsOn())
 			ChainSawVar.cutting = 1
 			user.visible_message(\
-				SPAN_DANGER("[user.name] starts cutting the control pannel of the airlock with the [attacking_item]!"),\
+				SPAN_DANGER("[visual_actor(user, user.name)] starts cutting the control pannel of the airlock with the [attacking_item]!"),\
 				SPAN_WARNING("You start cutting the airlock control panel..."),\
 				SPAN_NOTICE("You hear a loud buzzing sound and metal grinding on metal...")\
 			)
 			if(do_after(user, ChainSawVar.opendelay SECONDS, extra_checks = CALLBACK(src, PROC_REF(CanChainsaw), attacking_item)))
 				user.visible_message(\
-					SPAN_WARNING("[user.name] finishes cutting the control pannel of the airlock with the [attacking_item]."),\
+					SPAN_WARNING("[visual_actor(user, user.name)] finishes cutting the control pannel of the airlock with the [attacking_item]."),\
 					SPAN_WARNING("You finish cutting the airlock control panel."),\
 					SPAN_NOTICE("You hear a metal clank and some sparks.")\
 				)
@@ -1915,13 +1915,13 @@ About the new airlock wires panel:
 		else if(locked)
 			ChainSawVar.cutting = 1
 			user.visible_message(\
-				SPAN_DANGER("[user.name] starts cutting below the airlock with the [attacking_item]!"),\
+				SPAN_DANGER("[visual_actor(user, user.name)] starts cutting below the airlock with the [attacking_item]!"),\
 				SPAN_WARNING("You start cutting below the airlock..."),\
 				SPAN_NOTICE("You hear a loud buzzing sound and metal grinding on metal...")\
 			)
 			if(do_after(user, ChainSawVar.opendelay SECONDS, extra_checks = CALLBACK(src, PROC_REF(CanChainsaw), attacking_item)))
 				user.visible_message(\
-					SPAN_WARNING("[user.name] finishes cutting below the airlock with the [attacking_item]."),\
+					SPAN_WARNING("[visual_actor(user, user.name)] finishes cutting below the airlock with the [attacking_item]."),\
 					SPAN_NOTICE("You finish cutting below the airlock."),\
 					SPAN_NOTICE("You hear a metal clank and some sparks.")\
 				)
@@ -1931,13 +1931,13 @@ About the new airlock wires panel:
 		else
 			ChainSawVar.cutting = 1
 			user.visible_message(\
-				SPAN_DANGER("[user.name] starts cutting between the airlock with the [attacking_item]!"),\
+				SPAN_DANGER("[visual_actor(user, user.name)] starts cutting between the airlock with the [attacking_item]!"),\
 				SPAN_WARNING("You start cutting between the airlock..."),\
 				SPAN_NOTICE("You hear a loud buzzing sound and metal grinding on metal...")\
 			)
 			if(do_after(user, ChainSawVar.opendelay SECONDS, extra_checks = CALLBACK(src, PROC_REF(CanChainsaw), attacking_item)))
 				user.visible_message(\
-					SPAN_WARNING("[user.name] finishes cutting between the airlock."),\
+					SPAN_WARNING("[visual_actor(user, user.name)] finishes cutting between the airlock."),\
 					SPAN_WARNING("You finish cutting between the airlock."),\
 					SPAN_NOTICE("You hear a metal clank and some sparks.")\
 				)
@@ -2053,7 +2053,7 @@ About the new airlock wires panel:
 
 	SetStunned(5)
 	SetWeakened(5)
-	visible_message(SPAN_DANGER("[src] is crushed in the airlock!"), SPAN_DANGER("You are crushed in the airlock!"), SPAN_NOTICE("You hear airlock actuators momentarily struggle."))
+	visible_message(SPAN_DANGER("[visual_actor(src)] is crushed in the airlock!"), SPAN_DANGER("You are crushed in the airlock!"), SPAN_NOTICE("You hear airlock actuators momentarily struggle."))
 
 	var/turf/T = loc
 	if(istype(T))

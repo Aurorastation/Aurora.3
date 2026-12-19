@@ -191,8 +191,8 @@
 		return
 
 	if(user.a_intent == I_HELP && (C.handcuffed) && (istype(C.handcuffed, /obj/item/handcuffs/cable)))
-		user.visible_message(SPAN_NOTICE("\The [user] cuts \the [C]'s restraints with \the [src]!"),\
-		SPAN_NOTICE("You cut \the [C]'s restraints with \the [src]!"),\
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] cuts \the [visual_actor(C)]'s restraints with \the [src]!"),\
+		SPAN_NOTICE("You cut \the [visual_actor(C)]'s restraints with \the [src]!"),\
 		SPAN_NOTICE("You hear cable being cut."))
 		C.handcuffed = null
 		C.handcuff_update()
@@ -343,7 +343,7 @@
 						burn_zone = pick(BP_L_HAND, BP_R_HAND)
 			user.apply_damage(rand(5, 10), DAMAGE_BURN, burn_zone, src)
 			user.visible_message(
-				SPAN_DANGER("[user] jerks back after burning themselves with \the [src]!"),
+				SPAN_DANGER("[visual_actor(user)] jerks back after burning themselves with \the [src]!"),
 				SPAN_DANGER("Your blind welding slips, burning your hand!")
 			)
 		return FALSE
@@ -452,7 +452,7 @@
 
 /obj/item/weldingtool/proc/repair_organ(var/mob/living/user, var/mob/living/carbon/human/target, var/obj/item/organ/external/affecting)
 	if(!LIMB_GET_BRUTE_DAMAGE(affecting))
-		user.visible_message(SPAN_NOTICE("\The [user] finishes repairing the physical damage on \the [target]'s [affecting.name]."))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] finishes repairing the physical damage on \the [visual_actor(target)]'s [affecting.name]."))
 		return
 
 	if(use_tool(target, user, 30, volume = 15))
@@ -463,7 +463,7 @@
 				"repairs some joints"
 			)
 			affecting.heal_damage(brute = 15, robo_repair = TRUE)
-			user.visible_message(SPAN_WARNING("\The [user] [pick(repair_messages)] on [target]'s [affecting.name] with \the [src]."))
+			user.visible_message(SPAN_WARNING("\The [visual_actor(user)] [pick(repair_messages)] on [visual_actor(target)]'s [affecting.name] with \the [src]."))
 			playsound(target, usesound, 15, extrarange = SILENCED_SOUND_EXTRARANGE)
 			repair_organ(user, target, affecting)
 
@@ -483,7 +483,7 @@
 		if(tank.armed)
 			to_chat(user, SPAN_WARNING("You are already heating \the [O]!"))
 			return
-		user.visible_message(SPAN_WARNING("[user] begins heating \the [O]..."), SPAN_WARNING("You start to heat \the [O]!"))
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] begins heating \the [O]..."), SPAN_WARNING("You start to heat \the [O]!"))
 		switch(tgui_alert(usr, "Are you sure you want to do this? It is quite dangerous and could get you in trouble.", "Heat up fuel tank", list("No", "Yes")))
 			if("Yes")
 				log_and_message_admins("is attempting to welderbomb", user)
@@ -491,7 +491,7 @@
 				tank.armed = 1
 				if(do_after(user, 10 SECONDS, O, DO_UNIQUE))
 					if(tank.defuse)
-						user.visible_message("[user] melts some of the framework on the [O]!", "You melt some of the framework!")
+						user.visible_message("[visual_actor(user)] melts some of the framework on the [O]!", "You melt some of the framework!")
 						tank.defuse = 0
 						tank.armed = 0
 						return
@@ -937,7 +937,7 @@
 	else
 		lit = TRUE
 		if(user)
-			user.visible_message(SPAN_NOTICE("[user] ignites the steel wool with \the [L]."), SPAN_NOTICE("You ignite the steel wool with \the [L]"), SPAN_NOTICE("You hear a gentle flame crackling."))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] ignites the steel wool with \the [visual_actor(L)]."), SPAN_NOTICE("You ignite the steel wool with \the [visual_actor(L)]"), SPAN_NOTICE("You hear a gentle flame crackling."))
 		playsound(get_turf(src), 'sound/items/flare.ogg', 50, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
 		desc += " Watch your hands!"
 		icon_state = "burning_wool"

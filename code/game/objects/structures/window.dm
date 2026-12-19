@@ -204,10 +204,10 @@
 	var/tforce = 0
 	if(ismob(hitting_atom))
 		if(!isliving(hitting_atom))
-			visible_message(SPAN_DANGER("\The [src] was hit by \the [hitting_atom]."), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_DANGER("\The [src] was hit by \the [visual_actor(hitting_atom)]."), visible_message_flags = LOCAL_MESSAGE)
 		tforce = 40 * (throwingdatum ? throwingdatum.speed / THROWFORCE_SPEED_DIVISOR : 1)
 	else if(isobj(hitting_atom))
-		visible_message(SPAN_DANGER("\The [src] was hit by \the [hitting_atom]."), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_DANGER("\The [src] was hit by \the [visual_actor(hitting_atom)]."), visible_message_flags = LOCAL_MESSAGE)
 		var/obj/item/I = hitting_atom
 		tforce = I.throwforce
 	if(reinf)
@@ -219,7 +219,7 @@
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	if((user.mutations & HULK) && !(user.isSynthetic()) && !(isvaurca(user)))
 		user.say(pick(";RAAAAAAAARGH!", ";HNNNNNNNNNGGGGGGH!", ";GWAAAAAAAARRRHHH!", "NNNNNNNNGGGGGGGGHH!", ";AAAAAAARRRGH!"))
-		user.visible_message(SPAN_DANGER("[user] smashes through [src]!"))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] smashes through [src]!"))
 		user.do_attack_animation(src)
 		shatter()
 
@@ -232,12 +232,12 @@
 
 		playsound(src.loc, 'sound/effects/glass_knock.ogg', 90, 1)
 		user.do_attack_animation(src)
-		user.visible_message(SPAN_DANGER("\The [user] bangs against \the [src]!"),
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] bangs against \the [src]!"),
 							SPAN_DANGER("You bang against \the [src]!"),
 							"You hear a banging sound.")
 	else
 		playsound(src.loc, 'sound/effects/glass_knock.ogg', 60, 1)
-		user.visible_message("<b>[user]</b> knocks on \the [src.name].",
+		user.visible_message("<b>[visual_actor(user)]</b> knocks on \the [src.name].",
 							"You knock on \the [src.name].",
 							"You hear a knocking sound.")
 	return
@@ -245,10 +245,10 @@
 /obj/structure/window/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	if(damage >= 10)
-		visible_message(SPAN_DANGER("[user] smashes into [src]!"), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_DANGER("[visual_actor(user)] smashes into [src]!"), visible_message_flags = LOCAL_MESSAGE)
 		add_damage(damage)
 	else
-		visible_message(SPAN_NOTICE("\The [user] bonks \the [src] harmlessly."), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_NOTICE("\The [visual_actor(user)] bonks \the [src] harmlessly."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src.loc, 'sound/effects/glass_hit.ogg', 10, 1, -2)
 	user.do_attack_animation(src)
 	return 1
@@ -319,7 +319,7 @@
 		if(!glasstype)
 			to_chat(user, SPAN_NOTICE("You're not sure how to dismantle \the [src] properly."))
 		else
-			visible_message(SPAN_NOTICE("[user] dismantles \the [src]."), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_NOTICE("[visual_actor(user)] dismantles \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 			dismantle_window()
 
 		return TRUE
@@ -334,18 +334,18 @@
 
 	var/def_zone = ran_zone(M, BP_HEAD, 20)
 	if(G.has_grab_flags(GRAB_RESTRAINS))
-		M.visible_message(SPAN_DANGER("<big>[user] crushes [M] against \the [src]!</big>"))
+		M.visible_message(SPAN_DANGER("<big>[visual_actor(user)] crushes [visual_actor(M)] against \the [src]!</big>"))
 		M.Weaken(5)
 		M.apply_damage(20, damtype, def_zone, used_weapon = src)
 		hit(50)
 	else if(G.has_grab_flags(GRAB_FORCE_HARM))
-		M.visible_message(SPAN_DANGER("[user] bashes [M] against \the [src]!"))
+		M.visible_message(SPAN_DANGER("[visual_actor(user)] bashes [visual_actor(M)] against \the [src]!"))
 		if(prob(50))
 			M.Weaken(1)
 		M.apply_damage(10, damtype, def_zone, used_weapon = src)
 		hit(25)
 	else
-		M.visible_message(SPAN_WARNING("[user] slams [M] against \the [src]!"))
+		M.visible_message(SPAN_WARNING("[visual_actor(user)] slams [visual_actor(M)] against \the [src]!"))
 		M.apply_damage(7, damtype, def_zone, used_weapon = src)
 		hit(10)
 
@@ -716,7 +716,7 @@
 
 	else if(attacking_item.tool_behaviour == TOOL_WRENCH && user.a_intent != I_HURT)
 		if(state == 0)
-			user.visible_message(SPAN_DANGER("\The [user] is dismantling \the [src]!"))
+			user.visible_message(SPAN_DANGER("\The [visual_actor(user)] is dismantling \the [src]!"))
 			if(attacking_item.use_tool(src, user, 2 SECONDS, volume = 50))
 				to_chat(user, SPAN_NOTICE("You undo the safety bolts and remove the glass from \the [src]."))
 				dismantle_window()

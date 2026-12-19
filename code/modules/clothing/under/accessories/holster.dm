@@ -50,7 +50,7 @@
 	user.drop_from_inventory(holstered, src)
 	holstered.add_fingerprint(user)
 	w_class = max(w_class, holstered.w_class)
-	user.visible_message(SPAN_NOTICE("[user] [holster_message] \the [holstered]."),
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] [holster_message] \the [holstered]."),
 							SPAN_NOTICE("You [holster_message] \the [holstered]."))
 	update_name()
 	update_icon()
@@ -72,12 +72,12 @@
 		if(user.a_intent == I_HURT)
 			sound_vol = 50
 			user.visible_message(
-				SPAN_DANGER("[user] draws \the [holstered], [draw_hostile]"),
+				SPAN_DANGER("[visual_actor(user)] draws \the [holstered], [draw_hostile]"),
 				SPAN_WARNING("You draw \the [holstered], [draw_hostile]")
 			)
 		else
 			user.visible_message(
-				SPAN_NOTICE("[user] draws \the [holstered], [draw_peace]"),
+				SPAN_NOTICE("[visual_actor(user)] draws \the [holstered], [draw_peace]"),
 				SPAN_NOTICE("You draw \the [holstered], [draw_peace]")
 			)
 

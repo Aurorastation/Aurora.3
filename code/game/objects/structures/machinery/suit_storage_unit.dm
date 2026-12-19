@@ -448,7 +448,7 @@
 	if ( (src.OCCUPANT) || (src.HELMET) || (src.SUIT) )
 		to_chat(usr, SPAN_WARNING("It's too cluttered inside for you to fit in!"))
 		return
-	usr.visible_message(SPAN_NOTICE("[usr] starts squeezing into [src]!"),
+	usr.visible_message(SPAN_NOTICE("[visual_actor(usr)] starts squeezing into [src]!"),
 						SPAN_NOTICE("You start squeezing into [src]!"), vision_distance = 3)
 
 	if(do_after(usr, 1 SECOND, src, DO_UNIQUE))
@@ -483,7 +483,7 @@
 		to_chat(user, SPAN_WARNING("\The [src] is too cluttered for [grabbed.get_name_for(user)] to fit!"))
 		return FALSE
 
-	user.visible_message(SPAN_NOTICE("[user] starts putting [grabbed] into \the [src]."), SPAN_NOTICE("You start putting [grabbed] into \the [src]."), vision_distance = 3)
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts putting [visual_actor(grabbed)] into \the [src]."), SPAN_NOTICE("You start putting [visual_actor(grabbed)] into \the [src]."), vision_distance = 3)
 	if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
 		if(!G || !G.grabbed || (grabbed != G.grabbed))
 			return FALSE

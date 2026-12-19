@@ -121,14 +121,14 @@
 		if(user == buckled)
 			delay *=2
 			user.visible_message(
-				SPAN_NOTICE("\The [user] tries to climb out of \the [src]."),
+				SPAN_NOTICE("\The [visual_actor(user)] tries to climb out of \the [src]."),
 				SPAN_NOTICE("You begin to pull yourself out of \the [src]."),
 				SPAN_NOTICE("You hear water sloushing.")
 				)
 		else
 			user.visible_message(
-				SPAN_NOTICE("\The [user] begins pulling \the [buckled] out of \the [src]."),
-				SPAN_NOTICE("You begin to pull \the [buckled] out of \the [src]."),
+				SPAN_NOTICE("\The [visual_actor(user)] begins pulling \the [visual_actor(buckled)] out of \the [src]."),
+				SPAN_NOTICE("You begin to pull \the [visual_actor(buckled)] out of \the [src]."),
 				SPAN_NOTICE("You hear water sloushing.")
 				)
 		busy = 1
@@ -138,9 +138,9 @@
 				if(prob(80))
 					to_chat(user, SPAN_WARNING("You slip and fail to get out!"))
 					return
-				user.visible_message(SPAN_NOTICE("\The [buckled] pulls himself out of \the [src]."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(buckled)] pulls himself out of \the [src]."))
 			else
-				user.visible_message(SPAN_NOTICE("\The [buckled] has been freed from \the [src] by \the [user]."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(buckled)] has been freed from \the [src] by \the [visual_actor(user)]."))
 			unbuckle()
 		else
 			busy = 0

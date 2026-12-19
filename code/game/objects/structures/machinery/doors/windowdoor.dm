@@ -60,7 +60,7 @@
 	if(!operable())
 		if(do_after(M, 1 SECOND, src))
 			// The VM here is before open and the wording is backwards because density gets set after a background sleep in open
-			visible_message("\The [M] [density ? "pushes" : "pulls"] \the [src] [density ? "open" : "closed"].", visible_message_flags = LOCAL_MESSAGE)
+			visible_message("\The [visual_actor(M)] [density ? "pushes" : "pulls"] \the [src] [density ? "open" : "closed"].", visible_message_flags = LOCAL_MESSAGE)
 			open()
 	else
 		open()
@@ -176,7 +176,7 @@
 	if(istype(H) && H.species.can_shred(H))
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 		playsound(src.loc, 'sound/effects/glass_hit.ogg', 75, 1)
-		user.visible_message(SPAN_DANGER("[user] smashes against [src]."),
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] smashes against [src]."),
 								SPAN_DANGER("You smash against [src]!"))
 		add_damage(25)
 		return
@@ -209,12 +209,12 @@
 			spark(src.loc, 5)
 			playsound(src.loc, SFX_SPARKS, 50, 1)
 			playsound(src.loc, 'sound/weapons/blade.ogg', 50, 1)
-			visible_message(SPAN_WARNING("The glass door was sliced open by [user]!"), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_WARNING("The glass door was sliced open by [visual_actor(user)]!"), visible_message_flags = LOCAL_MESSAGE)
 		return TRUE
 
 	//If it's emagged, crowbar can pry electronics out.
 	if (emagged == 1 && attacking_item.tool_behaviour == TOOL_CROWBAR)
-		user.visible_message("[user] dismantles the windoor.", "You start to dismantle the windoor.")
+		user.visible_message("[visual_actor(user)] dismantles the windoor.", "You start to dismantle the windoor.")
 		if(attacking_item.use_tool(src, user, 60, volume = 50))
 			to_chat(user, SPAN_NOTICE("You dismantled the windoor!"))
 			new /obj/item/trash/broken_electronics(loc)
@@ -227,7 +227,7 @@
 
 	if(isobj(attacking_item) && attacking_item.tool_behaviour == TOOL_CROWBAR && user.a_intent == I_HELP)
 		if(!operable())
-			visible_message("\The [user] forces \the [src] [density ? "open" : "closed"].", visible_message_flags = LOCAL_MESSAGE)
+			visible_message("\The [visual_actor(user)] forces \the [src] [density ? "open" : "closed"].", visible_message_flags = LOCAL_MESSAGE)
 			if(density)
 				open(TRUE)
 			else
@@ -256,7 +256,7 @@
 				return TRUE
 			if(!do_after(user, 1 SECOND, src))
 				return TRUE
-			visible_message("\The [user] [density ? "pushes" : "pulls"] \the [src] [density ? "open" : "closed"].", visible_message_flags = LOCAL_MESSAGE)
+			visible_message("\The [visual_actor(user)] [density ? "pushes" : "pulls"] \the [src] [density ? "open" : "closed"].", visible_message_flags = LOCAL_MESSAGE)
 		if (src.density)
 			open()
 		else

@@ -220,9 +220,9 @@
 		return FALSE
 	var/delay = person == user ? PERSONNEL_POD_BOARD_TIME : PERSONNEL_POD_LOAD_TIME
 	if(person == user)
-		user.visible_message(SPAN_NOTICE("[user] starts climbing into [src]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts climbing into [src]."))
 	else
-		user.visible_message(SPAN_NOTICE("[user] starts putting [person] into [src]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts putting [visual_actor(person)] into [src]."))
 	if(!do_mob(user, person, delay, needhand = !!grab, extra_checks = CALLBACK(src, PROC_REF(can_continue_boarding), person, user, grab)))
 		return FALSE
 	if(!can_continue_boarding(person, user, grab) || !board_person(person, user))
@@ -248,7 +248,7 @@
 		return FALSE
 	if(!eject_person(passenger))
 		return FALSE
-	user.visible_message(SPAN_NOTICE("[user] pulls [passenger] out of [src]."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] pulls [visual_actor(passenger)] out of [src]."))
 	return TRUE
 
 /obj/structure/supply_pod/personnel/proc/can_board_person(mob/living/carbon/human/person, mob/user)
@@ -285,7 +285,7 @@
 	open = FALSE
 	density = TRUE
 	update_icon()
-	visible_message(SPAN_NOTICE("[person] boards [src]."))
+	visible_message(SPAN_NOTICE("[visual_actor(person)] boards [src]."))
 	return TRUE
 
 /obj/structure/supply_pod/personnel/proc/eject_person(mob/person)

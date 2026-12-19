@@ -197,7 +197,7 @@
 		var/obj/item/weldingtool/WT = attacking_item
 		if(WT.isOn() && WT.use_tool(src, user, rand(2 SECONDS, (10 - skill_level) SECONDS), volume = 50) && WT.use(0, user) && repair_module(attacking_item, skill_level, user))
 			user.visible_message(
-				SPAN_WARNING("[user] begins repairing \the [src]."),
+				SPAN_WARNING("[visual_actor(user)] begins repairing \the [src]."),
 				SPAN_NOTICE("You begin repairing \the [src]."),
 				"You hear a welding torch on metal."
 			)

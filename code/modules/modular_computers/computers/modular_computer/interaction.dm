@@ -308,7 +308,7 @@
 		to_chat(user, SPAN_NOTICE("You begin to disassemble \the [src]."))
 		if(attacking_item.use_tool(src, user, 20, volume = 50))
 			new /obj/item/stack/material/steel(get_turf(src), steel_sheet_cost)
-			user.visible_message(SPAN_NOTICE("\The [user] disassembles \the [src]."), SPAN_NOTICE("You disassemble \the [src]."), SPAN_NOTICE("You hear a ratcheting noise."))
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] disassembles \the [src]."), SPAN_NOTICE("You disassemble \the [src]."), SPAN_NOTICE("You hear a ratcheting noise."))
 			qdel(src)
 		return TRUE
 	if(attacking_item.tool_behaviour == TOOL_WELDER)
@@ -359,13 +359,13 @@
 			return
 
 		if(do_after(user, 1 SECONDS))
-			visible_message(SPAN_NOTICE("[user] slots \the [access_cable] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_NOTICE("[visual_actor(user)] slots \the [access_cable] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 			universal_port.insert_cable(access_cable, user)
 
 	if(user?.a_intent == I_HURT && maxhealth)
 		user.do_attack_animation(src)
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-		visible_message(SPAN_DANGER("[user] [pick(attacking_item.attack_verb)] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_DANGER("[visual_actor(user)] [pick(attacking_item.attack_verb)] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 		add_damage(attacking_item.force, attacking_item.damage_flags(), attacking_item.damtype, attacking_item.armor_penetration, attacking_item)
 		playsound(user, 'sound/effects/metalhit.ogg', attacking_item.get_clamped_volume())
 		return TRUE

@@ -57,12 +57,12 @@
 
 	if(dropped_anything)
 		owner.visible_message(
-			SPAN_WARNING("[owner]'s hands spasm violently!"),
+			SPAN_WARNING("[visual_actor(owner)]'s hands spasm violently!"),
 			SPAN_WARNING("Your hands spasm violently, forcing you to drop what you were holding!")
 		)
 	else
 		owner.visible_message(
-			SPAN_NOTICE("[owner]'s hands tremble..."),
+			SPAN_NOTICE("[visual_actor(owner)]'s hands tremble..."),
 			SPAN_NOTICE("Your hands tremble...")
 		)
 

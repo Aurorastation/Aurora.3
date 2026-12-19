@@ -515,7 +515,7 @@
 		return 0
 	if(chargetime)
 		user.visible_message(
-						SPAN_DANGER("\The [user] begins charging the [src]!"),
+						SPAN_DANGER("\The [visual_actor(user)] begins charging the [src]!"),
 						SPAN_DANGER("You begin charging the [src]!"),
 						SPAN_DANGER("You hear a low pulsing roar!")
 						)

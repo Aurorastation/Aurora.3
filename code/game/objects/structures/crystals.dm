@@ -46,7 +46,7 @@
 
 /obj/structure/reagent_crystal/attack_hand(mob/user)
 	if((user.mutations & HULK))
-		user.visible_message(SPAN_WARNING("\The [user] smashes \the [src] apart!"), SPAN_WARNING("You smash \the [src] apart!"))
+		user.visible_message(SPAN_WARNING("\The [visual_actor(user)] smashes \the [src] apart!"), SPAN_WARNING("You smash \the [src] apart!"))
 		add_damage(health)
 		return
 	return ..()
@@ -73,7 +73,7 @@
 	else if(attacking_item.force > 5)
 		user.do_attack_animation(src)
 		playsound(get_turf(src), 'sound/weapons/smash.ogg', 50)
-		visible_message(SPAN_WARNING("\The [user] smashes \the [attacking_item] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_WARNING("\The [visual_actor(user)] smashes \the [attacking_item] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		add_damage(attacking_item.force * 4)
 
 /obj/structure/reagent_crystal/proc/mine_crystal(var/mob/user, var/time_to_dig, var/use_sound)
@@ -108,7 +108,7 @@
 	if(!damage || !environment_smash)
 		return FALSE
 	user.do_attack_animation(src)
-	visible_message(SPAN_WARNING("\The [user] [attack_message] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_WARNING("\The [visual_actor(user)] [attack_message] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 	add_damage(health)
 	return TRUE
 

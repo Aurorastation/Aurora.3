@@ -29,11 +29,11 @@
 		anchored = !anchored
 		attacking_item.play_tool_sound(get_turf(src), 75)
 		if(anchored)
-			user.visible_message("[user.name] secures [src.name] to the floor.",
+			user.visible_message("[visual_actor(user, user.name)] secures [src.name] to the floor.",
 									"You secure the [src.name] to the floor.",
 									"You hear a ratchet")
 		else
-			user.visible_message("[user.name] unsecures [src.name] from the floor.",
+			user.visible_message("[visual_actor(user, user.name)] unsecures [src.name] from the floor.",
 									"You unsecure the [src.name] from the floor.",
 									"You hear a ratchet")
 		update_icon()
