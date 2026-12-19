@@ -49,7 +49,7 @@
 		return
 
 	// Potentially scramble the direction if the pilot is minimally skilled.
-	if (skill_level == SKILL_LEVEL_UNFAMILIAR && prob(move_scramble_chance))
+	if (skill_level <= SKILL_LEVEL_UNFAMILIAR && prob(move_scramble_chance))
 		to_chat(user, SPAN_WARNING("You fumble with the controls!"))
 		*direction = pick(GLOB.cardinals)
 
@@ -65,7 +65,7 @@
 		return
 
 	// Potentially flip the strafe direction if the pilot is minimally skilled.
-	if (skill_level == SKILL_LEVEL_UNFAMILIAR && prob(move_scramble_chance))
+	if (skill_level <= SKILL_LEVEL_UNFAMILIAR && prob(move_scramble_chance))
 		to_chat(user, SPAN_WARNING("You fumble with the controls!"))
 		*direction = angle2dir(dir2angle(direction) + 180)
 

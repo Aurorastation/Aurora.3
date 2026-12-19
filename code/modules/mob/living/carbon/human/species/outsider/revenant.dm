@@ -123,6 +123,7 @@
 	H.gender = NEUTER
 	H.universal_understand = TRUE
 	H.add_language(LANGUAGE_REVENANT_RIFTSPEAK)
+	ADD_TRAIT(H, TRAIT_IGNORE_ELEVATION, SPECIES_REVENANT)
 	var/datum/martial_art/revenant/R = new /datum/martial_art/revenant()
 	R.teach(H)
 
