@@ -1,0 +1,3 @@
+author: FabianK3
+changes:
+  - config: "Removed the obsolete delete-after property from the changelog generation."
