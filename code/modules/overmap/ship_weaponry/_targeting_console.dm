@@ -105,7 +105,7 @@
 			if(!selected_entrypoint)
 				return
 			if(!istype(linked.loc, /turf/unsimulated/map))
-				to_chat(usr, SPAN_WARNING("The safeties are engaged! You need to be undocked in order to fire."))
+				say("The safeties are engaged! You need to be undocked in order to fire.")
 				return
 			if(selected_entrypoint == SHIP_HAZARD_TARGET || !selected_entrypoint)
 				LM = null
@@ -113,19 +113,18 @@
 				LM = selected_entrypoint
 			var/result = cannon.firing_command(linked.targeting, LM, platform_direction ? text2dir(platform_direction) : 0)
 			if(isliving(usr) && !isAI(usr) && usr.Adjacent(src))
-				visible_message(SPAN_WARNING("[usr] presses the fire button!"), visible_message_flags = LOCAL_MESSAGE)
+				say("[usr] presses the fire button!")
 				playsound(src, 'sound/machines/compbeep1.ogg', 60)
 			switch(result)
 				if(SHIP_GUN_ERROR_NO_AMMO)
-					to_chat(usr, SPAN_WARNING("The console shows an error screen: the weapon isn't loaded!"))
+					say("The weapon isn't loaded!")
 				if(SHIP_GUN_FIRING_SUCCESSFUL)
 					log_and_message_admins("[usr] has fired [cannon] with target [linked.targeting] and entry point [LM]!", location = get_turf(usr))
 					. = TRUE
 					if(issilicon(usr))
-						to_chat(usr,SPAN_WARNING("The targeting systems register, showing a successful firing sequence."))
-						visible_message(SPAN_WARNING("The console shows a neutral message: firing sequence successful, Silicon unit registered firing: [usr]"), visible_message_flags = LOCAL_MESSAGE)
+						say("Firing sequence successful. Silicon unit registered firing: [usr]")
 					else
-						visible_message(SPAN_WARNING("The console shows a positive message: firing sequence successful!"), visible_message_flags = LOCAL_MESSAGE)
+						say("Firing sequence successful!")
 
 		if("viewing")
 			if(usr)
@@ -198,7 +197,7 @@
 		return
 
 	var/obj/effect/overmap/visitable/target_sector = get_map_sector(target)
-	visible_message(SPAN_NOTICE("\The [src] beeps, \"Targeting data received from laser designator: [target_sector.name] at [target.x], [target.y].\""), visible_message_flags = LOCAL_MESSAGE)
+	say("Targeting data received from laser designator: [target_sector.name] at [target.x], [target.y].")
 	playsound(src, 'sound/machines/compbeep1.ogg', 60)
 	SStgui.update_uis(src) //Refresh the UI so that the new option shows.
 
@@ -206,6 +205,6 @@
 	if(selected_entrypoint != beacon)
 		return
 
-	visible_message(SPAN_WARNING("\The [src] states, \"Beacon signal lost.\""))
+	say("Beacon signal lost.")
 	selected_entrypoint = null
 	SStgui.update_uis(src)

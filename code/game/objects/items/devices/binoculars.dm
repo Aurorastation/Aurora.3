@@ -78,7 +78,7 @@
 		LAZYDISTINCTADD(linked_ships, ship)
 	if(announce)
 		to_chat(user, SPAN_NOTICE("You link \the [src] to \the [targeting_console]."))
-		targeting_console.visible_message(SPAN_NOTICE("\The [targeting_console] beeps, \"Laser designator link established.\""), visible_message_flags = LOCAL_MESSAGE)
+		targeting_console.say("Laser designator link established.")
 		playsound(targeting_console, 'sound/machines/compbeep1.ogg', 60)
 	return TRUE
 
