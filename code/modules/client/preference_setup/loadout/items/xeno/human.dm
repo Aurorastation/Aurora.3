@@ -88,7 +88,7 @@
 	path = /obj/item/rig/light/offworlder/advanced
 	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
 
-/datum/gear/head/offworlder_rig_advanced/New()
+/datum/gear/offworlder_rig_advanced/New()
 	..()
 	var/list/rig = list()
 	rig["advanced ESS, standard"] = /obj/item/rig/light/offworlder/advanced
