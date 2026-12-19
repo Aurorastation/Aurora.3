@@ -1,6 +1,0 @@
-author: kano
-delete-after: True
-changes:
-  - rscadd: "Added pencode support for lore consoles."
-  - rscadd: "Tweaked and detailed the lore console tgui to look prettier."
-  - bugfix: "Fixed a bug where editing lore console entries would sometimes replace the body text with the title."

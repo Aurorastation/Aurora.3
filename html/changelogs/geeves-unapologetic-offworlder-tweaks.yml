@@ -1,5 +1,0 @@
-author: geeves
-delete-after: True
-changes:
-  - balance: "Offworlders no longer slip in zero gravity or fall when gravity returns."
-  - balance: "Dark Matter surges and gravity generator drops crush Offworlders who are neither resting nor buckled in, draining their stamina and injuring them across their limbs."
