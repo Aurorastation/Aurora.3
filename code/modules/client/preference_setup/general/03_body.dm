@@ -428,8 +428,8 @@ GLOBAL_LIST_INIT(valid_bloodtypes, list(
 		var/prev_species = pref.species
 		pref.species = choice
 		if(prev_species != pref.species)
-			mob_species = GLOB.all_species[pref.species]
-
+			mob_species = selected_species
+			pref.height = mob_species.sanitize_height(pref.height)
 			pref.gender = sanitize_gender(pref.gender, pref.species)
 			//var/bodytype = mob_species.get_bodytype()
 

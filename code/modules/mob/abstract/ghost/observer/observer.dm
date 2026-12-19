@@ -590,7 +590,11 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
  * We want the plane to stay at GHOST_PLANE to avoid weird overlaying stuff.
  */
 /mob/abstract/ghost/observer/proc/set_appearance(mob/body)
-	appearance = body.appearance
+	if(ishuman(body))
+		var/mob/living/carbon/human/human = body
+		appearance = human.get_grouped_appearance()
+	else
+		appearance = body.appearance
 	plane = GHOST_PLANE
 
 /mob/abstract/ghost/observer/MayRespawn(var/feedback = 0, var/respawn_type = null)

@@ -97,6 +97,92 @@ There are several things that need to be remembered:
 		ret.layer = layer
 	return ret
 
+// Adapted from /tg/station's apply_height and apply_height_filter (tgstation/tgstation#72344, #95956).
+// character_height.dmi is their unmodified icons/effects/cut.dmi (CC BY-SA 3.0).
+// Credits: Melbert, That REALLY Good Soda Flavor, FatFat and AndreyGusev.
+
+/// Each mask shifts the rows above one joint by a single pixel. Apply the highest cut first.
+/mob/living/carbon/human/proc/update_body_height()
+	var/new_offset = species.get_height_offset(height)
+	if(new_offset == height_offset)
+		return
+
+	height_offset = new_offset
+	remove_filter(list("height_torso", "height_arms", "height_legs"))
+	height_filters = null
+	if(!height_offset)
+		return
+
+	var/static/icon/short_torso = icon('icons/effects/character_height.dmi', "Cut1")
+	var/static/icon/short_legs = icon('icons/effects/character_height.dmi', "Cut2")
+	var/static/icon/long_torso = icon('icons/effects/character_height.dmi', "Cut3")
+	var/static/icon/long_legs = icon('icons/effects/character_height.dmi', "Cut4")
+	var/static/icon/long_arms = icon('icons/effects/character_height.dmi', "Cut5")
+
+	height_filters = list()
+	if(abs(height_offset) >= 2)
+		add_height_filter("height_torso", 1, height_offset > 0 ? long_torso : short_torso)
+	if(height_offset == 3)
+		add_height_filter("height_arms", 2, long_arms)
+	add_height_filter("height_legs", 3, height_offset > 0 ? long_legs : short_legs)
+
+/// Named filters on the mob coexist with other effects. Keep copies for the separate clothing planes.
+/mob/living/carbon/human/proc/add_height_filter(filter_name, priority, icon/mask)
+	var/list/params = displacement_map_filter(mask, size = 1)
+	add_filter(filter_name, priority, params)
+	height_filters += filter(arglist(params))
+
+/// Offset rigid equipment as a unit. Anything spanning a joint follows the body's displacement maps.
+/mob/living/carbon/human/proc/apply_height(overlay, overlay_index)
+	if(!height_offset || !overlay)
+		return overlay
+
+	var/offset = 0
+	switch(overlay_index)
+		if(SHOES_LAYER, SHOES_LAYER_ALT, LEGCUFF_LAYER, FIRE_LAYER_LOWER, FIRE_LAYER_UPPER)
+			return overlay
+		if(HAIR_LAYER, HAIR_LAYER_ALT, HAIR_LAYER_EMISSIVE, HAIR_LAYER_ALT_EMISSIVE, \
+			HEAD_LAYER, HEAD_LAYER_ALT, GLASSES_LAYER, GLASSES_LAYER_ALT, GLASSES_LAYER_OVER, \
+			FACEMASK_LAYER, FACEMASK_LAYER_ALT, L_EAR_LAYER, L_EAR_LAYER_ALT, R_EAR_LAYER, R_EAR_LAYER_ALT, COLLAR_LAYER)
+			offset = height_offset
+		if(L_HAND_LAYER, R_HAND_LAYER, HANDCUFF_LAYER, GLOVES_LAYER, UNDER_UNIFORM_LAYER_WR, ABOVE_UNIFORM_LAYER_WR, ABOVE_SUIT_LAYER_WR)
+			// The torso cut is above the hands. Only the tallest tier also lengthens the arms.
+			offset = height_offset == 3 ? 2 : SIGN(height_offset)
+
+	var/mutable_appearance/adjusted = new(isicon(overlay) ? SSoverlays.GetIconAppearance(overlay) : overlay)
+	if(offset)
+		adjusted.pixel_z += offset
+		return adjusted
+
+	adjusted.filters += height_filters
+	// BYOND only filters the entire stack when KEEP_TOGETHER is set.
+	if(!(adjusted.appearance_flags & KEEP_TOGETHER))
+		if(length(adjusted.overlays))
+			adjusted.overlays = apply_height_to_overlays(adjusted.overlays)
+		if(length(adjusted.underlays))
+			adjusted.underlays = apply_height_to_overlays(adjusted.underlays)
+	return adjusted
+
+/// Character previews and ghosts use KEEP_TOGETHER. Isolate the filtered base so the
+/// client doesn't displace the clothing a second time when it composites the group.
+/mob/living/carbon/human/proc/get_grouped_appearance()
+	RETURN_TYPE(/mutable_appearance)
+	var/mutable_appearance/group = new(src)
+	if(height_offset)
+		var/mutable_appearance/body = mutable_appearance(group.icon, group.icon_state)
+		body.filters = group.filters
+		group.filters = null
+		group.icon = null
+		group.overlays = list(body) + group.overlays
+	return group
+
+/// Never modify shared limb images or cached equipment in place.
+/mob/living/carbon/human/proc/apply_height_to_overlays(list/sources, overlay_index)
+	var/list/adjusted = list()
+	for(var/part in sources)
+		adjusted += apply_height(part, overlay_index)
+	return adjusted
+
 // Updates overlays from overlays_raw.
 /mob/living/carbon/human/update_icon()
 	if (QDELETED(src))
@@ -116,7 +202,7 @@ There are several things that need to be remembered:
 		var/list/hand_overlays = list()
 		hand_overlays += overlays_raw[L_HAND_LAYER] || list()
 		hand_overlays += overlays_raw[R_HAND_LAYER] || list()
-		SetOverlays(hand_overlays)
+		SetOverlays(height_offset ? apply_height_to_overlays(hand_overlays, L_HAND_LAYER) : hand_overlays)
 	else
 		var/list/ovr = list()
 		if (icon != stand_icon)
@@ -131,12 +217,12 @@ There are several things that need to be remembered:
 				var/emissive_layer = MOB_SHADOW_UPPER_LAYER + overlay_index * 0.001
 				if(islist(item))
 					for(var/part in item)
-						ovr += layer_worn_emissives(part, emissive_layer)
+						ovr += apply_height(layer_worn_emissives(part, emissive_layer), overlay_index)
 				else
-					ovr += layer_worn_emissives(item, emissive_layer)
+					ovr += apply_height(layer_worn_emissives(item, emissive_layer), overlay_index)
 
 		if(species.has_floating_eyes)
-			ovr += species.get_eyes(src)
+			ovr += apply_height(species.get_eyes(src), GLASSES_LAYER)
 
 		for(var/aura in auras)
 			var/obj/aura/A = aura
@@ -376,12 +462,13 @@ There are several things that need to be remembered:
 
 		SSicon_cache.human_icon_cache[icon_key] = base_icon
 
+	update_body_height()
 	for(var/obj/item/organ/external/part in organs)
 		part.cut_additional_images(src)
 		var/list/add_images = part.get_additional_images(src)
 		if(add_images)
-			part.additional_images = add_images.Copy()
-			AddOverlays(add_images, ATOM_ICON_CACHE_PROTECTED)
+			part.additional_images = height_offset ? apply_height_to_overlays(add_images) : add_images.Copy()
+			AddOverlays(part.additional_images, ATOM_ICON_CACHE_PROTECTED)
 	UpdateOverlays()
 
 	//END CACHED ICON GENERATION.

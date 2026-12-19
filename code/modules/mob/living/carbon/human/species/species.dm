@@ -547,6 +547,53 @@
 /datum/species/proc/get_station_variant()
 	return name
 
+/// Keep valid heights when changing species. Missing or out-of-range heights use the species average.
+/datum/species/proc/sanitize_height(height)
+	if(species_height == HEIGHT_NOT_USED)
+		return HEIGHT_NOT_USED
+	if(istext(height))
+		height = text2num(height)
+	return sanitize_integer(height, height_min, height_max, species_height)
+
+/// The height masks only fit standard 32px bodies. Larger forms (Bulwarks, Breeders and Warforms) use icon_template.
+/datum/species/proc/supports_sprite_height()
+	return species_height != HEIGHT_NOT_USED && (spawn_flags & CAN_JOIN) && !icon_template
+
+/// Signed pixel change for a height in centimetres, shared by character setup and rendering.
+/datum/species/proc/get_height_offset(height)
+	if(!height || !supports_sprite_height())
+		return 0
+
+	// Keep the same five-centimetre tolerance as the height comparison on examine.
+	if(height <= HEIGHT_CLASS_SHORT)
+		return -2
+	if(height < HEIGHT_CLASS_AVERAGE - 5)
+		return -1
+	if(height <= HEIGHT_CLASS_AVERAGE + 5)
+		return 0
+	if(height < HEIGHT_CLASS_TALL)
+		return 1
+	if(height < (HEIGHT_CLASS_TALL + HEIGHT_CLASS_HUGE) / 2)
+		return 2
+	return 3
+
+/// Nearest height in the requested direction that changes the sprite by a pixel, or null at either limit.
+/datum/species/proc/get_next_height(height, direction)
+	if(direction != -1 && direction != 1)
+		return null
+
+	var/current_offset = get_height_offset(height)
+	var/limit = direction > 0 ? height_max : height_min
+	if(get_height_offset(limit) == current_offset)
+		return null
+
+	var/candidate = height + direction
+	while(candidate >= height_min && candidate <= height_max)
+		if(get_height_offset(candidate) != current_offset)
+			return candidate
+		candidate += direction
+	return null
+
 /datum/species/proc/get_bodytype()
 	if(!bodytype)
 		bodytype = name

@@ -1457,6 +1457,117 @@
 	TEST_PASS("Ladder eligibility applies the same mass-based lift capacity to objects and mobs.")
 	return TRUE
 
+/datum/unit_test/character_height
+	name = "MOB: Height keeps equipment aligned and cached appearances unchanged"
+	groups = list("mob")
+
+/datum/unit_test/character_height/start_test()
+	var/turf/location = locate(/turf/space)
+	var/mob/living/carbon/human/user = new(location)
+	var/obj/item/clothing/under/color/grey/uniform = new(location)
+	TEST_ASSERT(user.equip_to_slot_if_possible(uniform, slot_w_uniform_str), "Could not equip a jumpsuit.")
+	var/image/outfit = user.overlays_raw[UNIFORM_LAYER]
+	TEST_ASSERT(outfit, "The jumpsuit has no worn image.")
+	TEST_ASSERT(!user.change_height("invalid"), "Accepted a non-numeric height.")
+	TEST_ASSERT_EQUAL(user.height_offset, 0, "The default human should use the original appearance.")
+	TEST_ASSERT_EQUAL(user.species.get_height_offset(160), -1, "Character setup should show a one-pixel reduction at 160 cm.")
+	TEST_ASSERT_EQUAL(user.species.get_height_offset(180), 1, "Character setup should show a one-pixel increase at 180 cm.")
+	TEST_ASSERT_EQUAL(user.species.get_next_height(145, 1), 151, "Increasing height should stop at the first taller sprite.")
+	TEST_ASSERT_EQUAL(user.species.get_next_height(170, -1), 164, "Decreasing height should stop at the nearest shorter sprite.")
+	TEST_ASSERT_EQUAL(user.species.get_next_height(170, 1), 176, "Increasing height should skip all remaining average heights.")
+	TEST_ASSERT_NULL(user.species.get_next_height(150, -1), "The shortest sprite should not step down.")
+	TEST_ASSERT_NULL(user.species.get_next_height(190, 1), "The tallest human sprite should respect the species limit.")
+	TEST_ASSERT_NULL(user.species.get_next_height(170, 2), "Invalid step directions should be ignored.")
+
+	user.change_species(SPECIES_HUMAN_OFFWORLD)
+	TEST_ASSERT_EQUAL(user.height, user.species.species_height, "An undersized human should switch to the Offworlder average.")
+	TEST_ASSERT_EQUAL(user.height_offset, 2, "The Offworlder sprite did not match the average height.")
+	user.change_height(185)
+	user.change_species(SPECIES_HUMAN)
+	TEST_ASSERT_EQUAL(user.height, 185, "A height allowed by both species should be preserved.")
+
+	user.add_filter("test_outline", 10, outline_filter(1, COLOR_WHITE))
+	user.change_height(HEIGHT_CLASS_TINY)
+	TEST_ASSERT_EQUAL(user.height, user.species.height_min, "Height was not clamped to the species minimum.")
+	TEST_ASSERT_EQUAL(user.height_offset, -2, "The shortest human should lose one row each at the legs and torso.")
+	user.change_height(HEIGHT_CLASS_TALL)
+	user.update_icon()
+	TEST_ASSERT_EQUAL(user.height_offset, 2, "Tall stature was not applied.")
+	TEST_ASSERT_EQUAL(length(user.filters), 3, "The body filters accumulated or replaced another effect.")
+
+	var/mutable_appearance/rendered
+	for(var/image/part as anything in user.overlays)
+		if(part.icon == outfit.icon && part.icon_state == outfit.icon_state && part.plane == outfit.plane)
+			rendered = new(part)
+			break
+	TEST_ASSERT(rendered, "The jumpsuit vanished after changing height.")
+	TEST_ASSERT_EQUAL(length(rendered.filters), 2, "The jumpsuit did not follow the body.")
+	TEST_ASSERT_EQUAL(length(outfit.filters), 0, "A redraw changed the raw jumpsuit image.")
+	for(var/image/detail as anything in rendered.overlays)
+		TEST_ASSERT_EQUAL(length(detail.filters), 2, "A jumpsuit detail or emissive blocker was left behind.")
+
+	var/image/headgear = user.apply_height(outfit, HEAD_LAYER)
+	var/image/held = user.apply_height(outfit, R_HAND_LAYER)
+	TEST_ASSERT_EQUAL(headgear.pixel_z, outfit.pixel_z + 2, "Headgear did not follow the head.")
+	TEST_ASSERT_EQUAL(held.pixel_z, outfit.pixel_z + 1, "Held items did not follow the hands.")
+	TEST_ASSERT_EQUAL(user.apply_height(outfit, SHOES_LAYER), outfit, "Shoes moved off the floor.")
+
+	var/mutable_appearance/group = user.get_grouped_appearance()
+	var/mutable_appearance/base = new(group.overlays[1])
+	TEST_ASSERT_EQUAL(length(group.filters), 0, "The preview would displace the entire outfit twice.")
+	TEST_ASSERT_EQUAL(base.icon, user.icon, "The preview lost its base body.")
+	TEST_ASSERT_EQUAL(length(base.filters), 3, "The preview lost its body filters.")
+
+	user.change_height(HEIGHT_CLASS_AVERAGE)
+	TEST_ASSERT_EQUAL(user.height_offset, 0, "Average height retained an offset.")
+	TEST_ASSERT_EQUAL(length(user.filters), 1, "Height filters remained after resetting height.")
+	TEST_ASSERT(user.get_filter("test_outline"), "Resetting height removed an unrelated filter.")
+	user.change_height(HEIGHT_CLASS_TALL)
+	qdel(uniform)
+	user.set_species(SPECIES_MONKEY)
+	TEST_ASSERT_EQUAL(user.height_offset, 0, "A monkey inherited humanoid height filters.")
+	qdel(user)
+
+	var/datum/species/worker = GLOB.all_species[SPECIES_VAURCA_WORKER]
+	TEST_ASSERT_EQUAL(worker.get_height_offset(HEIGHT_CLASS_TALL), 2, "Standard Vaurca should still use sprite height.")
+	for(var/caste in list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER, SPECIES_VAURCA_WARFORM))
+		var/mob/living/carbon/human/subject = new(location)
+		subject.change_height(HEIGHT_CLASS_TALL)
+		subject.set_species(caste)
+		TEST_ASSERT(!subject.species.supports_sprite_height(), "[caste] should not offer pixel height controls.")
+		TEST_ASSERT_EQUAL(subject.height_offset, 0, "[caste] inherited a height offset.")
+		TEST_ASSERT_NULL(subject.height_filters, "[caste] retained equipment height filters.")
+		TEST_ASSERT_NULL(subject.species.get_next_height(subject.species.height_min, 1), "[caste] allowed a height step.")
+		if(caste == SPECIES_VAURCA_WARFORM)
+			TEST_ASSERT(!subject.change_height(HEIGHT_CLASS_HUGE), "A Warform accepted a height change.")
+		qdel(subject)
+
+	var/datum/preferences/prefs = new(null)
+	prefs.species = SPECIES_HUMAN
+	prefs.height = HEIGHT_CLASS_AVERAGE
+	prefs.faction = SSjobs.default_faction.name
+	var/datum/category_item/player_setup_item/general/body/body = locate() in prefs.player_setup.selected_category.items
+	var/datum/category_item/player_setup_item/general/basic/basic = locate() in prefs.player_setup.selected_category.items
+	body.OnTopic(null, list("show_species" = TRUE), null)
+	body.OnTopic(null, list("preview_species" = SPECIES_HUMAN_OFFWORLD), null)
+	TEST_ASSERT_EQUAL(prefs.height, HEIGHT_CLASS_AVERAGE, "Previewing a species changed the selected height.")
+	body.OnTopic(null, list("confirm_species" = TRUE), null)
+	TEST_ASSERT_EQUAL(prefs.height, prefs.getAvgHeight(), "Character setup should use the Offworlder average for a height below the minimum.")
+
+	prefs.height = "170"
+	basic.sanitize_character()
+	TEST_ASSERT_EQUAL(prefs.height, prefs.getAvgHeight(), "An invalid saved height should use the Offworlder average.")
+	basic.OnTopic(null, list("height_step" = 1), null)
+	TEST_ASSERT_EQUAL(prefs.height, 215, "The next taller sprite above the Offworlder average should be at 215 cm.")
+	body.OnTopic(null, list("show_species" = TRUE), null)
+	body.OnTopic(null, list("preview_species" = SPECIES_HUMAN), null)
+	body.OnTopic(null, list("confirm_species" = TRUE), null)
+	TEST_ASSERT_EQUAL(prefs.height, prefs.getAvgHeight(), "Switching back from an oversized Offworlder should use the human average.")
+	QDEL_NULL(prefs.player_setup)
+	qdel(prefs)
+	TEST_PASS("Height matches clothing and resets without changing shared appearances.")
+	return TRUE
+
 /obj/item/hand_overlay_test
 	item_state = "blank"
 	item_icons = list(BP_L_HAND = 'icons/mob/human.dmi', BP_R_HAND = 'icons/mob/human.dmi')

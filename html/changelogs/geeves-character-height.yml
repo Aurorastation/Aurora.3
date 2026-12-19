@@ -1,0 +1,4 @@
+author: geeves
+delete-after: True
+changes:
+  - rscadd: "Ported sprite-scaling for human mobs, based on how tall they are in centimeters."
