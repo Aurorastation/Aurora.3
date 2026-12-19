@@ -7,6 +7,8 @@
 	//If they're SSD, remove it so they can wake back up.
 	update_antag_icons(mind)
 	reset_death_timers()
+	if(isspaceturf(loc))
+		update_space_boundary()
 
 	// Clear our cosmetic/sound weather cooldowns.
 	var/obj/abstract/weather_system/weather = get_affecting_weather()

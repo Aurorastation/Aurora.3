@@ -1,3 +1,40 @@
+/datum/unit_test/space_boundary
+	name = "OVERMAP: Space warnings mark the first transition tiles on all four sides"
+	groups = list("map", "overmap")
+
+/datum/unit_test/space_boundary/start_test()
+	var/middle_x = round(world.maxx / 2)
+	var/middle_y = round(world.maxy / 2)
+	var/list/edges = list(
+		locate(TRANSITIONEDGE, middle_y, 1) = WEST,
+		locate(world.maxx - TRANSITIONEDGE + 1, middle_y, 1) = EAST,
+		locate(middle_x, TRANSITIONEDGE, 1) = SOUTH,
+		locate(middle_x, world.maxy - TRANSITIONEDGE + 1, 1) = NORTH,
+	)
+	for(var/turf/edge as anything in edges)
+		var/direction = edges[edge]
+		TEST_ASSERT_EQUAL(edge.space_transition_distance(), 0, "Incorrect transition coordinate on the [dir2text(direction)] side.")
+		var/turf/approach = edge
+		for(var/steps in 1 to 8)
+			approach = get_step(approach, turn(direction, 180))
+			TEST_ASSERT_EQUAL(approach.space_transition_distance(), steps, "Incorrect distance on the [dir2text(direction)] side.")
+			var/list/tiles = approach.space_boundary_tiles("15x15")
+			if(steps <= 7 && isspaceturf(edge) && !edge.density)
+				TEST_ASSERT_EQUAL(tiles[edge], direction, "Missing or reversed marker [steps] tiles from the [dir2text(direction)] side.")
+			else
+				TEST_ASSERT(!tiles[edge], "Marked an unreachable or out-of-view tile.")
+			TEST_ASSERT(!tiles[approach], "The player's safe tile was marked as a transition.")
+
+	var/turf/corner = locate(TRANSITIONEDGE + 1, TRANSITIONEDGE + 1, 1)
+	var/list/corner_tiles = corner.space_boundary_tiles("15x15")
+	for(var/turf/target as anything in corner_tiles)
+		TEST_ASSERT_EQUAL(target.space_transition_distance(), 0, "The corner marker doesn't match the transition.")
+		TEST_ASSERT(target.x > TRANSITIONEDGE || target.y > TRANSITIONEDGE, "A marker extended past the playable corner.")
+		TEST_ASSERT_EQUAL(corner_tiles[target], (target.x == TRANSITIONEDGE ? WEST : SOUTH), "Incorrect corner direction.")
+
+	TEST_PASS("Space boundary markers align with the travel threshold and stop at the corner.")
+	return TRUE
+
 // 513 does not allow white or no color as a filter color
 /datum/unit_test/overmap_effects_shall_have_non_white_color
 	name = "OVERMAP: Shall have non-white color"
