@@ -28,6 +28,7 @@
 	tileoffset = 8
 
 	var/obj/effect/shuttle_landmark/automatic/laser_designated/designation
+	var/mob/spotter
 	var/list/obj/effect/overmap/visitable/ship/linked_ships = list()
 	var/list/obj/structure/machinery/computer/ship/targeting/linked_targeting_consoles = list()
 
@@ -36,6 +37,14 @@
 	if(. == INITIALIZE_HINT_QDEL)
 		return
 	return INITIALIZE_HINT_LATELOAD
+
+/obj/item/binoculars/high_power/Destroy()
+	if(spotter)
+		UnregisterSignal(spotter, COMSIG_MOVABLE_MOVED)
+	UnregisterSignal(src, COMSIG_MOVABLE_MOVED)
+	spotter = null
+	QDEL_NULL(designation)
+	return ..()
 
 ///Links the binoculars to the targetting consoles on the ship it spawns on. They can stil be re-linked to new consoles.
 /obj/item/binoculars/high_power/LateInitialize()
@@ -77,9 +86,14 @@
 	if(ship)
 		LAZYDISTINCTADD(linked_ships, ship)
 	if(announce)
-		to_chat(user, SPAN_NOTICE("You link \the [src] to \the [targeting_console]."))
-		targeting_console.say("Laser designator link established.")
-		playsound(targeting_console, 'sound/machines/compbeep1.ogg', 60)
+		if(ship)
+			to_chat(user, SPAN_NOTICE("You link \the [src] to \the [targeting_console]."))
+			targeting_console.say("Laser designator link established.")
+			playsound(targeting_console, 'sound/machines/compbeep1.ogg', 60)
+		else
+			to_chat(user, SPAN_NOTICE("You fail to link \the [src] to \the [targeting_console] because \the [targeting_console] is not connected to a ship."))
+			playsound(targeting_console, 'sound/machines/buzz-two.ogg', 60)
+			return FALSE
 	return TRUE
 
 /obj/item/binoculars/high_power/verb/unlink_all_consoles()
@@ -118,8 +132,29 @@
 		if(!designation || QDELETED(designation)) //If this failed, don't ping the targeting consoles.
 			return
 
+		if(spotter != user)
+			if(spotter)
+				UnregisterSignal(spotter, COMSIG_MOVABLE_MOVED) //If you handed the binoculars to a friend, redo the signal.
+			spotter = user
+			RegisterSignal(spotter, COMSIG_MOVABLE_MOVED, PROC_REF(on_spotter_moved))
+		RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(on_binoculars_moved))
+
 		for(var/obj/structure/machinery/computer/ship/targeting/targeting_console in linked_targeting_consoles)
 			if(!QDELETED(targeting_console))
 				targeting_console.receive_laser_designation(target_turf) //Tell the linked consoles that a new target has been designated.
 		return
 
+/obj/item/binoculars/high_power/proc/on_spotter_moved(atom/movable/moved, atom/old_loc, movement_dir, forced, list/old_locs)
+	SIGNAL_HANDLER
+	clear_designation()
+
+/obj/item/binoculars/high_power/proc/on_binoculars_moved(atom/movable/moved, atom/old_loc, movement_dir, forced, list/old_locs)
+	SIGNAL_HANDLER
+	clear_designation()
+
+/obj/item/binoculars/high_power/proc/clear_designation()
+	QDEL_NULL(designation)
+	if(spotter)
+		UnregisterSignal(spotter, COMSIG_MOVABLE_MOVED)
+	UnregisterSignal(src, COMSIG_MOVABLE_MOVED)
+	spotter = null

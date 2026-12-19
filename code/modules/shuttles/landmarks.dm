@@ -356,8 +356,6 @@
 	pixel_x = 0
 	pixel_y = 0
 	invisibility = 0
-	///The mob that is marking the target with the binoculars.
-	var/mob/spotter
 	///The pair of binoculars that are being used to mark the target.
 	var/obj/item/binoculars/high_power/laser_designator
 
@@ -373,10 +371,7 @@
 	. = ..()
 	AddOverlays(emissive_appearance(icon, icon_state))
 
-	spotter = user
 	laser_designator = new_binoculars
-	//If the one designating the target moves, the landmark gets deleted.
-	RegisterSignal(spotter, COMSIG_MOVABLE_MOVED, PROC_REF(on_tracked_movable_moved))
 
 /obj/effect/shuttle_landmark/automatic/laser_designated/Destroy()
 	var/obj/effect/overmap/visitable/map_origin = get_map_sector(src)
@@ -388,12 +383,7 @@
 	for(var/obj/structure/machinery/computer/ship/targeting/targeting_console in SSmachinery.machinery)
 		targeting_console.beacon_lost(src)
 
-	UnregisterSignal(spotter, COMSIG_MOVABLE_MOVED)
 	if(laser_designator?.designation == src)
 		laser_designator.designation = null
-	spotter = null
 	laser_designator = null
 	return ..()
-
-/obj/effect/shuttle_landmark/automatic/laser_designated/proc/on_tracked_movable_moved(atom/movable/moved, atom/old_loc, direction, forced, list/old_locs)
-	qdel(src)
