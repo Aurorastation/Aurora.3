@@ -163,6 +163,36 @@
 	qdel(P)
 	qdel(B)
 
+	var/datum/research_bounty/firearm/nonlethal_stun/SB = new
+	var/obj/item/gun/energy/laser/prototype/SP = new(null)
+	SP.projectile_type = /obj/projectile/beam/stun
+	SP.max_shots = 12
+	if(!SB.matches_item(SP))
+		fail("Prototype gun with /obj/projectile/beam/stun and 12 max_shots should match nonlethal_stun bounty")
+		qdel(SP)
+		qdel(SB)
+		qdel(R)
+		return 1
+	qdel(SP)
+	qdel(SB)
+
+	var/datum/research_bounty/firearm/rapid_fire/RFB = new
+	var/obj/item/gun/energy/laser/prototype/RFP = new(null)
+	RFP.capacitor = new /obj/item/laser_components/capacitor/highcap(RFP)
+	RFP.focusing_lens = new /obj/item/laser_components/focusing_lens(RFP)
+	RFP.modulator = new /obj/item/laser_components/modulator(RFP)
+	RFP.gun_mods += new /obj/item/laser_components/modifier/grip/improved(RFP)
+	RFP.updatetype()
+	RFP.update_firing_delays()
+	if(!RFB.matches_item(RFP))
+		fail("Prototype gun with enhanced grip MK2 and high-cap should match rapid_fire bounty even after update_firing_delays")
+		qdel(RFP)
+		qdel(RFB)
+		qdel(R)
+		return 1
+	qdel(RFP)
+	qdel(RFB)
+
 	var/datum/research_bounty/xenobotany/bioluminescent/XB = new
 	var/obj/item/seeds/pkt = new(null)
 	var/datum/seed/S = new
