@@ -552,15 +552,17 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 	if (I || istype(attacking_item, /obj/item/currency))
 		return attack_hand(user)
 	else if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
-		src.panel_open = !src.panel_open
-		to_chat(user, "You [src.panel_open ? "open" : "close"] the maintenance panel.")
-		attacking_item.play_tool_sound(get_turf(src), 50)
-		ClearOverlays()
-		if(src.panel_open)
-			AddOverlays("[initial(icon_state)]-panel")
-		if(!src.panel_open)
-			reset_light()
-			update_icon()
+		if(attacking_item.use_tool(src, user, 20, volume = 50))
+			if(!src) return
+			user.visible_message(SPAN_NOTICE("<b>[usr]</b> [src.panel_open ? "closes" : "opens"] \the [src]'s \
+				maintenance panel with \the [attacking_item]."), SPAN_NOTICE("You [src.panel_open ? "close" : "open"] \
+				\the [src]'s maintenance panel with \the [attacking_item]."))
+			src.panel_open = !src.panel_open
+			if(src.panel_open)
+				AddOverlays("[initial(icon_state)]-panel")
+			if(!src.panel_open)
+				reset_light()
+				update_icon()
 		return TRUE
 	else if(attacking_item.tool_behaviour == TOOL_MULTITOOL||attacking_item.tool_behaviour == TOOL_WIRECUTTER)
 		if(src.panel_open)
@@ -595,12 +597,15 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 			if(VR.charges)
 				if(VR.vend_id == vend_id)
 					VR.restock_inventory(src)
-					user.visible_message(SPAN_NOTICE("<b>[usr]</b> has restocked \the [src] with \the [VR]!"),
-						SPAN_NOTICE("You restock \the [src] with \the [VR]!"))
+					user.visible_message(SPAN_NOTICE("<b>[usr]</b> has restocked \the [src] with \the [VR]."),
+						SPAN_NOTICE("You restock \the [src] with \the [VR]."))
+					src.balloon_alert(user, "restocked vendor")
 					playsound(src.loc, 'sound/machines/hydraulic_long.ogg', 10, 1)
 
 					if(!VR.charges)
 						to_chat(user, SPAN_WARNING("\The [VR] is depleted!"))
+					else
+						to_chat(user, SPAN_BOLDNOTICE("[VR.charges] charges remain!"))
 				else
 					to_chat(user, SPAN_WARNING("\The [VR] is not stocked for this type of vendor!"))
 					playsound(src.loc, 'sound/machines/buzz-two.ogg', 25, 1)
