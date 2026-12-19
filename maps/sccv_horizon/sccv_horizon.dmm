@@ -39424,10 +39424,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/maintenance/deck_1/main/port/shortcut)
-"eXU" = (
-/obj/structure/table/wood/gamblingtable,
-/turf/simulated/floor/lino/diamond,
-/area/template_noop)
 "eXV" = (
 /turf/simulated/wall/r_wall,
 /area/horizon/rnd/xenobiology/xenoflora)
@@ -48094,18 +48090,6 @@
 /obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor,
 /area/horizon/hallway/primary/deck_3/starboard)
-"gfy" = (
-/obj/item/reagent_containers/food/condiment/shaker/salt{
-	pixel_x = -7;
-	pixel_y = -8
-	},
-/obj/item/reagent_containers/food/condiment/shaker/peppermill{
-	pixel_x = -1;
-	pixel_y = -8
-	},
-/obj/structure/table/wood/gamblingtable,
-/turf/simulated/floor/lino/diamond,
-/area/template_noop)
 "gfC" = (
 /obj/random/vendor{
 	scan_id = 0
@@ -96326,25 +96310,6 @@
 /obj/effect/floor_decal/corner_wide/grey/diagonal,
 /turf/simulated/floor/tiled/white,
 /area/horizon/medical/reception)
-"mmG" = (
-/obj/structure/machinery/power/outlet{
-	pixel_y = 3
-	},
-/obj/item/flame/candle{
-	pixel_x = 7;
-	pixel_y = 11
-	},
-/obj/item/flame/candle{
-	pixel_x = 3;
-	pixel_y = 11
-	},
-/obj/structure/table/wood/gamblingtable,
-/obj/item/flora/pottedplant_small/unusual{
-	pixel_x = 6;
-	pixel_y = -13
-	},
-/turf/simulated/floor/lino/diamond,
-/area/template_noop)
 "mmI" = (
 /obj/structure/grille,
 /obj/structure/cable/green{
@@ -125284,12 +125249,6 @@
 /obj/effect/map_effect/marker/access/req_all/external_airlocks,
 /turf/unsimulated/floor,
 /area/centcom/evac)
-"pYC" = (
-/obj/structure/bed/stool/chair/wood{
-	dir = 4
-	},
-/turf/simulated/floor/lino/diamond,
-/area/template_noop)
 "pYD" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/effect/floor_decal/industrial/outline_door/red,
@@ -134610,12 +134569,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_3/starboard/docks)
-"rgo" = (
-/obj/structure/bed/stool/chair/wood{
-	dir = 8
-	},
-/turf/simulated/floor/lino/diamond,
-/area/template_noop)
 "rgq" = (
 /obj/effect/floor_decal/corner/brown/full{
 	dir = 4
@@ -283260,9 +283213,9 @@ eSV
 eSV
 eSV
 eSV
-pYC
-pYC
-pYC
+eSV
+eSV
+eSV
 eSV
 eSV
 eSV
@@ -283517,9 +283470,9 @@ eSV
 eSV
 eSV
 eSV
-gfy
-mmG
-eXU
+eSV
+eSV
+eSV
 eSV
 eSV
 eSV
@@ -283774,9 +283727,9 @@ eSV
 eSV
 eSV
 eSV
-rgo
-rgo
-rgo
+eSV
+eSV
+eSV
 eSV
 eSV
 eSV
