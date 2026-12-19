@@ -96,6 +96,11 @@
 	. = ..()
 
 
+/mob/living/carbon/human/handle_spaceslipping()
+	if(isoffworlder(src))
+		return FALSE
+	return ..()
+
 /mob/living/carbon/human/slip_chance(var/prob_slip = 5)
 	if(!..())
 		return 0
