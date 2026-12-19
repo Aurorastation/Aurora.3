@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Box, ProgressBar, Stack } from 'tgui-core/components';
+import { useEffect, useState } from 'react';
+import { Icon } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -66,12 +66,99 @@ const FishingGauge = ({ data }: { data: FishingData }) => {
   );
 };
 
+const FishingStatus = ({ data }: { data: FishingData }) => {
+  const { progress, quality, seconds } = data;
+  const rating = quality > 1 ? 'Clean' : quality < 1 ? 'Poor' : 'Fair';
+
+  return (
+    <div className="Fishing__water" data-rating={rating}>
+      <div className="Fishing__surface">
+        <div className="Fishing__time" data-urgent={seconds <= 5}>
+          <Icon name="hourglass-half" />
+          {seconds}s
+        </div>
+        <div className="Fishing__mascot" aria-hidden="true">
+          <div className="Fishing__fish">
+            <Sprite state="fish" />
+          </div>
+          {rating === 'Clean' && <Icon name="heart" />}
+        </div>
+      </div>
+      <div className="Fishing__rating">
+        <Icon name="star" />
+        {rating} catch
+        <Icon name="star" />
+      </div>
+      <div className="Fishing__progress">
+        <div
+          className="Fishing__meter"
+          role="progressbar"
+          aria-label="Catch progress"
+          aria-valuenow={progress}
+        >
+          <div style={{ width: `${progress}%` }} />
+        </div>
+        <span>{progress}%</span>
+      </div>
+    </div>
+  );
+};
+
+const ReelGuide = ({
+  data,
+  direction,
+}: {
+  data: FishingData;
+  direction: number;
+}) => {
+  const { auto_reel, bidirectional } = data;
+  return (
+    <div className="Fishing__guide">
+      <div className="Fishing__mode">
+        {!auto_reel && <Icon name="mouse" />}
+        {auto_reel ? 'Auto reel' : 'Manual reel'}
+      </div>
+      {auto_reel ? (
+        <>
+          <Icon name="anchor" />
+          <div>The reel follows the fish for you.</div>
+          <div>Prized fish need manual reeling.</div>
+        </>
+      ) : (
+        <>
+          <div>
+            Keep the fish inside the <strong>green bar</strong>!
+          </div>
+          <div className="Fishing__controls">
+            <kbd data-held={direction === 1}>Hold left</kbd>
+            <span>
+              <Icon name="arrow-up" /> Lift
+            </span>
+            {bidirectional && (
+              <>
+                <kbd data-held={direction === -1}>Hold right</kbd>
+                <span>
+                  <Icon name="arrow-down" /> Lower
+                </span>
+              </>
+            )}
+            <kbd>Release</kbd>
+            <span>
+              <Icon name={bidirectional ? 'minus' : 'arrow-down'} />
+              {bidirectional ? ' Hover' : ' Sink'}
+            </span>
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
 export const Fishing = () => {
   const { act, data } = useBackend<FishingData>();
-  const { auto_reel, bidirectional, progress, quality, seconds } = data;
-  const clean = quality > 1;
-  const poor = quality < 1;
-  const color = clean ? '#ffe14a' : poor ? '#f27566' : '#7cd783';
+  const { auto_reel, bidirectional } = data;
+
+  const [held, setHeld] = useState(0);
 
   useEffect(() => {
     act('ready');
@@ -82,6 +169,7 @@ export const Fishing = () => {
     const reel = (next: number) => {
       if (next !== direction) {
         direction = next;
+        setHeld(next);
         act('reel', { direction });
       }
     };
@@ -107,38 +195,13 @@ export const Fishing = () => {
   }, [act, auto_reel, bidirectional]);
 
   return (
-    <Window width={255} height={335} title="Fishing">
-      <Window.Content>
-        <Stack align="center" fill>
-          <Stack.Item>
-            <FishingGauge data={data} />
-          </Stack.Item>
-          <Stack.Item grow ml={1}>
-            <Box color="label">{auto_reel ? 'Auto reel' : 'Manual reel'}</Box>
-            <Box fontSize="2em" bold color={seconds <= 5 ? 'bad' : 'white'}>
-              {seconds}s
-            </Box>
-            <Box mt={1} mb={0.5} color={color} bold>
-              {clean ? 'Clean' : poor ? 'Poor' : 'Fair'} catch
-            </Box>
-            <ProgressBar color={color} value={progress / 100}>
-              {progress}%
-            </ProgressBar>
-            <Box mt={1.5} lineHeight={1.4}>
-              {auto_reel
-                ? 'The reel is tracking the fish automatically.'
-                : 'Keep the fish inside the green bar.'}
-            </Box>
-            {!auto_reel && (
-              <Box mt={1} lineHeight={1.4}>
-                Hold left click to lift.{' '}
-                {bidirectional
-                  ? 'Hold right click to lower. Release to hover.'
-                  : 'Release to sink.'}
-              </Box>
-            )}
-          </Stack.Item>
-        </Stack>
+    <Window width={255} height={335} title="Fishing" theme="fishing">
+      <Window.Content fitted className="Fishing">
+        <FishingGauge data={data} />
+        <div className="Fishing__panel">
+          <FishingStatus data={data} />
+          <ReelGuide data={data} direction={held} />
+        </div>
       </Window.Content>
     </Window>
   );

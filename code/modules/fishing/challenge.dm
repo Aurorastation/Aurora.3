@@ -278,7 +278,10 @@
 		qdel(src)
 
 /datum/fishing_challenge/ui_assets(mob/user)
-	return list(get_asset_datum(/datum/asset/spritesheet/fishing_hud))
+	return list(
+		get_asset_datum(/datum/asset/spritesheet/fishing_hud),
+		get_asset_datum(/datum/asset/simple/namespaced/pixellari),
+	)
 
 /datum/fishing_challenge/ui_static_data(mob/user)
 	return list(
@@ -307,6 +310,10 @@
 		var/direction = params["direction"]
 		if(direction == 0 || direction == 1 || (direction == -1 && fight.bidirectional))
 			fight.input_direction = direction
+
+/datum/asset/simple/namespaced/pixellari
+	assets = list("Pixellari.ttf" = 'interface/fonts/Pixellari.ttf')
+	parents = list("pixellari.css" = 'interface/fonts/pixellari.css')
 
 /datum/asset/spritesheet/fishing_hud
 	name = "fishing_hud"
