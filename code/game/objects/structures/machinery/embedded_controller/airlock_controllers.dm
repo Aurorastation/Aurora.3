@@ -46,6 +46,27 @@
 		return FALSE
 	return ..()
 
+/// The program that actually runs the pressure cycle. Docking ports wrap it in a docking program, so they override this.
+/obj/structure/machinery/embedded_controller/radio/airlock/proc/get_airlock_program()
+	return program
+
+/// Adds the cycle mode and activity readout, shared by every airlock based controller panel, to the given ui data.
+/obj/structure/machinery/embedded_controller/radio/airlock/proc/add_cycle_ui_data(list/data)
+	var/datum/computer/file/embedded_program/airlock/cycle_program = get_airlock_program()
+	data["fast_cycle"] = cycle_program.memory["fast_cycle"]
+	data["activity"] = cycle_program.memory["activity"]
+	data["fault"] = !!cycle_program.memory["fault"]
+
+/obj/structure/machinery/embedded_controller/radio/airlock/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+
+	if(action == "set_fast_cycle")
+		var/datum/computer/file/embedded_program/airlock/cycle_program = get_airlock_program()
+		cycle_program.memory["fast_cycle"] = !!text2num(params["fast"])
+		return TRUE
+
 //Advanced airlock controller for when you want a more versatile airlock controller - useful for turning simple access control rooms into airlocks
 /obj/structure/machinery/embedded_controller/radio/airlock/advanced_airlock_controller
 	name = "Advanced Airlock Controller"
@@ -76,9 +97,7 @@
 	data["processing"] = program.memory["processing"]
 	data["purge"] = program.memory["purge"]
 	data["secure"] = program.memory["secure"]
-	data["fast_cycle"] = program.memory["fast_cycle"]
-	data["activity"] = program.memory["activity"]
-	data["fault"] = !!program.memory["fault"]
+	add_cycle_ui_data(data)
 
 	return data
 
@@ -116,9 +135,7 @@
 	data["interior_door_power"] = program.memory["interior_status"]["power"]
 	data["pump_status"] = program.memory["pump_status"]
 	data["processing"] = program.memory["processing"]
-	data["fast_cycle"] = program.memory["fast_cycle"]
-	data["activity"] = program.memory["activity"]
-	data["fault"] = !!program.memory["fault"]
+	add_cycle_ui_data(data)
 
 	return data
 

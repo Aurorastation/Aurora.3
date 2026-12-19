@@ -7,13 +7,18 @@ import {
 } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import {
+  AirlockActivityItem,
+  type AirlockCycleData,
+  AirlockCycleModeButtons,
+} from './common/AirlockCycleControls';
 
 export type StatusData = {
   state: string;
   lock: string;
 };
 
-export type DockingAirlockConsoleData = {
+export type DockingAirlockConsoleData = AirlockCycleData & {
   chamber_pressure: number;
   exterior_status: StatusData;
   interior_status: StatusData;
@@ -61,6 +66,7 @@ export const DockingAirlockConsole = (props) => {
                   <Box>Error</Box>
                 )}
               </LabeledList.Item>
+              <AirlockActivityItem />
               <LabeledList.Item label="Chamber Pressure">
                 <ProgressBar
                   ranges={{
@@ -119,6 +125,7 @@ export const DockingAirlockConsole = (props) => {
               onClick={() => act('command', { command: 'force_int' })}
             />
           </Box>
+          <AirlockCycleModeButtons />
           <Box>
             <Button
               content="Abort"

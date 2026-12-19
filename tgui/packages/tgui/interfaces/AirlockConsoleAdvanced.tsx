@@ -1,7 +1,6 @@
 import {
   Box,
   Button,
-  Icon,
   LabeledList,
   ProgressBar,
   Section,
@@ -9,8 +8,13 @@ import {
 import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import {
+  AirlockActivityItem,
+  type AirlockCycleData,
+  AirlockCycleModeButtons,
+} from './common/AirlockCycleControls';
 
-export type AdvancedAirlockConsoleData = {
+export type AdvancedAirlockConsoleData = AirlockCycleData & {
   chamber_pressure: number;
   controller_powered: BooleanLike;
   cycle_status: string;
@@ -28,9 +32,6 @@ export type AdvancedAirlockConsoleData = {
   processing: boolean;
   purge: boolean;
   secure: boolean;
-  fast_cycle: BooleanLike;
-  activity?: string;
-  fault: BooleanLike;
 };
 
 const doorStatus = (state: string, lock: string, power?: BooleanLike) => {
@@ -81,15 +82,7 @@ export const AirlockConsoleAdvanced = (props) => {
               >
                 {data.cycle_status}
               </LabeledList.Item>
-              <LabeledList.Item
-                label="Activity"
-                color={
-                  data.fault ? 'red' : data.processing ? 'yellow' : 'label'
-                }
-              >
-                {!!data.processing && <Icon name="spinner" spin mr={1} />}
-                {data.activity}
-              </LabeledList.Item>
+              <AirlockActivityItem />
               <LabeledList.Item label="Pump">
                 {pumpStatus(data.pump_status)}
               </LabeledList.Item>
@@ -199,22 +192,7 @@ export const AirlockConsoleAdvanced = (props) => {
               onClick={() => act('command', { command: 'force_int' })}
             />
           </Box>
-          <Box>
-            <Button
-              content="Fast"
-              icon="gauge-high"
-              tooltip="Prioritizes airlock speed at the expense of some lost air."
-              selected={!!data.fast_cycle}
-              onClick={() => act('command', { command: 'fast_cycle' })}
-            />
-            <Button
-              content="Total"
-              icon="wind"
-              tooltip="Prioritizes total depressurization and air exchange at the expense of speed."
-              selected={!data.fast_cycle}
-              onClick={() => act('command', { command: 'total_cycle' })}
-            />
-          </Box>
+          <AirlockCycleModeButtons />
           <Box>
             <Button
               content="Purge"

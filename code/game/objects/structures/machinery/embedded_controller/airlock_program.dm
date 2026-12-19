@@ -13,6 +13,8 @@
 /// Depressurizing is exponential decay (the vent removes a fixed fraction per tick), so chasing the last kPa takes
 /// disproportionately long. In fast mode, when cycling to the exterior, finish within this many kPa of the target, the remainder bleeds off when the door opens.
 #define FAST_DEPRESSURIZE_TOLERANCE	5
+/// An exterior sensor reading at or below this many kPa counts as vacuum, i.e. nothing outside that could contaminate the interior.
+#define EXTERIOR_VACUUM_THRESHOLD	1
 
 
 /datum/computer/file/embedded_program/airlock
@@ -77,6 +79,7 @@
 
 	else if(receive_tag==tag_exterior_sensor)
 		memory["external_sensor_pressure"] = text2num(signal.data["pressure"])
+		memory["external_sensor_seen"] = TRUE
 
 	else if(receive_tag==tag_interior_sensor)
 		memory["internal_sensor_pressure"] = text2num(signal.data["pressure"])
@@ -166,12 +169,6 @@
 				close_doors()
 				state = STATE_PREPARE
 				target_state = TARGET_NONE
-
-		if("fast_cycle")
-			memory["fast_cycle"] = TRUE
-
-		if("total_cycle")
-			memory["fast_cycle"] = FALSE
 
 		if("secure")
 			memory["secure"] = !memory["secure"]
@@ -300,12 +297,17 @@
 	return 1
 
 /// How close to the target the chamber must get before depressurizing counts as finished.
-/// Fast mode only relaxes this when cycling to the exterior: wasting a little of our own air is fine, but when cycling to the
-/// interior the chamber holds outside air, so any residue left behind would be mixed into the safe side.
+/// Fast mode only relaxes this when cycling to the exterior, where wasting a little of our own air is fine, or when the
+/// exterior is a known vacuum. Otherwise the chamber holds outside air when cycling to the interior, so any residue left
+/// behind would be mixed into the safe side.
 /datum/computer/file/embedded_program/airlock/proc/get_depressurize_tolerance()
-	if(memory["fast_cycle"] && target_state == TARGET_OUTOPEN)
+	if(memory["fast_cycle"] && (target_state == TARGET_OUTOPEN || is_exterior_vacuum()))
 		return FAST_DEPRESSURIZE_TOLERANCE
 	return SENSOR_TOLERANCE
+
+/// Whether an exterior sensor is installed, has reported in, and reads vacuum. Without a working sensor this is false.
+/datum/computer/file/embedded_program/airlock/proc/is_exterior_vacuum()
+	return tag_exterior_sensor && memory["external_sensor_seen"] && memory["external_sensor_pressure"] <= EXTERIOR_VACUUM_THRESHOLD
 
 /// Lists the doors that are stopping the airlock from being considered sealed, e.g. "exterior door open".
 /datum/computer/file/embedded_program/airlock/proc/get_door_problems()
@@ -534,3 +536,4 @@ send an additional command to open the door again.
 
 #undef SENSOR_TOLERANCE
 #undef FAST_DEPRESSURIZE_TOLERANCE
+#undef EXTERIOR_VACUUM_THRESHOLD
