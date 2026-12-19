@@ -78,7 +78,7 @@
 
 /// We always select two areas, but we may only use one of these if we don't want a double spawn.
 /datum/event/infestation/proc/choose_areas()
-	for(var/i = 1, i < 3, i++)
+	for(var/i  in 1 to 2)
 		var/area/chosen_area = random_station_area(TRUE)
 		location_names.Add(get_area_display_name(chosen_area))
 		chosen_areas.Add(chosen_area)
