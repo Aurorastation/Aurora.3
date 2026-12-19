@@ -34,7 +34,7 @@
 	return E
 
 /obj/structure/machinery/power/emitter/gyrotron/update_icon()
-	if(active && available_wired_power())
+	if(active && POWER_AVAIL(src))
 		icon_state = "emitter-on"
 	else
 		icon_state = "emitter-off"

@@ -193,14 +193,29 @@
 	light.attack_hand(user)
 	light.process()
 	TEST_ASSERT(light.on && !light.powernet, "The wired light failed without a cable knot.")
-	TEST_ASSERT_EQUAL(second.charge, old_charge - light.active_power_usage * CELLRATE, "Wired load charged incorrectly.")
+	leads.process(1)
+	TEST_ASSERT_EQUAL(second.charge, old_charge - light.active_power_usage * CELLRATE, "The wired light must pay for just one draw.")
 	var/datum/powernet/network = new
 	network.add_machine(light)
 	network.avail = light.active_power_usage
 	light.process()
 	TEST_ASSERT(!network.load && !network.newavail, "The jumper connection drew from or backfed the powernet.")
+	// A machine using the standard wire macros must see only its own supply, even on a loaded net.
+	network.load = 100
+	old_charge = second.charge
+	TEST_ASSERT_EQUAL(POWER_AVAIL(light), old_charge / CELLRATE, "Wired availability ignored the attached cell.")
+	TEST_ASSERT_EQUAL(POWER_LOAD(light), 0, "The grid load leaked into the portable supply.")
+	TEST_ASSERT_EQUAL(POWER_SURPLUS(light), old_charge / CELLRATE, "Grid load reduced the portable surplus.")
+	var/draw = POWER_DRAW(light, 1000)
+	TEST_ASSERT_EQUAL(draw, 1000, "The wired preview used grid availability.")
+	TEST_ASSERT_EQUAL(second.charge, old_charge, "Checking the power draw drained the cell.")
+	DRAW_POWER(light, draw)
+	TEST_ASSERT_EQUAL(second.charge, old_charge - draw * CELLRATE, "The standard draw did not bill the cell once.")
+	TEST_ASSERT_EQUAL(network.load, 100, "The standard draw also billed the grid.")
 	user.swap_hand()
 	leads.attack_self(user)
+	TEST_ASSERT_EQUAL(POWER_DRAW(light, 1000), network.avail - network.load, "The standard draw did not return to grid surplus.")
+	network.load = 0
 	light.process()
 	TEST_ASSERT(light.on && network.load == light.active_power_usage, "The light did not resume using its wire.")
 	leads.resolve_attackby(light, user)
@@ -224,9 +239,49 @@
 	leads.resolve_attackby(emitter, user)
 	TEST_ASSERT_EQUAL(leads.cell_holder, leads, "The cables did not select the clipped cell over the worn pack.")
 	TEST_ASSERT_EQUAL(emitter.jumper_cables, leads, "The emitter did not receive a connection.")
-	TEST_ASSERT_EQUAL(emitter.available_wired_power(), loose.charge / CELLRATE, "The clipped cell did not supply the emitter.")
+	TEST_ASSERT_EQUAL(POWER_AVAIL(emitter), loose.charge / CELLRATE, "The clipped cell did not supply the emitter.")
 	qdel(emitter)
 	TEST_ASSERT_NULL(leads.connected, "Deleting a machine left the leads attached.")
+
+	var/obj/structure/machinery/power/terminal/terminal = new(get_step(location, WEST))
+	TEST_ASSERT(!terminal.accepts_jumper_cables(), "A power terminal accepted a portable supply.")
+	qdel(terminal)
+
+	// Shield equipment draws from a cable under its tile rather than a registered powernet.
+	var/obj/structure/machinery/shield_capacitor/capacitor = new(get_step(location, WEST))
+	capacitor.anchored = TRUE
+	capacitor.change_power_consumption(0, POWER_USE_ACTIVE)
+	leads.resolve_attackby(capacitor, user)
+	TEST_ASSERT_EQUAL(leads.connected, capacitor, "A zero charge setting prevented attaching the cables.")
+	capacitor.change_power_consumption(1000, POWER_USE_ACTIVE)
+	old_charge = loose.charge
+	capacitor.process()
+	leads.process(1)
+	TEST_ASSERT_EQUAL(capacitor.stored_charge, 1000, "The shield capacitor did not receive its configured charge.")
+	TEST_ASSERT_EQUAL(loose.charge, old_charge - 1000 * CELLRATE, "The shield capacitor was billed incorrectly.")
+	qdel(capacitor)
+
+	var/obj/structure/machinery/shieldwallgen/wall = new(get_step(location, WEST))
+	wall.anchored = TRUE
+	leads.resolve_attackby(wall, user)
+	TEST_ASSERT(wall.power() && wall.storedpower == wall.active_power_usage, "The shield generator could not use portable power.")
+	leads.attack_self(user)
+	TEST_ASSERT(!wall.power(), "A disconnected shield generator still detected a wire.")
+	qdel(wall)
+
+	// The beacon has no area demand and does not need a cable knot for a portable draw.
+	var/obj/structure/machinery/power/tesla_beacon/beacon = new(get_step(location, WEST))
+	leads.resolve_attackby(beacon, user)
+	TEST_ASSERT(beacon.jumper_cables == leads && HAS_POWER_CONNECTION(beacon) && !beacon.powernet, "A wired consumer needed a physical network.")
+	old_charge = loose.charge
+	beacon.active = TRUE
+	beacon.process()
+	TEST_ASSERT_EQUAL(loose.charge, old_charge - 1500 * CELLRATE, "The beacon did not bill the requested wattage.")
+	loose.charge = 1
+	TEST_ASSERT_EQUAL(POWER_DRAW(beacon, 1500), loose.charge / CELLRATE, "The preview exceeded the remaining cell charge.")
+	DRAW_POWER(beacon, 1500)
+	TEST_ASSERT(!loose.charge && !leads.connected && !HAS_POWER_CONNECTION(beacon), "The depleted beacon retained its connection.")
+	qdel(beacon)
 	leads.attack_self(user)
 	TEST_ASSERT(user.is_holding(loose), "The clipped cell was not recovered.")
 	qdel(loose)

@@ -72,13 +72,31 @@
 	else
 		return "[amount] [units]"
 
-/// Generators, storage and distribution hardware must not relay a portable supply to the grid.
+/// Wired consumers accept portable power by default. Exclude grid infrastructure and passive nodes.
 /obj/structure/machinery/power/accepts_jumper_cables()
-	return uses_wired_power
-
-/// Check the input at this device without adding charge to its powernet.
-/obj/structure/machinery/power/proc/available_wired_power()
-	return jumper_cables ? jumper_cables.available_power() : POWER_AVAIL(src)
+	var/static/list/grid_hardware = typecacheof(list(
+		/obj/structure/machinery/power/apc,
+		/obj/structure/machinery/power/breakerbox,
+		/obj/structure/machinery/power/circuit_io,
+		/obj/structure/machinery/power/fractal_reactor,
+		/obj/structure/machinery/power/fusion_core,
+		/obj/structure/machinery/power/generator,
+		/obj/structure/machinery/power/grounding_rod,
+		/obj/structure/machinery/power/outlet,
+		/obj/structure/machinery/power/portgen,
+		/obj/structure/machinery/power/rad_collector,
+		/obj/structure/machinery/power/rtg,
+		/obj/structure/machinery/power/sensor,
+		/obj/structure/machinery/power/smes,
+		/obj/structure/machinery/power/solar,
+		/obj/structure/machinery/power/solar_control,
+		/obj/structure/machinery/power/supermatter,
+		/obj/structure/machinery/power/terminal,
+		/obj/structure/machinery/power/tesla_coil,
+		/obj/structure/machinery/power/tracker,
+		/obj/structure/machinery/power/turbine
+	))
+	return !is_type_in_typecache(src, grid_hardware)
 
 /// Machines without a terminal will just return, no harm no fowl.
 /obj/structure/machinery/power/proc/disconnect_terminal()

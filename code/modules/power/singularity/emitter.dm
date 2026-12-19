@@ -3,7 +3,6 @@
 #define EMITTER_WELDED 2
 
 /obj/structure/machinery/power/emitter
-	uses_wired_power = TRUE
 	name = "emitter"
 	desc = "It is a heavy duty industrial laser."
 	desc_extended = "A standard heavy duty laser emitter. As the name implies it fires very high energy laser beams in the targeted direction. There is a big warning label printed on the top panel:\"WARNING: RISK OF DEATH. \
@@ -93,7 +92,7 @@
 
 /obj/structure/machinery/power/emitter/update_icon()
 	ClearOverlays()
-	if(active && available_wired_power())
+	if(active && POWER_AVAIL(src))
 		AddOverlays(emissive_appearance(icon, "[icon_state]_lights"))
 		AddOverlays("[icon_state]_lights")
 	if(anchored)
@@ -124,7 +123,7 @@
 
 /obj/structure/machinery/power/emitter/proc/activate(mob/user)
 	if(state == EMITTER_WELDED)
-		if(!powernet && !jumper_cables)
+		if(!HAS_POWER_CONNECTION(src))
 			if(user)
 				to_chat(user, SPAN_WARNING("\The [src] isn't connected to a powered wire."))
 			return TRUE
@@ -166,7 +165,7 @@
 /obj/structure/machinery/power/emitter/process(seconds_per_tick)
 	if(stat & (BROKEN))
 		return
-	if(state != EMITTER_WELDED || (!powernet && !jumper_cables && active_power_usage))
+	if(state != EMITTER_WELDED || (!HAS_POWER_CONNECTION(src) && active_power_usage))
 		active = FALSE
 		update_icon()
 		return

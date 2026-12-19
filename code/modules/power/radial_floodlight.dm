@@ -1,5 +1,4 @@
 /obj/structure/machinery/power/radial_floodlight
-	uses_wired_power = TRUE
 	name = "radial floodlight"
 	desc = "A floodlight that illuminates a wide area around it. Wrench it down over a cable knot or secure it and attach jumper cables."
 	icon = 'icons/obj/machinery/floodlight.dmi'
@@ -57,10 +56,10 @@
 	if(!anchored)
 		to_chat(user, SPAN_WARNING("\The [src] isn't anchored."))
 		return
-	if(!powernet && !jumper_cables)
+	if(!HAS_POWER_CONNECTION(src))
 		to_chat(user, SPAN_WARNING("\The [src] isn't connected to a power network."))
 		return
-	if(available_wired_power() < active_power_usage)
+	if(POWER_AVAIL(src) < active_power_usage)
 		to_chat(user, SPAN_WARNING("\The [src] doesn't have enough power."))
 		return
 	toggle_active()

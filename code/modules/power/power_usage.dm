@@ -65,7 +65,7 @@ This is /obj/machinery level code to properly manage power usage from the area.
 
 /// Area-powered equipment includes switched-off machines and devices with only one-off loads.
 /obj/structure/machinery/proc/accepts_jumper_cables()
-	return uses_wired_power || use_power || initial(use_power) || idle_power_usage || active_power_usage
+	return use_power || initial(use_power) || idle_power_usage || active_power_usage || initial(active_power_usage)
 
 /// Transfer the continuous load between the APC and the cables, then refresh the machine's normal power state.
 /obj/structure/machinery/proc/set_jumper_cables(obj/item/jumper_cables/cables)

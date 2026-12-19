@@ -38,16 +38,14 @@
 }
 /// Adds an amount to the available power in the powernet (powernet.newavail)
 #define ADD_TO_POWERNET(machine, amt) ((machine.powernet) ? (machine.powernet.newavail += amt) : 0)
-/// Returns the available power to the machine via the powernet (powernet.avail)
-#define POWER_AVAIL(machine) (machine.powernet?.avail || 0)
-/// Returns the load of the powernet attached to the machine (powernet.load)
-#define POWER_LOAD(machine) (machine.powernet?.load || 0)
-/// Returns the surplus power available to the machine via the powernet (avail - load)
-#define POWER_SURPLUS(machine) ((machine.powernet) ? (POWERNET_SURPLUS(machine.powernet)) : 0)
-/// Clamps the passed-in amount between 0 and the powernet's available load capacity.
-#define POWER_DRAW(machine, amt) (POWERNET_POWER_DRAW(machine.powernet, amt))
-/// Draws power from the machine's powernet, if it exists.
-#define DRAW_POWER(machine, amt) (DRAW_FROM_POWERNET(machine.powernet, amt))
+/// Machine input can come from a wire or an isolated portable supply. Grid output always uses the physical network.
+#define HAS_POWER_CONNECTION(machine) (machine.powernet || machine.jumper_cables)
+#define POWER_AVAIL(machine) (machine.jumper_cables ? machine.jumper_cables.available_power() : (machine.powernet?.avail || 0))
+#define POWER_LOAD(machine) (machine.jumper_cables ? 0 : (machine.powernet?.load || 0))
+#define POWER_SURPLUS(machine) (POWER_AVAIL(machine) - POWER_LOAD(machine))
+/// Preview the draw without consuming power. The caller bills the load with DRAW_POWER.
+#define POWER_DRAW(machine, amt) (machine.jumper_cables ? clamp(amt, 0, machine.jumper_cables.available_power()) : POWERNET_POWER_DRAW(machine.powernet, amt))
+#define DRAW_POWER(machine, amt) (machine.jumper_cables ? machine.jumper_cables.supply_power(amt) : DRAW_FROM_POWERNET(machine.powernet, amt))
 /// Clamps the passed-in amount between 0 and the terminal's powernet's available load capacity.
 #define TERMINAL_POWER_DRAW(amt) (src.terminal ? POWER_DRAW(src.terminal, amt) : 0)
 /// Draws power from src's terminal, if it exists.

@@ -149,7 +149,8 @@
 
 /obj/item/jumper_cables/process(seconds_per_tick)
 	check_connection()
-	if(connected && !connected.uses_wired_power)
+	// Powernet machines bill their own draws, even when they track an active/idle state.
+	if(connected && !istype(connected, /obj/structure/machinery/power))
 		supply_power(connected.get_power_usage(include_external = TRUE) * seconds_per_tick)
 
 /// Return how many watts the connected cells can still deliver this tick.

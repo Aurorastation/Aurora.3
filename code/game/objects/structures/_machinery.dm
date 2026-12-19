@@ -120,8 +120,6 @@ Class Procs:
 	var/power_init_complete = FALSE
 	/// Portable supply connected to this machine alone.
 	var/obj/item/jumper_cables/jumper_cables
-	/// Direct consumers bill each draw themselves instead of drawing idle/active power through the APC.
-	var/uses_wired_power = FALSE
 	/// What power channel does this fall under in APCs? Possible channels include: AREA_USAGE_EQUIP, AREA_USAGE_ENVIRON or AREA_USAGE_LIGHT
 	var/power_channel = AREA_USAGE_EQUIP
 	/**

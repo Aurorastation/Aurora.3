@@ -1,5 +1,4 @@
 /obj/structure/machinery/shield_capacitor
-	uses_wired_power = TRUE
 	name = "shield capacitor"
 	desc = "Machine that charges a shield generator."
 	icon = 'icons/obj/machinery/shielding.dmi'
@@ -21,7 +20,7 @@
 	var/max_charge_rate = 9 MEGA WATTS	//9 MW
 	var/locked = FALSE
 
-	var/charge_rate = 100 KILO WATTS		//100 kW
+	active_power_usage = 100 KILO WATTS
 	var/obj/structure/machinery/shield_gen/owned_gen
 
 	component_types = list(
@@ -129,7 +128,7 @@
 	data["locked"] = locked
 	data["active"] = active
 	data["time_since_fail"] = time_since_fail
-	data["charge_rate"] = charge_rate / 1000 //UI expects kW
+	data["charge_rate"] = active_power_usage / 1000 //UI expects kW
 	data["stored_charge"] = round(stored_charge / 1e6, 0.1) //UI expects MJ
 	data["max_charge"] = max_charge / 1e6 //UI expects MJ
 	data["max_charge_rate"] = max_charge_rate / 1000 //UI expects kW
@@ -148,29 +147,21 @@
 			. = TRUE
 		if("charge_rate")
 			// UI sends kW; convert to W and clamp.
-			charge_rate = between(0 KILO WATTS, round(params["charge_rate"]) * 1000, max_charge_rate)
+			change_power_consumption(between(0 KILO WATTS, round(params["charge_rate"]) * 1000, max_charge_rate), POWER_USE_ACTIVE)
 			. = TRUE
 
 /obj/structure/machinery/shield_capacitor/process()
 	if (!anchored)
 		active = FALSE
 
-	//see if we can connect to a power net.
-	var/datum/powernet/PN
 	var/turf/T = loc
-
-	if (!istype(T))
+	if(!istype(T))
 		active = FALSE
 		return
 
 	var/obj/structure/cable/C = T.get_cable_node()
-
-	if (C)
-		PN = C.powernet
-
-	if(PN || jumper_cables)
-		var/power_draw = between(0, max_charge - stored_charge, charge_rate)
-		stored_charge += draw_wired_power(power_draw, PN)
+	var/power_draw = between(0, max_charge - stored_charge, active_power_usage)
+	stored_charge += draw_wired_power(power_draw, C?.powernet)
 
 	time_since_fail++
 	if(stored_charge < last_stored_charge)

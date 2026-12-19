@@ -21,10 +21,9 @@
 	//There have to be at least two posts, so these are effectively doubled
 
 	///How much power is drawn from powernet. Increase this to allow the generator to sustain longer shields, at the cost of more power draw.
-	var/power_draw = 200 KILO WATTS
+	active_power_usage = 200 KILO WATTS
 	var/max_stored_power = 1000 KILO WATTS
 	/// Draws directly from power net. Does not use APC power.
-	uses_wired_power = TRUE
 	use_power = POWER_USE_OFF
 
 /obj/structure/machinery/shieldwallgen/mechanics_hints(mob/user, distance, is_adjacent)
@@ -82,15 +81,12 @@
 		return FALSE
 
 	var/obj/structure/cable/C = T.get_cable_node()
-	var/datum/powernet/PN
-	if(C)
-		PN = C.powernet // find the powernet of the connected cable
-
+	var/datum/powernet/PN = C?.powernet
 	if(!PN && !jumper_cables)
 		is_powered = FALSE
 		return FALSE
 
-	var/shieldload = between(500, max_stored_power - storedpower, (power_draw*seconds_per_tick))	//what we try to draw
+	var/shieldload = between(500, max_stored_power - storedpower, (active_power_usage * seconds_per_tick))	//what we try to draw
 	storedpower += draw_wired_power(shieldload, PN)
 
 	//If we're still in the red, then there must not be enough available power to cover our load.
