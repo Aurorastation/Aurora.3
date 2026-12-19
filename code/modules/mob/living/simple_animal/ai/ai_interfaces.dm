@@ -35,10 +35,14 @@
 	if(!new_location.CanPass(src, current_location, 1, 0))
 		return FALSE
 	for(var/obj/obstacle in current_location)
-		if(obstacle.density && (obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) && !obstacle.CanPass(src, new_location, 1, 0))
+		if((obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) && !obstacle.CheckExit(src, new_location))
+			return FALSE
+		if(istype(obstacle, /obj/structure/stairs) && obstacle.loc == current_location && get_dir(current_location, new_location) == obstacle.dir)
+			return FALSE
+		if(istype(obstacle, /obj/structure/stairs_railing) && !obstacle.CheckExit(src, new_location))
 			return FALSE
 	for(var/atom/movable/obstacle as anything in new_location)
-		if(obstacle != src && obstacle.density && !obstacle.CanPass(src, get_step(obstacle, get_dir(obstacle, src)), 1, 0))
+		if(obstacle != src && (obstacle.density || istype(obstacle, /obj/structure/stairs)) && !obstacle.CanPass(src, get_step(obstacle, get_dir(obstacle, src)), 1, 0))
 			return FALSE
 	return TRUE
 

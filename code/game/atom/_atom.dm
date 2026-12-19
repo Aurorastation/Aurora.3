@@ -345,14 +345,19 @@
  * Arguments:
  * * to_dir - What direction we're trying to move in, relevant for things like directional windows that only block movement in certain directions
  * * pass_info - Datum that stores info about the thing that's trying to pass us
+ * * entered_turf - The destination tile, which may differ from loc for multi-tile objects.
  *
  * IMPORTANT NOTE: /turf/proc/LinkBlockedWithAccess assumes that overrides of CanAStarPass will always return true if density is FALSE
  * If this is NOT you, ensure you edit your can_astar_pass variable. Check __DEFINES/path.dm
  **/
-/atom/proc/CanAStarPass(to_dir, datum/can_pass_info/pass_info)
+/atom/proc/CanAStarPass(to_dir, datum/can_pass_info/pass_info, turf/entered_turf)
 	if(pass_info.pass_flags & pass_flags_self)
 		return TRUE
 	. = !density
+
+/// Plans an exit past a source-side blocker. Most borders use the same rule in both directions.
+/atom/proc/CanAStarExit(to_dir, datum/can_pass_info/pass_info, turf/source_turf)
+	return CanAStarPass(to_dir, pass_info)
 
 ///Setter for the `density` variable to append behavior related to its changing.
 /atom/proc/set_density(new_value)

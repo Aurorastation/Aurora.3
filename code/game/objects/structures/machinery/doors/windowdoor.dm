@@ -95,6 +95,12 @@
 	else
 		return 1
 
+/obj/structure/machinery/door/window/CanAStarPass(to_dir, datum/can_pass_info/pass_info, turf/entered_turf)
+	return !(to_dir & dir) || (pass_info.movement_type & PHASING) || ..()
+
+/obj/structure/machinery/door/window/CanAStarExit(to_dir, datum/can_pass_info/pass_info, turf/source_turf)
+	return to_dir != dir || (pass_info.pass_flags & PASSGLASS) || ..()
+
 /// Allows a thrower with twice the thrown mob's effective mass in lift capacity to send them through a windoor.
 /obj/structure/machinery/door/window/proc/try_mob_breakthrough(atom/movable/mover)
 	if(!isliving(mover) || !mover.throwing)

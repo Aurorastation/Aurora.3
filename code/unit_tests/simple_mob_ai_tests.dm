@@ -145,6 +145,37 @@
 		return TEST_FAIL("The AI rejected a staff-issued attack order against an opaque turf.")
 	return TEST_PASS("Polaris AI holders acquire, attack, and flee through Aurora simple mob interfaces.")
 
+/datum/unit_test/simple_mob_ai_obstacle_pathing
+	name = "SIMPLE MOBS: Pathing respects barricade edges, shutters, and decorative stairs"
+	groups = list("generic", "simple mob ai")
+
+/datum/unit_test/simple_mob_ai_obstacle_pathing/start_test()
+	var/turf/spawn_turf = locate(2, 2, 1)
+	TEST_ASSERT(spawn_turf, "Could not locate a turf for obstacle pathing checks.")
+	var/datum/can_pass_info/pass_info = new()
+	var/obj/structure/barricade/metal/barricade = new(spawn_turf)
+	barricade.set_dir(NORTH)
+	var/barricade_blocks_edge = !barricade.CanAStarPass(NORTH, pass_info, spawn_turf) && !barricade.CanAStarExit(NORTH, pass_info, spawn_turf)
+	var/barricade_allows_side = barricade.CanAStarPass(EAST, pass_info, spawn_turf) && barricade.CanAStarExit(EAST, pass_info, spawn_turf)
+	qdel(barricade)
+
+	var/obj/structure/machinery/door/firedoor/shutter = new(spawn_turf)
+	var/open_shutter_passable = shutter.CanAStarPass(NORTH, pass_info, spawn_turf)
+	shutter.set_density(TRUE)
+	var/closed_shutter_blocks = !shutter.CanAStarPass(NORTH, pass_info, spawn_turf)
+	qdel(shutter)
+
+	var/obj/structure/platform_stairs/decorative_stairs = new(spawn_turf)
+	var/decorative_stairs_passable = decorative_stairs.CanAStarPass(NORTH, pass_info, spawn_turf)
+	qdel(decorative_stairs)
+	qdel(pass_info)
+
+	TEST_ASSERT(barricade_blocks_edge, "The barricade's protected edge must block paths in both directions.")
+	TEST_ASSERT(barricade_allows_side, "An unrelated edge on a barricade tile must remain passable.")
+	TEST_ASSERT(open_shutter_passable && closed_shutter_blocks, "A fire shutter must be passable only while open for an ordinary mover.")
+	TEST_ASSERT(decorative_stairs_passable, "Decorative stairs must be passable.")
+	return TEST_PASS("Obstacle passability matches the expected movement rules.")
+
 /mob/living/simple_animal/hostile/syndicate/ranged/unit_test_reload
 	npc_firearm_type = /obj/item/gun/projectile/automatic/mini_uzi
 
