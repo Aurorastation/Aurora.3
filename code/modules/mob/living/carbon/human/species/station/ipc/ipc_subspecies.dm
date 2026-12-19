@@ -38,6 +38,9 @@
 	eyes = "eyes_s"
 	show_ssd = "completely quiescent"
 
+	warning_low_pressure = 60
+	hazard_low_pressure = 20
+
 	heat_level_1 = 500
 	heat_level_2 = 1000
 	heat_level_3 = 2000
@@ -177,6 +180,9 @@
 		/singleton/maneuver/leap/industrial,
 		/singleton/maneuver/kick
 	)
+
+	warning_low_pressure = 40
+	hazard_low_pressure = -1
 
 	heat_level_1 = 800
 	heat_level_2 = 1600
@@ -526,6 +532,9 @@
 
 	brute_mod = 0.9
 	grab_mod = 0.9
+
+	warning_low_pressure = -1
+	hazard_low_pressure = -1
 
 	cold_level_1 = -1 //RaceDefault 50 Default -1
 	cold_level_2 = -1 //RaceDefault -1 Default -1
