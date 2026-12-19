@@ -12,18 +12,19 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"aB" = (
-/obj/structure/machinery/light{
-	dir = 4;
-	status = 2
+"ax" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 8
 	},
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"aF" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 5
-	},
+"aO" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "aP" = (
@@ -174,6 +175,12 @@
 /obj/structure/machinery/power/apc/north,
 /turf/simulated/floor/wood,
 /area/space)
+"cm" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "ct" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/fuel{
 	dir = 8
@@ -184,10 +191,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"cw" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "cD" = (
@@ -223,13 +226,6 @@
 /obj/random/dirt_75,
 /turf/simulated/floor,
 /area/space)
-"cQ" = (
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "cS" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
@@ -240,6 +236,11 @@
 	pixel_x = 5
 	},
 /turf/simulated/floor/airless,
+/area/space)
+"cT" = (
+/obj/structure/machinery/door/airlock/glass,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/simulated/floor/tiled/white,
 /area/space)
 "dm" = (
 /obj/structure/closet/crate{
@@ -256,6 +257,20 @@
 /obj/structure/machinery/power/apc/north,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"dN" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "dQ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 9
@@ -264,11 +279,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"dT" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "eh" = (
@@ -297,10 +307,6 @@
 	dir = 8;
 	level = 2
 	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"ey" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "ez" = (
@@ -356,11 +362,12 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"fE" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 1
+"fA" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/visible,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
 	},
-/turf/unsimulated/floor/wood,
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "fK" = (
 /obj/structure/machinery/door/airlock/multi_tile/glass{
@@ -369,10 +376,16 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"ga" = (
-/obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
+"fT" = (
+/obj/structure/machinery/power/apc/north,
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 6
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"fU" = (
 /obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/structure/machinery/atmospherics/pipe/manifold/visible,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "gc" = (
@@ -383,6 +396,15 @@
 /obj/item/gun/projectile/shotgun/pump,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"gg" = (
+/obj/structure/machinery/door/airlock/glass{
+	dir = 4
+	},
+/obj/structure/machinery/door/blast/shutters{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/white,
+/area/space)
 "gh" = (
 /obj/structure/machinery/appliance/cooker/oven,
 /obj/structure/machinery/light{
@@ -392,14 +414,14 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/space)
-"go" = (
+"gx" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
 	dir = 8
 	},
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/gunmetal,
+/turf/simulated/floor/wood,
 /area/space)
 "gz" = (
 /obj/structure/machinery/appliance/cooker/stove,
@@ -434,21 +456,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
 /turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"gY" = (
-/obj/structure/sink{
-	dir = 4;
-	pixel_x = 12
-	},
-/obj/structure/mirror{
-	pixel_x = 28;
-	pixel_y = -3
-	},
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/white,
 /area/space)
 "gZ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -460,6 +472,15 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/atmospherics/pipe/manifold/visible/fuel,
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"hd" = (
+/obj/structure/machinery/power/apc/north,
+/obj/structure/closet/firecloset,
+/obj/effect/floor_decal/industrial/hatch/firefighting_closet,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "hm" = (
@@ -483,7 +504,19 @@
 /area/space)
 "hp" = (
 /obj/structure/machinery/vending/tool,
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"ht" = (
+/obj/effect/floor_decal/corner/blue/diagonal,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/white,
 /area/space)
 "hB" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -493,17 +526,7 @@
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "hH" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
-	dir = 5
-	},
-/obj/structure/machinery/atmospherics/pipe/manifold/visible{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"hI" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/visible,
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "hK" = (
@@ -517,6 +540,40 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/white,
+/area/space)
+"hR" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"hV" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"hW" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 5
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "id" = (
 /obj/structure/machinery/atmospherics/unary/engine,
@@ -555,6 +612,12 @@
 /obj/random/dirt_75,
 /turf/simulated/floor,
 /area/space)
+"ir" = (
+/obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "iu" = (
 /obj/random/dirt_75,
 /turf/simulated/floor/carpet/rubber,
@@ -568,26 +631,10 @@
 	},
 /turf/simulated/floor/tiled,
 /area/space)
-"iy" = (
-/obj/structure/bed/stool/chair,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "iD" = (
 /obj/structure/table/rack/folding_table,
 /obj/item/lore_radio,
 /obj/structure/table/steel,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"iJ" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 9
-	},
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "iS" = (
@@ -610,12 +657,6 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"ji" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 10
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "jr" = (
 /obj/structure/curtain/open/shower,
 /obj/structure/machinery/shower{
@@ -627,10 +668,11 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/space)
-"jw" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
+"jD" = (
+/obj/structure/machinery/light{
+	dir = 8
 	},
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "jM" = (
@@ -668,9 +710,16 @@
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "jX" = (
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden{
-	dir = 6
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "1-2";
+	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "1-4"
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -687,13 +736,6 @@
 	dir = 9
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/space)
-"kB" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 5
-	},
-/turf/simulated/floor/tiled/white,
 /area/space)
 "kH" = (
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -717,15 +759,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/space)
-"kJ" = (
-/obj/structure/machinery/light{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 5
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "kQ" = (
 /obj/structure/closet/crate/drop/grey,
 /obj/item/clothing/under/rank/medical/surgeon/zavod,
@@ -741,6 +774,22 @@
 /obj/item/material/stool/chair/wheelchair,
 /obj/effect/floor_decal/corner/blue/diagonal,
 /turf/simulated/floor/tiled/white,
+/area/space)
+"kS" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/space,
+/area/space)
+"kY" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "lb" = (
 /obj/structure/weapons_rack,
@@ -781,13 +830,6 @@
 	dir = 10
 	},
 /turf/simulated/floor/tiled/white,
-/area/space)
-"lo" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "lr" = (
 /obj/structure/machinery/light{
@@ -853,6 +895,13 @@
 	},
 /turf/simulated/floor/tiled,
 /area/space)
+"lD" = (
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/structure/cable{
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "lE" = (
 /obj/structure/table/rack,
 /obj/item/ship_ammunition/autocannon/frag,
@@ -867,13 +916,12 @@
 /obj/item/hullbeacon/red,
 /turf/template_noop,
 /area/space)
-"lW" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"mj" = (
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 1
+"lU" = (
+/obj/structure/machinery/light{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -903,14 +951,17 @@
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "mE" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/visible{
-	dir = 4
+/obj/structure/machinery/atmospherics/pipe/manifold/visible,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
 	},
 /turf/simulated/floor/wood,
 /area/space)
 "mF" = (
 /obj/structure/cable{
-	icon_state = "1-8"
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
 	},
 /turf/simulated/floor/reinforced,
 /area/space)
@@ -972,6 +1023,12 @@
 	},
 /turf/simulated/floor,
 /area/space)
+"nl" = (
+/obj/structure/cable{
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "ns" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/blood/oil,
@@ -999,37 +1056,42 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"nA" = (
-/obj/structure/machinery/atmospherics/pipe/manifold4w/visible,
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "nC" = (
 /obj/structure/reagent_dispensers/watertank,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"nZ" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 5
-	},
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"oi" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 5
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "ol" = (
 /obj/structure/machinery/computer/ship/engines,
 /turf/simulated/floor/carpet/rubber,
+/area/space)
+"oq" = (
+/obj/structure/machinery/door/airlock/multi_tile/glass{
+	dir = 2;
+	name = "Docking Bay";
+	req_access = list(212)
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"os" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/visible{
+	dir = 1
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/obj/structure/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "0-4"
+	},
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "oJ" = (
 /obj/effect/floor_decal/corner_wide/orange/full,
@@ -1055,13 +1117,6 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"oV" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "pa" = (
 /obj/structure/machinery/computer/ship/helm{
 	req_access = list(216)
@@ -1074,6 +1129,13 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"pl" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
+	},
+/turf/simulated/floor/tiled/white,
+/area/space)
 "pp" = (
 /obj/structure/table/rack,
 /obj/item/ship_ammunition/lammergeier,
@@ -1082,6 +1144,14 @@
 "ps" = (
 /obj/structure/bed/stool/chair{
 	dir = 1
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"pH" = (
+/obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -1121,6 +1191,12 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/space)
+"qr" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "qw" = (
 /obj/effect/floor_decal/corner/blue/diagonal,
 /obj/structure/machinery/optable,
@@ -1133,6 +1209,13 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"qD" = (
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "qL" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -1142,15 +1225,6 @@
 	pixel_y = -8
 	},
 /obj/item/material/twohanded/pike/flag/hegemony,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"qQ" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/visible{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "rf" = (
@@ -1174,15 +1248,12 @@
 	},
 /turf/simulated/floor/wood,
 /area/space)
-"ri" = (
-/obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
-/obj/structure/lattice/catwalk/indoor/grate,
+"rn" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 9
+	dir = 5
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "rB" = (
@@ -1269,12 +1340,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/space)
-"sK" = (
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "sN" = (
 /obj/structure/machinery/washing_machine{
 	pixel_x = -8
@@ -1326,6 +1391,17 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"ts" = (
+/obj/effect/floor_decal/corner/blue/diagonal,
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/white,
+/area/space)
+"tx" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "tD" = (
@@ -1388,6 +1464,17 @@
 /obj/random/dirt_75,
 /turf/simulated/floor,
 /area/space)
+"ur" = (
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "uu" = (
 /obj/structure/machinery/access_button{
 	pixel_x = 30;
@@ -1422,36 +1509,36 @@
 	},
 /turf/simulated/floor,
 /area/space)
+"uF" = (
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"uJ" = (
+/obj/structure/machinery/door/airlock/multi_tile/glass{
+	dir = 2;
+	name = "Docking Bay";
+	req_access = list(212)
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "uO" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible/fuel{
 	dir = 8
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
 /area/space)
-"uS" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/visible{
+"uU" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 5
+	},
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"uT" = (
-/obj/structure/machinery/portable_atmospherics/canister/air/airlock,
-/obj/effect/floor_decal/industrial/outline/emergency_closet,
-/obj/structure/machinery/atmospherics/portables_connector,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"vm" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/visible{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -1489,20 +1576,21 @@
 /obj/item/reagent_containers/food/drinks/carton/milk,
 /turf/simulated/floor/tiled/white,
 /area/space)
-"vH" = (
-/obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "vI" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel,
 /obj/structure/machinery/atmospherics/pipe/manifold/visible{
 	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"vL" = (
+/obj/structure/machinery/portable_atmospherics/canister/air/airlock,
+/obj/effect/floor_decal/industrial/outline/emergency_closet,
+/obj/structure/machinery/atmospherics/portables_connector,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "vM" = (
@@ -1538,10 +1626,18 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"wd" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
+"wb" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/visible,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
 	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"wf" = (
+/obj/structure/machinery/door/airlock/glass,
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "wm" = (
@@ -1554,25 +1650,12 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"wB" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/visible{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 4
+"ws" = (
+/obj/structure/bed/stool/chair,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
 	},
 /turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"wE" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
-/obj/effect/map_effect/window_spawner/full/shuttle{
-	spawn_firedoor = 1;
-	spawn_grille = 1;
-	color = "#E14644";
-	frame_color = "#E14644"
-	},
-/obj/structure/machinery/door/blast/shutters,
-/turf/simulated/wall/shuttle/dark/cardinal/red,
 /area/space)
 "wG" = (
 /obj/structure/table/rack/folding_table,
@@ -1598,15 +1681,19 @@
 /obj/structure/lattice,
 /turf/template_noop,
 /area/space)
-"wZ" = (
-/obj/structure/machinery/door/airlock/glass{
+"wP" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 8
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"wT" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/visible{
+	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
+	dir = 10
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -1616,17 +1703,20 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"xp" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 6
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/wood,
+/area/space)
 "xv" = (
 /obj/effect/floor_decal/corner_wide/orange{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
-/area/space)
-"xG" = (
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "xQ" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -1637,6 +1727,24 @@
 	dir = 8
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
+/area/space)
+"xU" = (
+/obj/structure/machinery/atmospherics/pipe/manifold4w/visible,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "1-2";
+	dir = 1
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"xV" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "xX" = (
 /obj/structure/bed/stool/chair/folding,
@@ -1651,13 +1759,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/space)
-"yj" = (
-/obj/structure/machinery/light{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "yx" = (
 /obj/structure/table/rack,
 /obj/item/ship_ammunition/autocannon/frag,
@@ -1667,13 +1768,6 @@
 /obj/item/ship_ammunition/autocannon/frag,
 /obj/structure/machinery/light{
 	dir = 4
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"yC" = (
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -1713,10 +1807,10 @@
 	},
 /turf/unsimulated/floor/wood,
 /area/space)
-"yZ" = (
+"yW" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 4
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -1726,22 +1820,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"zh" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden{
-	dir = 10
-	},
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"zo" = (
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "zy" = (
@@ -1762,22 +1840,10 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"zC" = (
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/machinery/atmospherics/pipe/manifold/visible,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "zF" = (
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/universal{
 	dir = 4
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"zI" = (
-/obj/structure/machinery/power/apc/north,
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -1798,12 +1864,6 @@
 /obj/structure/machinery/light{
 	dir = 4;
 	status = 2
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"Aa" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 9
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -1849,6 +1909,19 @@
 	},
 /turf/unsimulated/floor/wood,
 /area/space)
+"Ar" = (
+/obj/structure/bed/stool/chair,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"Aw" = (
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "Az" = (
 /obj/structure/window/reinforced{
 	dir = 4
@@ -1877,10 +1950,12 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"AO" = (
-/obj/structure/machinery/power/apc/north,
+"AX" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 6
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -1914,11 +1989,14 @@
 	},
 /turf/simulated/wall/shuttle/dark/cardinal/red,
 /area/space)
-"BJ" = (
+"BD" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 10
+	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/space,
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "BK" = (
 /obj/structure/machinery/power/portgen/basic/fusion,
@@ -1943,12 +2021,24 @@
 /obj/structure/closet/firecloset/full,
 /turf/simulated/floor/tiled,
 /area/space)
-"CE" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
+"Ch" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"Cr" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 1
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -1977,23 +2067,28 @@
 	},
 /turf/simulated/floor/tiled,
 /area/space)
-"De" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 5
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "Ds" = (
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/dirt_75,
 /turf/simulated/floor,
 /area/space)
-"Dz" = (
-/obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
-/obj/structure/lattice/catwalk/indoor/grate,
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
+"Dv" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 5
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"Dy" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
+	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "DG" = (
@@ -2046,11 +2141,24 @@
 /obj/random/dirt_75,
 /turf/simulated/floor/tiled,
 /area/space)
+"DM" = (
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 6
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "DN" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 5
 	},
 /turf/simulated/floor/tiled/dark/full,
+/area/space)
+"DR" = (
+/obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "DV" = (
 /obj/structure/machinery/iff_beacon/name_change,
@@ -2071,6 +2179,13 @@
 	},
 /obj/random/dirt_75,
 /turf/simulated/floor/carpet/rubber,
+/area/space)
+"Ea" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "Ee" = (
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -2104,12 +2219,9 @@
 	},
 /turf/space,
 /area/space)
-"Ew" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 1
-	},
+"Eh" = (
+/obj/structure/machinery/atmospherics/pipe/manifold4w/visible,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "ED" = (
@@ -2137,14 +2249,29 @@
 /obj/structure/bed/stool/chair/office/bridge,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"Fs" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/gunmetal,
+"Fv" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/turf/simulated/floor/tiled/white,
 /area/space)
 "FU" = (
 /obj/effect/floor_decal/corner/blue/diagonal,
 /turf/simulated/floor/tiled/white,
+/area/space)
+"FY" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"Gi" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "Gl" = (
 /obj/structure/machinery/computer/ship/navigation/terminal{
@@ -2152,15 +2279,38 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"Go" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "Gu" = (
 /turf/simulated/floor/tiled/white,
 /area/space)
-"Gv" = (
-/obj/structure/machinery/door/airlock/glass{
+"Gx" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"GM" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 9
+	},
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -2176,13 +2326,6 @@
 	dir = 8
 	},
 /turf/simulated/floor/reinforced/airless,
-/area/space)
-"GU" = (
-/obj/effect/floor_decal/corner/blue/diagonal,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/white,
 /area/space)
 "Hg" = (
 /obj/structure/sink{
@@ -2216,20 +2359,15 @@
 	},
 /turf/simulated/floor,
 /area/space)
-"HQ" = (
-/obj/structure/machinery/door/airlock/glass,
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "HT" = (
 /obj/structure/machinery/door/airlock/glass{
 	dir = 4
 	},
 /turf/unsimulated/floor/wood,
 /area/space)
-"HU" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 5
+"HV" = (
+/obj/structure/machinery/door/airlock/glass{
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -2251,6 +2389,24 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"Iz" = (
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"IY" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 1
+	},
+/obj/structure/cable{
+	icon_state = "1-2";
+	dir = 1
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "Jr" = (
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "heph_shuttle_shutters"
@@ -2266,6 +2422,13 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/space)
+"JI" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/visible{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "JJ" = (
 /obj/structure/machinery/atmospherics/unary/engine{
 	dir = 1
@@ -2280,15 +2443,6 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/visible,
 /turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"JL" = (
-/obj/structure/machinery/door/airlock/glass{
-	dir = 4
-	},
-/obj/structure/machinery/door/blast/shutters{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white,
 /area/space)
 "JM" = (
 /obj/structure/sign/flag/dominia/large/south,
@@ -2333,32 +2487,6 @@
 	dir = 1
 	},
 /obj/item/synthesized_instrument/guitar,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"Kw" = (
-/obj/structure/machinery/door/airlock/multi_tile/glass{
-	dir = 2;
-	name = "Docking Bay";
-	req_access = list(212)
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"Kx" = (
-/obj/structure/machinery/atmospherics/pipe/manifold4w/visible,
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"Kz" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/visible,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "KK" = (
@@ -2408,64 +2536,8 @@
 /obj/structure/machinery/atmospherics/pipe/manifold/visible/fuel,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"KW" = (
-/obj/structure/machinery/door/airlock/multi_tile/glass{
-	dir = 2;
-	name = "Docking Bay";
-	req_access = list(212)
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "KZ" = (
 /turf/simulated/wall/shuttle/dark/cardinal/red,
-/area/space)
-"Lh" = (
-/obj/structure/closet/crate/secure/large,
-/obj/item/spacecash/c1000,
-/obj/item/spacecash/c1000,
-/obj/item/spacecash/c1000,
-/obj/item/spacecash/c1000,
-/obj/item/spacecash/c1000,
-/obj/item/spacecash/c1000,
-/obj/item/spacecash/c1000,
-/obj/item/spacecash/c1000,
-/obj/item/spacecash/c1000,
-/obj/item/spacecash/c1000,
-/obj/item/spacecash/c1000,
-/obj/item/spacecash/c100,
-/obj/item/spacecash/c100,
-/obj/item/spacecash/c100,
-/obj/item/spacecash/c100,
-/obj/item/spacecash/c100,
-/obj/item/spacecash/c100,
-/obj/item/spacecash/c100,
-/obj/item/spacecash/c100,
-/obj/item/spacecash/c100,
-/obj/item/spacecash/c100,
-/obj/item/spacecash/c100,
-/obj/item/spacecash/c100,
-/obj/item/spacecash/c200,
-/obj/item/spacecash/c200,
-/obj/item/spacecash/c200,
-/obj/item/spacecash/c200,
-/obj/item/spacecash/c200,
-/obj/item/spacecash/c200,
-/obj/item/spacecash/c200,
-/obj/item/spacecash/c500,
-/obj/item/spacecash/c500,
-/obj/item/spacecash/c500,
-/obj/item/spacecash/c500,
-/obj/item/spacecash/c500,
-/obj/item/spacecash/c500,
-/obj/item/stack/material/gold/full,
-/obj/item/stack/material/gold/full,
-/obj/item/stack/material/gold/full,
-/obj/item/stack/material/gold/full,
-/obj/item/stack/material/gold/full,
-/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "Li" = (
 /obj/random/dirt_75,
@@ -2473,16 +2545,7 @@
 /area/space)
 "Lj" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"Ll" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
+	dir = 6
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -2521,18 +2584,6 @@
 /obj/structure/machinery/atmospherics/portables_connector/fuel,
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
 /turf/simulated/floor,
-/area/space)
-"LI" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/visible{
-	dir = 1
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
-/obj/structure/machinery/power/terminal{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "LN" = (
 /obj/structure/table/rack,
@@ -2629,6 +2680,13 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"Mf" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 5
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "Mg" = (
 /obj/structure/machinery/portable_atmospherics/canister/air/airlock,
 /obj/structure/machinery/atmospherics/portables_connector,
@@ -2636,6 +2694,20 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
+/area/space)
+"Mh" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
+	dir = 9
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 8
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "Mj" = (
 /obj/effect/floor_decal/corner/blue/diagonal,
@@ -2647,17 +2719,25 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"Mt" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "My" = (
 /obj/structure/toilet{
 	dir = 4
 	},
 /obj/structure/curtain/open/privacy,
 /turf/simulated/floor/tiled/white,
+/area/space)
+"MC" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"MF" = (
+/obj/structure/machinery/power/apc/north,
+/obj/structure/cable{
+	icon_state = "0-8"
+	},
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "MN" = (
 /obj/structure/table/rack/folding_table,
@@ -2667,6 +2747,15 @@
 	pixel_y = 3;
 	pixel_x = 3
 	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"MO" = (
+/obj/structure/machinery/door/airlock/multi_tile/glass{
+	name = "EVA Equipment";
+	req_one_access = list(113)
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "MV" = (
@@ -2691,12 +2780,11 @@
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"Nh" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 5
+"Nn" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 1
 	},
-/turf/simulated/floor/tiled/gunmetal,
+/turf/unsimulated/floor/wood,
 /area/space)
 "No" = (
 /obj/structure/machinery/telecomms/allinone/ship,
@@ -2717,15 +2805,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/white,
 /area/space)
-"Nz" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
-	dir = 9
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "NA" = (
 /obj/structure/machinery/light{
 	dir = 1;
@@ -2737,13 +2816,44 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"NQ" = (
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
+"NC" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/visible{
+	dir = 4
 	},
-/turf/simulated/floor/reinforced,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "1-2";
+	dir = 1
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"NN" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
+	dir = 5
+	},
+/obj/structure/machinery/atmospherics/pipe/manifold/visible{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	icon_state = "1-2";
+	dir = 1
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"NT" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "NW" = (
 /obj/effect/floor_decal/corner_wide/orange{
@@ -2813,6 +2923,29 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/space)
+"ON" = (
+/obj/structure/sink{
+	dir = 4;
+	pixel_x = 12
+	},
+/obj/structure/mirror{
+	pixel_x = 28;
+	pixel_y = -3
+	},
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/white,
+/area/space)
+"OT" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "OZ" = (
 /obj/effect/floor_decal/corner_wide/orange{
 	dir = 6
@@ -2846,33 +2979,55 @@
 	},
 /turf/simulated/floor,
 /area/space)
+"Pg" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	icon_state = "1-2";
+	dir = 1
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"Pi" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "Pm" = (
 /obj/effect/floor_decal/corner_wide/orange{
 	dir = 9
 	},
 /turf/simulated/floor/tiled,
 /area/space)
-"PM" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 6
+"Pz" = (
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/wood,
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"PQ" = (
-/obj/structure/machinery/smartfridge/foodheater/buffet,
-/turf/simulated/floor/tiled/white,
-/area/space)
-"PZ" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden{
-	dir = 5
-	},
+"PB" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
 /turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"PQ" = (
+/obj/structure/machinery/smartfridge/foodheater/buffet,
+/turf/simulated/floor/tiled/white,
 /area/space)
 "Qs" = (
 /obj/structure/closet/emcloset,
@@ -2885,6 +3040,15 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"Qx" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/visible{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "Qy" = (
 /obj/structure/weapons_rack,
 /obj/item/gun/projectile/pistol/dominia,
@@ -2893,12 +3057,28 @@
 /obj/item/gun/projectile/pistol/dominia,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"QM" = (
+"QK" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
 	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"QL" = (
+/obj/structure/cable{
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/reinforced,
+/area/space)
+"QQ" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden,
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -2924,15 +3104,6 @@
 	dir = 9
 	},
 /turf/simulated/floor/airless,
-/area/space)
-"Rl" = (
-/obj/structure/machinery/door/airlock/multi_tile/glass{
-	name = "EVA Equipment";
-	req_one_access = list(113)
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "Rz" = (
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -2961,15 +3132,6 @@
 /obj/item/storage/box/large/produce,
 /turf/simulated/floor/tiled/white,
 /area/space)
-"RL" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
-/turf/simulated/floor/tiled/white,
-/area/space)
 "RV" = (
 /obj/structure/table/standard,
 /obj/item/storage/box/gloves,
@@ -2990,13 +3152,19 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"Sg" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 10
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "Sh" = (
 /obj/structure/machinery/fabricator/autolathe/hacked,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"Sm" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+"So" = (
+/obj/structure/machinery/power/apc/north,
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/gunmetal,
@@ -3028,11 +3196,6 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"SM" = (
-/obj/structure/machinery/door/airlock/glass,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/white,
-/area/space)
 "SQ" = (
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/door/airlock/external{
@@ -3058,17 +3221,6 @@
 	dir = 1;
 	level = 2
 	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"SX" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"Ta" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "Tf" = (
@@ -3120,16 +3272,21 @@
 /obj/item/reagent_containers/food/snacks/fish,
 /turf/simulated/floor/tiled/white,
 /area/space)
+"TA" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/visible{
+	dir = 4
+	},
+/turf/simulated/floor/wood,
+/area/space)
 "TG" = (
 /obj/structure/table/rack/folding_table,
 /obj/item/deck/cards,
 /obj/structure/table/steel,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"TP" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 4
-	},
+"TY" = (
+/obj/structure/machinery/atmospherics/pipe/simple/visible,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "Ui" = (
@@ -3246,6 +3403,22 @@
 /obj/item/clothing/suit/armor/carrier/dominia,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"Vk" = (
+/obj/structure/machinery/door/airlock/multi_tile/glass{
+	dir = 2;
+	name = "Docking Bay";
+	req_access = list(212)
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 8
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "Vn" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/fuel{
@@ -3261,6 +3434,11 @@
 /obj/structure/machinery/light,
 /obj/structure/machinery/atmospherics/pipe/simple/visible{
 	dir = 8
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -3292,13 +3470,6 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"VM" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/visible{
-	dir = 4
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "VS" = (
 /obj/structure/lattice/catwalk/indoor/grate,
 /obj/item/transfer_valve,
@@ -3313,24 +3484,17 @@
 	},
 /turf/unsimulated/floor/wood,
 /area/space)
-"Wi" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/wood,
-/area/space)
 "Ws" = (
 /obj/structure/bunk_bed,
 /obj/structure/curtain/open/bed,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
-"Wy" = (
-/obj/structure/bed/stool/chair,
+"Wz" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/visible{
+	dir = 8
+	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 9
+	dir = 10
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -3346,9 +3510,48 @@
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "WB" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 6
-	},
+/obj/structure/closet/crate/secure/large,
+/obj/item/spacecash/c1000,
+/obj/item/spacecash/c1000,
+/obj/item/spacecash/c1000,
+/obj/item/spacecash/c1000,
+/obj/item/spacecash/c1000,
+/obj/item/spacecash/c1000,
+/obj/item/spacecash/c1000,
+/obj/item/spacecash/c1000,
+/obj/item/spacecash/c1000,
+/obj/item/spacecash/c1000,
+/obj/item/spacecash/c1000,
+/obj/item/spacecash/c100,
+/obj/item/spacecash/c100,
+/obj/item/spacecash/c100,
+/obj/item/spacecash/c100,
+/obj/item/spacecash/c100,
+/obj/item/spacecash/c100,
+/obj/item/spacecash/c100,
+/obj/item/spacecash/c100,
+/obj/item/spacecash/c100,
+/obj/item/spacecash/c100,
+/obj/item/spacecash/c100,
+/obj/item/spacecash/c100,
+/obj/item/spacecash/c200,
+/obj/item/spacecash/c200,
+/obj/item/spacecash/c200,
+/obj/item/spacecash/c200,
+/obj/item/spacecash/c200,
+/obj/item/spacecash/c200,
+/obj/item/spacecash/c200,
+/obj/item/spacecash/c500,
+/obj/item/spacecash/c500,
+/obj/item/spacecash/c500,
+/obj/item/spacecash/c500,
+/obj/item/spacecash/c500,
+/obj/item/spacecash/c500,
+/obj/item/stack/material/gold/full,
+/obj/item/stack/material/gold/full,
+/obj/item/stack/material/gold/full,
+/obj/item/stack/material/gold/full,
+/obj/item/stack/material/gold/full,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "WM" = (
@@ -3364,6 +3567,17 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
+/area/space)
+"WP" = (
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	spawn_firedoor = 1;
+	spawn_grille = 1;
+	color = "#E14644";
+	frame_color = "#E14644"
+	},
+/obj/structure/machinery/door/blast/shutters,
+/turf/simulated/wall/shuttle/dark/cardinal/red,
 /area/space)
 "Xj" = (
 /obj/random/dirt_75,
@@ -3395,6 +3609,17 @@
 /obj/structure/machinery/ship_weapon/lammergeier,
 /turf/template_noop,
 /area/space)
+"XO" = (
+/obj/structure/machinery/light{
+	dir = 4;
+	status = 2
+	},
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "XP" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -3408,18 +3633,23 @@
 /obj/structure/machinery/body_scanconsole,
 /turf/simulated/floor/tiled/white,
 /area/space)
+"XZ" = (
+/obj/structure/machinery/door/airlock/glass{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/visible{
+	dir = 8
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "Ya" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 10
 	},
 /turf/simulated/wall/shuttle/space_ship/mercenary,
-/area/space)
-"Yc" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible,
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "Yd" = (
 /obj/structure/television{
@@ -3429,13 +3659,6 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"Yi" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/visible,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 9
-	},
-/turf/simulated/floor/wood,
 /area/space)
 "Yo" = (
 /obj/structure/table/rack,
@@ -3454,6 +3677,12 @@
 	dir = 1
 	},
 /turf/simulated/floor,
+/area/space)
+"Yt" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "Yx" = (
 /obj/structure/cable/green{
@@ -3519,15 +3748,6 @@
 "YF" = (
 /turf/simulated/floor/tiled,
 /area/space)
-"YS" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "YW" = (
 /obj/structure/machinery/light{
 	dir = 4
@@ -3535,6 +3755,17 @@
 /obj/structure/machinery/suit_cycler/offship,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"Zc" = (
+/obj/structure/lattice/catwalk/indoor/grate/dark/damaged,
+/obj/structure/lattice/catwalk/indoor/grate,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
+	dir = 9
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -3547,13 +3778,6 @@
 	dir = 4
 	},
 /turf/simulated/floor,
-/area/space)
-"Zf" = (
-/obj/effect/floor_decal/corner/blue/diagonal,
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/white,
 /area/space)
 "Zp" = (
 /obj/structure/bed/stool/chair/shuttle{
@@ -3665,14 +3889,8 @@
 /area/space)
 "ZV" = (
 /obj/structure/machinery/power/smes/buildable/third_party_shuttle,
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"ZY" = (
-/obj/structure/machinery/atmospherics/pipe/simple/visible{
-	dir = 8
-	},
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 1
+/obj/structure/cable{
+	icon_state = "0-8"
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -31820,7 +32038,7 @@ mY
 mY
 id
 yJ
-cQ
+qD
 oL
 KZ
 zQ
@@ -32077,7 +32295,7 @@ mY
 mY
 id
 kr
-yC
+uF
 lh
 iS
 vI
@@ -32091,10 +32309,10 @@ kk
 ez
 jd
 Yd
-wd
+PB
 fK
 LZ
-kJ
+lU
 KZ
 jM
 KZ
@@ -32339,21 +32557,21 @@ zF
 KZ
 aP
 vA
-aF
+cm
 Iy
 KZ
 Tv
 Gu
 KZ
-AO
-SX
-VM
-Yc
-Fs
-lo
-qQ
-SM
-kB
+fT
+FY
+JI
+wP
+kY
+Ea
+Wz
+cT
+pl
 sN
 uv
 Gu
@@ -32591,19 +32809,19 @@ mY
 mY
 mY
 KZ
-jX
-zC
+DM
+fU
 KZ
 gQ
-zo
-lW
+lD
+aO
 eK
 KZ
 vE
 Gu
 PQ
-go
-iy
+AX
+Ar
 TG
 ps
 KZ
@@ -32612,7 +32830,7 @@ zc
 KZ
 KK
 Nw
-gY
+ON
 Hg
 KZ
 mY
@@ -32622,8 +32840,8 @@ mY
 mY
 KZ
 eh
-QM
-mj
+QK
+Iz
 ez
 nz
 Oc
@@ -32852,15 +33070,15 @@ hB
 sZ
 KZ
 YW
-PZ
-Aa
+hW
+Yt
 eK
 KZ
 gh
 Gu
 PQ
-ZY
-Wy
+Cr
+ws
 MN
 Kv
 KZ
@@ -32879,7 +33097,7 @@ KZ
 KZ
 KZ
 ez
-Kw
+oq
 KZ
 KZ
 KZ
@@ -33109,14 +33327,14 @@ KZ
 KZ
 KZ
 KZ
-BJ
+kS
 Ef
 KZ
 KZ
 gz
 Gu
 UJ
-Lj
+OT
 Uv
 iD
 ps
@@ -33136,7 +33354,7 @@ cF
 KZ
 KZ
 rC
-Lj
+OT
 xX
 wG
 Qu
@@ -33366,14 +33584,14 @@ mY
 KZ
 KZ
 VG
-YS
-ez
+Pi
+nl
 KN
 KZ
 vT
 Gu
 sD
-Lj
+OT
 Uv
 Xo
 ps
@@ -33387,13 +33605,13 @@ QZ
 yD
 KZ
 Ml
-Ta
-Ta
-Ta
+hH
+hH
+hH
 JK
 JQ
-Ta
-Kz
+hH
+fA
 xX
 AJ
 Bn
@@ -33623,14 +33841,14 @@ KZ
 KZ
 uu
 hp
-YS
-xG
+dN
+ur
 bQ
 KZ
 KZ
 KZ
 KZ
-wZ
+XZ
 KZ
 KZ
 KZ
@@ -33650,7 +33868,7 @@ hm
 KZ
 KZ
 eh
-Lj
+OT
 xX
 bK
 Qu
@@ -33880,16 +34098,16 @@ HL
 ZF
 KZ
 ZV
-LI
-yZ
-Nh
+os
+Gx
+yW
 yF
 ez
 td
 fK
+OT
 Lj
-WB
-yj
+jD
 yF
 ez
 td
@@ -33897,7 +34115,7 @@ ez
 jW
 KZ
 sB
-fE
+Nn
 Tu
 KZ
 KZ
@@ -33907,7 +34125,7 @@ KZ
 KZ
 KZ
 Qs
-Lj
+OT
 xX
 zz
 Qu
@@ -34136,21 +34354,21 @@ bZ
 yI
 tU
 kH
-ey
-zh
-dT
-Ew
-hH
-Fs
-Fs
-Fs
-wB
-nA
-Fs
-Sm
-Fs
-Fs
-De
+Gi
+Ch
+QQ
+IY
+NN
+Pg
+Pg
+Pg
+NC
+xU
+Pg
+jX
+kY
+kY
+Mf
 Mc
 KZ
 KZ
@@ -34164,7 +34382,7 @@ KZ
 KZ
 KZ
 GR
-Lj
+OT
 ez
 ez
 ez
@@ -34396,22 +34614,22 @@ KZ
 KZ
 cH
 KZ
-uT
-Nz
+vL
+Mh
 SL
 pi
 KZ
 ez
-Lj
+OT
 ez
-jw
-mj
+Go
+Iz
 ez
-ji
-oV
-Rl
-Sm
-Kx
+Sg
+xV
+MO
+NT
+Eh
 yF
 KZ
 oK
@@ -34421,9 +34639,9 @@ Az
 oK
 lA
 eh
-ZY
-cw
-mj
+Cr
+tx
+Iz
 UM
 Oc
 Oc
@@ -34650,8 +34868,8 @@ KZ
 KZ
 KZ
 KZ
-NQ
 mF
+QL
 KZ
 YE
 Vu
@@ -34659,27 +34877,27 @@ KZ
 KZ
 KZ
 KZ
-wZ
+XZ
 KZ
-dM
+MF
 ez
 zV
 ez
 ez
 ez
-Ll
-uS
-Sm
-Rl
-Fs
-vm
-Fs
-Fs
-Fs
-Rl
-Fs
-Kx
-Ta
+qr
+wT
+NT
+MO
+kY
+Qx
+kY
+kY
+kY
+MO
+kY
+Eh
+hH
 yF
 ez
 Oc
@@ -34910,13 +35128,13 @@ KZ
 BK
 SH
 KZ
-Ll
-cv
+qr
+ax
 JM
 Ux
 Og
 vM
-Wi
+gx
 KZ
 Me
 KZ
@@ -34924,18 +35142,18 @@ KZ
 KZ
 KZ
 KZ
-zI
-ji
-HU
+So
+Sg
+Dv
 ez
 ez
-Lj
+OT
 ez
 ez
 ez
 ez
 ez
-Lj
+OT
 ez
 ez
 ez
@@ -35167,13 +35385,13 @@ KZ
 KZ
 KZ
 KZ
-Ll
-KW
+qr
+Vk
 KZ
 cj
 rf
 bX
-Yi
+mE
 KZ
 gJ
 sy
@@ -35183,7 +35401,7 @@ KZ
 KZ
 KZ
 KZ
-Gv
+HV
 KZ
 KZ
 hK
@@ -35192,7 +35410,7 @@ Mg
 DN
 Uz
 KZ
-Lj
+OT
 tc
 KZ
 eh
@@ -35418,29 +35636,29 @@ mY
 mY
 mY
 KZ
-ga
+ir
 vq
 KZ
 Sh
 bf
 wa
-Ll
-cv
+qr
+ax
 KZ
 CF
 qe
-PM
-mE
-HQ
-Ta
-nZ
+xp
+TA
+wf
+hH
+uU
 kb
 xk
 KZ
 lb
 RB
 Qy
-Lj
+OT
 KZ
 bj
 bA
@@ -35449,7 +35667,7 @@ KZ
 Ee
 KZ
 KZ
-Lj
+OT
 ez
 KZ
 KZ
@@ -35679,10 +35897,10 @@ af
 wm
 mZ
 nx
-oi
-Fs
-Mt
-hI
+rn
+kY
+TY
+wb
 KZ
 BN
 KZ
@@ -35697,16 +35915,16 @@ KZ
 dM
 ez
 Ml
-iJ
+GM
 KZ
 Or
-GU
+ht
 Or
 KZ
 sh
 KZ
 KZ
-CE
+BD
 qB
 KZ
 KZ
@@ -35933,17 +36151,17 @@ mY
 mY
 KZ
 mk
-vH
+pH
 KZ
 Qs
-TP
+MC
 ez
-Ll
-tN
+qr
+hR
 KZ
 KZ
 KZ
-RL
+Fv
 JC
 KZ
 zy
@@ -35957,14 +36175,14 @@ Vf
 DG
 KZ
 bj
-Zf
+ts
 Zv
 KZ
 SQ
 KZ
 KZ
-Ll
-KW
+qr
+uJ
 KZ
 KZ
 KZ
@@ -36190,13 +36408,13 @@ mY
 KZ
 KZ
 nu
-vH
+pH
 KZ
-GR
-TP
-aB
-Aa
-ez
+hd
+Dy
+XO
+hV
+Aw
 Tj
 No
 KZ
@@ -36220,7 +36438,7 @@ KZ
 GT
 KZ
 Qs
-Ll
+qr
 cv
 ez
 rB
@@ -36447,17 +36665,17 @@ mY
 id
 uO
 hb
-vH
+pH
 KZ
 NA
-TP
+MC
 KZ
 Me
 Nc
 KZ
 KZ
 KZ
-JL
+gg
 KZ
 KZ
 Gl
@@ -36477,7 +36695,7 @@ KZ
 mY
 KZ
 GR
-Ll
+qr
 tN
 ez
 ez
@@ -36714,14 +36932,14 @@ nC
 KZ
 mY
 KZ
-Lh
+WB
 KZ
 KZ
 KZ
 KZ
 BA
 BA
-wE
+WP
 mY
 mY
 KZ
@@ -36734,7 +36952,7 @@ KZ
 mY
 KZ
 ez
-sK
+Pz
 ez
 ez
 ez
@@ -36960,8 +37178,8 @@ mY
 mY
 id
 EM
-ri
-Dz
+Zc
+DR
 KZ
 pS
 gZ
