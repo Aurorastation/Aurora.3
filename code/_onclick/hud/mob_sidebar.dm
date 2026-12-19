@@ -133,10 +133,10 @@
 	return list(
 		"SCCV_Horizon" = list("title" = "SCCV Horizon", "summary" = "Your ship, its crew and their mission.", "art" = "icons/misc/titlescreens/space/undocking.png"),
 		"New_Player_Lore_Guide" = list("title" = "The Orion Spur", "summary" = "Start here for a quick guide to the setting.", "art" = "icons/misc/titlescreens/space/starmap.png"),
-		"Republic_of_Biesel" = list("title" = "Republic of Biesel", "summary" = "A young republic built on corporate power.", "art" = "icons/misc/titlescreens/mendell/mendell_city.dmi"),
-		"Adhomai" = list("title" = "Adhomai", "summary" = "Three nations share the frozen home of the Tajara.", "art" = "icons/misc/titlescreens/lore/cold_dawn.dmi"),
-		"Synthetics" = list("title" = "Synthetics", "summary" = "What freedom means for a thinking machine.", "art" = "icons/misc/titlescreens/lore/silicon_nightmares.dmi"),
-		"Vaurca" = list("title" = "Vaurca", "summary" = "Meet the hives and the castes that sustain them.", "art" = "icons/misc/titlescreens/vaurca/zora.png"),
+		"Megacorporations" = list("title" = "Mega Corporations", "summary" = "Meet the companies behind your paycheck.", "art" = "icons/misc/titlescreens/mendell/mendell_city.dmi"),
+		"Interstellar_Travel" = list("title" = "Interstellar Travel", "summary" = "How ships cross the Orion Spur.", "art" = "icons/misc/titlescreens/space/voyage.png"),
+		"Timeline" = list("title" = "Timeline", "summary" = "Explore the events that shaped the Spur.", "art" = "icons/misc/titlescreens/space/odin.png"),
+		"Character_Creation" = list("title" = "Character Creation", "summary" = "Choose your background and role aboard the Horizon.", "art" = "icons/misc/titlescreens/synths/shell.png"),
 	)
 
 /datum/mob_sidebar/ui_static_data(mob/user)
