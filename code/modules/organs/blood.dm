@@ -111,6 +111,8 @@
 				pulse_mod *= heart.too_fast_pump_modifier
 			if(PULSE_THREADY)
 				pulse_mod *= heart.thready_pump_modifier
+	if(HAS_TRAIT(src, TRAIT_GIGANTISM) && !BP_IS_ROBOTIC(heart))
+		pulse_mod *= 0.85
 	blood_volume *= pulse_mod * max(min_efficiency, (1-(heart.get_damage() / heart.max_damage)))
 
 	return min(blood_volume, 100)

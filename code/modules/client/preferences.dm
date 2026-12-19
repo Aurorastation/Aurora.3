@@ -269,11 +269,30 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 
 /datum/preferences/proc/getMinHeight()
 	var/datum/species/mob_species = GLOB.all_species[species]
+	var/singleton/quirk/dwarfism/dwarfism = GET_SINGLETON(/singleton/quirk/dwarfism)
+	if((dwarfism.type in quirks) && dwarfism.is_eligible(src))
+		return mob_species.height_min - HEIGHT_QUIRK_EXTENSION
+	var/singleton/quirk/gigantism/gigantism = GET_SINGLETON(/singleton/quirk/gigantism)
+	if((gigantism.type in quirks) && gigantism.is_eligible(src))
+		return mob_species.height_max + 1
 	return mob_species.height_min
 
 /datum/preferences/proc/getMaxHeight()
 	var/datum/species/mob_species = GLOB.all_species[species]
+	var/singleton/quirk/dwarfism/dwarfism = GET_SINGLETON(/singleton/quirk/dwarfism)
+	if((dwarfism.type in quirks) && dwarfism.is_eligible(src))
+		return mob_species.height_min - 1
+	var/singleton/quirk/gigantism/gigantism = GET_SINGLETON(/singleton/quirk/gigantism)
+	if((gigantism.type in quirks) && gigantism.is_eligible(src))
+		return mob_species.height_max + HEIGHT_QUIRK_EXTENSION
 	return mob_species.height_max
+
+/// Call after species and quirk validation so saved stature heights are not clamped before quirks load.
+/datum/preferences/proc/sanitize_height()
+	var/numeric_height = istext(height) ? text2num(height) : height
+	if(!isnum(numeric_height))
+		numeric_height = 170
+	height = clamp(round(numeric_height), getMinHeight(), getMaxHeight())
 
 /datum/preferences/proc/getAvgHeight()
 	var/datum/species/mob_species = GLOB.all_species[species]

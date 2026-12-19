@@ -31,8 +31,11 @@
 		return
 
 	power = (M.chem_doses[type] + REAGENT_VOLUME(holder, type))/2 //Larger the dose and volume, the more affected you are by the chemical.
-	if(HAS_TRAIT(M, TRAIT_ORIGIN_DRUG_RESISTANCE) && !ignores_drug_resistance)
-		power = max(power - 2, 0)
+	if(!ignores_drug_resistance)
+		if(HAS_TRAIT(M, TRAIT_ORIGIN_DRUG_RESISTANCE))
+			power = max(power - 2, 0)
+		else if(HAS_TRAIT(M, TRAIT_DRUG_WEAKNESS))
+			power += 2
 
 /singleton/reagent/drugs/final_effect(mob/living/carbon/M, datum/reagents/holder)
 	if (length(sober_message_list) && effect_messages && REALTIMEOFDAY >= M.next_sober_message)
@@ -225,6 +228,8 @@
 	var/dose = M.chem_doses[type]
 	if(HAS_TRAIT(M, TRAIT_ORIGIN_DRUG_RESISTANCE))
 		dose = max(dose - 2, 0)
+	else if(HAS_TRAIT(M, TRAIT_DRUG_WEAKNESS))
+		dose += 2
 	if(dose < 1)
 		M.apply_effect(3, STUTTER)
 		M.make_dizzy(5)

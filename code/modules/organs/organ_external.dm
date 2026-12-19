@@ -609,7 +609,10 @@
 
 	///The chance of a bone breaking increases linearly, up to 100% at max_damage * 4 (The most damage an organ can take)
 	var/fracture_chance_increase = min(100, max(0, (brute_dam * 100) / (max_damage * 4)))
-	if(brute_dam + brute > min_broken_damage && prob(fracture_chance_increase + ((brute / 2) * (1 + blunt)))) //Blunt hits have 2x chance to break bones.
+	var/fracture_threshold = min_broken_damage
+	if(owner && !BP_IS_ROBOTIC(src) && HAS_TRAIT(owner, TRAIT_BRITTLE_BONES))
+		fracture_threshold *= BRITTLE_BONES_FRACTURE_MULTIPLIER
+	if(brute_dam + brute > fracture_threshold && prob(fracture_chance_increase + ((brute / 2) * (1 + blunt)))) //Blunt hits have 2x chance to break bones.
 		if(blunt || brute > FRACTURE_AND_TENDON_DAM_THRESHOLD)
 			fracture()
 
@@ -1465,7 +1468,10 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/proc/mend_fracture()
 	if(status & ORGAN_ROBOT)
 		return 0	//ORGAN_BROKEN doesn't have the same meaning for robot limbs
-	if(brute_dam > min_broken_damage * GLOB.config.organ_health_multiplier)
+	var/fracture_threshold = min_broken_damage
+	if(owner && !BP_IS_ROBOTIC(src) && HAS_TRAIT(owner, TRAIT_BRITTLE_BONES))
+		fracture_threshold *= BRITTLE_BONES_FRACTURE_MULTIPLIER
+	if(brute_dam > fracture_threshold * GLOB.config.organ_health_multiplier)
 		return 0	//will just immediately fracture again
 
 	status &= ~ORGAN_BROKEN
@@ -1908,6 +1914,8 @@ Note that amputating the affected organ does in fact remove the infection from t
 		amount *= owner.species.pain_mod
 		if(HAS_TRAIT(owner, TRAIT_ORIGIN_PAIN_RESISTANCE))
 			amount = max(amount-1, 1)
+		else if(HAS_TRAIT(owner, TRAIT_PAIN_WEAKNESS))
+			amount += 1
 		amount -= (owner.chem_effects[CE_PAINKILLER]/3)
 		if(amount <= 0)
 			return

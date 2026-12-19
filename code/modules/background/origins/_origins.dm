@@ -35,14 +35,14 @@
 		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
 		mandatory_names += html_encode(quirk.name)
 	if(length(mandatory_names))
-		. += " Mandatory quirks (automatically applied at no cost): [english_list(mandatory_names)]."
+		. += " <div class='preference-form__quirks'>Mandatory quirks (automatically applied at no cost): [english_list(mandatory_names)].</div>"
 
 	var/list/free_names = list()
 	for(var/quirk_type in free_quirks - mandatory_quirks)
 		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
 		free_names += html_encode(quirk.name)
 	if(length(free_names))
-		. += " Optional quirks available to select for free (no points or slots): [english_list(free_names)]."
+		. += " <div class='preference-form__quirks'>Optional quirks available to select for free (no points or slots): [english_list(free_names)].</div>"
 
 /singleton/origin_item/proc/on_apply(var/mob/living/carbon/human/H)
 	for(var/quirk_type in mandatory_quirks)

@@ -35,6 +35,8 @@
 	var/slot_cost = 1
 	/// Optional list of values presented as a selector when this quirk is chosen.
 	var/list/selections
+	/// Quirk type paths that cannot coexist with this quirk, including mandatory background grants.
+	var/list/conflicting_quirks = list()
 	/// Names used by the retired disability preference, for automatic migration.
 	var/list/legacy_names = list()
 	/// Optional convenience hooks. Quirks are not required to use any of these.
@@ -53,7 +55,15 @@
  * the string form of /singleton/origin_item/culture/dominia.
  */
 /singleton/quirk/proc/can_select(datum/preferences/preferences)
-	return is_eligible(preferences)
+	if(!is_eligible(preferences))
+		return FALSE
+	if(is_required_for_background(preferences))
+		return TRUE
+	for(var/quirk_type in conflicting_quirks)
+		var/singleton/quirk/conflicting_quirk = GET_SINGLETON(quirk_type)
+		if((quirk_type in preferences?.quirks) || conflicting_quirk.is_required_for_background(preferences))
+			return FALSE
+	return TRUE
 
 /// Origin and species restrictions. Ineligible quirks are hidden; conflicts with other quirks remain visible.
 /singleton/quirk/proc/is_eligible(datum/preferences/preferences)
@@ -61,6 +71,12 @@
 
 /// Message shown when can_select() rejects this quirk.
 /singleton/quirk/proc/get_unavailable_reason(datum/preferences/preferences)
+	if(length(conflicting_quirks))
+		var/list/conflicting_names = list()
+		for(var/quirk_type in conflicting_quirks)
+			var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+			conflicting_names += quirk.name
+		return "Cannot be combined with [english_list(conflicting_names)]."
 	return "This quirk is unavailable with your current character preferences."
 
 /// Returns TRUE if the character's origin or culture grants this quirk for free.
@@ -431,6 +447,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	element_type = /datum/element/frail/athletic
 
 /singleton/quirk/strong_heart
+	conflicting_quirks = list(/singleton/quirk/gigantism)
 	name = "Strong Heart"
 	description = "Your heart is exceptionally resilient, improving blood regeneration, pumping efficiency, and resistance to fibrillation."
 	category = /singleton/quirk_category/physical
@@ -599,6 +616,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	background_trait = TRAIT_ORIGIN_HOT_RESISTANCE
 
 /singleton/quirk/alcohol_resistance
+	conflicting_quirks = list(/singleton/quirk/alcohol_weakness)
 	name = "Alcohol Tolerance"
 	description = "You have a high tolerance to alcoholic drinks."
 	category = /singleton/quirk_category/physical
@@ -606,6 +624,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	background_trait = TRAIT_ORIGIN_ALCOHOL_RESISTANCE
 
 /singleton/quirk/drug_resistance
+	conflicting_quirks = list(/singleton/quirk/drug_weakness)
 	name = "Drug Tolerance"
 	description = "You have a higher tolerance to recreational drugs."
 	category = /singleton/quirk_category/physical
@@ -620,11 +639,83 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	background_trait = TRAIT_ORIGIN_TOX_RESISTANCE
 
 /singleton/quirk/pain_resistance
+	conflicting_quirks = list(/singleton/quirk/pain_weakness)
 	name = "Pain Tolerance"
 	description = "You are more resistant to pain than the average person."
 	category = /singleton/quirk_category/physical
 	point_cost = 2
 	background_trait = TRAIT_ORIGIN_PAIN_RESISTANCE
+
+/singleton/quirk/alcohol_weakness
+	name = "Alcohol Weakness"
+	description = "You experience intoxication effects at two-thirds of your species' usual blood alcohol thresholds."
+	category = /singleton/quirk_category/physical
+	background_trait = TRAIT_ALCOHOL_WEAKNESS
+	conflicting_quirks = list(/singleton/quirk/alcohol_resistance)
+
+/singleton/quirk/alcohol_weakness/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	return character_species && character_species.ethanol_resistance != -1
+
+/singleton/quirk/drug_weakness
+	name = "Drug Weakness"
+	description = "Recreational drugs affect you more strongly, increasing their effective potency."
+	category = /singleton/quirk_category/physical
+	background_trait = TRAIT_DRUG_WEAKNESS
+	conflicting_quirks = list(/singleton/quirk/drug_resistance)
+
+/singleton/quirk/drug_weakness/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	return character_species && !(character_species.flags & NO_BLOOD)
+
+/singleton/quirk/pain_weakness
+	name = "Pain Weakness"
+	description = "Your organic limbs gain an extra point of pain whenever they receive pain, before painkillers take effect."
+	category = /singleton/quirk_category/physical
+	point_cost = -1
+	background_trait = TRAIT_PAIN_WEAKNESS
+	conflicting_quirks = list(/singleton/quirk/pain_resistance)
+
+/singleton/quirk/pain_weakness/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	return character_species && !(character_species.flags & NO_PAIN) && character_species.pain_mod > 0
+
+/singleton/quirk/brittle_bones
+	name = "Brittle Bones"
+	description = "Your organic bones can fracture at half the usual limb damage threshold."
+	category = /singleton/quirk_category/physical
+	point_cost = -1
+	background_trait = TRAIT_BRITTLE_BONES
+
+/singleton/quirk/brittle_bones/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	return character_species && !(character_species.flags & (IS_MECHANICAL | IS_PLANT)) && length(character_species.has_limbs)
+
+/singleton/quirk/dwarfism
+	name = "Dwarfism"
+	description = "Your height must be 1 to 15 cm below your species' usual minimum."
+	category = /singleton/quirk_category/physical
+	conflicting_quirks = list(/singleton/quirk/gigantism)
+
+/singleton/quirk/dwarfism/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	if(!character_species || character_species.species_height == HEIGHT_NOT_USED || (character_species.flags & (IS_MECHANICAL | IS_PLANT)))
+		return FALSE
+	return character_species.height_min > HEIGHT_QUIRK_EXTENSION
+
+/singleton/quirk/gigantism
+	name = "Gigantism"
+	description = "Your height must be 1 to 15 cm above your species' usual maximum. Your organic heart pumps blood 15% less efficiently."
+	category = /singleton/quirk_category/physical
+	point_cost = -1
+	background_trait = TRAIT_GIGANTISM
+	conflicting_quirks = list(/singleton/quirk/dwarfism, /singleton/quirk/strong_heart)
+
+/singleton/quirk/gigantism/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	if(!character_species || character_species.species_height == HEIGHT_NOT_USED || (character_species.flags & (IS_MECHANICAL | IS_PLANT | NO_BLOOD)))
+		return FALSE
+	return ispath(character_species.has_organ[BP_HEART], /obj/item/organ/internal/heart)
 
 /singleton/quirk/stamina_bonus
 	name = "Endurance"
@@ -634,11 +725,23 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	background_trait = TRAIT_ORIGIN_STAMINA_BONUS
 
 /singleton/quirk/ignore_capsaicin
+	conflicting_quirks = list(/singleton/quirk/spice_weakness)
 	name = "Spice Tolerance"
 	description = "You are unaffected by spicy foods and capsaicin."
 	category = /singleton/quirk_category/sensory
 	point_cost = 1
 	background_trait = TRAIT_ORIGIN_IGNORE_CAPSAICIN
+
+/singleton/quirk/spice_weakness
+	name = "Spice Weakness"
+	description = "Ingested capsaicin causes discomfort at half the usual dose and twice the usual pain per reaction."
+	category = /singleton/quirk_category/sensory
+	background_trait = TRAIT_SPICE_WEAKNESS
+	conflicting_quirks = list(/singleton/quirk/ignore_capsaicin)
+
+/singleton/quirk/spice_weakness/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	return character_species && !(character_species.flags & NO_PAIN)
 
 /singleton/quirk/rad_resistance
 	track_sources = TRUE

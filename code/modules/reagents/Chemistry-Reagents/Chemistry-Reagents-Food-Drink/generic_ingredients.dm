@@ -309,11 +309,17 @@
 		if(HAS_TRAIT(H, TRAIT_ORIGIN_IGNORE_CAPSAICIN))
 			return
 
-	if(M.chem_doses[type] >= agony_dose && prob(5))
+	var/effective_agony_dose = agony_dose
+	var/effective_agony_amount = agony_amount
+	if(HAS_TRAIT(M, TRAIT_SPICE_WEAKNESS))
+		effective_agony_dose *= 0.5
+		effective_agony_amount *= 2
+
+	if(M.chem_doses[type] >= effective_agony_dose && prob(5))
 		to_chat(M, discomfort_message)
 
 		M.visible_message("<b>[M]</b> [pick("dry heaves!", "coughs!", "splutters!")]")
-		M.apply_effect(agony_amount, DAMAGE_PAIN, 0)
+		M.apply_effect(effective_agony_amount, DAMAGE_PAIN, 0)
 
 	if(istype(M, /mob/living/carbon/slime))
 		M.bodytemperature += rand(0, 15) + slime_temp_adj

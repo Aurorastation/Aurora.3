@@ -539,6 +539,7 @@ GLOBAL_LIST_INIT(valid_bloodtypes, list(
 			if(!(pref.g_style in valid_gradients[mob_species.type]))
 				pref.g_style = GLOB.hair_gradient_styles_list["None"]
 
+			pref.sanitize_height()
 			return TOPIC_REFRESH_UPDATE_PREVIEW
 
 	else if(href_list["hair_color"])

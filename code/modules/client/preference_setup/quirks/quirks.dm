@@ -223,4 +223,5 @@
 		return TOPIC_NOACTION
 
 	pref.quirks = proposed_quirks
+	pref.sanitize_height()
 	return TOPIC_REFRESH_UPDATE_PREVIEW

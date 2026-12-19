@@ -66,3 +66,6 @@
 
 /// Sent when a full endoskeleton repair is done. Unlike the normal one, also restores max_damage to initial state. No extra arguments.
 #define COMSIG_SYNTH_ENDOSKELETON_FULL_REPAIR "synth_endoskeleton_full_repair"
+
+/// Multiplier applied to organic fracture thresholds by Brittle Bones.
+#define BRITTLE_BONES_FRACTURE_MULTIPLIER 0.5
