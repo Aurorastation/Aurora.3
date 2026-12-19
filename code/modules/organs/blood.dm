@@ -77,11 +77,45 @@
 /mob/living/carbon/human/proc/get_blood_volume()
 	return round((REAGENT_VOLUME(vessel, /singleton/reagent/blood)/species.blood_volume)*100)
 
-/mob/living/carbon/human/proc/get_blood_circulation()
+/**
+ * Limits the aggregate quirk contribution using a full-blood, undamaged-heart,
+ * normal-pulse reference. Actual blood loss, heart damage, pulse changes, and
+ * oxygen deprivation are applied independently and are never given an absolute floor.
+ * Modifiers use the QUIRK_* keys defined alongside COMSIG_QUIRK_CIRCULATION_EVENT.
+ */
+/mob/living/carbon/human/proc/limit_quirk_circulation(healthy_blood_volume, healthy_pump_rate, list/modifiers)
+	var/baseline_oxygenation = min(healthy_blood_volume * healthy_pump_rate, 100)
+	// A small rounding margin keeps float arithmetic safely above the 86% floor.
+	// Never improve a non-quirk baseline which is already below the floor.
+	var/safe_floor = min(QUIRK_MIN_OXYGENATION + 0.01, baseline_oxygenation)
+	var/quirk_oxygenation = min((healthy_blood_volume + modifiers[QUIRK_BLOOD_VOLUME_OFFSET]) * healthy_pump_rate * modifiers[QUIRK_PUMP_MULTIPLIER], 100) * modifiers[QUIRK_OXYGENATION_MULTIPLIER]
+	if(safe_floor <= 0 || quirk_oxygenation >= safe_floor)
+		return
+
+	// Bound each contribution directly, in calculation order. Each bound is at
+	// most its neutral value, so this only relaxes penalties and never creates a bonus.
+	// Effective blood volume and pumping use the budget first; oxygenation uses the remainder.
+	var/minimum_healthy_volume = safe_floor / healthy_pump_rate
+	modifiers[QUIRK_BLOOD_VOLUME_OFFSET] = max(modifiers[QUIRK_BLOOD_VOLUME_OFFSET], minimum_healthy_volume - healthy_blood_volume)
+
+	var/healthy_circulation = (healthy_blood_volume + modifiers[QUIRK_BLOOD_VOLUME_OFFSET]) * healthy_pump_rate
+	modifiers[QUIRK_PUMP_MULTIPLIER] = max(modifiers[QUIRK_PUMP_MULTIPLIER], safe_floor / healthy_circulation)
+
+	healthy_circulation = min(healthy_circulation * modifiers[QUIRK_PUMP_MULTIPLIER], 100)
+	modifiers[QUIRK_OXYGENATION_MULTIPLIER] = max(modifiers[QUIRK_OXYGENATION_MULTIPLIER], safe_floor / healthy_circulation)
+
+/// Optional modifier list also carries the bounded oxygenation multiplier to get_blood_oxygenation().
+/mob/living/carbon/human/proc/get_blood_circulation(list/quirk_modifiers)
+	if(!quirk_modifiers)
+		quirk_modifiers = list()
+	quirk_modifiers[QUIRK_BLOOD_VOLUME_OFFSET] = 0
+	quirk_modifiers[QUIRK_PUMP_MULTIPLIER] = 1
+	quirk_modifiers[QUIRK_MIN_EFFICIENCY_MULTIPLIER] = 1
+	quirk_modifiers[QUIRK_OXYGENATION_MULTIPLIER] = 1
+
 	var/obj/item/organ/internal/heart/heart = internal_organs_by_name[BP_HEART]
-
-	var/blood_volume = get_blood_volume()
-
+	var/actual_blood_volume = get_blood_volume()
+	var/blood_volume = actual_blood_volume
 	if(!heart)
 		return 0.25 * blood_volume
 
@@ -89,16 +123,22 @@
 	var/pulse_mod = heart.base_pump_rate
 	var/min_efficiency = recent_pump ? 0.5 : 0.3
 
-	// Check if any components on the user wish to mess with the pump rate.
+	// Ordinary skill, augment, and medicine handlers run once, without quirk penalties.
 	SEND_SIGNAL(src, COMSIG_HEART_PUMP_EVENT, heart, &blood_volume, &recent_pump, &pulse_mod, &min_efficiency)
+	var/healthy_blood_volume = 100 + blood_volume - actual_blood_volume
+	var/healthy_pump_rate = pulse_mod * heart.norm_pump_modifier
+	var/uses_quirk_pump = TRUE
 
 	if((status_flags & FAKEDEATH) || BP_IS_ROBOTIC(heart))
 		pulse_mod = heart.norm_pump_modifier
+		healthy_pump_rate = heart.norm_pump_modifier
+		uses_quirk_pump = FALSE
 	else
 		switch(heart.pulse)
 			if(PULSE_NONE)
 				if(recent_pump)
 					pulse_mod = LAZYACCESS(heart.external_pump, 2)
+					uses_quirk_pump = FALSE
 				else
 					pulse_mod *= heart.none_pump_modifier
 			if(PULSE_SLOW)
@@ -111,25 +151,35 @@
 				pulse_mod *= heart.too_fast_pump_modifier
 			if(PULSE_THREADY)
 				pulse_mod *= heart.thready_pump_modifier
-	if(HAS_TRAIT(src, TRAIT_GIGANTISM) && !BP_IS_ROBOTIC(heart))
-		pulse_mod *= 0.85
-	blood_volume *= pulse_mod * max(min_efficiency, (1-(heart.get_damage() / heart.max_damage)))
 
+	quirk_modifiers[QUIRK_PUMP_MULTIPLIER] = heart.quirk_pump_multiplier
+	if(HAS_TRAIT(src, TRAIT_GIGANTISM))
+		quirk_modifiers[QUIRK_PUMP_MULTIPLIER] *= 0.9
+	SEND_SIGNAL(src, COMSIG_QUIRK_CIRCULATION_EVENT, heart, quirk_modifiers)
+	if(!uses_quirk_pump)
+		quirk_modifiers[QUIRK_PUMP_MULTIPLIER] = 1
+	limit_quirk_circulation(healthy_blood_volume, healthy_pump_rate, quirk_modifiers)
+
+	blood_volume += quirk_modifiers[QUIRK_BLOOD_VOLUME_OFFSET]
+	pulse_mod *= quirk_modifiers[QUIRK_PUMP_MULTIPLIER]
+	min_efficiency *= quirk_modifiers[QUIRK_MIN_EFFICIENCY_MULTIPLIER]
+	blood_volume *= pulse_mod * max(min_efficiency, (1-(heart.get_damage() / heart.max_damage)))
 	return min(blood_volume, 100)
 
 /mob/living/carbon/human/proc/get_blood_oxygenation()
-	var/blood_volume = get_blood_circulation()
+	var/list/quirk_modifiers = list()
+	var/blood_volume = get_blood_circulation(quirk_modifiers)
 
 	if(is_asystole() || (status_flags & FAKEDEATH)) // Heart is missing or isn't beating and we're not breathing (hardcrit)
 		return min(blood_volume, BLOOD_VOLUME_SURVIVE)
 
 	if(!need_breathe())
-		return blood_volume
+		return min(blood_volume * quirk_modifiers[QUIRK_OXYGENATION_MULTIPLIER], 100)
 
 	var/blood_volume_mod = max(0, 1 - getOxyLoss()/(species.total_health/2))
 	var/oxygenated_add = 0
 
-	// Check if any components on the user wish to mess with the blood oxygenation.
+	// Non-quirk oxygenation changes, including augments and medicine, remain independent.
 	SEND_SIGNAL(src, COMSIG_BLOOD_OXYGENATION_EVENT, &blood_volume, &blood_volume_mod, &oxygenated_add)
 
 	if(chem_effects[CE_OXYGENATED] == 1) // Dexalin.
@@ -137,7 +187,7 @@
 	else if(chem_effects[CE_OXYGENATED] >= 2) // Dexplus.
 		oxygenated_add += 0.8
 	blood_volume_mod = blood_volume_mod + oxygenated_add - (blood_volume_mod * oxygenated_add)
-	blood_volume = blood_volume * blood_volume_mod
+	blood_volume *= blood_volume_mod * quirk_modifiers[QUIRK_OXYGENATION_MULTIPLIER]
 	return min(blood_volume, 100)
 
 /****************************************************

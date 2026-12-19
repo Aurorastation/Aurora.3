@@ -19,6 +19,18 @@
 #define COMSIG_HEART_PUMP_EVENT "heart_pump_event"
 
 /**
+ * Collects quirk-only circulation modifiers after ordinary heart pump events.
+ * Arguments: heart, modifiers (associative list, string keys defined below to numeric values).
+ * Handlers must only update this list; effects on organs or the world belong elsewhere.
+ * Keep quirk penalties here so their combined healthy oxygenation can be limited centrally.
+ */
+#define COMSIG_QUIRK_CIRCULATION_EVENT "quirk_circulation_event"
+#define QUIRK_BLOOD_VOLUME_OFFSET "blood_volume_offset"
+#define QUIRK_PUMP_MULTIPLIER "pump_multiplier"
+#define QUIRK_MIN_EFFICIENCY_MULTIPLIER "minimum_efficiency_multiplier"
+#define QUIRK_OXYGENATION_MULTIPLIER "oxygenation_multiplier"
+
+/**
  * Raised on an entity whose blood is attempting to circulate oxygen through the body.
  * "blood_volume" is the percentage of blood vs max blood, between 0 and 100. Don't put it outside those bounds.
  * "blood_volume_mod" is the ratio of oxygen loss to health loss, representing how damaged the circulatory system is as a whole. You can safely multiply against this to include your own modifiers.

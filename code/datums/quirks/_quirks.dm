@@ -153,6 +153,9 @@
 		var/datum/component/skill/skill_comp = character.LoadComponent(component_type, SKILL_LEVEL_UNFAMILIAR)
 		if(istype(skill_comp))
 			skill_comp.skill_level += delta
+			if(istype(skill_comp, /datum/component/skill/tenacity))
+				var/datum/component/skill/tenacity/tenacity = skill_comp
+				tenacity.quirk_skill_modifier += delta
 
 /singleton/quirk/nearsighted
 	slot_cost = 0
@@ -329,7 +332,7 @@ ORGAN_QUIRK(heart, "Heart", BP_HEART, "Your Heart is permanently scarred, reduci
 	heart.fibrillation_stop_risk *= 1.5
 	heart.shock_stage_for_fibrillation *= 0.8
 	heart.blood_regen_modifier *= 0.9
-	heart.base_pump_rate *= 0.9
+	heart.quirk_pump_multiplier *= 0.9
 	heart.thready_pump_modifier *= 1.5
 ORGAN_QUIRK(lungs, "Lungs", BP_LUNGS, "Your Lungs are permanently scarred and have reduced health.")
 ORGAN_QUIRK(liver, "Liver", BP_LIVER, "Your Liver is permanently scarred, reducing its health and impairing its ability to filter toxins and reagents.")
@@ -461,7 +464,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	heart.fibrillation_stop_risk *= 0.7
 	heart.shock_stage_for_fibrillation *= 1.15
 	heart.blood_regen_modifier *= 1.1
-	heart.base_pump_rate *= 1.1
+	heart.quirk_pump_multiplier *= 1.1
 
 /singleton/quirk/quick_clotting
 	name = "Quick Clotting"
@@ -562,11 +565,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 /singleton/quirk/will_to_die/on_post_spawn(mob/living/carbon/human/character, selection)
 	var/datum/component/skill/tenacity/tenacity = character?.GetComponent(TENACITY_SKILL_COMPONENT)
 	if(istype(tenacity))
-		tenacity.bonus_min_efficiency_per_rank *= -1
-		tenacity.bonus_effective_bv_per_rank *= -1
-		tenacity.bonus_pulse_mod_per_rank *= -1
-		tenacity.bonus_bleed_resist_per_rank *= -1
-		tenacity.bonus_arterial_resist_per_rank *= -1
+		tenacity.inverted = TRUE
 
 /singleton/quirk/sanguine
 	name = "Sanguine"
@@ -705,7 +704,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 
 /singleton/quirk/gigantism
 	name = "Gigantism"
-	description = "Your height must be 1 to 15 cm above your species' usual maximum. Your organic heart pumps blood 15% less efficiently."
+	description = "Your height must be 1 to 15 cm above your species' usual maximum. Your organic heart pumps blood 10% less efficiently."
 	category = /singleton/quirk_category/physical
 	point_cost = -1
 	background_trait = TRAIT_GIGANTISM
