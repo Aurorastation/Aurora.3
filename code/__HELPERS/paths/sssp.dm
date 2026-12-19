@@ -77,9 +77,11 @@
 	var/turf/next_turf = other_end
 	// Cache for sonic speed
 	var/next_closest = src.next_closest
-	while(next_turf != FLOW_PATH_END || next_turf == null)
+	while(next_turf != FLOW_PATH_END && !isnull(next_turf))
 		path += next_turf
 		next_turf = next_closest[next_turf] // We take the first entry cause that's the turf
+	if(isnull(next_turf))
+		return list()
 
 	// This makes sense from a consumer level, I hate double negatives too I promise
 	if(!reverse)

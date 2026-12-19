@@ -235,6 +235,7 @@
 	density = FALSE
 	opacity = FALSE
 	anchored = TRUE
+	can_astar_pass = CANASTARPASS_ALWAYS_PROC
 
 /obj/structure/stairs/Initialize()
 	. = ..()
@@ -300,6 +301,14 @@
 
 /obj/structure/stairs/proc/upperStep(var/turf/T)
 	return (T == loc)
+
+/obj/structure/stairs/CanAStarPass(to_dir, datum/can_pass_info/pass_info, turf/entered_turf)
+	if(pass_info.movement_type & PHASING)
+		return TRUE
+	return !density && !(pass_info.is_living && upperStep(entered_turf))
+
+/obj/structure/stairs/CanAStarExit(to_dir, datum/can_pass_info/pass_info, turf/source_turf)
+	return to_dir != dir || !upperStep(source_turf)
 
 /obj/structure/stairs/CanPass(obj/mover, turf/source, height, airflow)
 	if(airflow)
@@ -369,6 +378,9 @@
 	if(get_dir(loc, target) == dir)
 		return !density
 	return TRUE
+
+/obj/structure/stairs_railing/CanAStarPass(to_dir, datum/can_pass_info/pass_info, turf/entered_turf)
+	return to_dir != dir || !density || (pass_info.pass_flags & PASSRAILING) || (pass_info.movement_type & PHASING)
 
 /obj/structure/stairs_railing/CheckExit(var/atom/movable/O, var/turf/target)
 	if(istype(O) && CanPass(O, target))
@@ -464,6 +476,9 @@
 	if(height && (mover.dir == dir))
 		return FALSE
 	return TRUE
+
+/obj/structure/platform/CanAStarPass(to_dir, datum/can_pass_info/pass_info, turf/entered_turf)
+	return to_dir != REVERSE_DIR(dir) || !density || (pass_info.pass_flags & PASSRAILING) || (pass_info.movement_type & PHASING)
 
 /obj/structure/platform/CheckExit(var/atom/movable/O, var/turf/target)
 	if(istype(O) && CanPass(O, target))

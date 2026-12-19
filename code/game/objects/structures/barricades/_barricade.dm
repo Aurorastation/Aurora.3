@@ -114,6 +114,9 @@ ABSTRACT_TYPE(/obj/structure/barricade)
 		return 0
 	return coverage * max(0.3, health / maxhealth)
 
+/obj/structure/barricade/CanAStarPass(to_dir, datum/can_pass_info/pass_info, turf/entered_turf)
+	return !(to_dir & dir) || (pass_info.movement_type & PHASING) || ..()
+
 /obj/structure/barricade/CanPass(atom/movable/mover, turf/target, height = 1.5, air_group = 0)
 	if(!mover || !density || (mover.movement_type & PHASING) || air_group || !height)
 		return TRUE

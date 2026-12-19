@@ -219,6 +219,9 @@
 	if(air_group) return 1
 	return ..()
 
+/obj/structure/machinery/door/blast/CanAStarPass(to_dir, datum/can_pass_info/pass_info, turf/entered_turf)
+	return !density || (pass_info.movement_type & PHASING) || (!opacity && (pass_info.pass_flags & PASSGLASS))
+
 /**
  * Controls how blast doors and shutters should act when power is lost or restored.
  */
