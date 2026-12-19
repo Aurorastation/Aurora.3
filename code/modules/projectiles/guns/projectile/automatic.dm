@@ -1110,6 +1110,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	icon_state = "wt550" //placeholder
 	item_state = "wt550" //placeholder
 
+	magazine_type = /obj/item/ammo_magazine/smart_pistol/low_velocity
 	pin = /obj/item/firing_pin/access/corporate_representative
 
 /obj/item/gun/projectile/automatic/smart_pistol/idris
