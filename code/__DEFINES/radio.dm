@@ -188,3 +188,6 @@ var/list/DEPT_FREQS_ASSOC = list(
 #define JAMMER_SYNTHETIC 2
 
 #define DEFAULT_LAW_CHANNEL "Main Frequency"
+
+/// Maximum source length accepted by the NTSL runtime, in bytes.
+#define NTSL_MAX_SOURCE 8192
