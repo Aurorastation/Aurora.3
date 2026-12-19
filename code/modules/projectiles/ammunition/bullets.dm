@@ -589,13 +589,13 @@
 	icon = 'icons/obj/terminator.dmi' // placeholder
 	icon_state = "flechette_casing" // placeholder
 	caliber = "12mm missile"
-	projectile_type	= /obj/projectile/bullet/smart_pistol
+	projectile_type	= /obj/projectile/bullet/smart/pistol
 
 /obj/item/ammo_casing/smart_pistol/radioactive
-	projectile_type	= /obj/projectile/bullet/smart_pistol/radioactive
+	projectile_type	= /obj/projectile/bullet/smart/pistol/radioactive
 
 /obj/item/ammo_casing/smart_pistol/low_velocity
-	projectile_type	= /obj/projectile/bullet/smart_pistol/low_velocity
+	projectile_type	= /obj/projectile/bullet/smart/pistol/low_velocity
 
 /obj/item/ammo_casing/smart_carbine
 	name = "micromissile sleeve"
@@ -603,7 +603,7 @@
 	icon = 'icons/obj/terminator.dmi' // placeholder
 	icon_state = "flechette_casing" // placeholder
 	caliber = "18mm missile"
-	projectile_type	= /obj/projectile/bullet/smart_carbine
+	projectile_type	= /obj/projectile/bullet/smart/carbine
 
 /obj/item/ammo_casing/smart_carbine/low_velocity
-	projectile_type = /obj/projectile/bullet/smart_carbine/low_velocity
+	projectile_type = /obj/projectile/bullet/smart/carbine/low_velocity

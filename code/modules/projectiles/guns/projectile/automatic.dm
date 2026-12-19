@@ -1070,7 +1070,8 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 
 // EE Smart Guns
 // EE smart pistol
-/obj/item/gun/projectile/automatic/smart_pistol
+
+/obj/item/gun/projectile/automatic/smart/smart_pistol
 	name = "\improper EE-58 smart pistol"
 	desc = "A smart pistol designed by Einstein Engines, with inbuilt IFF and guidance systems which pilot micromissile projectiles."
 	desc_extended = "The EE-58, or Neutrino, smart gun is a miniaturised micromissile launcher in a pistol-style frame. It is the staple of Einstein Engines' firearms \
@@ -1096,6 +1097,8 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	allowed_magazines = list(/obj/item/ammo_magazine/smart_pistol)
 
 	can_suppress = FALSE
+
+	pin = /obj/item/firing_pin/access/antag // anyone appearing as EE is probably an antag or actor
 
 	firemodes = list(
 		list(mode_name="semiauto",       can_autofire=0, burst=1, fire_delay=ROF_SMG),
@@ -1129,6 +1132,8 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 
 	can_suppress = FALSE
 
+	pin = /obj/item/firing_pin/access/antag // anyone appearing as EE is probably an antag or actor
+
 	firemodes = list(
 		list(mode_name="semiauto",       can_autofire=0, burst=1, fire_delay=ROF_SMG),
 		list(mode_name="2-round bursts", can_autofire=0, burst=2, burst_accuracy=list(1,0,0), dispersion=list(0, 10, 15)),
@@ -1159,6 +1164,8 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 
 	magazine_type = /obj/item/ammo_magazine/smart_carbine
 	allowed_magazines = list(/obj/item/ammo_magazine/smart_carbine)
+
+	pin = /obj/item/firing_pin/access/antag // anyone appearing as EE is probably an antag or actor
 
 	is_wieldable = TRUE
 	can_suppress = FALSE

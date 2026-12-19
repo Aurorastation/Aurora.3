@@ -248,6 +248,10 @@ Pins Below.
 /obj/item/firing_pin/access/pin_auth(mob/living/user)
 	return allowed(user)
 
+/obj/item/firing_pin/access/antag
+	name = "access-keyed firing pin"
+	req_access = list(/datum/access/antag/syndicate::id)
+
 /obj/item/firing_pin/away_site
 	name = "away site firing pin"
 	desc = "This access locked firing pin allows weapons to be fired only when the user is not on-ship."
