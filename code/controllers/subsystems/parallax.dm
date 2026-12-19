@@ -55,7 +55,7 @@ SUBSYSTEM_DEF(parallax)
 	starlight_color = SSatlas.current_sector.starlight_color
 	var/mutable_appearance/space = new /mutable_appearance(/turf/space)
 	space.name = "space"
-	space.icon_state = "white"
+	// Keep the normal space tile until the viewer has a skybox to multiply over it.
 	space_appearance = space.appearance
 
 /datum/controller/subsystem/parallax/proc/get_skybox_layer_data(z)

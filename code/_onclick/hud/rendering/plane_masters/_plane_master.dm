@@ -1,3 +1,6 @@
+// The HUD uses the group and offset immediately, even while the map loader defers atom initialization.
+INITIALIZE_IMMEDIATE(/atom/movable/screen/plane_master)
+
 /atom/movable/screen/plane_master
 	screen_loc = "CENTER"
 	icon_state = "blank"

@@ -1,27 +1,40 @@
 /// Decides if parallax should be rendered and sets it up for this HUD
 /datum/hud/proc/check_parallax()
-	if(!mymob)
-		return
-
+	if(!mymob || isnewplayer(mymob))
+		return FALSE
 	var/client/displaying_client = mymob.canon_client || mymob.client
 	if(!displaying_client)
-		return
+		return FALSE
+	if(!SSparallax.initialized)
+		RegisterSignal(SSparallax, COMSIG_SUBSYSTEM_POST_INITIALIZE, PROC_REF(on_parallax_ready), override = TRUE)
+		return FALSE
 
-	if(isnull(displaying_client.parallax_rock))
-		displaying_client.parallax_rock = new(null, null, displaying_client)
+	var/atom/movable/screen/parallax_home/rock = displaying_client.parallax_rock
+	if(QDELETED(rock) || rock.owner != displaying_client)
+		if(!QDELETED(rock))
+			qdel(rock)
+		rock = new(null, null, displaying_client)
+		displaying_client.parallax_rock = rock
 
 	apply_parallax_pref()
-	var/atom/movable/screen/parallax_home/rock = displaying_client.parallax_rock
+	var/turf/viewing_turf = get_turf(displaying_client.eye)
+	if(viewing_turf)
+		rock.set_sector_z(viewing_turf.z)
 
-	if(rock.displaying_layers)
+	var/ready = viewing_turf && rock.displaying_layers && rock.applied_skybox_data
+	if(ready)
 		displaying_client.screen |= rock
 		ADD_TRAIT(src, TRAIT_PARALLAX_DISPLAYED, TRAIT_GENERIC)
 	else
 		REMOVE_TRAIT(src, TRAIT_PARALLAX_DISPLAYED, TRAIT_GENERIC)
-	sync_parallax_plane_masters()
-
-	if(!rock.displaying_layers)
 		displaying_client.screen -= rock
+	sync_parallax_plane_masters()
+	return ready
+
+/datum/hud/proc/on_parallax_ready(datum/source)
+	SIGNAL_HANDLER
+	UnregisterSignal(source, COMSIG_SUBSYSTEM_POST_INITIALIZE)
+	update_parallax_pref()
 
 /datum/hud/proc/has_active_parallax()
 	if(!HAS_TRAIT(src, TRAIT_PARALLAX_DISPLAYED))
@@ -29,7 +42,7 @@
 
 	var/client/displaying_client = mymob?.canon_client || mymob?.client
 	var/atom/movable/screen/parallax_home/rock = displaying_client?.parallax_rock
-	return !QDELETED(rock) && rock.displaying_layers && length(rock.parallax_layers) && (rock in displaying_client.screen)
+	return !QDELETED(rock) && rock.displaying_layers && rock.applied_skybox_data && (rock in displaying_client.screen)
 
 /datum/hud/proc/sync_parallax_plane_masters()
 	for(var/atom/movable/screen/plane_master/parallax_white/white as anything in get_true_plane_masters(PLANE_SPACE))
@@ -67,8 +80,8 @@
 	var/client/displaying_client = mymob?.canon_client || mymob?.client
 	if(!displaying_client)
 		return
-	check_parallax()
-	update_parallax()
+	if(check_parallax())
+		update_parallax()
 
 /// This sets which way the current area wants parallax to move
 /datum/hud/proc/set_parallax_movedir(new_parallax_movedir = NONE, skip_windups = FALSE)
@@ -132,18 +145,16 @@
 /datum/hud/proc/update_parallax()
 	var/client/displaying_client = mymob?.canon_client || mymob?.client
 	var/atom/movable/screen/parallax_home/rock = displaying_client?.parallax_rock
-	if(!rock || !rock.displaying_layers)
-		return
-
-	rock.prune_deleted_layers()
-	if(!rock.displaying_layers || !length(rock.parallax_layers))
-		return
-
-	var/turf/posobj = get_turf(displaying_client.eye)
+	var/turf/posobj = get_turf(displaying_client?.eye)
 	if(!posobj)
 		return
 
-	rock.set_sector_z(posobj.z)
+	if(!has_active_parallax() || !rock.has_valid_layers())
+		if(!check_parallax())
+			return
+		rock = displaying_client.parallax_rock
+	else if(rock.current_sector_z != posobj.z)
+		rock.set_sector_z(posobj.z)
 
 	var/area/areaobj = posobj.loc
 	set_parallax_movedir(areaobj?.parallax_movedir || NONE)
@@ -205,7 +216,7 @@
 /atom/movable/proc/update_parallax_contents()
 	var/list/client_mobs = LAZYACCESS(important_recursive_contents, RECURSIVE_CONTENTS_CLIENT_MOBS)
 	for(var/mob/client_mob as anything in client_mobs)
-		if(client_mob?.client?.parallax_rock?.displaying_layers && client_mob.hud_used)
+		if(client_mob?.client && client_mob.hud_used)
 			client_mob.hud_used.update_parallax()
 
 /mob/proc/update_parallax_teleport()
@@ -231,6 +242,10 @@
 	if(. && client)
 		client.update_parallax_after_movement(old_z != GET_Z(src))
 
+// Both objects need their client argument even during a map load.
+INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_home)
+INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
+
 /// Root object for parallax. All parallax layers are drawn onto this and managed here.
 /atom/movable/screen/parallax_home
 	icon = null
@@ -246,6 +261,8 @@
 	var/animate_parallax = FALSE
 	var/client/owner
 	var/current_sector_z
+	/// The cache entry last applied to this viewer. Sector and event changes replace it even on the same z.
+	var/list/applied_skybox_data
 
 /atom/movable/screen/parallax_home/Initialize(mapload, datum/hud/hud_owner, client/owner)
 	. = ..()
@@ -274,7 +291,7 @@
 
 /atom/movable/screen/parallax_home/proc/set_layer_settings(layers_to_draw, draw_skybox_layers, animate_parallax)
 	src.animate_parallax = animate_parallax
-	if(src.layers_to_draw == layers_to_draw && src.draw_skybox_layers == draw_skybox_layers)
+	if(src.layers_to_draw == layers_to_draw && src.draw_skybox_layers == draw_skybox_layers && has_valid_layers())
 		return
 	src.layers_to_draw = layers_to_draw
 	src.draw_skybox_layers = draw_skybox_layers
@@ -308,7 +325,6 @@
 		for(var/layer_type in SSparallax.get_skybox_layer_types())
 			var/atom/movable/screen/parallax_layer/skybox_layer = new layer_type(null, null, owner)
 			parallax_layers_cached += skybox_layer
-		refresh_skybox_layers()
 
 	for(var/space_layer in 1 to layers_to_draw)
 		var/atom/movable/screen/parallax_layer/parallax = generate_space_layer(space_layer)
@@ -321,44 +337,39 @@
 	owner?.clear_parallax_animate_timers()
 	hide_layers()
 	QDEL_LIST(parallax_layers_cached)
+	applied_skybox_data = null
 
-/atom/movable/screen/parallax_home/proc/prune_deleted_layers()
-	var/list/deleted_layers
-	for(var/atom/movable/screen/parallax_layer/layer as anything in parallax_layers_cached)
-		if(QDELETED(layer))
-			LAZYADD(deleted_layers, layer)
-	for(var/atom/movable/screen/parallax_layer/layer as anything in parallax_layers)
-		if(QDELETED(layer))
-			LAZYADD(deleted_layers, layer)
-
-	if(!length(deleted_layers))
+/// A deleted child can leave a nonempty cache even though the backdrop is gone.
+/atom/movable/screen/parallax_home/proc/has_valid_layers()
+	if(!displaying_layers || !length(parallax_layers) || length(vis_contents) != length(parallax_layers))
 		return FALSE
-
-	parallax_layers_cached -= deleted_layers
-	parallax_layers -= deleted_layers
-	vis_contents -= deleted_layers
-	if(displaying_layers && !length(parallax_layers))
-		hide_layers()
+	if(draw_skybox_layers && length(parallax_layers) < length(SSparallax.get_skybox_layer_types()))
+		return FALSE
+	for(var/atom/movable/screen/parallax_layer/layer as anything in parallax_layers)
+		if(QDELETED(layer) || layer.owner != owner)
+			return FALSE
 	return TRUE
 
 /atom/movable/screen/parallax_home/proc/set_sector_z(new_z)
-	if(current_sector_z == new_z)
-		return
-	current_sector_z = new_z
+	if(current_sector_z != new_z)
+		current_sector_z = new_z
+		applied_skybox_data = null
 	refresh_skybox_layers()
 
 /atom/movable/screen/parallax_home/proc/refresh_skybox_layers()
-	if(!current_sector_z)
+	if(!current_sector_z || !displaying_layers)
 		return
 
-	prune_deleted_layers()
 	var/list/layer_data = SSparallax.get_skybox_layer_data(current_sector_z)
+	if(!layer_data || applied_skybox_data == layer_data)
+		return
 	for(var/atom/movable/screen/parallax_layer/layer as anything in parallax_layers_cached)
 		if(QDELETED(layer))
 			continue
 		if(istype(layer, /atom/movable/screen/parallax_layer/skybox))
 			var/atom/movable/screen/parallax_layer/skybox/skybox_layer = layer
 			skybox_layer.apply_skybox_layer_data(current_sector_z, layer_data)
+	applied_skybox_data = layer_data
 
 /atom/movable/screen/parallax_layer
 	icon = 'icons/skybox/parallax.dmi'

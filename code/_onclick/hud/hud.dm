@@ -339,6 +339,8 @@ GLOBAL_LIST(global_huds)
 
 	mymob.instantiate_hud(src, ui_style, ui_color, ui_alpha)
 
+	// Some HUDs replace client.screen. Restore the skybox before showing its planes.
+	check_parallax()
 	plane_masters_update()
 
 /datum/hud/proc/plane_masters_update()

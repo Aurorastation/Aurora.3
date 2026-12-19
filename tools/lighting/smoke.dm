@@ -38,6 +38,7 @@
 		var/datum/lighting_smoke_suite/suite = new
 		suite.run_checks()
 		suite.check_fixture_lighting()
+		suite.check_skybox()
 		world.log << "LIGHTING_SMOKE_RESULT checks=[suite.checks] failures=[suite.failures]"
 		text2file("checks=[suite.checks] failures=[suite.failures]", "lighting-smoke.test.result")
 		del(world)
@@ -92,6 +93,44 @@
 	qdel(grate)
 	check(site.can_lay_cable(), "removing the grate restores access to the plating")
 	qdel(wire)
+
+/datum/lighting_smoke_suite/proc/check_skybox()
+	// A client can build its HUD while map loading defers regular atom initialization.
+	SSatoms.map_loader_begin(REF(src))
+	var/datum/plane_master_group/group = new("early login")
+	var/atom/movable/screen/plane_master/parallax/parallax = group.get_plane(PLANE_SPACE_PARALLAX)
+	var/atom/movable/screen/parallax_home/home = new
+	// Templates use the real layer types without requiring a network client.
+	for(var/layer_type in SSparallax.get_skybox_layer_types())
+		home.parallax_layers_cached += new layer_type(null, null, null, TRUE)
+	SSatoms.map_loader_stop(REF(src))
+	check(parallax?.home == group && parallax.offset_already_updated, "early login initializes the parallax plane immediately")
+	check(parallax?.get_relay_to(GET_NEW_PLANE(PLANE_SPACE_PARALLAX, 1)), "early login mirrors the skybox to the lower deck")
+	check(SSatoms.initialized == INITIALIZATION_INNEW_REGULAR, "the map loader restores normal initialization")
+	qdel(group)
+
+	SSatlas.current_sector = new /datum/space_sector/tau_ceti
+	SSparallax.build_space_appearances()
+	var/turf/space/space_type = /turf/space
+	check(SSparallax.space_appearance:icon_state == initial(space_type.icon_state), "space falls back to its normal tile before parallax is ready")
+	home.display_layers()
+	var/atom/movable/screen/parallax_layer/skybox/backdrop/backdrop = locate() in home.parallax_layers
+	SSparallax.skybox_layer_cache["1"] = list("sector_icon" = "ceti")
+	home.set_sector_z(1)
+	check(home.has_valid_layers() && backdrop.icon_state == "ceti", "initial skybox displays the current sector")
+	SSparallax.skybox_layer_cache["1"] = list("sector_icon" = "star_nursery")
+	home.set_sector_z(1)
+	check(backdrop.icon_state == "star_nursery", "a sector change replaces the backdrop without changing decks")
+	SSparallax.skybox_layer_cache["2"] = SSparallax.skybox_layer_cache["1"]
+	home.set_sector_z(2)
+	check(backdrop.current_z == 2, "connected decks sharing a skybox still update their z level")
+	home.vis_contents -= backdrop
+	check(!home.has_valid_layers(), "a detached backdrop invalidates the cached layers")
+	home.vis_contents += backdrop
+	qdel(backdrop)
+	check(!home.has_valid_layers(), "remaining layers cannot hide a deleted backdrop")
+	qdel(home)
+	SSparallax.skybox_layer_cache.Cut()
 
 /datum/lighting_smoke_suite/proc/run_checks()
 	GLOB.config.starlight = FALSE
