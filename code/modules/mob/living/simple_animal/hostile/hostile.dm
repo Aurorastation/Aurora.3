@@ -535,7 +535,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 				continue
 			if(istype(obstacle, /obj/structure/barricade))
 				var/obj/structure/barricade/barricade = obstacle
-				if(side == next_turf && barricade.barrier_block_chance() >= 100 && get_dist(origin, barricade) > 1)
+				if(side == next_turf && barricade.get_coverage() >= 100 && get_dist(origin, barricade) > 1)
 					return TRUE
 				continue
 			if(!obstacle.density)

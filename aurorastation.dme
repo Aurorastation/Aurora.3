@@ -1780,6 +1780,7 @@
 #include "code\modules\admin\ticket.dm"
 #include "code\modules\admin\topic.dm"
 #include "code\modules\admin\buildmode\advanced.dm"
+#include "code\modules\admin\buildmode\ai_control.dm"
 #include "code\modules\admin\buildmode\basic.dm"
 #include "code\modules\admin\buildmode\buildmode.dm"
 #include "code\modules\admin\buildmode\buttons.dm"

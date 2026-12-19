@@ -979,6 +979,8 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 /client/MouseDrag(src_object, over_object, src_location, over_location, src_control, over_control, params)
 	SEND_SIGNAL(src, COMSIG_CLIENT_MOUSEDRAG, src_object, over_object, src_location, over_location, src_control, over_control, params)
 	var/list/modifiers = params2list(params)
+	var/datum/click_handler/build_mode/build_handler = astype(mob?.GetClickHandler())
+	build_handler?.UpdateDragPreview(src_object, over_object, modifiers)
 
 	if(!drag_start) // If we're just starting to drag
 		drag_start = world.time
@@ -1006,7 +1008,9 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	SHOULD_NOT_OVERRIDE(TRUE)
 
 	SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_DRAG, FALSE)
-	..()
+	var/datum/click_handler/build_mode/build_handler = astype(mob?.GetClickHandler())
+	if(!build_handler?.OnDrag(src_object, over_object, params))
+		..()
 	drag_start = 0
 	drag_details = null
 
@@ -1076,6 +1080,8 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 			sleep(G.fire_delay)
 
 /client/MouseUp(object, location, control, params)
+	var/datum/click_handler/build_mode/build_handler = astype(mob?.GetClickHandler())
+	build_handler?.ClearDragPreview()
 	if(SEND_SIGNAL(src, COMSIG_CLIENT_MOUSEUP, object, location, control, params) & COMPONENT_CLIENT_MOUSEUP_INTERCEPT)
 		src = src //This doesn't do shit, when you implement click interception change this
 	autofire_aiming_at[1] = null

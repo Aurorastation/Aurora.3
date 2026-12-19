@@ -101,14 +101,48 @@
 		qdel(target_mob)
 		return TEST_FAIL("Hostile AI failed to execute its simple mob melee interface.")
 
+	target_mob.ai_holder.admin_paused = TRUE
+	target_mob.ai_holder.go_sleep()
+	target_mob.ai_holder.react_to_attack(hostile_mob)
+	if(target_mob.ai_holder.stance != AI_STANCE_SLEEP || target_mob.ai_holder.target)
+		qdel(hostile_mob)
+		qdel(target_mob)
+		return TEST_FAIL("A staff-paused mob reacted to an attacker.")
+	target_mob.ai_holder.admin_paused = FALSE
+	if(!target_mob.ai_holder.go_wake() || !target_mob.thinking_enabled || !(target_mob in SSmob_ai.processing))
+		qdel(hostile_mob)
+		qdel(target_mob)
+		return TEST_FAIL("A staff-paused mob could not resume its AI.")
 	target_mob.ai_holder.react_to_attack(hostile_mob)
 	if(target_mob.ai_holder.stance != AI_STANCE_FLEE || target_mob.ai_holder.target != hostile_mob)
 		qdel(hostile_mob)
 		qdel(target_mob)
 		return TEST_FAIL("Passive AI did not acquire and flee from its attacker through the holder.")
 
-	qdel(hostile_mob)
 	qdel(target_mob)
+	var/obj/structure/table/test_table = new(target_turf)
+	var/datum/ai_holder/hostile_ai = hostile_mob.ai_holder
+	if(hostile_ai.can_attack(test_table, FALSE) || !hostile_ai.force_attack(test_table) || !hostile_ai.can_attack(test_table, FALSE))
+		qdel(test_table)
+		qdel(hostile_mob)
+		return TEST_FAIL("A structure was not restricted to staff-issued attack orders.")
+	var/old_table_health = test_table.health
+	hostile_mob.hostile_last_attack = world.time - hostile_mob.get_hostile_attack_delay()
+	hostile_ai.engage_target()
+	var/damaged_table = QDELETED(test_table) || test_table.health < old_table_health
+	qdel(test_table)
+	var/turf/opaque_target = get_step(hostile_turf, EAST)
+	var/turf_order_accepted = FALSE
+	if(opaque_target)
+		var/original_opacity = opaque_target.opacity
+		opaque_target.opacity = TRUE
+		turf_order_accepted = !is_in_sight(hostile_mob, opaque_target) && hostile_ai.force_attack(opaque_target) && hostile_ai.can_attack(opaque_target)
+		opaque_target.opacity = original_opacity
+	qdel(hostile_mob)
+	if(!damaged_table)
+		return TEST_FAIL("The staff-ordered AI failed to damage a structure in melee range.")
+	if(!turf_order_accepted)
+		return TEST_FAIL("The AI rejected a staff-issued attack order against an opaque turf.")
 	return TEST_PASS("Polaris AI holders acquire, attack, and flee through Aurora simple mob interfaces.")
 
 /mob/living/simple_animal/hostile/syndicate/ranged/unit_test_reload
