@@ -76,6 +76,7 @@
 	data["processing"] = program.memory["processing"]
 	data["purge"] = program.memory["purge"]
 	data["secure"] = program.memory["secure"]
+	data["fast_cycle"] = program.memory["fast_cycle"]
 
 	return data
 
@@ -113,6 +114,7 @@
 	data["interior_door_power"] = program.memory["interior_status"]["power"]
 	data["pump_status"] = program.memory["pump_status"]
 	data["processing"] = program.memory["processing"]
+	data["fast_cycle"] = program.memory["fast_cycle"]
 
 	return data
 

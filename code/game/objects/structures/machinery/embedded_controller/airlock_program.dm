@@ -10,6 +10,9 @@
 #define TARGET_OUTOPEN		-2
 
 #define SENSOR_TOLERANCE	1
+/// Depressurizing is exponential decay (the vent removes a fixed fraction per tick), so chasing the last kPa takes
+/// disproportionately long. In fast mode, finish within this many kPa of the target, the remainder bleeds off when the door opens.
+#define FAST_DEPRESSURIZE_TOLERANCE	5
 
 
 /datum/computer/file/embedded_program/airlock
@@ -42,8 +45,9 @@
 	memory["target_pressure"] = ONE_ATMOSPHERE
 	memory["purge"] = 0
 	memory["secure"] = 0
+	memory["fast_cycle"] = TRUE	//stop depressurizing early rather than chasing the last few kPa
 
-	if (istype(M, /obj/structure/machinery/embedded_controller/radio/airlock))	//if our controller is an airlock controller than we can auto-init our tags
+	if (istype(M,/obj/structure/machinery/embedded_controller/radio/airlock))	//if our controller is an airlock controller than we can auto-init our tags
 		var/obj/structure/machinery/embedded_controller/radio/airlock/controller = M
 		cycle_to_external_air = controller.cycle_to_external_air
 		if(cycle_to_external_air)
@@ -159,6 +163,12 @@
 				state = STATE_PREPARE
 				target_state = TARGET_NONE
 
+		if("fast_cycle")
+			memory["fast_cycle"] = TRUE
+
+		if("total_cycle")
+			memory["fast_cycle"] = FALSE
+
 		if("secure")
 			memory["secure"] = !memory["secure"]
 			if(memory["secure"])
@@ -235,26 +245,22 @@
 
 		if(STATE_PRESSURIZE)
 			if(memory["chamber_sensor_pressure"] >= memory["target_pressure"] - SENSOR_TOLERANCE)
-				//not done until the pump has reported that it's off
+				//not done until the pump has reported that it's off, unless in fast mode, where the doors open right away
 				if(memory["pump_status"] != "off")
-					signalPump(tag_airpump, 0)
-					if(cycle_to_external_air)
-						signalPump(tag_pump_out_internal, 0)
-						signalPump(tag_pump_out_external, 0)
-				else
+					stop_pumps()
+				if(memory["pump_status"] == "off" || memory["fast_cycle"])
 					cycleDoors(target_state)
 					state = STATE_IDLE
 					target_state = TARGET_NONE
 
 
 		if(STATE_DEPRESSURIZE)
-			if(memory["chamber_sensor_pressure"] <= memory["target_pressure"] + SENSOR_TOLERANCE)
+			if(memory["chamber_sensor_pressure"] <= memory["target_pressure"] + (memory["fast_cycle"] ? FAST_DEPRESSURIZE_TOLERANCE : SENSOR_TOLERANCE))
+				//fast mode skips waiting for the pump to confirm it has stopped, but never during a purge, as the refill that follows reverses the pump
+				var/skip_pump_confirmation = memory["fast_cycle"] && !memory["purge"]
 				if(memory["pump_status"] != "off")
-					signalPump(tag_airpump, 0)
-					if(cycle_to_external_air)
-						signalPump(tag_pump_out_internal, 0)
-						signalPump(tag_pump_out_external, 0)
-				else
+					stop_pumps()
+				if(memory["pump_status"] == "off" || skip_pump_confirmation)
 					if(memory["purge"])
 						memory["purge"] = 0
 						memory["target_pressure"] = (target_state == TARGET_INOPEN ? memory["internal_sensor_pressure"] : memory["external_sensor_pressure"])
@@ -300,6 +306,12 @@
 	state = STATE_IDLE
 	target_state = TARGET_OUTOPEN
 	memory["purge"] = cycle_to_external_air
+
+/datum/computer/file/embedded_program/airlock/proc/stop_pumps()
+	signalPump(tag_airpump, 0)
+	if(cycle_to_external_air)
+		signalPump(tag_pump_out_internal, 0)
+		signalPump(tag_pump_out_external, 0)
 
 /datum/computer/file/embedded_program/airlock/proc/close_doors()
 	toggleDoor(memory["interior_status"], tag_interior_door, 1, "close")
@@ -444,3 +456,4 @@ send an additional command to open the door again.
 #undef TARGET_OUTOPEN
 
 #undef SENSOR_TOLERANCE
+#undef FAST_DEPRESSURIZE_TOLERANCE

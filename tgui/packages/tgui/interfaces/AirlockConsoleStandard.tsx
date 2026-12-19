@@ -21,6 +21,7 @@ export type StandardAirlockConsoleData = {
   interior_door_state: string;
   pump_status: 'off' | 'release' | 'siphon' | 'unknown';
   processing: boolean;
+  fast_cycle: BooleanLike;
 };
 
 const doorStatus = (state: string, lock: string, power?: BooleanLike) => {
@@ -142,6 +143,22 @@ export const AirlockConsoleStandard = (props) => {
               icon="circle-exclamation"
               color="yellow"
               onClick={() => act('command', { command: 'force_int' })}
+            />
+          </Box>
+          <Box>
+            <Button
+              content="Fast"
+              icon="gauge-high"
+              tooltip="Prioritizes airlock speed at the expense of some lost air."
+              selected={!!data.fast_cycle}
+              onClick={() => act('command', { command: 'fast_cycle' })}
+            />
+            <Button
+              content="Total"
+              icon="wind"
+              tooltip="Prioritizes total depressurization and air exchange at the expense of speed."
+              selected={!data.fast_cycle}
+              onClick={() => act('command', { command: 'total_cycle' })}
             />
           </Box>
         </Section>
