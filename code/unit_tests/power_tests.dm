@@ -92,3 +92,146 @@
 	else
 		TEST_PASS("All areas had accurate power use values.")
 	return 1
+
+/datum/unit_test/jumper_cables
+	name = "POWER: Jumper cables supply one area or wired machine"
+	groups = list("machinery")
+
+/datum/unit_test/jumper_cables/start_test()
+	// Use an unpowered area without switching off equipment used by other tests.
+	var/turf/location
+	for(var/turf/space/candidate in world)
+		if(candidate.x <= TRANSITIONEDGE + /obj/item/jumper_cables::cable_length + 1 || candidate.y <= TRANSITIONEDGE + 1)
+			continue
+		if(!istype(candidate.loc, /area/space) || get_step(candidate, WEST)?.loc != candidate.loc || get_step(candidate, SOUTH)?.loc != candidate.loc)
+			continue
+		if(!istype(get_step(candidate, NORTH), /turf/space) || !istype(get_step(candidate, NORTHWEST), /turf/space))
+			continue
+		location = candidate
+		break
+	TEST_ASSERT(location, "No unpowered test turf found.")
+	var/area/test_area = get_area(location)
+	var/mob/living/carbon/human/user = new(location)
+	var/obj/item/jumper_cables/leads = new(location)
+	var/obj/item/storage/backpack/cell/pack = new(location)
+	TEST_ASSERT(user.put_in_active_hand(leads), "Could not hold the cables.")
+	TEST_ASSERT(user.equip_to_slot_if_possible(pack, slot_back_str), "Could not wear the cell backpack.")
+
+	var/obj/structure/machinery/vending/engivend/noid/vendor = new(get_step(location, WEST))
+	var/obj/structure/machinery/door/airlock/glass/door = new(get_step(location, SOUTH))
+	TEST_ASSERT((vendor.stat & NOPOWER) && !door.arePowerSystemsOn(), "Both machines must start unpowered.")
+	leads.resolve_attackby(vendor, user)
+	TEST_ASSERT_NULL(vendor.jumper_cables, "An empty pack powered the vendor.")
+
+	var/obj/item/cell/first = new(pack)
+	var/obj/item/cell/high/second = new(pack)
+	first.charge = vendor.vend_power_usage * CELLRATE / 2
+	var/old_oneoff = test_area.oneoff_equip
+	leads.resolve_attackby(vendor, user)
+	TEST_ASSERT(vendor.operable() && !door.arePowerSystemsOn(), "The connection did not isolate the vendor.")
+	vendor.power_change()
+	TEST_ASSERT(vendor.powered() && vendor.operable(), "An area update cancelled portable power.")
+	var/datum/data/vending_product/product = vendor.product_records[1]
+	var/old_stock = product.amount
+	vendor.vend(product, user)
+	TEST_ASSERT_EQUAL(product.amount, old_stock - 1, "The vendor failed to vend.")
+	TEST_ASSERT(!first.charge && second.charge < second.maxcharge, "The vend did not draw across both cells.")
+	TEST_ASSERT_EQUAL(test_area.oneoff_equip, old_oneoff, "The vend also billed the area.")
+	var/old_load = test_area.used_equip
+	vendor.update_use_power(POWER_USE_IDLE)
+	var/old_charge = second.charge
+	leads.process(1)
+	TEST_ASSERT(second.charge < old_charge, "Idle consumption did not drain the pack.")
+	TEST_ASSERT_EQUAL(test_area.used_equip, old_load, "The area was also billed for idle consumption.")
+	leads.attack_self(user)
+	TEST_ASSERT((vendor.stat & NOPOWER) && !vendor.jumper_cables, "Disconnecting left the vendor powered.")
+	TEST_ASSERT_EQUAL(test_area.used_equip, old_load + vendor.idle_power_usage, "Disconnecting did not restore the area load.")
+	leads.resolve_attackby(vendor, user)
+	pack.remove_from_storage(second, location)
+	TEST_ASSERT(!leads.connected && !vendor.powered(), "Removing the last charged cell left the vendor powered.")
+	pack.handle_item_insertion(second, TRUE, user)
+	leads.resolve_attackby(vendor, user)
+	TEST_ASSERT(vendor.powered(), "The vendor did not reconnect after refilling the backpack.")
+	user.drop_item()
+	TEST_ASSERT(!leads.connected && !vendor.powered(), "Dropping the leads left the vendor powered.")
+	TEST_ASSERT(user.put_in_active_hand(leads), "Could not pick the cables back up.")
+	qdel(vendor)
+
+	leads.resolve_attackby(door, user)
+	TEST_ASSERT(door.arePowerSystemsOn(), "An airlock on the environment channel did not power up.")
+	door.locked = TRUE
+	TEST_ASSERT(!door.can_open(), "Jumper cables bypassed the bolts.")
+	door.locked = FALSE
+	old_charge = second.charge
+	user.swap_hand()
+	door.attack_hand(user)
+	TEST_ASSERT(door.operating && second.charge < old_charge, "The airlock did not start opening on cell power.")
+	user.swap_hand()
+	var/datum/beam/access_cable/beam = leads.cable_beam
+	TEST_ASSERT(istype(beam) && beam.visual, "The jumper cables did not create a smooth cable.")
+	var/obj/effect/ebeam/access_cable/visual = beam.visual
+	// The top of the cable sprite must land on the center of the airlock one tile south.
+	var/matrix/cable_transform = visual.transform
+	TEST_ASSERT_EQUAL(cable_transform.c + cable_transform.b * world.icon_size / 2, 0, "The cable missed the airlock horizontally.")
+	TEST_ASSERT_EQUAL(cable_transform.f + cable_transform.e * world.icon_size / 2, -world.icon_size, "The cable missed the airlock vertically.")
+	user.set_glide_size(8)
+	TEST_ASSERT(step(user, NORTHWEST), "Could not take a diagonal step with the cables.")
+	TEST_ASSERT(beam.visual == visual && visual.loc == user.loc && length(beam.elements) == 1, "Moving rebuilt or detached the cable.")
+	TEST_ASSERT(beam.origin_glide.offset_x == world.icon_size && beam.origin_glide.offset_y == -world.icon_size, "The cable missed part of the diagonal step.")
+	TEST_ASSERT(door.arePowerSystemsOn(), "Moving within reach interrupted power.")
+	user.forceMove(locate(location.x - leads.cable_length - 1, location.y, location.z))
+	TEST_ASSERT(!leads.connected && !door.arePowerSystemsOn(), "Walking out of reach did not unplug the airlock.")
+	TEST_ASSERT(QDELETED(visual), "The cable remained visible after disconnecting.")
+	qdel(door)
+	user.forceMove(location)
+
+	var/obj/structure/machinery/power/radial_floodlight/light = new(get_step(location, WEST))
+	light.anchored = TRUE
+	leads.resolve_attackby(light, user)
+	old_charge = second.charge
+	user.swap_hand()
+	light.attack_hand(user)
+	light.process()
+	TEST_ASSERT(light.on && !light.powernet, "The wired light failed without a cable knot.")
+	TEST_ASSERT_EQUAL(second.charge, old_charge - light.active_power_usage * CELLRATE, "Wired load charged incorrectly.")
+	var/datum/powernet/network = new
+	network.add_machine(light)
+	network.avail = light.active_power_usage
+	light.process()
+	TEST_ASSERT(!network.load && !network.newavail, "The jumper connection drew from or backfed the powernet.")
+	user.swap_hand()
+	leads.attack_self(user)
+	light.process()
+	TEST_ASSERT(light.on && network.load == light.active_power_usage, "The light did not resume using its wire.")
+	leads.resolve_attackby(light, user)
+	second.charge = 1
+	light.process()
+	TEST_ASSERT(!light.on && !leads.connected && !second.charge, "An insufficient supply kept the light running.")
+	qdel(light)
+	if(!QDELETED(network))
+		qdel(network)
+
+	user.swap_hand()
+	var/obj/item/cell/loose = new(location)
+	TEST_ASSERT(user.put_in_active_hand(loose), "Could not hold a loose cell.")
+	loose.resolve_attackby(leads, user)
+	TEST_ASSERT_EQUAL(loose.loc, leads, "The cell was not clipped onto the cables.")
+	TEST_ASSERT_EQUAL(leads.get_cell(), loose, "The clipped cell was not detected.")
+	user.swap_hand()
+	TEST_ASSERT_EQUAL(user.get_active_hand(), leads, "Could not select the cables after clipping the cell.")
+	var/obj/structure/machinery/power/emitter/emitter = new(get_step(location, WEST))
+	TEST_ASSERT(emitter.accepts_jumper_cables() && user.Adjacent(emitter) && !emitter.IsObscured(), "The emitter is not accessible.")
+	leads.resolve_attackby(emitter, user)
+	TEST_ASSERT_EQUAL(leads.cell_holder, leads, "The cables did not select the clipped cell over the worn pack.")
+	TEST_ASSERT_EQUAL(emitter.jumper_cables, leads, "The emitter did not receive a connection.")
+	TEST_ASSERT_EQUAL(emitter.available_wired_power(), loose.charge / CELLRATE, "The clipped cell did not supply the emitter.")
+	qdel(emitter)
+	TEST_ASSERT_NULL(leads.connected, "Deleting a machine left the leads attached.")
+	leads.attack_self(user)
+	TEST_ASSERT(user.is_holding(loose), "The clipped cell was not recovered.")
+	qdel(loose)
+	qdel(leads)
+	qdel(pack)
+	qdel(user)
+	TEST_PASS("Cables isolated both power paths and released their connections.")
+	return TRUE

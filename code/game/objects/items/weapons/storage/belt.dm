@@ -101,6 +101,7 @@
 		/obj/item/multitool,
 		/obj/item/flashlight,
 		/obj/item/stack/cable_coil,
+		/obj/item/jumper_cables,
 		/obj/item/t_scanner,
 		/obj/item/analyzer,
 		/obj/item/taperoll/engineering,

@@ -1,4 +1,5 @@
 /obj/structure/machinery/power/crystal_agitator
+	uses_wired_power = TRUE
 	name = "crystal agitator"
 	desc = "A device of incredibly niche design. This agitator disturbs the ashy turf around it, causing chemical crystals to form."
 	icon = 'icons/obj/crystal_agitator.dmi'
@@ -66,7 +67,7 @@
 /obj/structure/machinery/power/crystal_agitator/process()
 	if(!active)
 		return
-	if(stat & (BROKEN) || !powernet)
+	if((stat & BROKEN) || (!powernet && !jumper_cables))
 		return
 	if(last_agitation + agitation_rate > world.time)
 		return
@@ -74,9 +75,7 @@
 		toggle_active()
 		return
 
-	var/actual_load = POWER_DRAW(src, active_power_usage)
-	DRAW_POWER(src, active_power_usage)
-	if(actual_load < active_power_usage)
+	if(draw_wired_power(active_power_usage, powernet, full_load = TRUE) < active_power_usage)
 		toggle_active()
 		return
 

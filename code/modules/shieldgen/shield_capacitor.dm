@@ -1,4 +1,5 @@
 /obj/structure/machinery/shield_capacitor
+	uses_wired_power = TRUE
 	name = "shield capacitor"
 	desc = "Machine that charges a shield generator."
 	icon = 'icons/obj/machinery/shielding.dmi'
@@ -167,11 +168,9 @@
 	if (C)
 		PN = C.powernet
 
-	if (PN)
-		var/power_draw = between(0, max_charge - stored_charge, charge_rate) //what we are trying to draw
-		power_draw = POWERNET_POWER_DRAW(PN, power_draw) //what we actually get
-		DRAW_FROM_POWERNET(PN, power_draw)
-		stored_charge += power_draw
+	if(PN || jumper_cables)
+		var/power_draw = between(0, max_charge - stored_charge, charge_rate)
+		stored_charge += draw_wired_power(power_draw, PN)
 
 	time_since_fail++
 	if(stored_charge < last_stored_charge)

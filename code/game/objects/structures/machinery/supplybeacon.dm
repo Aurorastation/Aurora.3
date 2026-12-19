@@ -21,6 +21,7 @@
 	qdel(src)
 
 /obj/structure/machinery/power/supply_beacon
+	uses_wired_power = TRUE
 	name = "supply beacon"
 	desc = "A bulky moonshot supply beacon. Someone has been messing with the wiring."
 	icon = 'icons/obj/supplybeacon.dmi'
@@ -45,8 +46,8 @@
 
 /obj/structure/machinery/power/supply_beacon/attackby(obj/item/attacking_item, mob/user)
 	if(!use_power && attacking_item.tool_behaviour == TOOL_WRENCH)
-		if(!anchored && !connect_to_network())
-			to_chat(user, SPAN_WARNING("This device must be placed over an exposed cable."))
+		if(!anchored && !connect_to_network() && !jumper_cables)
+			to_chat(user, SPAN_WARNING("This device needs an exposed cable or jumper cables."))
 			return TRUE
 		anchored = !anchored
 		user.visible_message(SPAN_NOTICE("\The [user] [anchored ? "secures" : "unsecures"] \the [src]."))
@@ -75,7 +76,7 @@
 /obj/structure/machinery/power/supply_beacon/proc/activate(var/mob/user)
 	if(expended)
 		return
-	if(POWER_SURPLUS(src) < 500)
+	if((jumper_cables ? jumper_cables.available_power() : POWER_SURPLUS(src)) < 500)
 		if(user) to_chat(user, SPAN_NOTICE("The connected wire doesn't have enough current."))
 		return
 	update_use_power(POWER_USE_ACTIVE)
@@ -104,8 +105,12 @@
 		return PROCESS_KILL
 	if(!use_power)
 		return
-	var/can_draw = (POWER_DRAW(src, 500) >= 500)
-	DRAW_POWER(src, can_draw)
+	var/can_draw
+	if(jumper_cables)
+		can_draw = jumper_cables.supply_power(500) >= 500
+	else
+		can_draw = POWER_DRAW(src, 500) >= 500
+		DRAW_POWER(src, can_draw)
 	if(!can_draw)
 		deactivate()
 		return

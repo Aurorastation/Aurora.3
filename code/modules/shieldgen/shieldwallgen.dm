@@ -24,6 +24,7 @@
 	var/power_draw = 200 KILO WATTS
 	var/max_stored_power = 1000 KILO WATTS
 	/// Draws directly from power net. Does not use APC power.
+	uses_wired_power = TRUE
 	use_power = POWER_USE_OFF
 
 /obj/structure/machinery/shieldwallgen/mechanics_hints(mob/user, distance, is_adjacent)
@@ -58,7 +59,7 @@
 		balloon_alert(user, "locked!")
 		return TRUE
 	if(!is_powered)
-		to_chat(user, SPAN_WARNING("The shield generator needs to be powered by wire underneath."))
+		to_chat(user, SPAN_WARNING("The shield generator needs a cable knot or jumper cables."))
 		return TRUE
 
 	if(power_state >= POWER_STARTING)
@@ -85,14 +86,12 @@
 	if(C)
 		PN = C.powernet // find the powernet of the connected cable
 
-	if(!PN)
+	if(!PN && !jumper_cables)
 		is_powered = FALSE
 		return FALSE
 
 	var/shieldload = between(500, max_stored_power - storedpower, (power_draw*seconds_per_tick))	//what we try to draw
-	shieldload = POWERNET_POWER_DRAW(PN, shieldload) //what we actually get
-	DRAW_FROM_POWERNET(PN, shieldload)
-	storedpower += shieldload
+	storedpower += draw_wired_power(shieldload, PN)
 
 	//If we're still in the red, then there must not be enough available power to cover our load.
 	if(storedpower <= 0)

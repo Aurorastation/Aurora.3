@@ -16,6 +16,10 @@
 	allow_quick_empty = TRUE
 	use_to_pickup = TRUE
 
+/obj/item/storage/backpack/cell/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += "Carry this backpack and use jumper cables on a machine to power it from the stored cells. The cables draw from each cell in turn."
+
 /obj/item/storage/backpack/cell/Initialize()
 	. = ..()
 	set_light(2, 0.75, LIGHT_COLOR_FIRE)

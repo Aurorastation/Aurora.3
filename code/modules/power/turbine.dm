@@ -32,6 +32,7 @@
 #define OVERHEAT_MESSAGE "Alert! The gas turbine generator's bearings have overheated. Initiating automatic cooling procedures. Manual restart is required."
 
 /obj/structure/machinery/power/compressor
+	uses_wired_power = TRUE
 	name = "gas turbine compressor"
 	desc = "The compressor stage of a gas turbine generator. A data panel for linking with a to a computer can be accessed with a screwdriver."
 	icon = 'icons/obj/pipeturbine.dmi'
@@ -200,7 +201,7 @@
 	rpm = max(0, rpm - (rpm*rpm)/(COMPFRICTION*efficiency))
 
 	if(!(stat & NOPOWER))
-		DRAW_POWER(src, 2800)
+		draw_wired_power(2800, powernet, full_load = TRUE)
 		if(rpm < 1000)
 			rpmtarget = 1000
 	else

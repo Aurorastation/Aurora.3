@@ -3,6 +3,7 @@
 //
 
 /obj/structure/machinery/power/tesla_beacon
+	uses_wired_power = TRUE
 	name = "emergency tesla beacon"
 	desc = "A beacon that is designed to be used as last resort to contain a tesla reactor's energy ball. " + SPAN_DANGER("A one time use device.")
 	icon = 'icons/obj/tesla_beacon.dmi'
@@ -13,7 +14,7 @@
 	var/active = FALSE
 
 /obj/structure/machinery/power/tesla_beacon/proc/activate(mob/user = null)
-	if(POWER_SURPLUS(src) < 1500)
+	if((jumper_cables ? jumper_cables.available_power() : POWER_SURPLUS(src)) < 1500)
 		if(user) to_chat(user, SPAN_NOTICE("The connected wire doesn't have enough current."))
 		return
 	for(var/A in SScalamity.singularities)
@@ -64,8 +65,8 @@
 			disconnect_from_network()
 			return TRUE
 		else
-			if(!connect_to_network())
-				to_chat(user, SPAN_NOTICE("\The [src] must be placed over an exposed cable."))
+			if(!connect_to_network() && !jumper_cables)
+				to_chat(user, SPAN_NOTICE("\The [src] needs an exposed cable or jumper cables."))
 				return TRUE
 			anchored = 1
 			to_chat(user, SPAN_NOTICE("You screw \the [src] to the floor and attach the cable."))
@@ -81,7 +82,11 @@
 /obj/structure/machinery/power/tesla_beacon/process()
 	if(!active)
 		return PROCESS_KILL
-	var/can_draw = POWER_DRAW(src, 1500) >= 1500
-	DRAW_POWER(src, can_draw)
+	var/can_draw
+	if(jumper_cables)
+		can_draw = jumper_cables.supply_power(1500) >= 1500
+	else
+		can_draw = POWER_DRAW(src, 1500) >= 1500
+		DRAW_POWER(src, can_draw)
 	if(!can_draw)
 		deactivate()

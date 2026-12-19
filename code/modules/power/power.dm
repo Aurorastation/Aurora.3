@@ -72,6 +72,14 @@
 	else
 		return "[amount] [units]"
 
+/// Generators, storage and distribution hardware must not relay a portable supply to the grid.
+/obj/structure/machinery/power/accepts_jumper_cables()
+	return uses_wired_power
+
+/// Check the input at this device without adding charge to its powernet.
+/obj/structure/machinery/power/proc/available_wired_power()
+	return jumper_cables ? jumper_cables.available_power() : POWER_AVAIL(src)
+
 /// Machines without a terminal will just return, no harm no fowl.
 /obj/structure/machinery/power/proc/disconnect_terminal()
 	return

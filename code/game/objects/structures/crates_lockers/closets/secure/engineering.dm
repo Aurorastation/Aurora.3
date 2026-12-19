@@ -140,6 +140,8 @@
 	new /obj/item/storage/toolbox/electrical(src)
 	new /obj/item/storage/toolbox/electrical(src)
 	new /obj/item/storage/toolbox/electrical(src)
+	new /obj/item/jumper_cables(src)
+	new /obj/item/storage/backpack/cell(src)
 	// 3 Power Control Boards
 	new /obj/item/module/power_control(src)
 	new /obj/item/module/power_control(src)
