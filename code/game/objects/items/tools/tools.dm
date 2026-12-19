@@ -234,6 +234,7 @@
 	light_system = MOVABLE_LIGHT
 	light_range = 1
 	light_color = LIGHT_COLOR_LAVA
+	light_on = FALSE
 
 	//Amount of OUCH when it's thrown
 	force = 3
@@ -324,7 +325,7 @@
 		delay *= 3
 
 	var/image/welding_sparks = overlay_image('icons/effects/effects.dmi', welding_state, flags = RESET_COLOR)
-	welding_sparks.plane = ABOVE_LIGHTING_PLANE
+	SET_PLANE_EXPLICIT(welding_sparks, ABOVE_LIGHTING_PLANE, target)
 	target.AddOverlays(welding_sparks)
 	. = ..()
 	target.CutOverlays(welding_sparks)

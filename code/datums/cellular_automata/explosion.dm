@@ -144,7 +144,7 @@
 		if(QDELETED(thing) || !thing.simulated || (thing in exploded_atoms))
 			continue
 		var/obj/object = thing
-		if(istype(object) && object.hides_under_flooring() && !in_turf.is_plating())
+		if(istype(object) && object.uses_undertile() && in_turf.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 			continue
 		thing.ex_act(severity, direction)
 		log_explosion_hit(thing)

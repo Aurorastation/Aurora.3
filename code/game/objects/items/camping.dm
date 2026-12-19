@@ -215,17 +215,17 @@
 		// Walls and corner seams use world-oriented DMI states on independent atoms.
 		// They therefore cannot inherit the deployed direction of the roof fabric.
 		if(!has_entrance_corner)
-			for(var/target_plane in list(C.plane, roof.plane))
+			for(var/target_plane in list(PLANE_TO_TRUE(C.plane), ROOF_PLANE))
 				add_visible_walls(canvas_turf, canvas_visuals, target_plane)
 				add_inner_corner_visuals(canvas_turf, canvas_visuals, target_plane)
 		if(perspective_fix && !is_bottom_wall)
 			roof.AddOverlays(overlay_image(roof.icon, "roof_[roof_location]_p"))
 		if(entrance_dir)
 			var/entrance_state = "canvas_entrance_[clockwise_treatment]_[counterclockwise_treatment]"
-			add_canvas_visual(canvas_turf, canvas_visuals, C.plane, entrance_state, entrance_dir, TRUE)
-			add_canvas_visual(canvas_turf, canvas_visuals, roof.plane, entrance_state, entrance_dir, TRUE)
+			add_canvas_visual(canvas_turf, canvas_visuals, PLANE_TO_TRUE(C.plane), entrance_state, entrance_dir, TRUE)
+			add_canvas_visual(canvas_turf, canvas_visuals, ROOF_PLANE, entrance_state, entrance_dir, TRUE)
 
-		roof.update_emissive_blocker()
+		roof.update_emissive_block()
 		var/mutable_appearance/roof_emissive_blocker = roof.emissive_overlay
 		if(entrance_filter && roof_emissive_blocker)
 			roof_emissive_blocker.filters += filter(arglist(entrance_filter))
@@ -234,7 +234,7 @@
 	grouped_structures += canvas_visuals
 	grouped_structures += floors
 	for(var/obj/structure/component/tent_canvas_visual/visual in canvas_visuals)
-		visual.update_emissive_blocker()
+		visual.update_emissive_block()
 
 	for(var/turf/target in target_turfs)
 		target.update_weather()
@@ -423,7 +423,7 @@
 	var/obj/structure/component/tent_canvas_visual/visual = new(origin)
 	visual.part_of = src
 	visual.color = color
-	visual.plane = target_plane
+	SET_PLANE_EXPLICIT(visual, target_plane, origin)
 	visual.icon_state = icon_state
 	visual.dir = visual_dir
 	if(clickable)
@@ -553,7 +553,7 @@
 
 /// Makes the tent roof follow the client's actual viewpoint rather than only the mob's location.
 /mob/proc/update_tent_roof_visibility()
-	var/atom/movable/screen/plane_master/roof/roof_plane = hud_used?.plane_masters["[ROOF_PLANE]"]
+	var/atom/movable/screen/plane_master/roof/roof_plane = hud_used?.get_plane_master(ROOF_PLANE)
 	if(!roof_plane)
 		return
 
@@ -567,7 +567,7 @@
 			if(istype(canvas.part_of, /datum/large_structure/tent))
 				inside_tent = TRUE
 				break
-	roof_plane.alpha = inside_tent ? 0 : 255
+	roof_plane.set_alpha(inside_tent ? 0 : 255)
 
 /**
  * Determines the state to use for each section of the tent
@@ -802,7 +802,8 @@
 	anchored = TRUE
 	density = FALSE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	layer = TURF_DETAIL_LAYER
+	plane = FLOOR_PLANE
+	layer = MID_TURF_LAYER
 	blocks_emissive = EMISSIVE_BLOCK_NONE
 
 /obj/structure/component/tent_floor/Initialize(mapload)
@@ -810,7 +811,7 @@
 	// Cables laid before the tent was deployed should also appear above its floor.
 	for(var/obj/structure/cable/cable in loc)
 		if(cable.level == 1)
-			cable.hide(FALSE)
+			cable.update_underfloor_from_turf()
 
 /obj/structure/component/tent_floor/Destroy()
 	var/turf/former_turf = get_turf(src)
@@ -818,7 +819,7 @@
 	if(former_turf)
 		for(var/obj/structure/cable/cable in former_turf)
 			if(cable.level == 1 && !former_turf.is_hole)
-				cable.hide(!former_turf.is_plating())
+				cable.update_underfloor_from_turf()
 	return .
 
 /// A standalone wall, corner, or entrance appearance. Keeping these separate from
