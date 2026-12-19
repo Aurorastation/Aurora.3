@@ -48,13 +48,25 @@
 			closest_targets += candidate
 	return closest_targets
 
+/datum/ai_holder/proc/force_attack(atom/order_target)
+	if(admin_paused || QDELETED(holder) || QDELETED(order_target) || holder == order_target || holder.z != order_target.z)
+		return FALSE
+	if(!ismob(order_target) && !isobj(order_target) && !isturf(order_target))
+		return FALSE
+	forget_everything()
+	if(!give_target(order_target) || target != order_target)
+		return FALSE
+	forced_attack_order = TRUE
+	return TRUE
+
 /datum/ai_holder/proc/give_target(atom/new_target, urgent = FALSE)
-	if(QDELETED(new_target) || new_target == holder)
+	if(admin_paused || QDELETED(new_target) || new_target == holder)
 		return FALSE
 	if(target == new_target)
 		return TRUE
 
 	var/atom/old_target = target
+	forced_attack_order = FALSE
 	target = new_target
 	lose_target_time = 0
 	track_target_position()
@@ -75,10 +87,10 @@
 /datum/ai_holder/proc/lose_target()
 	if(!target)
 		return remove_target()
-
 	if(can_attack(target, FALSE) && target_last_seen_turf && get_intelligence_level() >= AI_INTELLIGENCE_NORMAL)
 		var/atom/old_target = target
 		target = null
+		forced_attack_order = FALSE
 		lose_target_time = world.time
 		holder.AITargetChanged(old_target, null, FALSE)
 		set_stance(AI_STANCE_BLINDFIGHT)
@@ -97,6 +109,7 @@
 /datum/ai_holder/proc/clear_target()
 	var/atom/old_target = target
 	threatening = FALSE
+	forced_attack_order = FALSE
 	target = null
 	lose_target_time = 0
 	lose_target_position()
@@ -122,6 +135,7 @@
 /datum/ai_holder/proc/target_status(atom/the_target, vision_required = TRUE)
 	if(QDELETED(the_target) || the_target == holder)
 		return AI_TARGET_DEAD
+	var/forced_target = forced_attack_order && the_target == target
 	if(holder.AIIsAlly(the_target))
 		return AI_TARGET_ALLY
 	if(isliving(the_target))
@@ -136,6 +150,13 @@
 		if(holder.see_invisible < the_target.invisibility || (respect_alpha && the_target.alpha <= alpha_vision_threshold))
 			return AI_TARGET_INVISIBLE
 		return AI_TARGET_NO_SIGHT
+	if(forced_target)
+		if(the_target.z != holder.z)
+			return AI_TARGET_NO_SIGHT
+		if(!ismob(the_target) && !istype(the_target, /obj/structure/machinery/porta_turret) && !istype(the_target, /obj/structure/machinery/bot))
+			if(the_target.should_use_health && the_target.maxhealth > 0 && the_target.health <= 0)
+				return AI_TARGET_DEAD
+			return AI_TARGET_VALID
 	if(!holder.AICanAttack(the_target))
 		return AI_TARGET_INVINCIBLE
 	return AI_TARGET_VALID
@@ -153,7 +174,8 @@
 		return FALSE
 	if(ignore_opacity)
 		return TRUE
-	return is_in_sight(holder, the_target)
+	// A staff-ordered turf can itself be opaque. Intervening tiles still block sight.
+	return is_in_sight(holder, the_target, forced_attack_order && the_target == target && isturf(the_target))
 
 /datum/ai_holder/proc/track_target_position()
 	if(target)
@@ -169,7 +191,7 @@
 	target_last_seen_turf = null
 
 /datum/ai_holder/proc/react_to_attack(atom/attacker)
-	if(commanding_spell)
+	if(admin_paused || commanding_spell)
 		return
 	if(QDELETED(attacker) || holder.stat == DEAD || (holder.client && !autopilot))
 		return FALSE

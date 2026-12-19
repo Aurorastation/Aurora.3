@@ -388,6 +388,10 @@
 	return melee_reach
 
 /mob/living/simple_animal/hostile/AIMeleeAttack(atom/target)
+	if(ai_holder?.forced_attack_order && ai_holder.target == target && !isliving(target))
+		if(QDELETED(target) || target.IsObscured() || get_dist(src, target) > melee_reach || !Adjacent(target))
+			return AI_ATTACK_FAILED
+		return AIAttackObstacle(target)
 	if(ON_ATTACK_COOLDOWN(src))
 		return AI_ATTACK_ON_COOLDOWN
 	if(last_found_target != target)

@@ -24,6 +24,10 @@
 	// Targeting and memory.
 	/// Seeks out eligible targets without waiting to be attacked.
 	var/hostile = FALSE
+	/// Stops autonomous behavior until staff resume this AI.
+	var/admin_paused = FALSE
+	/// Allows a staff-ordered target outside normal target selection.
+	var/forced_attack_order = FALSE
 	/// Allows fighting back even when non-hostile and switching to a new attacker after the target-switch delay.
 	var/retaliate = FALSE
 	/// Allows attacking unconscious mobs.
@@ -238,11 +242,13 @@
 /datum/ai_holder/proc/go_wake()
 	if(stance != AI_STANCE_SLEEP || !should_wake())
 		return FALSE
-	set_stance(AI_STANCE_IDLE)
+	if(!set_stance(AI_STANCE_IDLE))
+		return FALSE
+	MOB_START_THINKING(holder)
 	return TRUE
 
 /datum/ai_holder/proc/should_wake()
-	return holder && holder.stat == CONSCIOUS && (!holder.client || autopilot)
+	return !admin_paused && holder && holder.stat == CONSCIOUS && (!holder.client || autopilot)
 
 /datum/ai_holder/proc/forget_everything()
 	lose_follow()
@@ -250,7 +256,7 @@
 	attackers.Cut()
 
 /datum/ai_holder/proc/set_stance(new_stance)
-	if(!holder || (holder.client && !autopilot) || stance == new_stance)
+	if(!holder || (holder.client && !autopilot) || stance == new_stance || (admin_paused && new_stance != AI_STANCE_SLEEP))
 		return FALSE
 
 	stance = new_stance
@@ -274,7 +280,7 @@
 	if(QDELETED(holder))
 		qdel(src)
 		return
-	if(busy || (holder.client && !autopilot) || !holder.AICanThink())
+	if(admin_paused || busy || (holder.client && !autopilot) || !holder.AICanThink())
 		return
 
 	if(stance != AI_STANCE_DISABLED && is_disabled())
