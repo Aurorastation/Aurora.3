@@ -16,6 +16,8 @@
 	TEST_ASSERT(user.put_in_inactive_hand(rod), "Couldn't hold the rod.")
 	var/obj/item/fishing_rod/improvised/wooden = new(shore)
 	TEST_ASSERT(user.put_in_active_hand(wooden), "Couldn't hold the wooden rod.")
+	TEST_ASSERT(/obj/item/fishing_rod/verb/remove_bait in rod.verbs, "The fishing rod is missing the Remove Bait verb.")
+	TEST_ASSERT(/obj/item/fishing_rod/verb/remove_bait in wooden.verbs, "The wooden rod is missing the Remove Bait verb.")
 	user.set_dir(SOUTH)
 	for(var/hand in list(BP_L_HAND, BP_R_HAND))
 		var/image/held_rod = user.held_item_overlays[hand]

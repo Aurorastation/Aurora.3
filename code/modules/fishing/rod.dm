@@ -164,7 +164,7 @@ ABSTRACT_TYPE(/obj/item/fishing_tackle)
 
 /obj/item/fishing_rod/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()
-	. += "Use bait or tackle on the rod to attach it. Right-click the rod in your active hand to remove attachments."
+	. += "Use bait or tackle on the rod to attach it. Hold the rod in your active hand and use 'Remove Bait' to take off bait or tackle."
 	. += "You can use bread slices, dough, cheese wedges, raw cutlets, fish fillets or raw shrimp as bait."
 	. += "Click a clear spot in the water within [cast_range] tiles to cast. In manual mode, left-click within three seconds of a bite. For a head start, wait for the 'click now!' prompt."
 	. += "Hold the left mouse button to raise the green bar. [istype(hook, /obj/item/fishing_tackle/hook/minnow) ? "Hold the right mouse button to lower it. Release both buttons to hover." : "Release the button to let the bar sink."]"
@@ -200,8 +200,19 @@ ABSTRACT_TYPE(/obj/item/fishing_tackle)
 	update_icon()
 	return TRUE
 
-/obj/item/fishing_rod/RightClick(mob/user)
-	if(use_check(user) || user.get_active_hand() != src || challenge)
+/obj/item/fishing_rod/verb/remove_bait()
+	set name = "Remove Bait"
+	set category = "Object"
+	set src in usr
+
+	var/mob/user = usr
+	if(use_check_and_message(user))
+		return
+	if(user.get_active_hand() != src)
+		to_chat(user, SPAN_NOTICE("Hold the rod in your active hand first."))
+		return
+	if(challenge)
+		to_chat(user, SPAN_WARNING("Reel in the line first."))
 		return
 	if(!length(contents))
 		to_chat(user, SPAN_NOTICE("There's nothing left to remove."))
