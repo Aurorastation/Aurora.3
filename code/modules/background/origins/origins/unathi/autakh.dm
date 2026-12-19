@@ -25,8 +25,7 @@
 	name = "Eridani Underworld Commune"
 	desc = "In the depths of Eridani I under the city, a small commune of Unathi have made some order out of the chaos. The first Aut'akh to come here didn't have the credits or the legal standing to make it on top in the corporate over-world; however, they did have enough muscle to clear out a mining drone factory of drug-addicted dregs. A few years is all it took for a community of Aut'akh to grow, walling off the Factory and setting up a safe spot for them to fit. Over time, the surrounding local dreg community came to accept the Aut'akh in. Even still, some have treated the augmented Unathi as just another gang they have to deal with."
 	possible_citizenships = list(CITIZENSHIP_ERIDANI)
-	origin_traits = list(TRAIT_ORIGIN_TOX_RESISTANCE, TRAIT_ORIGIN_DRUG_RESISTANCE) //dreg moment
-	origin_traits_descriptions = list("have a higher resistance to toxins", "have a higher tolerance to recreative drugs")
+	free_quirks = list(/singleton/quirk/toxin_resistance, /singleton/quirk/drug_resistance) //dreg moment
 
 /singleton/origin_item/origin/autakh/razortail
 	name = "Razortail Enclave"
@@ -37,8 +36,7 @@
 	name = "Luthien Pact"
 	desc = "The Aut'akh of the Luthien Pact, in Tau Ceti, have formed a tenuous relationship with the megacorporate presence on the planet - sacrificing some measure of their anti-capitalist politics in order to survive. They work closely with NanoTrasen and Zavodskoi Interstellar, and have formed a unique spiritual perspective on the sentience and spiritual nature of the IPCs they work with - something which has become concerning to their corporate employers. The Aut'akh of the Luthien Pact will often use modified corporate augmentations rather than those crafted by their fellow Aut'akh as a matter of practicality, and can often be found working in hazardous fields where their cybernetics allow them to survive easier than the unaugmented."
 	possible_citizenships = list(CITIZENSHIP_BIESEL)
-	origin_traits = list(TRAIT_ORIGIN_TOX_RESISTANCE) //good at adapting to hostile environments
-	origin_traits_descriptions = list("have a higher resistance to toxins")
+	free_quirks = list(/singleton/quirk/toxin_resistance) //good at adapting to hostile environments
 
 /singleton/origin_item/origin/autakh/hidden
 	name = "Unknown Aut'akh Commune"

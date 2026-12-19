@@ -11,4 +11,4 @@
 	possible_accents = list(ACCENT_QUEENDOM)
 	possible_citizenships = list(CITIZENSHIP_IZWESKI)
 	possible_religions = list(RELIGION_THAKH, RELIGION_SKAKH, RELIGION_SIAKH, RELIGION_OTHER, RELIGION_NONE)
-	origin_traits_descriptions = list("have a small resistance to radiation") //they live in the wasteland
+	mandatory_quirks = list(/singleton/quirk/rad_resistance)

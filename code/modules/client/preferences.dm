@@ -695,25 +695,21 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 /// Keep origin grants out of the saved selections so changing origins removes them automatically.
 /datum/preferences/proc/get_effective_quirks()
 	var/list/effective_quirks = quirks.Copy()
-	for(var/singleton/quirk/quirk as anything in SSquirks.all_quirks)
-		if(quirk.is_required_for_background(src) && !(quirk.type in effective_quirks))
-			effective_quirks[quirk.type] = length(quirk.selections) ? quirk.selections[1] : TRUE
+	for(var/background_path in list(text2path(origin), text2path(culture)))
+		var/singleton/origin_item/background = GET_SINGLETON(background_path)
+		for(var/quirk_type in background?.mandatory_quirks)
+			if(!(quirk_type in effective_quirks))
+				var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+				effective_quirks[quirk_type] = length(quirk.selections) ? quirk.selections[1] : TRUE
 	return effective_quirks
 
 /// Applies early-stage quirk hooks (elements, components, traits) during character creation.
 /datum/preferences/proc/apply_spawn_quirks(mob/character)
 	if(!ishuman(character))
 		return
-	// Preview mobs are reused across origin and quirk changes. Clear the old
-	// background quirk effects before applying the current selections and grants.
-	character.RemoveElement(/datum/element/light_sensitivity)
-	character.RemoveElement(/datum/element/dark_afraid)
-	for(var/singleton/quirk/quirk as anything in SSquirks.all_quirks)
-		if(quirk.background_trait)
-			REMOVE_TRAIT(character, quirk.background_trait, TRAIT_SOURCE_QUIRK)
-	var/mob/living/carbon/human/human = character
-	var/datum/component/armor/armor_component = human.GetComponent(human.species.natural_armor_type)
-	armor_component?.set_quirk_radiation_resistance(FALSE)
+	// Preview mobs are reused. Remove player grants without removing origin or culture grants.
+	for(var/quirk_type in character.background_quirk_sources.Copy())
+		character.remove_background_quirk(quirk_type, TRAIT_SOURCE_QUIRK)
 	apply_quirk_stage(character, post_spawn = FALSE)
 
 /**
@@ -733,6 +729,9 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 			continue
 		if(post_spawn)
 			quirk.on_post_spawn(character, effective_quirks[quirk_type])
+		else if(quirk.background_trait || quirk.track_sources)
+			if(quirk.type in quirks)
+				character.add_background_quirk(quirk.type, TRAIT_SOURCE_QUIRK)
 		else
 			quirk.on_spawn(character, effective_quirks[quirk_type])
 

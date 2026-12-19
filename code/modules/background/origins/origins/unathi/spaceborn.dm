@@ -45,8 +45,7 @@
 	possible_accents = list(ACCENT_DOMINIA_VULGAR, ACCENT_DOMINIA_HIGH, ACCENT_UNATHI_MOROZI)
 	possible_citizenships = list(CITIZENSHIP_DOMINIA, CITIZENSHIP_BIESEL)
 	possible_religions = list(RELIGION_MOROZ, RELIGION_THAKH)
-	origin_traits = list(TRAIT_ORIGIN_COLD_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the cold.")
+	mandatory_quirks = list(/singleton/quirk/cold_resistance)
 
 /singleton/origin_item/origin/mictlan_unathi
 	name = "Mictlan Unathi"
@@ -56,5 +55,4 @@
 	possible_accents = list(ACCENT_MICTLAN)
 	possible_citizenships = list(CITIZENSHIP_BIESEL)
 	possible_religions = list(RELIGION_THAKH, RELIGION_SKAKH, RELIGION_SIAKH, RELIGION_NONE)
-	origin_traits = list(TRAIT_ORIGIN_IGNORE_CAPSAICIN)
-	origin_traits_descriptions = list("are not affected by spicy foods")
+	free_quirks = list(/singleton/quirk/ignore_capsaicin)

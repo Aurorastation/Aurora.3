@@ -41,10 +41,8 @@
 	var/component_type
 	var/element_type
 	var/background_trait
-	/// Origin or culture paths that receive this quirk for 0 points and 0 slots.
-	var/list/free_origins = list()
-	/// Origin paths that always grant this quirk, without spending points or slots.
-	var/list/required_origins = list()
+	/// Track granting sources for reversible effects that are not backed by a trait.
+	var/track_sources = FALSE
 
 /**
  * Returns whether this quirk may be selected for the supplied character
@@ -55,6 +53,10 @@
  * the string form of /singleton/origin_item/culture/dominia.
  */
 /singleton/quirk/proc/can_select(datum/preferences/preferences)
+	return is_eligible(preferences)
+
+/// Origin and species restrictions. Ineligible quirks are hidden; conflicts with other quirks remain visible.
+/singleton/quirk/proc/is_eligible(datum/preferences/preferences)
 	return TRUE
 
 /// Message shown when can_select() rejects this quirk.
@@ -67,20 +69,17 @@
 		return FALSE
 	if(is_required_for_background(preferences))
 		return TRUE
-	var/origin_path = text2path(preferences.origin)
-	var/culture_path = text2path(preferences.culture)
-	if(length(free_origins) && ((origin_path in free_origins) || (culture_path in free_origins)))
-		return TRUE
-	if(background_trait)
-		var/singleton/origin_item/origin = GET_SINGLETON(origin_path)
-		var/singleton/origin_item/culture = GET_SINGLETON(culture_path)
-		if((background_trait in origin?.origin_traits) || (background_trait in culture?.origin_traits))
-			return TRUE
-	return FALSE
+	var/singleton/origin_item/origin = GET_SINGLETON(text2path(preferences.origin))
+	var/singleton/origin_item/culture = GET_SINGLETON(text2path(preferences.culture))
+	return (type in origin?.free_quirks) || (type in culture?.free_quirks)
 
-/// Mandatory background quirks are derived from the current origin, rather than saved as player selections.
+/// Mandatory quirks are derived from the current origin and culture, rather than saved as player selections.
 /singleton/quirk/proc/is_required_for_background(datum/preferences/preferences)
-	return preferences && (text2path(preferences.origin) in required_origins)
+	if(!preferences)
+		return FALSE
+	var/singleton/origin_item/origin = GET_SINGLETON(text2path(preferences.origin))
+	var/singleton/origin_item/culture = GET_SINGLETON(text2path(preferences.culture))
+	return (type in origin?.mandatory_quirks) || (type in culture?.mandatory_quirks)
 
 /// Returns the point cost for this quirk given the character's current preferences.
 /singleton/quirk/proc/get_point_cost(datum/preferences/preferences)
@@ -93,7 +92,7 @@
 /// Returns the description shown in character setup for this quirk.
 /singleton/quirk/proc/get_description(datum/preferences/preferences)
 	if(is_required_for_background(preferences))
-		return "[description] (Required by your character's origin.)"
+		return "[description] (Required by your character's background.)"
 	if(is_free_for_background(preferences))
 		return "[description] (Free from your character's background.)"
 	return description
@@ -364,26 +363,22 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 		character.AddComponent(LOW_PSI_SENSITIVITY_COMPONENT)
 
 /singleton/quirk/photosensitivity
+	track_sources = TRUE
 	slot_cost = 0
 	name = "Photosensitivity"
 	description = "Bright light causes pain and degraded vision without eye protection."
 	category = /singleton/quirk_category/sensory
 	element_type = /datum/element/light_sensitivity
 	legacy_names = list("Photosensitivity")
-	required_origins = list(
-		/singleton/origin_item/origin/jupiter_eur,
-		/singleton/origin_item/origin/himeo,
-		/singleton/origin_item/origin/caria
-	)
 
 /singleton/quirk/nyctophobia
+	track_sources = TRUE
 	slot_cost = 0
 	name = "Nyctophobia"
 	description = "You have a fear of the dark."
 	category = /singleton/quirk_category/mental
 	element_type = /datum/element/dark_afraid
 	legacy_names = list("Nyctophobia")
-	required_origins = list(/singleton/origin_item/origin/assunzione)
 
 /singleton/quirk/frail
 	slot_cost = 0
@@ -646,18 +641,69 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	background_trait = TRAIT_ORIGIN_IGNORE_CAPSAICIN
 
 /singleton/quirk/rad_resistance
+	track_sources = TRUE
 	name = "Radiation Resistance"
 	description = "You have a minor innate resistance to radiation."
 	category = /singleton/quirk_category/physical
 	point_cost = 2
-	free_origins = list(
-		/singleton/origin_item/origin/gadpathur,
-		/singleton/origin_item/origin/gadpathur_exile,
-		/singleton/origin_item/origin/queendom,
-		/singleton/origin_item/origin/wastelander
-	)
 
 /singleton/quirk/rad_resistance/on_spawn(mob/living/carbon/human/character, selection)
 	..()
 	var/datum/component/armor/armor_component = character.LoadComponent(character.species.natural_armor_type, list())
 	armor_component.set_quirk_radiation_resistance(TRUE)
+
+/singleton/quirk/no_animal_protein
+	name = "Animal Protein Intolerance"
+	description = "Eating animal protein other than seafood makes you sick."
+	category = /singleton/quirk_category/physical
+	background_trait = TRAIT_ORIGIN_NO_ANIMAL_PROTEIN
+
+/singleton/quirk/no_animal_protein/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	return character_species && !istype(character_species, /datum/species/unathi)
+
+/singleton/quirk/electronic_warfare
+	name = "Hivenet Electronic Warfare"
+	description = "You are more capable in Hivenet electronic warfare."
+	category = /singleton/quirk_category/mental
+	background_trait = TRAIT_ORIGIN_ELECTRONIC_WARFARE
+
+/singleton/quirk/electronic_warfare/is_eligible(datum/preferences/preferences)
+	return istype(GLOB.all_species[preferences?.species], /datum/species/bug) && is_required_for_background(preferences)
+
+/// Removes the reversible effects used by background quirks.
+/singleton/quirk/proc/on_remove(mob/character)
+	if(background_trait)
+		REMOVE_TRAIT(character, background_trait, TRAIT_SOURCE_QUIRK)
+	if(element_type)
+		character.RemoveElement(element_type)
+
+/singleton/quirk/rad_resistance/on_remove(mob/living/carbon/human/character)
+	..()
+	var/datum/component/armor/armor_component = character.GetComponent(character.species.natural_armor_type)
+	armor_component?.set_quirk_radiation_resistance(FALSE)
+
+/mob
+	/// Quirk type paths mapped to lists of granting source strings, for reversible background effects.
+	var/list/background_quirk_sources = list()
+
+/// Apply a background effect once, even when both character selections and origins grant it.
+/mob/proc/add_background_quirk(quirk_type, source)
+	var/list/sources = background_quirk_sources[quirk_type]
+	if(!length(sources))
+		sources = list()
+		background_quirk_sources[quirk_type] = sources
+		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+		quirk.on_spawn(src)
+	sources |= source
+
+/// Remove an effect only when its final granting source is removed.
+/mob/proc/remove_background_quirk(quirk_type, source)
+	var/list/sources = background_quirk_sources[quirk_type]
+	if(!(source in sources))
+		return
+	sources -= source
+	if(!length(sources))
+		background_quirk_sources -= quirk_type
+		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+		quirk.on_remove(src)

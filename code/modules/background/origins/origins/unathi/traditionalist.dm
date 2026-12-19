@@ -60,4 +60,4 @@
 	possible_accents = list(ACCENT_WASTELAND)
 	possible_citizenships = list(CITIZENSHIP_IZWESKI, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION)
 	possible_religions = list(RELIGION_THAKH, RELIGION_SIAKH, RELIGION_SKAKH, RELIGION_OTHER, RELIGION_NONE)
-	origin_traits_descriptions = list("have a small resistance to radiation")
+	mandatory_quirks = list(/singleton/quirk/rad_resistance)

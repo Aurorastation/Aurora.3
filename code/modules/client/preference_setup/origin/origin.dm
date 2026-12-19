@@ -115,12 +115,6 @@
 		)
 	var/singleton/origin_item/culture/CL = GET_SINGLETON(text2path(pref.culture))
 	var/singleton/origin_item/origin/OR = GET_SINGLETON(text2path(pref.origin))
-	var/culture_description = CL.desc
-	if(length(CL.origin_traits_descriptions))
-		culture_description += " Characters from this culture [english_list(CL.origin_traits_descriptions)]."
-	var/origin_description = OR.desc
-	if(length(OR.origin_traits_descriptions))
-		origin_description += " Characters from this origin [english_list(OR.origin_traits_descriptions)]."
 	return list(
 		"kind" = "form",
 		"name" = name,
@@ -128,7 +122,7 @@
 		"sections" = list(
 			list(
 				"title" = "Culture",
-				"description" = culture_description,
+				"description" = CL.get_description(),
 				"description_html" = TRUE,
 				"warning" = CL.important_information,
 				"warning_html" = TRUE,
@@ -136,7 +130,7 @@
 			),
 			list(
 				"title" = "Origin",
-				"description" = origin_description,
+				"description" = OR.get_description(),
 				"description_html" = TRUE,
 				"warning" = OR.important_information,
 				"warning_html" = TRUE,
@@ -166,7 +160,7 @@
 		var/result = tgui_input_list(user, "Choose your character's culture.", "Culture", options)
 		var/singleton/origin_item/culture/chosen_culture = options[result]
 		if(chosen_culture)
-			var/culture_summary = html_decode(strip_html(chosen_culture.desc))
+			var/culture_summary = html_decode(strip_html(chosen_culture.get_description()))
 			if(chosen_culture.important_information)
 				culture_summary += "\n\nImportant: [html_decode(strip_html(chosen_culture.important_information))]"
 			if(tgui_alert(user, culture_summary, chosen_culture.name, list("Select", "Cancel")) != "Select")
@@ -186,7 +180,7 @@
 		var/result = tgui_input_list(user, "Choose your character's origin.", "Origins", options)
 		var/singleton/origin_item/origin/chosen_origin = options[result]
 		if(chosen_origin)
-			var/origin_summary = html_decode(strip_html(chosen_origin.desc))
+			var/origin_summary = html_decode(strip_html(chosen_origin.get_description()))
 			if(chosen_origin.important_information)
 				origin_summary += "\n\nImportant: [html_decode(strip_html(chosen_origin.important_information))]"
 			if(tgui_alert(user, origin_summary, chosen_origin.name, list("Select", "Cancel")) != "Select")
