@@ -13,7 +13,7 @@
 	var/obj/submap_target
 	var/range = OVERMAP_PROJECTILE_RANGE_MEDIUM
 	var/current_range_counter = 0
-	// A projectile with 0 speed does not move. Note that this is the 'lag' variable on walk_towards! Lower speed is better.
+	// Delay between moves in world ticks. A projectile with 0 speed does not move.
 	var/speed = 0
 
 	/// Is the projectile actively moving on the overmap?
@@ -103,7 +103,7 @@
 	moving = FALSE
 	// Entry is a one-shot ownership handoff; stale Move() callbacks must not repeat it.
 	entering = TRUE
-	walk(src, 0)
+	GLOB.move_manager.stop_looping(src)
 
 ///Checks if we can hit the thing we just bumped into. If we can, do the initial setup for the projectile entering the submab and continue.
 /obj/effect/overmap/projectile/proc/check_entry()
@@ -211,14 +211,14 @@
 
 /obj/effect/overmap/projectile/proc/move_to()
 	if(isnull(target) || !speed)
-		walk(src, 0)
+		GLOB.move_manager.stop_looping(src)
 		moving = FALSE
 		return
 	if(!moving && !entering)
 		if(ammunition.ammunition_behaviour == SHIP_AMMO_BEHAVIOUR_DUMBFIRE)
-			walk(src, ammunition.heading, speed)
+			GLOB.move_manager.move(src, ammunition.heading, speed * world.tick_lag)
 		else if(ammunition.ammunition_behaviour == SHIP_AMMO_BEHAVIOUR_GUIDED)
-			walk_towards(src, target, speed)
+			GLOB.move_manager.move_towards_legacy(src, target, speed * world.tick_lag)
 		moving = TRUE
 
 /obj/effect/overmap/projectile/get_scan_data(mob/user)

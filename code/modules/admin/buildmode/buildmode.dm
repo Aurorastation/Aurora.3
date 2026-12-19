@@ -2,6 +2,7 @@
 	var/the_default = FALSE
 	var/name
 	var/icon_state
+	var/mode_icon = 'icons/hud/buildmode.dmi'
 	var/datum/click_handler/build_mode/host
 	var/mob/user
 	/// This variable controls the permissions required to have this build mode added. Mainly used to prevent VV editing from being given to storytellers.
@@ -24,6 +25,9 @@
 	return
 
 /datum/build_mode/proc/Help()
+	return
+
+/datum/build_mode/proc/Deactivate()
 	return
 
 /datum/build_mode/proc/Log(message)

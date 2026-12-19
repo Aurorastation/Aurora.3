@@ -1,4 +1,19 @@
+/datum/ai_holder/simple_animal/commanded
+
+/datum/ai_holder/simple_animal/commanded/handle_special_tactic()
+	var/mob/living/simple_animal/hostile/commanded/commanded = holder
+	while(length(commanded.command_buffer) >= 2)
+		var/mob/speaker = commanded.command_buffer[1]
+		var/text = commanded.command_buffer[2]
+		var/filtered_name = lowertext(html_decode(commanded.name))
+		var/filtered_short = lowertext(html_decode(commanded.short_name))
+		var/substring = commanded.get_command(text, list(filtered_name, filtered_short))
+		if(substring)
+			commanded.listen(speaker, substring)
+		commanded.command_buffer.Cut(1, 3)
+
 ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
+	ai_holder_type = /datum/ai_holder/simple_animal/commanded
 	name = "commanded"
 	var/short_name = null
 	stance = COMMANDED_STOP
@@ -23,6 +38,17 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 	. = ..()
 	if(!short_name)
 		short_name = name
+	if(has_AI() && stance == COMMANDED_STOP)
+		ai_holder.set_stance(AI_STANCE_SPECIAL)
+
+/mob/living/simple_animal/hostile/commanded/AISetLegacyStance(new_stance)
+	switch(new_stance)
+		if(AI_STANCE_FOLLOW)
+			stance = COMMANDED_FOLLOW
+		if(AI_STANCE_SPECIAL)
+			stance = COMMANDED_STOP
+		else
+			return ..()
 
 /mob/living/simple_animal/hostile/commanded/react_to_message(datum/say_message/msg)
 	if(thinking_enabled && !stat && ((msg.speaker in friends) || msg.speaker == master))
@@ -47,25 +73,6 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 		if(dd_hasprefix(cmdtext, name))
 			return copytext(cmdtext, length(name) + 1)
 
-/mob/living/simple_animal/hostile/commanded/think()
-	while(command_buffer.len > 0)
-		var/mob/speaker = command_buffer[1]
-		var/text = command_buffer[2]
-		var/filtered_name = lowertext(html_decode(name))
-		var/filtered_short = lowertext(html_decode(short_name))
-		var/substring = get_command(text, list(filtered_name, filtered_short))
-
-		if(substring)
-			listen(speaker, substring)
-
-		command_buffer.Remove(command_buffer[1],command_buffer[2])
-	..()
-	switch(stance)
-		if(COMMANDED_FOLLOW)
-			follow_target()
-		if(COMMANDED_STOP)
-			commanded_stop()
-
 /mob/living/simple_animal/hostile/commanded/change_stance(var/new_stance)
 	if(new_stance in list(HOSTILE_STANCE_IDLE, COMMANDED_STOP, COMMANDED_FOLLOW, COMMANDED_MISC))
 		unset_last_found_target()
@@ -75,6 +82,18 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 		var/mob/mob_to_follow = following_mob_ref.resolve()
 		UnregisterSignal(mob_to_follow, COMSIG_MOB_POINT)
 		following_mob_ref = null
+
+	if(has_AI())
+		switch(new_stance)
+			if(COMMANDED_STOP, COMMANDED_MISC)
+				ai_holder.set_leader(null)
+				ai_holder.set_stance(AI_STANCE_SPECIAL)
+				stance = new_stance
+			if(COMMANDED_FOLLOW)
+				ai_holder.set_stance(AI_STANCE_FOLLOW)
+			else
+				return ..()
+		return TRUE
 
 	. = ..()
 	if(!.)
@@ -92,62 +111,51 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 	..()
 	command_buffer.Cut()
 
-/mob/living/simple_animal/hostile/commanded/FindTarget(var/new_stance = HOSTILE_STANCE_ATTACK)
-	if(!allowed_targets.len)
-		return null
-	var/mode = "specific"
-	if(allowed_targets[1] == "everyone") //we have been given the golden gift of murdering everything. Except our master, of course. And our friends. So just mostly everyone.
-		mode = "everyone"
-	for(var/atom/A in targets)
-		var/mob/M = null
-		if(A == src)
-			continue
-		if(isliving(A))
-			M = A
-		if(M && M.stat)
-			continue
-		if(mode == "specific")
-			if(!(A in allowed_targets))
-				continue
-		else
-			if(M == master || (M in friends))
-				continue
-		stop_automated_movement = FALSE
-		if(set_last_found_target(A))
-			FoundTarget()
-		change_stance(new_stance)
-		return A
+/mob/living/simple_animal/hostile/commanded/AIPickTarget(list/candidates, atom/current_target, atom/preferred_target)
+	if(!length(allowed_targets))
+		return
+	var/attack_everyone = allowed_targets[1] == "everyone"
+	var/list/commanded_targets = list()
+	for(var/atom/candidate as anything in candidates)
+		if(attack_everyone)
+			if(candidate != master && !(candidate in friends))
+				commanded_targets += candidate
+		else if(candidate in allowed_targets)
+			commanded_targets += candidate
+	return ..(commanded_targets, current_target, preferred_target)
 
-
-/mob/living/simple_animal/hostile/commanded/proc/follow_target()
-	stop_automated_movement = 1
-	var/mob/mob_to_follow = following_mob_ref?.resolve()
-	if(mob_to_follow && get_dist(src, mob_to_follow) <= 10)
-		walk_to(src, mob_to_follow, 1, speed)
 
 /mob/living/simple_animal/hostile/commanded/proc/commanded_stop() //basically a proc that runs whenever we are asked to stay put. Probably going to remain unused.
 	return
 
 /mob/living/simple_animal/hostile/commanded/proc/listen(var/mob/speaker, var/text)
+	var/recognized = FALSE
 	for(var/command in known_commands)
-		if(findtext(text,command))
-			switch(command)
-				if("stay")
-					if(stay_command(speaker,text)) //find a valid command? Stop. Dont try and find more.
-						break
-				if("stop")
-					if(stop_command(speaker,text))
-						break
-				if("attack")
-					if(attack_command(speaker,text))
-						break
-				if("follow")
-					if(follow_command(speaker,text))
-						break
-				else
-					misc_command(speaker,text) //for specific commands
+		if(!findtext(text, command))
+			continue
+		recognized = TRUE
+		if(execute_order(command, speaker, text))
+			ai_holder?.acknowledge_order(speaker, TRUE)
+			return TRUE
+	if(recognized)
+		ai_holder?.acknowledge_order(speaker, FALSE)
+	return FALSE
 
-	return 1
+/mob/living/simple_animal/hostile/commanded/proc/execute_order(command, mob/speaker, text, mob/target)
+	switch(command)
+		if("stay")
+			return stay_command(speaker, text)
+		if("stop")
+			return stop_command(speaker, text)
+		if("attack")
+			return attack_command(speaker, text, target)
+		if("follow")
+			return follow_command(speaker, text, target)
+	return misc_command(speaker, text)
+
+/mob/living/simple_animal/hostile/commanded/proc/execute_pointed_order(command, mob/speaker, mob/target)
+	var/accepted = execute_order(command, speaker, null, target)
+	ai_holder?.acknowledge_order(speaker, accepted)
 
 //returns a list of everybody we wanna do stuff with.
 /mob/living/simple_animal/hostile/commanded/proc/get_targets_by_name(var/text, var/filter_friendlies = 0)
@@ -173,7 +181,6 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 
 /mob/living/simple_animal/hostile/commanded/proc/attack_command(var/mob/speaker, var/text, var/mob/mob_target)
 	unset_last_found_target() //want me to attack something? Well I better forget my old target.
-	walk_to(src,0)
 	change_stance(HOSTILE_STANCE_IDLE) // Search for an allowed target before trying to attack it.
 	if(trimtext(text) == "attack" || findtext(text,"everyone") || findtext(text,"anybody") || findtext(text, "somebody") || findtext(text, "someone")) //if its just 'attack' then just attack anybody, same for if they say 'everyone', somebody, anybody. Assuming non-pickiness.
 		allowed_targets = list("everyone")//everyone? EVERYONE
@@ -191,15 +198,15 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 /mob/living/simple_animal/hostile/commanded/proc/stay_command(var/mob/speaker,var/text)
 	unset_last_found_target()
 	change_stance(COMMANDED_STOP)
+	ai_holder?.set_leader(null)
 	stop_automated_movement = 1
-	walk_to(src, 0)
 	if(emote_hear && emote_hear.len)
 		audible_emote("[pick(emote_hear)].",0)
 	return 1
 
 /mob/living/simple_animal/hostile/commanded/proc/stop_command(var/mob/speaker,var/text)
 	allowed_targets = list()
-	walk_to(src, 0)
+	ai_holder?.set_leader(null)
 	change_stance(HOSTILE_STANCE_IDLE)
 	stop_automated_movement = 0
 	if(emote_hear && emote_hear.len)
@@ -220,12 +227,12 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 			mob_target = targets[1]
 
 	allowed_targets = list()
-	walk_to(src, 0)
 	change_stance(COMMANDED_FOLLOW) //GOT SOMEBODY. BETTER FOLLOW EM.
 	stop_automated_movement = TRUE
 	following_mob_ref = WEAKREF(mob_target)
 	friends |= mob_target
 	RegisterSignal(mob_target, COMSIG_MOB_POINT, PROC_REF(point_command))
+	ai_holder?.set_leader(mob_target)
 
 	return 1
 
@@ -237,9 +244,9 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 		return
 	var/mob_to_follow = following_mob_ref?.resolve()
 	if(stance != COMMANDED_FOLLOW || mob_to_follow != pointer)
-		follow_command(pointer, mob_target = pointer)
+		execute_pointed_order("follow", pointer, pointer)
 	else
-		stop_command(pointer)
+		execute_pointed_order("stop", pointer)
 
 /mob/living/simple_animal/hostile/commanded/proc/point_command(var/mob/pointer, var/atom/pointed_at)
 	SIGNAL_HANDLER
@@ -249,10 +256,10 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 
 	switch(pointer.a_intent)
 		if(I_GRAB)
-			INVOKE_ASYNC(src, PROC_REF(follow_command), pointer, null, pointed_at)
+			INVOKE_ASYNC(src, PROC_REF(execute_pointed_order), "follow", pointer, pointed_at)
 		if(I_HURT)
 			if(pointed_at != master || (!(pointed_at in friends) || pointer == master))
-				INVOKE_ASYNC(src, PROC_REF(attack_command), pointer, null, pointed_at)
+				INVOKE_ASYNC(src, PROC_REF(execute_pointed_order), "attack", pointer, pointed_at)
 
 /mob/living/simple_animal/hostile/commanded/hit_with_weapon(obj/item/O, mob/living/user, var/effective_force, var/hit_zone)
 	//if they attack us, we want to kill them. None of that "you weren't given a command so free kill" bullshit.
@@ -316,15 +323,6 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile/commanded)
 		unset_last_found_target()
 		change_stance(HOSTILE_STANCE_IDLE)
 		audible_emote("[pick(sad_emote)].",0)
-
-/mob/living/simple_animal/hostile/commanded/handle_attack_by(var/obj/item/O, var/mob/user)
-	..()
-	// We forgive our master
-	if(user == master)
-		unset_last_found_target()
-		change_stance(HOSTILE_STANCE_IDLE)
-		if(!istype(O, brush)) //we don't get sad if we're brushed!
-			audible_emote("[pick(sad_emote)].",0)
 
 /mob/living/simple_animal/hostile/commanded/hitby(atom/movable/hitting_atom, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	..()

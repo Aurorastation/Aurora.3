@@ -73,10 +73,9 @@ SUBSYSTEM_DEF(mob_ai)
  * it will mess things up!
  */
 /mob/proc/think()
-	return
+	ai_holder?.think()
 
 /mob/proc/on_think_disabled()
-	walk_to(src, 0)
 	QDEL_NULL(move_packet)
 
 /mob/proc/on_think_enabled()
