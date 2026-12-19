@@ -506,7 +506,7 @@
 
 		if(homing && homing_target)
 			if(selected_target != homing_target)
-				miss_modifier = 90 // The homing projectile is likely to 'path around'/miss the target.
+				miss_modifier = 95 // The homing projectile is likely to 'path around'/miss the target. The chance to hit a non-target remains non-negligible though.
 
 		def_zone = get_zone_with_miss_chance(aimed_zone, selected_target, miss_modifier, (distance > 1 || original != selected_target), point_blank)
 		if (!def_zone)
