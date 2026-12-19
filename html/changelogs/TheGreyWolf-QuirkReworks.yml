@@ -59,4 +59,5 @@ changes:
   - rscadd: "Changed how quirks from origins are displayed in the origin description."
   - rscadd: "Added alcohol weakness, drug weakness, pain weakness, spice weakness and brittle bones quirks."
   - rscadd: "Added gigantism and dwarfism quirks."
+  - bugfix: "Prevented certain quirk combinations from slowly killing people."
   - refactor: "Changed how quirks from origins are handled."

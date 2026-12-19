@@ -32,6 +32,12 @@
 	var/inverted = FALSE
 	/// Portion of skill_level added or removed by quirks, excluded from the non-quirk baseline.
 	var/quirk_skill_modifier = 0
+	/// Scalar source signature catches live/admin skill edits without allocating a list on circulation reads.
+	var/last_circulation_baseline = -INFINITY
+	var/last_circulation_effective = -INFINITY
+	var/last_circulation_pulse_bonus
+	var/last_circulation_volume_bonus
+	var/last_circulation_minimum_bonus
 
 /datum/component/skill/tenacity/Initialize()
 	. = ..()
@@ -46,6 +52,9 @@
 	if (!parent)
 		return ..()
 
+	var/mob/living/carbon/human/human = parent
+	if(istype(human))
+		human.remove_quirk_circulation_source(src)
 	UnregisterSignal(parent, COMSIG_HEART_PUMP_EVENT)
 	UnregisterSignal(parent, COMSIG_QUIRK_CIRCULATION_EVENT)
 	UnregisterSignal(parent, COMSIG_HEART_BLEED_EVENT)
@@ -55,6 +64,20 @@
 	SIGNAL_HANDLER
 	// Ordinary skill investment stays outside the quirk penalty budget.
 	var/offset_skill = skill_level - quirk_skill_modifier - SKILL_LEVEL_UNFAMILIAR
+	var/effective_offset = (skill_level - SKILL_LEVEL_UNFAMILIAR) * (inverted ? -1 : 1)
+	if(last_circulation_baseline != offset_skill || last_circulation_effective != effective_offset || last_circulation_pulse_bonus != bonus_pulse_mod_per_rank || last_circulation_volume_bonus != bonus_effective_bv_per_rank || last_circulation_minimum_bonus != bonus_min_efficiency_per_rank)
+		last_circulation_baseline = offset_skill
+		last_circulation_effective = effective_offset
+		last_circulation_pulse_bonus = bonus_pulse_mod_per_rank
+		last_circulation_volume_bonus = bonus_effective_bv_per_rank
+		last_circulation_minimum_bonus = bonus_min_efficiency_per_rank
+		var/mob/living/carbon/human/human = parent
+		if(istype(human))
+			if(effective_offset != offset_skill)
+				human.add_quirk_circulation_source(src)
+				human.invalidate_quirk_circulation_cache()
+			else
+				human.remove_quirk_circulation_source(src)
 	*min_efficiency *= 1 + (bonus_min_efficiency_per_rank * offset_skill)
 	*blood_volume += bonus_effective_bv_per_rank * offset_skill
 	*pulse_mod *= 1 + (bonus_pulse_mod_per_rank * offset_skill)

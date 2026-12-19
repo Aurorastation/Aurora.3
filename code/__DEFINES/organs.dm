@@ -22,6 +22,9 @@
  * Collects quirk-only circulation modifiers after ordinary heart pump events.
  * Arguments: heart, modifiers (associative list, string keys defined below to numeric values).
  * Handlers must only update this list; effects on organs or the world belong elsewhere.
+ * Register with add_quirk_circulation_source(), unregister on removal, and call
+ * invalidate_quirk_circulation_cache() whenever a registered source's values change.
+ * This event runs only when the combined raw modifier cache needs rebuilding.
  * Keep quirk penalties here so their combined healthy oxygenation can be limited centrally.
  */
 #define COMSIG_QUIRK_CIRCULATION_EVENT "quirk_circulation_event"

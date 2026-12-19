@@ -15,10 +15,16 @@
 	. = ..()
 	RegisterSignal(target, COMSIG_HEART_BLEED_EVENT, PROC_REF(handle_bleed))
 	RegisterSignal(target, COMSIG_QUIRK_CIRCULATION_EVENT, PROC_REF(handle_pump))
+	var/mob/living/carbon/human/human = target
+	if(istype(human))
+		human.add_quirk_circulation_source(src)
 
 /datum/element/hemophilia/Detach(datum/target)
 	UnregisterSignal(target, COMSIG_HEART_BLEED_EVENT)
 	UnregisterSignal(target, COMSIG_QUIRK_CIRCULATION_EVENT)
+	var/mob/living/carbon/human/human = target
+	if(istype(human))
+		human.remove_quirk_circulation_source(src)
 	return ..()
 
 /datum/element/hemophilia/proc/handle_bleed(owner, blood_volume, cut_bloodloss_modifier, arterial_bloodloss_modifier)
