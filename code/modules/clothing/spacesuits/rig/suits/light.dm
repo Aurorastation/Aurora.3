@@ -357,7 +357,7 @@
 	icon = 'icons/obj/item/clothing/rig/advanced_ess-zavod.dmi'
 
 /obj/item/rig/light/offworlder/advanced/zeng
-	icon = 'icons/obj/item/clothing/rig/advanced_ess-zeng.dmi
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-zeng.dmi'
 
 /obj/item/rig/light/offworlder/scarab
 	name = "scarab exo-stellar skeleton module"
