@@ -25,7 +25,7 @@
 	// When this component is given to a datum via AddComponent(), such as on a player character
 	// the component tells the datum it wishes to do something when this signal happens to the datum.
 	// When SendSignal() is later activated on that character, this component will react with its prepared proc.
-	RegisterSignal(parent, COMSIG_PSI_CHECK_SENSITIVITY, PROC_REF(modify_sensitivity), override = TRUE)
+	REGISTER_PSI_CHECK(parent, PROC_REF(modify_sensitivity))
 
 /datum/component/psi_sensitivity/Destroy()
 	if (!parent)
@@ -35,7 +35,7 @@
 	// When this component is taken away from a datum via RemoveComponent(), such as from a player character
 	// The component tells the character it no longer wishes to do anything when a specific signal happens.
 	// We MUST do this for garbage collection reasons, else we'll get hard deletes.
-	UnregisterSignal(parent, COMSIG_PSI_CHECK_SENSITIVITY)
+	UNREGISTER_PSI_CHECK(parent)
 	return ..()
 
 /datum/component/psi_sensitivity/proc/modify_sensitivity(var/parent, var/effective_sensitivity)
