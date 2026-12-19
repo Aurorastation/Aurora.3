@@ -1,5 +1,3 @@
-#define PARALLAX_NONE "parallax_none"
-
 SUBSYSTEM_DEF(parallax)
 	name = "Parallax"
 	init_order = INIT_ORDER_PARALLAX
@@ -16,17 +14,9 @@ SUBSYSTEM_DEF(parallax)
 	var/star_state = "stars"
 	var/list/skybox_layer_cache = list()
 	var/space_appearance
-	/// A round-global random parallax layer copied into player HUDs.
-	var/atom/movable/screen/parallax_layer/random/random_layer
-	/// Weighted list with the parallax layers we can spawn.
-	var/random_parallax_weights = list(
-		/atom/movable/screen/parallax_layer/random/space_gas = 35,
-		PARALLAX_NONE = 30,
-	)
 
 /datum/controller/subsystem/parallax/Initialize()
 	build_space_appearances()
-	set_random_parallax_layer(pickweight(random_parallax_weights))
 	planet_y_offset = rand(100, 160)
 	planet_x_offset = rand(100, 160)
 	return SS_INIT_SUCCESS
@@ -34,7 +24,6 @@ SUBSYSTEM_DEF(parallax)
 /datum/controller/subsystem/parallax/Recover()
 	skybox_layer_cache = SSparallax.skybox_layer_cache
 	space_appearance = SSparallax.space_appearance
-	random_layer = SSparallax.random_layer
 
 /// Screen-space skybox layer order, back to front. Generated layers consume data built by build_skybox_layer_data().
 /datum/controller/subsystem/parallax/proc/get_skybox_layer_types()
@@ -127,7 +116,7 @@ SUBSYSTEM_DEF(parallax)
 		return fallback_layer_type
 
 	var/image/I = entry
-	if(I.icon == 'icons/skybox/planet.dmi' || I.icon == 'icons/skybox/lore_planets.dmi')
+	if(I.icon == 'icons/skybox/planet.dmi' || I.icon == 'icons/skybox/lore_planets.dmi' || I.icon == 'icons/skybox/planet_rings.dmi')
 		return /atom/movable/screen/parallax_layer/skybox/planet
 	if(I.icon == 'icons/skybox/subcapital_ships.dmi')
 		return /atom/movable/screen/parallax_layer/skybox/ships_stations
@@ -139,17 +128,22 @@ SUBSYSTEM_DEF(parallax)
 	return fallback_layer_type
 
 /datum/controller/subsystem/parallax/proc/rebuild_skybox_layers(var/list/zlevels)
-	for(var/z in zlevels)
-		var/list/affected_z = list(z)
-		if(SSatlas.current_map.use_overmap)
-			var/obj/effect/overmap/visitable/O = get_map_sector(z)
-			if(istype(O))
-				affected_z |= O.map_z
-		for(var/zlevel in affected_z)
-			skybox_layer_cache -= "[zlevel]"
+	if(!length(zlevels))
+		return
+	var/list/affected_z = zlevels.Copy()
+	if(SSatlas.current_map.use_overmap)
+		for(var/z in zlevels)
+			var/obj/effect/overmap/visitable/map_sector = get_map_sector(z)
+			if(istype(map_sector))
+				affected_z |= map_sector.map_z
 
-	for(var/client/C in GLOB.clients)
-		C.refresh_parallax_skybox_layers()
+	for(var/z in affected_z)
+		skybox_layer_cache -= "[z]"
+
+	for(var/client/viewer in GLOB.clients)
+		var/turf/eye_turf = get_turf(viewer.eye)
+		if(eye_turf && (eye_turf.z in affected_z))
+			viewer.refresh_parallax_skybox_layers()
 
 /datum/controller/subsystem/parallax/proc/update_starlight()
 	if(GLOB.config.starlight)
@@ -203,38 +197,3 @@ SUBSYSTEM_DEF(parallax)
 
 	if(need_starlight_update)
 		update_starlight()
-
-/// Generate a random layer for parallax.
-/datum/controller/subsystem/parallax/proc/set_random_parallax_layer(picked_parallax)
-	QDEL_NULL(random_layer)
-	if(picked_parallax == PARALLAX_NONE)
-		return
-
-	random_layer = new picked_parallax(null, null, null, TRUE)
-	RegisterSignal(random_layer, COMSIG_QDELETING, PROC_REF(clear_references))
-	random_layer.get_random_look()
-
-/// Change the random parallax layer after it has already been set.
-/datum/controller/subsystem/parallax/proc/swap_out_random_parallax_layer(atom/movable/screen/parallax_layer/new_type, update_player_huds = TRUE)
-	set_random_parallax_layer(new_type)
-
-	if(!update_player_huds)
-		return
-
-	for(var/client/client as anything in GLOB.clients)
-		client?.parallax_rock?.set_layer_settings(0, FALSE, TRUE)
-		client.mob?.hud_used?.update_parallax_pref()
-
-/datum/controller/subsystem/parallax/proc/clear_references()
-	SIGNAL_HANDLER
-	random_layer = null
-
-/// Return the most dominant color, if the random layer has one.
-/datum/controller/subsystem/parallax/proc/get_parallax_color()
-	var/atom/movable/screen/parallax_layer/random/space_gas/gas = random_layer
-	if(!istype(gas))
-		return
-
-	return gas.parallax_color
-
-#undef PARALLAX_NONE

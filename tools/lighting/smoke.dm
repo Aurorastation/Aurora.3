@@ -100,35 +100,38 @@
 	var/datum/plane_master_group/group = new("early login")
 	var/atom/movable/screen/plane_master/parallax/parallax = group.get_plane(PLANE_SPACE_PARALLAX)
 	var/atom/movable/screen/parallax_home/home = new
-	// Templates use the real layer types without requiring a network client.
-	for(var/layer_type in SSparallax.get_skybox_layer_types())
-		home.parallax_layers_cached += new layer_type(null, null, null, TRUE)
+	SSatlas.current_sector = new /datum/space_sector/tau_ceti
+	SSparallax.build_space_appearances()
+	SSparallax.skybox_layer_cache["1"] = list("sector_icon" = "ceti")
+	home.sync_layers(1, TRUE)
 	SSatoms.map_loader_stop(REF(src))
 	check(parallax?.home == group && parallax.offset_already_updated, "early login initializes the parallax plane immediately")
 	check(parallax?.get_relay_to(GET_NEW_PLANE(PLANE_SPACE_PARALLAX, 1)), "early login mirrors the skybox to the lower deck")
 	check(SSatoms.initialized == INITIALIZATION_INNEW_REGULAR, "the map loader restores normal initialization")
 	qdel(group)
 
-	SSatlas.current_sector = new /datum/space_sector/tau_ceti
-	SSparallax.build_space_appearances()
 	var/turf/space/space_type = /turf/space
 	check(SSparallax.space_appearance:icon_state == initial(space_type.icon_state), "space falls back to its normal tile before parallax is ready")
-	home.display_layers()
 	var/atom/movable/screen/parallax_layer/skybox/backdrop/backdrop = locate() in home.parallax_layers
-	SSparallax.skybox_layer_cache["1"] = list("sector_icon" = "ceti")
-	home.set_sector_z(1)
 	check(home.has_valid_layers() && backdrop.icon_state == "ceti", "initial skybox displays the current sector")
 	SSparallax.skybox_layer_cache["1"] = list("sector_icon" = "star_nursery")
-	home.set_sector_z(1)
+	home.sync_layers(1, TRUE)
 	check(backdrop.icon_state == "star_nursery", "a sector change replaces the backdrop without changing decks")
 	SSparallax.skybox_layer_cache["2"] = SSparallax.skybox_layer_cache["1"]
-	home.set_sector_z(2)
-	check(backdrop.current_z == 2, "connected decks sharing a skybox still update their z level")
+	home.sync_layers(2, TRUE)
+	check(home.current_sector_z == 2 && (backdrop in home.vis_contents), "connected decks sharing a skybox still update their z level")
+	var/atom/movable/screen/parallax_layer/skybox/dust/dust = locate() in home.parallax_layers
+	home.sync_layers(2, FALSE)
+	check(dust.speed == 0, "static parallax stops foreground dust")
+	home.sync_layers(2, TRUE)
+	check(dust.speed == initial(dust.speed) && (dust in home.vis_contents), "animated parallax reuses the dust layer and restores its speed")
 	home.vis_contents -= backdrop
 	check(!home.has_valid_layers(), "a detached backdrop invalidates the cached layers")
 	home.vis_contents += backdrop
 	qdel(backdrop)
 	check(!home.has_valid_layers(), "remaining layers cannot hide a deleted backdrop")
+	home.sync_layers(2, TRUE)
+	check(home.has_valid_layers() && home.applied_skybox_data == SSparallax.skybox_layer_cache["2"], "a deleted layer is rebuilt even when the sector has not changed")
 	qdel(home)
 	SSparallax.skybox_layer_cache.Cut()
 

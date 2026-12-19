@@ -1,3 +1,5 @@
+#define SKYBOX_SIZE (FULLSCREEN_OVERLAY_RESOLUTION_X * ICON_SIZE_ALL)
+
 /// Decides if parallax should be rendered and sets it up for this HUD
 /datum/hud/proc/check_parallax()
 	if(!mymob || isnewplayer(mymob))
@@ -16,12 +18,9 @@
 		rock = new(null, null, displaying_client)
 		displaying_client.parallax_rock = rock
 
-	apply_parallax_pref()
 	var/turf/viewing_turf = get_turf(displaying_client.eye)
-	if(viewing_turf)
-		rock.set_sector_z(viewing_turf.z)
-
-	var/ready = viewing_turf && rock.displaying_layers && rock.applied_skybox_data
+	var/animated = !(displaying_client.prefs?.toggles_secondary & PARALLAX_IS_STATIC)
+	var/ready = viewing_turf && rock.sync_layers(viewing_turf.z, animated)
 	if(ready)
 		displaying_client.screen |= rock
 		ADD_TRAIT(src, TRAIT_PARALLAX_DISPLAYED, TRAIT_GENERIC)
@@ -42,7 +41,7 @@
 
 	var/client/displaying_client = mymob?.canon_client || mymob?.client
 	var/atom/movable/screen/parallax_home/rock = displaying_client?.parallax_rock
-	return !QDELETED(rock) && rock.displaying_layers && rock.applied_skybox_data && (rock in displaying_client.screen)
+	return !QDELETED(rock) && rock.applied_skybox_data && (rock in displaying_client.screen)
 
 /datum/hud/proc/sync_parallax_plane_masters()
 	for(var/atom/movable/screen/plane_master/parallax_white/white as anything in get_true_plane_masters(PLANE_SPACE))
@@ -54,18 +53,6 @@
 		if(QDELETED(parallax))
 			continue
 		parallax.parallax_updated(src)
-
-/datum/hud/proc/apply_parallax_pref()
-	var/client/displaying_client = mymob.canon_client || mymob.client
-	var/atom/movable/screen/parallax_home/rock = displaying_client?.parallax_rock
-	if(!rock)
-		return
-
-	if(displaying_client.prefs?.toggles_secondary & PARALLAX_IS_STATIC)
-		rock.set_layer_settings(layers_to_draw = 1, draw_skybox_layers = TRUE, animate_parallax = FALSE)
-		return
-
-	rock.set_layer_settings(layers_to_draw = 4, draw_skybox_layers = TRUE, animate_parallax = TRUE)
 
 /client/proc/clear_parallax_animate_timers()
 	if(!parallax_animate_timers)
@@ -95,13 +82,13 @@
 	var/matrix/new_transform
 	switch(animation_dir)
 		if(NORTH)
-			new_transform = matrix(1, 0, 0, 0, 1, 480)
+			new_transform = matrix(1, 0, 0, 0, 1, SKYBOX_SIZE)
 		if(SOUTH)
-			new_transform = matrix(1, 0, 0, 0, 1, -480)
+			new_transform = matrix(1, 0, 0, 0, 1, -SKYBOX_SIZE)
 		if(EAST)
-			new_transform = matrix(1, 0, 480, 0, 1, 0)
+			new_transform = matrix(1, 0, SKYBOX_SIZE, 0, 1, 0)
 		if(WEST)
-			new_transform = matrix(1, 0, -480, 0, 1, 0)
+			new_transform = matrix(1, 0, -SKYBOX_SIZE, 0, 1, 0)
 
 	var/longest_timer = 0
 	displaying_client.clear_parallax_animate_timers()
@@ -154,7 +141,7 @@
 			return
 		rock = displaying_client.parallax_rock
 	else if(rock.current_sector_z != posobj.z)
-		rock.set_sector_z(posobj.z)
+		rock.sync_layers(posobj.z, rock.animate_parallax)
 
 	var/area/areaobj = posobj.loc
 	set_parallax_movedir(areaobj?.parallax_movedir || NONE)
@@ -177,33 +164,23 @@
 		if(QDELETED(parallax_layer))
 			continue
 		var/our_speed = parallax_layer.speed
-		var/change_x
-		var/change_y
-		var/old_x = parallax_layer.offset_x
-		var/old_y = parallax_layer.offset_y
 		if(parallax_layer.absolute)
-			change_x = (posobj.x - SSparallax.planet_x_offset) * our_speed + old_x
-			change_y = (posobj.y - SSparallax.planet_y_offset) * our_speed + old_y
+			parallax_layer.offset_x = (SSparallax.planet_x_offset - posobj.x) * our_speed
+			parallax_layer.offset_y = (SSparallax.planet_y_offset - posobj.y) * our_speed
 		else
-			change_x = offset_x * our_speed
-			change_y = offset_y * our_speed
+			parallax_layer.offset_x -= offset_x * our_speed
+			parallax_layer.offset_y -= offset_y * our_speed
 
-			if(parallax_layer.tile_layer)
-				if(old_x - change_x > 240)
-					parallax_layer.offset_x -= 480
-					parallax_layer.pixel_w = parallax_layer.base_pixel_w + parallax_layer.offset_x
-				else if(old_x - change_x < -240)
-					parallax_layer.offset_x += 480
-					parallax_layer.pixel_w = parallax_layer.base_pixel_w + parallax_layer.offset_x
-				if(old_y - change_y > 240)
-					parallax_layer.offset_y -= 480
-					parallax_layer.pixel_z = parallax_layer.base_pixel_z + parallax_layer.offset_y
-				else if(old_y - change_y < -240)
-					parallax_layer.offset_y += 480
-					parallax_layer.pixel_z = parallax_layer.base_pixel_z + parallax_layer.offset_y
-
-		parallax_layer.offset_x -= change_x
-		parallax_layer.offset_y -= change_y
+		// Shift both ends of the glide by a tile so wrapping never pans across the screen.
+		if(parallax_layer.tile_layer)
+			if(abs(parallax_layer.offset_x) > SKYBOX_SIZE / 2)
+				var/wrap_x = parallax_layer.offset_x > 0 ? -SKYBOX_SIZE : SKYBOX_SIZE
+				parallax_layer.offset_x += wrap_x
+				parallax_layer.pixel_w += wrap_x
+			if(abs(parallax_layer.offset_y) > SKYBOX_SIZE / 2)
+				var/wrap_y = parallax_layer.offset_y > 0 ? -SKYBOX_SIZE : SKYBOX_SIZE
+				parallax_layer.offset_y += wrap_y
+				parallax_layer.pixel_z += wrap_y
 
 		var/new_pixel_w = parallax_layer.base_pixel_w + round(parallax_layer.offset_x, 1)
 		var/new_pixel_z = parallax_layer.base_pixel_z + round(parallax_layer.offset_y, 1)
@@ -220,7 +197,7 @@
 			client_mob.hud_used.update_parallax()
 
 /mob/proc/update_parallax_teleport()
-	if(client?.eye && hud_used && client?.parallax_rock?.displaying_layers)
+	if(client?.eye && hud_used && client?.parallax_rock?.applied_skybox_data)
 		var/area/areaobj = get_area(client.eye)
 		hud_used.set_parallax_movedir(areaobj?.parallax_movedir || NONE, TRUE)
 
@@ -228,7 +205,7 @@
 	if(mob?.hud_used)
 		mob.hud_used.update_parallax_pref()
 	else if(parallax_rock)
-		parallax_rock.refresh_skybox_layers()
+		parallax_rock.sync_layers(parallax_rock.current_sector_z, parallax_rock.animate_parallax)
 
 /client/proc/update_parallax_after_movement(z_changed)
 	if(z_changed)
@@ -253,11 +230,8 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 	plane = PLANE_SPACE_PARALLAX
 	screen_loc = "CENTER-7,CENTER-7"
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	var/list/atom/movable/screen/parallax_layer/parallax_layers = list()
-	var/list/atom/movable/screen/parallax_layer/parallax_layers_cached = list()
-	var/layers_to_draw = 0
-	var/draw_skybox_layers = TRUE
-	var/displaying_layers = FALSE
+	/// The client owns one ordered set of layers. The sector cache supplies their content.
+	var/list/atom/movable/screen/parallax_layer/skybox/parallax_layers = list()
 	var/animate_parallax = FALSE
 	var/client/owner
 	var/current_sector_z
@@ -271,108 +245,51 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 /atom/movable/screen/parallax_home/Destroy()
 	clear_layers()
 	if(owner?.parallax_rock == src)
+		owner.screen -= src
 		owner.parallax_rock = null
 	owner = null
 	return ..()
 
-/atom/movable/screen/parallax_home/proc/display_layers()
-	if(displaying_layers || !length(parallax_layers_cached))
-		return
-	parallax_layers = parallax_layers_cached
-	vis_contents = parallax_layers_cached
-	displaying_layers = TRUE
-
-/atom/movable/screen/parallax_home/proc/hide_layers()
-	if(!displaying_layers)
-		return
-	parallax_layers = list()
-	vis_contents = list()
-	displaying_layers = FALSE
-
-/atom/movable/screen/parallax_home/proc/set_layer_settings(layers_to_draw, draw_skybox_layers, animate_parallax)
-	src.animate_parallax = animate_parallax
-	if(src.layers_to_draw == layers_to_draw && src.draw_skybox_layers == draw_skybox_layers && has_valid_layers())
-		return
-	src.layers_to_draw = layers_to_draw
-	src.draw_skybox_layers = draw_skybox_layers
-	regenerate_layers()
-
-// For now we're just using Aurora visuals- this will generate additional tg-style star/fog parallax layers. TODO when spriting/art decides they like it.
-/atom/movable/screen/parallax_home/proc/generate_space_layer(index)
-	return
-	/*
-	switch(index)
-		if(1)
-			return new /atom/movable/screen/parallax_layer/layer_1(null, null, owner)
-		if(2)
-			return new /atom/movable/screen/parallax_layer/layer_2(null, null, owner)
-		if(3)
-			return
-		if(4)
-			if(SSparallax.random_layer)
-				return new SSparallax.random_layer.type(null, null, owner, FALSE, SSparallax.random_layer)
-			return new /atom/movable/screen/parallax_layer/layer_3(null, null, owner)
-		if(5)
-			return new /atom/movable/screen/parallax_layer/layer_3(null, null, owner)
-	*/
-/atom/movable/screen/parallax_home/proc/regenerate_layers()
-	clear_layers()
-	if(layers_to_draw == 0 && !draw_skybox_layers)
-		return
-
-	parallax_layers_cached = list()
-	if(draw_skybox_layers)
-		for(var/layer_type in SSparallax.get_skybox_layer_types())
-			var/atom/movable/screen/parallax_layer/skybox_layer = new layer_type(null, null, owner)
-			parallax_layers_cached += skybox_layer
-
-	for(var/space_layer in 1 to layers_to_draw)
-		var/atom/movable/screen/parallax_layer/parallax = generate_space_layer(space_layer)
-		if(parallax)
-			parallax_layers_cached += parallax
-
-	display_layers()
-
 /atom/movable/screen/parallax_home/proc/clear_layers()
 	owner?.clear_parallax_animate_timers()
-	hide_layers()
-	QDEL_LIST(parallax_layers_cached)
+	vis_contents.Cut()
+	QDEL_LIST(parallax_layers)
 	applied_skybox_data = null
 
-/// A deleted child can leave a nonempty cache even though the backdrop is gone.
+/// Recover both missing screen children and children deleted during a HUD rebuild.
 /atom/movable/screen/parallax_home/proc/has_valid_layers()
-	if(!displaying_layers || !length(parallax_layers) || length(vis_contents) != length(parallax_layers))
+	if(length(parallax_layers) != length(SSparallax.get_skybox_layer_types()) || length(vis_contents) != length(parallax_layers))
 		return FALSE
-	if(draw_skybox_layers && length(parallax_layers) < length(SSparallax.get_skybox_layer_types()))
-		return FALSE
-	for(var/atom/movable/screen/parallax_layer/layer as anything in parallax_layers)
-		if(QDELETED(layer) || layer.owner != owner)
+	for(var/atom/movable/screen/parallax_layer/skybox/skybox_layer as anything in parallax_layers)
+		if(QDELETED(skybox_layer) || skybox_layer.owner != owner)
 			return FALSE
 	return TRUE
 
-/atom/movable/screen/parallax_home/proc/set_sector_z(new_z)
-	if(current_sector_z != new_z)
-		current_sector_z = new_z
-		applied_skybox_data = null
-	refresh_skybox_layers()
+/// Reuse the same screen objects across deck changes and preference changes.
+/atom/movable/screen/parallax_home/proc/sync_layers(new_z, animated)
+	var/list/layer_data = SSparallax.get_skybox_layer_data(new_z)
+	if(!layer_data)
+		return FALSE
 
-/atom/movable/screen/parallax_home/proc/refresh_skybox_layers()
-	if(!current_sector_z || !displaying_layers)
-		return
+	if(!has_valid_layers())
+		clear_layers()
+		for(var/layer_type in SSparallax.get_skybox_layer_types())
+			var/atom/movable/screen/parallax_layer/skybox/skybox_layer = new layer_type(null, null, owner)
+			parallax_layers += skybox_layer
+		vis_contents = parallax_layers
 
-	var/list/layer_data = SSparallax.get_skybox_layer_data(current_sector_z)
-	if(!layer_data || applied_skybox_data == layer_data)
-		return
-	for(var/atom/movable/screen/parallax_layer/layer as anything in parallax_layers_cached)
-		if(QDELETED(layer))
-			continue
-		if(istype(layer, /atom/movable/screen/parallax_layer/skybox))
-			var/atom/movable/screen/parallax_layer/skybox/skybox_layer = layer
-			skybox_layer.apply_skybox_layer_data(current_sector_z, layer_data)
+	current_sector_z = new_z
+	if(applied_skybox_data == layer_data && animate_parallax == animated)
+		return TRUE
+
+	animate_parallax = animated
+	for(var/atom/movable/screen/parallax_layer/skybox/skybox_layer as anything in parallax_layers)
+		skybox_layer.apply_skybox_layer_data(animated, layer_data)
 	applied_skybox_data = layer_data
+	return TRUE
 
 /atom/movable/screen/parallax_layer
-	icon = 'icons/skybox/parallax.dmi'
+	icon = null
 	var/speed = 1
 	var/offset_x = 0
 	var/offset_y = 0
@@ -387,28 +304,25 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 	var/working_view = ""
 	var/client/owner
 
-/atom/movable/screen/parallax_layer/Initialize(mapload, datum/hud/hud_owner, client/owner, template = FALSE)
+/atom/movable/screen/parallax_layer/Initialize(mapload, datum/hud/hud_owner, client/owner)
 	. = ..()
-	if(template)
-		return
-	if(!owner)
-		return INITIALIZE_HINT_QDEL
-
 	src.owner = owner
-	update_o(owner.view || world.view)
+	if(!owner || !tile_layer)
+		return
+	update_for_view(owner.view || world.view)
 	RegisterSignal(owner, COMSIG_VIEW_SET, PROC_REF(on_view_change))
 
 /atom/movable/screen/parallax_layer/Destroy()
-	if(owner)
+	if(owner && tile_layer)
 		UnregisterSignal(owner, COMSIG_VIEW_SET)
 	owner = null
 	return ..()
 
 /atom/movable/screen/parallax_layer/proc/on_view_change(datum/source, new_view)
 	SIGNAL_HANDLER
-	update_o(new_view)
+	update_for_view(new_view)
 
-/atom/movable/screen/parallax_layer/proc/update_o(new_view)
+/atom/movable/screen/parallax_layer/proc/update_for_view(new_view)
 	if(working_view == new_view)
 		return
 	working_view = new_view
@@ -420,7 +334,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 		return
 
 	var/overlay_view = working_view || world.view
-	var/pixel_grid_size = ICON_SIZE_ALL * 15
+	var/pixel_grid_size = SKYBOX_SIZE
 	var/parallax_scaler = ICON_SIZE_ALL / pixel_grid_size
 	var/list/viewscales = getviewsize(overlay_view)
 	var/countx = (CEILING((viewscales[1] / 2) * parallax_scaler, 1) + 1)
@@ -437,54 +351,104 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 /atom/movable/screen/parallax_layer/proc/tileable_appearance()
 	return mutable_appearance(icon, icon_state)
 
-/atom/movable/screen/parallax_layer/layer_1
-	icon_state = "layer1"
-	speed = 0.6
-	layer = 1
-
-/atom/movable/screen/parallax_layer/layer_2
-	icon_state = "layer2"
-	speed = 1
-	layer = 2
-
-/atom/movable/screen/parallax_layer/layer_3
-	icon_state = "layer3"
-	speed = 1.4
-	layer = 3
-
-/atom/movable/screen/parallax_layer/skybox
-	var/current_z
-
-/atom/movable/screen/parallax_layer/skybox/proc/apply_skybox_layer_data(new_z, list/layer_data)
-	current_z = new_z
+/atom/movable/screen/parallax_layer/skybox/proc/apply_skybox_layer_data(animated, list/layer_data)
+	return
 
 /atom/movable/screen/parallax_layer/skybox/generated
-	icon = null
-	icon_state = null
 	tile_layer = FALSE
 	absolute = TRUE
 	blend_mode = BLEND_DEFAULT
 	base_pixel_w = -128
 	base_pixel_z = -128
 
-/atom/movable/screen/parallax_layer/skybox/generated/update_o(new_view)
-	if(working_view == new_view)
-		return
-	working_view = new_view
+/atom/movable/screen/parallax_layer/skybox/generated/Destroy()
+	clear_frames()
+	return ..()
 
-/atom/movable/screen/parallax_layer/skybox/generated/apply_skybox_layer_data(new_z, list/layer_data)
-	. = ..()
-	overlays.Cut()
-	var/list/layer_entries = layer_data?[type]
-	if(!length(layer_entries))
-		set_invisibility(INVISIBILITY_ABSTRACT)
+/atom/movable/screen/parallax_layer/skybox/generated/proc/clear_frames()
+	if(!length(vis_contents))
 		return
-	var/has_appearances = FALSE
-	for(var/skybox_appearance as anything in layer_entries)
-		if(skybox_appearance)
-			overlays += skybox_appearance
-			has_appearances = TRUE
-	set_invisibility(has_appearances ? 0 : INVISIBILITY_ABSTRACT)
+	var/list/frames = vis_contents.Copy()
+	vis_contents.Cut()
+	QDEL_LIST(frames)
+
+/atom/movable/screen/parallax_layer/skybox/generated/apply_skybox_layer_data(animated, list/layer_data)
+	clear_frames()
+	overlays.Cut()
+	var/list/entries = layer_data[type]
+	for(var/entry as anything in entries)
+		if(istype(entry, /image) && display_large_image(entry))
+			continue
+		overlays += entry
+
+	// Grouping the parent would flatten the filtered children into its empty icon.
+	appearance_flags = length(vis_contents) ? APPEARANCE_UI : initial(appearance_flags)
+	set_invisibility(length(entries) ? 0 : INVISIBILITY_ABSTRACT)
+
+/// DreamSeeker can reuse an oversized overlay's dimensions for the entire map when
+/// switching decks. Sample that texture through a layer filter on a normal-sized atom.
+/atom/movable/screen/parallax_layer/skybox/generated/proc/display_large_image(image/source)
+	if(!source.icon)
+		return FALSE
+	var/list/size = get_icon_dimensions(source.icon)
+	if(size["width"] <= SKYBOX_SIZE && size["height"] <= SKYBOX_SIZE)
+		return FALSE
+
+	// Layer filters sample one frame. Match the delays in ionbox.dmi on the client.
+	var/static/list/ion_delays = list(10 SECONDS, 0.2 SECONDS, 0.4 SECONDS, 0.8 SECONDS)
+	var/list/delays = source.icon == 'icons/skybox/ionbox.dmi' ? ion_delays : null
+	var/duration = 0
+	for(var/delay in delays)
+		duration += delay
+
+	var/start = 0
+	for(var/index in 1 to max(1, length(delays)))
+		var/atom/movable/screen/skybox_frame/frame = new()
+		frame.layer = layer
+		frame.set_texture(source, size, index)
+		vis_contents += frame
+		if(delays)
+			frame.play_interval(start, delays[index], duration)
+			start += delays[index]
+	return TRUE
+
+INITIALIZE_IMMEDIATE(/atom/movable/screen/skybox_frame)
+/atom/movable/screen/skybox_frame
+	icon = null
+	plane = PLANE_SPACE_PARALLAX
+	appearance_flags = APPEARANCE_UI | KEEP_TOGETHER
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
+/atom/movable/screen/skybox_frame/proc/set_texture(image/source, list/size, index)
+	// Only the immutable DMI frame is shared. Colour, opacity and position belong to the instance.
+	var/static/list/textures = list()
+	var/key = "[source.icon]:[source.icon_state]:[index]"
+	var/icon/texture = textures[key]
+	if(!texture)
+		texture = icon(source.icon, source.icon_state, SOUTH, index)
+		if(isfile(source.icon) && length("[source.icon]"))
+			textures[key] = texture
+	pixel_x = source.pixel_x
+	pixel_y = source.pixel_y
+	alpha = source.alpha
+	blend_mode = source.blend_mode
+	// Layer filters align centres. Keep the original lower-left anchor for parallax.
+	filters = filter(
+		type = "layer",
+		icon = texture,
+		color = source.color,
+		x = (size["width"] - world.icon_size) / 2,
+		y = (size["height"] - world.icon_size) / 2
+	)
+
+/atom/movable/screen/skybox_frame/proc/play_interval(start, duration, period)
+	var/frame_alpha = alpha
+	animate(src, alpha = 0, time = 0, loop = -1)
+	animate(alpha = 0, time = start)
+	animate(alpha = frame_alpha, time = 0)
+	animate(alpha = frame_alpha, time = duration)
+	animate(alpha = 0, time = 0)
+	animate(alpha = 0, time = period - start - duration)
 
 /atom/movable/screen/parallax_layer/skybox/backdrop
 	icon = 'icons/skybox/skybox480x480.dmi'
@@ -493,7 +457,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 	tile_layer = FALSE
 	blend_mode = BLEND_DEFAULT
 
-/atom/movable/screen/parallax_layer/skybox/backdrop/apply_skybox_layer_data(new_z, list/layer_data)
+/atom/movable/screen/parallax_layer/skybox/backdrop/apply_skybox_layer_data(animated, list/layer_data)
 	. = ..()
 	var/new_icon_state = layer_data?["sector_icon"] || SSatlas.current_sector.skybox_icon
 	if(icon == SSparallax.skybox_icon && icon_state == new_icon_state)
@@ -509,10 +473,8 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 	layer = 0.25
 	alpha = 80
 
-/atom/movable/screen/parallax_layer/skybox/dust/Initialize(mapload, datum/hud/hud_owner, client/owner)
-	. = ..()
-	if(!owner?.parallax_rock?.animate_parallax)
-		speed = 0
+/atom/movable/screen/parallax_layer/skybox/dust/apply_skybox_layer_data(animated, list/layer_data)
+	speed = animated ? initial(speed) : 0
 
 /atom/movable/screen/parallax_layer/skybox/stars
 	icon = 'icons/skybox/skybox480x480.dmi'
@@ -521,7 +483,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 	layer = 0.5
 	blend_mode = BLEND_ADD
 
-/atom/movable/screen/parallax_layer/skybox/stars/apply_skybox_layer_data(new_z, list/layer_data)
+/atom/movable/screen/parallax_layer/skybox/stars/apply_skybox_layer_data(animated, list/layer_data)
 	. = ..()
 	var/show_stars = layer_data?["use_stars"]
 	set_invisibility(show_stars ? 0 : INVISIBILITY_ABSTRACT)
@@ -562,35 +524,4 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 	speed = 1
 	layer = 40
 
-/// Parallax layers that vary between rounds
-/atom/movable/screen/parallax_layer/random
-	blend_mode = BLEND_OVERLAY
-	speed = 2
-	layer = 3
-
-/atom/movable/screen/parallax_layer/random/Initialize(mapload, datum/hud/hud_owner, client/owner, template, atom/movable/screen/parallax_layer/random/twin)
-	. = ..()
-	if(twin)
-		copy_parallax(twin)
-
-/atom/movable/screen/parallax_layer/random/proc/get_random_look()
-	return
-
-/atom/movable/screen/parallax_layer/random/proc/copy_parallax(atom/movable/screen/parallax_layer/random/twin)
-	return
-
-/atom/movable/screen/parallax_layer/random/space_gas
-	icon_state = "" // space_gas
-	var/possible_colors = list(COLOR_TEAL, COLOR_GREEN, COLOR_SILVER, COLOR_YELLOW, COLOR_CYAN, COLOR_ORANGE, COLOR_PURPLE)
-	var/parallax_color
-
-/atom/movable/screen/parallax_layer/random/space_gas/get_random_look()
-	parallax_color = parallax_color || pick(possible_colors)
-
-/atom/movable/screen/parallax_layer/random/space_gas/copy_parallax(atom/movable/screen/parallax_layer/random/space_gas/twin)
-	parallax_color = twin.parallax_color
-	add_atom_colour(parallax_color, ADMIN_COLOUR_PRIORITY)
-
-/atom/movable/screen/parallax_layer/random/asteroids
-	icon_state = "asteroids" // Need to replace this w something less drastic...
-	layer = 4
+#undef SKYBOX_SIZE

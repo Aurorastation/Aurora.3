@@ -2,6 +2,28 @@
 	name = "ICON STATE template"
 	groups = list("graphic")
 
+/datum/unit_test/icon_test/skybox
+	name = "Skybox: Oversized imagery stays out of map overlays"
+
+/datum/unit_test/icon_test/skybox/start_test()
+	var/atom/movable/screen/parallax_layer/skybox/events/effects = new
+	var/list/data = list()
+	data[effects.type] = list(image('icons/skybox/ionbox.dmi', "ions"), image('icons/skybox/radbox.dmi', "beam"))
+	effects.apply_skybox_layer_data(TRUE, data)
+	TEST_ASSERT(!length(effects.overlays), "An oversized storm was placed directly on the map.")
+	TEST_ASSERT(length(effects.vis_contents) == 5, "Expected all four ion frames and one radiation frame.")
+	for(var/atom/movable/screen/skybox_frame/frame in effects.vis_contents)
+		TEST_ASSERT(!frame.icon && length(frame.filters) == 1, "Skybox frame should sample the original texture through a layer filter.")
+
+	data[effects.type] = list(image('icons/skybox/electrobox.dmi', "lightning"))
+	effects.apply_skybox_layer_data(TRUE, data)
+	TEST_ASSERT(!length(effects.vis_contents) && length(effects.overlays) == 1, "A normal-sized effect should replace every previous frame.")
+	effects.apply_skybox_layer_data(TRUE, list())
+	TEST_ASSERT(!length(effects.overlays) && effects.invisibility == INVISIBILITY_ABSTRACT, "Expired effects must clear and hide the layer.")
+	qdel(effects)
+	TEST_PASS("Storm layers switch between large, regular and empty content.")
+	return TRUE
+
 /datum/unit_test/icon_test/tradeshelves
 	name = "ICON STATES: Trade shelves have base, unpowered and stock sprites"
 
