@@ -1,6 +1,7 @@
 import {
   Box,
   Button,
+  Icon,
   LabeledList,
   ProgressBar,
   Section,
@@ -22,6 +23,8 @@ export type StandardAirlockConsoleData = {
   pump_status: 'off' | 'release' | 'siphon' | 'unknown';
   processing: boolean;
   fast_cycle: BooleanLike;
+  activity?: string;
+  fault: BooleanLike;
 };
 
 const doorStatus = (state: string, lock: string, power?: BooleanLike) => {
@@ -71,6 +74,15 @@ export const AirlockConsoleStandard = (props) => {
                 color={data.processing ? 'yellow' : 'green'}
               >
                 {data.cycle_status}
+              </LabeledList.Item>
+              <LabeledList.Item
+                label="Activity"
+                color={
+                  data.fault ? 'red' : data.processing ? 'yellow' : 'label'
+                }
+              >
+                {!!data.processing && <Icon name="spinner" spin mr={1} />}
+                {data.activity}
               </LabeledList.Item>
               <LabeledList.Item label="Pump">
                 {pumpStatus(data.pump_status)}

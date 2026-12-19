@@ -11,7 +11,7 @@
 
 #define SENSOR_TOLERANCE	1
 /// Depressurizing is exponential decay (the vent removes a fixed fraction per tick), so chasing the last kPa takes
-/// disproportionately long. In fast mode, finish within this many kPa of the target, the remainder bleeds off when the door opens.
+/// disproportionately long. In fast mode, when cycling to the exterior, finish within this many kPa of the target, the remainder bleeds off when the door opens.
 #define FAST_DEPRESSURIZE_TOLERANCE	5
 
 
@@ -73,6 +73,7 @@
 	if(receive_tag==tag_chamber_sensor)
 		if(signal.data["pressure"])
 			memory["chamber_sensor_pressure"] = text2num(signal.data["pressure"])
+			memory["chamber_sensor_seen"] = TRUE
 
 	else if(receive_tag==tag_exterior_sensor)
 		memory["external_sensor_pressure"] = text2num(signal.data["pressure"])
@@ -148,6 +149,8 @@
 			cycleDoors(TARGET_INOPEN)
 
 		if("abort")
+			if(state != STATE_IDLE || target_state != TARGET_NONE)
+				memory["fault"] = "Cycle aborted manually."
 			stop_cycling()
 
 		if("force_ext")
@@ -159,6 +162,7 @@
 		if("purge")
 			memory["purge"] = !memory["purge"]
 			if(memory["purge"])
+				memory["fault"] = null
 				close_doors()
 				state = STATE_PREPARE
 				target_state = TARGET_NONE
@@ -197,6 +201,7 @@
 			//lock down the airlock before activating pumps
 			close_doors()
 
+			memory["fault"] = null
 			state = STATE_PREPARE
 		else
 			//make sure to return to a sane idle state
@@ -208,6 +213,7 @@
 
 	if ((state == STATE_PRESSURIZE || state == STATE_DEPRESSURIZE) && !check_doors_secured())
 		//the airlock will not allow itself to continue to cycle when any of the doors are forced open.
+		memory["fault"] = "Cycle aborted: [english_list(get_door_problems())]."
 		stop_cycling()
 
 	switch(state)
@@ -255,7 +261,7 @@
 
 
 		if(STATE_DEPRESSURIZE)
-			if(memory["chamber_sensor_pressure"] <= memory["target_pressure"] + (memory["fast_cycle"] ? FAST_DEPRESSURIZE_TOLERANCE : SENSOR_TOLERANCE))
+			if(memory["chamber_sensor_pressure"] <= memory["target_pressure"] + get_depressurize_tolerance())
 				//fast mode skips waiting for the pump to confirm it has stopped, but never during a purge, as the refill that follows reverses the pump
 				var/skip_pump_confirmation = memory["fast_cycle"] && !memory["purge"]
 				if(memory["pump_status"] != "off")
@@ -289,7 +295,78 @@
 			else
 				memory["cycle_status"] = "Idle"
 
+	update_activity()
+
 	return 1
+
+/// How close to the target the chamber must get before depressurizing counts as finished.
+/// Fast mode only relaxes this when cycling to the exterior: wasting a little of our own air is fine, but when cycling to the
+/// interior the chamber holds outside air, so any residue left behind would be mixed into the safe side.
+/datum/computer/file/embedded_program/airlock/proc/get_depressurize_tolerance()
+	if(memory["fast_cycle"] && target_state == TARGET_OUTOPEN)
+		return FAST_DEPRESSURIZE_TOLERANCE
+	return SENSOR_TOLERANCE
+
+/// Lists the doors that are stopping the airlock from being considered sealed, e.g. "exterior door open".
+/datum/computer/file/embedded_program/airlock/proc/get_door_problems()
+	var/list/problems = list()
+	var/list/doors = list("exterior" = memory["exterior_status"], "interior" = memory["interior_status"])
+	for(var/door_name in doors)
+		var/list/door_status = doors[door_name]
+		var/problem
+		if(door_status["state"] != "closed")
+			problem = "[door_name] door open"
+		else if(door_status["lock"] != "locked")
+			problem = "[door_name] door unbolted"
+		if(problem)
+			if(!isnull(door_status["power"]) && !door_status["power"])
+				problem += " (no power)"
+			problems += problem
+	if(!length(problems))
+		problems += "doors not sealed"
+	return problems
+
+/// Builds the human readable description of what the airlock is currently doing, or what it is waiting on.
+/datum/computer/file/embedded_program/airlock/proc/update_activity()
+	var/chamber = round(memory["chamber_sensor_pressure"])
+	var/target = round(memory["target_pressure"])
+	var/pump_status = memory["pump_status"]
+	var/activity
+
+	switch(state)
+		if(STATE_IDLE)
+			if(target_state != TARGET_NONE)
+				activity = "Starting cycle..."
+			else if(memory["fault"])
+				activity = memory["fault"]
+			else
+				activity = "Standing by."
+		if(STATE_PREPARE)
+			if(!check_doors_secured())
+				activity = "Verifying doors are sealed... Waiting on: [english_list(get_door_problems())]."
+			else if(memory["purge"])
+				activity = "Doors sealed. Preparing to purge chamber..."
+			else
+				activity = "Doors sealed. Selecting pump mode..."
+		if(STATE_PRESSURIZE)
+			if(chamber >= target - SENSOR_TOLERANCE)
+				activity = "Target pressure reached. Waiting for pump to confirm shutdown (pump reports: [pump_status])..."
+			else
+				activity = "Pressurizing chamber: [chamber] of [target] kPa."
+				if(pump_status != "release")
+					activity += " Pump reports: [pump_status]."
+		if(STATE_DEPRESSURIZE)
+			if(chamber <= target + get_depressurize_tolerance())
+				activity = "Target pressure reached. Waiting for pump to confirm shutdown (pump reports: [pump_status])..."
+			else
+				activity = "[memory["purge"] ? "Purging chamber" : "Depressurizing chamber"]: [chamber] kPa, aiming for [target] kPa."
+				if(pump_status != "siphon")
+					activity += " Pump reports: [pump_status]."
+
+	if((state == STATE_PRESSURIZE || state == STATE_DEPRESSURIZE) && !memory["chamber_sensor_seen"])
+		activity += " Warning: no chamber sensor readings received."
+
+	memory["activity"] = activity
 
 //these are here so that other types don't have to make so many assumptions about our implementation
 

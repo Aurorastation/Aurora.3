@@ -53,7 +53,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/advanced_airlock_controller/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "AirlockConsoleAdvanced", name, ui_x=470, ui_y=390)
+		ui = new(user, src, "AirlockConsoleAdvanced", name, ui_x=470, ui_y=450)
 		ui.open()
 
 /obj/structure/machinery/embedded_controller/radio/airlock/advanced_airlock_controller/ui_data(mob/user)
@@ -77,6 +77,8 @@
 	data["purge"] = program.memory["purge"]
 	data["secure"] = program.memory["secure"]
 	data["fast_cycle"] = program.memory["fast_cycle"]
+	data["activity"] = program.memory["activity"]
+	data["fault"] = !!program.memory["fault"]
 
 	return data
 
@@ -97,7 +99,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "AirlockConsoleStandard", name, ui_x=470, ui_y=330)
+		ui = new(user, src, "AirlockConsoleStandard", name, ui_x=470, ui_y=390)
 		ui.open()
 
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/ui_data(mob/user)
@@ -115,6 +117,8 @@
 	data["pump_status"] = program.memory["pump_status"]
 	data["processing"] = program.memory["processing"]
 	data["fast_cycle"] = program.memory["fast_cycle"]
+	data["activity"] = program.memory["activity"]
+	data["fault"] = !!program.memory["fault"]
 
 	return data
 
