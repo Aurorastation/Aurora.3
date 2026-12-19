@@ -11,6 +11,24 @@
 	groupable = TRUE
 	spawn_amount = 1
 
+/singleton/cargo_item/fishing_kit
+	category = "recreation"
+	name = "fishing kit"
+	supplier = "getmore"
+	description = "A rigged fishing rod, spare braided line, minnow lure, sinker, shellfish cage and a packet of shrimp for bait."
+	price = 175
+	items = list(
+		/obj/item/fishing_rod,
+		/obj/item/fishing_tackle/line/braided,
+		/obj/item/fishing_tackle/hook/minnow,
+		/obj/item/fishing_tackle/rig/sinker,
+		/obj/item/fishing_cage,
+		/obj/item/storage/box/fancy/food/packaged_shrimp,
+	)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
 /singleton/cargo_item/painting_kit
 	category = "recreation"
 	name = "painting kit"

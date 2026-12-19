@@ -49,6 +49,7 @@
 /turf/simulated/floor/exoplanet/water/shallow/moghes,
 /area/exoplanet/moghes)
 "C" = (
+/obj/item/fishing_rod/improvised,
 /obj/item/material/twohanded/spear/steel{
 	name = "fishing spear"
 	},
