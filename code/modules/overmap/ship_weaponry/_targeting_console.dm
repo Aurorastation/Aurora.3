@@ -113,7 +113,7 @@
 				LM = selected_entrypoint
 			var/result = cannon.firing_command(linked.targeting, LM, platform_direction ? text2dir(platform_direction) : 0)
 			if(isliving(usr) && !isAI(usr) && usr.Adjacent(src))
-				say("[usr] presses the fire button!")
+				visible_message(SPAN_WARNING("[usr] presses the fire button!"), visible_message_flags = LOCAL_MESSAGE)
 				playsound(src, 'sound/machines/compbeep1.ogg', 60)
 			switch(result)
 				if(SHIP_GUN_ERROR_NO_AMMO)
