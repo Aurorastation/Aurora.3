@@ -517,10 +517,14 @@
 	var/datum/job/J = SSjobs.GetJobType(jobtype)
 	if(!J)
 		J = SSjobs.GetJob(H.job)
+	if(!J)
+		return ..()
 	return J.get_access(get_id_assignment(H, TRUE))
 
 /obj/outfit/job/get_id_rank(mob/living/carbon/human/H)
 	var/datum/job/J = SSjobs.GetJobType(jobtype)
 	if(!J)
 		J = SSjobs.GetJob(H.job)
+	if(!J)
+		return ..()
 	return J.title
