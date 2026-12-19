@@ -350,6 +350,8 @@
 	if(ammo.burst)
 		for(var/i = 1 to ammo.burst)
 			var/turf/new_turf = get_random_turf_in_range(entry_turf, ammo.burst + rand(0, ammo.burst),  0, TRUE, FALSE)
+			if(!new_turf)
+				new_turf = entry_turf
 			var/obj/projectile/ship_ammo/pellet = new type
 			pellet.forceMove(new_turf)
 			pellet.ammo = new ammo.type
