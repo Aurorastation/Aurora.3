@@ -15,7 +15,7 @@
 	suit_store = /obj/item/gun/projectile/automatic/smart_carbine
 	accessory = /obj/item/clothing/accessory/holster/hip
 	accessory_contents = list(
-		/obj/item/gun/projectile/automatic/smart/smart_pistol = 1
+		/obj/item/gun/projectile/automatic/smart_pistol = 1
 	)
 	belt_contents = list(
 			/obj/item/shield/energy = 1,
@@ -47,7 +47,7 @@
 		/obj/item/stack/medical/advanced/ointment = 1,
 		/obj/item/melee/baton/loaded = 1,
 		/obj/item/shield/energy = 1,
-		/obj/item/gun/projectile/automatic/smart/smart_pistol = 1
+		/obj/item/gun/projectile/automatic/smart_pistol = 1
 	)
 
 	belt_contents = list(
