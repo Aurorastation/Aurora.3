@@ -164,7 +164,9 @@
 		if(QDELETED(parallax_layer))
 			continue
 		var/our_speed = parallax_layer.speed
-		if(parallax_layer.absolute)
+		if(parallax_layer.cover_view)
+			parallax_layer.position_effect(posobj.x, posobj.y)
+		else if(parallax_layer.absolute)
 			parallax_layer.offset_x = (SSparallax.planet_x_offset - posobj.x) * our_speed
 			parallax_layer.offset_y = (SSparallax.planet_y_offset - posobj.y) * our_speed
 		else
@@ -295,6 +297,10 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 	var/offset_y = 0
 	var/base_pixel_w = 0
 	var/base_pixel_z = 0
+	/// Storms must cover the view, unlike planets and debris which may scroll off screen.
+	var/cover_view = FALSE
+	var/margin_x = 0
+	var/margin_y = 0
 	var/absolute = FALSE
 	var/tile_layer = TRUE
 	appearance_flags = APPEARANCE_UI | KEEP_TOGETHER
@@ -307,13 +313,13 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 /atom/movable/screen/parallax_layer/Initialize(mapload, datum/hud/hud_owner, client/owner)
 	. = ..()
 	src.owner = owner
-	if(!owner || !tile_layer)
+	if(!owner || (!tile_layer && !cover_view))
 		return
 	update_for_view(owner.view || world.view)
 	RegisterSignal(owner, COMSIG_VIEW_SET, PROC_REF(on_view_change))
 
 /atom/movable/screen/parallax_layer/Destroy()
-	if(owner && tile_layer)
+	if(owner && (tile_layer || cover_view))
 		UnregisterSignal(owner, COMSIG_VIEW_SET)
 	owner = null
 	return ..()
@@ -326,7 +332,25 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 	if(working_view == new_view)
 		return
 	working_view = new_view
+	if(cover_view)
+		var/list/size = getviewsize(new_view)
+		margin_x = max(0, (size[1] * ICON_SIZE_ALL - SKYBOX_SIZE) / 2)
+		margin_y = max(0, (size[2] * ICON_SIZE_ALL - SKYBOX_SIZE) / 2)
+		var/turf/eye_turf = get_turf(owner?.eye)
+		if(eye_turf)
+			position_effect(eye_turf.x, eye_turf.y)
+			pixel_w = base_pixel_w + offset_x
+			pixel_z = base_pixel_z + offset_y
+		return
 	rebuild_overlays()
+
+/// Master scrolls the storm one pixel per tile. Reserve enough texture on each
+/// side for the current view, even on maps wider than the storm's spare border.
+/atom/movable/screen/parallax_layer/proc/position_effect(eye_x, eye_y)
+	var/travel_x = max(0, -base_pixel_w - margin_x)
+	var/travel_y = max(0, -base_pixel_z - margin_y)
+	offset_x = clamp(-base_pixel_w - eye_x, -travel_x, travel_x)
+	offset_y = clamp(-base_pixel_z - eye_y, -travel_y, travel_y)
 
 /atom/movable/screen/parallax_layer/proc/rebuild_overlays()
 	overlays.Cut()
@@ -376,10 +400,22 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 	clear_frames()
 	overlays.Cut()
 	var/list/entries = layer_data[type]
+	if(cover_view)
+		base_pixel_w = initial(base_pixel_w)
+		base_pixel_z = initial(base_pixel_z)
 	for(var/entry as anything in entries)
 		if(istype(entry, /image) && display_large_image(entry))
 			continue
+		// Lightning and meteors already fit the view. A shared storm must stay centred behind them.
+		if(cover_view)
+			base_pixel_w = 0
+			base_pixel_z = 0
 		overlays += entry
+
+	if(cover_view && !base_pixel_w)
+		for(var/atom/movable/screen/skybox_frame/frame in vis_contents)
+			frame.pixel_x += initial(base_pixel_w)
+			frame.pixel_y += initial(base_pixel_z)
 
 	// Grouping the parent would flatten the filtered children into its empty icon.
 	appearance_flags = length(vis_contents) ? APPEARANCE_UI : initial(appearance_flags)
@@ -516,11 +552,13 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/skybox_frame)
 
 /atom/movable/screen/parallax_layer/skybox/events
 	parent_type = /atom/movable/screen/parallax_layer/skybox/generated
-	speed = 1.8
+	cover_view = TRUE
+	speed = 1
 	layer = 35
 
 /atom/movable/screen/parallax_layer/skybox/warp
 	parent_type = /atom/movable/screen/parallax_layer/skybox/generated
+	cover_view = TRUE
 	speed = 1
 	layer = 40
 
