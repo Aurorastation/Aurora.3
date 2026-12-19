@@ -271,7 +271,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 /datum/robolimb/sienna
 	company = PROSTHETIC_SIENNA
 	desc = "A delicate-looking head covered in eight state-of-the-art optic sensors."
-	species_can_use = list(SPECIES_IPC, SPECIES_IPC_SHELL, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC_BISHOP)
+	species_can_use = list(SPECIES_IPC, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC_BISHOP)
 	linked_frame = SPECIES_IPC_BISHOP
 	icon = 'icons/mob/human_races/ipc/sienna.dmi'
 	allowed_external_organs = list(BP_HEAD)
@@ -279,7 +279,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 /datum/robolimb/siseyo
 	company = PROSTHETIC_SISEYO
 	desc = "A sleek vertical gap in the head opens up to allow various optical sensors, running lights and slots for additional modules."
-	species_can_use = list(SPECIES_IPC, SPECIES_IPC_SHELL, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC_BISHOP)
+	species_can_use = list(SPECIES_IPC, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC_BISHOP)
 	linked_frame = SPECIES_IPC_BISHOP
 	icon = 'icons/mob/human_races/ipc/siseyo.dmi'
 	allowed_external_organs = list(BP_HEAD)
