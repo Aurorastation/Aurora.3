@@ -278,6 +278,7 @@
 /obj/item/tank/hydrogen/shuttle,
 /obj/item/tank/hydrogen/shuttle,
 /obj/random/dirt_75,
+/obj/item/stack/material/graphite/full,
 /turf/simulated/floor,
 /area/space)
 "dv" = (
@@ -391,19 +392,13 @@
 /turf/simulated/floor,
 /area/space)
 "eX" = (
-/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
-	dir = 1;
-	frequency = 1337;
-	id_tag = "merchant_shuttle_dock_pump"
+/obj/structure/bunk_bed,
+/obj/structure/curtain/open/bed,
+/obj/effect/ghostspawpoint{
+	name = "gs-privateerpriest";
+	identifier = "imperial_privateer_priest"
 	},
-/obj/effect/map_effect/marker/airlock/shuttle{
-	master_tag = "airlock_heph_shuttle";
-	name = "airlock_heph_shuttle";
-	req_one_access = list(216);
-	shuttle_tag = "Hephaestus Security Shuttle";
-	cycle_to_external_air = 1
-	},
-/turf/simulated/floor,
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "fa" = (
 /obj/effect/floor_decal/corner/blue/diagonal,
@@ -421,6 +416,16 @@
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	name = "EVA Equipment";
 	req_one_access = list(113)
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
+"fL" = (
+/obj/structure/bed/stool/chair{
+	dir = 1
+	},
+/obj/effect/ghostspawpoint{
+	name = "gs- privateercrew";
+	identifier = "imperial_privateer"
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -572,9 +577,6 @@
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "hn" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
 	},
@@ -628,20 +630,10 @@
 /turf/simulated/floor/reinforced/airless,
 /area/space)
 "ii" = (
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 1;
 	frequency = 1337;
 	id_tag = "merchant_shuttle_dock_pump"
-	},
-/obj/effect/map_effect/marker/airlock/shuttle{
-	master_tag = "airlock_heph_shuttle";
-	name = "airlock_heph_shuttle";
-	req_one_access = list(216);
-	shuttle_tag = "Hephaestus Security Shuttle";
-	cycle_to_external_air = 1
 	},
 /turf/simulated/floor,
 /area/space)
@@ -915,13 +907,6 @@
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker_helper/airlock/out,
-/obj/effect/map_effect/marker/airlock/shuttle{
-	master_tag = "airlock_heph_shuttle";
-	name = "airlock_heph_shuttle";
-	req_one_access = list(216);
-	shuttle_tag = "Hephaestus Security Shuttle";
-	cycle_to_external_air = 1
-	},
 /turf/simulated/floor,
 /area/space)
 "ls" = (
@@ -1000,15 +985,6 @@
 /obj/structure/lattice,
 /obj/item/hullbeacon/red,
 /turf/template_noop,
-/area/space)
-"lQ" = (
-/obj/structure/bunk_bed,
-/obj/structure/curtain/open/bed,
-/obj/effect/ghostspawpoint{
-	name = "gs-privateerpriest";
-	identifier = "imperial_privateer_priest"
-	},
-/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "mg" = (
 /obj/effect/floor_decal/corner/blue/diagonal,
@@ -1154,18 +1130,8 @@
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "ng" = (
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/effect/map_effect/marker_helper/airlock/out,
-/obj/effect/map_effect/marker/airlock/shuttle{
-	master_tag = "airlock_heph_shuttle";
-	name = "airlock_heph_shuttle";
-	req_one_access = list(216);
-	shuttle_tag = "Hephaestus Security Shuttle";
-	cycle_to_external_air = 1
-	},
 /turf/simulated/floor,
 /area/space)
 "ns" = (
@@ -1211,9 +1177,6 @@
 /area/space)
 "nN" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 10
 	},
@@ -1691,13 +1654,6 @@
 	dir = 10
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/map_effect/marker/airlock/shuttle{
-	master_tag = "airlock_heph_shuttle";
-	name = "airlock_heph_shuttle";
-	req_one_access = list(216);
-	shuttle_tag = "Hephaestus Security Shuttle";
-	cycle_to_external_air = 1
-	},
 /turf/simulated/floor,
 /area/space)
 "tU" = (
@@ -2393,16 +2349,6 @@
 /obj/structure/closet/firecloset/full,
 /turf/simulated/floor/tiled,
 /area/space)
-"Cv" = (
-/obj/structure/bed/stool/chair{
-	dir = 1
-	},
-/obj/effect/ghostspawpoint{
-	name = "gs- privateercrew";
-	identifier = "imperial_privateer"
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
 "CF" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible{
 	dir = 4
@@ -2626,10 +2572,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/green{
-	icon_state = "0-8"
-	},
-/obj/random/dirt_75,
+/obj/structure/machinery/power/portgen/basic,
 /turf/simulated/floor,
 /area/space)
 "Fq" = (
@@ -2697,16 +2640,12 @@
 /area/space)
 "GR" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
 	},
 /obj/structure/fuel_port/hydrogen{
 	pixel_y = -32
 	},
-/obj/random/dirt_75,
 /turf/simulated/floor,
 /area/space)
 "GT" = (
@@ -3346,13 +3285,6 @@
 	pixel_y = 12
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
-/obj/effect/map_effect/marker/airlock/shuttle{
-	master_tag = "airlock_heph_shuttle";
-	name = "airlock_heph_shuttle";
-	req_one_access = list(216);
-	shuttle_tag = "Hephaestus Security Shuttle";
-	cycle_to_external_air = 1
-	},
 /turf/simulated/floor,
 /area/space)
 "Pm" = (
@@ -4095,9 +4027,6 @@
 /turf/simulated/floor,
 /area/space)
 "Yx" = (
-/obj/structure/cable/green{
-	icon_state = "2-4"
-	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 10
 	},
@@ -39387,7 +39316,7 @@ PQ
 vA
 mv
 TG
-Cv
+fL
 KZ
 KZ
 YJ
@@ -39646,7 +39575,7 @@ ms
 MN
 Kv
 KZ
-lQ
+eX
 cv
 Ws
 KZ
@@ -40911,7 +40840,7 @@ oJ
 VB
 hn
 tP
-eX
+ii
 lr
 uw
 bZ
