@@ -459,7 +459,7 @@
 	plane = TREE_CANOPY_PLANE
 	appearance_flags = PLANE_MASTER
 	blend_mode = BLEND_OVERLAY
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	mouse_opacity = MOUSE_OPACITY_ICON
 
 /atom/movable/screen/plane_master/weather_glow
 	name = "Weather Glow"

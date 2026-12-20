@@ -86,6 +86,23 @@
 	qdel(tank)
 
 	site = site.ChangeTurf(/turf/simulated/floor/plating)
+	var/obj/structure/machinery/atmospherics/unary/cryo_cell/cell = new(site)
+	cell.update_underfloor_from_turf()
+	check(cell.plane == MUTATE_PLANE(GAME_PLANE, site) && cell.layer == ABOVE_HUMAN_LAYER, "a cryo cell stays in front of walls after floor updates")
+	qdel(cell)
+
+	var/obj/structure/machinery/r_n_d/weapons_analyzer/analyzer = new(site)
+	var/obj/item/laser_assembly/assembly = new(analyzer)
+	analyzer.item = assembly
+	analyzer.update_icon()
+	var/mutable_appearance/preview = analyzer.atom_overlay_cache[1]
+	check(preview.pixel_z == 12 && preview.pixel_w == 4 && !preview.pixel_y, "the analyzer raises the preview without changing its depth")
+	analyzer.item = null
+	analyzer.update_icon()
+	check(!length(analyzer.atom_overlay_cache), "removing the item clears the analyzer preview")
+	qdel(assembly)
+	qdel(analyzer)
+
 	var/obj/structure/cable/green/wire = new(site)
 	var/obj/structure/lattice/catwalk/indoor/grate/smooth/grate = new(site)
 	check(!wire.invisibility && wire.plane == grate.plane && wire.layer < grate.layer, "wiring is visible through a smooth grate on plating")
@@ -97,7 +114,14 @@
 /datum/lighting_smoke_suite/proc/check_skybox()
 	// A client can build its HUD while map loading defers regular atom initialization.
 	SSatoms.map_loader_begin(REF(src))
-	var/datum/plane_master_group/group = new("early login")
+	var/mob/abstract/new_player/lobby = new
+	var/datum/plane_master_group/main/group = new("early login")
+	var/atom/movable/screen/plane_master/rendering_plate/game_plate/game = group.get_plane(RENDER_PLANE_GAME)
+	check(game?.home == group && game.offset_already_updated, "the game plate has its offset before the lobby HUD is shown")
+	group.show_plane(game, lobby)
+	check(game.get_relay_to(RENDER_PLANE_MASTER), "the lobby game plate relays directly to the master plane without FOV")
+	game.hide_from(lobby)
+	qdel(lobby)
 	var/atom/movable/screen/plane_master/parallax/parallax = group.get_plane(PLANE_SPACE_PARALLAX)
 	var/atom/movable/screen/parallax_home/home = new
 	SSatlas.current_sector = new /datum/space_sector/tau_ceti
@@ -164,6 +188,8 @@
 		var/world_plate = GET_NEW_PLANE(RENDER_PLANE_UNLIT_GAME, offset)
 		check((world_plate in roof.render_relay_planes) && (world_plate in canopy.render_relay_planes), "roofs and trees receive deck lighting at offset [offset]")
 		check(canopy.plane > roof.plane, "trees remain above tents at offset [offset]")
+		var/atom/movable/render_plane_relay/canopy_relay = canopy.get_relay_to(world_plate)
+		check(canopy_relay?.mouse_opacity == MOUSE_OPACITY_ICON && !roof.mouse_opacity, "the tree relay passes pixel clicks while tent roofs stay click-through at offset [offset]")
 	qdel(group)
 	var/turf/glass = locate(4, 4, 2)
 	var/turf/visible_below = GET_TURF_BELOW(glass)

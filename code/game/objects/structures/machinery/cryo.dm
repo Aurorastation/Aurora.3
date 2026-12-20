@@ -76,6 +76,13 @@
 	update_icon()
 	atmos_init()
 
+// The underfloor refresh must keep the tall chamber on its own plane and layer.
+/obj/structure/machinery/atmospherics/unary/cryo_cell/undertile_restored_plane()
+	return initial(plane)
+
+/obj/structure/machinery/atmospherics/unary/cryo_cell/undertile_restored_layer()
+	return initial(layer)
+
 /obj/structure/machinery/atmospherics/unary/cryo_cell/Destroy()
 	var/turf/T = src.loc
 	T.contents += contents
