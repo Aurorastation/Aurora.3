@@ -85,6 +85,8 @@ ABSTRACT_TYPE(/singleton/keybinding)
 		return
 
 	for(var/obj/item/clothing/clothing in contents)
+		if(!get_inventory_slot(clothing))
+			continue
 		var/obj/item/clothing/accessory/holster/holster
 		if(istype(clothing, /obj/item/clothing/suit/armor/tactical))
 			var/obj/item/clothing/suit/armor/tactical/tactical = clothing
@@ -93,12 +95,7 @@ ABSTRACT_TYPE(/singleton/keybinding)
 			holster = clothing.get_accessory(/obj/item/clothing/accessory/holster)
 		if(!holster)
 			continue
-		if(holster.holstered)
-			holster.unholster(src)
-		else
-			var/obj/item/held = get_active_hand()
-			if(held)
-				holster.holster(held, src)
+		call(clothing, /obj/item/clothing/accessory/holster/verb/holster_verb)()
 		return
 
 /datum/preferences

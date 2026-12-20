@@ -15,6 +15,8 @@
 	var/movement_locked = FALSE
 	var/list/keys_held = list()
 	var/list/key_combos_held = list()
+	/// Actions activated by each physical key, released with that key or its modifiers.
+	var/list/keybindings_held = list()
 	var/intended_direction = NONE
 	var/next_move_dir_add = NONE
 	var/next_move_dir_sub = NONE

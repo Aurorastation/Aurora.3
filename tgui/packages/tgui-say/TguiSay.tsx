@@ -29,6 +29,7 @@ export function TguiSay() {
   const innerRef = useRef<HTMLTextAreaElement>(null);
   const channelIterator = useRef(new ChannelIterator());
   const chatHistory = useRef(new ChatHistory());
+  const adminChatHistory = useRef(new ChatHistory());
   const messages = useRef(byondMessages);
   const scale = useRef(true);
   const currentPrefix = useRef<keyof typeof RADIO_PREFIXES | null>(null);
@@ -45,6 +46,12 @@ export function TguiSay() {
   const position = useRef([window.screenX, window.screenY]);
   const isDragging = useRef(false);
 
+  function getChatHistory(): ChatHistory {
+    return channelIterator.current.current() === 'Admin'
+      ? adminChatHistory.current
+      : chatHistory.current;
+  }
+
   function setCurrentPrefix(prefix: keyof typeof RADIO_PREFIXES | null): void {
     currentPrefix.current = prefix;
   }
@@ -57,7 +64,7 @@ export function TguiSay() {
   }
 
   function handleArrowKeys(direction: KEY.Up | KEY.Down): void {
-    const chat = chatHistory.current;
+    const chat = getChatHistory();
     const iterator = channelIterator.current;
 
     if (direction === KEY.Up) {
@@ -85,7 +92,7 @@ export function TguiSay() {
   }
 
   function handleBackspaceDelete(): void {
-    const chat = chatHistory.current;
+    const chat = getChatHistory();
     const iterator = channelIterator.current;
 
     // User is on a chat history message
@@ -133,11 +140,12 @@ export function TguiSay() {
   }
 
   function handleClose(): void {
+    const chat = getChatHistory();
     innerRef.current?.blur();
     windowClose(scale.current);
 
     setTimeout(() => {
-      chatHistory.current.reset();
+      chat.reset();
       channelIterator.current.reset();
       unloadChat();
     }, 25);
@@ -148,7 +156,7 @@ export function TguiSay() {
     const prefix = currentPrefix.current ?? '';
 
     if (value?.length && value.length < maxLength) {
-      chatHistory.current.add(value);
+      getChatHistory().add(value);
       Byond.sendMessage('entry', {
         channel: iterator.current(),
         entry: iterator.isSay() ? prefix + value : value,
@@ -194,14 +202,15 @@ export function TguiSay() {
     const iterator = channelIterator.current;
     let newValue = event.currentTarget.value;
 
-    const newPrefix = getPrefix(newValue) || currentPrefix.current;
+    const newPrefix =
+      iterator.current() !== 'Admin' &&
+      (getPrefix(newValue) || currentPrefix.current);
     // Handles switching prefixes
     if (newPrefix && newPrefix !== currentPrefix.current) {
       setButtonContent(getPrefixLabel(newPrefix));
       setCurrentPrefix(newPrefix);
       newValue = newValue.slice(3);
       iterator.set('Say');
-
     }
 
     // Handles typing indicators
@@ -248,6 +257,14 @@ export function TguiSay() {
   }
 
   function handleOpen(data: ByondOpen): void {
+    if (
+      (channelIterator.current.current() === 'Admin') !==
+      (data.channel === 'Admin')
+    ) {
+      chatHistory.current.reset();
+      adminChatHistory.current.reset();
+      setValue('');
+    }
     channelIterator.current.set(data.channel);
 
     setCurrentPrefix(null);

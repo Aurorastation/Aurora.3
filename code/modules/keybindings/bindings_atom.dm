@@ -40,5 +40,8 @@
 /client/proc/calculate_move_dir()
 	var/movement_dir = NONE
 	for(var/_key in keys_held)
-		movement_dir |= movement_keys[key_combos_held[_key] || _key]
+		var/full_key = key_combos_held[_key] || _key
+		if((findtext(full_key, "Alt") && !keys_held["Alt"]) || (findtext(full_key, "Ctrl") && !keys_held["Ctrl"]) || (findtext(full_key, "Shift") && !keys_held["Shift"]))
+			continue
+		movement_dir |= movement_keys[full_key]
 	intended_direction = movement_dir

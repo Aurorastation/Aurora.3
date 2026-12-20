@@ -72,8 +72,9 @@
 		keyUp(key)
 
 	//In case one got stuck and the previous loop didn't clean it, somehow.
-	for(var/key in key_combos_held.Copy())
-		keyUp(key_combos_held[key])
+	for(var/key in keybindings_held.Copy())
+		release_keybindings(key)
+	key_combos_held.Cut()
 	intended_direction = NONE
 	next_move_dir_add = NONE
 	next_move_dir_sub = NONE

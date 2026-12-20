@@ -725,8 +725,9 @@ ABSTRACT_TYPE(/singleton/keybinding/carbon)
 	if(..())
 		return TRUE
 	var/obj/item/gun/weapon = user.mob.get_active_hand()
-	if(istype(weapon) && weapon.has_eject_action())
+	if(istype(weapon) && user.mob.next_move < world.time && weapon.can_use_gun_action(user.mob) && weapon.has_eject_action())
 		weapon.eject(user.mob)
+		user.mob.hud_used?.update_gun_actions()
 	return TRUE
 
 /singleton/keybinding/client/communication/radio
@@ -923,6 +924,9 @@ ABSTRACT_TYPE(/singleton/keybinding/carbon)
 	hotkey_keys = list("F8")
 	classic_keys = list("F8")
 	admin_only = TRUE
+
+/singleton/keybinding/admin/invisimin/can_use(client/user)
+	return ..() && (/client/proc/invisimin in user.verbs)
 
 /singleton/keybinding/admin/invisimin/down(client/user, turf/target, mouse_x, mouse_y)
 	if(..())
