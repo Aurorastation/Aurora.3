@@ -109332,10 +109332,10 @@
 /area/horizon/rnd/xenobiology)
 "nVC" = (
 /obj/effect/floor_decal/industrial/hatch/service,
-/obj/structure/machinery/vending/cola/horizon,
 /obj/structure/railing/mapped{
 	dir = 8
 	},
+/obj/structure/machinery/vending/cola,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/mess_hall)
 "nVI" = (
