@@ -692,13 +692,14 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 
 /singleton/quirk/dwarfism
 	name = "Dwarfism"
-	description = "Your height must be 1 to 15 cm below your species' usual minimum."
+	description = "Your height must be 1 to 15 cm below your species' usual minimum. Your effective mass for lifting and hauling is reduced by 5%. It is 3% easier to disarm/push you. Your chance to escape grabs is reduced by 3%."
 	category = /singleton/quirk_category/physical
+	element_type = /datum/element/dwarfism
 	conflicting_quirks = list(/singleton/quirk/gigantism)
 
 /singleton/quirk/dwarfism/is_eligible(datum/preferences/preferences)
 	var/datum/species/character_species = GLOB.all_species[preferences?.species]
-	if(!character_species || character_species.species_height == HEIGHT_NOT_USED || (character_species.flags & (IS_MECHANICAL | IS_PLANT)))
+	if(!character_species || istype(character_species, /datum/species/bug) || character_species.species_height == HEIGHT_NOT_USED || (character_species.flags & (IS_MECHANICAL | IS_PLANT)))
 		return FALSE
 	return character_species.height_min > HEIGHT_QUIRK_EXTENSION
 
@@ -706,13 +707,12 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	name = "Gigantism"
 	description = "Your height must be 1 to 15 cm above your species' usual maximum. Your organic heart pumps blood 10% less efficiently, and actions cost 5% more stamina."
 	category = /singleton/quirk_category/physical
-	point_cost = -1
 	background_trait = TRAIT_GIGANTISM
 	conflicting_quirks = list(/singleton/quirk/dwarfism, /singleton/quirk/strong_heart)
 
 /singleton/quirk/gigantism/is_eligible(datum/preferences/preferences)
 	var/datum/species/character_species = GLOB.all_species[preferences?.species]
-	if(!character_species || character_species.species_height == HEIGHT_NOT_USED || (character_species.flags & (IS_MECHANICAL | IS_PLANT | NO_BLOOD)))
+	if(!character_species || istype(character_species, /datum/species/bug) || character_species.species_height == HEIGHT_NOT_USED || (character_species.flags & (IS_MECHANICAL | IS_PLANT | NO_BLOOD)))
 		return FALSE
 	return ispath(character_species.has_organ[BP_HEART], /obj/item/organ/internal/heart)
 
