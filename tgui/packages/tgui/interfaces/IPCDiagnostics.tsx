@@ -42,6 +42,7 @@ type ArmorDamage = { key: string; status: string };
 
 type Organ = {
   name: string;
+  destroyed?: BooleanLike;
   location?: string;
   desc: string;
   damage: number;
@@ -61,6 +62,7 @@ type Limb = {
 };
 
 const isOrganFaulted = (organ: Organ) =>
+  Boolean(organ.destroyed) ||
   organ.damage > 0 ||
   (organ.wiring_status !== undefined && organ.wiring_status < 100) ||
   (organ.plating_status !== undefined && organ.plating_status < 100) ||
@@ -145,6 +147,7 @@ export const IPCDiagnostics = (props) => {
     ).length +
     damagedComponents.filter(
       (organ) =>
+        Boolean(organ.destroyed) ||
         damageSeverity(organ.damage, organ.max_damage) === 'critical' ||
         [
           organ.wiring_status,
@@ -437,31 +440,40 @@ export const OrganDisplay = (props: {
     ) : (
       props.organs.map((organ, index) => (
         <Collapsible
-          title={`${organ.location ? `${organ.name} — ${organ.location}` : organ.name} · ${severityLabel(damageSeverity(organ.damage, organ.max_damage))}`}
+          title={`${organ.location ? `${organ.name} — ${organ.location}` : organ.name} · ${organ.destroyed ? 'Destroyed' : severityLabel(damageSeverity(organ.damage, organ.max_damage))}`}
           key={`${organ.name}-${organ.location}-${index}`}
         >
           <Box italic>{organ.desc}</Box>
           <Divider />
-          <SubsystemStatus
-            label="Component damage"
-            value={organ.damage}
-            maximum={organ.max_damage}
-            damage
-          />
-          {organ.wiring_status !== undefined && (
+          {organ.destroyed ? (
+            <SeverityStatus
+              severity="critical"
+              label="Destroyed — replacement required"
+            />
+          ) : (
             <>
-              <SubsystemStatus label="Wiring" value={organ.wiring_status} />
               <SubsystemStatus
-                label="Plating"
-                value={organ.plating_status ?? 0}
+                label="Component damage"
+                value={organ.damage}
+                maximum={organ.max_damage}
+                damage
               />
-              <SubsystemStatus
-                label="Electronics"
-                value={organ.electronics_status ?? 0}
-              />
+              {organ.wiring_status !== undefined && (
+                <>
+                  <SubsystemStatus label="Wiring" value={organ.wiring_status} />
+                  <SubsystemStatus
+                    label="Plating"
+                    value={organ.plating_status ?? 0}
+                  />
+                  <SubsystemStatus
+                    label="Electronics"
+                    value={organ.electronics_status ?? 0}
+                  />
+                </>
+              )}
             </>
           )}
-          {!!organ.diagnostics_info && (
+          {!organ.destroyed && !!organ.diagnostics_info && (
             <Box mt={1} fontSize={0.8} italic>
               {organ.diagnostics_info}
             </Box>

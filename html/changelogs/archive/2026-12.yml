@@ -706,6 +706,9 @@
   rattydew:
   - bugfix: Resolved a few broken and misplaced quirks on the SCCV Horizon.
 2026-12-19:
+  ASmallCuteCat:
+  - bugfix: Removes a stray light that spawns inside a wall in Investigations Maintenance,
+      shoves a fire alarm aside on D1 so that there's no light on it.
   GeneralCamo:
   - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
       fortification types.
@@ -719,3 +722,72 @@
   - refactor: Separated barricade sprites into individual icon files.
   - rscadd: You can now make and throw snowballs, and compact them into compacted
       snowballs.
+  Greenjoe:
+  - rscadd: Adds a Sun Sister version of the Tajara surgical garb.
+  - rscadd: Adds a non-torn Raskara banner, currently found in random flag spawns.
+  Hellfirejag:
+  - rscadd: Air canisters are now very heavy (and heavier if they contain air). Conditioning
+      ranks let you drag them faster.
+  - rscadd: Rollerbeds no longer make characters weightless, but they do provide a
+      mechanical advantage to moving them.
+  - rscadd: Spacesuits of all kinds except for Hardsuits, and some very heavy armors,
+      now have mass and slow down a character inversely proportional to their Conditioning
+      skill.
+  - rscadd: Voidsuits mass now scales proportionally if fitted for a given species.
+  - rscadd: Throwing very heavy objects such as ship ammunition now checks your characters
+      strength (size, species, conditioning skill) versus the ammunition mass.
+  - rscadd: Maneuvers cost less stamina based on a characters Conditioning skill
+  - rscadd: Conditioning now gives a chance to avoid slips
+  - rscadd: Conditioning provides a small bonus to breaking out of cuffs.
+  - rscadd: Modular Armor now has mass based slowdowns based on attachments.
+  TheGreyWolf:
+  - bugfix: The diagnostic interface program now properly report dead prosthetic organs.
+  geeves:
+  - balance: Offworlders no longer slip in zero gravity or fall when gravity returns.
+  - balance: Dark Matter surges and gravity generator drops crush Offworlders who
+      are neither resting nor buckled in, draining their stamina and injuring them
+      across their limbs.
+  - rscadd: Added a printable hardsuit parking module, preinstalled on industrial
+      RIGs. Park a suit upright and drag yourself onto it to climb back in.
+  - rscadd: Ported pixel shifting from Azure Peak. Hold backtick and use your movement
+      keys to shift within your tile. Larger shifts let others pass you, just like
+      leaning against a wall. Attacking recenters your character.
+  kano:
+  - rscadd: Added pencode support for lore consoles.
+  - rscadd: Tweaked and detailed the lore console tgui to look prettier.
+  - bugfix: Fixed a bug where editing lore console entries would sometimes replace
+      the body text with the title.
+  rattydew:
+  - rscadd: 'Overhauls and expands the contents of both Trinarist versebooks: the
+      Order and the Voice of Temple.'
+  - qol: Slightly tweaked formatting of versebook text to be easier on the eyes.
+  - bugfix: Idris light switches no longer behave like traditional light switches
+      when used.
+  - rscadd: Added a ghostrole and equipment, available on the uplink, for the Order
+      of Guardians, the militant arm of the Trinary Perfection.
+  - rscadd: Added the option to play Consular Officers, Diplomatic Aides, and Diplomatic
+      Bodyguards with Axiomite citizenship.
+  - rscadd: Added a generic version of the Dragunov rifle, for use in non-Adhomian
+      off-ships.
+  - rscadd: Added prayer seals, a kind of wax sticker associated with the Trinary
+      Perfection! They provide blessings, supposedly.
+  - imageadd: Introduced uniforms and voidsuits for the Order of Guardians. All spritework
+      done by Stryker.
+2026-12-20:
+  GeneralCamo:
+  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
+      fortification types.
+  - bugfix: Fixed several interactions between barricades and the object health system.
+  - rscadd: Added sandbags, a primitive alternative to liquid bags.
+  - rscadd: Added portable folding barricades that can be easily deployed and packed
+      up in the field.
+  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
+  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
+      be ordered from Operations.
+  - refactor: Separated barricade sprites into individual icon files.
+  - rscadd: You can now make and throw snowballs, and compact them into compacted
+      snowballs.
+  Hellfirejag:
+  - rscadd: Cached psi-sensitivity checks for better server performance.
+  - bugfix: Fixed Psirens not being able to window-jump from the SCCV Horizon's Exteriors.
+  - balance: Cut the amount of psirens spawned by the random events in half.

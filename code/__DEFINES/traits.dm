@@ -240,6 +240,9 @@
 /// Trait comes from leaning on a wall.
 #define TRAIT_SOURCE_WALL_LEANING "wall_leaning"
 
+/// Trait comes from shifting away from the center of a tile.
+#define TRAIT_SOURCE_PIXEL_SHIFT "pixel_shift"
+
 /// Phoron worm burrow.
 #define TRAIT_SOURCE_WORM_BURROW "worm_burrow"
 
