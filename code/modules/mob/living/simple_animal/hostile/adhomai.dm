@@ -32,6 +32,10 @@
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/adhomai
 	meat_amount = 5
 
+/mob/living/simple_animal/hostile/wind_devil/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/hostile/harron
 	ai_holder_type = /datum/ai_holder/simple_animal/passive/hunter/harron
 	name = "ha'rron"
@@ -68,8 +72,9 @@
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/adhomai
 	meat_amount = 5
 
-/mob/living/simple_animal/hostile/harron/AIThreaten(atom/target)
-	audible_emote("growls a warning at \the [target].", 0)
+/mob/living/simple_animal/hostile/harron/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 
 /mob/living/simple_animal/hostile/wriggler
 	name = "yaf'in"
@@ -109,6 +114,10 @@
 	attack_emote = "wiggles toward"
 	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
 	blood_type = "#281C2D"
+
+/mob/living/simple_animal/hostile/wriggler/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 
 
 /mob/living/simple_animal/hostile/plasmageist
@@ -151,6 +160,10 @@
 	flying = TRUE
 
 	blood_overlay_icon = null
+
+/mob/living/simple_animal/hostile/plasmageist/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 
 /mob/living/simple_animal/hostile/plasmageist/attack_hand(mob/living/carbon/human/M as mob)
 	. = ..()

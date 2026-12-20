@@ -1,0 +1,4 @@
+author: FabianK3
+delete-after: True
+changes:
+  - bugfix: "Fixed runaway loop crash related to outfit equipment."

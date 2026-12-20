@@ -508,7 +508,7 @@
 
 	if(istype(mob,/mob/living/carbon/human/))
 		var/mob/living/carbon/human/H = mob
-		if(H.Check_Shoegrip(FALSE))
+		if(isoffworlder(H) || H.Check_Shoegrip(FALSE))
 			return
 
 		if(H.m_intent == M_RUN)
