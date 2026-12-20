@@ -567,7 +567,7 @@
 	tag_exterior_door = "coc_skipjack_out";
 	tag_interior_door = "coc_skipjack_in";
 	pixel_x = 24;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 1;
@@ -1042,6 +1042,7 @@
 "vQ" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/black,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1380;
 	master_tag = "coc_skipjack";
@@ -1763,6 +1764,7 @@
 	locked = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1380;
 	master_tag = "coc_skipjack";

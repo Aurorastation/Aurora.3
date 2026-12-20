@@ -129,6 +129,7 @@
 "agD" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/iac_rescue_ship/port_fore{
@@ -147,6 +148,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -418,7 +420,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -706,6 +708,7 @@
 	dir = 9
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -836,7 +839,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -1314,6 +1317,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -1571,10 +1575,10 @@
 	frequency = 1380;
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/effect/map_effect/marker/airlock/docking/iac_rescue_ship/dock/starboard_fore{
@@ -1727,7 +1731,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 28
 	},
@@ -3450,7 +3454,7 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/bed/handrail{
 	dir = 8
@@ -3484,7 +3488,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -3723,10 +3727,12 @@
 /obj/structure/bed/handrail,
 /obj/effect/map_effect/marker_helper/airlock/out,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 24
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 24
 	},
@@ -3906,7 +3912,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -26;
 	pixel_y = 10;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/external/iac_rescue_ship/starboard{
@@ -3926,7 +3931,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = -28
 	},
@@ -3955,6 +3960,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -4050,7 +4056,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 10;
 	pixel_y = -26;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/shuttle/iac_rescue_ship/shuttle{
 	req_one_access = list(211)
@@ -4449,7 +4455,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -4537,7 +4543,6 @@
 	dir = 10
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -4596,7 +4601,6 @@
 	name = "Port docking controller";
 	pixel_x = -6;
 	pixel_y = -21;
-	dir = 1
 	},
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/hangar)
@@ -5395,7 +5399,6 @@
 "lIy" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -6018,6 +6021,7 @@
 "nBC" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 26;
 	pixel_y = -10
 	},
@@ -6142,7 +6146,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -6478,7 +6482,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 26;
 	pixel_y = 10;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/external/iac_rescue_ship/port{
@@ -6623,7 +6626,6 @@
 "peP" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -6760,6 +6762,7 @@
 "puD" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -26;
 	pixel_y = -10
 	},
@@ -6877,13 +6880,14 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 32;
 	pixel_y = 8
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = 21;
 	pixel_y = 6;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/shuttle/iac_rescue_ship/shuttle{
@@ -7355,7 +7359,7 @@
 /obj/effect/floor_decal/industrial/warning/full,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 40
 	},
@@ -7830,7 +7834,6 @@
 	dir = 6
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -7844,6 +7847,7 @@
 "rRY" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -7891,7 +7895,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/light/small{
 	dir = 1
@@ -8067,14 +8071,14 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
 	frequency = 1380;
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/iac_rescue_ship/dock/port_aft{
 	req_one_access = null
@@ -8591,7 +8595,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
-	dir = 4;
+	dir = 8;
 	pixel_x = -20
 	},
 /obj/structure/lattice/catwalk/indoor/grate,
@@ -8804,10 +8808,10 @@
 	frequency = 1380;
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/effect/map_effect/marker/airlock/docking/iac_rescue_ship/dock/starboard_aft{
@@ -9022,14 +9026,14 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
 	frequency = 1380;
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/iac_rescue_ship/dock/port_fore{
 	req_one_access = null
@@ -10041,7 +10045,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -10074,7 +10078,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},

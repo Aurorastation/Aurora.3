@@ -9,6 +9,7 @@
 /obj/structure/machinery/vending/cigarette
 	name = "\improper cigarette machine" //OCD had to be uppercase to look nice with the new formating
 	desc = "If you want to get cancer, might as well do it in style!"
+	persistent_stock = TRUE
 	product_slogans = "Space cigs taste good like a cigarette should.;I'd rather toolbox than switch.;Smoke!;Don't believe the reports - smoke today!"
 	product_ads = "Probably not bad for you!;Don't believe the scientists!;It's good for you!;Don't quit, buy more!;Smoke!;Nicotine heaven.;Best cigarettes since 2150.;Award-winning cigs."
 	vend_delay = 24
@@ -161,12 +162,12 @@
 		/obj/item/storage/chewables/tobacco = 8,
 		/obj/item/storage/cigfilters = 6,
 		/obj/item/storage/box/fancy/cigpaper = 6,
-		/obj/item/storage/box/fancy/matches = 10,
+		/obj/item/storage/box/fancy/matches = 6,
 		/obj/item/flame/lighter/random = 4,
-		/obj/item/spacecash/ewallet/lotto = 30,
+		/obj/item/spacecash/ewallet/lotto = 20,
 		/obj/item/clothing/mask/smokable/ecig/simple = 2,
-		/obj/item/reagent_containers/ecig_cartridge/med_nicotine = 10,
-		/obj/item/reagent_containers/ecig_cartridge/high_nicotine = 10
+		/obj/item/reagent_containers/ecig_cartridge/med_nicotine = 6,
+		/obj/item/reagent_containers/ecig_cartridge/high_nicotine = 6
 	)
 
 /obj/structure/machinery/vending/cigarette/all_currencies

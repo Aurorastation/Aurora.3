@@ -29,7 +29,7 @@
 	/// The alert shown when attempting to throw this movable on harm intent while can_throw_on_harm is FALSE.
 	var/throw_on_harm_alert = "can't throw this on harm intent!"
 	var/moved_recently = 0
-	var/atom/movable/pulledby = null
+	var/list/grabbed_by
 
 	/// Default speech attribution; punctuation and language may override it.
 	var/verb_say = "says"
@@ -97,9 +97,32 @@
 
 	/// Holds a reference to the emissive blocker overlay
 	var/emissive_overlay
+	/// Generic blocker kept separate from machinery's emissive light overlays.
+	var/mutable_appearance/generic_emissive_blocker
+
+	/// Cached result of COMSIG_PSI_CHECK_SENSITIVITY; nulled when listeners are added or removed.
+	var/cached_psi_sensitivity
 
 	/// Whether this atom should have its dir automatically changed when it moves. Setting this to FALSE allows for things such as directional windows to retain dir on moving without snowflake code all of the place.
 	var/set_dir_on_move = TRUE
+
+	/* START BUCKLING VARS */
+	var/list/can_buckle
+	var/buckle_movable = 0
+	var/buckle_dir = 0
+	var/buckle_lying = -1 //bed-like behavior, forces mob.lying = buckle_lying if != -1
+	var/buckle_require_restraints = 0 //require people to be handcuffed before being able to buckle. eg: pipes
+	var/atom/movable/buckled = null
+	/**
+	* Stores the original layer of a buckled atom.
+	*
+	* Set in `/atom/movable/proc/buckle` when the atom's layer is adjusted.
+	*
+	* Used in `/unbuckle()` to restore the original layer.
+	*/
+	var/buckled_original_layer = null
+	var/buckle_delay = 0 //How much extra time to buckle someone to this object.
+	/* END BUCKLING VARS */
 
 	var/tmp/turf/airflow_dest
 	var/tmp/airflow_speed = 0
@@ -158,6 +181,7 @@
 /atom/movable/Destroy(force)
 	orbiting?.end_orbit(src)
 	QDEL_NULL(emissive_overlay)
+	generic_emissive_blocker = null
 	particles = null
 
 	if(move_packet)
@@ -189,11 +213,6 @@
 		vis_contents.Cut()
 
 	screen_loc = null
-	if(ismob(pulledby))
-		var/mob/M = pulledby
-		if(M.pulling == src)
-			M.pulling = null
-		pulledby = null
 
 	QDEL_NULL(bound_overlay)
 	QDEL_NULL(em_block)
@@ -296,6 +315,172 @@
 		airflow_speed = 0
 		airflow_time = 0
 
+/atom/movable/attack_hand(mob/user)
+	. = ..()
+	if(!.)
+		if(buckled)
+			user_unbuckle(user)
+			return TRUE
+
+/atom/movable/mouse_drop_receive(atom/dropped, mob/user, params)
+	. = ..()
+	if(is_type_in_list(dropped, can_buckle))
+		user_buckle(dropped, user)
+
+/**
+ * Buckles an `/atom/movable` to this atom/movable, performed by a `/mob`
+ *
+ * Returns `TRUE` if the buckling was successful, `FALSE` otherwise
+ *
+ * * buckling_atom - The `/atom/movable` to buckle
+ * * user - The `/mob` that performs the buclking action
+ */
+/atom/movable/proc/can_buckle_target(atom/movable/buckling_atom)
+	return is_type_in_list(buckling_atom, can_buckle)
+
+/atom/movable/proc/buckle(atom/movable/buckling_atom, mob/user)
+
+	if(!buckling_atom || buckled || !buckling_atom.can_be_buckled || buckling_atom.buckled_to)
+		return FALSE
+
+	if(!can_buckle_target(buckling_atom))
+		return FALSE
+
+	if(buckling_atom.loc != loc)
+		step_towards(buckling_atom, src)
+
+		if(buckling_atom.loc != loc)
+			return FALSE
+
+	if(buckling_atom != user && isliving(buckling_atom))
+		var/mob/living/buckling_mob = buckling_atom
+
+		//If the mob is not lying, check if there's an user that is performing the action, if there is add 3 seconds to perform the action,
+		//otherwise just continue as do_mob requires an user and a target
+		if(!buckling_mob.lying && !isnull(user) && !do_mob(user, buckling_mob, 3 SECONDS))
+			return FALSE
+
+	if(isliving(buckling_atom))
+		var/mob/living/buckling_mob = buckling_atom
+		if(length(buckling_mob.pinned) || (buckle_require_restraints && !buckling_mob.restrained()))
+			return FALSE
+	buckling_atom.buckled_to = src
+	buckled = buckling_atom
+
+	if(istype(buckling_atom, /mob/living))
+		var/mob/living/buckling_mob = buckling_atom
+
+		buckling_mob.set_dir(buckle_dir ? buckle_dir : dir)
+		buckling_mob.facing_dir = null
+		buckling_mob.update_canmove()
+
+	else
+		buckling_atom.anchored = TRUE
+
+	post_buckle(buckling_atom)
+	buckled_original_layer = buckling_atom.layer
+	buckling_atom.layer = layer + 0.1
+	if(isliving(buckling_atom) && buckling_atom.buckled_to == src)
+		SEND_SIGNAL(buckling_atom, COMSIG_LIVING_SET_BUCKLED, src)
+	return TRUE
+
+/atom/movable/proc/unbuckle()
+	var/atom/movable/MA = buckled
+	if(MA && MA.buckled_to == src)
+		. = MA
+		MA.buckled_to = null
+		if(buckled_original_layer)
+			MA.layer = buckled_original_layer
+			buckled_original_layer = null
+		MA.anchored = initial(MA.anchored)
+		buckled = null
+		if(istype(MA, /mob/living))
+			var/mob/living/M = MA
+			M.update_canmove()
+		post_buckle(.)
+		if(isliving(MA) && !MA.buckled_to)
+			SEND_SIGNAL(MA, COMSIG_LIVING_SET_BUCKLED, null)
+
+/atom/movable/proc/post_buckle(atom/movable/MA)
+	return
+
+/atom/movable/proc/user_buckle(atom/movable/MA, mob/user)
+	if(!ROUND_IS_STARTED)
+		to_chat(user, SPAN_WARNING("You can't buckle anything in before the game starts."))
+	if(!user.Adjacent(MA) || user.restrained() || user.stat || istype(user, /mob/living/silicon/pai))
+		return
+	if(!MA.can_be_buckled)
+		to_chat(user, SPAN_WARNING("\The [MA] can't be buckled_to!"))
+		return
+	if(MA == buckled)
+		return
+	if(istype(MA, /mob/living/carbon/slime))
+		to_chat(user, SPAN_WARNING("\The [MA] is too squishy to buckle in."))
+		return
+	if(buckled)
+		to_chat(user, SPAN_WARNING("\The [buckled.name] is already there, unbuckle [istype(buckled, /mob/living) ? "them" : "it"] first!."))
+		return
+
+	add_fingerprint(user)
+	unbuckle()//this is now just for safety, buckling someone into an occupied chair will fail, instead of removing the occupant
+	if(buckle_delay)
+		if(MA == user)
+			MA.visible_message(\
+				"<b>[MA.name]</b> starts buckling themselves to [src].",\
+				SPAN_NOTICE("You start buckling yourself to [src]."),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else if(isliving(MA))
+			MA.visible_message(\
+				SPAN_DANGER("[MA.name] is starting to be buckled to [src] by [user.name]!"),\
+				SPAN_DANGER("You are starting to be buckled to [src] by [user.name]!"),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else
+			MA.visible_message(\
+				SPAN_DANGER("\The [MA] is starting to be buckled to [src] by [user.name]!"),\
+				SPAN_NOTICE("You hear metal clanking."))
+
+		if(!do_after(user, buckle_delay, src))
+			return
+	if(buckle(MA, user))
+		if(MA == user)
+			MA.visible_message(\
+				"<b>[MA.name]</b> buckles themselves to [src].",\
+				SPAN_NOTICE("You buckle yourself to [src]."),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else if(isliving(MA))
+			MA.visible_message(\
+				SPAN_DANGER("[MA.name] is buckled to [src] by [user.name]!"),\
+				SPAN_DANGER("You are buckled to [src] by [user.name]!"),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else
+			MA.visible_message(\
+				SPAN_DANGER("\The [MA] is buckled to [src] by [user.name]!"),\
+				SPAN_NOTICE("You hear metal clanking."))
+
+/atom/movable/proc/user_unbuckle(mob/user)
+	var/atom/movable/MA = unbuckle()
+	if(MA)
+		if(MA == user)
+			MA.visible_message(\
+				"<b>[MA.name]</b> unbuckles themselves.",\
+				SPAN_NOTICE("You unbuckle yourself from [src]."),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else if(isliving(MA))
+			MA.visible_message(\
+				"<b>[user.name]</b> unbuckles [MA.name].", \
+				SPAN_NOTICE("You were unbuckled from [src] by [user.name]."),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else if(isliving(user) && isobj(MA))
+			user.visible_message(\
+				"<b>[user]</b> unbuckles \the [MA] from [src].",\
+				SPAN_NOTICE("You unbuckle \the [MA] from [src]."),\
+				SPAN_NOTICE("You hear metal clanking."))
+		else
+			MA.visible_message(\
+				"<b>[MA.name]</b> unbuckles themselves.",\
+				SPAN_NOTICE("You hear metal clanking."))
+		add_fingerprint(user)
+	return MA
 
 /atom/movable/proc/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	var/hitpush = TRUE
@@ -359,9 +544,6 @@
 	if(SEND_SIGNAL(src, COMSIG_MOVABLE_PRE_THROW, args) & COMPONENT_CANCEL_THROW)
 		return
 
-	// if (pulledby)
-	// 	pulledby.stop_pulling()
-
 	//They are moving! Wouldn't it be cool if we calculated their momentum and added it to the throw?
 	if (thrower && thrower.last_move && thrower.client && thrower.client.move_delay >= world.time + world.tick_lag*2)
 		var/user_momentum = thrower.cached_multiplicative_slowdown
@@ -418,8 +600,6 @@
 	thrown_thing.diagonal_error = dist_x/2 - dist_y
 	thrown_thing.start_time = world.time
 
-	// if(pulledby)
-	// 	pulledby.stop_pulling()
 	if (quickstart && (throwing || SSthrowing.state == SS_RUNNING)) //Avoid stack overflow edgecases.
 		quickstart = FALSE
 	throwing = thrown_thing
@@ -443,23 +623,29 @@
 	src.throw_at(pick(turfs), maxrange, speed)
 
 /atom/movable/proc/update_emissive_blocker()
+	if(generic_emissive_blocker)
+		CutOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+		generic_emissive_blocker = null
 	if(emissive_overlay)
 		CutOverlays(emissive_overlay)
 
 	switch(blocks_emissive)
 		if(EMISSIVE_BLOCK_GENERIC)
-			var/mutable_appearance/gen_emissive_blocker = mutable_appearance(icon, icon_state, plane = EMISSIVE_PLANE, alpha = src.alpha)
-			gen_emissive_blocker.color = GLOB.em_block_color
-			gen_emissive_blocker.dir = dir
-			gen_emissive_blocker.appearance_flags |= appearance_flags
-			emissive_overlay = gen_emissive_blocker
-			AddOverlays(emissive_overlay)
+			generic_emissive_blocker = get_generic_emissive_blocker()
+			emissive_overlay = generic_emissive_blocker
+			AddOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
 
 		if(EMISSIVE_BLOCK_UNIQUE)
 			render_target = REF(src)
 			em_block = new(src, render_target)
 			emissive_overlay = em_block
 			AddOverlays(emissive_overlay)
+
+/atom/movable/proc/get_generic_emissive_blocker()
+	var/mutable_appearance/blocker = emissive_blocker(icon, icon_state, alpha = alpha)
+	blocker.dir = dir
+	blocker.appearance_flags |= appearance_flags
+	return blocker
 
 /atom/movable/update_icon()
 	..()
@@ -489,6 +675,7 @@
 	return
 
 /atom/movable/overlay/attack_hand(a, b, c)
+	. = ..()
 	if (src.master)
 		return src.master.attack_hand(a, b, c)
 	return
@@ -580,11 +767,12 @@
 		loc.Exited(src, destination)
 	var/oldloc = loc
 
-	SET_ACTIVE_MOVEMENT(oldloc, NONE, TRUE, null)
+	SET_ACTIVE_MOVEMENT(oldloc, get_dir(oldloc, destination), TRUE, null)
 
 	loc = destination
 	loc.Entered(src, oldloc)
-	Moved(oldloc, get_dir(oldloc, destination), TRUE)
+	// Resolve the packet here so the final cleanup cannot notify listeners twice.
+	RESOLVE_ACTIVE_MOVEMENT
 
 	if(bound_overlay)
 		move_bound_overlay()
@@ -607,10 +795,11 @@
 /atom/movable/proc/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	SHOULD_CALL_PARENT(TRUE)
 
-	// Pulling only applies on turfs. Mob swapping must never follow a pulled atom into a container.
-	if(!isturf(loc) && ismob(pulledby))
-		var/mob/puller = pulledby
-		puller.stop_pulling()
+	// Container entry ends incoming grips; holders must never follow a load inside.
+	if(!isturf(loc) && length(grabbed_by))
+		for(var/obj/item/grab/G as anything in grabbed_by.Copy())
+			if(!QDELETED(G))
+				qdel(G)
 
 	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, forced)
 
@@ -1081,7 +1270,7 @@
 /atom/movable/proc/can_attach_sticker(var/mob/user, var/obj/item/sticker/S)
 	return TRUE
 
-/atom/movable/proc/too_heavy_to_throw()
+/atom/movable/proc/too_heavy_to_throw(mob/user)
 	return FALSE
 
 /atom/movable/proc/begin_falling(var/lastloc, var/below)
@@ -1107,9 +1296,6 @@
 		return TRUE
 
 	if(SEND_SIGNAL(src, COMSIG_MOVABLE_SPACEMOVE, movement_dir, continuous_move) & COMSIG_MOVABLE_STOP_SPACEMOVE)
-		return TRUE
-
-	if(pulledby && (pulledby.pulledby != src)) //Different from TG
 		return TRUE
 
 	if(throwing)
@@ -1326,6 +1512,10 @@
 		return
 	SEND_SIGNAL(src, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, target)
 	glide_size = target
+
+
+/atom/movable/proc/get_object_size()
+	return WEIGHT_CLASS_NORMAL
 
 /**
  * Returns the "effective mass" of a kinematic (movable) object with signal modifiers.

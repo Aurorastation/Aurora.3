@@ -827,7 +827,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_idriscruiser_dock_port_fore";
@@ -835,7 +835,7 @@
 	landmark_tag = "nav_idris_cruiser_port_fore"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /turf/simulated/floor/tiled/dark,
@@ -1177,7 +1177,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -2722,7 +2722,7 @@
 /obj/structure/closet/walllocker/emerglocker/north,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_idriscruiser_dock_stbd_berth";
@@ -3058,6 +3058,7 @@
 	landmark_tag = "nav_idris_cruiser_stbd_berth"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
@@ -3270,7 +3271,7 @@
 	master_tag = "airlock_idriscruiser_eng_port"
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -3676,7 +3677,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_idriscruiser_dock_stbd_aft";
@@ -3684,7 +3685,7 @@
 	master_tag = "airlock_idriscruiser_dock_stbd_aft"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /turf/simulated/floor/tiled/dark,
@@ -3999,7 +4000,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -4007,7 +4008,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	shuttle_tag = "Idris Runabout";
@@ -4337,7 +4338,6 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -5039,7 +5039,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_idriscruiser_dock_stbd_fore";
@@ -5047,7 +5047,7 @@
 	landmark_tag = "nav_idris_cruiser_stbd_fore"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /turf/simulated/floor/tiled/dark,
@@ -5231,7 +5231,6 @@
 "tx" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -5463,7 +5462,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = -28
 	},
@@ -5852,10 +5851,12 @@
 	master_tag = "airlock_idriscruiser_eng_port"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -6
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 29;
 	pixel_x = 7
 	},
@@ -5943,6 +5944,7 @@
 "wf" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/idris_cruiser/starboard_fore{
@@ -6291,6 +6293,7 @@
 	landmark_tag = "nav_idris_cruiser_port_berth"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -7725,6 +7728,7 @@
 /area/ship/idris_cruiser/corridor/dockingarm/port)
 "CA" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -9876,7 +9880,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 4;
+	dir = 8;
 	pixel_x = -21;
 	pixel_y = 4
 	},
@@ -10426,7 +10430,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 4;
+	dir = 8;
 	pixel_x = 12;
 	pixel_y = 28
 	},
@@ -10498,7 +10502,7 @@
 	master_tag = "airlock_idriscruiser_eng_port"
 	},
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -12;
 	pixel_y = 27
 	},
@@ -11446,6 +11450,7 @@
 /area/ship/idris_cruiser/engineering)
 "OT" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -11514,7 +11519,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -11773,7 +11777,7 @@
 	frequency = 1380;
 	id_tag = "raider_east_sensor";
 	pixel_x = -25;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_idriscruiser_dock_port_berth";
@@ -12265,6 +12269,7 @@
 /area/ship/idris_cruiser/pool)
 "RC" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -12931,6 +12936,7 @@
 "UJ" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/shuttle_landmark/idris_cruiser/port_fore{
@@ -13406,7 +13412,6 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/cyan,
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -13721,7 +13726,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = 12
 	},
@@ -13821,7 +13825,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking{
 	name = "airlock_idriscruiser_dock_port_aft";
@@ -13829,7 +13833,7 @@
 	landmark_tag = "nav_idris_cruiser_port_aft"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/cable/green{

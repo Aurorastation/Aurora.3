@@ -79,6 +79,8 @@ SUBSYSTEM_DEF(throwing)
 	var/force = MOVE_FORCE_DEFAULT
 	///If the throw is gentle, then the thrownthing is harmless on impact.
 	var/gentle = FALSE
+	/// Stop at the throw's target/range even without gravity, for bounded knockback.
+	var/stop_in_space = FALSE
 	///How many tiles that need to be moved in order to travel to the target.
 	var/diagonal_error
 	///If a thrown thing has a callback, it can be invoked here within thrownthing.
@@ -152,7 +154,7 @@ SUBSYSTEM_DEF(throwing)
 	//calculate how many tiles to move, making up for any missed ticks.
 	var/tilestomove = CEILING(min(((((world.time+world.tick_lag) - start_time + delayed_time) * speed) - (dist_travelled ? dist_travelled : -1)), speed*MAX_TICKS_TO_MAKE_UP) * (world.tick_lag * SSthrowing.wait), 1)
 	while (tilestomove-- > 0)
-		if ((dist_travelled >= maxrange || AM.loc == target_turf) && AM.has_gravity(AM.loc))
+		if ((dist_travelled >= maxrange || AM.loc == target_turf) && (stop_in_space || AM.has_gravity(AM.loc)))
 			finalize()
 			return
 
@@ -179,6 +181,11 @@ SUBSYSTEM_DEF(throwing)
 
 		// Check each tile before landing or moving again, including when a prone thrown mob passes into another mob.
 		if(check_collision(actual_target))
+			return
+
+		// Bounded knockback finishes on arrival, even when this tick only permits one step.
+		if(stop_in_space && (dist_travelled >= maxrange || AM.loc == target_turf))
+			finalize()
 			return
 
 		if (dist_travelled > MAX_THROWING_DIST)
@@ -220,9 +227,19 @@ SUBSYSTEM_DEF(throwing)
 			thrownthing.throw_impact(thrownthing_turf, src)  // we haven't hit something yet and we still must, let's hit the ground.
 			if(QDELETED(thrownthing)) //throw_impact can delete things, such as glasses smashing
 				return //deletion should already be handled by on_thrownthing_qdel()
-			thrownthing.newtonian_move(init_dir)
+			if(!stop_in_space)
+				thrownthing.newtonian_move(init_dir)
 	else
-		thrownthing.newtonian_move(init_dir)
+		if(!stop_in_space)
+			thrownthing.newtonian_move(init_dir)
+	if(stop_in_space)
+		var/datum/component/drift/inertia = thrownthing.GetComponent(/datum/component/drift)
+		if(inertia)
+			qdel(inertia)
+		if(ismob(thrownthing))
+			var/mob/landed_mob = thrownthing
+			landed_mob.inertia_dir = NONE
+			landed_mob.last_move = NONE
 
 	if(target)
 		thrownthing.throw_impact(target, src)

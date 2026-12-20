@@ -93,7 +93,9 @@
 		M.Released()
 
 	contained = null
-	qdel(src)
+	// Destroy() also releases the occupant; do not recursively delete an ongoing destruction.
+	if(!QDELETED(src))
+		qdel(src)
 
 //Similar to above function, but will not deposit things in any container, only directly on a turf.
 //Can be called safely anywhere. Notably on holders held or worn on a mob
@@ -196,11 +198,10 @@
 	if(!holder_type || buckled_to || pinned.len || !Adjacent(grabber))
 		return
 
-	if (user == src)
-		if (grabber.r_hand && grabber.l_hand)
-			to_chat(user, SPAN_WARNING("They have no free hands!"))
-			return
-	else if ((grabber.hand == 0 && grabber.r_hand) || (grabber.hand == 1 && grabber.l_hand))//Checking if the hand is full
+	if (user == src && !grabber.get_empty_hand_slot())
+		to_chat(user, SPAN_WARNING("They have no free hands!"))
+		return
+	else if (grabber.get_active_hand())//Checking if the hand is full
 		to_chat(grabber, SPAN_WARNING("Your hand is full!"))
 		return
 
@@ -217,7 +218,7 @@
 
 		var/success = 0
 		if (src == user)
-			success = grabber.put_in_any_hand_if_possible(H, 0,1,1)
+			success = grabber.put_in_hands(H)
 		else
 			H.attack_hand(grabber)//We put this last to prevent some race conditions
 			if (H.loc == grabber)

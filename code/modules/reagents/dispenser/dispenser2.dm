@@ -20,6 +20,8 @@
 	var/persistent_cartridge_id_suffix
 	/// Original map identity. Runtime-created and off-station dispensers leave this null.
 	var/tmp/persistent_cartridge_id
+	/// Restored contents must initialize before installing cartridges and filling missing slots.
+	var/tmp/restoring_persistent_cartridges = FALSE
 	///Current container.
 	var/obj/item/reagent_containers/container
 	/// Name of the dispenser on the UI.
@@ -52,11 +54,38 @@
 	if(mapload && persistent_cartridges && SSpersistence.map_supports_persistence)
 		persistent_cartridge_id = get_persistent_cartridge_map_id()
 		if(persistent_cartridge_id)
-			add_missing_persistent_cartridges()
+			restoring_persistent_cartridges = TRUE
+			return INITIALIZE_HINT_LATELOAD
 	if(spawn_cartridges && !(mapload && persistent_cartridge_id))
 		for(var/cartridge_path in spawn_cartridges)
 			var/obj/item/reagent_containers/chem_disp_cartridge/cartridge = new cartridge_path(src)
 			add_cartridge(cartridge)
+
+/obj/structure/machinery/chemical_dispenser/LateInitialize()
+	..()
+	if(!restoring_persistent_cartridges)
+		return
+	restore_persistent_cartridges()
+	restoring_persistent_cartridges = FALSE
+	add_missing_persistent_cartridges()
+
+/** Installs restored stock before creating replacements, cleaning up legacy duplicate contents. */
+/obj/structure/machinery/chemical_dispenser/proc/restore_persistent_cartridges()
+	for(var/obj/item/reagent_containers/chem_disp_cartridge/cartridge in contents.Copy())
+		var/obj/item/reagent_containers/chem_disp_cartridge/existing = cartridges[cartridge.label]
+		if(existing && existing != cartridge && existing.type == cartridge.type)
+			// Earlier rounds could save uninstalled cartridges as installed. Prefer the fullest copy.
+			if(cartridge.get_persistent_stock() > existing.get_persistent_stock())
+				remove_cartridge(existing.label)
+				if(existing.reagents.total_volume)
+					existing.forceMove(get_turf(src))
+				else
+					qdel(existing)
+			else if(!cartridge.reagents.total_volume)
+				qdel(cartridge)
+				continue
+		if(!add_cartridge(cartridge))
+			cartridge.forceMove(get_turf(src))
 
 /** Returns the mapped identity used to restore persistent cartridge objects into this dispenser. */
 /obj/structure/machinery/chemical_dispenser/proc/get_persistent_cartridge_map_id()
@@ -85,22 +114,33 @@
 		return
 
 	var/list/installed_types = list()
-	for(var/obj/item/reagent_containers/chem_disp_cartridge/cartridge in contents)
+	for(var/label in cartridges)
+		var/obj/item/reagent_containers/chem_disp_cartridge/cartridge = cartridges[label]
 		installed_types[cartridge.type] = TRUE
 
 	for(var/cartridge_path in spawn_cartridges)
 		var/cartridge_type = initial(cartridge_path:type)
 		if(installed_types[cartridge_type])
 			continue
-		var/obj/item/reagent_containers/chem_disp_cartridge/cartridge = new cartridge_path(src)
+		var/obj/item/reagent_containers/chem_disp_cartridge/cartridge = new cartridge_path()
+		// Prefabs can include temperature overrides. Compare actual types before adding a replacement.
+		if(get_cartridge_by_type(cartridge.type))
+			qdel(cartridge)
+			continue
 		cartridge.apply_persistent_stock(0)
-		installed_types[cartridge_type] = TRUE
+		if(add_cartridge(cartridge))
+			installed_types[cartridge_type] = TRUE
+		else
+			qdel(cartridge)
 
 /obj/structure/machinery/chemical_dispenser/proc/add_cartridge(obj/item/reagent_containers/chem_disp_cartridge/C, mob/user)
 	if(!istype(C))
 		if(user)
 			to_chat(user, SPAN_WARNING("[C] will not fit in [src]!"))
 		return
+
+	if(cartridges[C.label] == C)
+		return TRUE
 
 	if(cartridges.len >= DISPENSER_MAX_CARTRIDGES)
 		if(user)
@@ -134,6 +174,7 @@
 		if(persistent_cartridge_id && SSpersistence.map_supports_persistence)
 			SSpersistence.objectsRegisterTrack(C)
 	SStgui.update_uis(src)
+	return TRUE
 
 /obj/structure/machinery/chemical_dispenser/proc/remove_cartridge(label)
 	. = cartridges[label]
@@ -283,4 +324,5 @@
 	ui_interact(user)
 
 /obj/structure/machinery/chemical_dispenser/attack_hand(mob/user as mob)
+	. = ..()
 	ui_interact(user)

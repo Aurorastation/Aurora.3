@@ -91,7 +91,7 @@
 		if(isliving(A))
 			var/mob/living/M = A
 			visible_message(SPAN_WARNING("[src] knocks over [M]!"), visible_message_flags = LOCAL_MESSAGE)
-			var/def_zone = ran_zone()
+			var/def_zone = ran_zone(M)
 			M.apply_effects(5, 5)				//knock people down if you hit them
 			// Keep fractional movement delays; instantaneous movement uses one tick for damage scaling.
 			var/collision_delay = move_delay > 0 ? move_delay : world.tick_lag
@@ -143,6 +143,7 @@
 			to_chat(user, SPAN_WARNING("You were unable to load \the [dropped] on \the [src]."))
 
 /obj/vehicle/train/attack_hand(mob/user as mob)
+	. = ..()
 	if(use_check_and_message(user))
 		return 0
 

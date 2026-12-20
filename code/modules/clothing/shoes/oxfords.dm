@@ -1,4 +1,5 @@
 /obj/item/clothing/shoes/laceup
+	material = MATERIAL_LEATHER_FINE
 	name = "black oxford shoes"
 	desc = "The height of fashion, and they're pre-polished!"
 	icon = 'icons/obj/item/clothing/shoes/oxford.dmi'
@@ -29,6 +30,7 @@
 	item_state = "oxford_st"
 
 /obj/item/clothing/shoes/laceup/lizardskin
+	material = MATERIAL_HIDE_LIZARD
 	name = "lizardskin oxford shoes"
 	desc = "They may have lost some of their lustre over the years, but these green lizardskin shoes fit you perfectly."
 	icon_state = "oxford_lizardskin"

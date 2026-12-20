@@ -10,6 +10,9 @@
 // when we expand maxx and maxy (do we ever do this)
 #define COMSIG_GLOB_EXPANDED_WORLD_BOUNDS "!expanded_world_bounds"
 
+/// Sent to the departing mind, or its mob if it has no mind, by the jobs subsystem's round despawn path.
+#define COMSIG_ROUND_DEPARTURE "round_departure"
+
 //////////////////////////////////////////////////////////////////
 
 
@@ -24,7 +27,10 @@
 // /turf signals
 /// Sent from what entered the turf
 #define COMSIG_TURF_ENTERED "turf_entered"
-/// From base of turf/ChangeTurf(): (path)
+// Aurora supplies null for new_baseturfs and NONE for flags because ChangeTurf takes neither argument.
+/// from base of turf/ChangeTurf(): (path, list/new_baseturfs, flags, list/post_change_callbacks).
+/// `post_change_callbacks` is a list that signal handlers can mutate to append `/datum/callback` objects.
+/// They will be called with the new turf after the turf has changed.
 #define COMSIG_TURF_CHANGE "turf_change"
 
 // /atom/movable signals
@@ -72,6 +78,8 @@
 /// when a gun mag is emptied
 #define COMSIG_EMPTIED_MAGAZINE "emptied_magazine"
 
+#define COMSIG_ORGAN_DISMEMBERED "organ_dismembered"
+
 // tgui signals
 #define COMSIG_TGUI_CLOSE "tgui_close"
 
@@ -81,6 +89,28 @@
 
 /// Raised on a mob to check it's psi-sensitivity rating. This is not the same thing as checking if someone is psionic, but psionic people have an innate bonus to the check.
 #define COMSIG_PSI_CHECK_SENSITIVITY "psi_check_sensitivity"
+
+/// Registers a listener for COMSIG_PSI_CHECK_SENSITIVITY on target and invalidates its cached psi sensitivity.
+#define REGISTER_PSI_CHECK(target, proctype) \
+	do { \
+		var/datum/__psi_target = target; \
+		RegisterSignal(__psi_target, COMSIG_PSI_CHECK_SENSITIVITY, proctype, override = TRUE); \
+		if(ismovable(__psi_target)) { \
+			var/atom/movable/__psi_movable = __psi_target; \
+			__psi_movable.cached_psi_sensitivity = null; \
+		} \
+	} while(FALSE)
+
+/// Unregisters a listener for COMSIG_PSI_CHECK_SENSITIVITY on target and invalidates its cached psi sensitivity.
+#define UNREGISTER_PSI_CHECK(target) \
+	do { \
+		var/datum/__psi_target = target; \
+		UnregisterSignal(__psi_target, COMSIG_PSI_CHECK_SENSITIVITY); \
+		if(ismovable(__psi_target)) { \
+			var/atom/movable/__psi_movable = __psi_target; \
+			__psi_movable.cached_psi_sensitivity = null; \
+		} \
+	} while(FALSE)
 
 // directional input signals.
 // TODO: Please rework these if you are porting actual keybindings.
