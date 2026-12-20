@@ -774,6 +774,13 @@
   - imageadd: Introduced uniforms and voidsuits for the Order of Guardians. All spritework
       done by Stryker.
 2026-12-20:
+  Fenodyree:
+  - rscadd: Thrown items can now be instructed what armor type to check, instead of
+      always being resisted by melee armor.
+  - balance: Items thrown by explosions now check bomb armor instead of melee armor.
+  - balance: Reduced the throwforce of ore from 10 to 8.
+  - bugfix: Fixes damage against mechs and mech pilots not passing on the instruction
+      to check a specific armor type.
   GeneralCamo:
   - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
       fortification types.
@@ -791,3 +798,11 @@
   - rscadd: Cached psi-sensitivity checks for better server performance.
   - bugfix: Fixed Psirens not being able to window-jump from the SCCV Horizon's Exteriors.
   - balance: Cut the amount of psirens spawned by the random events in half.
+  - rscadd: Electrical storms now also affect characters with cybernetic eyes, hearts,
+      and or brains.
+  - bugfix: Fixed some research bounties being impossible.
+  rattydew:
+  - balance: All non-industrial IPCs now take damage from low pressure if they are
+      in vacuum without a voidsuit, regardless of core temperatures. Xions are still
+      capable of spacewalking without a cooler, and all other industrials remain capable
+      of spacewalking with a cooler.
