@@ -143,7 +143,7 @@ GLOBAL_LIST_INIT(speech_blip_sets, list(
 		"label" = "Speech Blip",
 		"value" = pref.speech_blip,
 		"action" = "select_speech_blip",
-		"note" = "This is the sound that plays when people near you speak."
+		"note" = "This is the sound you hear when people near you speak."
 	)
 	if(GLOB.speech_blip_sets[pref.speech_blip])
 		speech_blip_field["actions"] = list(list("label" = "Preview", "action" = "preview_speech_blip", "icon" = "volume-high"))
