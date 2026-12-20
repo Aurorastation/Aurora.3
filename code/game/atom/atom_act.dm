@@ -23,7 +23,8 @@
 /obj/fire_act(exposed_temperature, exposed_volume)
 	. = ..()
 	if(!QDELETED(src))
-		apply_fire_exposure(exposed_temperature)
+		// Damage handling can yield; fire_act must not block its caller.
+		INVOKE_ASYNC(src, PROC_REF(apply_fire_exposure), exposed_temperature)
 
 /obj/proc/apply_fire_exposure(temperature, seconds_per_tick = 1)
 	if(!should_use_health || !maxhealth || !uses_material_fire_damage)
