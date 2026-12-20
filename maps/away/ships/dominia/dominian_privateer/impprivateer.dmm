@@ -690,7 +690,6 @@
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "iD" = (
-/obj/structure/table/rack/folding_table,
 /obj/item/lore_radio,
 /obj/structure/table/steel,
 /turf/simulated/floor/tiled/gunmetal,
@@ -2247,7 +2246,6 @@
 /area/space)
 "An" = (
 /obj/structure/table/wood,
-/obj/structure/table/wood,
 /obj/item/nullrod/dominia,
 /obj/structure/sign/painting_frame/goddess{
 	pixel_x = -29
@@ -3103,7 +3101,6 @@
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "MN" = (
-/obj/structure/table/rack/folding_table,
 /obj/item/material/ashtray,
 /obj/structure/table/steel,
 /obj/item/trash/cigbutt/cigarbutt{
@@ -3681,7 +3678,6 @@
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "TG" = (
-/obj/structure/table/rack/folding_table,
 /obj/item/deck/cards,
 /obj/structure/table/steel,
 /turf/simulated/floor/tiled/gunmetal,
@@ -3965,7 +3961,6 @@
 /turf/simulated/floor,
 /area/space)
 "Xo" = (
-/obj/structure/table/rack/folding_table,
 /obj/structure/table/steel,
 /obj/structure/machinery/light{
 	dir = 4;

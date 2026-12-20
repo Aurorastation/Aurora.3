@@ -5,7 +5,7 @@
 	These capabilites, however, would not come without significant sacarfices to everything else. As was it was found during it's inital deployments, such a design can simply be flanked by two or even a singular opponent, who would aim for it's extremely exposed sides (quarterdeck included). living conditions aboard a Condor were also said to have been fairly poor and cramped. And the arrangement of such heavy firepower aboard such a cramped space quickly transformed routine maintainence and cleaning procedures of said weaponry into a claustraphobic nightmare. Not to mention the concerns of the superstructure buckling under the stress of continious firing. \
 	After several proposed refits to the class in the mid-2450s that never really came to reality, the Condor-Class was ultimately retired by the turn of the decade. It is rumored, however, that virtually all of the class has since been hushed out of retirement and comissioned into service by the Goddess' Flotilla, the Empire of Dominia's privateering force."
 
-	prefix = "ships\dominia\dominian_privateer"
+	prefix = "ships\dominia\dominian_privateer/"
 	suffix = "impprivateer.dmm"
 
 	sectors = list(SECTOR_BADLANDS, SECTOR_VALLEY_HALE)
