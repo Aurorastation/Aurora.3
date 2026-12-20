@@ -38,29 +38,27 @@
 	if(.)
 		for(var/turf/T in view(1, src) - oldlocs)
 			for(var/atom/movable/AM in T)
-				if(!istype(AM, /obj/effect/smoke/chem))
-					reagents.splash(AM, splash_amount, copy = 1)
+				splash_target(AM)
 		if(loc == destination)
 			bound_width = 96
 			bound_height = 96
 
 /obj/effect/smoke/chem/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	..()
+	splash_target(arrived)
 
-	if(!istype(arrived, /obj/effect/smoke/chem))
-		if(istype(arrived, /obj/item/reagent_containers) && !arrived.is_open_container())
-			return
-		else
-			reagents.splash(arrived, splash_amount, copy = 1)
+/// Applies the smoke's reagents to a target.
+/obj/effect/smoke/chem/proc/splash_target(atom/movable/target)
+	if(istype(target, /obj/effect/smoke/chem))
+		return
+	if(istype(target, /obj/item/reagent_containers) && !target.is_open_container())
+		return
+	reagents.splash(target, splash_amount, copy = 1)
 
 /obj/effect/smoke/chem/proc/initial_splash()
 	for(var/turf/T in view(1, src))
 		for(var/atom/movable/AM in T)
-			if(!istype(AM, /obj/effect/smoke/chem))
-				if(istype(AM, /obj/item/reagent_containers) && !AM.is_open_container())
-					return
-				else
-					reagents.splash(AM, splash_amount, copy = 1)
+			splash_target(AM)
 
 /////////////////////////////////////////////
 // Chem Smoke Effect System

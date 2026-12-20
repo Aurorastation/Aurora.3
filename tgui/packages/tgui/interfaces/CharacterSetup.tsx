@@ -1,5 +1,13 @@
 import { type ReactNode, useEffect } from 'react';
-import { Box, Button, Icon, Section, Stack, Tabs } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Dropdown,
+  Icon,
+  Section,
+  Stack,
+  Tabs,
+} from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { CharacterPreview } from './common/CharacterPreview';
@@ -47,7 +55,9 @@ type FormField = {
   inline_actions?: boolean;
   label: string;
   note?: string;
+  options?: { displayText: string; value: string }[];
   pencode?: boolean;
+  preview?: { image: string } | { icon: string };
   actions_below?: boolean;
   topic?: Record<string, string | number>;
   value?: string | number;
@@ -103,7 +113,6 @@ type SpeciesOption = {
 type BodyPreferenceItem = BasePreferenceItem & {
   kind: 'body';
   appearance: BodyAppearance[];
-  disabilities: string[];
   fields: BodyField[];
   has_internal_organs: boolean;
   has_skin_preset: boolean;
@@ -122,10 +131,9 @@ type BackgroundPreferenceItem = BasePreferenceItem & {
   kind: 'background';
   banned: boolean;
   records: {
-    clear_value: string;
-    edit_action: string;
     name: string;
     preview: string;
+    type: string;
   }[];
 };
 
@@ -164,6 +172,30 @@ type SkillsPreferenceItem = BasePreferenceItem & {
   education_description: string;
 };
 
+type QuirkEntry = {
+  available: boolean;
+  description: string;
+  name: string;
+  point_cost: number;
+  required: boolean;
+  selected: boolean;
+  selection?: string;
+  selections?: string[];
+  slot_cost: number;
+  type: string;
+  unavailable_reason?: string;
+};
+
+type QuirksPreferenceItem = BasePreferenceItem & {
+  kind: 'quirks';
+  categories: { name: string; selected: boolean }[];
+  points: number;
+  points_limit: number;
+  quirks: QuirkEntry[];
+  slots: number;
+  slots_limit: number;
+};
+
 type OccupationJob = {
   alt_title_ref?: string;
   bold: boolean;
@@ -195,6 +227,7 @@ type PreferenceItem =
   | BodyPreferenceItem
   | BackgroundPreferenceItem
   | SkillsPreferenceItem
+  | QuirksPreferenceItem
   | LoadoutPreferenceItem
   | OccupationPreferenceItem;
 
@@ -225,6 +258,7 @@ const categoryIcons: Record<string, string> = {
   General: 'user',
   Origin: 'globe',
   Skills: 'brain',
+  Quirks: 'puzzle-piece',
   Occupation: 'briefcase',
   Roles: 'masks-theater',
   Loadout: 'shirt',
@@ -689,33 +723,6 @@ export const CharacterSetup = () => {
             </Box>
           ))}
           <Box>
-            <b>Disabilities:</b>{' '}
-            <a
-              onClick={() => sendPreferenceAction(item, 'trait_add')}
-              role="button"
-              tabIndex={0}
-            >
-              Adjust
-            </a>
-          </Box>
-          {!!item.disabilities.length && (
-            <Box className="preference-detail-list">
-              {item.disabilities.map((disability) => (
-                <Box key={disability}>
-                  {disability}{' '}
-                  <Button
-                    compact
-                    color="transparent"
-                    icon="minus"
-                    onClick={() =>
-                      sendPreferenceAction(item, 'trait_remove', disability)
-                    }
-                  />
-                </Box>
-              ))}
-            </Box>
-          )}
-          <Box>
             <b>Limbs:</b>{' '}
             <a
               onClick={() => sendPreferenceAction(item, 'limbs')}
@@ -968,7 +975,9 @@ export const CharacterSetup = () => {
                 <Button
                   fluid
                   color="transparent"
-                  onClick={() => sendPreferenceAction(item, record.edit_action)}
+                  onClick={() =>
+                    sendPreferenceAction(item, 'edit_record', record.type)
+                  }
                 >
                   {record.preview}
                 </Button>
@@ -979,7 +988,7 @@ export const CharacterSetup = () => {
                   color="bad"
                   icon="trash"
                   onClick={() =>
-                    sendPreferenceAction(item, 'clear', record.clear_value)
+                    sendPreferenceAction(item, 'clear', record.type)
                   }
                 >
                   Clear
@@ -1080,7 +1089,54 @@ export const CharacterSetup = () => {
                       style={{ backgroundColor: field.color }}
                     />
                   )}
-                  {field.pencode ? (
+                  {field.options && field.action ? (
+                    <Stack align="center">
+                      <Stack.Item grow>
+                        <Dropdown
+                          fluid
+                          width="100%"
+                          options={field.options}
+                          selected={String(field.value ?? '')}
+                          displayText={
+                            field.options.find(
+                              (option) => option.value === field.value,
+                            )?.displayText
+                          }
+                          onSelected={(value) =>
+                            sendPreferenceAction(item, field.action!, value)
+                          }
+                        />
+                      </Stack.Item>
+                      {field.preview && (
+                        <Stack.Item>
+                          <Box
+                            inline
+                            textAlign="center"
+                            width="32px"
+                            height="32px"
+                            lineHeight="32px"
+                          >
+                            {'image' in field.preview ? (
+                              <img
+                                alt="Cursor preview"
+                                src={`data:image/png;base64,${field.preview.image}`}
+                                width={32}
+                                height={32}
+                                style={{
+                                  imageRendering: 'pixelated',
+                                  verticalAlign: 'middle',
+                                }}
+                              />
+                            ) : (
+                              <span role="img" aria-label="Cursor preview">
+                                <Icon name={field.preview.icon} />
+                              </span>
+                            )}
+                          </Box>
+                        </Stack.Item>
+                      )}
+                    </Stack>
+                  ) : field.pencode ? (
                     <span style={{ fontFamily: field.font }}>
                       {renderPencode(String(field.value ?? ''))}
                     </span>
@@ -1205,6 +1261,80 @@ export const CharacterSetup = () => {
     </Box>
   );
 
+  const renderQuirks = (item: QuirksPreferenceItem) => (
+    <Box className="quirks-preferences">
+      <Stack mb={1}>
+        <Stack.Item grow>
+          <b>{item.points}</b> points remaining (base {item.points_limit})
+        </Stack.Item>
+        <Stack.Item>
+          <b>{item.slots}</b> / {item.slots_limit} slots remaining
+        </Stack.Item>
+      </Stack>
+      <Tabs fluid>
+        {item.categories.map((category) => (
+          <Tabs.Tab
+            key={category.name}
+            selected={category.selected}
+            onClick={() =>
+              sendPreferenceTopic(item, { set_category: category.name })
+            }
+          >
+            {category.name}
+          </Tabs.Tab>
+        ))}
+      </Tabs>
+      <Box className="quirk-list" mt={1}>
+        {item.quirks.map((quirk) => (
+          <Box className="quirk-row" key={quirk.type}>
+            <Stack align="center">
+              <Stack.Item grow>
+                <Box bold>{quirk.name}</Box>
+                <Box color="label">{quirk.description}</Box>
+                <Box color={quirk.point_cost < 0 ? 'good' : 'average'}>
+                  {quirk.point_cost < 0
+                    ? `Grants ${Math.abs(quirk.point_cost)}`
+                    : `Costs ${quirk.point_cost}`}{' '}
+                  {Math.abs(quirk.point_cost) === 1 ? 'point' : 'points'},{' '}
+                  {quirk.slot_cost}{' '}
+                  {quirk.slot_cost === 1 ? 'slot' : 'slots'}
+                </Box>
+              </Stack.Item>
+              {!!quirk.selections?.length && quirk.selected && (
+                <Stack.Item>
+                  <Button
+                    onClick={() =>
+                      sendPreferenceTopic(item, { select: quirk.type })
+                    }
+                  >
+                    {quirk.selection}
+                  </Button>
+                </Stack.Item>
+              )}
+              <Stack.Item>
+                <Button
+                  disabled={
+                    quirk.required || (!quirk.available && !quirk.selected)
+                  }
+                  icon={
+                    quirk.required ? 'lock' : quirk.selected ? 'minus' : 'plus'
+                  }
+                  selected={quirk.selected}
+                  tooltip={!quirk.available ? quirk.unavailable_reason : null}
+                  onClick={() =>
+                    sendPreferenceTopic(item, { toggle: quirk.type })
+                  }
+                >
+                  {quirk.required ? 'Required' : quirk.selected ? 'Remove' : 'Add'}
+                </Button>
+              </Stack.Item>
+            </Stack>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+
   const renderItem = (item: PreferenceItem) => (
     <Box className="preference-card" key={item.ref}>
       <Box className="preference-card__title">{item.name}</Box>
@@ -1217,6 +1347,8 @@ export const CharacterSetup = () => {
           renderForm(item)
         ) : item.kind === 'skills' ? (
           renderSkills(item)
+        ) : item.kind === 'quirks' ? (
+          renderQuirks(item)
         ) : item.kind === 'loadout' ? (
           <CharacterSetupLoadout
             catalog={data.loadout_catalog || undefined}
@@ -1239,6 +1371,7 @@ export const CharacterSetup = () => {
       (item) =>
         item.kind === 'occupation' ||
         item.kind === 'skills' ||
+        item.kind === 'quirks' ||
         item.kind === 'loadout',
     );
 

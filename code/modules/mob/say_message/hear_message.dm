@@ -277,7 +277,7 @@
 	var/max_distance = min(SOUND_RANGE, world.view)
 	if(!source || !listener || source.z != listener.z || get_dist(source, listener) > max_distance)
 		return
-	playsound_local(source, blip, sound_vol, vary = FALSE, pressure_affected = !speaker.get_local_speech_container(), max_distance = max_distance)
+	playsound_local(source, blip, sound_vol, vary = FALSE, pressure_affected = !speaker.get_local_speech_container(), max_distance = max_distance, use_reverb = FALSE)
 
 /proc/say_timestamp()
 	return "<span class='say_quote'>\[[worldtime2text()]\]</span>"

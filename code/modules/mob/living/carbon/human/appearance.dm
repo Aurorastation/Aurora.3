@@ -178,11 +178,14 @@
 	dna.ready_dna(src)
 
 /mob/living/carbon/human/proc/change_limb(var/limb, var/company)
+	if(!company || !(limb in species.has_limbs))
+		return FALSE
 	var/obj/item/organ/external/target = organs_by_name[limb]
 	if(limb == BP_HEAD || limb == BP_CHEST || limb == BP_GROIN) //don't want to robotize or delete head/torso if this somehow happens
 		return
 	if(company == "Normal" || !target || target.species == GLOB.all_species["Nymph Limb"]) //If they're missing the limb, create a new one so it can be transformed properly. We also need to redo this here if they're editing a nymph limb to properly remove it.
 		species.create_organs(src)
+		target = organs_by_name[limb]
 		remove_verb(src, /mob/living/carbon/human/proc/detach_nymph_limb) //this resets organs, so we can remove this here. if we don't we get funny stuff like being able to detach non-nymph arms or the verb just sticks around
 
 	if(company == "Amputated")
@@ -193,13 +196,13 @@
 				organs_by_name[child.limb_name] = null
 				organs -= child
 
-	if(company == "Diona Nymph") //special snowflake code for diona limbs go brrr
+	else if(company == "Diona Nymph") //special snowflake code for diona limbs go brrr
 		target.AddComponent(/datum/component/nymph_limb)
 		var/datum/component/nymph_limb/D = target.GetComponent(/datum/component/nymph_limb)
 		if(D)
 			D.nymphize(src, target.limb_name, TRUE)
 
-	else
+	else if(company != "Normal")
 		target.robotize(company)
 
 	force_update_limbs()
