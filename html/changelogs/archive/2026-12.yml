@@ -774,6 +774,8 @@
   - imageadd: Introduced uniforms and voidsuits for the Order of Guardians. All spritework
       done by Stryker.
 2026-12-20:
+  FabianK3:
+  - bugfix: Fixed runaway loop crash related to outfit equipment.
   Fenodyree:
   - rscadd: Thrown items can now be instructed what armor type to check, instead of
       always being resisted by melee armor.
@@ -801,6 +803,36 @@
   - rscadd: Electrical storms now also affect characters with cybernetic eyes, hearts,
       and or brains.
   - bugfix: Fixed some research bounties being impossible.
+  - rscadd: Expanded the Xenobiology skill with scaling perks for slime husbandry,
+      wrestling feeding slimes off, calming agitated slimes, slime examine and Slime
+      Scanner diagnostics, Slime Core Extractor speed and bonus core recovery, Extract
+      Enhancer bonus uses, Stasis Cage and Dociler efficiency, and xenofauna milking
+      and tissue sampling.
+  - rscadd: Added the Bond / Command Xenofauna active ability at Professional Xenobiology,
+      allowing you to bond with one subdued or dociled tameable xenofauna creature
+      as a defensive companion.
+  - bugfix: Fixed Xenobiology's melee damage bonus against xenofauna applying at the
+      Unfamiliar rank.
+  Matt Atlas:
+  - rscadd: Added a typewriter click sound when a human mob speaks.
+  SimpleMaroon:
+  - rscdel: Reverts Vaurcae having elevated hats/headgear.
+  TheGreyWolf:
+  - qol: Removed the separate Medical and Security intercom channels. Security access
+      now grants Interrogation on shortwaves; departmental intercom and medical phone
+      presets use the normal departmental channels.
+  - bugfix: Shortwaves now grant Operations and Hailing channels through cargo, robotics,
+      or mining access. Robotics access no longer grants Science communications.
+  Wowzewow (Wezzy):
+  - rscadd: Adds new ESS variants, advanced and scarab.
+  geeves, kermit:
+  - rscadd: Added phoronic augments, including SMES Induction Link, MagAttract, PhoronBoost
+      Neural Wiring, Bluespace FTLCast, Organophoronic Fangs, and SuperECM. Sprites
+      by kermit.
+  - bugfix: Fixed a timer wraparound that could end timed effects early.
+  kano:
+  - rscadd: Added a new stack item type for wall decorations.
+  - rscadd: Made Christmas decorations use persistency.
   rattydew:
   - balance: All non-industrial IPCs now take damage from low pressure if they are
       in vacuum without a voidsuit, regardless of core temperatures. Xions are still
