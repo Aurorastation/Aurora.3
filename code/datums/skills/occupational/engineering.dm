@@ -26,7 +26,7 @@
 			+ " - It takes you no extra time to use an emitter.<BR>" \
 			+ " - You can use a power cell to attempt emergency power bypasses on piloting consoles when they're unpowered.<BR>" \
 			+ " - You can recognize what many wires do in electrical devices by sight.<br>" \
-			+ " - You can Alt-Click electrical machinery to tune it: SMES/battery racks (capacity or I/O), rechargers/cell chargers (efficiency or power draw), exosuit docks (charge or repair speed), shield capacitors/generators, tesla coils (+20% absorption), and gravity generators (-20% active power draw).<br>" \
+			+ " - You can Alt-Click electrical machinery with a multitool to tune it: SMES/battery racks (capacity or I/O), rechargers/cell chargers (efficiency or power draw), exosuit docks (charge or repair speed), shield capacitors/generators, tesla coils (+20% absorption), and gravity generators (-20% active power draw).<br>" \
 			+ " - You are 7.5% more likely to succeed when performing surgeries on an IPC.<br>" \
 			+ " - You can perform surgeries 15% faster on an IPC." \
 	)
@@ -72,7 +72,7 @@
 		SKILL_LEVEL_PROFESSIONAL = "You have many years of training in general Engineering concepts, equivalent to a Master's Degree or better.<br>" \
 			+ " - You can craft items 50% faster.<br>" \
 			+ " - Items you craft are of much higher quality on average.<br>" \
-			+ " - You can Alt-Click fabricators, protolathes, synthetic fabricators, circuit imprinters, and biogenerators to tune one of two efficiency/speed modes, or crusher pistons for 25% faster cycling.<br>" \
+			+ " - You can Alt-Click fabricators, protolathes, synthetic fabricators, circuit imprinters, and biogenerators with a multitool to tune one of two efficiency/speed modes, or crusher pistons for 25% faster cycling.<br>" \
 			+ " - Most flatpaks take 5 seconds less to deploy.<br>" \
 			+ " - You deal 20% more damage when attacking structures such as airlocks, windows, and machinery.<br>" \
 			+ " - You can repair exosuits 75% faster<br>" \
@@ -120,8 +120,8 @@
 			+ " - Examining pipes, canisters, and tanks reveals near-exact pressures, temperatures, and structural fatigue warnings.<br>" \
 			+ " - Gas Analyzers you use display full molar breakdowns, heat capacity (J/K), and fuel/oxidizer combustion and auto-ignition assessments.<br>" \
 			+ " - You deploy/deflate inflatable barriers and weld vents at maximum speed, and use fire extinguishers with minimal cooldown and 45% better reagent conservation.<br>" \
-			+ " - You can Alt-Click unary and portable atmospherics machinery to tune it: coolers/heaters (+20% capacity), portable scrubbers/pumps (+20% rate/power, -15% power loss), and room vents/scrubbers (+25% throughput).<br>" \
-			+ " - You can Ctrl-Shift-Click binary atmospherics machinery to tune it: gas pumps (+20% capacity) and oxygen regenerators (+15% carbon efficiency, -15% intake power draw)." \
+			+ " - You can Alt-Click unary and portable atmospherics machinery with a multitool to tune it: coolers/heaters (+20% capacity), portable scrubbers/pumps (+20% rate/power, -15% power loss), and room vents/scrubbers (+25% throughput).<br>" \
+			+ " - You can Ctrl-Shift-Click binary atmospherics machinery with a multitool to tune it: gas pumps (+20% capacity) and oxygen regenerators (+15% carbon efficiency, -15% intake power draw)." \
 			+ " - You have a 100% chance to reflexively exhale and negate lung ruptures when exposed to low pressure or vacuum."
 	)
 
@@ -152,7 +152,7 @@
 			+ " - You are 10% more likely to succeed and 20% faster when performing power/reactor surgeries on an IPC.",
 		SKILL_LEVEL_PROFESSIONAL = "You have many years of training in general Engineering concepts, equivalent to a Master's Degree or better.<br>" \
 			+ " - You can compress INDRA fuel rods using 20% fewer materials (4 sheets or 80u reagent).<br>" \
-			+ " - You can Alt-Click reactor machinery to tune it: portable generators (+20% output, 15% less fuel), gyrotrons/emitters (-15% power draw), kinetic harvesters (1.25x sheet extraction), gas turbines (+15% productivity), ship thrusters (-15% burn draw), and RTGs (+20% output).<br>" \
+			+ " - You can Alt-Click reactor machinery with a multitool to tune it: portable generators (+20% output, 15% less fuel), gyrotrons/emitters (-15% power draw), kinetic harvesters (1.25x sheet extraction), gas turbines (+15% productivity), ship thrusters (-15% burn draw), and RTGs (+20% output).<br>" \
 			+ " - You can read integrity trends and gas reaction efficiency when examining a Supermatter crystal.<br>" \
 			+ " - You can view efficiency, productivity, and overheat cooldown diagnostics on Gas Turbine computers.<br>" \
 			+ " - You are 15% more likely to succeed and 30% faster when performing power/reactor surgeries on an IPC." \

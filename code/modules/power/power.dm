@@ -23,11 +23,15 @@
 
 /**
  * Shared click-tuning helper for engineering skills (defaults to Professional rank).
+ * Requires a multitool in the user's active hand so default Alt-Click behaviour is preserved otherwise.
  * If tuning_options is provided, prompts the user to select one mode and returns the chosen mode string.
  * Returns TRUE (or chosen mode string) on success, FALSE if already tuned or interrupted, or null if prerequisites/skill fail or prompt cancelled.
  */
 /obj/structure/machinery/proc/attempt_skill_tuning(mob/user, skill_component, current_mode, action_desc, finish_desc, required_level = SKILL_LEVEL_PROFESSIONAL, tune_time = 10 SECONDS, list/tuning_options = null)
 	if(!Adjacent(user) || user.incapacitated() || !isliving(user))
+		return null
+	var/obj/item/held_item = user.get_active_hand()
+	if(!istype(held_item) || held_item.tool_behaviour != TOOL_MULTITOOL)
 		return null
 	var/skill_level = GET_SKILL_LEVEL(user, skill_component)
 	if(skill_level < required_level)
