@@ -103,6 +103,24 @@
 	qdel(assembly)
 	qdel(analyzer)
 
+	// Racks collect loose items on their tile during LateInitialize.
+	var/obj/structure/weapons_rack/rack = new(locate(13, 12, 1))
+	var/obj/item/gun/projectile/shotgun/pump/unloaded/shotgun = new(rack)
+	rack.update_icon()
+	var/obj/effect/holder = rack.vis_contents[1]
+	var/mutable_appearance/weapon = holder.atom_overlay_cache[1]
+	check((holder.vis_flags & VIS_INHERIT_PLANE) && length(holder.filters), "the weapon rack mask follows its deck")
+	check(weapon.plane == FLOAT_PLANE && weapon.layer == FLOAT_LAYER, "weapon previews stay inside the masked group")
+	rack.toggle_lock()
+	var/mutable_appearance/shutter = rack.atom_overlay_cache[1]
+	check(shutter.icon_state == "locked_overlay" && shutter.layer > holder.layer, "the lock covers the weapon previews")
+	rack.toggle_lock()
+	shotgun.moveToNullspace()
+	rack.update_icon()
+	check(!length(holder.atom_overlay_cache) && !length(rack.atom_overlay_cache), "an empty unlocked rack clears its weapon previews and shutter")
+	qdel(shotgun)
+	qdel(rack)
+
 	var/obj/structure/cable/green/wire = new(site)
 	var/obj/structure/lattice/catwalk/indoor/grate/smooth/grate = new(site)
 	check(!wire.invisibility && wire.plane == grate.plane && wire.layer < grate.layer, "wiring is visible through a smooth grate on plating")
