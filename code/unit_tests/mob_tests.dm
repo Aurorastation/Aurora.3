@@ -1596,7 +1596,7 @@
 	victim.mob_strength = 100
 	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 100, "High strength did not clamp to the final chance entry.")
 	victim.AddElement(/datum/element/dwarfism)
-	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 97, "Dwarfism did not reduce the final escape chance by three percentage points.")
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 97, "Dwarfism did not reduce the final escape chance by 3%.")
 	victim.mob_strength = 1.8
 	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), equal_size - 3, "Dwarfism did not modify the ordinary resistance chance.")
 	victim.mob_strength = 0

@@ -1,7 +1,7 @@
 /// Dwarfism reduces effective mass and resistance to being overpowered.
 /datum/element/dwarfism
 	element_flags = ELEMENT_DETACH_ON_HOST_DESTROY
-	/// Percentage points added to opposing push/disarm rolls and removed from grab resistance.
+	/// Percentage added to opposing push/disarm rolls and removed from grab resistance.
 	var/overpower_penalty = 3
 
 /datum/element/dwarfism/Attach(datum/target)
