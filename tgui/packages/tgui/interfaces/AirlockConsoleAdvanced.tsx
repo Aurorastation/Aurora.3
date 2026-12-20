@@ -179,14 +179,16 @@ export const AirlockConsoleAdvanced = (props) => {
             />
           </Box>
           <Box>
-            <Button
+            <Button.Confirm
               content="Force Exterior Door"
+              confirmContent="Confirm?"
               icon="circle-exclamation"
               color="yellow"
               onClick={() => act('command', { command: 'force_ext' })}
             />
-            <Button
+            <Button.Confirm
               content="Force Interior Door"
+              confirmContent="Confirm?"
               icon="circle-exclamation"
               color="yellow"
               onClick={() => act('command', { command: 'force_int' })}

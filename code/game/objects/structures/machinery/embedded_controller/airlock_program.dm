@@ -11,8 +11,8 @@
 
 #define SENSOR_TOLERANCE	1
 /// Depressurizing is exponential decay (the vent removes a fixed fraction per tick), so chasing the last kPa takes
-/// disproportionately long. In fast mode, when cycling to the exterior, finish within this many kPa of the target, the remainder bleeds off when the door opens.
-#define FAST_DEPRESSURIZE_TOLERANCE	5
+/// disproportionately long. When it is safe to waste some air, finish within this many kPa of the target, the remainder bleeds off when the door opens.
+#define RELAXED_DEPRESSURIZE_TOLERANCE	5
 /// An exterior sensor reading at or below this many kPa counts as vacuum, i.e. nothing outside that could contaminate the interior.
 #define EXTERIOR_VACUUM_THRESHOLD	1
 
@@ -47,7 +47,7 @@
 	memory["target_pressure"] = ONE_ATMOSPHERE
 	memory["purge"] = 0
 	memory["secure"] = 0
-	memory["fast_cycle"] = TRUE	//stop depressurizing early rather than chasing the last few kPa
+	memory["fast_cycle"] = TRUE	//fast mode saves time at the cost of some air, total mode prioritizes thorough air exchange
 
 	if (istype(M,/obj/structure/machinery/embedded_controller/radio/airlock))	//if our controller is an airlock controller than we can auto-init our tags
 		var/obj/structure/machinery/embedded_controller/radio/airlock/controller = M
@@ -249,6 +249,7 @@
 		if(STATE_PRESSURIZE)
 			if(memory["chamber_sensor_pressure"] >= memory["target_pressure"] - SENSOR_TOLERANCE)
 				//not done until the pump has reported that it's off, unless in fast mode, where the doors open right away
+				//(a pump reporting back adds a delay of a few seconds, the idle state resends the stop signal if it gets lost)
 				if(memory["pump_status"] != "off")
 					stop_pumps()
 				if(memory["pump_status"] == "off" || memory["fast_cycle"])
@@ -259,11 +260,10 @@
 
 		if(STATE_DEPRESSURIZE)
 			if(memory["chamber_sensor_pressure"] <= memory["target_pressure"] + get_depressurize_tolerance())
-				//fast mode skips waiting for the pump to confirm it has stopped, but never during a purge, as the refill that follows reverses the pump
-				var/skip_pump_confirmation = memory["fast_cycle"] && !memory["purge"]
+				//fast mode doesn't wait for the pump to confirm it has stopped, the stop signal is still sent and any refill that follows overrides the pump's mode anyway
 				if(memory["pump_status"] != "off")
 					stop_pumps()
-				if(memory["pump_status"] == "off" || skip_pump_confirmation)
+				if(memory["pump_status"] == "off" || memory["fast_cycle"])
 					if(memory["purge"])
 						memory["purge"] = 0
 						memory["target_pressure"] = (target_state == TARGET_INOPEN ? memory["internal_sensor_pressure"] : memory["external_sensor_pressure"])
@@ -297,12 +297,12 @@
 	return 1
 
 /// How close to the target the chamber must get before depressurizing counts as finished.
-/// Fast mode only relaxes this when cycling to the exterior, where wasting a little of our own air is fine, or when the
-/// exterior is a known vacuum. Otherwise the chamber holds outside air when cycling to the interior, so any residue left
-/// behind would be mixed into the safe side.
+/// Only fast mode relaxes this, and only when cycling to the exterior, where wasting a little of our own air is fine, or
+/// when the exterior is a known vacuum. Otherwise the chamber holds outside air when cycling to the interior, so any
+/// residue left behind would be mixed into the safe side.
 /datum/computer/file/embedded_program/airlock/proc/get_depressurize_tolerance()
 	if(memory["fast_cycle"] && (target_state == TARGET_OUTOPEN || is_exterior_vacuum()))
-		return FAST_DEPRESSURIZE_TOLERANCE
+		return RELAXED_DEPRESSURIZE_TOLERANCE
 	return SENSOR_TOLERANCE
 
 /// Whether an exterior sensor is installed, has reported in, and reads vacuum. Without a working sensor this is false.
@@ -354,14 +354,14 @@
 			if(chamber >= target - SENSOR_TOLERANCE)
 				activity = "Target pressure reached. Waiting for pump to confirm shutdown (pump reports: [pump_status])..."
 			else
-				activity = "Pressurizing chamber: [chamber] of [target] kPa."
+				activity = "Pressurizing chamber: [chamber] kPa, stopping at [round(target - SENSOR_TOLERANCE)] kPa."
 				if(pump_status != "release")
 					activity += " Pump reports: [pump_status]."
 		if(STATE_DEPRESSURIZE)
 			if(chamber <= target + get_depressurize_tolerance())
 				activity = "Target pressure reached. Waiting for pump to confirm shutdown (pump reports: [pump_status])..."
 			else
-				activity = "[memory["purge"] ? "Purging chamber" : "Depressurizing chamber"]: [chamber] kPa, aiming for [target] kPa."
+				activity = "[memory["purge"] ? "Purging chamber" : "Depressurizing chamber"]: [chamber] kPa, stopping at [round(target + get_depressurize_tolerance())] kPa."
 				if(pump_status != "siphon")
 					activity += " Pump reports: [pump_status]."
 
@@ -535,5 +535,5 @@ send an additional command to open the door again.
 #undef TARGET_OUTOPEN
 
 #undef SENSOR_TOLERANCE
-#undef FAST_DEPRESSURIZE_TOLERANCE
+#undef RELAXED_DEPRESSURIZE_TOLERANCE
 #undef EXTERIOR_VACUUM_THRESHOLD

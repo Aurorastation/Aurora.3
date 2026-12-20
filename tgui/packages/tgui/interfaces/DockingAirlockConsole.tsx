@@ -98,8 +98,9 @@ export const DockingAirlockConsole = (props) => {
             />
           </Box>
           <Box>
-            <Button
+            <Button.Confirm
               content="Force Exterior Door"
+              confirmContent="Confirm?"
               icon="circle-exclamation"
               disabled={data.airlock_disabled}
               color={
@@ -111,8 +112,9 @@ export const DockingAirlockConsole = (props) => {
               }
               onClick={() => act('command', { command: 'force_ext' })}
             />
-            <Button
+            <Button.Confirm
               content="Force Interior Door"
+              confirmContent="Confirm?"
               icon="circle-exclamation"
               disabled={data.airlock_disabled}
               color={
