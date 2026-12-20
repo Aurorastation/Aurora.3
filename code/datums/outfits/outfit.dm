@@ -56,6 +56,7 @@
 	 * Items that are expected to appear held in the hands.
 	 * Either a list or a list of list of items is expected.
 	 * A one-level list of items will spawn all items in hands, if possible. A two-level list of items will spawn one item from each list randomly in each available hand.
+	 * Entries are consumed only for the current equip call; the outfit's list is preserved for reuse.
 	 */
 	var/list/hands
 
@@ -418,11 +419,14 @@
 		CRASH("Outfit [name] - Mob: [H] has no held_item_slots.")
 
 	var/datum/inventory_slot/free_hand = H.get_empty_hand_slot()
+	var/list/remaining_paths = path.Copy()
 
-	while(!isnull(free_hand) && LAZYLEN(path) >= 1)
-		var/itempath_or_list = pick(path)
+	while(!isnull(free_hand) && length(remaining_paths))
+		var/item_index = rand(1, length(remaining_paths))
+		var/itempath_or_list = remaining_paths[item_index]
 		var/itempath = islist(itempath_or_list) ? pick(itempath_or_list) : itempath_or_list
-		path -= itempath_or_list
+		// Subtracting a nested list removes its contents, not the selected entry.
+		remaining_paths.Cut(item_index, item_index + 1)
 		var/obj/item/I = new itempath(H)
 
 		if(collect_not_del || override_collect)
