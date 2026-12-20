@@ -400,11 +400,10 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	legacy_names = list("Nyctophobia")
 
 /singleton/quirk/frail
-	slot_cost = 0
 	name = "Frail"
 	description = "You have a weaker physical build, reducing your carrying capacity, melee impact, and resistance to being overpowered."
 	category = /singleton/quirk_category/physical
-	point_cost = 0
+	point_cost = -1
 	element_type = /datum/element/frail
 
 /singleton/quirk/hand_tremors

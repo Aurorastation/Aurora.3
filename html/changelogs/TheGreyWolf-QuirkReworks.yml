@@ -61,3 +61,5 @@ changes:
   - rscadd: "Added gigantism and dwarfism quirks."
   - bugfix: "Prevented certain quirk combinations from slowly killing people."
   - refactor: "Changed how quirks from origins are handled."
+  - bugfix: "Fixed some reversed checks with the athletic and frail quirks."
+  - rscadd: "The frail quirk now gives a point."

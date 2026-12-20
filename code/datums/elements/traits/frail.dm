@@ -42,12 +42,12 @@
 /datum/element/frail/proc/handle_harm_attack(mob/attacker, mob/defender, attacker_skill_level, miss_chance, rand_damage, block_chance)
 	SIGNAL_HANDLER
 	*miss_chance = *miss_chance + unarmed_miss_penalty
-	*block_chance = *block_chance - unarmed_block_penalty
+	*block_chance = *block_chance + unarmed_block_penalty
 
 /datum/element/frail/proc/handle_harm_defend(mob/defender, mob/attacker, defender_skill_level, miss_chance, rand_damage, block_chance)
 	SIGNAL_HANDLER
 	*miss_chance = *miss_chance - unarmed_miss_penalty
-	*block_chance = *block_chance + unarmed_block_penalty
+	*block_chance = *block_chance - unarmed_block_penalty
 
 /datum/element/frail/proc/handle_disarm_attack(mob/attacker, mob/defender, attacker_skill_level, disarm_cost, push_chance, disarm_chance)
 	SIGNAL_HANDLER
