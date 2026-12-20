@@ -99,7 +99,6 @@ export const DockingAirlockConsole = (props) => {
           </Box>
           <Box>
             <Button.Confirm
-              content="Force Exterior Door"
               confirmContent="Confirm?"
               icon="circle-exclamation"
               disabled={data.airlock_disabled}
@@ -111,9 +110,11 @@ export const DockingAirlockConsole = (props) => {
                     : 'yellow'
               }
               onClick={() => act('command', { command: 'force_ext' })}
-            />
+              confirmIcon="circle-question"
+            >
+              Force Exterior Door
+            </Button.Confirm>
             <Button.Confirm
-              content="Force Interior Door"
               confirmContent="Confirm?"
               icon="circle-exclamation"
               disabled={data.airlock_disabled}
@@ -125,7 +126,10 @@ export const DockingAirlockConsole = (props) => {
                     : 'yellow'
               }
               onClick={() => act('command', { command: 'force_int' })}
-            />
+              confirmIcon="circle-question"
+            >
+              Force Interior Door
+            </Button.Confirm>
           </Box>
           <AirlockCycleModeButtons />
           <Box>
