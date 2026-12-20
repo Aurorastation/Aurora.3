@@ -2,7 +2,7 @@
 	display_name = "fingerless gloves"
 	path = /obj/item/clothing/gloves/fingerless
 	cost = 1
-	slot = slot_gloves
+	slot = slot_gloves_str
 
 /datum/gear/gloves/fingerless_colour
 	display_name = "fingerless gloves (colourable)"
@@ -67,7 +67,7 @@
 	ringtype["ring, plastic"] = /obj/item/clothing/ring/material/plastic
 	gear_tweaks += new /datum/gear_tweak/path(ringtype)
 
-/datum/gear/gloves/ring/newgibson_uraniumglass_ring
+/datum/gear/gloves/newgibson_uraniumglass_ring
 	display_name = "new gibsonite uranium glass ring"
 	path = /obj/item/clothing/ring/newgibson_uraniumglass_ring
 	flags = GEAR_HAS_DESC_SELECTION

@@ -144,7 +144,7 @@
 /obj/structure/machinery/access_button/airlock_exterior{
 	pixel_x = 8;
 	pixel_y = 30;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
@@ -230,6 +230,7 @@
 /obj/effect/map_effect/marker/airlock/external/pra_satellite/port,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 25
 	},
 /turf/simulated/floor{
@@ -704,7 +705,7 @@
 "lu" = (
 /obj/structure/lattice/catwalk,
 /turf/template_noop,
-/area/space)
+/area/pra_satellite)
 "lL" = (
 /obj/structure/machinery/power/rtg/advanced,
 /obj/structure/cable/green{
@@ -812,7 +813,7 @@
 /obj/structure/machinery/access_button/airlock_exterior{
 	pixel_x = -8;
 	pixel_y = 30;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/door/airlock/external{
 	dir = 4
@@ -980,7 +981,7 @@
 /obj/effect/map_effect/marker/airlock/external/pra_satellite/aft,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	frequency = 2137
 	},
 /turf/simulated/floor{
@@ -1081,7 +1082,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_y = 6;
 	pixel_x = 20;
-	dir = 8
+	dir = 4
 	},
 /turf/simulated/floor{
 	temperature = 278.15
@@ -1180,7 +1181,7 @@
 "wg" = (
 /obj/structure/lattice,
 /turf/template_noop,
-/area/space)
+/area/pra_satellite)
 "wj" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
@@ -1282,6 +1283,7 @@
 /obj/effect/map_effect/marker/airlock/external/pra_satellite/starboard,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 25
 	},
 /turf/simulated/floor{
@@ -1382,6 +1384,7 @@
 /obj/effect/map_effect/marker/airlock/external/pra_satellite/starboard,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 25
 	},
 /turf/simulated/floor{
@@ -1422,6 +1425,9 @@
 /turf/simulated/floor{
 	temperature = 278.15
 	},
+/area/pra_satellite)
+"CV" = (
+/turf/template_noop,
 /area/pra_satellite)
 "CW" = (
 /obj/effect/floor_decal/corner/red{
@@ -1775,6 +1781,7 @@
 /obj/effect/map_effect/marker/airlock/external/pra_satellite/aft,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -9
 	},
@@ -1879,6 +1886,7 @@
 /obj/effect/map_effect/marker/airlock/external/pra_satellite/port,
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 25
 	},
 /turf/simulated/floor{
@@ -28232,15 +28240,15 @@ wc
 dT
 AA
 wc
-Kn
+CV
 wg
-Kn
+CV
 wg
-Kn
-Kn
+CV
+CV
 wg
-Kn
-Kn
+CV
+CV
 wc
 hM
 AA
@@ -28496,8 +28504,8 @@ wc
 gb
 gb
 wc
-Kn
-Kn
+CV
+CV
 gb
 Jy
 wD
@@ -28746,7 +28754,7 @@ mk
 aN
 AA
 wc
-Kn
+CV
 wg
 wc
 wc
@@ -29011,7 +29019,7 @@ LU
 Yt
 cw
 gb
-Kn
+CV
 gb
 Jy
 fU
@@ -29268,7 +29276,7 @@ Hd
 qy
 oP
 gb
-Kn
+CV
 wc
 fa
 Zr
@@ -29525,7 +29533,7 @@ di
 uw
 CM
 gb
-Kn
+CV
 gb
 Jy
 Wy
@@ -29774,7 +29782,7 @@ wc
 GK
 AA
 wc
-Kn
+CV
 wg
 wc
 wc
@@ -30038,8 +30046,8 @@ wc
 gb
 gb
 wc
-Kn
-Kn
+CV
+CV
 gb
 Jy
 AA
@@ -30288,15 +30296,15 @@ wc
 GK
 AA
 wc
-Kn
+CV
 wg
-Kn
+CV
 wg
-Kn
-Kn
+CV
+CV
 wg
-Kn
-Kn
+CV
+CV
 wc
 du
 AA

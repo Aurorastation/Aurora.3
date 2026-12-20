@@ -1,5 +1,6 @@
 /turf
-	icon = 'icons/turf/floors.dmi'
+	icon = 'icons/turf/flooring/plating.dmi'
+	icon_state = "plating"
 	level = 1
 
 	layer = TURF_LAYER
@@ -222,6 +223,14 @@
 /turf/ex_act(severity)
 	return 0
 
+/turf/IsObscured(ignore_window_cover = FALSE)
+	for(var/atom/movable/cover as anything in contents)
+		if(ignore_window_cover && istype(cover, /obj/structure/window))
+			continue
+		if(cover.density && (cover.atom_flags & ATOM_FLAG_OBSCURES_BELOW))
+			return TRUE
+	return FALSE
+
 /turf/proc/is_solid_structure()
 	return !(turf_flags & TURF_FLAG_BACKGROUND) || locate(/obj/structure/lattice, src)
 
@@ -231,22 +240,16 @@
 /turf/proc/is_intact()
 	return 0
 
+/turf/grab_attack(obj/item/grab/G, mob/user)
+	if(G.grabbed != user && !G.has_grab_flags(GRAB_SHARE_TILE))
+		user.setClickCooldown(DEFAULT_QUICK_COOLDOWN)
+		step(G.grabbed, get_dir(G.grabbed.loc, src))
+	return TRUE
+
 /turf/attack_hand(mob/user)
+	. = ..()
 	if(!(user.canmove) || user.restrained())
 		return FALSE
-	if(user.pulling)
-		if(user.pulling.anchored || !isturf(user.pulling.loc))
-			return FALSE
-		if(user.pulling.loc != user.loc && get_dist(user, user.pulling) > 1)
-			return FALSE
-		if(ismob(user.pulling))
-			var/mob/M = user.pulling
-			var/atom/movable/t = M.pulling
-			M.stop_pulling()
-			step(user.pulling, get_dir(user.pulling.loc, src))
-			M.start_pulling(t)
-		else
-			step(user.pulling, get_dir(user.pulling.loc, src))
 
 	// Check if objects in the turf want to intercept the click.
 	var/datum/component/turf_hand/best_interceptor
@@ -257,6 +260,8 @@
 
 	if(best_interceptor)
 		best_interceptor.OnHandInterception(user)
+	else if(isliving(user) && is_fortification_snow())
+		gather_snow_by_hand(user)
 
 	return TRUE
 
@@ -517,9 +522,6 @@
 	return can_have_cabling()
 
 /turf/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/grab))
-		var/obj/item/grab/grab = attacking_item
-		step(grab.affecting, get_dir(grab.affecting, src))
 	if (can_lay_cable() && attacking_item.tool_behaviour == TOOL_CABLECOIL)
 		var/obj/item/stack/cable_coil/coil = attacking_item
 		coil.turf_place(src, user)
@@ -535,7 +537,7 @@
 			M.inertia_dir = 0
 			return
 		spawn(5)
-			if((M && !(M.anchored) && !(M.pulledby) && (M.loc == src)))
+			if((M && !(M.anchored) && !(LAZYLEN(M.grabbed_by)) && (M.loc == src)))
 				if(M.inertia_dir)
 					step(M, M.inertia_dir)
 					return
@@ -812,3 +814,51 @@
 
 /turf/proc/IgniteTurf(power, fire_color)
 	return
+
+/// A snow-covered tile has enough loose material for one berm.
+/turf/var/fortification_snow_remaining = 5
+
+/turf/proc/is_fortification_snow()
+	return istype(src, /turf/simulated/floor/exoplanet/snow) || istype(src, /turf/simulated/floor/exoplanet/plating/snow) || istype(src, /turf/simulated/floor/snow) || istype(src, /turf/simulated/floor/plating/snow) || istype(src, /turf/unsimulated/floor/xmas)
+
+/turf/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(is_fortification_snow())
+		. += "Click with an empty hand to scoop up a pile of snow, or gather it in bulk with a shovel."
+
+/turf/proc/can_gather_snow_by_hand(mob/living/user)
+	if(!Adjacent(user) || !user.canmove || user.restrained() || !user.can_use_hands() || !user.can_use_hand() || !user.can_fine_manipulate() || user.get_held_type(/obj/item/grab))
+		return FALSE
+	var/list/empty_slots = user.get_empty_hand_slots(active_pair_only = TRUE)
+	return (user.get_active_held_item_slot() in empty_slots)
+
+/turf/proc/gather_snow_by_hand(mob/living/user)
+	if(!can_gather_snow_by_hand(user))
+		return FALSE
+	if(!is_fortification_snow() || fortification_snow_remaining <= 0)
+		balloon_alert(user, "no loose snow left")
+		return FALSE
+	balloon_alert_to_viewers("scooping snow...")
+	if(!do_after(user, 1 SECOND, src, DO_REPAIR_CONSTRUCT) || QDELETED(src) || QDELETED(user) || !is_fortification_snow() || !can_gather_snow_by_hand(user))
+		return FALSE
+	if(fortification_snow_remaining <= 0)
+		balloon_alert(user, "no loose snow left")
+		return FALSE
+	fortification_snow_remaining--
+	var/obj/item/stack/snow/pile = new(get_turf(user))
+	pile.add_fingerprint(user)
+	for(var/obj/item/stack/snow/held_snow in user.get_inactive_held_items())
+		if(pile.transfer_to(held_snow))
+			return TRUE
+	user.put_in_hands(pile)
+	return TRUE
+
+/turf/proc/is_fortification_fill()
+	if(is_fortification_snow())
+		return TRUE
+	if(istype(src, /turf/simulated/floor/beach/sand))
+		return TRUE
+	if(istype(src, /turf/simulated/floor/exoplanet))
+		var/turf/simulated/floor/exoplanet/terrain = src
+		return terrain.diggable && (istype(src, /turf/simulated/floor/exoplanet/desert) || istype(src, /turf/simulated/floor/exoplanet/grass) || istype(src, /turf/simulated/floor/exoplanet/dirt_konyang))
+	return FALSE

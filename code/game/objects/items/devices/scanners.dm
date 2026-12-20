@@ -28,7 +28,7 @@ BREATH ANALYZER
 
 /obj/item/healthanalyzer/Initialize(mapload, ...)
 	. = ..()
-	if(istype(loc, /obj/item/robot_module) || issilicon(loc))
+	if(istype(loc, /obj/item/robot_module) || issilicon(loc) || istype(loc, /obj/item/rig_module))
 		uses_device_cell = FALSE
 	if(uses_device_cell)
 		power_supply = new(src, /obj/item/cell/device, FALSE)
@@ -71,7 +71,7 @@ BREATH ANALYZER
 	return uses_device_cell ? power_supply?.cell : DEVICE_NO_CELL
 
 /obj/item/healthanalyzer/attack_hand(mob/user)
-	if(uses_device_cell && user.get_inactive_hand() == src && power_supply?.cell)
+	if(uses_device_cell && user.is_holding_offhand(src) && power_supply?.cell)
 		power_supply.eject_cell(user)
 		return
 	return ..()
@@ -175,7 +175,7 @@ BREATH ANALYZER
 
 /obj/item/analyzer/Initialize()
 	. = ..()
-	if(istype(loc, /obj/item/robot_module) || issilicon(loc))
+	if(istype(loc, /obj/item/robot_module) || issilicon(loc) || istype(loc, /obj/item/rig_module))
 		uses_device_cell = FALSE
 	if(uses_device_cell)
 		power_supply = new(src, /obj/item/cell/device, FALSE)
@@ -214,7 +214,7 @@ BREATH ANALYZER
 	return uses_device_cell ? power_supply?.cell : DEVICE_NO_CELL
 
 /obj/item/analyzer/attack_hand(mob/user)
-	if(uses_device_cell && user.get_inactive_hand() == src && power_supply?.cell)
+	if(uses_device_cell && user.is_holding_offhand(src) && power_supply?.cell)
 		power_supply.eject_cell(user)
 		return
 	return ..()
@@ -418,10 +418,16 @@ BREATH ANALYZER
 		to_chat(user, SPAN_WARNING("Warning: slime is hungry!"))
 	to_chat(user, SPAN_NOTICE("Electric charge strength: [T.powerlevel]"))
 	to_chat(user, SPAN_NOTICE("Growth progress: [T.amount_grown]/10"))
-	if(T.cores > 1)
+	var/xenobio_skill = GET_SKILL_LEVEL(user, XENOBIOLOGY_SKILL_COMPONENT)
+	if(xenobio_skill >= SKILL_LEVEL_TRAINED)
+		to_chat(user, SPAN_NOTICE("Cores remaining: [T.cores]"))
+		to_chat(user, SPAN_NOTICE("Discipline: [T.discipline] | Agitation: [T.rabid ? "RABID" : (T.attacked ? "Agitated ([T.attacked])" : "Calm")] | Bonded friends: [length(T.friends)]"))
+	else if(T.cores > 1)
 		to_chat(user, SPAN_WARNING("Anomalous number of slime cores detected."))
 	else if(!T.cores)
 		to_chat(user, SPAN_WARNING("No slime cores detected."))
+	if(xenobio_skill >= SKILL_LEVEL_PROFESSIONAL)
+		to_chat(user, SPAN_NOTICE("Body temperature: [round(T.bodytemperature - T0C, 0.1)]°C (hurt threshold: [round(T.hurt_temperature - T0C, 0.1)]°C)"))
 	to_chat(user, SPAN_NOTICE("Genetic Information:"))
 	if(T.slime_mutation[4] == T.colour)
 		to_chat(user, SPAN_WARNING("This slime cannot evolve any further."))
@@ -431,6 +437,8 @@ BREATH ANALYZER
 		to_chat(user, SPAN_NOTICE(mutation_message))
 		var/mut_chance = T.mutation_chance / (poss_mutations.len > 2 ? 1 : 2)
 		to_chat(user, SPAN_NOTICE("Instability: [mut_chance]% chance of mutation upon reproduction."))
+		if(xenobio_skill >= SKILL_LEVEL_PROFESSIONAL)
+			to_chat(user, SPAN_NOTICE("Raw mutation chance: [T.mutation_chance]%"))
 		to_chat(user, SPAN_NOTICE("**************************"))
 
 /obj/item/price_scanner

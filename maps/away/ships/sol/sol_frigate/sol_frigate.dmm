@@ -274,6 +274,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = 25
 	},
@@ -793,6 +794,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -33;
 	req_access = list(222)
 	},
@@ -2112,10 +2114,12 @@
 "iW" = (
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/port_dock,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = -27;
 	pixel_x = 7
 	},
@@ -2373,10 +2377,10 @@
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_y = -23;
-	dir = 1;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
@@ -2390,7 +2394,7 @@
 "kk" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -2934,7 +2938,7 @@
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/aft_dock,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	pixel_y = 6
 	},
@@ -2943,7 +2947,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = -5;
-	dir = 4
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/ship/sol_frigate/engineering)
@@ -3035,13 +3039,13 @@
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/catwalkA,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /turf/simulated/floor/tiled/dark,
@@ -4337,7 +4341,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	pixel_y = 6
 	},
@@ -4456,7 +4460,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(203)
@@ -4584,7 +4588,7 @@
 "up" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/yellow,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 4;
+	dir = 8;
 	pixel_x = -22
 	},
 /obj/structure/machinery/airlock_sensor{
@@ -4592,7 +4596,7 @@
 	id_tag = "centcom_shuttle_dock_sensor";
 	pixel_x = -22;
 	pixel_y = 10;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/corner/orange/diagonal,
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -5788,6 +5792,7 @@
 /area/ship/sol_frigate/hangar)
 "Az" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25;
 	pixel_x = -7
 	},
@@ -5796,6 +5801,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/starboard_dock,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = -27;
 	pixel_x = 7
 	},
@@ -5939,7 +5945,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -29;
 	pixel_y = 9;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /turf/simulated/floor/tiled/dark,
@@ -5967,7 +5972,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/port_dock,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(222)
@@ -6212,6 +6217,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -5;
 	req_access = list(203)
@@ -6447,7 +6453,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -32;
 	pixel_y = -25;
-	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
@@ -7680,7 +7685,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/starboard_dock,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(203)
@@ -7831,6 +7836,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -5;
 	req_access = list(222)
@@ -7883,7 +7889,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 29;
 	pixel_y = 9;
-	dir = 1
 	},
 /obj/structure/machinery/door/blast/shutters/open{
 	id = "SFLD"
@@ -8366,13 +8371,13 @@
 "Lw" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380;
 	pixel_y = 6
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	pixel_y = -6
 	},
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/catwalkB,
@@ -8832,7 +8837,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 25;
 	pixel_y = 30;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/catwalkB,
 /obj/structure/machinery/door/blast/shutters/open{
@@ -9177,6 +9182,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	req_access = list(222)
 	},
@@ -9697,6 +9703,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/docking/sol_frigate/catwalkA,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -5;
 	req_access = list(203)
@@ -9952,6 +9959,7 @@
 	id = "SFLD"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	req_access = list(203)
 	},
@@ -10490,6 +10498,7 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/landmark/entry_point/aft,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = 1
 	},
@@ -10753,7 +10762,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = 5;
 	pixel_y = 28;
 	req_access = list(203)

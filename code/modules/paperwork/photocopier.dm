@@ -4,6 +4,7 @@
 	icon_state = "photocopier"
 	anchored = 1
 	density = 1
+	surface_height = 8
 	idle_power_usage = 30
 	active_power_usage = 200
 	power_channel = AREA_USAGE_EQUIP
@@ -115,6 +116,7 @@
 	return data
 
 /obj/structure/machinery/photocopier/attack_hand(mob/user)
+	. = ..()
 	user.set_machine(src)
 	ui_interact(user)
 

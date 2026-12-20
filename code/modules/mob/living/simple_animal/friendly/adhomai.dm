@@ -1,6 +1,6 @@
 /mob/living/simple_animal/ice_tunneler
-	name = "ice tunneler"
-	desc = "An egg producing beast from Adhomai. It is known for burrowing in ice and snow."
+	name = "sfahn'nfran"
+	desc = "An egg producing beast from Adhomai. It is known for burrowing in ice and snow. Its name translates to \"Ice Tunneler\"."
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "tunneler_f"
 	icon_living = "tunneler_f"
@@ -20,6 +20,10 @@
 	health = 50
 	mob_size = 5
 	var/eggsleft = 0
+
+/mob/living/simple_animal/ice_tunneler/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 
 /mob/living/simple_animal/ice_tunneler/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/reagent_containers/food/snacks/grown)) //feedin' dem chickens
@@ -59,7 +63,7 @@
 	gender = MALE
 
 /mob/living/simple_animal/ice_tunneler/baby
-	name = "ice tunneler chick"
+	name = "sfahn'nfran chick"
 	icon_state = "tunneler_baby"
 	icon_living = "tunneler_baby"
 	icon_dead = "tunneler_baby_dead"
@@ -69,8 +73,8 @@
 	meat_amount = 1
 
 /mob/living/simple_animal/fatshouter
-	name = "fatshouter"
-	desc = "An adhomian animal known for its production of milk and wool."
+	name = "n'hanzafu"
+	desc = "An adhomian animal known for its production of milk and wool. Known as a \"Fatshouter\" in Ceti Basic."
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "fatshouter_f"
 	icon_living = "fatshouter_f"
@@ -100,6 +104,10 @@
 
 	gender = FEMALE
 
+/mob/living/simple_animal/fatshouter/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/fatshouter/male
 	icon_state = "fatshouter_m"
 	icon_living = "fatshouter_m"
@@ -108,8 +116,8 @@
 	can_be_milked = FALSE
 
 /mob/living/simple_animal/hostile/retaliate/rafama
-	name = "steed of Mata'ke"
-	desc = "An animal native to Adhomai, known for its agressive behavior and mighty tusks."
+	name = "\improper Mata'ke rafama"
+	desc = "Called a \"Steed of Mata'ke\" in Basic, it is an animal native to Adhomai known for its agressive behavior and mighty tusks."
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "rafama_f"
 	icon_living = "rafama_f"
@@ -140,6 +148,10 @@
 	faction = "Adhomai"
 	gender = FEMALE
 
+/mob/living/simple_animal/hostile/retaliate/rafama/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/hostile/retaliate/rafama/male
 	icon_state = "rafama_m"
 	icon_living = "rafama_m"
@@ -159,8 +171,8 @@
 	meat_amount = 2
 
 /mob/living/simple_animal/scavenger
-	name = "scavenger"
-	desc = "Segmented, keratinous creatures that feed on the Hma'trra Zivr carcasses found on the pole's surface."
+	name = "mukorshik"
+	desc = "A segmented, keratinous creature that feeds on the Hma'trra Zivr carcasses found on the pole's surface. Its name translates to \"Scavenger\"."
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "scavenger"
 	icon_living = "scavenger"
@@ -179,9 +191,13 @@
 
 	blood_type = "#281C2D"
 
+/mob/living/simple_animal/scavenger/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/ice_catcher
-	name = "ice catcher"
-	desc = "An animal often mistaken for a rock due its shell. Its main body is made up of large tentacles."
+	name = "sfahn'zamhir"
+	desc = "An animal often mistaken for a rock due its shell. Its main body is made up of large tentacles. Also known as an \"Ice Catcher\"."
 	icon = 'icons/mob/npc/adhomai_48.dmi'
 	icon_state = "catcher"
 	icon_living = "catcher"
@@ -202,6 +218,7 @@
 
 /mob/living/simple_animal/ice_catcher/Initialize()
 	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 	chosen_icon = pick("catcher", "catcher1", "catcher2")
 	icon_state = chosen_icon
 	icon_living = chosen_icon
@@ -228,8 +245,8 @@
 	icon_state = "[chosen_icon]"
 	icon_living = "[chosen_icon]"
 	anchored = FALSE
-	name = "ice catcher"
-	desc = "An animal often mistaken for a rock due its shell. Its main body is made up of large tentacles."
+	name = "sfahn'zamhir"
+	desc = "An animal often mistaken for a rock due its shell. Its main body is made up of large tentacles. Also known as an \"Ice Catcher\"."
 	visible_message(SPAN_NOTICE("\The [src] emerges from the ground!"))
 
 /mob/living/simple_animal/ice_catcher/attack_hand(mob/living/carbon/human/M as mob)
@@ -256,8 +273,8 @@
 		unburrow()
 
 /mob/living/simple_animal/climber
-	name = "climber"
-	desc = "A rideable beast of burden, large enough for one adult rider only but perfectly adapted for the rough terrain on Adhomai."
+	name = "zhsram "
+	desc = "A rideable beast of burden, large enough for one adult rider only but perfectly adapted for the rough terrain on Adhomai. Its name translates to \"Climber\"."
 	icon = 'icons/mob/npc/adhomai_48.dmi'
 	icon_state = "climber"
 	icon_living = "climber"
@@ -293,6 +310,10 @@
 		BOMB = ARMOR_BOMB_MINOR
 	)
 
+/mob/living/simple_animal/climber/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/climber/saddle
 	desc = "A rideable beast of burden, large enough for one adult rider only but perfectly adapted for the rough terrain on Adhomai. This one has a saddle mounted on it"
 	icon_state = "climber_s"
@@ -300,8 +321,8 @@
 	icon_dead = "climber_s_dead"
 
 /mob/living/simple_animal/snow_strider
-	name = "snow strider"
-	desc = "An animal hunted and farmed by the Tajara for its meat and fur."
+	name = "nav'twir"
+	desc = "Also known as a \"Snow Strider\", it is an animal hunted and farmed by the Tajara for its meat and fur."
 	icon = 'icons/mob/npc/adhomai_48.dmi'
 	icon_state = "snow_strider"
 	icon_living = "snow_strider"
@@ -326,9 +347,13 @@
 	faction = "Adhomai"
 	pixel_x = -8
 
+/mob/living/simple_animal/snow_strider/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/nosehorn
-	name = "nose-horn"
-	desc = "A domesticated beast of burden used for hitching and dragging. "
+	name = "khur'miurr raharr"
+	desc = "A domesticated beast of burden used for hitching and dragging. Its name translates roughly to \"Nose-Horn\"."
 	icon = 'icons/mob/npc/adhomai_96.dmi'
 	icon_state = "nosehorn"
 	icon_living = "nosehorn"
@@ -353,3 +378,7 @@
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/adhomai
 	butchering_products = list(/obj/item/stack/material/animalhide = 15, /obj/item/reagent_containers/food/snacks/spreads/lard = 20)
 	faction = "Adhomai"
+
+/mob/living/simple_animal/nosehorn/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)

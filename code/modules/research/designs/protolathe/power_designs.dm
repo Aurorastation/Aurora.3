@@ -1,6 +1,6 @@
 /datum/design/item/powercell
 	build_type = PROTOLATHE
-	category = "Misc" // For the mechfab
+	category = "Exosuit (Internal)" // For the mechfab
 	p_category = "Power Cell Designs"
 
 /datum/design/item/powercell/AssembleDesignDesc()

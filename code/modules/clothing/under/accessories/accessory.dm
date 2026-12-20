@@ -7,6 +7,7 @@
 	overlay_state = null
 	slot_flags = SLOT_TIE
 	w_class = WEIGHT_CLASS_SMALL
+	siemens_coefficient = 1
 	sprite_sheets = list(
 		BODYTYPE_VAURCA_BULWARK = 'icons/mob/species/bulwark/accessories.dmi'
 	)
@@ -177,6 +178,7 @@
 
 /obj/item/clothing/accessory/tie
 	name = "red tie"
+	maxhealth = 150
 	examine_group = ACCESSORY_EX_GROUP_CLOTHING
 	icon = 'icons/obj/item/clothing/accessory/ties.dmi'
 	icon_state = "redtie"
@@ -1307,6 +1309,7 @@ ABSTRACT_TYPE(/obj/item/clothing/accessory/tie/ribbon)
 	desc = "For industrious employees hard at work, the Quick-E-Burger Food Technician Apron is the perfect protection! Supplied and manufactured in bulk by Quick-E-Burger's parent company, Orion Express, the Food Technician Apron is constructed from highly-resistant rubber with ergonomic quick-fastening security straps to ensure it can be made to fit any employee, of any species, anywhere!"
 	icon_state = "quickeburger_apron"
 	item_state = "quickeburger_apron"
+	default_material = MATERIAL_RUBBER
 	allowed = list(
 		/obj/item/reagent_containers/food/drinks/shaker,
 		/obj/item/material/kitchen/utensil,

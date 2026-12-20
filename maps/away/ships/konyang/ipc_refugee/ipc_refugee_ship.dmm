@@ -229,6 +229,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -2247,12 +2248,14 @@
 	},
 /obj/structure/lattice/catwalk,
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_x = -24;
 	pixel_y = -8;
 	frequency = 1380;
 	id_tag = "ipc_refugee_shuttle_exterior_sensor"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -24;
 	frequency = 1380;
 	master_tag = "ipc_refugee_shuttle";
@@ -2655,6 +2658,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -2679,7 +2683,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 18;
 	frequency = 1380;
 	id_tag = "ipc_refugee_ship_aft_airlock";
@@ -2692,7 +2696,7 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
 	pixel_y = 8;
-	dir = 8;
+	dir = 4;
 	frequency = 1380;
 	master_tag = "ipc_refugee_ship_aft_airlock";
 	id_tag = "ipc_refugee_ship_aft_sensor"
@@ -4094,6 +4098,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -4182,6 +4187,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -4632,6 +4638,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -4751,14 +4758,12 @@
 	dir = 9
 	},
 /obj/structure/machinery/airlock_sensor/airlock_interior{
-	dir = 1;
 	pixel_x = -6;
 	pixel_y = -18;
 	frequency = 1380;
 	id_tag = "ipc_refugee_shuttle_interior_sensor"
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -6;
 	pixel_y = -25;
 	command = "cycle_interior";
@@ -4866,7 +4871,6 @@
 /area/ship/ipc_refugee/exterior)
 "Ks" = (
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_y = 14;
 	pixel_x = 32;
 	master_tag = "ipc_refugee_ship_aft_airlock";
@@ -4936,6 +4940,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -5011,6 +5016,7 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -4;
 	frequency = 1380;
 	command = "cycle_interior";
@@ -5649,6 +5655,7 @@
 	},
 /obj/random/junk,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -6121,6 +6128,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/docking{
@@ -6804,7 +6812,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port_multi{
-	dir = 8;
+	dir = 4;
 	pixel_x = 19;
 	cycle_to_external_air = 1;
 	frequency = 1380;
@@ -6823,7 +6831,7 @@
 /obj/structure/lattice/catwalk/indoor,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -11;
 	id_tag = "ipc_refugee_shuttle_sensor";
 	frequency = 1380
