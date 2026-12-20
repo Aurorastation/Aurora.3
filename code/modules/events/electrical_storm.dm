@@ -66,15 +66,19 @@
 		possible_effects += "heart"
 
 	var/list/affected_arms = list()
-	for(var/list/arm_check in list(list(victim.l_hand, BP_L_ARM, BP_L_HAND), list(victim.r_hand, BP_R_ARM, BP_R_HAND)))
-		var/obj/item/held_item = arm_check[1]
-		if(!held_item)
+	for(var/hand_slot in victim.held_item_slots)
+		var/datum/inventory_slot/inv_slot = victim.held_item_slots[hand_slot]
+		var/obj/item/held_item = inv_slot?.holding
+		if(!held_item || istype(held_item, /obj/item/offhand))
 			continue
-		for(var/i = 2, i <= length(arm_check), i++)
-			var/obj/item/organ/external/arm = victim.get_organ(arm_check[i])
-			if(arm && BP_IS_ROBOTIC(arm))
-				affected_arms += list(list(held_item, arm))
-				break
+		var/obj/item/organ/external/hand = victim.get_organ(hand_slot)
+		if(!hand)
+			continue
+		var/obj/item/organ/external/parent_arm = victim.get_organ(hand.parent_organ)
+		if(parent_arm && BP_IS_ROBOTIC(parent_arm))
+			affected_arms += list(list(held_item, parent_arm))
+		else if(BP_IS_ROBOTIC(hand))
+			affected_arms += list(list(held_item, hand))
 	if(length(affected_arms))
 		possible_effects += "arm"
 
