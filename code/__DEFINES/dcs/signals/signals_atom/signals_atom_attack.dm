@@ -5,7 +5,7 @@
 ///from base of atom/attackby(): (/obj/item, /mob/living, params)
 #define COMSIG_ATOM_ATTACKBY "atom_attackby"
 
-/// From base of atom/attack_hand(): (mob/user)
+/// From the base of atom/attack_hand(): (mob/user)
 #define COMSIG_ATOM_ATTACK_HAND "atom_attack_hand"
 
 /// From [/item/attack()], sent by an atom which was just attacked by an item: (/obj/item/weapon, /mob/user, proximity_flag, click_parameters)

@@ -34,7 +34,7 @@
 
 	return ..()
 
-/turf/proc/CanZPass(atom/A, direction)
+/turf/proc/CanZPass(atom/A, direction, climbing = FALSE)
 	if(z == A.z) //moving FROM this turf
 		return direction == UP //can't go below
 	else
@@ -46,8 +46,9 @@
 /turf/proc/GetZPassBlocker()
 	return src
 
-/turf/simulated/open/CanZPass(atom/A, direction)
-	if(locate(/obj/structure/lattice/catwalk, src))
+/turf/simulated/open/CanZPass(atom/A, direction, climbing = FALSE)
+	// Climbers can pull themselves over a catwalk's edge; falling and flight still treat it as a floor.
+	if(!climbing && locate(/obj/structure/lattice/catwalk, src))
 		if(z == A.z)
 			if(direction == DOWN)
 				return FALSE
@@ -61,8 +62,8 @@
 		return catwalk
 	return src
 
-/turf/space/CanZPass(atom/A, direction)
-	if(locate(/obj/structure/lattice/catwalk, src))
+/turf/space/CanZPass(atom/A, direction, climbing = FALSE)
+	if(!climbing && locate(/obj/structure/lattice/catwalk, src))
 		if(z == A.z)
 			if(direction == DOWN)
 				return 0
@@ -257,9 +258,11 @@
 	update_mimic(!mapload)
 
 /turf/simulated/open/attackby(obj/item/attacking_item, mob/user)
-	var/singleton/flooring/glass/pane = GET_SINGLETON(/singleton/flooring/glass)
-	if(pane.accepts_build_material(attacking_item))
-		return pane.try_build(src, attacking_item, user)
+	var/obj/item/stack/material/glass/sheets = attacking_item
+	if(istype(sheets))
+		var/singleton/flooring/pane = sheets.get_build_flooring()
+		if(pane?.covers_open_space)
+			return pane.try_build(src, sheets, user)
 
 	if (istype(attacking_item, /obj/item/stack/rods))
 		var/obj/structure/lattice/L = locate(/obj/structure/lattice, src)
@@ -294,6 +297,7 @@
 	return
 
 /turf/simulated/open/attack_hand(var/mob/user)
+	. = ..()
 	if(ishuman(user) && user.a_intent == I_GRAB)
 		var/mob/living/carbon/human/H = user
 		var/turf/T = get_turf(H)

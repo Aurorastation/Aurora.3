@@ -179,22 +179,10 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 
 /turf/simulated/mineral/CollidedWith(atom/bumped_atom)
 	. = ..()
-	if(istype(bumped_atom, /mob/living/carbon/human))
-		var/mob/living/carbon/human/H = bumped_atom
-		if((istype(H.l_hand,/obj/item/pickaxe)) && (!H.hand))
-			var/obj/item/pickaxe/P = H.l_hand
-			if(P.autodrill)
-				INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, attackby), H.l_hand, H)
-
-		else if((istype(H.r_hand, /obj/item/pickaxe)) && H.hand)
-			var/obj/item/pickaxe/P = H.r_hand
-			if(P.autodrill)
-				INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, attackby), H.r_hand, H)
-
-	else if(istype(bumped_atom, /mob/living/silicon/robot))
-		var/mob/living/silicon/robot/R = bumped_atom
-		if(istype(R.module_active,/obj/item/pickaxe))
-			INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, attackby), R.module_active, R)
+	var/obj/item/pickaxe/pick = astype(bumped_atom, /mob)?.get_active_hand()
+	pick = astype(pick)
+	if(pick?.autodrill)
+		INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, attackby), pick, bumped_atom)
 
 //For use in non-station z-levels as decoration.
 /turf/unsimulated/mineral/asteroid
@@ -677,18 +665,13 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 	)
 
 /turf/simulated/mineral/attack_hand(var/mob/user)
+	. = ..()
 	add_fingerprint(user)
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 
 	if(ishuman(user) && user.a_intent == I_GRAB)
 		var/mob/living/carbon/human/H = user
-		var/turf/T = get_turf(H)
-		var/turf/destination = GET_TURF_ABOVE(T)
-		if(destination)
-			var/turf/start = get_turf(H)
-			if(start.CanZPass(H, UP))
-				if(destination.CanZPass(H, UP))
-					H.climb(UP, src, 20)
+		H.climb(UP, src, 20)
 
 /** Preset mineral walls.
  * These are used to spawn specific types of mineral walls in the map.
@@ -825,6 +808,7 @@ GLOBAL_LIST_INIT(asteroid_floor_smooth, list(
 
 	if(smoothing_flags)
 		canSmoothWith = GLOB.asteroid_floor_smooth
+		QUEUE_SMOOTH(src)
 		var/matrix/M = new
 		M.Translate(-4, -4)
 		transform = M

@@ -1,4 +1,0 @@
-author: TheGreyWolf
-delete-after: True
-changes:
-  - bugfix: "Fixed some bugs that might be related to the lack of arrival announcements."

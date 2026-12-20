@@ -155,6 +155,11 @@
 			to_chat(user, SPAN_NOTICE("You cannot do that in your current state."))
 		return USE_FAIL_INCAPACITATED
 
+	if(!(use_flags & USE_ALLOW_NON_ADV_TOOL_USR) && !allow_restricted_hand_interaction && (!user.can_fine_manipulate() || (isitem(src) && !user.can_use_held_item(src))))
+		if(show_messages)
+			to_chat(user, SPAN_WARNING("You need a hand capable of fine manipulation to do that."))
+		return USE_FAIL_NON_ADV_TOOL_USR
+
 	if(!(use_flags & USE_ALLOW_NON_ADV_TOOL_USR) && !user.IsAdvancedToolUser())
 		if (show_messages)
 			to_chat(user, SPAN_NOTICE("You don't know how to operate [src]."))
@@ -593,3 +598,14 @@
 /atom/proc/clear_bulletholes()
 	for(var/obj/effect/overlay/bmark/bullet_mark in src)
 		qdel(bullet_mark)
+
+/**
+	Handle this atom being hit by a grab.
+
+	Called by resolve_attackby()
+
+	- `G`: The grab hitting this atom
+	- Return: `TRUE` to skip attackby() and afterattack() or `FALSE`
+*/
+/atom/proc/grab_attack(obj/item/grab/G, mob/user)
+	return FALSE

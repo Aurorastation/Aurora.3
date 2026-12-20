@@ -165,6 +165,7 @@ describe('StripMenu', () => {
     store.set(gameDataAtom, {
       speaker: true,
       mic_status: false,
+      powered: true,
       freq: 1459,
       rawfreq: 1459,
       default_freq: 1459,

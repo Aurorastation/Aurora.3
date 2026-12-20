@@ -242,6 +242,7 @@
 	qdel(src)
 
 /obj/structure/sign/flag/attack_hand(mob/user)
+	. = ..()
 	switch(user.a_intent)
 		if(I_HELP)
 			examinate(user, src)
@@ -3129,19 +3130,35 @@
 	stand_icon = "wood_stand"
 
 /obj/item/flag/raskara
-	name = "\improper Raskara Banner"
-	desc = "A banner with the symbol of Raskara, the Moon."
-	flag_path = "raskara"
+	name = "torn Raskara Banner"
+	desc = "A torn banner with the symbol of Raskara, the Moon."
+	flag_path = "raskara_torn"
 	flag_structure = /obj/structure/sign/flag/raskara
 	stand_icon = "wood_stand"
 
 /obj/structure/sign/flag/raskara
-	name = "\improper Raskara Banner"
-	desc = "A banner with the symbol of Raskara, the Moon."
-	icon_state = "raskara"
-	flag_path = "raskara"
+	name = "torn Raskara Banner"
+	desc = "A torn banner with the symbol of Raskara, the Moon."
+	icon_state = "raskara_torn"
+	flag_path = "raskara_torn"
 	flag_item = /obj/item/flag/raskara
 	stand_icon = "wood_stand"
+
+/obj/item/flag/raskara_fixed
+	name = "\improper Raskara banner"
+	desc = "A somewhat shoddy banner with the symbol of Raskara, the Moon."
+	flag_path = "raskara"
+	flag_structure = /obj/structure/sign/flag/raskara_fixed
+	stand_icon = "wood_stand"
+
+/obj/structure/sign/flag/raskara_fixed
+	name = "\improper Raskara Banner"
+	desc = "A somewhat shoddy banner with the symbol of Raskara, the Moon."
+	icon_state = "raskara"
+	flag_path = "raskara"
+	flag_item = /obj/item/flag/raskara_fixed
+	stand_icon = "wood_stand"
+
 
 // Federal Technocracy of Galatea
 

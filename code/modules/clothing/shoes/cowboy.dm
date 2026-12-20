@@ -5,6 +5,7 @@
 	icon_state = "cowboy_brown"
 	item_state = "cowboy_brown"
 	contained_sprite = TRUE
+	default_material = MATERIAL_LEATHER
 	permeability_coefficient = 0.05 //these are quite tall
 	drop_sound = 'sound/items/drop/leather.ogg'
 	pickup_sound = 'sound/items/pickup/leather.ogg'
@@ -21,6 +22,7 @@
 	desc = "A pair of cowboy boots made from python skin."
 	icon_state = "cowboy_snakeskin"
 	item_state = "cowboy_snakeskin"
+	default_material = MATERIAL_HIDE_LIZARD
 
 /obj/item/clothing/shoes/cowboy/white
 	name = "white cowboy boots"
@@ -45,6 +47,7 @@
 	desc = "These awesome watchtower heels exude composure and confidence, but are too ridiculously high for their own good."
 	icon_state = "lizardboots_green"
 	item_state = "lizardboots_green"
+	default_material = MATERIAL_HIDE_LIZARD
 
 /obj/item/clothing/shoes/cowboy/lizard/masterwork
 	name = "blue snakeskin boots"

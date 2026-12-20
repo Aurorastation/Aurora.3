@@ -20,6 +20,14 @@
 			"postDebugTask": "dreamchecker",
 			"dmb": "${workspaceFolder}/${command:CurrentDMB}",
 			"dreamDaemon": true
+		},
+		{ // Builds and starts DreamDaemon with Auxtools.
+			"type": "auxtools",
+			"request": "launch",
+			"name": "Launch DreamDaemon (Auxtools)",
+			"preLaunchTask": "Build All",
+			"postDebugTask": "dreamchecker",
+			"dmb": "${workspaceFolder}/aurorastation.dmb"
 		}
 	]
 }

@@ -126,7 +126,7 @@
 	return ..()
 
 /obj/item/ammo_pile/attack_hand(mob/user)
-	if(user.get_inactive_hand() == src)
+	if(user.is_holding_offhand(src))
 		var/obj/item/ammo_casing/C = get_next_ammo()
 		user.put_in_hands(C)
 		remove_ammo()
@@ -223,7 +223,7 @@
 	CutOverlays()
 	qdel(src)
 
-/obj/item/ammo_pile/throw_at()
+/obj/item/ammo_pile/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	..()
 	scatter()
 

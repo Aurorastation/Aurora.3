@@ -60,7 +60,7 @@ ABSTRACT_TYPE(/datum/element/searchable)
 	searched_by_host -= source
 	return ..()
 
-/datum/element/searchable/proc/on_mechanics_hints(atom/source, mob/user, list/hints, distance, is_adjacent)
+/datum/element/searchable/proc/on_mechanics_hints(atom/source, mob/user, distance, is_adjacent, list/hints)
 	SIGNAL_HANDLER
 	hints += "Click on \the [source] with an empty hand to search through it."
 	if(!ishuman(user))
@@ -143,7 +143,7 @@ ABSTRACT_TYPE(/datum/element/searchable)
 
 /// Inflicts a weighted hand injury consequence to the searcher's active hand, accounting for armor and prosthetics.
 /datum/element/searchable/proc/inflict_search_injury(mob/living/carbon/human/user, atom/source)
-	var/hand_zone = user.hand ? BP_L_HAND : BP_R_HAND
+	var/hand_zone = user.get_active_held_item_slot() || BP_R_HAND
 	var/obj/item/organ/external/hand_organ = user.get_organ(hand_zone)
 	var/outcome = pickweight(injury_outcomes)
 
