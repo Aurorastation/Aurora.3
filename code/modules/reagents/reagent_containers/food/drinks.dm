@@ -303,7 +303,7 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 
 /obj/item/reagent_containers/food/drinks/nirmel_tincture
 	name = "Nirmel's Energy Tincture"
-	desc = "A potent drink and additive brewed and distilled by the Nirmel Alchemical Company. Sold in metal-reinforced flasks, it is rarely drunk neat due to its strength. As one of the few domestic options for caffeine, the tincture is universal across the Kingdom, even across social classes."
+	desc = "A potent drink and additive brewed and distilled by the Nirmel Alchemical Company. Sold in metal-reinforced flasks, it is rarely drunk neat due to its strength. As one of the few domestic options for caffeine, the tincture is universal across The New Kingdom, even across social classes. The flask bears a label in Siik'maas."
 	desc_extended = "The tincture is made from the sour, naturally caffeinated fruit of the San'rhimy Shaan, a tree native to the coastal forests of Adhomai. The same fruit is used to brew ArcLight Energy. Its concentrated stimulant content can be dangerous when consumed in excess."
 	icon = 'icons/obj/item/reagent_containers/food/drinks/soda.dmi'
 	icon_state = "nirmel_flask"
@@ -314,6 +314,11 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 	filling_states = "20;40;60;80;100"
 	center_of_mass = list("x"=16, "y"=8)
 	reagents_to_add = list(/singleton/reagent/drink/nirmel_tincture = 5)
+
+/obj/item/reagent_containers/food/drinks/nirmel_tincture/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
+	. = ..()
+	if(GLOB.all_languages[LANGUAGE_SIIK_MAAS] in user.languages)
+		. += SPAN_NOTICE("The label says: \"Concentrated tincture. Dilute the contents before drinking.\"")
 
 /obj/item/reagent_containers/food/drinks/nirmel_tincture/attack_self(mob/user)
 	if(is_open_container())
