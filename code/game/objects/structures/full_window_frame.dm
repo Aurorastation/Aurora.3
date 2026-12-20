@@ -6,7 +6,8 @@
 	maxhealth = OBJECT_HEALTH_MEDIUM
 	color = COLOR_GRAY20
 	build_amt = 4
-	pass_flags_self = PASSRAILING | LETPASSTHROW
+	pass_flags_self = PASSTABLE | PASSRAILING | LETPASSTHROW
+	atom_flags = ATOM_FLAG_ADJACENT_EXCEPTION
 	layer = WINDOW_FRAME_LAYER
 	anchored = TRUE
 	density = TRUE

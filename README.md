@@ -28,7 +28,11 @@ Click [here](https://github.com/Aurorastation/Aurora.3/archive/master.zip) to ge
 If you wish to develop for or using this codebase, please read the "Development" section.
 
 ### DEVELOPMENT
-Note: If you wish to develop for our codebase, please take a look at the guides under .github/guides and the github wiki, as they outlines the guidelines for contributing to our codebase, which outline both the process for, and the guidelines you must follow to, have your PRs merged.
+
+Before contributing, read the [contribution policies](.github/CONTRIBUTING.md).
+For code changes, the [Coding and Style Standards](.github/guides/STYLE.md) are
+required reading. See the [build instructions](tools/build/README.md) for
+compilation and the [TGUI documentation](tgui/README.md) for frontend work.
 
 To develop for or using this codebase, the following tools are part of our toolchain:
 

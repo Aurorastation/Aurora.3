@@ -25,6 +25,7 @@
 #define MATERIAL_CULT_REINFORCED            /singleton/material/cult/reinf
 #define MATERIAL_TITANIUM                   /singleton/material/plasteel/titanium
 #define MATERIAL_SAND                       /singleton/material/sand
+#define MATERIAL_SNOW                       /singleton/material/snow
 #define MATERIAL_DIONA                      /singleton/material/diona
 #define MATERIAL_VAURCA                     /singleton/material/vaurca
 #define MATERIAL_TRITIUM                    /singleton/material/tritium
@@ -34,6 +35,7 @@
 #define MATERIAL_SHUTTLE_SKRELL             /singleton/material/shuttle/skrell
 #define MATERIAL_RUST                       /singleton/material/rust
 #define MATERIAL_CARDBOARD                  /singleton/material/cardboard
+#define MATERIAL_PAPER                      /singleton/material/paper
 #define MATERIAL_GRAPHITE                   /singleton/material/graphite
 #define MATERIAL_DEUTERIUM					/singleton/material/deuterium
 #define MATERIAL_SUPERMATTER				/singleton/material/phoron/supermatter
@@ -80,6 +82,7 @@
 #define MATERIAL_CARPET_ORANGE           /singleton/material/carpet/orange
 #define MATERIAL_CARPET_PURPLE           /singleton/material/carpet/purple
 #define MATERIAL_CARPET_RED              /singleton/material/carpet/red
+#define MATERIAL_RUBBER                  /singleton/material/rubber
 
 #define MATERIAL_ALTERATION_NONE 0
 #define MATERIAL_ALTERATION_NAME 1

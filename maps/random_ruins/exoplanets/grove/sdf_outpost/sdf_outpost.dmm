@@ -450,9 +450,11 @@
 /area/grove_sdf_outpost)
 "yR" = (
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 27
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 38
 	},
 /obj/effect/map_effect/marker/airlock/external,
@@ -470,6 +472,7 @@
 	dir = 6
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 33;
 	pixel_y = -6
 	},
@@ -868,6 +871,7 @@
 /area/grove_sdf_outpost)
 "UW" = (
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -33;
 	pixel_y = -6
 	},

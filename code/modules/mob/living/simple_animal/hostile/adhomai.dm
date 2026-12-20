@@ -1,6 +1,6 @@
 /mob/living/simple_animal/hostile/wind_devil
 	name = "sham'tyr"
-	desc = "A flying adhomian creature, known for their loud wails that can be heard far below the clouds they soar above."
+	desc = "A flying adhomian creature, known for their loud wails that can be heard far below the clouds they soar above. Known as a \"Wind Devil\" in Basic."
 	icon_state = "devil"
 	icon_living = "devil"
 	icon_dead = "devil_dead"
@@ -34,7 +34,7 @@
 
 /mob/living/simple_animal/hostile/harron
 	name = "ha'rron"
-	desc = "A carnivorous adhomian animal. Some domesticated breeds make excellent hunting companions."
+	desc = "A carnivorous adhomian animal, known as a \"Tundra Hound\" in Basic. Some domesticated breeds make excellent hunting companions."
 
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "harron"
@@ -68,8 +68,8 @@
 	meat_amount = 5
 
 /mob/living/simple_animal/hostile/wriggler
-	name = "wriggler"
-	desc = "A large arctic predator.Its body is a white flesh sphere from which several tentacles emerge."
+	name = "yaf'in"
+	desc = "Also known as a \"Wriggler\", it is a large arctic predator.Its body is a white flesh sphere from which several tentacles emerge."
 	icon = 'icons/mob/npc/adhomai.dmi'
 	icon_state = "wriggler"
 	icon_living = "wriggler"
@@ -149,6 +149,7 @@
 	blood_overlay_icon = null
 
 /mob/living/simple_animal/hostile/plasmageist/attack_hand(mob/living/carbon/human/M as mob)
+	. = ..()
 	M.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	visible_message(SPAN_WARNING("\The [M] tries to touch \the [src]!"))
 	tesla_zap(M, 5, 5000)

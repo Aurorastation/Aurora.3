@@ -35,7 +35,7 @@
 
 
 /turf/simulated/wall/attack_hand(var/mob/user)
-
+	. = ..()
 	radiate()
 	add_fingerprint(user)
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
@@ -49,14 +49,9 @@
 
 	if(ishuman(user) && user.a_intent == I_GRAB)
 		var/mob/living/carbon/human/H = user
-		var/turf/current_turf = get_turf(H)
-		var/turf/destination = GET_TURF_ABOVE(current_turf)
-
-		if(destination)
-			var/turf/start = get_turf(H)
-			if(start.CanZPass(H, UP) && destination.CanZPass(H, UP))
-				H.climb(UP, src)
-				return
+		if(H.can_climb_to(UP, src))
+			H.climb(UP, src)
+			return
 
 	if(user.a_intent != I_HELP || rotting)
 		try_touch(user, rotting)

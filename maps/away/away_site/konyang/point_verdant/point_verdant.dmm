@@ -1492,7 +1492,7 @@
 	dir = 4;
 	id_tag = "konyang_cell4"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "aRG" = (
@@ -2389,7 +2389,7 @@
 /area/point_verdant/interior/restaurant)
 "bpT" = (
 /obj/structure/machinery/door/window/southright,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/minimart)
 "bpY" = (
@@ -2489,7 +2489,7 @@
 	pixel_x = 20;
 	specialfunctions = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/point_verdant/interior/police)
 "brp" = (
@@ -5053,7 +5053,7 @@
 	dir = 4;
 	pixel_x = 20
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk/blocks,
 /area/point_verdant/outdoors)
 "cRz" = (
@@ -5464,7 +5464,7 @@
 /obj/item/gun/energy/taser,
 /obj/item/gun/energy/taser,
 /obj/item/gun/energy/taser,
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "cZG" = (
@@ -5607,7 +5607,7 @@
 	pixel_y = 7;
 	specialfunctions = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "dcU" = (
@@ -5788,7 +5788,7 @@
 	name = "Garage Doors";
 	pixel_y = -16
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/asphalt,
 /area/point_verdant/interior/police)
 "dhS" = (
@@ -5989,7 +5989,7 @@
 	pixel_x = -19;
 	pixel_y = 5
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/sidewalk,
 /area/point_verdant/outdoors)
 "dmS" = (
@@ -6266,7 +6266,7 @@
 	dir = 4;
 	pixel_x = 22
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood,
 /area/point_verdant/interior/tailor)
 "dtj" = (
@@ -6815,7 +6815,7 @@
 	dir = 4;
 	id_tag = "konyang_cell1"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "dLW" = (
@@ -7969,7 +7969,7 @@
 	pixel_y = 7;
 	specialfunctions = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "erP" = (
@@ -8568,7 +8568,7 @@
 /obj/item/flashlight/lamp/box{
 	pixel_y = 5
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood,
 /area/point_verdant/interior/arcade)
 "eIF" = (
@@ -10366,7 +10366,7 @@
 	dir = 1
 	},
 /obj/random/dirt_75,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk/flat,
 /area/point_verdant/outdoors)
 "fEv" = (
@@ -11594,7 +11594,7 @@
 /area/point_verdant/outdoors)
 "gxI" = (
 /obj/structure/machinery/door/window/southright,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/lino/diamond,
 /area/point_verdant/interior/tailor)
 "gxN" = (
@@ -11974,7 +11974,7 @@
 	pixel_x = 20;
 	specialfunctions = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "gJh" = (
@@ -13220,7 +13220,7 @@
 	pixel_y = 26;
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/lino/diamond,
 /area/point_verdant/interior/streetvendor)
 "hAq" = (
@@ -13533,7 +13533,7 @@
 	pixel_x = 20;
 	pixel_y = 5
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/sidewalk/blocks,
 /area/point_verdant/interior/police)
 "hIV" = (
@@ -15440,7 +15440,7 @@
 	dir = 4;
 	id_tag = "konyang_cell5"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "iNk" = (
@@ -18479,7 +18479,7 @@
 	pixel_x = -17
 	},
 /obj/item/paper_scanner,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood,
 /area/point_verdant/interior/arcade)
 "kxw" = (
@@ -19313,7 +19313,7 @@
 "kUq" = (
 /obj/structure/table/wood,
 /obj/structure/machinery/door/window/southleft,
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "kUr" = (
@@ -20020,7 +20020,7 @@
 	pixel_y = 32;
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk,
 /area/point_verdant/outdoors)
 "lrt" = (
@@ -20031,7 +20031,7 @@
 	id = "konyang_police";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "lrK" = (
@@ -21496,7 +21496,7 @@
 	dir = 4;
 	pixel_x = 21
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk/flat,
 /area/point_verdant/interior/restaurant)
 "mbE" = (
@@ -21563,7 +21563,7 @@
 	pixel_y = 28;
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk,
 /area/point_verdant/outdoors)
 "mha" = (
@@ -22261,7 +22261,7 @@
 /obj/item/taperoll/police,
 /obj/item/taperoll/police,
 /obj/item/taperoll/police,
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/dark,
 /area/point_verdant/interior/police)
 "mCA" = (
@@ -22805,7 +22805,7 @@
 	pixel_y = 26;
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood,
 /area/point_verdant/interior/streetvendor)
 "mSJ" = (
@@ -23555,7 +23555,7 @@
 	pixel_y = 24;
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/minimart)
 "nol" = (
@@ -23841,7 +23841,7 @@
 	pixel_y = 28;
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk/blocks,
 /area/point_verdant/outdoors)
 "nwA" = (
@@ -24029,7 +24029,7 @@
 	pixel_y = 24;
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk/flat,
 /area/point_verdant/outdoors)
 "nCr" = (
@@ -24194,7 +24194,7 @@
 	dir = 4;
 	pixel_x = 21
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk,
 /area/point_verdant/outdoors)
 "nHt" = (
@@ -25952,7 +25952,7 @@
 	dir = 4;
 	id_tag = "konyang_cell2"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "oKN" = (
@@ -26590,7 +26590,7 @@
 	pixel_x = 20;
 	specialfunctions = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "pgC" = (
@@ -26676,7 +26676,7 @@
 	dir = 1;
 	pixel_x = 18
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk,
 /area/point_verdant/outdoors)
 "pjZ" = (
@@ -27883,7 +27883,7 @@
 	pixel_x = 20;
 	pixel_y = 5
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/asphalt,
 /area/point_verdant/interior/police)
 "pZK" = (
@@ -28023,7 +28023,7 @@
 	name = "Front Desk Lockdown";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "qdl" = (
@@ -28547,7 +28547,7 @@
 	name = "Clinic Shutters";
 	pixel_y = 32
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/robotics)
 "qwK" = (
@@ -29283,7 +29283,7 @@
 /area/point_verdant/interior/tunnels)
 "qSq" = (
 /obj/structure/machinery/door/window/eastright,
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/wood,
 /area/point_verdant/interior/arcade)
 "qSs" = (
@@ -29706,7 +29706,7 @@
 	dir = 1;
 	pixel_x = -25
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/tiled/white,
 /area/point_verdant/interior/restaurant)
 "rdC" = (
@@ -29942,7 +29942,7 @@
 /obj/item/clothing/suit/storage/vest/konyang,
 /obj/item/clothing/suit/storage/vest/konyang,
 /obj/item/clothing/suit/storage/vest/konyang,
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "rlA" = (
@@ -30182,7 +30182,7 @@
 	pixel_y = 24;
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk,
 /area/point_verdant/outdoors)
 "rsa" = (
@@ -30894,7 +30894,7 @@
 	pixel_x = 20;
 	pixel_y = 5
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled/full,
 /area/point_verdant/interior/police)
 "rRl" = (
@@ -37198,7 +37198,7 @@
 	pixel_x = 24;
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_vendors,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_vendors,
 /turf/simulated/floor/sidewalk,
 /area/point_verdant/interior/shallow)
 "vCT" = (
@@ -38426,7 +38426,7 @@
 /area/point_verdant/outdoors)
 "wpc" = (
 /obj/structure/machinery/door/airlock/multi_tile/glass,
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "wpd" = (
@@ -40090,7 +40090,7 @@
 	dir = 4;
 	id_tag = "konyang_cell3"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/tiled,
 /area/point_verdant/interior/police)
 "xku" = (
