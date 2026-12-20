@@ -9,19 +9,18 @@ var/global/list/default_internal_channels = list(
 	num2text(COMM_FREQ)= list(/datum/access/horizon/heads::id),
 	num2text(ENG_FREQ) = list(/datum/access/horizon/engine_equip::id, /datum/access/horizon/atmospherics::id),
 	num2text(MED_FREQ) = list(/datum/access/horizon/medical_equip::id),
-	num2text(MED_I_FREQ)=list(/datum/access/horizon/medical_equip::id),
 	num2text(SEC_FREQ) = list(/datum/access/horizon/security::id),
-	num2text(SEC_I_FREQ)=list(/datum/access/horizon/security::id),
+	num2text(INT_FREQ) = list(/datum/access/horizon/security::id),
 	num2text(PEN_FREQ) = list(/datum/access/horizon/armory::id),
-	num2text(SCI_FREQ) = list(/datum/access/horizon/tox::id,/datum/access/horizon/robotics::id,/datum/access/horizon/xenobiology::id,/datum/access/horizon/xenobotany::id),
-	num2text(SUP_FREQ) = list(/datum/access/horizon/cargo::id),
+	num2text(SCI_FREQ) = list(/datum/access/horizon/tox::id,/datum/access/horizon/xenobiology::id,/datum/access/horizon/xenobotany::id),
+	num2text(SUP_FREQ) = list(/datum/access/horizon/cargo::id, /datum/access/horizon/robotics::id, /datum/access/horizon/mining::id),
+	num2text(HAIL_FREQ) = list(/datum/access/horizon/cargo::id, /datum/access/horizon/robotics::id, /datum/access/horizon/mining::id),
 	num2text(SRV_FREQ) = list(/datum/access/horizon/janitor::id, /datum/access/horizon/hydroponics::id)
 )
 
 var/global/list/default_medbay_channels = list(
 	num2text(PUB_FREQ) = list(),
-	num2text(MED_FREQ) = list(/datum/access/horizon/medical_equip::id),
-	num2text(MED_I_FREQ) = list(/datum/access/horizon/medical_equip::id)
+	num2text(MED_FREQ) = list(/datum/access/horizon/medical_equip::id)
 )
 
 var/global/list/default_expedition_channels = list(
@@ -1055,7 +1054,7 @@ var/global/list/default_interrogation_channels = list(
 // Medical Phone
 /obj/item/radio/phone/medbay/Initialize()
 	. = ..()
-	set_frequency(MED_I_FREQ)
+	set_frequency(MED_FREQ)
 	internal_channels = default_medbay_channels.Copy()
 
 // All-channel Radio

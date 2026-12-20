@@ -44,7 +44,7 @@
 #################################
 
 # Your name.
-author: Fenodyree
+author: Matt Atlas
 
 # Optional: Remove this file after generating master changelog.  Useful for PR changelogs that won't get used again.
 delete-after: True
@@ -55,6 +55,4 @@ delete-after: True
 # Also, this gets changed to [] after reading.  Just remove the brackets when you add new shit.
 # Please surround your changes in  double quotes ("). It works without them, but if you use certain characters it screws up compiling. The quotes will not show up in the changelog.
 changes:
-  - bugfix: "Fixes plate carriers getting their electrical resistance from the carrier, not it's plates."
-  - bugfix: "Fixes arm and leg guards not insulating against electric shocks."
-  - bugfix: "Fixes harmbatons stunning in one hit. Now any clothes are enough to prevent harmbatons instantly stunning you."
+  - rscadd: "Added a typewriter click sound when a human mob speaks."

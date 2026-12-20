@@ -208,7 +208,7 @@
 	if(hungry == 2 && !client) // if a slime is starving, it starts losing its friends
 		if(length(friends) && prob(1))
 			var/mob/nofriend = pick(friends)
-			if(nofriend && friends[nofriend])
+			if(nofriend && friends[nofriend] && GET_SKILL_LEVEL(nofriend, XENOBIOLOGY_SKILL_COMPONENT) < SKILL_LEVEL_PROFESSIONAL)
 				friends[nofriend] = max(0, friends[nofriend] - 1)
 
 	if(!target)
@@ -393,8 +393,10 @@
 	//Speech understanding starts here
 	var/to_say
 	if(length(speech_buffer))
-		var/who = speech_buffer[1] // Who said it?
+		var/mob/who = speech_buffer[1] // Who said it?
 		var/phrase = speech_buffer[2] // What did they say?
+		var/xenobio_skill = GET_SKILL_LEVEL(who, XENOBIOLOGY_SKILL_COMPONENT)
+		var/xenobio_discount = (xenobio_skill >= SKILL_LEVEL_FAMILIAR) ? 1 : 0
 		if(findtext(phrase, num2text(number)) || findtext(phrase, "slime")) // Talking to us
 			if(findtext(phrase, "hello") || findtext(phrase, "hi"))
 				to_say = pick("Hello...", "Hi...")
@@ -408,26 +410,26 @@
 					else
 						to_say = "No... I follow [leader]..."
 				else
-					if(friends[who] > 2)
+					if(friends[who] > (2 - xenobio_discount))
 						leader = who
 						to_say = "I follow..."
 					else // Not friendly enough
 						to_say = pick("No...", "I won't follow...")
 			else if(findtext(phrase, "stop"))
 				if(victim) // We are asked to stop feeding
-					if(friends[who] > 4)
+					if(friends[who] > (4 - xenobio_discount))
 						victim = null
 						target = null
-						if(friends[who] < 7)
-							decrease_friendship(friends[who])
+						if(friends[who] < 7 && xenobio_skill < SKILL_LEVEL_TRAINED)
+							decrease_friendship(who)
 							to_say = "Grrr..." // I'm angry but I do it
 						else
 							to_say = "Fine..."
 				else if(target) // We are asked to stop chasing
-					if(friends[who] > 3)
+					if(friends[who] > (3 - xenobio_discount))
 						target = null
-						if(friends[who] < 6)
-							decrease_friendship(friends[who])
+						if(friends[who] < 6 && xenobio_skill < SKILL_LEVEL_TRAINED)
+							decrease_friendship(who)
 							to_say = "Grrr..." // I'm angry but I do it
 						else
 							to_say = "Fine..."
@@ -452,7 +454,7 @@
 					else
 						to_say = "No... I'll keep following..."
 				else
-					if(friends[who] > 2)
+					if(friends[who] > (2 - xenobio_discount))
 						holding_still = friends[who] * 10
 						to_say = "Yes... Staying..."
 					else

@@ -36,6 +36,10 @@ This calls [atom/proc/tool_act], among others.
 /obj/item/proc/resolve_attackby(atom/A, mob/user, var/click_parameters)
 	if(!user.can_use_held_item(src))
 		return TRUE
+	if(!isturf(A) && A?.IsObscured())
+		return TRUE
+	if(user.a_intent != I_HELP)
+		user.reset_pixel_shift()
 	pre_attack(A, user)
 	add_fingerprint(user)
 	log_attack("[A] at [A?.loc]/[A.x]-[A.y]-[A.z] got ITEM attacked by [usr]/[usr?.ckey] on INTENT [usr?.a_intent] with [src]")
@@ -144,6 +148,9 @@ This calls [atom/proc/tool_act], among others.
  * * target_zone - The target zone aimed at, **THIS DIFFERS FROM TG WHERE IT TAKES THE CLICK PARAMS**
  */
 /obj/item/proc/attack(mob/living/target_mob, mob/living/user, target_zone = BP_CHEST)
+	if(target_mob?.IsObscured())
+		return TRUE
+
 	var/signal_return = SEND_SIGNAL(src, COMSIG_ITEM_ATTACK, target_mob, user) || SEND_SIGNAL(user, COMSIG_MOB_ITEM_ATTACK, target_mob, user)
 	if(signal_return & COMPONENT_CANCEL_ATTACK_CHAIN)
 		return TRUE
@@ -163,6 +170,8 @@ This calls [atom/proc/tool_act], among others.
 		to_chat(user, SPAN_WARNING("You don't want to harm other living beings!"))
 		return 0
 
+	if(force)
+		user.reset_pixel_shift()
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	user.do_attack_animation(target_mob, used_item = src)
 	if(!user.aura_check(AURA_TYPE_WEAPON, src, user))

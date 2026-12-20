@@ -100,6 +100,9 @@
 	/// Generic blocker kept separate from machinery's emissive light overlays.
 	var/mutable_appearance/generic_emissive_blocker
 
+	/// Cached result of COMSIG_PSI_CHECK_SENSITIVITY; nulled when listeners are added or removed.
+	var/cached_psi_sensitivity
+
 	/// Whether this atom should have its dir automatically changed when it moves. Setting this to FALSE allows for things such as directional windows to retain dir on moving without snowflake code all of the place.
 	var/set_dir_on_move = TRUE
 
@@ -550,7 +553,7 @@
 
 	return TRUE
 
-/atom/movable/proc/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE)
+/atom/movable/proc/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	. = FALSE
 
 	if(QDELETED(src))
@@ -595,6 +598,7 @@
 		target_zone = thrower.zone_sel
 
 	var/datum/thrownthing/thrown_thing = new(src, target, get_dir(src, target), range, speed, thrower, diagonals_first, force, gentle, callback, target_zone)
+	thrown_thing.check_armor = check_armor
 
 	var/dist_x = abs(target.x - src.x)
 	var/dist_y = abs(target.y - src.y)
@@ -1305,7 +1309,7 @@
 /atom/movable/proc/can_attach_sticker(var/mob/user, var/obj/item/sticker/S)
 	return TRUE
 
-/atom/movable/proc/too_heavy_to_throw()
+/atom/movable/proc/too_heavy_to_throw(mob/user)
 	return FALSE
 
 /atom/movable/proc/begin_falling(var/lastloc, var/below)
