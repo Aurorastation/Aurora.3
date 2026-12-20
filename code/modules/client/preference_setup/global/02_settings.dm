@@ -1,25 +1,25 @@
 GLOBAL_LIST_INIT(speech_blip_sets, list(
 	"Off" = null,
 	"Typewriter" = list('sound/effects/speech.ogg'),
-	"Standard Male" = list(
+	"Baritone" = list(
 		'sound/voice/dialogue_blips/male_standard_1.ogg',
 		'sound/voice/dialogue_blips/male_standard_2.ogg',
 		'sound/voice/dialogue_blips/male_standard_3.ogg',
 		'sound/voice/dialogue_blips/male_standard_4.ogg'
 	),
-	"Deep Male" = list(
+	"Bass" = list(
 		'sound/voice/dialogue_blips/male_deep_1.ogg',
 		'sound/voice/dialogue_blips/male_deep_2.ogg',
 		'sound/voice/dialogue_blips/male_deep_3.ogg',
 		'sound/voice/dialogue_blips/male_deep_4.ogg'
 	),
-	"Standard Female" = list(
+	"Alto" = list(
 		'sound/voice/dialogue_blips/female_standard_1.ogg',
 		'sound/voice/dialogue_blips/female_standard_2.ogg',
 		'sound/voice/dialogue_blips/female_standard_3.ogg',
 		'sound/voice/dialogue_blips/female_standard_4.ogg'
 	),
-	"Light Female" = list(
+	"Soprano" = list(
 		'sound/voice/dialogue_blips/female_light_1.ogg',
 		'sound/voice/dialogue_blips/female_light_2.ogg',
 		'sound/voice/dialogue_blips/female_light_3.ogg',
@@ -138,6 +138,16 @@ GLOBAL_LIST_INIT(speech_blip_sets, list(
 	// Convert numbered choices saved by the original speech blip menu.
 	if(istext(pref.speech_blip) && copytext(pref.speech_blip, -2, -1) == " " && (copytext(pref.speech_blip, -1) in list("1", "2", "3", "4")))
 		pref.speech_blip = copytext(pref.speech_blip, 1, -2)
+	// Convert the original gendered set names to vocal registers.
+	switch(pref.speech_blip)
+		if("Standard Male")
+			pref.speech_blip = "Baritone"
+		if("Deep Male")
+			pref.speech_blip = "Bass"
+		if("Standard Female")
+			pref.speech_blip = "Alto"
+		if("Light Female")
+			pref.speech_blip = "Soprano"
 	if(!(pref.speech_blip in GLOB.speech_blip_sets))
 		pref.speech_blip = initial(pref.speech_blip)
 
