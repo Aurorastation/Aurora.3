@@ -2,28 +2,28 @@ GLOBAL_LIST_INIT(speech_blip_sets, list(
 	"Off" = null,
 	"Typewriter" = list('sound/voice/dialogue_blips/typewriter.ogg'),
 	"Baritone" = list(
-		'sound/voice/dialogue_blips/male_standard_1.ogg',
-		'sound/voice/dialogue_blips/male_standard_2.ogg',
-		'sound/voice/dialogue_blips/male_standard_3.ogg',
-		'sound/voice/dialogue_blips/male_standard_4.ogg'
+		'sound/voice/dialogue_blips/baritone_1.ogg',
+		'sound/voice/dialogue_blips/baritone_2.ogg',
+		'sound/voice/dialogue_blips/baritone_3.ogg',
+		'sound/voice/dialogue_blips/baritone_4.ogg'
 	),
 	"Bass" = list(
-		'sound/voice/dialogue_blips/male_deep_1.ogg',
-		'sound/voice/dialogue_blips/male_deep_2.ogg',
-		'sound/voice/dialogue_blips/male_deep_3.ogg',
-		'sound/voice/dialogue_blips/male_deep_4.ogg'
+		'sound/voice/dialogue_blips/bass_1.ogg',
+		'sound/voice/dialogue_blips/bass_2.ogg',
+		'sound/voice/dialogue_blips/bass_3.ogg',
+		'sound/voice/dialogue_blips/bass_4.ogg'
 	),
 	"Alto" = list(
-		'sound/voice/dialogue_blips/female_standard_1.ogg',
-		'sound/voice/dialogue_blips/female_standard_2.ogg',
-		'sound/voice/dialogue_blips/female_standard_3.ogg',
-		'sound/voice/dialogue_blips/female_standard_4.ogg'
+		'sound/voice/dialogue_blips/alto_1.ogg',
+		'sound/voice/dialogue_blips/alto_2.ogg',
+		'sound/voice/dialogue_blips/alto_3.ogg',
+		'sound/voice/dialogue_blips/alto_4.ogg'
 	),
 	"Soprano" = list(
-		'sound/voice/dialogue_blips/female_light_1.ogg',
-		'sound/voice/dialogue_blips/female_light_2.ogg',
-		'sound/voice/dialogue_blips/female_light_3.ogg',
-		'sound/voice/dialogue_blips/female_light_4.ogg'
+		'sound/voice/dialogue_blips/soprano_1.ogg',
+		'sound/voice/dialogue_blips/soprano_2.ogg',
+		'sound/voice/dialogue_blips/soprano_3.ogg',
+		'sound/voice/dialogue_blips/soprano_4.ogg'
 	),
 	"Demon" = list(
 		'sound/voice/dialogue_blips/demon_1.ogg',
@@ -135,19 +135,6 @@ GLOBAL_LIST_INIT(speech_blip_sets, list(
 	pref.toggles_secondary  = sanitize_integer(text2num(pref.toggles_secondary), 0, BITFIELDMAX, initial(pref.toggles_secondary))
 	pref.lobby_music_vol = sanitize_integer(text2num(pref.lobby_music_vol), 0, BITFIELDMAX, initial(pref.lobby_music_vol))
 	pref.looping_sound_volume = sanitize_integer(text2num(pref.looping_sound_volume), 0, 100, initial(pref.looping_sound_volume))
-	// Convert numbered choices saved by the original speech blip menu.
-	if(istext(pref.speech_blip) && copytext(pref.speech_blip, -2, -1) == " " && (copytext(pref.speech_blip, -1) in list("1", "2", "3", "4")))
-		pref.speech_blip = copytext(pref.speech_blip, 1, -2)
-	// Convert the original gendered set names to vocal registers.
-	switch(pref.speech_blip)
-		if("Standard Male")
-			pref.speech_blip = "Baritone"
-		if("Deep Male")
-			pref.speech_blip = "Bass"
-		if("Standard Female")
-			pref.speech_blip = "Alto"
-		if("Light Female")
-			pref.speech_blip = "Soprano"
 	if(!(pref.speech_blip in GLOB.speech_blip_sets))
 		pref.speech_blip = initial(pref.speech_blip)
 
