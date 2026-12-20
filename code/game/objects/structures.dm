@@ -82,17 +82,6 @@
 	if(active_surface_height)
 		AddElement(/datum/element/elevation, active_surface_height)
 
-/obj/structure/attackby(obj/item/attacking_item, mob/user, params)
-	. = ..()
-	if(user?.a_intent == I_HURT && maxhealth)
-		var/damage = attacking_item.force
-		SEND_SIGNAL(user, COMSIG_ATTACK_STRUCTURE, src, &damage)
-		user.do_attack_animation(src)
-		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-		add_damage(damage, attacking_item.damage_flags(), attacking_item.damtype, attacking_item.armor_penetration, attacking_item)
-		if(hitsound)
-			playsound(user, hitsound, attacking_item.get_clamped_volume())
-
 /obj/structure/attack_hand(mob/living/user)
 	if((user.mutations & HULK) && !(user.isSynthetic()) && !(isvaurca(user)))
 		user.say(pick("RAAAAAAAARGH!!!", "HNNNNNNNNNGGGGGGH!!!", "GWAAAAAAAARRRHHH!!!", "NNNNNNNNGGGGGGGGHH!!!", "AAAAAAARRRGH!!!" ))

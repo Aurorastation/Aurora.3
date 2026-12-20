@@ -18,6 +18,8 @@
 
 /obj/item/stack/material/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
+	if(!length(recipes))
+		return
 	. += "Use in your hand to bring up the crafting menu."
 	. += "If you have enough sheets, click on something on the list to build it."
 
@@ -151,6 +153,20 @@
 	update_icon()
 
 /obj/item/stack/material/lead/full/Initialize()
+	. = ..()
+	amount = max_amount
+	update_icon()
+
+/obj/item/stack/material/sand
+	name = "handful of sand"
+	icon = 'icons/obj/item/ore.dmi'
+	icon_state = "ore_glass"
+	default_type = MATERIAL_SAND
+	force = 0
+	throwforce = 0
+	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/stack/material/sand/full/Initialize()
 	. = ..()
 	amount = max_amount
 	update_icon()

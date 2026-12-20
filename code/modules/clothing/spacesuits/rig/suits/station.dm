@@ -62,6 +62,7 @@
 	req_one_access = list()
 
 	allowed_module_types = MODULE_GENERAL | MODULE_UTILITY
+	initial_modules = list(/obj/item/rig_module/parking)
 
 /obj/item/clothing/suit/space/rig/industrial
 	flags_inv = HIDETAIL
@@ -69,6 +70,7 @@
 /obj/item/rig/industrial/equipped
 
 	initial_modules = list(
+		/obj/item/rig_module/parking,
 		/obj/item/rig_module/mounted/plasmacutter,
 		/obj/item/rig_module/device/drill,
 		/obj/item/rig_module/device/orescanner,
@@ -100,6 +102,7 @@
 
 /obj/item/rig/industrial/himeo/equipped
 	initial_modules = list(
+		/obj/item/rig_module/parking,
 		/obj/item/rig_module/mounted/plasmacutter,
 		/obj/item/rig_module/device/drill,
 		/obj/item/rig_module/device/orescanner,

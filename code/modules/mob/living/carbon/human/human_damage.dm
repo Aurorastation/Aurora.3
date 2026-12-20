@@ -326,6 +326,35 @@
 			parts += O
 	return parts
 
+/mob/living/carbon/human/proc/apply_gravity_crush()
+	if(resting || buckled_to || (status_flags & GODMODE))
+		return
+	if(istype(get_turf(src), /turf/space) || !has_gravity())
+		return
+
+	to_chat(src, SPAN_DANGER("The sudden surge of gravity crushes you!"))
+	stamina = 0
+	hud_used?.move_intent?.update_move_icon(src)
+
+	var/list/obj/item/organ/external/limbs = get_damageable_organs()
+	var/limb_count = length(limbs)
+	if(!limb_count)
+		return
+
+	var/brute_remaining = 30
+	var/limbs_remaining = limb_count
+	var/pain_per_limb = 50 / limb_count
+	for(var/obj/item/organ/external/limb in limbs)
+		// Limb damage rounds to tenths. Distribute the rounding difference across the remaining limbs.
+		var/brute_share = round(brute_remaining / limbs_remaining, 0.1)
+		limb.take_damage(brute_share, 0)
+		limb.add_pain(pain_per_limb)
+		brute_remaining -= brute_share
+		limbs_remaining--
+
+	UpdateDamageIcon()
+	BITSET(hud_updateflag, HEALTH_HUD)
+
 //Heals ONE external organ, organ gets randomly selected from damaged ones.
 //It automatically updates damage overlays if necesary
 //It automatically updates health status

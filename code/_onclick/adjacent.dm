@@ -111,7 +111,8 @@ Quick adjacency (to turf):
 	This is defined as any dense ATOM_FLAG_CHECKS_BORDER object, or any dense object without throwpass.
 	The border_only flag allows you to not objects (for source and destination squares)
 */
-/turf/proc/ClickCross(target_dir, border_only, target, atom/movable/mover)
+/turf/proc/ClickCross(target_dir, border_only, atom/target, atom/movable/mover)
+	var/can_reach_through_panes = (mover?.loc == src && (mover.atom_flags & ATOM_FLAG_ADJACENT_EXCEPTION)) || (target?.loc == src && (target.atom_flags & ATOM_FLAG_ADJACENT_EXCEPTION))
 	for(var/obj/O in src)
 		if((mover && O.CanPass(mover, target)) || (!mover && !O.density))
 			continue
@@ -122,6 +123,10 @@ Quick adjacency (to turf):
 
 		if(O.atom_flags & ATOM_FLAG_CHECKS_BORDER) // windows have throwpass but are on border, check them first
 			if(O.dir & target_dir || O.dir & (O.dir - 1)) // full tile windows are just diagonals mechanically
+
+				var/obj/structure/window/pane = O
+				if(can_reach_through_panes && istype(pane) && !pane.is_full_window())
+					continue
 
 				/*** START AURORA SNOWFLAKE CODE ***/
 				if(istype(target, /obj/structure/window))

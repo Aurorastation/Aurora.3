@@ -7,6 +7,7 @@
 	overlay_state = null
 	slot_flags = SLOT_TIE
 	w_class = WEIGHT_CLASS_SMALL
+	siemens_coefficient = 1
 	sprite_sheets = list(
 		BODYTYPE_VAURCA_BULWARK = 'icons/mob/species/bulwark/accessories.dmi'
 	)

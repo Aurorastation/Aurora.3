@@ -759,6 +759,7 @@
 		lying_is_intentional = FALSE
 
 	if(buckled_to)
+		reset_pixel_shift()
 		if(buckled_to.buckle_lying != -1)
 			lying = buckled_to.buckle_lying
 			lying_is_intentional = FALSE

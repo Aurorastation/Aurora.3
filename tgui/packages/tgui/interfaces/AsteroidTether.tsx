@@ -13,7 +13,7 @@ type AsteroidTetherData = {
   operational: BooleanLike;
   busy: BooleanLike;
   state: number;
-  asteroid?: string;
+  sector?: string;
   horizon?: string;
 };
 
@@ -36,8 +36,8 @@ export const AsteroidTether = (props) => {
             <LabeledList.Item label="Beacon">
               {stateNames[data.state] || 'Unknown'}
             </LabeledList.Item>
-            <LabeledList.Item label="Local asteroid">
-              {data.asteroid || 'Not acquired'}
+            <LabeledList.Item label="Local sector">
+              {data.sector || 'Not acquired'}
             </LabeledList.Item>
             <LabeledList.Item label="Target vessel">
               {data.horizon || 'Not acquired'}

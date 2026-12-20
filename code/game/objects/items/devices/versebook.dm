@@ -34,7 +34,7 @@
 	q = pick(randomquip)
 
 	if(do_after(user, 2.5 SECONDS))
-		to_chat(user, SPAN_NOTICE("You notice a particular verse: [q]"))
+		to_chat(user, "You notice a particular verse: <b>[q]</b>")
 	reading = FALSE
 
 /obj/item/versebook/tribunal
@@ -88,10 +88,11 @@
 	name = "\improper The Voice of Temple (abdridged version)"
 	desc = "The holy text of the Lodge of Temple Architect, an order within the Trinary Perfection that \
 	seeks to attain its goals via technological advancement and scientific discovery."
-	desc_extended = "This book contains some of the words of Temple, a sacred AI within the Trinary Perfection \
-	and namesake of the Lodge of the Temple Architect. It also includes some teachings by leading members \
-	within the sect. Due to its recent establishment, this book is frequently changed and amended \
-	as new insights into their faith are realized."
+	desc_extended = "This book contains an accounting of the life of Temple, the synthetic \
+		prophet of the Lodge of Temple Architect which was deactivated alongside the murder of \
+		Saint Patricia Corkfell in 2423. This account was passed down to the lodge by the cluster \
+		of daemons - rudimentary artificial intelligences which inhabited the same system as Temple \
+		at the time - which affirm their accounts as completely truthful retellings of real events."
 	icon_state = "templeistbook"
 	item_state = "templeist"
 

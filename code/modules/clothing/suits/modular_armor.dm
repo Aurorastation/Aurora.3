@@ -12,6 +12,14 @@
 	pockets = null
 	movement_sounds = SFX_LIGHT_ARMOUR_FOOTSTEPS
 	movement_sound_volume = 10
+	siemens_coefficient = 0.9
+	mass = 3
+	mass_based_slowdown = TRUE
+
+/obj/item/clothing/suit/armor/carrier/get_effective_mass()
+	. = ..()
+	for(var/obj/item/clothing/accessory/bling as anything in accessories)
+		. += bling.get_effective_mass()
 
 /obj/item/clothing/suit/armor/carrier/dominia
 	name = "imperial army flak vest"
@@ -103,6 +111,13 @@
 
 	movement_sounds = SFX_HEAVY_ARMOUR_FOOTSTEPS
 
+/obj/item/clothing/suit/armor/carrier/heavy/chestpouch_noarms
+	starting_accessories = list(
+		/obj/item/clothing/accessory/armor_plate/heavy,
+		/obj/item/clothing/accessory/leg_guard/heavy,
+		/obj/item/clothing/accessory/storage/chestpouch
+	)
+
 /obj/item/clothing/suit/armor/carrier/heavy/scc
 	starting_accessories = list(
 		/obj/item/clothing/accessory/armor_plate/heavy/scc,
@@ -162,6 +177,14 @@
 		/obj/item/clothing/accessory/armor_plate/press
 	)
 
+/obj/item/clothing/suit/armor/carrier/guardian
+	starting_accessories = list(
+		/obj/item/clothing/accessory/armor_plate/heavy/guardian,
+		/obj/item/clothing/accessory/leg_guard/heavy/guardian,
+		/obj/item/clothing/accessory/arm_guard/heavy/guardian,
+		/obj/item/clothing/accessory/storage/chestpouch
+	)
+
 /obj/item/clothing/accessory/armor_plate
 	examine_group = ACCESSORY_EX_GROUP_ARMOR
 	name = "corporate armor plate"
@@ -175,6 +198,8 @@
 	accessory_layer = ACCESSORY_LAYER_LOWER
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO
 	w_class = WEIGHT_CLASS_NORMAL
+	mass = 12
+	siemens_coefficient = 0.5
 	armor = list(
 		MELEE = ARMOR_MELEE_KEVLAR,
 		BULLET = ARMOR_BALLISTIC_MEDIUM,
@@ -219,7 +244,7 @@
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
-	slowdown = 0.2
+	mass = 36
 
 /obj/item/clothing/accessory/armor_plate/riot
 	name = "riot armor plate"
@@ -233,7 +258,7 @@
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
-	slowdown = 0.2
+	mass = 36
 
 /obj/item/clothing/accessory/armor_plate/ablative
 	name = "ablative armor plate"
@@ -246,7 +271,7 @@
 		LASER = ARMOR_LASER_MAJOR,
 		ENERGY = ARMOR_ENERGY_RESISTANT
 	)
-	slowdown = 0.2
+	mass = 36
 	siemens_coefficient = 0
 
 /obj/item/clothing/accessory/armor_plate/military
@@ -261,7 +286,7 @@
 		ENERGY = ARMOR_ENERGY_SMALL,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
-	slowdown = 0.2
+	mass = 36
 
 /obj/item/clothing/accessory/armor_plate/heavy
 	name = "heavy armor plate"
@@ -276,14 +301,13 @@
 		ENERGY = ARMOR_ENERGY_SMALL,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
-	slowdown = 0.2
+	mass = 36
 
 /obj/item/clothing/accessory/armor_plate/heavy/scc
 	name = "heavy SCC armor plate"
 	desc = "A heavy and nondescript armor plate. You really get the idea they wanted these mooks to be unfeeling."
 	icon_state = "plate_blue"
 	item_state = "plate_blue"
-	slowdown = 0.2
 
 /obj/item/clothing/accessory/armor_plate/heavy/dominia
 	name = "imperial army steel body armor"
@@ -299,6 +323,13 @@
 	icon = 'icons/obj/item/clothing/suit/armor/modular_armor/modular_armor.dmi'
 	icon_state = "hoplan_breastplate"
 	item_state = "hoplan_breastplate"
+	contained_sprite = TRUE
+
+/obj/item/clothing/accessory/armor_plate/heavy/guardian
+	name = "guardian cuirass"
+	desc = "An ornate cuirass worn by the Trinarist Order of Guardians for combat and ceremonial duties. A closer inspection reveals that the cuirass's seemingly thin steel has ablative plating and ballistic padding underneath."
+	icon_state = "guardian_plate"
+	item_state = "guardian_plate"
 	contained_sprite = TRUE
 
 /obj/item/clothing/accessory/armor_plate/tcaf
@@ -319,7 +350,7 @@
 		ENERGY = ARMOR_ENERGY_SMALL,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
-	slowdown = 0.2
+	mass = 36
 
 /obj/item/clothing/accessory/armor_plate/tcaf/tcaf_light
 	name = "\improper TCAF light carapace body armour"
@@ -338,6 +369,7 @@
 		BOMB = ARMOR_BOMB_PADDED
 	)
 	slowdown = 0
+	mass = 12
 
 /obj/item/clothing/accessory/armor_plate/riot/lancer
 	name = "ceres lance armor plate"
@@ -419,7 +451,7 @@
 		ENERGY = ARMOR_ENERGY_SMALL,
 		BOMB = ARMOR_BOMB_PADDED
 	)
-	slowdown = 0.2
+	mass = 18
 
 /obj/item/clothing/head/helmet/security
 	name = "corporate helmet"
@@ -546,6 +578,27 @@
 		ENERGY = ARMOR_ENERGY_SMALL,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
+
+/obj/item/clothing/head/helmet/guardian
+	name = "trinarist guardian helmet"
+	desc = "A helmet made from modern materials but in an archaic and ornate shape for the Trinarist Order of Guardians. This one is gold with a red crest and is intended for Guardian officers and NCOs, or when the Guardians need to dress to impress."
+	icon = 'icons/obj/item/clothing/head/modular_armor_helmets.dmi'
+	contained_sprite = TRUE
+	icon_state = "helm_guardian"
+	item_state = "helm_guardian"
+	armor = list(
+		MELEE = ARMOR_MELEE_MAJOR,
+		BULLET = ARMOR_BALLISTIC_MAJOR,
+		LASER = ARMOR_LASER_MEDIUM,
+		ENERGY = ARMOR_ENERGY_SMALL,
+		BOMB = ARMOR_BOMB_PADDED,
+	)
+
+/obj/item/clothing/head/helmet/guardian/blue
+	name = "trinarist guardian regular helmet"
+	desc = "A helmet made from modern materials but in an archaic and ornate shape for the Trinarist Order of Guardians. This one is blue with a black crest and is intended for rank-and-file Guardians on everyday duties; a common sight on the streets of Providence."
+	icon_state = "helm_guardian_blue"
+	item_state = "helm_guardian_blue"
 
 //Cosmetic Accessories
 

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   Box,
   Button,
@@ -488,32 +489,50 @@ const ModulesSection = (props) => {
   );
 };
 
-const ConfigureScreen = (props) => {
+const ConfigureScreen = (props: {
+  configuration_data?: ModuleConfig;
+  module_ref: string;
+}) => {
   const { configuration_data, module_ref } = props;
 
-  const keys = Object.keys(configuration_data || {});
-  if (!keys.length) {
+  const entries = Object.entries(configuration_data || {});
+  if (!entries.length) {
     return null;
+  }
+
+  const actions: ReactNode[] = [];
+  const settings: ReactNode[] = [];
+  for (const [key, entry] of entries) {
+    const entryKey = entry.key || key;
+    if (entry.type === 'button' && !entry.display_name) {
+      actions.push(
+        <ConfigureButtonEntry
+          key={entryKey}
+          entryKey={entryKey}
+          value={entry.value}
+          module_ref={module_ref}
+        />,
+      );
+      continue;
+    }
+
+    settings.push(
+      <ConfigureDataEntry
+        key={entryKey}
+        entryKey={entryKey}
+        display_name={entry.display_name}
+        type={entry.type}
+        value={entry.value}
+        values={entry.values}
+        module_ref={module_ref}
+      />,
+    );
   }
 
   return (
     <Box pb={1}>
-      <LabeledList>
-        {keys.map((k) => {
-          const entry = configuration_data[k];
-          return (
-            <ConfigureDataEntry
-              key={entry.key || k}
-              entryKey={entry.key || k}
-              display_name={entry.display_name}
-              type={entry.type}
-              value={entry.value}
-              values={entry.values}
-              module_ref={module_ref}
-            />
-          );
-        })}
-      </LabeledList>
+      {actions}
+      {settings.length > 0 && <LabeledList>{settings}</LabeledList>}
     </Box>
   );
 };

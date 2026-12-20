@@ -243,6 +243,9 @@
 	return
 
 /obj/structure/window/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
+	if(IsObscured())
+		return FALSE
+
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	if(damage >= 10)
 		visible_message(SPAN_DANGER("[user] smashes into [src]!"), visible_message_flags = LOCAL_MESSAGE)
@@ -640,7 +643,7 @@
 /obj/structure/window/full
 	name = "window"
 	desc = "You aren't supposed to see this."
-	atom_flags = 0
+	atom_flags = ATOM_FLAG_OBSCURES_BELOW
 	obj_flags = null
 	dir = 5
 	maxhealth = OBJECT_HEALTH_EXTREMELY_LOW

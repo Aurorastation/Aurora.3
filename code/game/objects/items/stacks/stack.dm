@@ -198,6 +198,12 @@
 	if (recipe.on_floor && !isfloor(user.loc))
 		to_chat(user, SPAN_WARNING("\The [recipe.title] must be constructed on the floor!"))
 		return
+	var/is_barricade = ispath(recipe.result_type, /obj/structure/barricade)
+	var/turf/barricade_turf = is_barricade ? get_turf(user) : null
+	var/barricade_dir = user.dir
+	if(is_barricade && (user.loc != barricade_turf || !can_place_barricade(barricade_turf, barricade_dir)))
+		to_chat(user, SPAN_WARNING("You cannot construct a barricade on this edge."))
+		return
 	var/skill_diff = 0
 	for (var/skill_type, required_level in recipe.required_skills_soft)
 		skill_diff += required_level - astype(user.GetComponent(skill_type), SKILL_COMPONENT)?.skill_level
@@ -213,8 +219,12 @@
 		if (!do_after(user, doafter_time, do_flags = DO_REPAIR_CONSTRUCT))
 			return
 
+	if(is_barricade && (user.loc != barricade_turf || !can_place_barricade(barricade_turf, barricade_dir)))
+		to_chat(user, SPAN_WARNING("You cannot construct a barricade on this edge."))
+		return
+
 	if (use(required))
-		recipe.Produce(produced, user.loc, user.dir, user, skill_diff)
+		recipe.Produce(produced, user.loc, is_barricade ? barricade_dir : user.dir, user, skill_diff)
 
 /obj/item/stack/Topic(href, href_list)
 	..()

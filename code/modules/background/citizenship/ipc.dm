@@ -51,6 +51,25 @@
 			SPECIES_VAURCA_ATTENDANT,
 			SPECIES_VAURCA_BULWARK,
 			SPECIES_VAURCA_BREEDER
+		),
+		"Diplomatic Bodyguard" = list(
+			SPECIES_HUMAN,
+			SPECIES_HUMAN_OFFWORLD,
+			SPECIES_DIONA,
+			SPECIES_DIONA_COEUS,
+			SPECIES_SKRELL,
+			SPECIES_SKRELL_AXIORI,
+			SPECIES_TAJARA,
+			SPECIES_TAJARA_MSAI,
+			SPECIES_TAJARA_ZHAN,
+			SPECIES_UNATHI,
+			SPECIES_UNATHI_URAWANI,
+			SPECIES_UNATHI_ZIRALIXI,
+			SPECIES_VAURCA_WORKER,
+			SPECIES_VAURCA_WARRIOR,
+			SPECIES_VAURCA_ATTENDANT,
+			SPECIES_VAURCA_BULWARK,
+			SPECIES_VAURCA_BREEDER
 		)
 	)
 
@@ -74,12 +93,119 @@
 	either you belong directly to Ecclesiastical territory, living under the direct temporal rule of the \
 	synthetic religion of the Trinary Perfection in its capital of Providence or in the surrounding Marches, \
 	or you are a citizen of the Salamasian Republic, the majority human nation which defers to the Ecclesiastical \
-	Authority in planetary defense and interstellar travel. Founded jointly as a dual-state solution in 2464 \
-	in 2419, both the Ecclesiarchy and the Republic compose a greater whole; a remote mining world now under \
-	rapid development, the recipient of throngs of synthetic and human refugees from across the known universe, \
-	and a project of shared interest and mutual distance between both populations of the planet of Axiom."
+	Authority in planetary defense and interstellar travel. Having been made drastically less remote \
+	with the recent expansion of Coalition control around their planet, both nations are now under rapid \
+	development and are, appropriately, undergoing major social upheavels as a traditional culture of miners and \
+	shipbreakers clashes with an increasingly cosmopolitan, interstellar lifestyle."
 
 	job_species_blacklist = list(
-		"Consular Officer" = ALL_SPECIES,
-		"Diplomatic Aide" = ALL_SPECIES,
+		"Consular Officer" = list(
+			SPECIES_DIONA,
+			SPECIES_DIONA_COEUS,
+			SPECIES_SKRELL,
+			SPECIES_SKRELL_AXIORI,
+			SPECIES_TAJARA,
+			SPECIES_TAJARA_MSAI,
+			SPECIES_TAJARA_ZHAN,
+			SPECIES_UNATHI,
+			SPECIES_UNATHI_URAWANI,
+			SPECIES_UNATHI_ZIRALIXI,
+			SPECIES_VAURCA_WORKER,
+			SPECIES_VAURCA_WARRIOR,
+			SPECIES_VAURCA_ATTENDANT,
+			SPECIES_VAURCA_BULWARK,
+			SPECIES_VAURCA_BREEDER
+		),
+		"Diplomatic Aide" = list(
+			SPECIES_DIONA,
+			SPECIES_DIONA_COEUS,
+			SPECIES_SKRELL,
+			SPECIES_SKRELL_AXIORI,
+			SPECIES_TAJARA,
+			SPECIES_TAJARA_MSAI,
+			SPECIES_TAJARA_ZHAN,
+			SPECIES_UNATHI,
+			SPECIES_UNATHI_URAWANI,
+			SPECIES_UNATHI_ZIRALIXI,
+			SPECIES_VAURCA_WORKER,
+			SPECIES_VAURCA_WARRIOR,
+			SPECIES_VAURCA_ATTENDANT,
+			SPECIES_VAURCA_BULWARK,
+			SPECIES_VAURCA_BREEDER
+		),
+		"Diplomatic Aide" = list(
+			SPECIES_DIONA,
+			SPECIES_DIONA_COEUS,
+			SPECIES_SKRELL,
+			SPECIES_SKRELL_AXIORI,
+			SPECIES_TAJARA,
+			SPECIES_TAJARA_MSAI,
+			SPECIES_TAJARA_ZHAN,
+			SPECIES_UNATHI,
+			SPECIES_UNATHI_URAWANI,
+			SPECIES_UNATHI_ZIRALIXI,
+			SPECIES_VAURCA_WORKER,
+			SPECIES_VAURCA_WARRIOR,
+			SPECIES_VAURCA_ATTENDANT,
+			SPECIES_VAURCA_BULWARK,
+			SPECIES_VAURCA_BREEDER
+		)
+	)
+
+	consular_outfit = /obj/outfit/job/representative/consular/axiom
+	bodyguard_outfit = /obj/outfit/job/diplomatic_bodyguard/axiom
+	assistant_outfit = /obj/outfit/job/diplomatic_aide/axiom
+
+/obj/outfit/job/representative/consular/axiom
+	name = "Ecclesiastical Representative"
+
+	glasses = null
+	pants = null
+
+	head = /obj/item/clothing/head/trinary/ecclesiastical
+	suit = /obj/item/clothing/accessory/poncho/trinary
+	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1)
+	uniform = /obj/item/clothing/under/dressshirt/axiom_tunic/ecclesiastical
+	shoes = /obj/item/clothing/shoes/jackboots
+	id = /obj/item/card/id
+	backpack_contents = list(
+		/obj/item/clothing/mask/trinary_mask = 1,
+		/obj/item/storage/stickersheet/prayer_seals = 1,
+		/obj/item/versebook/trinary = 1,
+		/obj/item/nullrod/clockworkstave = 1
+	)
+
+
+/obj/outfit/job/diplomatic_bodyguard/axiom
+	name = "Ecclesiastical Diplomatic Bodyguard"
+
+	glasses = null
+	pants = null
+
+	pants = /obj/item/clothing/pants/guardian
+	uniform = /obj/item/clothing/under/dressshirt/guardian/red
+	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1)
+	shoes = /obj/item/clothing/shoes/jackboots
+	backpack_contents = list(
+		/obj/item/melee/energy/sword/knife/axiom = 1,
+		/obj/item/clothing/mask/trinary_mask = 1,
+		/obj/item/versebook/trinary = 1
+	)
+
+/obj/outfit/job/diplomatic_aide/axiom
+	name = "Ecclesiastical Aide"
+
+	glasses = null
+	pants = null
+
+	head = /obj/item/clothing/head/trinary/ecclesiastical
+	suit = /obj/item/clothing/accessory/poncho/trinary
+	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1)
+	uniform = /obj/item/clothing/under/dressshirt/axiom_tunic/ecclesiastical
+	shoes = /obj/item/clothing/shoes/jackboots
+	id = /obj/item/card/id
+	backpack_contents = list(
+		/obj/item/clothing/mask/trinary_mask = 1,
+		/obj/item/storage/stickersheet/prayer_seals = 1,
+		/obj/item/versebook/trinary = 1
 	)

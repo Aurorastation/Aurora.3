@@ -44,12 +44,13 @@
 		for(var/obj/item/organ/internal/organ in ipc.internal_organs)
 			var/list/organ_data = list()
 
-			// this check is here first so we can avoid useless calculations in case the organ isn't visible from the diag suite
+			// Dead components lose telemetry, but remain installed and must be reported.
 			if(istype(organ, /obj/item/organ/internal/machine))
 				var/obj/item/organ/internal/machine/machine_organ = organ
-				if(!machine_organ.diagnostics_suite_visible)
+				if(!machine_organ.diagnostics_suite_visible && (!(machine_organ.status & ORGAN_DEAD) || !initial(machine_organ.diagnostics_suite_visible)))
 					continue
 
+				organ_data["destroyed"] = !!(machine_organ.status & ORGAN_DEAD)
 				organ_data["wiring_status"] = edit_organ_status(machine_organ.wiring.get_status(), diagnostics)
 				organ_data["plating_status"] = edit_organ_status(machine_organ.plating.get_status(), diagnostics)
 				organ_data["electronics_status"] = edit_organ_status(machine_organ.electronics.get_status(), diagnostics)

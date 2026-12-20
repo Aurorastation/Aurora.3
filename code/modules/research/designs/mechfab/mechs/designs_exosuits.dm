@@ -10,6 +10,7 @@
 	build_path = /obj/item/robot_parts/robot_component/armor/mech
 	time = 30 SECONDS
 	materials = list(MATERIAL_STEEL = 6000)
+	category = "Exosuit (Internal)"
 
 /datum/design/item/mechfab/exosuit/radproof_armor
 	name = "Radiation-proof Exosuit Armor"
@@ -18,6 +19,7 @@
 	req_tech = list(TECH_MATERIAL = 2, TECH_ENGINEERING = 2)
 	// Steel for equivalent armor, but lead for its radiation shielding
 	materials = list(MATERIAL_STEEL = 6000, MATERIAL_LEAD = 7500)
+	category = "Exosuit (Internal)"
 
 /datum/design/item/mechfab/exosuit/em_armor
 	name = "EM-shielded Exosuit Armor"
@@ -25,6 +27,7 @@
 	time = 50 SECONDS
 	req_tech = list(TECH_MATERIAL = 2, TECH_POWER = 2)
 	materials = list(MATERIAL_STEEL = 12500, MATERIAL_LEAD = 2500, MATERIAL_SILVER = 1000)
+	category = "Exosuit (Internal)"
 
 /datum/design/item/mechfab/exosuit/combat_armor
 	name = "Combat Exosuit Armor"
@@ -32,36 +35,42 @@
 	time = 50 SECONDS
 	req_tech = list(TECH_MATERIAL = 4, TECH_COMBAT = 3)
 	materials = list(MATERIAL_STEEL = 10000, MATERIAL_PLASTEEL = 10000, MATERIAL_DIAMOND = 5000)
+	category = "Exosuit (Internal)"
 
 /datum/design/item/mechfab/exosuit/actuator
 	name = "Actuator"
 	build_path = /obj/item/robot_parts/robot_component/actuator
 	time = 10 SECONDS
 	materials = list(MATERIAL_STEEL = 5000)
+	category = "Exosuit (Internal)"
 
 /datum/design/item/mechfab/exosuit/diagnosis_unit
 	name = "Diagnostics Unit"
 	build_path = /obj/item/robot_parts/robot_component/diagnosis_unit
 	time = 10 SECONDS
 	materials = list(MATERIAL_STEEL = 5000)
+	category = "Exosuit (Internal)"
 
 /datum/design/item/mechfab/exosuit/camera
 	name = "Camera"
 	build_path = /obj/item/robot_parts/robot_component/camera
 	time = 10 SECONDS
 	materials = list(MATERIAL_STEEL = 5000)
+	category = "Exosuit (Internal)"
 
 /datum/design/item/mechfab/exosuit/radio
 	name = "Radio"
 	build_path = /obj/item/robot_parts/robot_component/radio
 	time = 10 SECONDS
 	materials = list(MATERIAL_STEEL = 5000)
+	category = "Exosuit (Internal)"
 
 /datum/design/item/mechfab/exosuit/control_module
 	name = "Exosuit Control Module"
 	build_path = /obj/item/mech_component/control_module
 	time = 15 SECONDS
 	materials = list(MATERIAL_STEEL = 5000)
+	category = "Exosuit (Internal)"
 
 /datum/design/item/mechfab/exosuit/combat_head
 	name = "Combat Exosuit Sensors"

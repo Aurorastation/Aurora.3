@@ -10,6 +10,13 @@
 	materials = list(MATERIAL_STEEL = 30000, MATERIAL_GLASS = 20000)
 	build_path = /obj/item/rig_module/storage
 
+/datum/design/hardsuitmodules/parking_module
+	name = "Hardsuit Parking Module"
+	desc = "A set of locking braces and quick-release latches that lets a hardsuit stand upright while empty."
+	req_tech = list(TECH_MATERIAL = 3, TECH_ENGINEERING = 3)
+	materials = list(MATERIAL_STEEL = 10000, MATERIAL_GLASS = 2500)
+	build_path = /obj/item/rig_module/parking
+
 /datum/design/hardsuitmodules/iss_module
 	name = "IIS Module"
 	desc = "An integrated intelligence system module suitable for most hardsuits."

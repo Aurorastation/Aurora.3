@@ -110,6 +110,9 @@
 
 	face_atom(A) // change direction to face what you clicked on
 
+	if(!LAZYACCESS(modifiers, "catcher") && A.IsObscured())
+		return
+
 	/* START Aurora snowflake */
 	if(LAZYACCESS(modifiers, RIGHT_CLICK))
 		if(!can_fine_manipulate() || (isitem(A) && !can_use_held_item(A)))
@@ -254,6 +257,9 @@
 	return
 
 /mob/living/UnarmedAttack(var/atom/A, var/proximity_flag)
+	if(A?.IsObscured())
+		return FALSE
+
 	if(!(GAME_STATE & RUNLEVELS_PLAYING))
 		to_chat(src, "You cannot attack people before the game has started.")
 		return FALSE
@@ -263,6 +269,9 @@
 
 	if(check_sting(src, A))
 		return FALSE
+
+	if(a_intent != I_HELP)
+		reset_pixel_shift()
 
 	return 1
 
@@ -412,6 +421,7 @@
 	return
 
 /mob/living/LaserEyes(atom/A, params)
+	reset_pixel_shift()
 	setClickCooldown(4)
 	var/turf/T = get_turf(src)
 	src.visible_message(SPAN_DANGER("\The [src]'s eyes flare with ruby light!"))

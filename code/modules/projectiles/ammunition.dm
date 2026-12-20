@@ -8,6 +8,7 @@
 	slot_flags = SLOT_BELT | SLOT_EARS
 	throwforce = 1
 	w_class = WEIGHT_CLASS_TINY
+	item_flags = ITEM_FLAG_PHORON_GUARD
 
 	var/leaves_residue = 1
 	var/caliber = ""					//Which kind of guns it can be loaded into

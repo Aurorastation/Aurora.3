@@ -30,7 +30,7 @@
 	if (length(initial_effect_message_list))
 		to_chat(parent, SPAN_NOTICE(pick(initial_effect_message_list)))
 
-	RegisterSignal(parent, COMSIG_PSI_CHECK_SENSITIVITY, PROC_REF(modify_sensitivity), override = TRUE)
+	REGISTER_PSI_CHECK(parent, PROC_REF(modify_sensitivity))
 	RegisterSignal(parent, COMSIG_PSI_MIND_POWER, PROC_REF(cancel_power), override = TRUE)
 	RegisterSignal(parent, COMSIG_GET_MINISTRY_MODIFIERS, PROC_REF(modify_ministry_empathy), override = TRUE)
 	RegisterSignal(parent, COMSIG_RECEIVE_MINISTRY_MODIFIERS, PROC_REF(modify_ministry_receiving), override = TRUE)
@@ -46,7 +46,7 @@
 	if (!QDELING(parent) && length(removal_message_list))
 		to_chat(parent, SPAN_NOTICE(pick(removal_message_list)))
 
-	UnregisterSignal(parent, COMSIG_PSI_CHECK_SENSITIVITY)
+	UNREGISTER_PSI_CHECK(parent)
 	UnregisterSignal(parent, COMSIG_PSI_MIND_POWER)
 	UnregisterSignal(parent, COMSIG_GET_MINISTRY_MODIFIERS)
 	UnregisterSignal(parent, COMSIG_RECEIVE_MINISTRY_MODIFIERS)

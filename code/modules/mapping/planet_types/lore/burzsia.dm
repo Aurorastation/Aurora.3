@@ -66,6 +66,7 @@
 	name = "Burzsia II"
 	alignment = "Hephaestus Industries - Coalition of Colonies"
 	generated_name = FALSE
+	tractorable = FALSE
 
 /obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/burzsia/generate_ground_survey_result()
 	ground_survey_result = "" // so it does not get randomly generated survey results
