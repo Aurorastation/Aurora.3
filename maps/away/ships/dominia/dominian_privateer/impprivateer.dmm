@@ -1947,7 +1947,6 @@
 /area/space)
 "wN" = (
 /obj/structure/machinery/ship_weapon/autocannon,
-/obj/structure/lattice,
 /turf/template_noop,
 /area/space)
 "wV" = (
@@ -38861,8 +38860,8 @@ Oc
 Oc
 Oc
 Oc
-mY
 wN
+ad
 mY
 mY
 mY
@@ -42973,8 +42972,8 @@ Oc
 Oc
 Oc
 mY
-mY
 wN
+ad
 mY
 mY
 mY
