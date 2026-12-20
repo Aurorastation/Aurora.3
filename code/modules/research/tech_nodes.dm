@@ -1258,6 +1258,7 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 		/datum/design/item/modular_weapon/modular_large,
 		/datum/design/item/modular_weapon/modular_cap,
 		/datum/design/item/modular_weapon/modular_starch,
+		/datum/design/item/modular_weapon/modular_capacitor_reinforced,
 		/datum/design/item/modular_weapon/modular_lens,
 		/datum/design/item/modular_weapon/modular_splitter,
 		/datum/design/item/modular_weapon/modular_reinforced,
@@ -1304,14 +1305,16 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 
 /datum/tech_node/security/mod_frames
 	id = "sec_mod_frames"
-	name = "Precision Optics & Suppressors"
-	desc = "Long-range sniper focusing lenses, silencers, and tactical weapon modifiers."
+	name = "Precision Optics, Suppressors & Specialist Capacitors"
+	desc = "Long-range sniper focusing lenses, silencers, tactical weapon modifiers, and specialist capacitors."
 	branch = "Weapons & Security"
 	tier = 2
 	cost = 2800
 	prereq_ids = list("sec_basics")
 	icon = "crosshairs"
 	unlocked_designs = list(
+		/datum/design/item/modular_weapon/modular_capacitor_highcap,
+		/datum/design/item/modular_weapon/modular_capacitor_highpower,
 		/datum/design/item/modular_weapon/modular_sniper,
 		/datum/design/item/modular_weapon/modular_silent
 	)
@@ -1335,14 +1338,16 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 
 /datum/tech_node/security/mod_modulators
 	id = "sec_mod_modulators"
-	name = "Directed-Energy Modulators"
-	desc = "Ion, blaster, toxin, freeze, and pest/flora specialized beam modulators."
+	name = "Directed-Energy Modulators & Rare Earth Capacitors"
+	desc = "Nuclear/tesla weapon capaitors. Ion, blaster, toxin, freeze, and pest/flora specialized beam modulators."
 	branch = "Weapons & Security"
 	tier = 3
 	cost = 5800
 	prereq_ids = list("sec_mod_frames")
 	icon = "bolt"
 	unlocked_designs = list(
+		/datum/design/item/modular_weapon/modular_nuke,
+		/datum/design/item/modular_weapon/modular_teranium,
 		/datum/design/item/modular_weapon/modular_ion,
 		/datum/design/item/modular_weapon/modular_blaster,
 		/datum/design/item/modular_weapon/modular_tox,
@@ -1355,18 +1360,13 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 /datum/tech_node/security/mod_overcharge
 	id = "sec_mod_overcharge"
 	name = "High-Output Weapon Capacitors & Gatling"
-	desc = "Nuclear/phoron/bluespace weapon capacitors, AEG/surge modifiers, tesla & decloner beams."
+	desc = "Phoron/bluespace weapon capacitors, AEG/surge modifiers, tesla & decloner beams."
 	branch = "Weapons & Security"
 	tier = 4
 	cost = 11200
 	prereq_ids = list("sec_mod_modulators")
 	icon = "radiation"
 	unlocked_designs = list(
-		/datum/design/item/modular_weapon/modular_capacitor_reinforced,
-		/datum/design/item/modular_weapon/modular_capacitor_highcap,
-		/datum/design/item/modular_weapon/modular_capacitor_highpower,
-		/datum/design/item/modular_weapon/modular_nuke,
-		/datum/design/item/modular_weapon/modular_teranium,
 		/datum/design/item/modular_weapon/modular_phoron,
 		/datum/design/item/modular_weapon/modular_bs,
 		/datum/design/item/modular_weapon/modular_aeg,
