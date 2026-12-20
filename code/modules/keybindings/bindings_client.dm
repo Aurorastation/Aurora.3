@@ -65,7 +65,7 @@
 				full_key = _key
 
 	//Focus Chat failsafe. Overrides movement checks to prevent WASD.
-	if(!hotkeys && length(_key) == 1 && !AltMod && !CtrlMod && (!ShiftMod || !length(prefs.key_bindings_by_key[full_key])))
+	if(!hotkeys && length(_key) == 1 && !AltMod && !CtrlMod && !length(prefs.key_bindings_by_key[full_key]))
 		keys_held -= _key
 		winset(src, null, "input.focus=true;input.text=[url_encode(_key)]")
 		return

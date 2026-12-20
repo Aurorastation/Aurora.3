@@ -22,6 +22,8 @@
 	var/next_move_dir_sub = NONE
 	VAR_PRIVATE/last_cardinal_direction = NONE
 	VAR_PRIVATE/list/special_keybind_macros = list()
+	/// Whether the pixel shift key is held.
+	var/pixel_shift_held = FALSE
 
 	/// Cursor inputs tracked by the cursor subsystem.
 	var/tmp/cursor_shift_held = FALSE

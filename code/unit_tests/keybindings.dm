@@ -15,6 +15,7 @@
 	var/list/keybindings_held = list()
 	var/list/movement_keys = list()
 	var/movement_locked = FALSE
+	var/pixel_shift_held = FALSE
 	var/intended_direction = NONE
 	var/next_move_dir_add = NONE
 	var/next_move_dir_sub = NONE
@@ -266,3 +267,26 @@ ABSTRACT_TYPE(/datum/unit_test/keybindings)
 	TEST_ASSERT_EQUAL(holster.draw_count, 1, "An equipped holster with usable hands must draw.")
 	qdel(clothing)
 	return TEST_PASS("The shortcut uses the native holster verb and its hand checks.")
+
+/datum/unit_test/keybindings/pixel_shift
+	name = "INPUT: Pixel shift is rebindable and releases in classic mode"
+
+/datum/unit_test/keybindings/pixel_shift/start_test()
+	user = new
+	qdel(user.mob)
+	user.vars["mob"] = new /mob/living/carbon/human
+	user.mob.set_focus(user.mob)
+	user.hotkeys = FALSE
+	user.prefs.key_bindings_by_key = list("`" = list("pixel_shift"))
+	user.keyDown("`")
+	TEST_ASSERT(user.pixel_shift_held, "Classic backtick must activate pixel shifting instead of opening chat.")
+	user.keyUp("`")
+	TEST_ASSERT(!user.pixel_shift_held, "Releasing backtick must end pixel shifting.")
+	user.prefs.key_bindings_by_key = list("CtrlP" = list("pixel_shift"))
+	user.keyDown("Ctrl")
+	user.keyDown("P")
+	TEST_ASSERT(user.pixel_shift_held, "Pixel shift must work on a rebound modifier combination.")
+	user.keyUp("Ctrl")
+	TEST_ASSERT(!user.pixel_shift_held, "Releasing the modifier must end pixel shifting.")
+	user.keyUp("P")
+	return TEST_PASS("Pixel shift honors classic controls, rebinding, and modifier release.")

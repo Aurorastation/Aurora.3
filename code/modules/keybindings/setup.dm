@@ -79,6 +79,7 @@
 	next_move_dir_add = NONE
 	next_move_dir_sub = NONE
 	last_cardinal_direction = NONE
+	pixel_shift_held = FALSE
 	if(cursor_shift_held)
 		SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_SHIFT, FALSE)
 

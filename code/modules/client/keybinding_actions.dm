@@ -504,6 +504,25 @@ ABSTRACT_TYPE(/singleton/keybinding/carbon)
 	classic_keys = list("North", "CtrlW")
 	movement_direction = NORTH
 
+/singleton/keybinding/mob/pixel_shift
+	name = "pixel_shift"
+	full_name = "Pixel shift"
+	description = "Displace your sprite within your current tile"
+	hotkey_keys = list("`")
+	classic_keys = list("`")
+	carbon_only = TRUE
+
+/singleton/keybinding/mob/pixel_shift/down(client/user, turf/target, mouse_x, mouse_y)
+	if(..())
+		return TRUE
+	user.pixel_shift_held = TRUE
+	return TRUE
+
+/singleton/keybinding/mob/pixel_shift/up(client/user, turf/target)
+	if(..())
+		return
+	user.pixel_shift_held = FALSE
+
 /singleton/keybinding/mob/face_north
 	name = "face_north"
 	full_name = "Face North"

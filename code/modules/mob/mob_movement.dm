@@ -2,18 +2,6 @@
 #define PIXEL_SHIFT_MAXIMUM 16
 #define PIXEL_SHIFT_PASSABLE_THRESHOLD 8
 
-/client
-	/// Whether the pixel shift key is held.
-	var/pixel_shift_held = FALSE
-
-/client/verb/pixel_shift_down()
-	set hidden = TRUE
-	pixel_shift_held = TRUE
-
-/client/verb/pixel_shift_up()
-	set hidden = TRUE
-	pixel_shift_held = FALSE
-
 /mob
 	/// Current pixel shift relative to the mob's default position.
 	var/pixel_shift_x = 0
