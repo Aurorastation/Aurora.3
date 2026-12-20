@@ -1,5 +1,0 @@
-author: Hellfirejag
-delete-after: True
-changes:
-  - bugfix: "Fixed Psirens not being able to window-jump from the SCCV Horizon's Exteriors."
-  - balance: "Cut the amount of psirens spawned by the random events in half."

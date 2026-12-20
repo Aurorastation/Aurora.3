@@ -773,3 +773,21 @@
       Perfection! They provide blessings, supposedly.
   - imageadd: Introduced uniforms and voidsuits for the Order of Guardians. All spritework
       done by Stryker.
+2026-12-20:
+  GeneralCamo:
+  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
+      fortification types.
+  - bugfix: Fixed several interactions between barricades and the object health system.
+  - rscadd: Added sandbags, a primitive alternative to liquid bags.
+  - rscadd: Added portable folding barricades that can be easily deployed and packed
+      up in the field.
+  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
+  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
+      be ordered from Operations.
+  - refactor: Separated barricade sprites into individual icon files.
+  - rscadd: You can now make and throw snowballs, and compact them into compacted
+      snowballs.
+  Hellfirejag:
+  - rscadd: Cached psi-sensitivity checks for better server performance.
+  - bugfix: Fixed Psirens not being able to window-jump from the SCCV Horizon's Exteriors.
+  - balance: Cut the amount of psirens spawned by the random events in half.
