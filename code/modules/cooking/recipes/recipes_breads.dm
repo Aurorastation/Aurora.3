@@ -327,7 +327,7 @@
 	appliance = SKILLET | OVEN
 	reagents = list(/singleton/reagent/nutriment/garlicsauce = 5)
 	items = list(
-		/obj/item/reagent_containers/food/snacks/spreads/butter,
+		/obj/item/reagent_containers/food/snacks/butter_slice,
 		/obj/item/reagent_containers/food/snacks/breadslice
 	)
 	reagent_mix = RECIPE_REAGENT_REPLACE // Yeah that butter though

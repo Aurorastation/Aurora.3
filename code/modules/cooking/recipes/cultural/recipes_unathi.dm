@@ -99,7 +99,7 @@
 	items = list(
 		/obj/item/reagent_containers/food/snacks/meat/bat,
 		/obj/item/reagent_containers/food/snacks/meat/bat,
-		/obj/item/reagent_containers/food/snacks/spreads/butter
+		/obj/item/reagent_containers/food/snacks/butter_slice
 	)
 	result = /obj/item/reagent_containers/food/snacks/batwings
 
@@ -110,7 +110,7 @@
 	items = list(
 		/obj/item/reagent_containers/food/snacks/fish/cosmozoan,
 		/obj/item/reagent_containers/food/snacks/cutlet,
-		/obj/item/reagent_containers/food/snacks/spreads/butter
+		/obj/item/reagent_containers/food/snacks/butter_slice
 	)
 	result = /obj/item/reagent_containers/food/snacks/jellystew
 
@@ -146,7 +146,7 @@
 	appliance = SAUCEPAN | POT
 	reagents = list(/singleton/reagent/blood = 15, /singleton/reagent/sugar = 10, /singleton/reagent/nutriment/coco = 5)
 	items = list(
-		/obj/item/reagent_containers/food/snacks/spreads/butter
+		/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter
 	)
 	result = /obj/item/reagent_containers/food/snacks/sintapudding
 
@@ -193,7 +193,7 @@
 	reagents = list(/singleton/reagent/sugar = 10)
 	items = list(
 		/obj/item/reagent_containers/food/snacks/meat,
-		/obj/item/reagent_containers/food/snacks/spreads/butter
+		/obj/item/reagent_containers/food/snacks/butter_slice
 	)
 	result = /obj/item/reagent_containers/food/snacks/caramelized_steak_bites
 	reagent_mix = RECIPE_REAGENT_REPLACE
