@@ -34,8 +34,8 @@
 
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/clothing/accessory/badge/passport/dominia = 1)
 
-/obj/outfit/admin/imperial_fleet_voidsman/get_id_access()
-	return list(ACCESS_IMPERIAL_FLEET_VOIDSMAN_SHIP, ACCESS_EXTERNAL_AIRLOCKS)
+/obj/outfit/admin/imperial_privateer/get_id_access()
+	return list(ACCESS_IMPERIAL_FLEET_VOIDSMAN_SHIP)
 
 /datum/ghostspawner/human/imperial_privateer_priest
 	short_name = "imperial_privateer_priest"
@@ -60,6 +60,8 @@
 	suit = /obj/item/clothing/suit/storage/dominia/fleet
 	back = /obj/item/storage/backpack/satchel/leather
 
+/obj/outfit/admin/imperial_privateer/priest/get_id_access()
+	return list(ACCESS_IMPERIAL_FLEET_VOIDSMAN_SHIP)
 // Captain
 
 /datum/ghostspawner/human/imperial_privateer_officer
@@ -90,7 +92,7 @@
 
 /obj/item/card/id/imperial_fleet
 	name = "imperial fleet id"
-	access = list(ACCESS_IMPERIAL_FLEET_VOIDSMAN_SHIP, ACCESS_EXTERNAL_AIRLOCKS)
+	access = list(ACCESS_IMPERIAL_FLEET_VOIDSMAN_SHIP)
 
 /obj/item/clothing/gloves/black_leather/fleet
 	name = "white leather gloves"
