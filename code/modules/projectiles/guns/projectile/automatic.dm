@@ -1079,9 +1079,9 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	minimal collateral. Its high-tech systems and ammunition make it a more expensive option though, and so it has carved out its own niche alongside \
 	Zavodskoi's more conventional armaments."
 
-	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/wt550.dmi' //placeholder
-	icon_state = "wt550" //placeholder
-	item_state = "wt550" //placeholder
+	icon = 'icons/obj/guns/faction/einstein_engines/smart_pistol.dmi'
+	icon_state = "pistol"
+	item_state = "pistol"
 
 	w_class = WEIGHT_CLASS_NORMAL
 	caliber = "12mm missile"
@@ -1106,17 +1106,17 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 		)
 
 /obj/item/gun/projectile/automatic/smart_pistol/zeng
-	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/wt550.dmi' //placeholder
-	icon_state = "wt550" //placeholder
-	item_state = "wt550" //placeholder
+	icon = 'icons/obj/guns/faction/einstein_engines/smart_pistol.dmi'
+	icon_state = "pistol_zeng"
+	item_state = "pistol_zeng"
 
 	magazine_type = /obj/item/ammo_magazine/smart_pistol/low_velocity
 	pin = /obj/item/firing_pin/access/corporate_representative
 
 /obj/item/gun/projectile/automatic/smart_pistol/idris
-	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/wt550.dmi' //placeholder
-	icon_state = "wt550" //placeholder
-	item_state = "wt550" //placeholder
+	icon = 'icons/obj/guns/faction/einstein_engines/smart_pistol.dmi'
+	icon_state = "pistol_idris"
+	item_state = "pistol_idris"
 
 	magazine_type = /obj/item/ammo_magazine/smart_pistol/low_velocity
 	pin = /obj/item/firing_pin/access/corporate_representative
@@ -1130,15 +1130,16 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	minimal collateral. Its high-tech systems and ammunition make it a more expensive option though, and so it has carved out its own niche alongside \
 	Zavodskoi's more conventional armaments."
 
-	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/wt550.dmi' //placeholder
-	icon_state = "wt550" //placeholder
-	item_state = "wt550" //placeholder
+	icon = 'icons/obj/guns/faction/einstein_engines/smart_smg_42x32.dmi'
+	icon_state = "smg"
+	item_state = "smg"
+	icon_override = 'icons/obj/guns/faction/einstein_engines/smart_smg_inhands.dmi'
 
 	w_class = WEIGHT_CLASS_NORMAL
 	caliber = "12mm missile"
 
 	origin_tech = list(TECH_COMBAT = 7, TECH_MATERIAL = 4, TECH_ILLEGAL = 1)
-	slot_flags = SLOT_BELT
+	slot_flags = SLOT_BELT|SLOT_BACK
 
 	ammo_type = /obj/item/ammo_casing/smart_pistol
 	fire_sound = 'sound/weapons/gunshot/gunshot_pistol.ogg'
@@ -1148,6 +1149,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	allowed_magazines = list(/obj/item/ammo_magazine/smart_smg)
 
 	can_suppress = FALSE
+	is_wieldable = TRUE
 
 	pin = /obj/item/firing_pin/access/antag // anyone appearing as EE is probably an antag or actor
 
@@ -1165,9 +1167,10 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	Its advanced target acquisition systems and guided munitions make it incredibly costly - each shot sets a department down a thousand \
 	credits, and so every single one must count."
 
-	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/wt550.dmi' //placeholder
-	icon_state = "wt550" //placeholder
-	item_state = "wt550" //placeholder
+	icon = 'icons/obj/guns/faction/einstein_engines/smart_carbine_42x32.dmi'
+	icon_state = "carbine"
+	item_state = "carbine"
+	icon_override = 'icons/obj/guns/faction/einstein_engines/smart_carbine_inhands.dmi'
 
 	w_class = WEIGHT_CLASS_BULKY
 	caliber = "18mm missile"
