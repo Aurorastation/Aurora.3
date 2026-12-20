@@ -60,7 +60,7 @@
 	stutter_verbs = list("sputters", "crackles", "stutters")
 
 	warning_low_pressure = 50
-	hazard_low_pressure = -1
+	hazard_low_pressure = 10
 
 	cold_level_1 = 50
 	cold_level_2 = -1
