@@ -234,9 +234,9 @@ sound/effects/prosthetic_fingersnap.ogg - "Metal Ping1.aif" by timgormly, licens
 ATTRIBUTIONS SECTION END
 
 ATTRIBUTIONS SECTOR START
-sound/effects/speech.ogg -- Typewriters noises by Sebiscuit3 -- https://freesound.org/s/720629/ -- License: Creative Commons 0
+sound/voice/dialogue_blips/typewriter.ogg -- Typewriters noises by Sebiscuit3 -- https://freesound.org/s/720629/ -- License: Creative Commons 0
 ATTRIBUTIONS SECTOR END
 
 ATTRIBUTIONS SECTOR START
-sound/voice/dialogue_blips/*.ogg - "Dialog vocal samples" by MirceaKitsune, licensed under CC0 1.0. Obtained from https://opengameart.org/content/dialog-vocal-samples and adjusted to match the Typewriter speech blip level.
+sound/voice/dialogue_blips/*_[1-4].ogg - "Dialog vocal samples" by MirceaKitsune, licensed under CC0 1.0. Obtained from https://opengameart.org/content/dialog-vocal-samples and adjusted to match the Typewriter speech blip level.
 ATTRIBUTIONS SECTOR END

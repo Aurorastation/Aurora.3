@@ -1,6 +1,6 @@
 GLOBAL_LIST_INIT(speech_blip_sets, list(
 	"Off" = null,
-	"Typewriter" = list('sound/effects/speech.ogg'),
+	"Typewriter" = list('sound/voice/dialogue_blips/typewriter.ogg'),
 	"Baritone" = list(
 		'sound/voice/dialogue_blips/male_standard_1.ogg',
 		'sound/voice/dialogue_blips/male_standard_2.ogg',
