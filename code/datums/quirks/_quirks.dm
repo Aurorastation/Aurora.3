@@ -704,7 +704,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 
 /singleton/quirk/gigantism
 	name = "Gigantism"
-	description = "Your height must be 1 to 15 cm above your species' usual maximum. Your organic heart pumps blood 10% less efficiently."
+	description = "Your height must be 1 to 15 cm above your species' usual maximum. Your organic heart pumps blood 10% less efficiently, and actions cost 5% more stamina."
 	category = /singleton/quirk_category/physical
 	point_cost = -1
 	background_trait = TRAIT_GIGANTISM
