@@ -61,7 +61,7 @@
 	invisible_until_ghostrole_spawn = TRUE
 
 /obj/effect/overmap/visitable/ship/dominian_corvette/New()
-	designation = "[pick("Condor", "Hammer", "Revenge", "L'Orient", "Jadran's Own", "Moroz's Own", "Sabre", "Rapier", "Defiant", "Hunter", "Bird of Prey"")]"
+	designation = "[pick("Condor", "Hammer", "Revenge", "L'Orient", "Jadran's Own", "Moroz's Own", "Sabre", "Rapier", "Defiant", "Hunter", "Bird of Prey")]"
 	..()
 
 /obj/effect/overmap/visitable/ship/dominian_corvette/get_skybox_representation()
