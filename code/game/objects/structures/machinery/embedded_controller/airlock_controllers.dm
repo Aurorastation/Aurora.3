@@ -50,7 +50,11 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/proc/get_airlock_program()
 	return program
 
-/// Adds the cycle mode and activity readout, shared by every airlock based controller panel, to the given ui data.
+/**
+ * Adds the cycle mode and activity readout, shared by every airlock based controller panel, to the given ui data.
+ *
+ * * data - The ui data list being built by the caller's `ui_data()`, which is modified in place
+ */
 /obj/structure/machinery/embedded_controller/radio/airlock/proc/add_cycle_ui_data(list/data)
 	var/datum/computer/file/embedded_program/airlock/cycle_program = get_airlock_program()
 	data["fast_cycle"] = cycle_program.memory["fast_cycle"]

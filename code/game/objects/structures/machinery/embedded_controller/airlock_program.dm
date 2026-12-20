@@ -10,8 +10,9 @@
 #define TARGET_OUTOPEN		-2
 
 #define SENSOR_TOLERANCE	1
-/// Depressurizing is exponential decay (the vent removes a fixed fraction per tick), so chasing the last kPa takes
-/// disproportionately long. When it is safe to waste some air, finish within this many kPa of the target, the remainder bleeds off when the door opens.
+/// Vents are limited by their power rating at first, then by a cap on how much of the chamber they can remove per tick,
+/// which makes the last kPa an exponential tail that takes disproportionately long to drain, especially in large chambers.
+/// When it is safe to waste some air, finish within this many kPa of the target, the remainder bleeds off when the door opens.
 #define RELAXED_DEPRESSURIZE_TOLERANCE	5
 /// An exterior sensor reading at or below this many kPa counts as vacuum, i.e. nothing outside that could contaminate the interior.
 #define EXTERIOR_VACUUM_THRESHOLD	1
@@ -49,7 +50,7 @@
 	memory["secure"] = 0
 	memory["fast_cycle"] = TRUE	//fast mode saves time at the cost of some air, total mode prioritizes thorough air exchange
 
-	if (istype(M,/obj/structure/machinery/embedded_controller/radio/airlock))	//if our controller is an airlock controller than we can auto-init our tags
+	if (istype(M, /obj/structure/machinery/embedded_controller/radio/airlock))	//if our controller is an airlock controller than we can auto-init our tags
 		var/obj/structure/machinery/embedded_controller/radio/airlock/controller = M
 		cycle_to_external_air = controller.cycle_to_external_air
 		if(cycle_to_external_air)
@@ -180,10 +181,7 @@
 				signalDoor(tag_exterior_door, "unlock")
 
 	if(shutdown_pump)
-		signalPump(tag_airpump, 0)		//send a signal to stop pressurizing
-		if(cycle_to_external_air)
-			signalPump(tag_pump_out_internal, 0)
-			signalPump(tag_pump_out_external, 0)
+		stop_pumps()		//send a signal to stop pressurizing
 
 
 /datum/computer/file/embedded_program/airlock/process()
@@ -203,10 +201,7 @@
 		else
 			//make sure to return to a sane idle state
 			if(memory["pump_status"] != "off")	//send a signal to stop pumping
-				signalPump(tag_airpump, 0)
-				if(cycle_to_external_air)
-					signalPump(tag_pump_out_internal, 0)
-					signalPump(tag_pump_out_external, 0)
+				stop_pumps()
 
 	if ((state == STATE_PRESSURIZE || state == STATE_DEPRESSURIZE) && !check_doors_secured())
 		//the airlock will not allow itself to continue to cycle when any of the doors are forced open.
@@ -386,6 +381,7 @@
 	target_state = TARGET_OUTOPEN
 	memory["purge"] = cycle_to_external_air
 
+/// Sends the stop signal to every pump this airlock controls, without waiting for them to report back.
 /datum/computer/file/embedded_program/airlock/proc/stop_pumps()
 	signalPump(tag_airpump, 0)
 	if(cycle_to_external_air)
