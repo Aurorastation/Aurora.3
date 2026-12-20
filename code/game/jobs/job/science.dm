@@ -34,9 +34,6 @@
 	max_hearing_impairment = JOB_HEARING_HEALTHY
 	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
-	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
-	)
 
 /obj/outfit/job/rd
 	name = "Research Director"
@@ -155,9 +152,6 @@
 	max_hearing_impairment = JOB_HEARING_HEALTHY
 	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
-	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
-	)
 
 /obj/outfit/job/scientist/xenoarchaeologist
 	name = "Xenoarchaeologist"

@@ -129,7 +129,7 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_PROFESSIONAL
+		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_TRAINED
 	)
 
 /obj/outfit/job/xo
@@ -194,7 +194,7 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_PROFESSIONAL
+		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_TRAINED
 	)
 
 /obj/outfit/job/bridge_crew

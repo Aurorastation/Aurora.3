@@ -92,12 +92,6 @@
 		+ "- The SCCV Horizon is the only Class IV ship normally.<br>" \
 		+ "- Your expert navigational training lets you deduce the current overmap coordinate from examining space with help intent."
 	)
-	skill_cost_map = alist(
-		SKILL_LEVEL_UNFAMILIAR = 0,
-		SKILL_LEVEL_FAMILIAR = 4,
-		SKILL_LEVEL_TRAINED = 8,
-		SKILL_LEVEL_PROFESSIONAL = 10
-	)
 	required = TRUE
 	component_type = PILOT_SPACECRAFT_SKILL_COMPONENT
 
