@@ -999,7 +999,7 @@
 /singleton/cargo_item/arclight
 	category = "hospitality"
 	name = "Arclight Energy (x6)"
-	supplier = "getmore"
+	supplier = "zharkov"
 	description = "A 6-pack yoke of Arclight Energy, a potent caffeinated alcoholic drink from the People's Republic of Adhomai."
 	price = 16
 	items = list(
@@ -1299,7 +1299,7 @@
 /singleton/cargo_item/nirmel_tincture
 	category = "hospitality"
 	name = "Nirmel's Energy Tincture (x3)"
-	supplier = "getmore"
+	supplier = "zharkov"
 	description = "A three-pack of metal-reinforced flasks containing Nirmel's Energy Tincture."
 	price = 6
 	items = list(
