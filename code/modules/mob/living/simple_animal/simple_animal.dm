@@ -127,8 +127,6 @@
 	var/environment_smash = 0
 	/// Damage reduction
 	var/resistance = 0
-	/// A multiplier for the chance the animal has to break out
-	var/resist_mod = 1
 
 	//Null rod stuff
 	var/supernatural = 0
@@ -393,7 +391,7 @@
 
 	if(wander && !anchored && !stop_automated_movement)
 		if(isturf(loc) && !resting && !buckled_to && canmove)
-			if(!(pulledby && stop_automated_movement_when_pulled))
+			if(!(LAZYLEN(grabbed_by) && stop_automated_movement_when_pulled))
 				step_rand(src)
 
 	//Speaking
@@ -590,20 +588,12 @@
 			if (!(status_flags & CANPUSH))
 				return
 
-			if (!attempt_grab(M))
-				return
-			if(!M.pay_grab_cost())
+			if (!try_make_grab(M))
 				return
 
-			var/obj/item/grab/G = new /obj/item/grab(M, M, src)
-
-			M.put_in_active_hand(G)
-
-			G.synch()
-			G.affecting = src
 			LAssailant = WEAKREF(M)
 
-			M.visible_message(SPAN_WARNING("\The [M] has grabbed \the [src] passively!"))
+			M.visible_message(SPAN_WARNING("\The [M] has grabbed \the [src]!"))
 			M.do_attack_animation(src)
 			poke(1)
 			handle_attack_by(M)
@@ -1053,11 +1043,11 @@
 				B.update_icon()
 
 
-/mob/living/simple_animal/handle_fire(seconds_per_tick)
+/mob/living/simple_animal/handle_fire(seconds_per_tick, datum/gas_mixture/environment)
 	if(..())
 		return
 
-	var/burn_temperature = fire_burn_temperature()
+	var/burn_temperature = fire_burn_temperature(environment)
 	var/thermal_protection = get_heat_protection()
 
 	if (thermal_protection < 1 && bodytemperature < burn_temperature)
@@ -1068,7 +1058,8 @@
 	if(burn_temperature < 1)
 		return
 
-	adjustBruteLoss(log(10, (burn_temperature + 10)))
+	// Simple animals convert burn damage into brute loss at half strength.
+	apply_damage(2 * log(10, burn_temperature + 10), DAMAGE_BURN, used_weapon = "Fire", damage_flags = DAMAGE_FLAG_FIRE, silent = TRUE)
 
 /mob/living/simple_animal/update_fire()
 	. = ..()
@@ -1090,10 +1081,6 @@
 		clear_alert(ALERT_FIRE)
 
 
-/mob/living/simple_animal/get_resist_power()
-	return resist_mod
-
-
 /mob/living/simple_animal/get_gibs_type()
 	if(isSynthetic())
 		return /obj/effect/gibspawner/robot
@@ -1103,9 +1090,6 @@
 /mob/living/simple_animal/set_respawn_time()
 	set_death_time(ANIMAL, world.time)
 
-/mob/living/simple_animal/get_organ_name_from_zone(var/def_zone)
-	return pick(organ_names)
-
 /mob/living/simple_animal/is_anti_materiel_vulnerable()
 	if(isSynthetic())
 		return TRUE
@@ -1114,11 +1098,7 @@
 
 /mob/living/simple_animal/proc/reflect_unarmed_damage(var/mob/living/carbon/human/attacker, var/damage_type, var/description)
 	if(attacker.a_intent == I_HURT)
-		var/hand_hurtie
-		if(attacker.hand)
-			hand_hurtie = BP_L_HAND
-		else
-			hand_hurtie = BP_R_HAND
+		var/hand_hurtie = get_active_held_item_slot()
 		attacker.apply_damage(rand(return_damage_min, return_damage_max), damage_type, hand_hurtie, used_weapon = description)
 		if(rand(25))
 			to_chat(attacker, SPAN_WARNING("Your attack has no obvious effect on \the [src]'s [description]!"))

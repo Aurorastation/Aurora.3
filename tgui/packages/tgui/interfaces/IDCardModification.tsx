@@ -19,6 +19,7 @@ export type IDData = {
   have_printer: BooleanLike;
   authenticated: BooleanLike;
   centcom_access: BooleanLike;
+  skeleton_access_active: BooleanLike;
 
   has_id: BooleanLike;
   id_account_number: number;
@@ -44,6 +45,7 @@ type Access = {
   desc: string;
   ref: string;
   allowed: BooleanLike;
+  skeleton?: BooleanLike;
 };
 
 type Region = {
@@ -240,6 +242,15 @@ export const AccessModification = (props) => {
         </Collapsible>
       </Section>
       <Section title="Access Regions">
+        {!data.centcom_access && (
+          <Box mb={1}>
+            <Box as="span" color="purple" bold>
+              Skeleton crew access
+            </Box>{' '}
+            ({data.skeleton_access_active ? 'active' : 'inactive'}). Shift-click
+            to toggle a temporary grant.
+          </Box>
+        )}
         <Flex wrap="wrap" justify="space-between" grow={1} align="end">
           {!data.centcom_access &&
             data.regions.map((region) => (
@@ -251,13 +262,26 @@ export const AccessModification = (props) => {
                   <Button
                     key={access.ref}
                     content={access.desc}
-                    selected={access.allowed}
-                    onClick={() =>
+                    selected={access.allowed && !access.skeleton}
+                    color={access.skeleton ? 'purple' : undefined}
+                    icon={access.skeleton && access.allowed ? 'check' : undefined}
+                    tooltip={
+                      access.skeleton
+                        ? access.allowed
+                          ? 'Permanent and skeleton crew access'
+                          : 'Skeleton crew access'
+                        : undefined
+                    }
+                    onClick={(event) => {
+                      if (event.shiftKey) {
+                        act('skeleton_access', { access_target: access.ref });
+                        return;
+                      }
                       act('access', {
                         access_target: access.ref,
                         allowed: access.allowed,
-                      })
-                    }
+                      });
+                    }}
                   />
                 ))}
                 <Divider />

@@ -196,7 +196,7 @@
 	return power_supply?.cell
 
 /obj/item/ore_detector/attack_hand(mob/user)
-	if(user.get_inactive_hand() == src && power_supply?.cell)
+	if(user.is_holding_offhand(src) && power_supply?.cell)
 		power_supply.eject_cell(user)
 		return
 	return ..()
@@ -213,7 +213,7 @@
 		M.client.images -= ore_pings
 	ore_pings.Cut()
 
-/obj/item/ore_detector/throw_at()
+/obj/item/ore_detector/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	..()
 	deactivate()
 

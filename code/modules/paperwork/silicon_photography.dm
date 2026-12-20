@@ -99,14 +99,14 @@
 	aipictures += p
 	SStgui.update_uis(src)
 
-/obj/item/camera/siliconcam/proc/injectmasteralbum(obj/item/photo/p) //stores image information to a list similar to that of the datacore
-	var/mob/living/silicon/robot/C = usr
-	if(C.connected_ai)
-		C.connected_ai.ai_camera.injectaialbum(p.copy(1), " (synced from [C.name])")
-		to_chat(C.connected_ai, "<span class='unconscious'>Image uploaded by [C.name]</span>")
-		to_chat(usr, "<span class='unconscious'>Image synced to remote database</span>")	//feedback to the Cyborg player that the picture was taken)
+/obj/item/camera/siliconcam/proc/injectmasteralbum(obj/item/photo/p, mob/user) //stores image information to a list similar to that of the datacore
+	var/obj/item/camera/siliconcam/master_camera = getsource(user)
+	if(master_camera != src)
+		master_camera.injectaialbum(p.copy(1), " (synced from [user.name])")
+		to_chat(master_camera.loc, "<span class='unconscious'>Image uploaded by [user.name]</span>")
+		to_chat(user, "<span class='unconscious'>Image synced to remote database</span>")
 	else
-		to_chat(usr, "<span class='unconscious'>Image recorded</span>")
+		to_chat(user, "<span class='unconscious'>Image recorded</span>")
 	// Always save locally
 	injectaialbum(p)
 
@@ -169,7 +169,7 @@
 	to_chat(usr, "<span class='unconscious'>Image recorded</span>")
 
 /obj/item/camera/siliconcam/robot_camera/printpicture(mob/user, obj/item/photo/p)
-	injectmasteralbum(p)
+	injectmasteralbum(p, user)
 
 /obj/item/camera/siliconcam/ai_camera/verb/take_image()
 	set category = "AI Commands"
@@ -222,8 +222,9 @@
 /obj/item/camera/siliconcam/proc/getsource(mob/user = usr)
 	if(isrobot(user) && user == loc)
 		var/mob/living/silicon/robot/robot = user
-		if(robot.connected_ai?.ai_camera)
-			return robot.connected_ai.ai_camera
+		var/mob/living/silicon/ai/master_ai = robot.get_photo_ai()
+		if(master_ai?.ai_camera)
+			return master_ai.ai_camera
 	return src
 
 /mob/living/silicon/proc/GetPicture()

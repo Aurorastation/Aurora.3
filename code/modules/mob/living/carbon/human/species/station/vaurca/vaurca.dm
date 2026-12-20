@@ -42,7 +42,6 @@
 	injection_mod = 2
 
 	grab_mod = 1.1
-	resist_mod = 1.75
 
 	warning_low_pressure = 50
 	hazard_low_pressure = 0
@@ -75,7 +74,7 @@
 	heat_level_3 = 600 //Default 1000
 	flags = NO_SLIP | NO_CHUBBY | NO_ARTERIES | PHORON_IMMUNE | NO_COLD_SLOWDOWN
 	spawn_flags = CAN_JOIN | IS_WHITELISTED | NO_AGE_MINIMUM
-	appearance_flags = HAS_SKIN_COLOR | HAS_HAIR_COLOR | HAS_SKIN_PRESET
+	appearance_flags = HAS_SKIN_COLOR | HAS_HAIR_COLOR | HAS_SKIN_PRESET | HAS_UNDERWEAR
 	blood_color = COLOR_VAURCA_BLOOD // dark yellow
 	flesh_color = "#E6E600"
 	base_color = "#575757"
@@ -123,9 +122,24 @@
 		BP_R_LEG =  list("path" = /obj/item/organ/external/leg/right/vaurca),
 		BP_L_HAND = list("path" = /obj/item/organ/external/hand/vaurca),
 		BP_R_HAND = list("path" = /obj/item/organ/external/hand/right/vaurca),
+		BP_L_HAND_UPPER = list("path" = /obj/item/organ/external/hand/vaurca/upper),
+		BP_R_HAND_UPPER = list("path" = /obj/item/organ/external/hand/right/vaurca/upper),
 		BP_L_FOOT = list("path" = /obj/item/organ/external/foot/vaurca),
 		BP_R_FOOT = list("path" = /obj/item/organ/external/foot/right/vaurca)
 		)
+
+	restricted_grasp_slots = list(BP_L_HAND_UPPER, BP_R_HAND_UPPER)
+	held_item_slot_pairs = list(
+		list(BP_L_HAND, BP_R_HAND),
+		list(BP_L_HAND_UPPER, BP_R_HAND_UPPER)
+	)
+
+	limb_mapping = list(
+		BP_L_ARM = list(BP_L_ARM),
+		BP_R_ARM = list(BP_R_ARM),
+		BP_L_HAND = list(BP_L_HAND, BP_L_HAND_UPPER),
+		BP_R_HAND = list(BP_R_HAND, BP_R_HAND_UPPER)
+	)
 
 	inherent_verbs = list(
 		/mob/living/carbon/human/proc/hivenet_recieve,
@@ -182,13 +196,13 @@
 	. = ..()
 	H.gender = NEUTER
 	var/obj/item/clothing/mask/gas/vaurca/filter/M = new /obj/item/clothing/mask/gas/vaurca/filter(H)
-	H.equip_to_slot_or_del(M, slot_wear_mask)
+	H.equip_to_slot_or_del(M, slot_wear_mask_str)
 
 /datum/species/bug/after_equip(var/mob/living/carbon/human/H)
 	if(H.shoes)
 		return
 	var/obj/item/clothing/shoes/sandals/S = new /obj/item/clothing/shoes/sandals(H)
-	H.equip_to_slot_or_del(S,slot_shoes)
+	H.equip_to_slot_or_del(S,slot_shoes_str)
 
 /datum/species/bug/handle_post_spawn(var/mob/living/carbon/human/H)
 	H.gender = NEUTER
@@ -197,11 +211,6 @@
 
 /datum/species/bug/is_naturally_insulated()
 	return TRUE
-
-/datum/species/bug/can_hold_s_store(obj/item/I)
-	if(I.w_class <= WEIGHT_CLASS_SMALL)
-		return TRUE
-	return FALSE
 
 /datum/species/bug/sleep_msg(var/mob/M)
 	M.visible_message(SPAN_NOTICE("\The [M] locks [M.get_pronoun("his")] carapace in place, becoming completely still."))

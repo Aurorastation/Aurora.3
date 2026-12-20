@@ -16,8 +16,8 @@
 	desc = "Does card things."
 	icon = 'icons/obj/card.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_card.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_card.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_card.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_card.dmi',
 		)
 	w_class = WEIGHT_CLASS_TINY
 	var/associated_account_number = 0
@@ -128,6 +128,8 @@
 	pickup_sound = 'sound/items/pickup/id_card.ogg'
 
 	var/list/access = list()
+	/// Job-issued access active only during skeleton crew staffing.
+	var/list/skeleton_access
 	/// The name registered_name on the card.
 	var/registered_name = ID_CARD_UNSET
 	var/datum/weakref/mob_id
@@ -361,6 +363,8 @@
 	. = ..()
 
 /obj/item/card/id/GetAccess()
+	if(SSjobs.skeleton_crew && LAZYLEN(skeleton_access))
+		return access | skeleton_access
 	return access
 
 /obj/item/card/id/GetID()

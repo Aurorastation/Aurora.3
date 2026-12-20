@@ -20,6 +20,20 @@
 	SEND_SIGNAL(src, COMSIG_ATOM_FIRE_ACT, exposed_temperature, exposed_volume)
 	return
 
+/obj/fire_act(exposed_temperature, exposed_volume)
+	. = ..()
+	if(!QDELETED(src))
+		apply_fire_exposure(exposed_temperature)
+
+/obj/proc/apply_fire_exposure(temperature, seconds_per_tick = 1)
+	if(!should_use_health || !maxhealth || !uses_material_fire_damage)
+		return
+	var/singleton/material/object_material = get_material()
+	if(!object_material || temperature <= object_material.melting_point)
+		return
+	var/damage = max(round((temperature - object_material.melting_point) / 100), 1)
+	add_damage(damage, DAMAGE_FLAG_FIRE, DAMAGE_BURN)
+
 /**
  * React to being hit by a thrown object
  *

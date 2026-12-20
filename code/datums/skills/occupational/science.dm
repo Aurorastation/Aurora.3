@@ -1,6 +1,6 @@
 /singleton/skill/research
 	name = "Research"
-	description = "The Research skill governs your ability to conduct scientific research, iterate on designs in R&D and unlock the secrets of the universe. Currently only implemented for modular lasers. "
+	description = "\[MENTAL SKILL\] The Research skill governs your ability to conduct scientific research, iterate on designs in R&D and unlock the secrets of the universe. Currently only implemented for modular lasers. "
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	uneducated_skill_cap = SKILL_LEVEL_TRAINED
 	category =  /singleton/skill_category/occupational
@@ -9,7 +9,7 @@
 
 /singleton/skill/xenobotany
 	name = "Xenobotany"
-	description = "Xenobotany is the scientific study, genetic sequencing, and directed modification of alien and domestic flora. " \
+	description = "\[MENTAL SKILL\] Xenobotany is the scientific study, genetic sequencing, and directed modification of alien and domestic flora. " \
 		+ "Ranks in this skill improve your efficiency with genetic extraction and bioballistic splicing machinery, decode obfuscated plant gene masks, " \
 		+ "bias plant mutations and floral somatorays toward favorable traits, enhance Plant Analyzer and field inspection readouts, " \
 		+ "and allow you to safely sample and combat hazardous or invasive flora."
@@ -47,7 +47,7 @@
 
 /singleton/skill/archaeology
 	name = "Xenoarchaeology"
-	description = "Xenoarchaeology is the study, excavation, and analysis of ancient alien relics, geological strata, and anomalous phenomena. " \
+	description = "\[MENTAL SKILL\] Xenoarchaeology is the study, excavation, and analysis of ancient alien relics, geological strata, and anomalous phenomena. " \
 		+ "Ranks in this skill improve your speed and precision when excavating or mining, enhance the information gleaned from xenoarchaeological scanners and lab equipment, " \
 		+ "and provide situational bonuses when handling anomalies, relics, mineral deposits, and expedition site traps."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
@@ -88,7 +88,7 @@
 
 /singleton/skill/xenobiology
 	name = "Xenobiology"
-	description = "Xenobiology is the study of the research and cataloguing of alien lifeforms. It is necessary not only for the proper detailing of \
+	description = "\[MENTAL SKILL\] Xenobiology is the study of the research and cataloguing of alien lifeforms. It is necessary not only for the proper detailing of \
 		alien creatures, but also for their processing, such as with slimes. " \
 		+ "Having this skill at least at the \"Trained\" rank is required to extract cores from slimes. " \
 		+ "Ranks in this skill improve slime husbandry, core extraction, xenofauna containment and sampling, and cross-species surgery."
