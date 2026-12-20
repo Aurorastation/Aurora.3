@@ -6,7 +6,7 @@
 	desc = "You are a ma'zal (a Dominian citizen not from Moroz) that has enlisted in the Goddess' Flotilla. Be you a deserter, pirate, or just a regular civilian that's looking for some action. You and your ship have been charged by the Lord Admiral to wreak as much havoc onto the shipping lanes of the Empire's enemies as possible. Do your duty, follow the Flotilla Code and your Captain's orders to the letter, and pray to the Goddess for a succesful hunt! (OOC Note: Players should be familiar with Dominian lore and play a character with a background appropriate to a Dominian Ma'zal. You also ought to learn the Flotilla code.)"
 	tags = list("External")
 
-	spawnpoints = list("imperial_fleet_voidsman")
+	spawnpoints = list("imperial_privateer")
 	max_count = 5
 
 	outfit = /obj/outfit/admin/imperial_privateer

@@ -213,6 +213,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
+/obj/item/eftpos,
 /turf/simulated/floor/wood,
 /area/space)
 "cD" = (
@@ -1000,6 +1001,15 @@
 /obj/item/hullbeacon/red,
 /turf/template_noop,
 /area/space)
+"lQ" = (
+/obj/structure/bunk_bed,
+/obj/structure/curtain/open/bed,
+/obj/effect/ghostspawpoint{
+	name = "gs-privateerpriest";
+	identifier = "imperial_privateer_priest"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "mg" = (
 /obj/effect/floor_decal/corner/blue/diagonal,
 /obj/structure/machinery/body_scanconsole,
@@ -1043,6 +1053,7 @@
 	desc = "A deadly chainsaw in the shape of a sword. This particular variant appears to be of a finer manufacture, with the symbol of the Moroz Holy Tribunal engraved on the hilt.";
 	desc_extended = "'When cannons are roaring,/ And bullets are a-flying,/ He, that would honor win,/ Must not mind dying!'"
 	},
+/obj/item/price_scanner,
 /turf/simulated/floor/wood,
 /area/space)
 "mv" = (
@@ -1052,6 +1063,10 @@
 	},
 /obj/structure/cable{
 	icon_state = "1-8"
+	},
+/obj/effect/ghostspawpoint{
+	name = "gs- privateercrew";
+	identifier = "imperial_privateer"
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -2136,6 +2151,7 @@
 /obj/item/stack/material/gold/full,
 /obj/item/stack/material/gold/full,
 /obj/item/stack/material/gold/full,
+/obj/item/reagent_containers/food/drinks/bottle/dominian_wine,
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "zr" = (
@@ -2362,6 +2378,10 @@
 /obj/item/bedsheet/black,
 /obj/random/plushie,
 /obj/structure/curtain/open/bed,
+/obj/effect/ghostspawpoint{
+	name = "gs-privateerbigboss";
+	identifier = "imperial_privateer_officer"
+	},
 /turf/simulated/floor/wood,
 /area/space)
 "BW" = (
@@ -2372,6 +2392,16 @@
 /obj/effect/floor_decal/industrial/outline/firefighting_closet,
 /obj/structure/closet/firecloset/full,
 /turf/simulated/floor/tiled,
+/area/space)
+"Cv" = (
+/obj/structure/bed/stool/chair{
+	dir = 1
+	},
+/obj/effect/ghostspawpoint{
+	name = "gs- privateercrew";
+	identifier = "imperial_privateer"
+	},
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "CF" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/visible{
@@ -2874,6 +2904,10 @@
 	dir = 1
 	},
 /obj/item/synthesized_instrument/guitar,
+/obj/structure/machinery/light{
+	name = "adjusted light fixture";
+	pixel_x = 16
+	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "KK" = (
@@ -3917,6 +3951,10 @@
 "Ws" = (
 /obj/structure/bunk_bed,
 /obj/structure/curtain/open/bed,
+/obj/effect/ghostspawpoint{
+	name = "gs- privateercrew";
+	identifier = "imperial_privateer"
+	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "WB" = (
@@ -39349,7 +39387,7 @@ PQ
 vA
 mv
 TG
-ps
+Cv
 KZ
 KZ
 YJ
@@ -39608,7 +39646,7 @@ ms
 MN
 Kv
 KZ
-Ws
+lQ
 cv
 Ws
 KZ
