@@ -36,7 +36,7 @@
 		/obj/item/reagent_containers/food/drinks/cans/beetle_milk = 10,
 		/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda = 10,
 		/obj/item/reagent_containers/food/drinks/cans/arclight = 10,
-		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 10,
+		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 3,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk = 10,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk/choco = 10,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk/strawberry = 10,

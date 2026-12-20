@@ -1296,6 +1296,18 @@
 	container_type = "crate"
 	groupable = TRUE
 
+/singleton/cargo_item/nirmel_tincture
+	category = "hospitality"
+	name = "Nirmel's Energy Tincture (x3)"
+	supplier = "getmore"
+	description = "A three-pack of metal-reinforced flasks containing Nirmel's Energy Tincture."
+	price = 6
+	items = list(
+		/obj/item/storage/box/nirmel_tincture
+	)
+	container_type = "crate"
+	groupable = TRUE
+
 /singleton/cargo_item/midynhr_water
 	category = "hospitality"
 	name = "Midynhr Water (x6)"
