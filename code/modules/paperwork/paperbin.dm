@@ -27,9 +27,9 @@
 /obj/item/paper_bin/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "You can return unused regular or carbon paper to the bin by clicking the bin with it."
-	var/persistence_duration = "[persistent_objects_expiration_time_days] day[(persistent_objects_expiration_time_days != 1) ? "s" : ""]"
-	var/persistence_label = "<i class='fa-solid [FA_ICON_CALENDAR_DAYS]'></i> [persistence_duration]"
-	. += SPAN_TOOLTIP("This is a persistence mechanic. This bin and its remaining blank-paper stock remain available between rounds while aboard the SCCV Horizon and expire after [persistence_duration].", persistence_label)
+
+/obj/item/paper_bin/get_persistence_hint()
+	return persistence_hint("This bin and its remaining blank-paper stock remain available between rounds while aboard the SCCV Horizon.")
 
 /obj/item/paper_bin/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -45,10 +45,8 @@
 		if(!istype(user, /mob/living/carbon/slime) && !istype(user, /mob/living/simple_animal))
 			if( !user.get_active_hand() )		//if active hand is empty
 				var/mob/living/carbon/human/H = over
-				var/obj/item/organ/external/temp = H.organs_by_name[BP_R_HAND]
+				var/obj/item/organ/external/temp = H.get_active_hand_organ()
 
-				if (H.hand)
-					temp = H.organs_by_name[BP_L_HAND]
 				if(temp && !temp.is_usable())
 					to_chat(H, SPAN_NOTICE("You try to move your [temp.name], but cannot!"))
 					return
@@ -58,11 +56,10 @@
 	return
 
 /obj/item/paper_bin/attack_hand(mob/user as mob)
+	SHOULD_CALL_PARENT(FALSE) // Dispense paper without picking up the bin; dragging handles pickup.
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		var/obj/item/organ/external/temp = H.organs_by_name[BP_R_HAND]
-		if (H.hand)
-			temp = H.organs_by_name[BP_L_HAND]
+		var/obj/item/organ/external/temp = H.get_active_hand_organ()
 		if(temp && !temp.is_usable())
 			to_chat(user, SPAN_NOTICE("You try to move your [temp.name], but cannot!"))
 			return
@@ -177,11 +174,8 @@
 	. = ..()
 	SSpersistence.objectsRegisterTrack(src)
 
-/obj/item/paper_bin_refill/mechanics_hints(mob/user, distance, is_adjacent)
-	. += ..()
-	var/persistence_duration = "[persistent_objects_expiration_time_days] day[(persistent_objects_expiration_time_days != 1) ? "s" : ""]"
-	var/persistence_label = "<i class='fa-solid [FA_ICON_CALENDAR_DAYS]'></i> [persistence_duration]"
-	. += SPAN_TOOLTIP("This is a persistence mechanic. This ream and its remaining paper stock remain available between rounds while aboard the SCCV Horizon and expire after [persistence_duration].", persistence_label)
+/obj/item/paper_bin_refill/get_persistence_hint()
+	return persistence_hint("This ream and its remaining paper stock remain available between rounds while aboard the SCCV Horizon.")
 
 /obj/item/paper_bin_refill/persistent_objects_get_content()
 	var/list/content = ..()

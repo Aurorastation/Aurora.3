@@ -7,7 +7,7 @@
 	build_path = /obj/item/firing_pin/test_range
 
 /datum/design/item/modular_weapon/firing_pin/standard
-	name = "Standard Firing Pin"
+	name = "standard firing pin"
 	req_tech = list(TECH_MATERIAL = 2, TECH_COMBAT = 2)
 	build_path = /obj/item/firing_pin
 

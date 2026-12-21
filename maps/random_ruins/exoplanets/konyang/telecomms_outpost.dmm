@@ -4,7 +4,7 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Telecommunications"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "an" = (
@@ -71,7 +71,7 @@
 /obj/structure/machinery/door/airlock/highsecurity{
 	name = "Armory"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "dt" = (
@@ -159,7 +159,7 @@
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	name = "Monitoring Station"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "if" = (
@@ -295,7 +295,7 @@
 	pixel_y = 28;
 	pixel_x = 6
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "oX" = (
@@ -349,7 +349,7 @@
 	name = "Garage";
 	pixel_y = 28
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/konyang,
 /area/konyang_telecomms_outpost)
 "rs" = (
@@ -729,7 +729,7 @@
 /obj/structure/machinery/door/airlock/command{
 	name = "Gate Checkpoint"
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "Nv" = (
@@ -899,7 +899,7 @@
 /obj/item/paper_bin,
 /obj/item/pen/black,
 /obj/item/stamp,
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/tiled,
 /area/konyang_telecomms_outpost)
 "UW" = (
@@ -974,7 +974,7 @@
 	pixel_x = -23;
 	pixel_y = 16
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/dirt_konyang,
 /area/konyang_telecomms_outpost)
 "Yd" = (
@@ -984,7 +984,7 @@
 	name = "Inner Shutters";
 	pixel_x = -23
 	},
-/obj/effect/map_effect/marker/access/req_all/portofcall_police,
+/obj/effect/map_effect/marker/access/req_all/away/portofcall_police,
 /turf/simulated/floor/exoplanet/dirt_konyang,
 /area/konyang_telecomms_outpost)
 "Yh" = (

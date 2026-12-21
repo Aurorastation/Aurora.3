@@ -36,6 +36,14 @@
 
 	var/has_sealed_state = FALSE
 	var/has_hidden_jumpsuit = FALSE
+	/// Modkit type that supplied the current finish.
+	var/appearance_modkit
+	/// The control module's description before its current finish was applied.
+	var/modkit_original_desc
+	/// Restore the stock appearance when the character who applied the modkit leaves the round.
+	var/reset_modkit_on_round_departure = FALSE
+	/// The departing character to watch for, tracked independently of the current wearer.
+	var/datum/weakref/modkit_applier
 
 	/// Used for AI moving.
 	var/wearer_move_delay
@@ -114,6 +122,8 @@
 	/// Should we be applying suit maluses? Note that this is tristate: 0 = online; 1 = offline, modules still active; 2 = offline, inc. modules
 	/// Generally speaking, a suit is 0 when on, 1 when just turned off, and 2 after it has run process(), which deactivates all modules if offline == 1
 	var/offline = 0
+	/// Whether worn emissive sprites require the suit to be online.
+	var/worn_emissives_require_power = FALSE
 	/// If the suit is deployed and unpowered, it sets slowdown to this.
 	var/offline_slowdown = 1.5
 	var/vision_restriction = TINT_NONE
@@ -303,7 +313,22 @@
 			piece.item_flags &= ~ITEM_FLAG_AIRTIGHT
 	update_icon(1)
 
-/obj/item/rig/proc/toggle_seals(var/mob/initiator,var/instant)
+/// Once started, the suit operates its own motors; neither person needs to keep acting.
+/obj/item/rig/proc/wait_for_adjustment(delay, datum/progressbar/progress_bar)
+	var/mob/living/carbon/human/target = wearer
+	if(QDELETED(progress_bar))
+		sleep(delay)
+	else
+		var/initial_progress = progress_bar.last_progress
+		var/start_time = world.time
+		var/end_time = start_time + delay
+		while(world.time < end_time)
+			sleep(min(world.tick_lag, end_time - world.time))
+			if(!QDELETED(progress_bar))
+				progress_bar.update(initial_progress + min(delay, world.time - start_time))
+	return !QDELETED(src) && !QDELETED(target) && wearer == target && loc == target && target.back == src && cell && cell.charge > 0
+
+/obj/item/rig/proc/toggle_seals(mob/initiator, instant, show_progress = FALSE, immediate_deploy = FALSE, interruptible = FALSE)
 
 	if(sealing) return
 
@@ -312,16 +337,35 @@
 		to_chat(initiator, SPAN_DANGER("Cannot toggle suit: The suit is currently not being worn by anyone."))
 		return 0
 
-	if(!check_power_cost(wearer))
-		return 0
+	if(initiator == wearer && wearer.incapacitated())
+		to_chat(initiator, SPAN_WARNING("You are in no fit state to start adjusting the suit."))
+		return FALSE
+	if(!cell || cell.charge <= 0)
+		to_chat(initiator, SPAN_WARNING("The suit needs a charged cell to adjust its components."))
+		return FALSE
 
-	deploy(wearer,instant)
+	if(!deploy(wearer, instant, immediate = immediate_deploy))
+		return FALSE
 
 	var/seal_target = !canremove
 	var/failed_to_seal
+	var/is_in_cycler = istype(initiator?.loc, /obj/structure/machinery/suit_cycler)
+	seal_delay = is_in_cycler ? 1 : initial(seal_delay)
+	var/adjustments = 1 + !!boot_type + !!glove_type + !!helm_type + !!chest_type
+	sealing = TRUE
+
+	// Keep the suit unsealed and unpowered until the wearer finishes the entry action.
+	if(interruptible && !instant && seal_delay)
+		to_chat(initiator, SPAN_NOTICE("The hardsuit begins to close. Hold still until it seals."))
+		var/flags = DO_BOTH_CAN_TURN | DO_PLACE_PROGRESSBAR_ON_USER
+		if(show_progress)
+			flags |= DO_SHOW_PROGRESS
+		if(!do_after(initiator, seal_delay * adjustments, target = src, do_flags = flags) || QDELETED(src) || wearer != initiator || loc != wearer || wearer.back != src || !suit_is_deployed() || !cell?.charge)
+			sealing = null
+			to_chat(initiator, SPAN_WARNING("The hardsuit stops closing. It remains unsealed."))
+			return FALSE
 
 	canremove = 0 // No removing the suit while unsealing.
-	sealing = 1
 
 	if(!seal_target && !suit_is_deployed())
 		wearer.visible_message(
@@ -331,8 +375,9 @@
 		playsound(src, 'sound/items/rfd_empty.ogg', 20, FALSE)
 		failed_to_seal = 1
 
-	var/is_in_cycler = istype(initiator.loc, /obj/structure/machinery/suit_cycler)
-	seal_delay = is_in_cycler ? 1 : initial(seal_delay)
+	var/datum/progressbar/progress_bar
+	if(show_progress && !instant && !interruptible && !failed_to_seal && seal_delay && initiator?.client && (initiator.client.prefs.toggles_secondary & PROGRESS_BARS))
+		progress_bar = new /datum/progressbar/default(initiator, seal_delay * adjustments, wearer)
 
 	var/jumpsuit_was_hidden = FALSE
 	if(suit_is_deployed() && (wearer.wear_suit.flags_inv & HIDEJUMPSUIT) && !instant && has_hidden_jumpsuit)
@@ -342,12 +387,12 @@
 		jumpsuit_was_hidden = TRUE
 
 	if(!failed_to_seal)
-		if(!instant)
+		if(!instant && !interruptible)
 			wearer.visible_message(SPAN_NOTICE("[wearer]'s suit emits a quiet hum as it begins to adjust its seals."),
 									SPAN_NOTICE("With a quiet hum, the suit begins running checks and adjusting components."))
 
-			if(seal_delay && !do_after(wearer, seal_delay, src, do_flags = DO_DEFAULT & ~DO_USER_SAME_HAND))
-				if(wearer) to_chat(wearer, SPAN_WARNING("You must remain still while the suit is adjusting the components."))
+			if(seal_delay && !wait_for_adjustment(seal_delay, progress_bar))
+				if(wearer) to_chat(wearer, SPAN_WARNING("The suit can no longer adjust its components."))
 				playsound(src, 'sound/items/rfd_empty.ogg', 20, FALSE)
 				failed_to_seal = 1
 
@@ -369,15 +414,16 @@
 					continue
 
 				if(!istype(wearer) || !istype(piece) || !istype(compare_piece) || !msg_type)
-					if(wearer) to_chat(wearer, SPAN_WARNING("You must remain still while the suit is adjusting the components."))
+					if(wearer) to_chat(wearer, SPAN_WARNING("The suit can no longer adjust its components."))
 					playsound(src, 'sound/items/rfd_empty.ogg', 20, FALSE)
 					failed_to_seal = 1
 					break
 
 				if(!failed_to_seal && wearer.back == src && piece == compare_piece)
 
-					if(seal_delay && !instant && !do_after(wearer, seal_delay, src, do_flags = DO_DEFAULT & ~DO_USER_SAME_HAND))
+					if(seal_delay && !instant && !interruptible && !wait_for_adjustment(seal_delay, progress_bar))
 						failed_to_seal = 1
+						break
 
 					update_sealed_piece_icon(piece, seal_target)
 					switch(msg_type)
@@ -413,17 +459,19 @@
 		if((wearer && !(istype(wearer) && wearer.back == src)) || (!seal_target && !suit_is_deployed()))
 			failed_to_seal = 1
 
+	if(!QDELETED(progress_bar))
+		progress_bar.end_progress()
 	sealing = null
 
 	if(failed_to_seal)
-		for(var/obj/item/piece in list(helmet,boots,gloves,chest))
+		for(var/obj/item/clothing/piece in list(helmet,boots,gloves,chest))
 			if(!piece)
 				continue
-			piece.icon_state = "[initial(icon_state)][!seal_target ? "" : "_sealed"]"
+			update_sealed_piece_icon(piece, !seal_target)
 		canremove = !seal_target
 		if(airtight)
 			update_component_sealed()
-		if(jumpsuit_was_hidden && wearer.wear_suit == chest && has_hidden_jumpsuit)
+		if(jumpsuit_was_hidden && wearer && wearer.wear_suit == chest && has_hidden_jumpsuit)
 			wearer.wear_suit.flags_inv |= HIDEJUMPSUIT
 		update_icon(1)
 		return 0
@@ -433,7 +481,7 @@
 	to_chat(wearer, SPAN_NOTICE("<b>Your entire suit [canremove ? "loosens as the components relax" : "tightens around you as the components lock into place"].</b>"))
 	playsound(src, 'sound/items/rped.ogg', 30, FALSE)
 	if (has_sealed_state)
-		icon_state = canremove ? initial(icon_state) : "[initial(icon_state)]_sealed"
+		icon_state = canremove ? item_state : "[item_state]_sealed"
 	if(dnaLock && !offline)
 		if(dnaLock != wearer.dna)
 			visible_message("[icon2html(src, viewers(get_turf(src)))] <b>[src]</b> announces, <span class='notice'>\"DNA mismatch. Unauthorized access detected.\"</span>", visible_message_flags = LOCAL_MESSAGE)
@@ -448,14 +496,15 @@
 	if(airtight)
 		update_component_sealed()
 	update_icon(1)
-	if(is_in_cycler)
+	if(is_in_cycler && initiator?.loc)
 		initiator.loc.update_icon()
-	SSstatpanels.set_action_tabs(initiator.client, initiator)
+	if(initiator?.client)
+		SSstatpanels.set_action_tabs(initiator.client, initiator)
 
 /// Sets the piece's icon and item state based on the seal target, can be overriden for custom functionality
 /obj/item/rig/proc/update_sealed_piece_icon(var/obj/item/clothing/piece, var/seal_target)
-	piece.icon_state = "[initial(icon_state)][!seal_target ? "_sealed" : ""]_[piece.clothing_class()]"
-	piece.item_state = "[initial(icon_state)][!seal_target ? "_sealed" : ""]"
+	piece.item_state = "[item_state][!seal_target ? "_sealed" : ""]"
+	piece.icon_state = "[piece.item_state]_[piece.clothing_class()]"
 
 /obj/item/rig/proc/update_component_sealed()
 	for(var/obj/item/piece in list(helmet,boots,gloves,chest))
@@ -612,12 +661,23 @@
 
 /obj/item/rig/get_mob_overlay(var/mob/living/carbon/human/H, var/mob_icon, var/mob_state, var/slot)
 	var/image/I = ..()
+	if(slot == slot_back_str)
+		add_emissive(I, mob_icon, mob_state)
 	if(length(installed_modules))
 		if((chest_type && (chest && wearer?.wear_suit == chest)))
 			for(var/obj/item/rig_module/module in installed_modules)
 				if(module.suit_overlay)
 					I.AddOverlays(image('icons/mob/rig_modules.dmi', null, module.suit_overlay))
 	return I
+
+/// Adds an emissive overlay if the worn sprite has a matching emissive state.
+/obj/item/rig/proc/add_emissive(image/worn_overlay, mob_icon, mob_state)
+	if(worn_emissives_require_power && offline)
+		return
+
+	var/emissive_state = "[mob_state]-emissive"
+	if(emissive_state in GLOB.mob_icon_icon_states[mob_icon])
+		worn_overlay.AddOverlays(emissive_appearance(mob_icon, emissive_state))
 
 /obj/item/rig/get_cell()
 	if(cell)
@@ -871,7 +931,7 @@
 			. = 1
 
 /obj/item/rig/check_equipped(mob/living/carbon/human/M, slot, assisted_equip = FALSE)
-	if(istype(M) && slot == slot_back)
+	if(istype(M) && slot == slot_back_str)
 		if(!assisted_equip && seal_delay > 0)
 			M.visible_message(SPAN_NOTICE("[M] starts putting on \the [src]..."), SPAN_NOTICE("You start putting on \the [src]..."))
 			if(!do_after(M, seal_delay))
@@ -888,17 +948,17 @@
 		return TRUE
 	return TRUE
 
-/obj/item/rig/proc/toggle_piece(var/piece, var/mob/initiator, var/deploy_mode)
+/obj/item/rig/proc/toggle_piece(var/piece, var/mob/initiator, var/deploy_mode, automatic = FALSE, immediate = FALSE)
 	if(piece_being_deployed)
 		return
 
-	if(!usr || sealing || !cell || !cell.charge)
+	if((!automatic && !initiator) || sealing || !cell || !cell.charge)
 		return
 
 	if(!istype(wearer) || !wearer.back == src)
 		return
 
-	if(initiator == wearer && (usr.stat||usr.paralysis||usr.stunned)) // If the initiator isn't wearing the suit it's probably an AI.
+	if(!automatic && initiator == wearer && initiator.incapacitated())
 		return
 
 	var/obj/item/check_slot
@@ -910,19 +970,19 @@
 
 	switch(piece)
 		if("helmet")
-			equip_to = slot_head
+			equip_to = slot_head_str
 			use_obj = helmet
 			check_slot = wearer.head
 		if("gauntlets")
-			equip_to = slot_gloves
+			equip_to = slot_gloves_str
 			use_obj = gloves
 			check_slot = wearer.gloves
 		if("boots")
-			equip_to = slot_shoes
+			equip_to = slot_shoes_str
 			use_obj = boots
 			check_slot = wearer.shoes
 		if("chest")
-			equip_to = slot_wear_suit
+			equip_to = slot_wear_suit_str
 			use_obj = chest
 			check_slot = wearer.wear_suit
 
@@ -947,11 +1007,11 @@
 			if(check_slot && check_slot == use_obj)
 				piece_being_deployed = FALSE
 				return TRUE
-			if(!do_after(wearer, 8))
+			if(!immediate && !wait_for_adjustment(8))
 				if(wearer)
-					to_chat(wearer, SPAN_WARNING("You must remain still while the suit deploys its parts."))
-					piece_being_deployed = FALSE
-					return FALSE
+					to_chat(wearer, SPAN_WARNING("The suit can no longer deploy its parts."))
+				piece_being_deployed = FALSE
+				return FALSE
 			if(!wearer || wearer.back != src) ///Prevents an edge case where a suit with a storage module can be removed while deploying, causing a runtime.
 				piece_being_deployed = FALSE
 				return FALSE
@@ -978,7 +1038,7 @@
 	piece_being_deployed = FALSE
 	return TRUE
 
-/obj/item/rig/proc/deploy(mob/M,var/sealed)
+/obj/item/rig/proc/deploy(mob/M, sealed, immediate = FALSE)
 	var/mob/living/carbon/human/H = M
 
 	if(!H || !istype(H)) return
@@ -1008,7 +1068,9 @@
 			qdel(garbage)
 
 	for(var/piece in list("helmet","gauntlets","boots",BP_CHEST))
-		toggle_piece(piece, H, ONLY_DEPLOY)
+		if(!toggle_piece(piece, H, ONLY_DEPLOY, automatic = TRUE, immediate = immediate))
+			return FALSE
+	return TRUE
 
 /obj/item/rig/proc/retract(mob/M,var/sealed)
 	var/mob/living/carbon/human/H = M
@@ -1270,15 +1332,9 @@
 		var/atom/O = wearer.loc
 		return O.relaymove(wearer, direction)
 
-	if(isturf(wearer.loc))
-		if(wearer.restrained())//Why being pulled while cuffed prevents you from moving
-			for(var/mob/M in range(wearer, 1))
-				if(M.pulling == wearer)
-					if(!M.restrained() && M.stat == 0 && M.canmove && wearer.Adjacent(M))
-						to_chat(user, SPAN_NOTICE("Your host is restrained! They can't move!"))
-						return 0
-					else
-						M.stop_pulling()
+	if(isturf(wearer.loc) && wearer.restrained())
+		to_chat(user, SPAN_NOTICE("Your host is restrained! They can't move!"))
+		return FALSE
 
 	if(wearer.pinned.len)
 		to_chat(src, "<span class='notice'>Your host is pinned to a wall by [wearer.pinned[1]]</span>!")
@@ -1297,12 +1353,14 @@
 		if(wearer.machine.relaymove(wearer, direction))
 			return
 
-	if(wearer.pulledby || wearer.buckled_to) // Wheelchair driving!
+	var/list/active_grabs = wearer.get_active_grabs()
+	if(length(active_grabs) || wearer.buckled_to) // Wheelchair driving!
 		if(istype(wearer.loc, /turf/space))
 			return // No wheelchair driving in space
-		if(istype(wearer.pulledby, /obj/structure/bed/stool/chair/office/wheelchair))
-			return wearer.pulledby.relaymove(wearer, direction)
-		else if(istype(wearer.buckled_to, /obj/structure/bed/stool/chair/office/wheelchair))
+		for(var/obj/item/grab/G as anything in active_grabs)
+			if(istype(G.grabbed, /obj/structure/bed/stool/chair/office/wheelchair))
+				return G.grabbed.relaymove(wearer, direction)
+		if(istype(wearer.buckled_to, /obj/structure/bed/stool/chair/office/wheelchair))
 			if(ishuman(wearer.buckled_to))
 				var/obj/item/organ/external/l_hand = wearer.get_organ(BP_L_HAND)
 				var/obj/item/organ/external/r_hand = wearer.get_organ(BP_R_HAND)

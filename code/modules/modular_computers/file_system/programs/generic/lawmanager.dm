@@ -24,9 +24,18 @@
 	..()
 	owner = S
 
+/datum/computer_file/program/law_manager/proc/get_law_owner()
+	if(istype(owner, /mob/living/silicon/robot/shell))
+		var/mob/living/silicon/robot/shell/shell = owner
+		var/mob/living/silicon/ai/AI = shell.get_controlling_ai()
+		if(AI)
+			return AI
+	return owner
+
 /datum/computer_file/program/law_manager/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
 		return
+	var/mob/living/silicon/owner = get_law_owner()
 
 	switch(action)
 		if("set_view")
@@ -34,8 +43,8 @@
 			return TRUE
 
 		if("law_channel")
-			if(params["law_channel"] in owner.law_channels())
-				owner.law_channel = params["law_channel"]
+			if(params["law_channel"] in src.owner.law_channels())
+				src.owner.law_channel = params["law_channel"]
 			return TRUE
 
 		if("state_law")
@@ -100,7 +109,7 @@
 				var/datum/ai_law/AL = locate(params["edit_law"]) in owner.laws.all_laws()
 				if(AL)
 					var/new_law = sanitize(input(usr, "Enter new law. Leaving the field blank will cancel the edit.", "Edit Law", AL.law))
-					if(new_law && new_law != AL.law && is_malf(usr) && !computer.use_check_and_message(usr))
+					if(new_law && new_law != AL.law && get_law_owner() == owner && is_malf(usr) && !computer.use_check_and_message(usr))
 						log_and_message_admins("has changed a law of [owner] from '[AL.law]' to '[new_law]'")
 						AL.law = new_law
 				return TRUE
@@ -113,13 +122,13 @@
 			return TRUE
 
 		if("state_laws")
-			owner.statelaws(owner.laws)
+			src.owner.statelaws(owner.laws)
 			return TRUE
 
 		if("state_law_set")
 			var/datum/ai_laws/ALs = locate(params["state_law_set"]) in (is_admin(usr) ? admin_laws : player_laws)
 			if(ALs)
-				owner.statelaws(ALs)
+				src.owner.statelaws(ALs)
 			return TRUE
 
 		if("transfer_laws")
@@ -145,6 +154,7 @@
 
 /datum/computer_file/program/law_manager/ui_data(mob/user)
 	var/list/data = list()
+	var/mob/living/silicon/owner = get_law_owner()
 
 	if(!admin_laws)
 		admin_laws = new()
@@ -177,7 +187,7 @@
 	data["isAdmin"] = is_admin(user)
 	data["view"] = current_view
 
-	data["channel"] = owner.law_channel
+	data["channel"] = src.owner.law_channel
 
 
 	return data
@@ -194,6 +204,7 @@
 	return data
 
 /datum/computer_file/program/law_manager/proc/package_laws(var/list/data, var/field, var/list/datum/ai_law/laws)
+	var/mob/living/silicon/owner = get_law_owner()
 	var/list/packaged_laws = list()
 	for(var/datum/ai_law/AL in laws)
 		packaged_laws += list(list("law" = AL.law, "index" = AL.get_index(), "state" = owner.laws.get_state_law(AL), "ref" = "[REF(AL)]"))
@@ -213,6 +224,7 @@
 	return law_sets
 
 /datum/computer_file/program/law_manager/proc/is_malf(var/mob/user)
+	var/mob/living/silicon/owner = get_law_owner()
 	return (is_admin(user) && !owner.is_slaved()) || owner.is_malf_or_traitor()
 
 /mob/living/silicon/proc/is_slaved()

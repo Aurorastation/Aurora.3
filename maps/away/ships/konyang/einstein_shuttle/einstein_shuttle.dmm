@@ -148,7 +148,7 @@
 	name = "Bathrooms";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled,
 /area/shuttle/einstein_shuttle/bathroom)
 "dY" = (
@@ -361,7 +361,7 @@
 /obj/structure/machinery/door/airlock{
 	name = "Private Room"
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/room/four)
 "kI" = (
@@ -436,7 +436,7 @@
 /obj/structure/machinery/door/airlock{
 	name = "Private Room"
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/room)
 "mo" = (
@@ -646,7 +646,7 @@
 /obj/structure/machinery/door/airlock/glass{
 	name = "Docking Port"
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/dock)
 "qH" = (
@@ -800,6 +800,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_x = 32;
 	pixel_y = 10
 	},
@@ -986,7 +987,7 @@
 /obj/structure/machinery/door/airlock{
 	name = "Private Room"
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/room/three)
 "zo" = (
@@ -1041,7 +1042,7 @@
 	name = "Cockpit";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/helm)
 "AJ" = (
@@ -1108,7 +1109,7 @@
 /obj/structure/machinery/door/airlock{
 	name = "Private Room"
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/room/two)
 "Cf" = (
@@ -1139,6 +1140,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -9
 	},
@@ -1379,7 +1381,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/starbeng)
 "Hd" = (
@@ -1465,6 +1467,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 12
 	},
@@ -1529,7 +1532,7 @@
 	name = "Conference Room";
 	dir = 1
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled,
 /area/shuttle/einstein_shuttle/conference)
 "LE" = (
@@ -1767,7 +1770,7 @@
 /area/shuttle/einstein_shuttle/porteng)
 "TM" = (
 /obj/structure/machinery/computer/ship/helm,
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/helm)
 "Uv" = (
@@ -1787,7 +1790,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/ee_spy_ship,
+/obj/effect/map_effect/marker/access/req_all/away/ee_spy_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/einstein_shuttle/porteng)
 "Ux" = (
@@ -1948,10 +1951,12 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_x = -6;
 	pixel_y = 28
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = 6;
 	pixel_y = 28
 	},
@@ -1967,6 +1972,7 @@
 	req_access = null
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_y = 22;
 	pixel_x = 6
 	},

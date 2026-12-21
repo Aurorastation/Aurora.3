@@ -10,6 +10,7 @@
 	return list(/datum/access/away/generic_away_site::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/adhomian_circus
+	starting_education = /singleton/education/offship/entertainer
 	short_name = "adhomian_circus_crew"
 	name = "Adhomian Circus Crew"
 	desc = "Crew the circus, help its crew, and serve the circus-goers."
@@ -37,6 +38,7 @@
 	shoes = /obj/item/clothing/shoes/jackboots/tajara
 
 /datum/ghostspawner/human/adhomian_circus/ringmaster
+	starting_education = /singleton/education/offship/captain
 	short_name = "adhomian_circus_ringmaster"
 	name = "Adhomian Circus Ringmaster"
 	desc = "Be the master of ceremonies for the adhomian circus."
@@ -60,10 +62,11 @@
 	head = /obj/item/clothing/head/that/ringmaster
 	suit = /obj/item/clothing/suit/storage/ringmaster
 
-	r_hand = /obj/item/cane
+	hands = list(/obj/item/cane)
 
 
 /datum/ghostspawner/human/adhomian_circus/strongman
+	starting_education = /singleton/education/offship/strongman
 	short_name = "adhomian_circus_strongman"
 	name = "Adhomian Circus Strongzhan"
 	desc = "Show the galaxy your might by performing feats of strength."
@@ -87,6 +90,7 @@
 
 
 /datum/ghostspawner/human/adhomian_circus/tamer
+	starting_education = /singleton/education/offship/entertainer
 	short_name = "adhomian_circus_tamer"
 	name = "Adhomian Circus Tamer"
 	desc = "Control Adhomian animals and make them do tricks."
@@ -112,6 +116,7 @@
 
 
 /datum/ghostspawner/human/adhomian_circus/fortune_teller
+	starting_education = /singleton/education/offship/entertainer
 	short_name = "adhomian_circus_fortune_teller"
 	name = "Adhomian Circus Fortune Teller"
 	desc = "Read the future of the circus-goers."
@@ -134,6 +139,7 @@
 
 
 /datum/ghostspawner/human/adhomian_circus/clown
+	starting_education = /singleton/education/offship/entertainer
 	short_name = "adhomian_circus_clown"
 	name = "Adhomian Circus Clown"
 	desc = "Try to be funny (or annoying) as the circus clown."

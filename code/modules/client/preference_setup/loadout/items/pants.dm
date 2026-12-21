@@ -1,5 +1,5 @@
 ABSTRACT_TYPE(/datum/gear/pants)
-	slot = slot_pants
+	slot = slot_pants_str
 
 /datum/gear/pants/trousers
 	display_name = "pants and shorts selection"
@@ -73,6 +73,7 @@ ABSTRACT_TYPE(/datum/gear/pants)
 	colorpants["shorts"] = /obj/item/clothing/pants/shorts/colourable
 	colorpants["short shorts"] = /obj/item/clothing/pants/shorts/colourable/short
 	colorpants["athletic shorts"] = /obj/item/clothing/pants/shorts/athletic/colourable
+	colorpants["cargo shorts"] = /obj/item/clothing/pants/shorts/colourable/cargo
 
 	gear_tweaks += new /datum/gear_tweak/path(colorpants)
 

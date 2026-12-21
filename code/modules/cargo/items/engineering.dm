@@ -1050,3 +1050,83 @@
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
+
+/singleton/cargo_item/steel_barricade_kits
+	category = "engineering"
+	name = "steel barricade kits"
+	supplier = "zavodskoi"
+	description = "Five ready-to-assemble steel barricade kits."
+	price = 55
+	items = list(/obj/item/stack/barricade/full)
+	container_type = "crate"
+	groupable = TRUE
+
+/singleton/cargo_item/plasteel_barricade_kits
+	category = "engineering"
+	name = "folding plasteel barricade kits"
+	supplier = "zavodskoi"
+	description = "Five ready-to-assemble folding plasteel barricade kits."
+	price = 140
+	items = list(/obj/item/stack/barricade/plasteel/full)
+	container_type = "crate"
+	groupable = TRUE
+
+/singleton/cargo_item/wooden_barricade_kits
+	category = "engineering"
+	name = "wooden barricade kits"
+	supplier = "hephaestus"
+	description = "Five ready-to-assemble wooden barricade kits."
+	price = 45
+	items = list(/obj/item/stack/barricade/wood/full)
+	container_type = "crate"
+	groupable = TRUE
+
+/singleton/cargo_item/empty_sandbags
+	category = "engineering"
+	name = "empty sandbags"
+	supplier = "hephaestus"
+	description = "Fifty empty sandbags, to be filled on site."
+	price = 30
+	items = list(/obj/item/stack/sandbags_empty/full)
+	container_type = "crate"
+	groupable = TRUE
+
+/singleton/cargo_item/filled_sandbags
+	category = "engineering"
+	name = "filled sandbags"
+	supplier = "hephaestus"
+	description = "Twenty-five filled sandbags, ready for stacking."
+	price = 45
+	items = list(/obj/item/stack/sandbags/full)
+	container_type = "crate"
+	groupable = TRUE
+
+/singleton/cargo_item/liquidbags
+	category = "engineering"
+	name = "liquid bags"
+	supplier = "zavodskoi"
+	description = "Twenty-five bags filled with impact-resistant non-Newtonian fluid, ready for stacking."
+	price = 90
+	items = list(/obj/item/stack/liquidbags/half_full)
+	container_type = "crate"
+	groupable = TRUE
+
+/singleton/cargo_item/barbed_wire
+	category = "engineering"
+	name = "barbed wire"
+	supplier = "hephaestus"
+	description = "Fifty lengths of barbed wire for fortifications."
+	price = 60
+	items = list(/obj/item/stack/barbed_wire/full)
+	container_type = "crate"
+	groupable = TRUE
+
+/singleton/cargo_item/portable_barricade
+	category = "engineering"
+	name = "portable folding barricade"
+	supplier = "zavodskoi"
+	description = "A reusable portable composite barricade."
+	price = 45
+	items = list(/obj/item/stack/folding_barricade)
+	container_type = "crate"
+	groupable = TRUE
