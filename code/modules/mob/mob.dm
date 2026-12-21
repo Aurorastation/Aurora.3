@@ -308,6 +308,9 @@
 /mob/proc/reset_view(atom/A)
 	if (client)
 		A = A ? A : eyeobj
+		var/list/view_target = list(A)
+		SEND_SIGNAL(src, COMSIG_MOB_RESET_VIEW, view_target)
+		A = view_target[1]
 		if (istype(A, /atom/movable))
 			client.perspective = EYE_PERSPECTIVE
 			client.eye = A
@@ -328,7 +331,7 @@
 	return client && istype(client.eye, /obj/structure/machinery/camera)
 
 /mob/proc/is_viewing_overmap()
-	return client && istype(client.eye, /obj/effect/overmap)
+	return client && (istype(client.eye, /obj/effect/overmap) || istype(client.eye, /obj/effect/supply_pod_overmap_marker))
 
 /mob/proc/is_viewing_remote_view()
 	return is_viewing_camera() || is_viewing_overmap()
@@ -756,6 +759,7 @@
 		lying_is_intentional = FALSE
 
 	if(buckled_to)
+		reset_pixel_shift()
 		if(buckled_to.buckle_lying != -1)
 			lying = buckled_to.buckle_lying
 			lying_is_intentional = FALSE
@@ -1197,23 +1201,19 @@
 	else
 		throw_mode_on()
 
-#define THROW_MODE_ICON 'icons/hud/cursor/throw_mode.dmi'
-
 /mob/proc/throw_mode_off()
 	src.in_throw_mode = 0
 	if(src.throw_icon) //in case we don't have the HUD and we use the hotkey
 		src.throw_icon.icon_state = "act_throw_off"
-	if(client?.mouse_pointer_icon == THROW_MODE_ICON)
-		client.mouse_pointer_icon = initial(client.mouse_pointer_icon)
+	if(client)
+		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
 
 /mob/proc/throw_mode_on()
 	src.in_throw_mode = 1
 	if(src.throw_icon)
 		src.throw_icon.icon_state = "act_throw_on"
-	if(client?.mouse_pointer_icon == initial(client.mouse_pointer_icon))
-		client.mouse_pointer_icon = THROW_MODE_ICON
-
-#undef THROW_MODE_ICON
+	if(client)
+		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
 
 /mob/proc/is_invisible_to(var/mob/viewer)
 	if(isAI(viewer))

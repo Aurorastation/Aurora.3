@@ -243,6 +243,7 @@
 
 	//If no protection of the contents, apply the EMP effect to the contents
 	if(!(. & EMP_PROTECT_CONTENTS))
+		SEND_SIGNAL(src, COMSIG_LIVING_EMP_CONTENTS, severity)
 		for(var/obj/O in get_contents())
 			O.emp_act(severity)
 
@@ -312,7 +313,7 @@
 			return
 
 		src.visible_message(SPAN_WARNING("[src] has been hit by [O]."))
-		apply_damage(throw_damage, dtype, null, damage_flags = O.damage_flags(), used_weapon = O)
+		apply_damage(throw_damage, dtype, null, damage_flags = O.damage_flags(), used_weapon = O, check_armor = throwingdatum?.check_armor)
 
 		O.throwing?.finalize(hit = TRUE, target = src)		//it hit, so stop moving
 
@@ -537,6 +538,8 @@
 	for(var/datum/action/A in actions)
 		if(A.CheckRemoval(src))
 			A.Remove(src)
+		else if(A.processing)
+			A.Process()
 
 	update_camera_view_action()
 

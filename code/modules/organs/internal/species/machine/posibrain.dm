@@ -1,4 +1,5 @@
 /obj/item/organ/internal/machine/posibrain
+	default_action_type = /datum/action/item_action/organ/internal_control
 	name = "positronic brain"
 	desc = "A cube of shining metal, four inches to a side and covered in shallow grooves."
 	icon = 'icons/obj/assemblies.dmi'

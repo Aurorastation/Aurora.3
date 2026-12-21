@@ -46,67 +46,88 @@ free to skip this step.
 However, if you want finer control over the installation or build process, you
 will need these:
 
-- [Node v22.11+](https://nodejs.org/en/download/)
-  - **LTS** release is recommended instead of latest
-  - **DO NOT install Chocolatey if Node installer asks you to!**
-- [Yarn v4.8.1+](https://yarnpkg.com/getting-started/install)
-  - Yarn is normally installed with corepack.
+- [Bun](https://bun.sh/), using the version pinned in
+  [dependencies.sh](../dependencies.sh).
+
+The build wrapper bootstraps Bun and installs frontend dependencies. Yarn is
+not required by the current tooling.
 
 ## Usage
 
 **Via provided cmd scripts (Windows)**:
 
-- `bin/tgui-build` - Build tgui in production mode and run a full suite of code
-  checks.
-- `bin/tgui-dev` - Launch a development server.
-  - `bin/tgui-dev --reload` - Reload byond cache once.
-  - `bin/tgui-dev --debug` - Run server with debug logging enabled.
+Run these commands from the repository root:
+
+- `.\bin\tgui-build.cmd` - Build tgui in production mode, lint, type-check, and
+  run tests.
+- `.\bin\tgui-dev.cmd` - Launch a development server.
+  - `.\bin\tgui-dev.cmd --reload` - Reload byond cache once.
+  - `.\bin\tgui-dev.cmd --debug` - Run server with debug logging enabled.
 
 > To open a CMD or PowerShell window in any open folder, right click **while
 > holding Shift** on any free space in the folder, then click on either
 > `Open command window here` or `Open PowerShell window here`.
 
-**Via Juke Build (cross-platform(No))**:
+**Via Juke Build (cross-platform)**:
 
-- `tools/build/build.sh tgui` - Build tgui in production mode.
-- `tools/build/build.sh tgui-dev` - Build tgui in production mode.
-  - `tools/build/build.sh tgui-dev --reload` - Reload byond cache once.
-  - `tools/build/build.sh tgui-dev --debug` - Run server with debug logging
-    enabled.
-- `tools/build/build.sh tgui-lint` - Show (and auto-fix) problems with the code.
-- `tools/build/build.sh tgui-test` - Run unit and integration tests.
-- `tools/build/build.sh tgui-analyze` - Run a bundle analyzer.
-- `tools/build/build.sh tgui-clean` - Clean up tgui folder.
+Run these commands from the repository root:
 
-> With Juke Build, you can run multiple targets together, e.g.:
->
-> ```
-> tools/build/build.sh tgui tgui-lint tgui-tsc tgui-test
-> ```
+| Purpose | Windows / PowerShell | Linux / Bash |
+| --- | --- | --- |
+| Build production bundles | `.\tools\build\build.bat tgui` | `bash tools/build/build.sh tgui` |
+| Launch a development server | `.\tools\build\build.bat tgui-dev` | `bash tools/build/build.sh tgui-dev` |
+| Reload BYOND cache once | `.\tools\build\build.bat tgui-dev --reload` | `bash tools/build/build.sh tgui-dev --reload` |
+| Enable server debug logging | `.\tools\build\build.bat tgui-dev --debug` | `bash tools/build/build.sh tgui-dev --debug` |
+| Lint and type-check without modifying files | `.\tools\build\build.bat tgui-lint` | `bash tools/build/build.sh tgui-lint` |
+| Check TypeScript types | `.\tools\build\build.bat tgui-tsc` | `bash tools/build/build.sh tgui-tsc` |
+| Run unit and integration tests | `.\tools\build\build.bat tgui-test` | `bash tools/build/build.sh tgui-test` |
+| Run a bundle analyzer | `.\tools\build\build.bat tgui-analyze` | `bash tools/build/build.sh tgui-analyze` |
+| Build icon fonts | `.\tools\build\build.bat tg-font` | `bash tools/build/build.sh tg-font` |
+| Remove generated tgui bundles and frontend dependencies | `.\tools\build\build.bat tgui-clean` | `bash tools/build/build.sh tgui-clean` |
+
+With Juke Build, you can run multiple targets together.
+
+Windows / PowerShell:
+
+```powershell
+.\tools\build\build.bat --ci tgui lint tgui-test
+```
+
+Linux / Bash:
+
+```sh
+bash tools/build/build.sh --ci tgui lint tgui-test
+```
 
 **Via Bun (cross-platform)**:
 
-Run `bun install` once to install tgui dependencies.
+Run `bun install --frozen-lockfile --ignore-scripts` from the `tgui` directory
+to install frontend dependencies, then run these commands there. The same
+commands work on Windows and Linux:
 
 - `bun tgui:build` - Build tgui in production mode.
-  - `bun tgui:build [options]` - Build tgui with custom webpack options.
+  - `bun tgui:build [options]` - Build tgui with custom Rspack options.
 - `bun tgui:dev` - Launch a development server.
   - `bun tgui:dev --reload` - Reload byond cache once.
   - `bun tgui:dev --debug` - Run server with debug logging enabled.
-- `bun tgui:lint` - Show (and auto-fix) problems with the code.
 - `bun tgui:tsc` - Check code with TypeScript compiler.
 - `bun tgui:test` - Run unit and integration tests.
 - `bun tgui:analyze` - Run a bundle analyzer.
-- `bun tgfont:build` - Build icon fonts.
+
+Linting is defined in the root package manifest. From the repository root:
+
+- `bun run tgui:lint` - Lint without modifying files.
+- `bun run tgui:fix` - Apply fixes, including unsafe fixes; review the resulting changes.
+
+The build wrapper's `tg-font` target builds icon fonts in their workspace.
 
 ## Important Memo
 
-Remember to always run a full build of tgui before submitting a PR, because it
-comes with the full suite of CI checks, and runs much faster on your computer
-than on GitHub servers. It will save you some time and possibly a few broken
-commits! Address the issues that are reported by the tooling as much as
-possible, because maintainers will beat you with a ruler and force you to
-address them anyway (unless it's a false positive or something unfixable).
+Before submitting a TGUI change, run a production build, lint, type-checking,
+and tests. The `tgui` target alone only builds production bundles; use
+`.\tools\build\build.bat --ci tgui lint tgui-test` on Windows or
+`bash tools/build/build.sh --ci tgui lint tgui-test` on Linux for all four checks.
+The Windows `.\bin\tgui-build.cmd` wrapper also runs all four checks.
 
 ## Troubleshooting
 
@@ -126,29 +147,34 @@ codebase to a location which does not contain these characters.
 This happens if your Documents folder in Windows has a custom location, for
 example in `E:\Libraries\Documents`. Development server tries its best to find
 this non-standard location (searches for a Windows Registry key), but it can
-fail. You have to run the dev server with an additional environmental variable,
-with a full path to BYOND cache.
+fail. You have to run the dev server with an additional environment variable,
+with a full path to BYOND cache. In PowerShell:
 
+```powershell
+$env:BYOND_CACHE = 'E:\Libraries\Documents\BYOND\cache'
+.\bin\tgui-dev.cmd
 ```
-BYOND_CACHE="E:/Libraries/Documents/BYOND/cache"
+
+On Linux / Bash, set the variable for the build wrapper invocation, replacing
+the example path with your BYOND cache directory:
+
+```sh
+BYOND_CACHE='/path/to/BYOND/cache' bash tools/build/build.sh tgui-dev
 ```
 
-**Webpack errors out with some cryptic messages!**
+**Production build fails**
 
-> Example: `No template for dependency: PureExpressionDependency`
-
-Webpack stores its cache on disk since tgui 4.3, and it is very sensitive to
-build configuration. So if you update webpack, or share the same cache directory
-between development and production build, it will start hallucinating.
-
-To fix this kind of problem, run `bin/tgui --clean` and try again.
+TGUI uses Rspack. Check the reported error and `rspack.config.ts`, and ensure
+dependencies match the lockfile. The documented build and lint targets run
+separately, so a successful bundle build does not guarantee a clean type-check.
 
 ## Dev Server Tools
 
 When developing with `tgui-dev-server`, you will have access to certain
 development only features.
 
-**Debug Logs.** When running server via `bin/tgui --dev --debug`, server will
+**Debug Logs.** Run `.\bin\tgui-dev.cmd --debug` on Windows or
+`bash tools/build/build.sh tgui-dev --debug` on Linux. The server will
 print debug logs and time spent on rendering. Use this information to optimize
 your code, and try to keep re-renders below 16ms.
 

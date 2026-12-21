@@ -819,7 +819,7 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 		return
 	if(stat == DEAD)
 		return
-	if(chem_effects[CE_ANTIEMETIC])
+	if(chem_effects[CE_ANTIEMETIC] || HAS_TRAIT(src, TRAIT_IRON_STOMACH))
 		to_chat(src, SPAN_WARNING("You feel a very brief wave of nausea, but it quickly disapparates."))
 		return
 
@@ -1450,9 +1450,12 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 	var/last_pixel_y = pixel_y
 	var/last_pixel_z = pixel_z
 
-	var/new_pixel_x =  default_pixel_x
-	var/new_pixel_y =  default_pixel_y
-	var/new_pixel_z =  default_pixel_z
+	var/new_pixel_x = default_pixel_x + pixel_shift_x
+	var/new_pixel_y = default_pixel_y + pixel_shift_y
+	var/new_pixel_z = default_pixel_z
+	if(isliving(src))
+		var/mob/living/living = src
+		new_pixel_z += living.surface_elevation
 
 	if(isturf(loc))
 		// One grip owns the pose: carry, then same-tile hold, then strongest shift.

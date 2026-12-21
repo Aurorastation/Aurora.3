@@ -25,6 +25,8 @@
 
 //from base of client/MouseDown(): (/client, object, location, control, params)
 #define COMSIG_CLIENT_MOUSEDOWN "client_mousedown"
+/// From client/MouseDrag(): (src_object, over_object, src_location, over_location, src_control, over_control, params).
+#define COMSIG_CLIENT_MOUSEDRAG "client_mousedrag"
 //from base of client/MouseUp(): (/client, object, location, control, params)
 #define COMSIG_CLIENT_MOUSEUP "client_mouseup"
 	#define COMPONENT_CLIENT_MOUSEUP_INTERCEPT (1<<0)
@@ -40,7 +42,7 @@
 /// Raised on a human while calculating movement delay: (&movement_tally_modifier)
 #define COMSIG_GET_MOVEMENT_TALLY "get_movement_tally"
 
-/// Raised on a human while calculating their chance to slip: ()
+/// Raised on a human while calculating their chance to slip: (&prob_slip)
 #define COMSIG_GET_SLIP_MODIFIERS "get_slip_modifiers"
 	/// Prevents the human from slipping.
 	#define COMPONENT_PREVENT_SLIP (1<<0)
@@ -82,6 +84,9 @@
 
 /// Signal raised at the end of a mob's vision update to check if signals wish to supplement their own huds.
 #define COMSIG_MOB_UPDATE_VISION "mob_update_vision"
+
+/// From /mob/reset_view(): (list/view_target). Replace view_target[1] to supply a remote eye.
+#define COMSIG_MOB_RESET_VIEW "mob_reset_view"
 
 /// Signal raised when a mob checks for their flash protection.
 #define COMSIG_GET_FLASH_PROTECTION_MODIFIERS "get_flash_protection_modifiers"

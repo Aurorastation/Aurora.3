@@ -56,7 +56,7 @@
 	/// This is an angle to rotate the colour of alarm and its light. Default is orange, so, a 45 degree angle clockwise will make it green
 	var/angle = 0
 
-	var/static/list/spinning_lights_cache = list()
+	var/list/spinning_lights_cache = list()
 
 
 /obj/structure/machinery/rotating_alarm/Initialize()

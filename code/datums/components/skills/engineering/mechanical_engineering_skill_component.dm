@@ -37,7 +37,7 @@
 
 /datum/component/skill/mechanical_engineering/proc/modify_structure_damage(owner, obj/structure/target, damage)
 	SIGNAL_HANDLER
-	if (skill_level == SKILL_LEVEL_UNFAMILIAR)
+	if (skill_level <= SKILL_LEVEL_UNFAMILIAR)
 		return
 
 	if (prob(20))
@@ -48,7 +48,7 @@
 
 /datum/component/skill/mechanical_engineering/proc/modify_mech_weld(mob/owner, obj/item/mech_component/mech_part, do_after_time, repair_value)
 	SIGNAL_HANDLER
-	if (skill_level == SKILL_LEVEL_UNFAMILIAR)
+	if (skill_level <= SKILL_LEVEL_UNFAMILIAR)
 		return
 
 	var/effective_skill = skill_level - 1

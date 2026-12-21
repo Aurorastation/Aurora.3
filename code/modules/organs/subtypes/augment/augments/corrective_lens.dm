@@ -1,4 +1,6 @@
 /obj/item/organ/internal/augment/tool/correctivelens
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "corrective lenses"
 	icon_state = "augment-tool"
 	action_button_name = "Deploy Corrective Lenses"

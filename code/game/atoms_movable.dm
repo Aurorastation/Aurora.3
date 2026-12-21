@@ -97,6 +97,11 @@
 
 	/// Holds a reference to the emissive blocker overlay
 	var/emissive_overlay
+	/// Generic blocker kept separate from machinery's emissive light overlays.
+	var/mutable_appearance/generic_emissive_blocker
+
+	/// Cached result of COMSIG_PSI_CHECK_SENSITIVITY; nulled when listeners are added or removed.
+	var/cached_psi_sensitivity
 
 	/// Whether this atom should have its dir automatically changed when it moves. Setting this to FALSE allows for things such as directional windows to retain dir on moving without snowflake code all of the place.
 	var/set_dir_on_move = TRUE
@@ -176,6 +181,7 @@
 /atom/movable/Destroy(force)
 	orbiting?.end_orbit(src)
 	QDEL_NULL(emissive_overlay)
+	generic_emissive_blocker = null
 	particles = null
 
 	if(move_packet)
@@ -374,6 +380,8 @@
 	post_buckle(buckling_atom)
 	buckled_original_layer = buckling_atom.layer
 	buckling_atom.layer = layer + 0.1
+	if(isliving(buckling_atom) && buckling_atom.buckled_to == src)
+		SEND_SIGNAL(buckling_atom, COMSIG_LIVING_SET_BUCKLED, src)
 	return TRUE
 
 /atom/movable/proc/unbuckle()
@@ -390,6 +398,8 @@
 			var/mob/living/M = MA
 			M.update_canmove()
 		post_buckle(.)
+		if(isliving(MA) && !MA.buckled_to)
+			SEND_SIGNAL(MA, COMSIG_LIVING_SET_BUCKLED, null)
 
 /atom/movable/proc/post_buckle(atom/movable/MA)
 	return
@@ -522,7 +532,7 @@
 
 	return TRUE
 
-/atom/movable/proc/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE)
+/atom/movable/proc/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	. = FALSE
 
 	if(QDELETED(src))
@@ -567,6 +577,7 @@
 		target_zone = thrower.zone_sel
 
 	var/datum/thrownthing/thrown_thing = new(src, target, get_dir(src, target), range, speed, thrower, diagonals_first, force, gentle, callback, target_zone)
+	thrown_thing.check_armor = check_armor
 
 	var/dist_x = abs(target.x - src.x)
 	var/dist_y = abs(target.y - src.y)
@@ -613,23 +624,29 @@
 	src.throw_at(pick(turfs), maxrange, speed)
 
 /atom/movable/proc/update_emissive_blocker()
+	if(generic_emissive_blocker)
+		CutOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+		generic_emissive_blocker = null
 	if(emissive_overlay)
 		CutOverlays(emissive_overlay)
 
 	switch(blocks_emissive)
 		if(EMISSIVE_BLOCK_GENERIC)
-			var/mutable_appearance/gen_emissive_blocker = mutable_appearance(icon, icon_state, plane = EMISSIVE_PLANE, alpha = src.alpha)
-			gen_emissive_blocker.color = GLOB.em_block_color
-			gen_emissive_blocker.dir = dir
-			gen_emissive_blocker.appearance_flags |= appearance_flags
-			emissive_overlay = gen_emissive_blocker
-			AddOverlays(emissive_overlay)
+			generic_emissive_blocker = get_generic_emissive_blocker()
+			emissive_overlay = generic_emissive_blocker
+			AddOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
 
 		if(EMISSIVE_BLOCK_UNIQUE)
 			render_target = REF(src)
 			em_block = new(src, render_target)
 			emissive_overlay = em_block
 			AddOverlays(emissive_overlay)
+
+/atom/movable/proc/get_generic_emissive_blocker()
+	var/mutable_appearance/blocker = emissive_blocker(icon, icon_state, alpha = alpha)
+	blocker.dir = dir
+	blocker.appearance_flags |= appearance_flags
+	return blocker
 
 /atom/movable/update_icon()
 	..()
@@ -1254,7 +1271,7 @@
 /atom/movable/proc/can_attach_sticker(var/mob/user, var/obj/item/sticker/S)
 	return TRUE
 
-/atom/movable/proc/too_heavy_to_throw()
+/atom/movable/proc/too_heavy_to_throw(mob/user)
 	return FALSE
 
 /atom/movable/proc/begin_falling(var/lastloc, var/below)

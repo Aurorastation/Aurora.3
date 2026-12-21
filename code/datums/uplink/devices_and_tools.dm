@@ -34,7 +34,7 @@
 	name = "IPC surge prevention module"
 	telecrystal_cost = 3
 	path = /obj/item/stack/nanopaste/surge
-	desc = "An internal module that allow operative IPC frames to be protected from EMP pulse. The device has limited use that varies between two to five pulses"
+	desc = "Installs an internal module that protects an IPC from five EMP pulses."
 
 /datum/uplink_item/item/tools/clerical
 	name = "Morphic Clerical Kit"

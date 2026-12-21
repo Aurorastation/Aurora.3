@@ -16,14 +16,14 @@
 	if (!parent)
 		return
 
-	RegisterSignal(parent, COMSIG_PSI_CHECK_SENSITIVITY, PROC_REF(modify_sensitivity), override = TRUE)
+	REGISTER_PSI_CHECK(parent, PROC_REF(modify_sensitivity))
 	RegisterSignal(parent, COMSIG_PSI_MIND_POWER, PROC_REF(cancel_power), override = TRUE)
 
 /datum/component/psi_suppression/Destroy()
 	if (!parent)
 		return ..()
 
-	UnregisterSignal(parent, COMSIG_PSI_CHECK_SENSITIVITY)
+	UNREGISTER_PSI_CHECK(parent)
 	UnregisterSignal(parent, COMSIG_PSI_MIND_POWER)
 	return ..()
 

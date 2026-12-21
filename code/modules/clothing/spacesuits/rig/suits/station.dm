@@ -62,6 +62,7 @@
 	req_one_access = list()
 
 	allowed_module_types = MODULE_GENERAL | MODULE_UTILITY
+	initial_modules = list(/obj/item/rig_module/parking)
 
 /obj/item/clothing/suit/space/rig/industrial
 	flags_inv = HIDETAIL
@@ -69,6 +70,7 @@
 /obj/item/rig/industrial/equipped
 
 	initial_modules = list(
+		/obj/item/rig_module/parking,
 		/obj/item/rig_module/mounted/plasmacutter,
 		/obj/item/rig_module/device/drill,
 		/obj/item/rig_module/device/orescanner,
@@ -100,6 +102,7 @@
 
 /obj/item/rig/industrial/himeo/equipped
 	initial_modules = list(
+		/obj/item/rig_module/parking,
 		/obj/item/rig_module/mounted/plasmacutter,
 		/obj/item/rig_module/device/drill,
 		/obj/item/rig_module/device/orescanner,
@@ -195,6 +198,7 @@
 	desc = "An advanced voidsuit that protects against hazardous, low pressure environments. Shines with a high polish."
 	icon = 'icons/obj/item/clothing/rig/ce.dmi'
 	icon_state = "ce_rig"
+	reset_modkit_on_round_departure = TRUE
 	icon_supported_species_tags = list("ipc", "skr", "taj", "una")
 	armor = list(
 		MELEE = ARMOR_MELEE_RESISTANT,
