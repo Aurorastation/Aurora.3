@@ -948,7 +948,7 @@
 /area/racers)
 "exI" = (
 /obj/structure/machinery/mech_recharger,
-/mob/living/bot/medbot,
+/mob/living/bot/medbot/prefilled,
 /turf/simulated/floor/plating,
 /area/racers)
 "eyU" = (

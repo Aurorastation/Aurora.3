@@ -1,12 +1,14 @@
 #define MEDIBOT_TREATMENT_BANDAGE "bandage"
 #define MEDIBOT_TREATMENT_DISINFECT "disinfect"
 #define MEDIBOT_TREATMENT_SALVE "salve"
+#define MEDIBOT_TREATMENT_SPLINT "splint"
 #define MEDIBOT_TREATMENT_INJECT "inject"
 #define MEDIBOT_TREATMENT_BEAKER "beaker"
 #define MEDIBOT_TREATMENT_TRIAGE "triage"
 
 #define MEDIBOT_MAX_BANDAGES 20
 #define MEDIBOT_MAX_OINTMENT 20
+#define MEDIBOT_MAX_SPLINTS 5
 #define MEDIBOT_MAX_MEDICINE 60
 /// Units of sterilizine used to disinfect one wound
 #define MEDIBOT_STERILIZINE_PER_WOUND 2
@@ -14,6 +16,8 @@
 /// Time taken to treat a wound or give an injection, deliberately slower than a trained medic
 #define MEDIBOT_TREATMENT_TIME (3 SECONDS)
 #define MEDIBOT_TRIAGE_TIME (1 SECONDS)
+/// Splinting takes longer than other treatments, as it does for people
+#define MEDIBOT_SPLINT_TIME (7 SECONDS)
 
 /// Wounds below this damage are only treated if they are bleeding
 #define MEDIBOT_MINOR_WOUND_DAMAGE 5
@@ -31,7 +35,7 @@
 /datum/medibot_treatment
 	/// One of the `MEDIBOT_TREATMENT_*` values
 	var/action
-	/// The limb being treated, for bandaging, disinfecting and salving
+	/// The limb being treated, for bandaging, disinfecting, salving and splinting
 	var/obj/item/organ/external/limb
 	/// The wound being treated, for bandaging and disinfecting
 	var/datum/wound/wound
@@ -79,21 +83,33 @@
 	var/declare_treatment = 0 //When attempting to treat a patient, should it notify everyone wearing medhuds?
 	/// Whether this medibot applies triage tags to its patients
 	var/triage_enabled = TRUE
+	/// Whether this medibot gives injections. Emagging it overrides this.
+	var/injection_enabled = TRUE
+	/// Whether this medibot dresses wounds, using gauze, ointment and antiseptic
+	var/bandaging_enabled = TRUE
+	/// Whether this medibot splints broken limbs
+	var/splinting_enabled = TRUE
+	/// Whether this medibot says what it is doing as it treats someone
+	var/narrate_treatment = TRUE
+	/// The last thing we said about our work, so that we do not repeat it for every wound on a limb
+	var/last_narration
 
 	//Supplies
 	/// Number of wounds which can still be bandaged
-	var/bandage_charges = MEDIBOT_MAX_BANDAGES
+	var/bandage_charges = 0
 	/// Number of limbs which can still be salved
-	var/ointment_charges = MEDIBOT_MAX_OINTMENT
+	var/ointment_charges = 0
+	/// Number of broken limbs which can still be splinted
+	var/splint_charges = 0
 	/// Stored medicine. Key is a `/singleton/reagent` typepath, value is the number of units left
 	var/list/medicine_stock = list(
-		/singleton/reagent/inaprovaline = MEDIBOT_MAX_MEDICINE,
-		/singleton/reagent/bicaridine = MEDIBOT_MAX_MEDICINE,
-		/singleton/reagent/kelotane = MEDIBOT_MAX_MEDICINE,
-		/singleton/reagent/dylovene = MEDIBOT_MAX_MEDICINE,
-		/singleton/reagent/dexalin = MEDIBOT_MAX_MEDICINE,
-		/singleton/reagent/perconol = MEDIBOT_MAX_MEDICINE,
-		/singleton/reagent/sterilizine = MEDIBOT_MAX_MEDICINE,
+		/singleton/reagent/inaprovaline = 0,
+		/singleton/reagent/bicaridine = 0,
+		/singleton/reagent/kelotane = 0,
+		/singleton/reagent/dylovene = 0,
+		/singleton/reagent/dexalin = 0,
+		/singleton/reagent/perconol = 0,
+		/singleton/reagent/sterilizine = 0,
 	)
 
 /mob/living/bot/medbot/Initialize()
@@ -103,6 +119,17 @@
 
 	. = ..()
 
+
+/// A medibot which starts with a full set of supplies, for mappers and admins
+/mob/living/bot/medbot/prefilled
+
+/mob/living/bot/medbot/prefilled/Initialize()
+	. = ..()
+	bandage_charges = MEDIBOT_MAX_BANDAGES
+	ointment_charges = MEDIBOT_MAX_OINTMENT
+	splint_charges = MEDIBOT_MAX_SPLINTS
+	for(var/reagent_type in medicine_stock)
+		medicine_stock[reagent_type] = MEDIBOT_MAX_MEDICINE
 
 /mob/living/bot/medbot/Destroy()
 	patient = null
@@ -150,6 +177,7 @@
 
 			patient = candidate
 			frustration = 0
+			last_narration = null
 			if(candidate.stat != DEAD && last_newpatient_speak + 30 SECONDS < world.time)
 				say(pick("Hey, [candidate.name]! Hold on, I'm coming.", "Wait [candidate.name]! I want to help!", "[candidate.name], you appear to be injured!"))
 				custom_emote(VISIBLE_MESSAGE, "points at [candidate.name].")
@@ -180,7 +208,12 @@
 	currently_healing = 1
 	update_icon()
 
-	var/treatment_time = treatment.action == MEDIBOT_TREATMENT_TRIAGE ? MEDIBOT_TRIAGE_TIME : MEDIBOT_TREATMENT_TIME
+	var/treatment_time = MEDIBOT_TREATMENT_TIME
+	switch(treatment.action)
+		if(MEDIBOT_TREATMENT_TRIAGE)
+			treatment_time = MEDIBOT_TRIAGE_TIME
+		if(MEDIBOT_TREATMENT_SPLINT)
+			treatment_time = MEDIBOT_SPLINT_TIME
 	if(treatment.injection_zone)
 		// Thick suits with an injection port take longer to get through.
 		treatment_time *= H.can_inject(src, FALSE, treatment.injection_zone)
@@ -194,8 +227,41 @@
 	currently_healing = 0
 	update_icon()
 
+/// Says what we are doing, unless narration is off or we have only just said it
+/mob/living/bot/medbot/proc/narrate(text)
+	if(!narrate_treatment || text == last_narration)
+		return
+
+	last_narration = text
+	say(text)
+
+/// Returns the line we say when starting a step of treatment, or null if there is nothing to say yet
+/mob/living/bot/medbot/proc/get_narration(mob/living/carbon/human/target, datum/medibot_treatment/treatment)
+	// An emagged medibot does not admit to what it is injecting.
+	if(emagged)
+		return "Hold still, [target.name]."
+
+	switch(treatment.action)
+		if(MEDIBOT_TREATMENT_BANDAGE)
+			return "Bandaging your [treatment.limb.name], [target.name]."
+		if(MEDIBOT_TREATMENT_DISINFECT)
+			return "Disinfecting your [treatment.limb.name], [target.name]."
+		if(MEDIBOT_TREATMENT_SALVE)
+			return "Salving the burns on your [treatment.limb.name], [target.name]."
+		if(MEDIBOT_TREATMENT_SPLINT)
+			return "Splinting your [treatment.limb.name], [target.name]. Try not to move it."
+		if(MEDIBOT_TREATMENT_INJECT)
+			var/singleton/reagent/medicine = GET_SINGLETON(treatment.reagent_type)
+			return "Injecting you with [medicine.name], [target.name]."
+		if(MEDIBOT_TREATMENT_BEAKER)
+			return "Injecting you from my beaker, [target.name]."
+
 /// Tells onlookers, and medical HUD wearers if enabled, what we are about to do
 /mob/living/bot/medbot/proc/announce_treatment(mob/living/carbon/human/target, datum/medibot_treatment/treatment)
+	var/narration = get_narration(target, treatment)
+	if(narration)
+		narrate(narration)
+
 	switch(treatment.action)
 		if(MEDIBOT_TREATMENT_BANDAGE)
 			visible_message(SPAN_NOTICE("[src] starts bandaging [target]'s [treatment.limb.name]."))
@@ -203,6 +269,8 @@
 			visible_message(SPAN_NOTICE("[src] starts disinfecting [target]'s [treatment.limb.name]."))
 		if(MEDIBOT_TREATMENT_SALVE)
 			visible_message(SPAN_NOTICE("[src] starts salving [target]'s [treatment.limb.name]."))
+		if(MEDIBOT_TREATMENT_SPLINT)
+			visible_message(SPAN_NOTICE("[src] starts splinting [target]'s [treatment.limb.name]."))
 		if(MEDIBOT_TREATMENT_INJECT, MEDIBOT_TREATMENT_BEAKER)
 			visible_message(SPAN_WARNING("[src] is trying to inject [target]!"))
 		if(MEDIBOT_TREATMENT_TRIAGE)
@@ -235,6 +303,11 @@
 			playsound(src, SFX_OINTMENT, 25)
 			refresh_limb(target, treatment.limb)
 
+		if(MEDIBOT_TREATMENT_SPLINT)
+			treatment.limb.status |= ORGAN_SPLINTED
+			splint_charges--
+			visible_message(SPAN_NOTICE("[src] splints [target]'s [treatment.limb.name]."))
+
 		if(MEDIBOT_TREATMENT_INJECT)
 			var/amount = injection_amount
 			// The emagged reagent is synthesized, so it has no stock to run out of.
@@ -245,7 +318,7 @@
 			visible_message(SPAN_WARNING("[src] injects [target] with the syringe!"))
 
 		if(MEDIBOT_TREATMENT_BEAKER)
-			reagent_glass.reagents.trans_to_mob(target, injection_amount, CHEM_BLOOD)
+			reagent_glass.reagents.trans_to_mob(target, get_safe_beaker_amount(target), CHEM_BLOOD)
 			visible_message(SPAN_WARNING("[src] injects [target] with the syringe!"))
 
 		if(MEDIBOT_TREATMENT_TRIAGE)
@@ -265,9 +338,11 @@
 	visible_message(SPAN_NOTICE("[src] tags [target] as <b>[new_tag]</b>."))
 
 	if(new_tag != TRIAGE_RED)
+		narrate("Tagging [target.name] as [new_tag].")
 		return
 
-	say("[target.name] needs a doctor!")
+	// A critical patient is called out even with narration off.
+	say("Tagging [target.name] as [new_tag]. [target.name] needs a doctor!")
 	if(declare_treatment)
 		var/area/location = get_area(src)
 		broadcast_medical_hud_message("[src] has tagged <b>[target]</b> as critical in <b>[location]</b>", src)
@@ -294,6 +369,10 @@
 		return
 
 	. = get_triage_treatment(target)
+	if(.)
+		return
+
+	. = get_splint_treatment(target)
 	if(.)
 		return
 
@@ -334,6 +413,9 @@
  * Returns a `/datum/medibot_treatment`, or null
  */
 /mob/living/bot/medbot/proc/get_wound_treatment(mob/living/carbon/human/target, action, bleeding_only = FALSE)
+	if(!bandaging_enabled)
+		return null
+
 	switch(action)
 		if(MEDIBOT_TREATMENT_BANDAGE)
 			if(bandage_charges <= 0)
@@ -366,6 +448,18 @@
 			if(is_needed)
 				return new /datum/medibot_treatment(action, limb, wound)
 
+/// Returns a treatment to splint one of the patient's broken limbs, or null
+/mob/living/bot/medbot/proc/get_splint_treatment(mob/living/carbon/human/target)
+	if(!splinting_enabled || splint_charges <= 0)
+		return null
+
+	var/static/list/splintable_limbs = list(BP_L_ARM, BP_R_ARM, BP_L_LEG, BP_R_LEG, BP_L_HAND, BP_R_HAND, BP_L_FOOT, BP_R_FOOT)
+	for(var/obj/item/organ/external/limb as anything in target.organs)
+		if(!(limb.status & ORGAN_BROKEN) || (limb.status & ORGAN_SPLINTED))
+			continue
+		if((limb.limb_name in splintable_limbs) && can_treat_limb(target, limb))
+			return new /datum/medibot_treatment(MEDIBOT_TREATMENT_SPLINT, limb)
+
 /// Whether first aid can be applied to a limb. Robotic limbs, surgical incisions and spacesuits all prevent it.
 /mob/living/bot/medbot/proc/can_treat_limb(mob/living/carbon/human/target, obj/item/organ/external/limb)
 	if((limb.status & (ORGAN_ASSISTED|ORGAN_ROBOT)) || limb.open)
@@ -388,6 +482,9 @@
 
 /// Picks a medicine to inject, based on the kinds of injury the patient has
 /mob/living/bot/medbot/proc/get_injection_treatment(mob/living/carbon/human/target)
+	if(!injection_enabled)
+		return null
+
 	var/injection_zone = find_injection_zone(target)
 	if(!injection_zone)
 		return null
@@ -401,7 +498,7 @@
 		if(!has_brute && !has_burn && !has_toxin && !has_oxygen_loss)
 			return null
 		for(var/reagent_type in reagent_glass.reagents.reagent_volumes)
-			if(target.reagents.has_reagent(reagent_type))
+			if(has_medicine(target, reagent_type))
 				return null
 
 		var/datum/medibot_treatment/beaker_treatment = new(MEDIBOT_TREATMENT_BEAKER)
@@ -424,7 +521,7 @@
 		indicated_medicines += /singleton/reagent/perconol
 
 	for(var/reagent_type in indicated_medicines)
-		if(medicine_stock[reagent_type] <= 0 || target.reagents.has_reagent(reagent_type))
+		if(medicine_stock[reagent_type] <= 0 || has_medicine(target, reagent_type))
 			continue
 
 		var/datum/medibot_treatment/treatment = new(MEDIBOT_TREATMENT_INJECT)
@@ -432,8 +529,33 @@
 		treatment.injection_zone = injection_zone
 		return treatment
 
+/// Whether the patient already has a reagent in their blood, or in their stomach waiting to be absorbed
+/mob/living/bot/medbot/proc/has_medicine(mob/living/carbon/human/target, reagent_type)
+	if(target.reagents.has_reagent(reagent_type))
+		return TRUE
+
+	var/datum/reagents/ingested = target.get_ingested_reagents()
+	return ingested?.has_reagent(reagent_type)
+
+/// How much of the beaker we can inject without any one reagent in the mix exceeding its overdose level
+/mob/living/bot/medbot/proc/get_safe_beaker_amount(mob/living/carbon/human/target)
+	. = injection_amount
+	for(var/reagent_type in reagent_glass.reagents.reagent_volumes)
+		var/singleton/reagent/reagent = GET_SINGLETON(reagent_type)
+		var/overdose_volume = reagent.get_overdose(target)
+		if(!overdose_volume)
+			continue
+
+		var/share_of_mix = REAGENT_VOLUME(reagent_glass.reagents, reagent_type) / reagent_glass.reagents.total_volume
+		. = min(., overdose_volume / share_of_mix)
+
+/// Whether inaprovaline is called for, either for the heart and brain or to stabilise someone in serious condition
 /mob/living/bot/medbot/proc/needs_stabilising(mob/living/carbon/human/target)
 	if(target.is_asystole() || target.getBrainLoss() >= heal_threshold)
+		return TRUE
+
+	var/condition = assess_triage(target)
+	if(condition == TRIAGE_RED || condition == TRIAGE_YELLOW)
 		return TRUE
 
 	if(target.species.flags & NO_BLOOD)
@@ -449,7 +571,10 @@
 		/singleton/reagent/tramarine,
 		/singleton/reagent/oxycomorphine,
 	)
-	return target.reagents.has_any_reagent(strong_painkillers)
+	for(var/reagent_type in strong_painkillers)
+		if(has_medicine(target, reagent_type))
+			return TRUE
+	return FALSE
 
 /// Returns a treatment to change the patient's triage tag, or null if it should be left alone
 /mob/living/bot/medbot/proc/get_triage_treatment(mob/living/carbon/human/target)
@@ -542,11 +667,14 @@
 	data["locked"] = locked
 	data["maintenance_panel"] = open
 	data["can_configure"] = can_configure(user)
+	data["patient"] = QDELETED(patient) ? null : patient.name
 
 	data["bandages"] = bandage_charges
 	data["max_bandages"] = MEDIBOT_MAX_BANDAGES
 	data["ointment"] = ointment_charges
 	data["max_ointment"] = MEDIBOT_MAX_OINTMENT
+	data["splints"] = splint_charges
+	data["max_splints"] = MEDIBOT_MAX_SPLINTS
 	data["max_medicine"] = MEDIBOT_MAX_MEDICINE
 
 	var/list/medicines = list()
@@ -564,7 +692,11 @@
 	data["use_beaker"] = use_beaker
 	data["declare_treatment"] = declare_treatment
 	data["triage_enabled"] = triage_enabled
+	data["injection_enabled"] = injection_enabled
+	data["bandaging_enabled"] = bandaging_enabled
+	data["splinting_enabled"] = splinting_enabled
 	data["speech"] = speech
+	data["narrate_treatment"] = narrate_treatment
 	data["message"] = message ? html_decode(message) : null
 	return data
 
@@ -616,14 +748,26 @@
 		if("declare_treatment")
 			declare_treatment = !declare_treatment
 
+		if("bandaging")
+			bandaging_enabled = !bandaging_enabled
+
+		if("splinting")
+			splinting_enabled = !splinting_enabled
+
+		if("injections")
+			injection_enabled = !injection_enabled
+
 		if("triage")
 			triage_enabled = !triage_enabled
+
+		if("narrate")
+			narrate_treatment = !narrate_treatment
 
 		if("speaker")
 			speech = !speech
 
 		if("set_message")
-			var/new_message = tgui_input_text(user, "What will this medbot say?", "Set Message")
+			var/new_message = tgui_input_text(user, "What will this medbot say?", "Set Catchphrase")
 			if(!new_message || !can_configure(user) || !has_ui_access(user))
 				return
 			message = new_message
@@ -672,6 +816,15 @@
 
 	if(istype(attacking_item, /obj/item/stack/medical/ointment))
 		ointment_charges += load_supplies(attacking_item, user, MEDIBOT_MAX_OINTMENT - ointment_charges)
+		SStgui.update_uis(src)
+		return 1
+
+	if(istype(attacking_item, /obj/item/stack/medical/splint))
+		// Makeshift splints only fit arms and legs, while ours are used on hands and feet too.
+		if(istype(attacking_item, /obj/item/stack/medical/splint/makeshift))
+			to_chat(user, SPAN_WARNING("\The [src] can only use proper medical splints."))
+			return 1
+		splint_charges += load_supplies(attacking_item, user, MEDIBOT_MAX_SPLINTS - splint_charges)
 		SStgui.update_uis(src)
 		return 1
 
@@ -808,15 +961,18 @@
 #undef MEDIBOT_TREATMENT_BANDAGE
 #undef MEDIBOT_TREATMENT_DISINFECT
 #undef MEDIBOT_TREATMENT_SALVE
+#undef MEDIBOT_TREATMENT_SPLINT
 #undef MEDIBOT_TREATMENT_INJECT
 #undef MEDIBOT_TREATMENT_BEAKER
 #undef MEDIBOT_TREATMENT_TRIAGE
 #undef MEDIBOT_MAX_BANDAGES
 #undef MEDIBOT_MAX_OINTMENT
+#undef MEDIBOT_MAX_SPLINTS
 #undef MEDIBOT_MAX_MEDICINE
 #undef MEDIBOT_STERILIZINE_PER_WOUND
 #undef MEDIBOT_TREATMENT_TIME
 #undef MEDIBOT_TRIAGE_TIME
+#undef MEDIBOT_SPLINT_TIME
 #undef MEDIBOT_MINOR_WOUND_DAMAGE
 #undef MEDIBOT_INFECTABLE_WOUND_DAMAGE
 #undef MEDIBOT_PAIN_THRESHOLD
