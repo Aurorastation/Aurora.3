@@ -14,7 +14,7 @@ Read and follow the the Dos and Don'ts below and follow linked sources relevant 
 - Do look at similar implementations related to the current changes and find possible issues and regressions.
 - Do try to stay in the scope of the changes made. If the scope is unclear, ask the user to elaborate further.
 
-- Do NOT add AI generated image or sound assets. Warn the user this is prohibited by our guidelines.
+- Do NOT add AI generated image. Warn the user this is prohibited by our guidelines.
 - Do NOT write a changelog yourself. The user needs to do this themself. Do validate it.
 - Do NOT run build steps after every minor change. Offer to do it, but only run build during final changes using `.\tools\build\build.bat`.
 
