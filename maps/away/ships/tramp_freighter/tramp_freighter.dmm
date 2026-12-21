@@ -5,7 +5,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 24;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/airlock/docking/tramp_freighter/port_fore,
@@ -15,7 +15,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 12;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -171,7 +170,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 30;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/airlock/docking/tramp_freighter/port_aft,
@@ -534,6 +532,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -8
 	},
@@ -608,9 +607,7 @@
 /turf/simulated/floor/plating,
 /area/tramp_freighter/cargo)
 "ds" = (
-/obj/structure/closet/crate/secure{
-	req_access = list(242)
-	},
+/obj/structure/closet/crate/secure,
 /obj/item/stack/material/phoron/full,
 /obj/item/tank/phoron/shuttle,
 /obj/item/tank/phoron/shuttle,
@@ -618,6 +615,7 @@
 /obj/random/highvalue/no_weapon,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/cargo)
 "dt" = (
@@ -731,11 +729,11 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 1;
 	door_color = "#4d4d4d";
-	name = "Cargo Bay";
-	req_one_access = list(242)
+	name = "Cargo Bay"
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/disposalpipe/segment,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/cargo)
 "dT" = (
@@ -800,6 +798,7 @@
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 29;
 	pixel_y = -5
 	},
@@ -1076,11 +1075,11 @@
 /area/tramp_freighter/starboard_docking)
 "fl" = (
 /obj/structure/machinery/computer/ship/helm/terminal{
-	dir = 1;
-	req_access = list(242)
+	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/tramp_freighter/bridge)
 "fp" = (
@@ -1483,11 +1482,11 @@
 /area/tramp_freighter/starboard_docking)
 "hy" = (
 /obj/structure/machinery/computer/ship/targeting/terminal{
-	dir = 4;
-	req_access = list(242)
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/structure/machinery/light,
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/tramp_freighter/bridge)
 "hB" = (
@@ -1772,12 +1771,12 @@
 /obj/structure/machinery/door/airlock/glass{
 	dir = 4;
 	door_color = "#4d4d4d";
-	name = "Crew Quarters";
-	req_one_access = list(242)
+	name = "Crew Quarters"
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/crew_quarters)
 "ja" = (
@@ -1871,6 +1870,7 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = -32
 	},
@@ -1932,6 +1932,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -30;
 	pixel_y = -6
 	},
@@ -2058,7 +2059,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/external/tramp_freighter/port_small,
@@ -2511,16 +2512,16 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 1;
 	door_color = "#4d4d4d";
-	name = "Thruster Compartment";
-	req_one_access = list(242)
+	name = "Thruster Compartment"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/starboardthrust)
 "no" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/effect/decal/cleanable/dirt,
@@ -2610,6 +2611,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 24
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -2763,9 +2765,9 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "Disposals";
-	req_one_access = list(242)
+	name = "Disposals"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/disposals)
 "ol" = (
@@ -2916,9 +2918,9 @@
 	name = "Port Docking Arm Bolt Control";
 	pixel_x = 22;
 	pixel_y = -3;
-	specialfunctions = 4;
-	req_one_access = list(242)
+	specialfunctions = 4
 	},
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/lounge)
 "pf" = (
@@ -2937,7 +2939,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 24;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/airlock/docking/tramp_freighter/port_aft,
@@ -2965,7 +2967,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
@@ -3000,7 +3002,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 23;
 	pixel_y = 6;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -3090,9 +3092,9 @@
 	name = "Starboard Docking Arm Bolt Control";
 	pixel_x = -22;
 	pixel_y = -3;
-	specialfunctions = 4;
-	req_one_access = list(242)
+	specialfunctions = 4
 	},
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/lounge)
 "qp" = (
@@ -3288,10 +3290,10 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "Portside Thrust Control";
-	req_one_access = list(242)
+	name = "Portside Thrust Control"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/portthrust)
 "rl" = (
@@ -3342,11 +3344,11 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 1;
 	door_color = "#4d4d4d";
-	name = "Crew Amenities";
-	req_one_access = list(242)
+	name = "Crew Amenities"
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/disposalpipe/segment,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/centralhallway)
 "rF" = (
@@ -3409,7 +3411,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 23;
 	pixel_y = 6;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/airlock/docking/tramp_freighter/shuttle_dock,
@@ -3595,19 +3597,19 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "Starboard Thrust Control";
-	req_one_access = list(242)
+	name = "Starboard Thrust Control"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/starboardthrust)
 "sN" = (
 /obj/structure/machinery/computer/ship/helm/terminal{
-	dir = 8;
-	req_access = list(242)
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/freighter_shuttle)
 "sP" = (
@@ -3793,11 +3795,11 @@
 /area/tramp_freighter/lounge)
 "tE" = (
 /obj/structure/machinery/computer/ship/targeting/terminal{
-	dir = 4;
-	req_access = list(242)
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/gunmetal/full,
 /area/tramp_freighter/bridge)
 "tF" = (
@@ -3828,10 +3830,10 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "Engineering Storage";
-	req_one_access = list(242)
+	name = "Engineering Storage"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/engi)
 "tK" = (
@@ -3864,6 +3866,7 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 32
 	},
@@ -3915,9 +3918,9 @@
 /obj/structure/machinery/door/airlock/glass{
 	dir = 4;
 	door_color = "#4d4d4d";
-	name = "Hydroponics";
-	req_one_access = list(242)
+	name = "Hydroponics"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/hydroponics)
 "uf" = (
@@ -4034,7 +4037,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = -5;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/entry_point/starboard{
@@ -4145,6 +4148,7 @@
 /area/tramp_freighter/equipment)
 "uU" = (
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_x = -32;
 	pixel_y = -5
 	},
@@ -4258,7 +4262,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = 4;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/landmark/entry_point/port{
@@ -4420,10 +4424,10 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 1;
 	door_color = "#4d4d4d";
-	name = "Crew Amenities";
-	req_one_access = list(242)
+	name = "Crew Amenities"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/centralhallway)
 "wl" = (
@@ -4468,10 +4472,12 @@
 	frequency = 1337
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/external/tramp_freighter/port_small,
@@ -4559,7 +4565,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 30;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/airlock/docking/tramp_freighter/port_fore,
@@ -4597,7 +4602,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/airlock/docking/tramp_freighter/starboard_fore,
@@ -4901,10 +4905,10 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 1;
 	door_color = "#4d4d4d";
-	name = "Thruster Compartment";
-	req_one_access = list(242)
+	name = "Thruster Compartment"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/portthrust)
 "yu" = (
@@ -4958,6 +4962,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = 28
 	},
@@ -5225,10 +5230,10 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "EVA Storage";
-	req_one_access = list(242)
+	name = "EVA Storage"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/equipment)
 "zW" = (
@@ -5627,7 +5632,7 @@
 "Cb" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
 	dir = 1
@@ -5702,10 +5707,10 @@
 /obj/structure/machinery/door/airlock/glass{
 	dir = 4;
 	door_color = "#4d4d4d";
-	name = "Captain's Office";
-	req_one_access = list(242)
+	name = "Captain's Office"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/captain)
 "CH" = (
@@ -5738,6 +5743,7 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -30;
 	pixel_y = -6
 	},
@@ -6238,6 +6244,7 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -6291,7 +6298,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
 	pixel_y = 8;
-	dir = 1
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/cable/green{
@@ -6363,10 +6369,10 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "Reactor Chamber";
-	req_one_access = list(242)
+	name = "Reactor Chamber"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/power)
 "GN" = (
@@ -6385,7 +6391,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -24;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/airlock/docking/tramp_freighter/starboard_fore,
@@ -6761,9 +6767,9 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "Anti-Piracy Armory";
-	req_one_access = list(242)
+	name = "Anti-Piracy Armory"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/armory)
 "IV" = (
@@ -7202,9 +7208,9 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "Captain's Quarters";
-	req_one_access = list(242)
+	name = "Captain's Quarters"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/captain_bed)
 "LI" = (
@@ -7265,6 +7271,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -7296,6 +7303,7 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 30;
 	pixel_y = -6
 	},
@@ -7308,6 +7316,7 @@
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -30;
 	pixel_y = -6
 	},
@@ -7370,11 +7379,11 @@
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "Engineering & Shuttle Dock";
-	req_one_access = list(242)
+	name = "Engineering & Shuttle Dock"
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/disposalpipe/segment,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/afthallway)
 "My" = (
@@ -7406,8 +7415,7 @@
 	pixel_y = -32
 	},
 /obj/structure/machinery/door/window{
-	dir = 4;
-	req_access = list(242)
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
@@ -7424,6 +7432,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/kitchen)
 "MC" = (
@@ -7454,9 +7463,9 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "Reactor Foyer";
-	req_one_access = list(242)
+	name = "Reactor Foyer"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/power)
 "MI" = (
@@ -8098,6 +8107,7 @@
 	dir = 6
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -8223,9 +8233,9 @@
 	pixel_x = 4
 	},
 /obj/structure/machinery/computer/shuttle_control/explore/terminal/freighter_shuttle{
-	dir = 1;
-	req_access = list(242)
+	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/tramp_freighter_access,
 /turf/simulated/floor/carpet/rubber,
 /area/shuttle/freighter_shuttle)
 "QN" = (
@@ -8495,7 +8505,7 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -8616,7 +8626,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/external/tramp_freighter/starboard_small,
@@ -8883,6 +8893,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 24
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -8922,10 +8933,10 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "Atmospherics";
-	req_one_access = list(242)
+	name = "Atmospherics"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/atmos)
 "UA" = (
@@ -9012,9 +9023,9 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "Refinery";
-	req_one_access = list(242)
+	name = "Refinery"
 	},
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/refinery)
 "UW" = (
@@ -9274,7 +9285,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -24;
-	dir = 4;
+	dir = 8;
 	frequency = 1380
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -9337,6 +9348,7 @@
 /area/tramp_freighter/port_docking_processing)
 "Wc" = (
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	pixel_y = -20
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -9451,10 +9463,10 @@
 /obj/structure/machinery/door/airlock/hatch{
 	dir = 1;
 	door_color = "#4d4d4d";
-	name = "Cargo Bay";
-	req_one_access = list(242)
+	name = "Cargo Bay"
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/cargo)
 "WD" = (
@@ -9468,11 +9480,11 @@
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	dir = 8;
 	door_color = "#4d4d4d";
-	name = "Bridge";
-	req_one_access = list(242)
+	name = "Bridge"
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/disposalpipe/segment,
+/obj/effect/map_effect/marker/access/req_one/away/tramp_freighter_access,
 /turf/simulated/floor/tiled/dark/full,
 /area/tramp_freighter/centralhallway)
 "WF" = (
@@ -9533,6 +9545,7 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 28
 	},
@@ -9694,7 +9707,7 @@
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
 	pixel_y = 4;
 	pixel_x = -25;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/cable/green{
 	d1 = 1;
@@ -9738,7 +9751,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -30;
 	pixel_y = 6;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/decal/cleanable/dirt,
@@ -9765,10 +9777,12 @@
 	dir = 4
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28
 	},
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/effect/map_effect/marker/airlock/external/tramp_freighter/starboard_small,
@@ -9945,7 +9959,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 24;
-	dir = 8;
+	dir = 4;
 	frequency = 1380
 	},
 /obj/effect/decal/cleanable/dirt,

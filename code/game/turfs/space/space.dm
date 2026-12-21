@@ -96,6 +96,12 @@
 
 /turf/space/attackby(obj/item/attacking_item, mob/user)
 
+	var/obj/item/stack/material/glass/sheets = attacking_item
+	if(istype(sheets))
+		var/singleton/flooring/pane = sheets.get_build_flooring()
+		if(pane?.covers_open_space)
+			return pane.try_build(src, sheets, user)
+
 	if (istype(attacking_item, /obj/item/stack/rods))
 		var/obj/structure/lattice/L = locate(/obj/structure/lattice, src)
 		if(L)

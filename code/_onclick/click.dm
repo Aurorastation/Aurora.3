@@ -74,6 +74,9 @@
 
 	/* END Aurora snowflake */
 
+	if((LAZYACCESS(modifiers, ALT_CLICK) || LAZYACCESS(modifiers, CTRL_CLICK)) && (!can_fine_manipulate() || (isitem(A) && !can_use_held_item(A))))
+		return
+
 	if(LAZYACCESS(modifiers, SHIFT_CLICK))
 		if(LAZYACCESS(modifiers, MIDDLE_CLICK))
 			ShiftMiddleClickOn(A)
@@ -107,8 +110,13 @@
 
 	face_atom(A) // change direction to face what you clicked on
 
+	if(!LAZYACCESS(modifiers, "catcher") && A.IsObscured())
+		return
+
 	/* START Aurora snowflake */
 	if(LAZYACCESS(modifiers, RIGHT_CLICK))
+		if(!can_fine_manipulate() || (isitem(A) && !can_use_held_item(A)))
+			return
 		RightClickOn(A)
 		return TRUE
 	/* END Aurora snowflake */
@@ -121,32 +129,37 @@
 		RestrainedClickOn(A)
 		return 1
 
+	if(!can_fine_manipulate())
+		return restricted_hand_click(A, params)
+	if(isitem(A) && !can_use_held_item(A))
+		// Transfer a carried item into a real hand before operating it.
+		if(!get_active_hand())
+			var/obj/item/carried_item = A
+			carried_item.try_pickup(src)
+		return
+
 	if(in_throw_mode && (isturf(A) || isturf(A.loc)) && throw_item(A))
 		trigger_aiming(TARGET_CAN_CLICK)
 		throw_mode_off()
 		return TRUE
 
 	var/obj/item/W = get_active_hand()
+	if(W && !can_use_held_item(W))
+		return
 
 	if(W == A)
 		if(LAZYACCESS(modifiers, RIGHT_CLICK))
 			W.attack_self_secondary(src, modifiers)
 			/* START Aurora snowflake */
 			trigger_aiming(TARGET_CAN_CLICK)
-			if(hand)
-				update_inv_l_hand(FALSE)
-			else
-				update_inv_r_hand(FALSE)
+			update_inv_hands(FALSE)
 			/* END Aurora snowflake */
 			return
 		else
 			W.attack_self(src, modifiers)
 			/* START Aurora snowflake */
 			trigger_aiming(TARGET_CAN_CLICK)
-			if(hand)
-				update_inv_l_hand(FALSE)
-			else
-				update_inv_r_hand(FALSE)
+			update_inv_hands(FALSE)
 			/* END Aurora snowflake */
 			return
 
@@ -156,7 +169,14 @@
 	//Atoms on your person
 	// A is your location but is not a turf; or is on you (backpack); or is on something on you (box in backpack); sdepth is needed here because contents depth does not equate inventory storage depth.
 	var/sdepth = A.storage_depth(src)
-	if((!isturf(A) && A == loc) || (sdepth != -1 && sdepth <= 1))
+	// An open, adjacent storage HUD allows interaction with its direct contents.
+	var/open_storage_access = FALSE
+	if(s_active && (A == s_active || A.loc == s_active))
+		if(!s_active.Adjacent(src))
+			s_active.close(src)
+			return
+		open_storage_access = TRUE
+	if(open_storage_access || (!isturf(A) && A == loc) || (sdepth != -1 && sdepth <= 1))
 		if(W)
 			var/resolved = W.resolve_attackby(A, src, params)
 			if(!resolved && A && W)
@@ -237,6 +257,9 @@
 	return
 
 /mob/living/UnarmedAttack(var/atom/A, var/proximity_flag)
+	if(A?.IsObscured())
+		return FALSE
+
 	if(!(GAME_STATE & RUNLEVELS_PLAYING))
 		to_chat(src, "You cannot attack people before the game has started.")
 		return FALSE
@@ -246,6 +269,9 @@
 
 	if(check_sting(src, A))
 		return FALSE
+
+	if(a_intent != I_HELP)
+		reset_pixel_shift()
 
 	return 1
 
@@ -279,6 +305,8 @@
  * Mainly used for swapping hands
  */
 /mob/proc/MiddleClickOn(atom/A, params)
+	if(!can_fine_manipulate() || (isitem(A) && !can_use_held_item(A)))
+		return swap_hand()
 	. = SEND_SIGNAL(src, COMSIG_MOB_MIDDLECLICKON, A, params)
 	if(. & COMSIG_MOB_CANCEL_CLICKON)
 		return
@@ -317,6 +345,8 @@
 	Unused except for AI
 */
 /mob/proc/AltClickOn(atom/A)
+	if(SEND_SIGNAL(src, COMSIG_MOB_ALTCLICKON, A) & COMSIG_MOB_CANCEL_CLICKON)
+		return
 	A.AltClick(src)
 	return
 
@@ -391,6 +421,7 @@
 	return
 
 /mob/living/LaserEyes(atom/A, params)
+	reset_pixel_shift()
 	setClickCooldown(4)
 	var/turf/T = get_turf(src)
 	src.visible_message(SPAN_DANGER("\The [src]'s eyes flare with ruby light!"))
@@ -408,9 +439,13 @@
 
 // Simple helper to face what you clicked on, in case it should be needed in more than one place
 /mob/proc/face_atom(var/atom/A, var/force_face = FALSE)
-	if(!A || !x || !y || !A.x || !A.y) return
-	var/dx = A.x - x
-	var/dy = A.y - y
+	// Inventory objects have no direct map coordinates; face their containing turf.
+	var/turf/source_turf = get_turf(src)
+	var/turf/target_turf = get_turf(A)
+	if(!source_turf || !target_turf)
+		return
+	var/dx = target_turf.x - source_turf.x
+	var/dy = target_turf.y - source_turf.y
 
 	var/direction
 	if (loc == A.loc && A.atom_flags & ATOM_FLAG_CHECKS_BORDER)

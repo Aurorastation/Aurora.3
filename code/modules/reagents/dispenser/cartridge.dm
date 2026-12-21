@@ -18,7 +18,7 @@
 	var/label = ""
 	/// Whether this cartridge type uses object persistence on supported maps.
 	var/is_persistent = FALSE
-	/// Whether this cartridge originated in a non-persistent chemistry dispenser.
+	/// Whether this cartridge was created in or installed into a non-persistent chemistry dispenser.
 	var/tmp/persistence_excluded = FALSE
 	/// Whether object persistence supplied a canonical amount before atom initialization.
 	var/tmp/persistent_stock_loaded = FALSE
@@ -28,6 +28,11 @@
 	var/tmp/persistent_loaded_label
 
 	var/temperature_override = 0 //A non-zero value with set the temperature of the reagents inside to this value, in kelvin.
+
+/obj/item/reagent_containers/chem_disp_cartridge/get_persistence_hint()
+	if(is_persistent && !persistence_excluded)
+		return persistence_hint("This cartridge, its label and the remaining amount of its original reagent remain available between rounds aboard the SCCV Horizon. Added chemicals are not saved. Cartridges left in a persistent dispenser return to that dispenser.")
+	return ..()
 
 /** Returns only the cartridge's canonical reagent volume, ignoring contaminants and its mutable label. */
 /obj/item/reagent_containers/chem_disp_cartridge/proc/get_persistent_stock()
@@ -54,6 +59,11 @@
 		. += "It contains [reagents.total_volume] units of liquid."
 	if(!is_open_container())
 		. += "The cap is sealed."
+	else if(distance <= 1 && reagents?.total_volume > 0 && label && get_pharmacology_skill(user) >= SKILL_LEVEL_TRAINED)
+		var/singleton/reagent/primary = reagents.get_primary_reagent_decl()
+		if(primary && !primary.spectro_hidden)
+			if(length(reagents.reagent_volumes) > 1 || lowertext(primary.name) != lowertext(label))
+				. += SPAN_WARNING("Something seems off—the contents don't appear to match the '[label]' label.")
 
 /obj/item/reagent_containers/chem_disp_cartridge/Initialize(mapload,temperature_override)
 	. = ..()
@@ -73,11 +83,14 @@
 		persistent_stock_loaded = FALSE
 	var/obj/structure/machinery/chemical_dispenser/dispenser = loc
 	if(istype(dispenser) && dispenser.persistent_cartridges)
-		dispenser.add_cartridge(src)
+		// Mapped dispensers install restored contents in LateInitialize, after every cartridge has its saved stock.
+		if((dispenser.flags_1 & INITIALIZED_1) && !dispenser.restoring_persistent_cartridges)
+			if(!dispenser.add_cartridge(src))
+				forceMove(get_turf(dispenser))
 	else if(istype(dispenser))
 		persistence_excluded = TRUE
 	// Eligible loose cartridges and cartridges supplied by bar/coffee dispensers
-	// persist. Shared types created in a pharmacy/chemistry dispenser do not.
+	// persist. Cartridges created in or installed into pharmacy/chemistry dispensers do not.
 	if(is_persistent && !persistence_excluded && SSpersistence.map_supports_persistence)
 		SSpersistence.objectsRegisterTrack(src)
 
@@ -87,7 +100,7 @@
 	content["amount"] = get_persistent_stock()
 	content["label"] = label
 	var/obj/structure/machinery/chemical_dispenser/dispenser = loc
-	if(istype(dispenser) && dispenser.persistent_cartridges)
+	if(istype(dispenser) && dispenser.persistent_cartridges && dispenser.cartridges[label] == src)
 		content["dispenser"] = dispenser.get_persistent_cartridge_map_id()
 	else
 		content["dispenser"] = null

@@ -9,7 +9,7 @@
 	icon_state = "shieldwalloff"
 	anchored = FALSE
 	density = TRUE
-	req_access = list(/datum/access/engine_equip::id)
+	req_access = list(/datum/access/horizon/engine_equip::id)
 	/// Range at which it can pair with another shield wall generator (must be this many spaces BETWEEN THEM at maximum)
 	var/range = 9
 	var/power_state = FALSE
@@ -49,6 +49,7 @@
 		AddOverlays("+bolts")
 
 /obj/structure/machinery/shieldwallgen/attack_hand(mob/user)
+	. = ..()
 	if(!anchored)
 		to_chat(user, SPAN_WARNING("The shield generator needs to be firmly secured to the floor first."))
 		return TRUE
@@ -265,6 +266,7 @@
 	return ..()
 
 /obj/shieldwall/attack_hand(mob/user)
+	SHOULD_CALL_PARENT(FALSE)
 	to_chat(user, SPAN_WARNING("\The [src] pushes you back as you try to touch it."))
 
 /obj/shieldwall/process()

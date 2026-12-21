@@ -1,0 +1,854 @@
+2026-12-02:
+  TheGreyWolf:
+  - bugfix: Fixed a runtime related to radio accessories.
+2026-12-03:
+  DreamySkrell:
+  - code_imp: Moved away site and offship access markers under /away/ subtypes, matching
+      their access datums, and updated all maps to use the new paths.
+  FabianK3:
+  - bugfix: Fixed cryo tube patients getting stuck in the connected pipe manifold.
+  Fenodyree:
+  - bugfix: Fixes being unable to rack a gun until one second after shooting it.
+  - bugfix: Fixes self-ejecting magazines not printing their name in the message when
+      they hit the floor.
+  Geeves & TheGreyWolf:
+  - qol: Replaced the human stripping menu with a compact TGUI equipment grid, with
+      separate buttons for item interactions.
+  - rscadd: You can remove individual uniform accessories, access equipped storage,
+      adjust another person's radio, and activate or deactivate their unlocked RIG
+      through the stripping menu. These interactions take time to perform.
+  - qol: Searching pockets and bags reveals the contents without dumping everything
+      onto the floor, letting you choose what to remove.
+  - qol: Industrial IPCs can unlock their internal storage through Neural Configuration,
+      allowing other people to search it.
+  - qol: Opening an industrial IPC's groin maintenance hatch through robotics surgery
+      physically bypasses its internal-storage lock until the hatch is closed.
+  - qol: Once started, RIG deployment and seal adjustments run automatically. People
+      can move during the process, and an unconscious wearer does not prevent the
+      suit from finishing.
+  GeneralCamo:
+  - bugfix: Communications console announcements now preserve paragraph breaks while
+      retaining speech impediments.
+  - rscadd: Failed communications console speech now broadcasts an ellipsis and shows
+      an awkward silence locally.
+  Hellfirejag:
+  - rscadd: Implemented the Xenobotany skill and associated pointer signals (also
+      integrated with the Morale component), granting progressive bonuses to plant
+      genetics machinery, obfuscated gene mask decoding, floral somatorays and directed
+      mutations, Plant Analyzer diagnostics, tissue sampling, exoplanet flora harvesting,
+      and hazardous/spreading flora handling.
+  - bugfix: Fixed the Xenobiology skill singleton referencing the Xenobotany skill
+      component instead of the Xenobiology skill component.
+  - rscadd: Added UV-Trichromacy as a new colorblindness option.
+  TheGreyWolf:
+  - rscadd: Fixed some recipe issues with the new options in the protolathe.
+  - bugfix: Cartridges installed in pharmacy and chemistry dispensers no longer persist
+      between rounds.
+  - rscadd: The various handguns on the Horizon now come unloaded. The mag is now
+      instead found in the same locker.
+  - rscadd: The Captain and Head of Security receive an energy pistol, while the rest
+      of command receive a .45.
+  - bugfix: Fixes a divide by zero runtime related to fires.
+  - bugfix: Fixed some issues with sparks, hopefully.
+  - bugfix: Fixed antag prefs not loading correctly.
+  - rscadd: Added persistence notes to all persistent objects.
+  - bugfix: Fixed some issues with the vaurca zweihander item.
+  - rscadd: It is now possible to lean on glass panes.
+  - rscadd: Request consoles now beep when low on paper.
+  - bugfix: Fixed some landmark errors on the runtime dev map.
+  - bugfix: Fixed various errors and issues with the merchant console.
+  - bugfix: Fixed a runtime related to ores.
+  TheGreyWolf & ontzaglijk:
+  - rscadd: Added digital cameras.
+  - bugfix: Stopped camears from taking photos when placing them down.
+  - rscadd: Borgs and the AI now use the digital camera UI for stored photos and adjusting
+      photo size.
+  diggiez:
+  - bugfix: Hivenet Echoes are properly synced to give the exact same message for
+      all Vaurcae, and trigger at the same time.
+  rattydew:
+  - rscadd: Spit-polishes the machinist's workshop a little, hopefully making more
+      dynamic use of its space.
+2026-12-04:
+  DreamySkrell:
+  - rscadd: Loadout search now searches all items (names, descriptions and variants
+      like passports), not only the ones shown by the selected tags. It's also instant
+      now.
+  - rscadd: Adds an Identification loadout tag for badges, passports, passcards, visas
+      and dogtags.
+  - rscadd: Loadout items you can't afford are greyed out, and the ones your character
+      can't take say why.
+  - rscadd: Loadout items can be sorted by name, cost or chosen first.
+  - qol: Showing your chosen loadout items no longer clears the selected tags.
+  - code_imp: The loadout item catalog is sent to the UI once, and filtering is done
+      on the client.
+  Geeves & TheGreyWolf:
+  - qol: PDAs now automatically connect to the ringer terminals relevant to their
+      owner's job.
+  Hellfirejag:
+  - rscadd: Forensics audio cues now only play while Noir Vision is active.
+  - rscadd: Noir vision now highlights bullet holes, discarded weapons, severed limbs,
+      and organs
+  - rscadd: Alt-clicking on an item while Noir Vision is active now places a mind
+      palace marker on it visible only to the detective.
+  - rscadd: Characters receiving a speech from Ministry or Leadership are now prompted
+      on if they want to accept the resulting moodlet.
+  - bugfix: Speeches from Ministry and Leadership no longer apply moodlets to characters
+      that cant understand the language used.
+  - rscadd: Implemented the Xenoarchaeology skill. It provides both a variety of QoL
+      features for an actual xenoarchaologist, and also serves as a general purpose
+      'Rogue' skill for expedition focused characters. High ranks in xenoarchaology
+      allow characters to identify, disarm, and occasionally avoid traps.
+  - rscadd: AI mobs now have smooth movement.
+  TheGreyWolf:
+  - bugfix: People can no longer be polymorphed into crates in certain circumstances.
+  - bugfix: Fixed some bugs that might be related to the lack of arrival announcements.
+  - rscadd: Added a surgery wardrobe to the operating theatre and autopsy.
+  - rscadd: Added Kathira's document case custom item.
+  geeves:
+  - rscadd: Build walkable glass floors over open space with reinforced glass sheets.
+      Connected panes share a frame around their perimeter. Glass sprites are from
+      /tg/station.
+2026-12-05:
+  Fenodyree:
+  - bugfix: Fixes being able to remove shrapnel from the other side of the room.
+  - rscadd: Adds keyhole surgery, which allows for shrapnel removal without cutting
+      the ribcage, or retracting the skin.  Requires a patient monitoring console
+      connected to an operating table.
+  Hellfirejag:
+  - rscadd: Pilot (Mechs) now gives a pilot a scaling chance to 'torso twist' to shield
+      against pilot injury by taking a hit on the mech instead.
+  - bugfix: Mech ranged attacks now properly querry the pilot for skills rather than
+      the mech.
+  - rscadd: Pilot (Mechs) now influences the damage and attack speed of mech punches.
+  - rscadd: Fully implemented the Atmospherics Systems skill.
+  - rscadd: Pipework and inline atmospherics devices now scale fastening, unfastening,
+      and pressurized pipe bleeding times with Atmospherics Systems rank, and pipe
+      wrenches now work consistently across all inline atmospherics devices and allow
+      direct single-step layer selection at Trained+.
+  - rscadd: Examining pipes, canisters, portable atmospherics units, and gas tanks
+      within 1 tile now provides tactile and visual pressure/temperature diagnostics
+      scaling with Atmospherics Systems rank.
+  - rscadd: Gas Analyzer readouts now scale with Atmospherics Systems rank, from basic
+      everyday gas identification at Unfamiliar to partial pressures (kPa) and hazard
+      tags at Trained, and heat capacity (J/K) plus fuel/oxidizer combustion and auto-ignition
+      assessments at Professional.
+  - rscadd: Unfamiliar Atmospherics Systems users now set pressure regulators with
+      slight imprecision, take longer to configure complex atmospherics machinery
+      and custom Air Alarm thresholds, and forget to close canister release valves
+      when removing holding tanks.
+  - rscadd: Trained+ Atmospherics Systems unlocks flatpak assembly for Gas Heaters,
+      Gas Coolers, Oxygen Regenerators, Area Air Control Consoles, and Atmospheric
+      Alert Consoles.
+  - rscadd: Inflatable barrier deployment/deflation, vent welding, portable atmospherics
+      connection, and fire extinguisher spray cooldown and reagent conservation now
+      scale with Atmospherics Systems rank.
+  - rscadd: Atmospherics Systems now grants a 0% / 25% / 50% / 100% chance to reflexively
+      exhale and negate low-pressure/vacuum lung ruptures.
+  TheGreyWolf:
+  - bugfix: Grabbing someone leaning against a wall now ends their lean.
+  - bugfix: Fixed various issues with prosthetic surgeries on organics using the incorrect
+      skill.
+  - bugfix: Prevented people from getting double organs during transplants.
+  - bugfix: Mech pilots can once again use visible emotes.
+  - bugfix: Centered the text on mech HUD buttons.
+  - bugfix: Legged and hovering mechs can cross railings, platforms, and tables.
+  - rscadd: Running a mech on harm intent rams low obstacles, damaging those that
+      can be broken.
+  - bugfix: Moving between decks with a jetpack now brings along ordinary grabs and
+      pulled objects, including air bubbles, when their passage is clear.
+  - bugfix: Grabbed and pulled people or objects stay supported in gravity while their
+      holder has footing or working jetpack stabilizers. Releasing the hold or losing
+      support lets them fall normally.
+  - bugfix: Fixed various issues with blueprint cloning and printing
+  - bugfix: Ghosts can no longer operate or eject drop pods through their right-click
+      verbs.
+  - bugfix: Fixed darkness pulsing in space.
+  - bugfix: Food on utensils now grants its morale effect to the person eating it,
+      rather than the person scooping it up.
+  - bugfix: Fixed mirror reflections.
+  - bugfix: Fixed uranium, phoron, and metallic hydrogen loading KA cells rejecting
+      their fuel sheets.
+  - qol: Added KA fuel loading and compatibility hints, and clarified that uranium
+      charging cells recharge automatically without sheets.
+  - bugfix: Fixed commanded animals, including Columbo, failing to acquire and attack
+      targets when ordered.
+  - bugfix: Stay, stop, and follow orders now cancel an animal's previous target.
+  - bugfix: Thrown people now reliably knock both themselves and the person they hit
+      down.
+  - rscadd: You can now throw someone you are fireman carrying.
+  - bugfix: Mechs and other large mobs are no longer kickable, except cyborgs and
+      Vaurca Bulwarks. Cyborgs use the same mass as a G2 IPC when checking kick knockback.
+  - bugfix: Offship roles now start with skills appropriate to their shipboard duties
+      before configuring additional skills.
+  - bugfix: Fixed basic and diamond hardsuit drill modules not drilling rocks when
+      used.
+  - rscadd: Shortwave radios, GPS, geiger counters and ore detectors now use batteries
+      while turned on.
+  - rscadd: Gas, plant and robot analyzers as well as depth scanners now use batteries
+      and last for about 25 scans, with anomaly scanners and health analyzers lasting
+      40 scans.
+  - rscdel: PDA health analyzers were set down to grade 2 health analyzers, and can
+      no longer detect internal injuries.
+  - bugfix: People can now be fireman carried through portals and teleporters.
+  - bugfix: Fixed the Intrepid docking at the Elyran tanker's starboard dock.
+  - balance: Initiating a grab now costs stamina.
+  - bugfix: Climbable ledges and catwalks no longer prevent climbing walls.
+  - bugfix: Fixed issues with looking up and down.
+  - qol: It is now possible to alt click the look up button, to look down.
+  - bugfix: Fixed the Environmental Testing Facility Odyssey scenario not opening
+      a Storyteller slot.
+  - bugfix: Fixed accepting a hand to stand up and pulling yourself up while resting.
+  TheGreyWolf & Sammy:
+  - rscadd: The memory wiper was updated to a TGUI with several improvements, including
+      working on positronic brains.
+  - rscadd: The memory wiper was moved to the machinist's workshop, in a special locker
+      instead of being in the OM's locker.
+  dessysalta:
+  - balance: Buffed the unarmed attacks of IPCs.
+  nauticall:
+  - qol: Wearing pants or shorts now gives access to the left and right pockets without
+      needing a uniform.
+  - qol: Removing a uniform no longer drops your pocket items, ID or belt if you are
+      wearing pants or shorts.
+2026-12-07:
+  ChangeMe:
+  - bugfix: The Lii'kenka origin for the C'thur Hive can now take the secondary language
+      processor in the loadout, to reflect that some of them are part of Los Azquiles.
+  TheGreyWolf:
+  - bugfix: Another fix for welding glares.
+  - bugfix: Exosuit megaspeakers now enlarge floating speech text when enabled.
+  - bugfix: Premade and mismatched exosuits now contain removable vehicle software
+      boards matching their installed software.
+  - bugfix: Ninja modules now appear in a clearly labeled uplink category for everyone
+      who can purchase them.
+  - bugfix: Hardsuit self-destruct modules now reliably trigger on death.
+  - bugfix: Cybersuit gloves now activate touch modules, allowing the power sink to
+      drain APCs.
+  - bugfix: Weapon racks now start closed and locked.
+  - bugfix: Sensor scans show images on the console properly.
+  - bugfix: Fixed automated radio announcements, including arrivals announcements.
+2026-12-11:
+  ChangeMe:
+  - rscadd: Adds the camouflage module back to the regular stealthsuit.
+  DreamySkrell:
+  - rscadd: Adds `/map_helper/map_doc_comment`.
+  FabianK3:
+  - server: Reduced GitHub repo triage CI job frequency from every hour to every 6
+      hours.
+  - server: Updated changelog CI job schedule to run every 6 hours.
+  - rscadd: Added emissives to Z.I. Nietzschka police jacket (custom item).
+  Fenodyree:
+  - balance: The Idris coat now covers the arms and the longcoat covers the arms and
+      legs. This matches the sprite, it is still weaker the base security armor.
+  - balance: The Idris coats now have improved energy protection, 10->40. This gives
+      them a ~31% chance to downgrade an EMP. Traded off for their weaker ballistic
+      and laser protection.
+  - balance: Reduces shotgun AP by 5. This makes slugs more comparable to rifle rounds
+      against armor.
+  - balance: Increases the number of pellets in a shotgun shell from 3 to 9, reduces
+      the damage of each pellet from 25 to 9. Overall they are longer range, worse
+      against armor, slightly better against flesh.
+  - bugfix: Fixes buckshot and other pellets only counting as one projectile for embedding.
+      Now each pellet rolls to embed.
+  - bugfix: Fixes buckshot and other pellets including negative distance in their
+      calculation. 3 shotgun pellets no longer pretend to be 5 at point blank range.
+  - bugfix: Fixes embedding projectiles creating a new wound, instead of embedding
+      in the wound that the bullet made.
+  - bugfix: Fixes a runtime where shells with no type try and cross to the overmap.
+  - refactor: Refactors the material armor calculations to be accessable by anything
+      with an armor component.
+  - balance: Nerfs the health on reinforced walls. Plasteel 800 to 450, Plastitanium
+      (ship hull) 2400 to 900. Each now get armor instead.
+  - rscadd: Adds a default armor path, objects and structures with materials, but
+      no armor calculate their armor values from what they are made of.
+  - rscadd: Defaults machinery material to be steel, computers to be reinforced glass.
+  - bugfix: Fixes damage overlay calculations for walls. It now respects changes to
+      max health, instead of calculating from the materials it is made of.
+  GeneralCamo:
+  - balance: White smooth tiles now use plastic, dark tiles use steel, and light tiles
+      use aluminium.
+  - rscadd: Plasteel, titanium, plastitanium, and bronze sheets can be laid directly
+      as smooth floors. Each floor takes on its material's color.
+  - rscadd: Added crafting recipes for bitiles, gridded and ridged tiles, and several
+      tech floor variants. Cargo tiles can be made from aluminium, and brass-colored
+      cargo tiles can be made from bronze.
+  - qol: Bitiles can be rotated before placement. Tile stacks, placement previews,
+      and floor examine previews show the corresponding floor colors.
+  - rscadd: You can now fit steel or aluminium tiles onto anchored catwalks to make
+      grates, or use plasteel, titanium, or plastitanium sheets to make blast-resistant
+      reinforced grates. Standard and light smooth grates can be crafted from rods.
+  - rscadd: You can now crowbar a grate open to reach the pipes and wiring below while
+      leaving the frame walkable. The cover can be fitted again afterward.
+  - rscadd: Glass floors can be built over open space from standard, reinforced, borosilicate,
+      or reinforced borosilicate glass. Reinforced glass resists blasts, and borosilicate
+      glass resists scorching.
+  - imageadd: Added glass floor damage sprites and shared rust overlays for floors
+      and grates, with three rust severities.
+  - qol: The Horizon's elevator shafts now use dedicated shaft flooring.
+  - qol: The Horizon's central hallways now feature smooth grates.
+  - code_imp: Consolidated floor sprites under the turf icon directory and removed
+      obsolete duplicates.
+  Greenjoe:
+  - rscadd: Changes the names of Adhomian fauna and their food items to use their
+      Siik'maas names. Ceti Basic names are in the descriptions.
+  - spellcheck: Capitalises proper nouns and acronyms in the sames of various tajaran
+      related items.
+  SimpleMaroon:
+  - qol: Vaurcae (Workers, Myrmidons, Attendants) can now wear underwear through character
+      setup or an underwear wardrobe.
+  - imageadd: Added recolorable cargo shorts to the loadout under the recolorable
+      pants selection.
+  TheGreyWolf:
+  - bugfix: Fixed malfunctioning modular laser Tesla arcs lingering indefinitely.
+  - bugfix: Chainsaw cutting sparks no longer flash and blind the operator.
+  - bugfix: Airlocks cut open with a chainsaw now break and stop closing automatically.
+  - bugfix: Spectrocybin ghost sight now lasts five minutes per unit metabolized and
+      can be ended early with dialysis or chemical removal.
+  - bugfix: Prevented overlapping security level changes from playing the red alert
+      announcement more than once.
+  - bugfix: Fixed strong electric shocks failing to stun.
+  - bugfix: Fixed paragraph spacing and special character display in uplink exploitable
+      records.
+  - bugfix: Restricted ninja module uplink purchases to operatives again.
+  - bugfix: Uplink purchases now enforce category access restrictions.
+  - bugfix: Fixed uplink contract pagination, open/closed filtering, and status display.
+  - bugfix: New uplinks now open the gear category list instead of an empty category.
+  - bugfix: Special uplinks now honor configured starting crystal amounts, including
+      zero.
+  - bugfix: AI shell photos now sync to the controlling AI's photo gallery, and shells
+      can view that AI's stored photos.
+  - bugfix: Remote control selections now recheck availability before connecting,
+      preventing two AIs from taking over the same shell.
+  - bugfix: Deleting an occupied AI shell returns its controller to the core and removes
+      the shell from remote selection.
+  - bugfix: AI shells now show their controlling AI's laws through Show Laws and the
+      Law Manager.
+  - bugfix: AI shell cameras now use the station and robot networks instead of the
+      mercenary network.
+  - bugfix: Railings no longer act as solid radiation shields.
+  - bugfix: Fixed mech cockpit air exchange causing excessive room depressurization.
+  - bugfix: Updated the Horizon's weapon sensor scan to describe its starboard gunnery
+      wing and empty port artillery hardpoint.
+  - rscadd: Lone spacers can now open a ghost role slot for an additional crewmember
+      through the IC tab.
+  - bugfix: Borgs can no longer bypass airlock access using shift-click or door control
+      interfaces.
+  - bugfix: Fixed the captain and crew IDs on the wrecked Idris vault ship lacking
+      ship access.
+  - bugfix: Fixed duplicate movement notifications when objects are forcibly moved.
+  - code_imp: Rewrote sparks with a fixed 0.8-second lifetime, at most one movement
+      attempt after 0.5 seconds, and timer-driven fading without native animations.
+  - sounddel: Spark sounds now play once per burst instead of once per particle.
+  - code_imp: Smoke spreading now uses cancellable timers and weak particle references.
+  - bugfix: Prevented duplicate hivebot beacon activation and cancelled pending activation
+      when the beacon is deleted, disabled, or unconscious.
+  - bugfix: Hivebot beacons resume reinforcement spawning after recovering from unconsciousness.
+  - bugfix: Stopping a mob's AI now removes it from both normal and fast AI processing.
+  - bugfix: Fixed stopping aim unnecessarily creating a new aiming datum.
+  - bugfix: Fixed ash terrain displaying placeholder textures at its edges.
+  - bugfix: Fixed landing explosions damaging newly constructed drop pods.
+  - bugfix: Fixed emission rotation when laying down.
+  - bugfix: Mech vertical movement respects movement cooldowns, and Phazon movement
+      cannot cross disconnected Z-levels.
+  - qol: Admin GET offers a choice between moving a mech pilot alone or bringing their
+      occupied mech.
+  - bugfix: Pilots removed from mechs by teleportation have their cockpit controls
+      and HUD cleaned up.
+  - bugfix: Fixed various issues with the gauss cannon, including being able to blast
+      back anchored objects.
+  - bugfix: Fixes persistent cartridges, again.
+  - bugfix: Fixed injury and heart surge heartbeat sounds overlapping.
+  - bugfix: The XO can now access the command noticeboard again.
+  - bugfix: Mining was remapped to allow bridge crew access.
+  - bugfix: Fixed the access on the gun cabinet in the CIC.
+  - bugfix: The XO can now access external airlocks.
+  - bugfix: Failed drag transfers to occupied or unusable hands no longer clear worn
+      storage items from their inventory slots.
+  - bugfix: Inventory slot equip previews no longer remain stuck after clicking and
+      dragging away.
+  - bugfix: Fixed unexpected names breaking the Hivenet manifest.
+  - bugfix: Shaft Miners choosing wristbound PDAs or tablets now start with the Shuttle
+      Manifest program installed.
+  - bugfix: Fixed booster packs being unresponsive to clicks and pulling.
+  - bugfix: Announcement sounds now play in sequence instead of overlapping.
+  ThegreyWolf:
+  - bugfix: Added some safeguards to shuttles to prevent them from appearing on the
+      overmap.
+  Wowzewow (Wezzy):
+  - rscadd: Adds an alt KOG security uniform.
+  - bugfix: Fixes KOTAHI cards not shuffling properly, and draw 2 cards being invisible.
+  kano:
+  - refactor: Inverted wall mounted airlock machine sprites to be inline with the
+      rest of the wall mounted machines.
+  kermit:
+  - bugfix: Fixes the New Gibsonite uranium glass ring loadout selection.
+  nauticall:
+  - rscadd: The cell charger rack can now charge cells either one at a time or all
+      at once.
+  - rscadd: The cell charger rack can be loaded from a power cell backpack or other
+      container.
+  - qol: The cell charger rack shows each battery's capacity and time to full, and
+      can eject all or only charged batteries.
+  - qol: A battery can be moved to the front of the cell charger rack's queue.
+  - qol: Examining a cell charger or cell charger rack now shows what upgrades do.
+  - bugfix: Fixed a cell charger rack cell escaping EMPs while the rack was unpowered
+      or broken.
+  - bugfix: Fixed an empty rigged cell stalling the cell charger rack.
+  - bugfix: Fixed batteries being deleted when their cell charger rack was destroyed.
+  - imageadd: The cell charger rack has a new sprite, which shows its stored batteries
+      and charging status.
+  - rscadd: Maps cell charger racks into the machinist's office and engineering.
+  rattydew:
+  - qol: Replaced unsimulated turfs on Runtime with simulated turfs, to accomodate
+      more seamless testing of atmospherics mechanics.
+  - bugfix: Fixes an issue causing the Adhomian Circus off-ship.
+  - balance: Substantially reduced the stocks of many kinds of persistent vendors,
+      to ensure they can be restocked by custodial in a reasonable timeframe. Non-persistent
+      vendors, such as tool or medical vendors, are untouched.
+  - rscadd: Made the NanoPharm Mini vendor persistent.
+2026-12-12:
+  GeneralCamo:
+  - rscadd: Clothing now has durability based on its material and construction, including
+      crafted clothing.
+  - imageadd: Heavily damaged clothing now shows tears and scuffs on the ground, in
+      inventory, and while worn.
+  - rscadd: Clothing and armor shred at zero durability. Repair them to restore their
+      benefits. Major explosions and extended fires can destroy clothing outright.
+  - rscadd: You can mend damaged clothing with cloth or use a sharp tool on harm intent
+      to cut eligible uniforms and pants into strips.
+  - rscadd: Fire can damage exposed clothing and other objects when they get hot enough.
+      Continued fire exposure can burn shredded clothing to ash. Heat-rated outer
+      layers can shield clothing underneath.
+  - code_imp: Added DAMAGE_FLAG_FIRE so damage from flames and lava uses fire armor
+      separately from lasers and other energy damage.
+  - rscadd: Duct tape temporarily seals the largest open breach in a spacesuit. Later
+      damage can reopen the patch, and welding or sheets are still needed for a permanent
+      repair.
+  - bugfix: Spacesuits now apply their breach threshold once per hit and use the actual
+      ambient pressure when calculating protection.
+  - bugfix: Worn pants now provide armor to the body parts they cover.
+  JohnWildkins, MattAtlas, TheGreyWolf:
+  - refactor: Generalized handling of active and inactive hands, allowing for mobs
+      / species to have more than two hands.
+  - refactor: Moved all slot flags to be strings.
+  - refactor: Pulling removed. CTRL-Click will now grab objects, which should act
+      similarly to pulling them.
+  - refactor: Grabbing slows you down depending on the size of the object grabbed.
+      Wheeled objects, like carts, have a reduced penalty to movespeed.
+  - rscadd: The following moves are now available by using the grab object on your
+      grabbed target (including yourself)
+  - rscadd: 'Help intent, passive grab: inspect your targeted limb'
+  - rscadd: 'Help intent, aggressive grab: apply pressure to a wound on the targeted
+      limb.'
+  - rscadd: 'Disarm intent, aggressive grab (or higher): pin the grabbed target to
+      the ground.'
+  - rscadd: Grab intent on aggressive (or higher) grabs will jointlock the targeted
+      limb, causing pain if successful.
+  - rscadd: Harm intent on aggressive (or higher) grabs will dislocate the targeted
+      limb.
+  - refactor: Standardized attack_hand procs, requiring calling parent and splitting
+      out common functions into default_INTENT_interaction handlers.
+  TheGreyWolf:
+  - rscadd: Added a new layer for masks to appear under suits.
+  - bugfix: Fixed the inability for shuttles to depart the Horizon.
+  - bugfix: Antags can now pick an education when they change their skills.
+  rattydew:
+  - rscadd: Implemented a mostly aesthetic remap of the service department, inclusive
+      of moving several vendors there.
+  - rscadd: Moved the custodial refills vendor to the auxiliary closet, for ease of
+      use.
+2026-12-13:
+  DreamySkrell:
+  - code_imp: Pinned the build_bapi workflow runner to ubuntu-24.04, so the BAPI library
+      it builds can be loaded by the unit test runners.
+  ElorgRHG:
+  - imageadd: 'Resprited various TCAF assets: uniforms, soft caps, berets, officer
+      cap and greatcoat.'
+  - imageadd: Added the TCAF espatier jumpsuit.
+  - imagedel: Separate TCAF shirts and pants have been removed.
+  GeneralCamo:
+  - rscadd: Added skeleton crew access. Defaulting to 12 or less crew, with 15 required
+      to disable it.
+  - qol: The ID Card Modification Program highlights skeleton crew grants in purple.
+      Shift-click toggles a temporary grant, and printed access reports list temporary
+      grants separately.
+  - rscadd: Jobs and alternate titles now enforce disability eligibility at roundstart
+      and late join.
+  - rscadd: "Added the Zavodskoi Pyr\xE9n\xE9es heavy machine gun, using 100-round\
+      \ 12.5mm belt boxes. Secure it to a deployed weapon mount to operate it."
+  - rscadd: "Replaced the PEAC cabinet in security with a heavy weapons cabinet, which\
+      \ now also includes the Pyr\xE9n\xE9es."
+  - rscadd: "Cargo can now order 100-round 12.5mm belt boxes for the Pyr\xE9n\xE9\
+      es heavy machine gun, with live or practice ammunition."
+  - imageadd: "Added sprites for the Pyr\xE9n\xE9es HMG, its ammunition, and its deployable\
+      \ mount."
+  - soundadd: Added randomized HMG firing reports with a non-overlapping tail starting
+      on each shot, plus chambering, reloading, setup, and rotation sounds.
+  - code_imp: Added reusable item deployment, weapon attachment, mounted operation,
+      and continuous-feed assistance components, plus shared gun-user tracking.
+  TheGreyWolf:
+  - rscadd: Reworked the record programs into the employee directory.
+  - rscadd: Added persistent comments to the records.
+  - bugfix: Fixed an issue preventing reopening antag skill configuration.
+  - bugfix: Fixed the HMG so it can shoot.
+  - rscadd: Added transport pods to the third deck of operations. They are one-way
+      for landing zone dropping, or two way if their destination is a landing pad.
+  - rscadd: Added a landing platform and a gravitational tether kits to the mining
+      bay.
+  - bugfix: Fixed the access to the oxygen canister by mining.
+  - bugfix: Quickee's Plastic Surgeon can apply prosthetic limbs again.
+  - bugfix: Fixed floors in the abandoned relay station exposing space instead of
+      ground turfs.
+  - bugfix: Several augs and IPC abilities that doesn't require using hands, can now
+      be mentally activated when prone or restrained.
+  ThegreyWolf:
+  - bugfix: Chairs and some other objects can now be properly dismantled again.
+  geeves:
+  - rscadd: Added Squidqueen's single-use High Visibility Offworlder-Modified Advanced
+      Voidsuit Module for the Chief Engineer's hardsuit.
+  nauticall:
+  - rscadd: Added '/ten' presets of material stacks that come with ten sheets of material.
+  - bugfix: Fixes the machinist fabrication crate having only one of each rare material.
+  rattydew:
+  - bugfix: Resolved starlight issues in several off-sites.
+  - rscadd: Introduced more varied lighting and randomised dirt to the TCAF Corvette.
+  - bugfix: TCAF Corvette no longer renders starlight funny on its external radiators
+      and rigging.
+  - bugfix: Fixed incorrectly entered access in the bar.
+2026-12-14:
+  ASmallCuteCat:
+  - bugfix: Banishes a rogue air vent that somehow made its way to the Deck 3 Starboard
+      Hallway.
+  - bugfix: Removes a grate hiding beneath an airlock at the new Drop Pod room.
+  - bugfix: You can now leave the Drop Pod room without having to be a member of Command.
+  - qol: Added door bolt controls for the Drop Pod room's airlocks.
+  - bugfix: Removes a shutter control button that somehow made its way outside the
+      operating theaters.
+  FabianK3:
+  - bugfix: Added a fireproof camera preset, applied to reactors and burn chambers.
+  MattAtlas:
+  - bugfix: The admin UI when opening an airlock is no longer abysmally bad and broken.
+  TheGreyWolf:
+  - bugfix: Fixed the chance of two AIs spawning in a round.
+  - bugfix: Clothing now covers emissive details beneath it.
+  - bugfix: Hoist hooks can be clicked and dragged onto again. Fixed attaching people
+      and releasing loads from hoists.
+  - bugfix: Protective eyewear now prevents ambient-light discomfort from Photosensitivity.
+  - bugfix: Photosensitivity's morale penalty now displays a description instead of
+      the default moodlet text.
+  - bugfix: Prevented hemophilia from killing people immediately.
+  - balance: Prevented a few quirk combinations that would kill people due to lowered
+      heart efficiency.
+  - bugfix: Fixed issues with smoke entering sealed beakers.
+  - bugfix: Player announcements made aboard the Horizon now appear on newscasters.
+  TheGreyWolf & TCJ:
+  - rscadd: Changed the disability selection into an expanded quirks menu in a new
+      tab, with several new quirks available.
+  dessysalta, Geeves:
+  - rscadd: You can now pick and preview your cursor in Character Setup under Global
+      > UI.
+  - rscadd: Added a new cursor theme, 'Chainlink', sprited by dessysalta / remratsuken.
+  geeves:
+  - bugfix: Fixed custom hardsuit modkit description not applying.
+  mineymonkey, Greenjoe:
+  - rscadd: Adds a birthdate system for characters, replacing manual age selection.
+      Characters will automatically age up upon reaching their birthday each year.
+      Existing characters will migrate to a default birthdate which can be updated.
+  - rscadd: IPC min_age is changed to 0 to allow for fresh off the line synthetics
+      with the birthdate system.
+2026-12-16:
+  DreamySkrell:
+  - imageadd: Turf passthrough (template noop) now uses an icon without writing on
+      it.
+  FabianK3:
+  - code_imp: Updated contribution guidelines and coding standards.
+  - code_imp: Added a new PR template.
+  - server: Added a security policy on how to report security vulnerabilities to the
+      GitHub repo, see https://github.com/Aurorastation/Aurora.3/security/policy.
+  Fenodyree:
+  - balance: Gives the bomb suit 45 bullet armor. It is no longer safer to disarm
+      bombs wearing combat armor.
+  Geeves:
+  - rscadd: Adds a Camera app to the PDA, which can take 3x3 photos, and save them
+      to the internal files.
+  - rscadd: Adds a Nanopaint app, which can open and edit photos taken with the Camera
+      app, as well as other PNGs.
+  GeneralCamo:
+  - rscadd: Characters now visually rise onto tables, beds, crates, and other raised
+      surfaces. Stair steps smoothly raise and lower characters as they move across
+      them.
+  - rscadd: You can now walk into a platform edge to vault over it. You can also walk
+      directly between adjacent tables and racks.
+  - rscadd: You can now drag an adjacent character your size or smaller onto a climbable
+      object to help them climb in half the usual time.
+  - qol: You can bring someone you're grabbing along when you climb or vault without
+      losing your grip.
+  - bugfix: Climbing now checks for obstacles along the route and at the landing before
+      moving you.
+  - bugfix: Stair ascent now checks the opening and upper landing for obstructions.
+  - refactor: Snowflake climb implementation has been replaced with a climbable element,
+      centralizing code.
+  TheGreyWolf:
+  - bugfix: Fixed a few minor issues related to pods.
+  - bugfix: DNA injectors no longer get stuck in pockets.
+  - bugfix: Fixed people randomly becoming photosensitive and some other quirk bugs.
+  - bugfix: Integrated circuit weapons now respects firing pins.
+  - bugfix: Fixed various suit cycler issues.
+  kano:
+  - rscadd: Added a debug launch option for sohpea's auxtools, and added to recommended
+      extensions.
+  nauticall:
+  - rscadd: Added a loadout checkbox to remove the thermal insulation of cold-protective
+      items.
+2026-12-17:
+  FabianK3:
+  - bugfix: Fixed evidence bag item transfer from hands.
+  - bugfix: Saved character quirks now load correctly when joining during server initialization.
+  - bugfix: Fix moving grabbed crates into shelves.
+  GeneralCamo:
+  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
+      fortification types.
+  - bugfix: Fixed several interactions between barricades and the object health system.
+  - rscadd: Added sandbags, a primitive alternative to liquid bags.
+  - rscadd: Added portable folding barricades that can be easily deployed and packed
+      up in the field.
+  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
+  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
+      be ordered from Operations.
+  - refactor: Separated barricade sprites into individual icon files.
+  - rscadd: You can now make and throw snowballs, and compact them into compacted
+      snowballs.
+  diggiez:
+  - bugfix: Medicine skill description now actually describes the skill's interactions
+  - bugfix: 'Corrects skill descriptions about what affects emitter use: Mechanical
+      Engineering DOES NOT, however Electrical Engineering and Reactors System do.
+      Emitter usage is also a soft restriction.'
+  - bugfix: Corrects Mechanical Engineering skill description, it does NOT affect
+      interacting with engineering machinery.
+  - qol: The mental/physical skill domain of each skill are clearly denoted in their
+      skill desc.
+  - rscadd: Many skills affecting physical actions intuitively count as physical skills.
+      (Armed and Unarmed Combat, Firearms, Surgery, Robotics, Medicine, Atmospherics
+      Systems, Mechanical Engineering, Gardening, Cooking, and Bartending)
+  - bugfix: Power cells drained for an emergency power bypass on a ship console can
+      trigger explosions when rigged.
+  - bugfix: Familiar Firearms' description mentions removing gun fumbling at warmup
+      tier 2.
+  - qol: The full firearms refreshed warmup chat notification only appears once for
+      the warmup, to avoid spam for high firing-rate guns.
+2026-12-18:
+  Fenodyree:
+  - bugfix: Fixes plate carriers getting their electrical resistance from the carrier,
+      not it's plates.
+  - bugfix: Fixes arm and leg guards not insulating against electric shocks.
+  - bugfix: Fixes harmbatons stunning in one hit. Now any clothes are enough to prevent
+      harmbatons instantly stunning you.
+  - bugfix: Fixes bullet casings getting contaminated by phoron and chlorine.
+  GeneralCamo:
+  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
+      fortification types.
+  - bugfix: Fixed several interactions between barricades and the object health system.
+  - rscadd: Added sandbags, a primitive alternative to liquid bags.
+  - rscadd: Added portable folding barricades that can be easily deployed and packed
+      up in the field.
+  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
+  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
+      be ordered from Operations.
+  - refactor: Separated barricade sprites into individual icon files.
+  - rscadd: You can now make and throw snowballs, and compact them into compacted
+      snowballs.
+  - bugfix: Closed firedoors, shutters, and blast doors now block interactions with
+      windows and other objects under them.
+  Hellfirejag:
+  - rscadd: Some exoplanets now have a small chance to generate Psirens instead of
+      their usual threats.
+  - rscadd: Psirens now ignore psi-deaf characters unless provoked by them.
+  - rscadd: Psirens spawned by either the Overmap or Wandering Psirens event will
+      now actively try to hunt characters with high psionic sensitivity.
+  - rscadd: Wandering Psirens now have a one-time use ability to 'jump' through exterior
+      windows from space, so that they can quickly enter ships in search of prey.
+  - rscadd: Overhauled the R&D system with a branching Technology Tree featuring 7
+      branches, corporate sponsor metadata, and a two-pane R&D Console UI.
+  - rscadd: 'Added Destructive Analyzer corporate research bounties across 6 categories:
+      Prototype Weapons, Xenobotany (plant seeds), Xenobiology (slime cores), Custom
+      Circuits (verified by automated unit tests), Planetary Survey Data (exoplanet
+      probe disks), and Xenoarchaeology (drag-and-drop alien artifacts).'
+  - rscadd: Added limited bounty contract rerolls (3 at roundstart, +1 per completed
+      bounty) and restricted each bounty contract type to single completion per round.
+  - rscadd: Added Research Persistence with maintenance decay on outermost unlocked
+      nodes (1x node cost per IRL day), allowing points to be reinvested to maintain
+      unlocks.
+  - rscadd: Added Xenoarchaeology Artifact Persistence for alien artifacts placed
+      on anomaly scanner pads or inside anomaly containers on top of scanner pads.
+  - rscadd: Added exoplanet Survey Probes (Atmosphere, Ground, and Geomagnetic) and
+      planetary survey data disks for overmap exploration.
+  - balance: Rebalanced tech node costs for multi-round progression, set roundstart
+      research points to 0 with baseline Machinist/starter nodes unlocked, and nerfed
+      Tech Processors with logarithmic multi-unit scaling.
+  - rscadd: The SCCV Horizon's 'cleanliness' is now saved between rounds and influences
+      dirt generation in following rounds.
+  TheGreyWolf:
+  - bugfix: The Horizon can no longer steal important lore moons.
+  - bugfix: IPC endoskeleton EMP damage is now applied once per pulse rather than
+      once per machine organ.
+  - balance: Standard and advanced IPC surge protectors now start with five charges
+      and regenerate one charge every five and two minutes respectively.
+  - rscadd: A full tube of regular nanopaste can recharge an installed IPC surge protector
+      with two or fewer charges to five charges.
+  - qol: IPC Internal Diagnostics now displays surge protection charges.
+  geeves:
+  - soundadd: The *snap emote now uses your selected hand. Exposed prosthetics play
+      a metal ping by timgormly, while flesh and synthskin use the regular snap.
+  - qol: Trying to snap with a missing or unusable hand now shows a warning.
+  kano:
+  - rscadd: Ported 5 new hairstyles and 7 new hair gradients.
+  rattydew:
+  - bugfix: Resolved a few broken and misplaced quirks on the SCCV Horizon.
+2026-12-19:
+  ASmallCuteCat:
+  - bugfix: Removes a stray light that spawns inside a wall in Investigations Maintenance,
+      shoves a fire alarm aside on D1 so that there's no light on it.
+  GeneralCamo:
+  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
+      fortification types.
+  - bugfix: Fixed several interactions between barricades and the object health system.
+  - rscadd: Added sandbags, a primitive alternative to liquid bags.
+  - rscadd: Added portable folding barricades that can be easily deployed and packed
+      up in the field.
+  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
+  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
+      be ordered from Operations.
+  - refactor: Separated barricade sprites into individual icon files.
+  - rscadd: You can now make and throw snowballs, and compact them into compacted
+      snowballs.
+  Greenjoe:
+  - rscadd: Adds a Sun Sister version of the Tajara surgical garb.
+  - rscadd: Adds a non-torn Raskara banner, currently found in random flag spawns.
+  Hellfirejag:
+  - rscadd: Air canisters are now very heavy (and heavier if they contain air). Conditioning
+      ranks let you drag them faster.
+  - rscadd: Rollerbeds no longer make characters weightless, but they do provide a
+      mechanical advantage to moving them.
+  - rscadd: Spacesuits of all kinds except for Hardsuits, and some very heavy armors,
+      now have mass and slow down a character inversely proportional to their Conditioning
+      skill.
+  - rscadd: Voidsuits mass now scales proportionally if fitted for a given species.
+  - rscadd: Throwing very heavy objects such as ship ammunition now checks your characters
+      strength (size, species, conditioning skill) versus the ammunition mass.
+  - rscadd: Maneuvers cost less stamina based on a characters Conditioning skill
+  - rscadd: Conditioning now gives a chance to avoid slips
+  - rscadd: Conditioning provides a small bonus to breaking out of cuffs.
+  - rscadd: Modular Armor now has mass based slowdowns based on attachments.
+  TheGreyWolf:
+  - bugfix: The diagnostic interface program now properly report dead prosthetic organs.
+  geeves:
+  - balance: Offworlders no longer slip in zero gravity or fall when gravity returns.
+  - balance: Dark Matter surges and gravity generator drops crush Offworlders who
+      are neither resting nor buckled in, draining their stamina and injuring them
+      across their limbs.
+  - rscadd: Added a printable hardsuit parking module, preinstalled on industrial
+      RIGs. Park a suit upright and drag yourself onto it to climb back in.
+  - rscadd: Ported pixel shifting from Azure Peak. Hold backtick and use your movement
+      keys to shift within your tile. Larger shifts let others pass you, just like
+      leaning against a wall. Attacking recenters your character.
+  kano:
+  - rscadd: Added pencode support for lore consoles.
+  - rscadd: Tweaked and detailed the lore console tgui to look prettier.
+  - bugfix: Fixed a bug where editing lore console entries would sometimes replace
+      the body text with the title.
+  rattydew:
+  - rscadd: 'Overhauls and expands the contents of both Trinarist versebooks: the
+      Order and the Voice of Temple.'
+  - qol: Slightly tweaked formatting of versebook text to be easier on the eyes.
+  - bugfix: Idris light switches no longer behave like traditional light switches
+      when used.
+  - rscadd: Added a ghostrole and equipment, available on the uplink, for the Order
+      of Guardians, the militant arm of the Trinary Perfection.
+  - rscadd: Added the option to play Consular Officers, Diplomatic Aides, and Diplomatic
+      Bodyguards with Axiomite citizenship.
+  - rscadd: Added a generic version of the Dragunov rifle, for use in non-Adhomian
+      off-ships.
+  - rscadd: Added prayer seals, a kind of wax sticker associated with the Trinary
+      Perfection! They provide blessings, supposedly.
+  - imageadd: Introduced uniforms and voidsuits for the Order of Guardians. All spritework
+      done by Stryker.
+2026-12-20:
+  FabianK3:
+  - bugfix: Fixed runaway loop crash related to outfit equipment.
+  Fenodyree:
+  - rscadd: Thrown items can now be instructed what armor type to check, instead of
+      always being resisted by melee armor.
+  - balance: Items thrown by explosions now check bomb armor instead of melee armor.
+  - balance: Reduced the throwforce of ore from 10 to 8.
+  - bugfix: Fixes damage against mechs and mech pilots not passing on the instruction
+      to check a specific armor type.
+  GeneralCamo:
+  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
+      fortification types.
+  - bugfix: Fixed several interactions between barricades and the object health system.
+  - rscadd: Added sandbags, a primitive alternative to liquid bags.
+  - rscadd: Added portable folding barricades that can be easily deployed and packed
+      up in the field.
+  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
+  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
+      be ordered from Operations.
+  - refactor: Separated barricade sprites into individual icon files.
+  - rscadd: You can now make and throw snowballs, and compact them into compacted
+      snowballs.
+  Hellfirejag:
+  - rscadd: Cached psi-sensitivity checks for better server performance.
+  - bugfix: Fixed Psirens not being able to window-jump from the SCCV Horizon's Exteriors.
+  - balance: Cut the amount of psirens spawned by the random events in half.
+  - rscadd: Electrical storms now also affect characters with cybernetic eyes, hearts,
+      and or brains.
+  - bugfix: Fixed some research bounties being impossible.
+  - rscadd: Expanded the Xenobiology skill with scaling perks for slime husbandry,
+      wrestling feeding slimes off, calming agitated slimes, slime examine and Slime
+      Scanner diagnostics, Slime Core Extractor speed and bonus core recovery, Extract
+      Enhancer bonus uses, Stasis Cage and Dociler efficiency, and xenofauna milking
+      and tissue sampling.
+  - rscadd: Added the Bond / Command Xenofauna active ability at Professional Xenobiology,
+      allowing you to bond with one subdued or dociled tameable xenofauna creature
+      as a defensive companion.
+  - bugfix: Fixed Xenobiology's melee damage bonus against xenofauna applying at the
+      Unfamiliar rank.
+  Matt Atlas:
+  - rscadd: Added a typewriter click sound when a human mob speaks.
+  SimpleMaroon:
+  - rscdel: Reverts Vaurcae having elevated hats/headgear.
+  TheGreyWolf:
+  - qol: Removed the separate Medical and Security intercom channels. Security access
+      now grants Interrogation on shortwaves; departmental intercom and medical phone
+      presets use the normal departmental channels.
+  - bugfix: Shortwaves now grant Operations and Hailing channels through cargo, robotics,
+      or mining access. Robotics access no longer grants Science communications.
+  Wowzewow (Wezzy):
+  - rscadd: Adds new ESS variants, advanced and scarab.
+  geeves, kermit:
+  - rscadd: Added phoronic augments, including SMES Induction Link, MagAttract, PhoronBoost
+      Neural Wiring, Bluespace FTLCast, Organophoronic Fangs, and SuperECM. Sprites
+      by kermit.
+  - bugfix: Fixed a timer wraparound that could end timed effects early.
+  kano:
+  - rscadd: Added a new stack item type for wall decorations.
+  - rscadd: Made Christmas decorations use persistency.
+  rattydew:
+  - balance: All non-industrial IPCs now take damage from low pressure if they are
+      in vacuum without a voidsuit, regardless of core temperatures. Xions are still
+      capable of spacewalking without a cooler, and all other industrials remain capable
+      of spacewalking with a cooler.
+2026-12-21:
+  GeneralCamo:
+  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
+      fortification types.
+  - bugfix: Fixed several interactions between barricades and the object health system.
+  - rscadd: Added sandbags, a primitive alternative to liquid bags.
+  - rscadd: Added portable folding barricades that can be easily deployed and packed
+      up in the field.
+  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
+  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
+      be ordered from Operations.
+  - refactor: Separated barricade sprites into individual icon files.
+  - rscadd: You can now make and throw snowballs, and compact them into compacted
+      snowballs.

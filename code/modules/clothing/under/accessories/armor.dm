@@ -1,6 +1,7 @@
 //Leg guards.
 /obj/item/clothing/accessory/leg_guard
 	name = "corporate leg guards"
+	examine_group = ACCESSORY_EX_GROUP_ARMOR
 	desc = "These will protect your legs."
 	icon = 'icons/obj/item/clothing/suit/armor/modular_armor/modular_armor.dmi'
 	icon_state = "legguards_sec"
@@ -9,6 +10,8 @@
 	slot = ACCESSORY_SLOT_LEG_GUARDS
 	accessory_layer = ACCESSORY_LAYER_LOWER
 	w_class = WEIGHT_CLASS_NORMAL
+	mass = 16
+	siemens_coefficient = 0.5
 	armor = list(
 		MELEE = ARMOR_MELEE_KEVLAR,
 		BULLET = ARMOR_BALLISTIC_MEDIUM,
@@ -111,6 +114,7 @@
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 	slowdown = 0.15
+	mass = 24
 
 /obj/item/clothing/accessory/leg_guard/heavy/scc
 	name = "heavy SCC leg guards"
@@ -186,9 +190,29 @@
 	contained_sprite = TRUE
 	slowdown = 0.15
 
+/obj/item/clothing/accessory/leg_guard/heavy/guardian
+	name = "guardian arm plates"
+	desc = "A pair of leg plates used by the Trinarist Order of Guardians made of interlocking sheets of metal. A closer inspection reveals that beneath the thin layer of steel lies both ablative and ballistic padding not out-of-place in most Spur militaries."
+	icon_state = "legguards_guardian"
+	item_state = "legguards_guardian"
+
+/obj/item/clothing/accessory/leg_guard/riot/lancer
+	name = "ceres lance leg guards"
+	desc = "A pair of the state-of-the-art leg guards used by Ceres Lance on low-intensity missions. They are made with additional layers of padding and are designed to protect operatives attempting to physically restrain hostile IPCs but have poor heat dissipation characteristics as a result."
+	icon_state = "legguards_lancer"
+	item_state = "legguards_lancer"
+	armor = list(
+		MELEE = ARMOR_MELEE_VERY_HIGH,
+		BULLET = ARMOR_BALLISTIC_MAJOR,
+		LASER = ARMOR_LASER_SMALL,
+		ENERGY = ARMOR_ENERGY_RESISTANT,
+		BOMB = ARMOR_BOMB_PADDED,
+	)
+
 //Arm guards.
 /obj/item/clothing/accessory/arm_guard
 	name = "corporate arm guards"
+	examine_group = ACCESSORY_EX_GROUP_ARMOR
 	desc = "A pair of arm pads reinforced with armor plating. Attaches to a plate carrier."
 	icon = 'icons/obj/item/clothing/suit/armor/modular_armor/modular_armor.dmi'
 	icon_state = "armguards_sec"
@@ -197,6 +221,7 @@
 	slot = ACCESSORY_SLOT_ARM_GUARDS
 	accessory_layer = ACCESSORY_LAYER_LOWER
 	body_parts_covered = ARMS
+	siemens_coefficient = 0.5
 	armor = list(
 		MELEE = ARMOR_MELEE_KEVLAR,
 		BULLET = ARMOR_BALLISTIC_MEDIUM,
@@ -205,6 +230,7 @@
 		BOMB = ARMOR_BOMB_PADDED
 	)
 	w_class = WEIGHT_CLASS_NORMAL
+	mass = 12
 	drop_sound = 'sound/items/drop/axe.ogg'
 	pickup_sound = 'sound/items/pickup/axe.ogg'
 
@@ -297,6 +323,7 @@
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 	slowdown = 0.15
+	mass = 20
 
 /obj/item/clothing/accessory/arm_guard/heavy/scc
 	name = "heavy SCC arm guards"
@@ -371,6 +398,12 @@
 	)
 	slowdown = 0.15
 
+/obj/item/clothing/accessory/arm_guard/heavy/guardian
+	name = "guardian arm plates"
+	desc = "A pair of armguards used by the Trinarist Order of Guardians made of interlocking sheets of metal. A closer inspection reveals that beneath the thin layer of steel lies both ablative and ballistic padding not out-of-place in most Spur militaries."
+	icon_state = "armguards_guardian"
+	item_state = "armguards_guardian"
+
 /obj/item/clothing/accessory/arm_guard/riot/lancer
 	name = "ceres lance arm guards"
 	desc = "A pair of the state-of-the-art arm guards used by Ceres Lance on low-intensity missions. They are made with additional layers of padding and are designed to protect operatives attempting to physically restrain hostile IPCs but have poor heat dissipation characteristics as a result."
@@ -384,15 +417,4 @@
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 
-/obj/item/clothing/accessory/leg_guard/riot/lancer
-	name = "ceres lance leg guards"
-	desc = "A pair of the state-of-the-art leg guards used by Ceres Lance on low-intensity missions. They are made with additional layers of padding and are designed to protect operatives attempting to physically restrain hostile IPCs but have poor heat dissipation characteristics as a result."
-	icon_state = "legguards_lancer"
-	item_state = "legguards_lancer"
-	armor = list(
-		MELEE = ARMOR_MELEE_VERY_HIGH,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_SMALL,
-		ENERGY = ARMOR_ENERGY_RESISTANT,
-		BOMB = ARMOR_BOMB_PADDED,
-	)
+

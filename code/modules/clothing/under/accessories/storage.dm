@@ -1,11 +1,13 @@
 ABSTRACT_TYPE(/obj/item/clothing/accessory/storage)
 	name = "load bearing equipment"
+	examine_group = ACCESSORY_EX_GROUP_UTILITY
 	desc = "Used to hold things when you don't have enough hands."
 	icon_state = "webbing"
 	slot = ACCESSORY_SLOT_UTILITY
 	var/slots = 3
 	var/obj/item/storage/internal/hold
 	w_class = WEIGHT_CLASS_NORMAL
+	mass = 5
 
 /obj/item/clothing/accessory/storage/Initialize()
 	. = ..()

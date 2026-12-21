@@ -77,7 +77,7 @@
 	if(!network_access)
 		return TRUE
 
-	return (check_camera_access(user, /datum/access/security::id) && GLOB.security_level >= SEC_LEVEL_BLUE) || check_camera_access(user, network_access)
+	return (check_camera_access(user, /datum/access/horizon/security::id) && GLOB.security_level >= SEC_LEVEL_BLUE) || check_camera_access(user, network_access)
 
 /obj/structure/machinery/computer/security/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -105,6 +105,7 @@
 		. = camera_monitor_program.ui_act(action, params, ui, state)
 
 /obj/structure/machinery/computer/security/attack_hand(var/mob/user as mob)
+	. = ..()
 	if (!(src.z in GetConnectedZlevels(starting_z_level)) && !SSatlas.current_map.is_always_available_network_level(src.z))
 		to_chat(user, "Unable to establish a connection.")
 		return

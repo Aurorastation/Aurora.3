@@ -105,12 +105,6 @@
 /turf/simulated/floor/tiled/steel/airless
 	initial_gas = null
 
-/turf/simulated/floor/tiled/rust/update_icon()
-	. = ..()
-	var/image/rust = image('icons/turf/decals/damage.dmi', "rust")
-	rust.appearance_flags = RESET_COLOR
-	AddOverlays(rust)
-
 /turf/simulated/floor/tiled/rust/airless
 	initial_gas = null
 	roof_type = null
@@ -213,21 +207,21 @@
 // ------------------------------- tiled/dark
 
 /turf/simulated/floor/tiled/dark
-	name = "plasteel tiles"
+	name = "dark steel tiles"
 	icon_state = "dark"
 	initial_flooring = /singleton/flooring/tiling/dark
 	tile_decal_state = "dark_light"
 	color = COLOR_DARK_GUNMETAL
 
 /turf/simulated/floor/tiled/dark/cooled
-	name = "cooled plasteel tiles"
+	name = "cooled dark steel tiles"
 	temperature = 278
 
 /turf/simulated/floor/tiled/dark/airless
 	initial_gas = null
 
 /turf/simulated/floor/tiled/dark/full
-	name = "full plasteel tile"
+	name = "full dark steel tile"
 	icon_state = "monotile_dark"
 	initial_flooring = /singleton/flooring/tiling/dark/full
 	tile_outline = "monotile"
@@ -236,11 +230,11 @@
 	burned_overlay = null
 
 /turf/simulated/floor/tiled/dark/full/airless
-	name = "airless full plasteel tile"
+	name = "airless full dark steel tile"
 	initial_gas = null
 
 /turf/simulated/floor/tiled/dark/full/cold
-	name = "cold full plasteel tile"
+	name = "cold full dark steel tile"
 	temperature = T0C - 5
 
 
@@ -386,5 +380,23 @@
 	initial_flooring = /singleton/flooring/tiling/techfloor
 	tile_decal_state = "techfloor_light"
 	color = COLOR_GRAY40
+
+/turf/simulated/floor/tiled/techfloor/grid
+	name = "gridded techfloor tiles"
+	icon_state = "techfloor_grid"
+	initial_flooring = /singleton/flooring/tiling/techfloor/grid
+	tile_decal_state = "techfloor_grid_light"
+
+// ------------------------------- elevator shaft
+
+/turf/simulated/floor/plating/elevatorshaft
+	name = "elevator shaft"
+	desc = "The bottom of an elevator shaft. It is probably a bad idea to stand here before locking out the elevator's power..."
+	icon = 'icons/turf/flooring/tiles.dmi'
+	icon_state = "elevatorshaft"
+	base_name = "elevator shaft"
+	base_icon = 'icons/turf/flooring/tiles.dmi'
+	base_icon_state = "elevatorshaft"
+	footstep_sound = SFX_FOOTSTEP_CATWALK
 
 // -------------------------------

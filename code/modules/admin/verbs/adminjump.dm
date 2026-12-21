@@ -207,12 +207,33 @@
 	set desc = "Mob to teleport"
 	if(check_rights(R_ADMIN|R_MOD|R_DEBUG) || isstoryteller(src.mob))
 		if(GLOB.config.allow_admin_jump)
-			log_admin("[key_name(usr)] teleported [key_name(M)]")
-			message_admins("[key_name_admin(usr)] teleported [key_name_admin(M)]", 1)
-			if(M.buckled_to)
-				M.buckled_to.unbuckle()
-			M.on_mob_jump()
-			M.forceMove(get_turf(usr))
+			if(QDELETED(M))
+				return
+			var/mob/target = M
+			var/mob/living/heavy_vehicle/mech = M.loc
+			if(istype(mech) && (M in mech.pilots))
+				var/choice = tgui_alert(src.mob, "[M] is piloting [mech]. What should be moved? Moving the mech also brings any other occupants.", "Get Mech Pilot", list("Pilot and mech", "Pilot only", "Cancel"))
+				if(!choice || choice == "Cancel")
+					return
+				// The pilot or admin may have moved or lost access while the prompt was open.
+				if(QDELETED(M) || QDELETED(mech) || M.loc != mech || !(M in mech.pilots) || !GLOB.config.allow_admin_jump)
+					return
+				if(!(check_rights(R_ADMIN|R_MOD|R_DEBUG) || isstoryteller(src.mob)))
+					return
+				if(choice == "Pilot and mech")
+					target = mech
+			var/turf/destination = get_turf(src.mob)
+			if(!destination)
+				return
+			var/with_mech = target == mech ? " with [mech]" : ""
+			log_admin("[key_name(usr)] teleported [key_name(M)][with_mech]")
+			message_admins("[key_name_admin(usr)] teleported [key_name_admin(M)][with_mech]", 1)
+			if(target.buckled_to)
+				target.buckled_to.unbuckle()
+			if(target == M && istype(mech) && (M in mech.pilots))
+				mech.remove_pilot(M)
+			target.on_mob_jump()
+			target.forceMove(destination)
 			feedback_add_details("admin_verb","GM") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		else
 			tgui_alert(usr, "Admin jumping disabled")

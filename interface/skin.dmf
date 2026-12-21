@@ -1,7 +1,19 @@
 macro "borghotkeymode"
 	elem
+		name = "SHIFT"
+		command = ".cursor_shift 1"
+	elem
+		name = "SHIFT+UP"
+		command = ".cursor_shift 0"
+	elem
 		name = "TAB"
 		command = ".winset \"mainwindow.macro=borgmacro hotkey_toggle.is-checked=false input.focus=true \""
+	elem
+		name = "`"
+		command = "pixel-shift-down"
+	elem
+		name = "`+UP"
+		command = "pixel-shift-up"
 	elem
 		name = "CENTER+REP"
 		command = ".center"
@@ -231,8 +243,20 @@ macro "borghotkeymode"
 
 macro "macro"
 	elem
+		name = "SHIFT"
+		command = ".cursor_shift 1"
+	elem
+		name = "SHIFT+UP"
+		command = ".cursor_shift 0"
+	elem
 		name = "TAB"
 		command = ".winset \"mainwindow.macro=hotkeymode hotkey_toggle.is-checked=true mapwindow.map.focus=true \""
+	elem
+		name = "`"
+		command = "pixel-shift-down"
+	elem
+		name = "`+UP"
+		command = "pixel-shift-up"
 	elem
 		name = "CENTER+REP"
 		command = ".center"
@@ -417,8 +441,20 @@ macro "macro"
 
 macro "hotkeymode"
 	elem
+		name = "SHIFT"
+		command = ".cursor_shift 1"
+	elem
+		name = "SHIFT+UP"
+		command = ".cursor_shift 0"
+	elem
 		name = "TAB"
 		command = ".winset \"mainwindow.macro=macro hotkey_toggle.is-checked=false input.focus=true \""
+	elem
+		name = "`"
+		command = "pixel-shift-down"
+	elem
+		name = "`+UP"
+		command = "pixel-shift-up"
 	elem
 		name = "CENTER+REP"
 		command = ".center"
@@ -663,8 +699,20 @@ macro "hotkeymode"
 
 macro "borgmacro"
 	elem
+		name = "SHIFT"
+		command = ".cursor_shift 1"
+	elem
+		name = "SHIFT+UP"
+		command = ".cursor_shift 0"
+	elem
 		name = "TAB"
 		command = ".winset \"mainwindow.macro=borghotkeymode hotkey_toggle.is-checked=true mapwindow.map.focus=true \""
+	elem
+		name = "`"
+		command = "pixel-shift-down"
+	elem
+		name = "`+UP"
+		command = "pixel-shift-up"
 	elem
 		name = "CENTER+REP"
 		command = ".center"
@@ -970,10 +1018,10 @@ window "mapwindow"
 		anchor1 = 0,0
 		anchor2 = 100,100
 		font-family = "Grand9K Pixel"
-		font-size = 7pt
+		font-size = 6pt
 		is-default = true
 		saved-params = "letterbox;zoom-mode"
-		style = ".center { text-align: center; } .maptext { font-family: 'Grand9K Pixel'; font-size: 6pt; -dm-text-outline: 1px black; color: white; line-height: 1.0; } .command_headset { font-weight: bold; } .context { font-family: 'Pixellari'; font-size: 12pt; -dm-text-outline: 1px black; }  .subcontext { font-family: 'TinyUnicode'; font-size: 12pt; line-height: 0.75; } .small { font-family: 'Spess Font'; font-size: 6pt; line-height: 1.4; } .big { font-family: 'Pixellari'; font-size: 12pt; } .reallybig { font-size: 12pt; } .extremelybig { font-size: 12pt; } .greentext { color: #00FF00; font-size: 6pt; } .redtext { color: #FF0000; font-size: 6pt; } .clown { color: #FF69BF; font-weight: bold; } .his_grace { color: #15D512; } .hypnophrase { color: #0d0d0d; font-weight: bold; } .yell { font-weight: bold; } .italics { font-family: 'Spess Font'; font-size: 6pt; line-height: 1.4; }"
+		style = ".mecha_label { -dm-text-outline: 1px #242424; } .mecha_active { color: #d1d1d1; } .mecha_inactive { color: #525252; } img.icon { width: auto; height: auto; } .center { text-align: center; } .maptext { font-family: 'Grand9K Pixel'; font-size: 6pt; -dm-text-outline: 1px black; color: white; line-height: 1.0; } .command_headset { font-weight: bold; } .context { font-family: 'Pixellari'; font-size: 12pt; -dm-text-outline: 1px black; }  .subcontext { font-family: 'TinyUnicode'; font-size: 12pt; line-height: 0.75; } .small { font-family: 'Spess Font'; font-size: 6pt; line-height: 1.4; } .big { font-family: 'Pixellari'; font-size: 12pt; } .reallybig { font-size: 12pt; } .extremelybig { font-size: 12pt; } .greentext { color: #00FF00; font-size: 6pt; } .redtext { color: #FF0000; font-size: 6pt; } .clown { color: #FF69BF; font-weight: bold; } .his_grace { color: #15D512; } .hypnophrase { color: #0d0d0d; font-weight: bold; } .yell { font-weight: bold; } .italics { font-family: 'Spess Font'; font-size: 6pt; line-height: 1.4; }"
 	elem "status_bar"
 		type = LABEL
 		pos = 0,470

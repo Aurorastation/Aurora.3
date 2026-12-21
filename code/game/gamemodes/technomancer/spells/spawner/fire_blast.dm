@@ -31,7 +31,7 @@
 
 /obj/effect/temporary_effect/fire_blast/Destroy()
 	for(var/mob/living/M in oview(src, 2))
-		M.adjustFireLoss(30)
+		M.apply_damage(30, DAMAGE_BURN, used_weapon = "Fire Blast", damage_flags = DAMAGE_FLAG_FIRE | DAMAGE_FLAG_DISPERSED)
 		M.IgniteMob(2)
 	var/explosion_ogg = pick('sound/effects/Explosion1.ogg', 'sound/effects/Explosion2.ogg')
 	playsound(get_turf(src), explosion_ogg, 75)

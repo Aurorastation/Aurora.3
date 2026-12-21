@@ -1,7 +1,7 @@
 /datum/gear/toy
 	display_name = "pack of dice"
 	path = /obj/item/storage/pill_bottle/dice
-	sort_category = "Toys"
+	misc_tags = list("Toys")
 
 /datum/gear/toy/dicegaming
 	display_name = "pack of gaming dice"
@@ -153,6 +153,7 @@
 	stickersheet["Hieroaetheria sticker sheet"] = /obj/item/storage/stickersheet/hieroaetheria
 	stickersheet["Uueoa-Esa sticker sheet"] = /obj/item/storage/stickersheet/hegemony
 	stickersheet["Anti-Establishment sticker sheet"] = /obj/item/storage/stickersheet/resistance
+	stickersheet["Trinarist Prayer Seal sheet"] = /obj/item/storage/stickersheet/prayer_seals
 	gear_tweaks += new /datum/gear_tweak/path(stickersheet)
 
 /datum/gear/toy/stickersheet_custom

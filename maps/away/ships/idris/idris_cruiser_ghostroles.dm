@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/idris_cruiser_crew
+	starting_education = /singleton/education/offship/service
 	name = "Idris Cruise Crew Member"
 	short_name = "idriscrew"
 	desc = "Serve as either a staff member, engineer, janitor, bartender, chef, guard, or service provider of an Idris luxury cruise yacht."
@@ -19,6 +20,7 @@
 	respawn_flag = null
 
 /datum/ghostspawner/human/idris_cruiser_crew/director
+	starting_education = /singleton/education/offship/captain
 	name = "Idris Cruise Director"
 	short_name = "idriscrew_director"
 	spawnpoints = list("idriscrew_director")
@@ -70,4 +72,4 @@
 		U.attach_accessory(null, tie)
 
 /obj/outfit/admin/idris_cruiser_crew/get_id_access()
-	return list(/datum/access/idris::id, /datum/access/external_airlocks::id, /datum/access/engine_equip::id, /datum/access/guest_rooms::id, /datum/access/guest_room_1::id, /datum/access/guest_room_2::id, /datum/access/guest_room_3::id, /datum/access/guest_room_4::id)
+	return list(/datum/access/away/idris::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/engine_equip::id, /datum/access/away/guest_rooms::id, /datum/access/away/guest_room_1::id, /datum/access/away/guest_room_2::id, /datum/access/away/guest_room_3::id, /datum/access/away/guest_room_4::id)

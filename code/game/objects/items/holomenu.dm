@@ -9,7 +9,7 @@
 	light_color = LIGHT_COLOR_CYAN
 	light_range = 1.4
 
-	req_one_access = list(/datum/access/bar::id, /datum/access/galley::id, /datum/access/hydroponics::id)
+	req_one_access = list(/datum/access/horizon/bar::id, /datum/access/horizon/galley::id, /datum/access/horizon/hydroponics::id)
 
 	var/rave_mode = FALSE
 	var/menu_text = ""
@@ -89,7 +89,7 @@
 /obj/item/holomenu/attack_hand(mob/user)
 	if(anchored)
 		if(allowed(user))
-			var/new_text = sanitize(input(user, "Enter new text for the holo-menu to display.", "Holo-Menu Display", html2pencode(menu_text, TRUE)) as null|message)
+			var/new_text = sanitize(tgui_input_text(user, "Enter new text for the holo-menu to display.", "Holo-Menu Display", html2pencode(menu_text, TRUE), multiline = TRUE, encode = FALSE, preview_context = get_pencode_preview_context(FALSE, TRUE, TRUE, FALSE, MAX_MESSAGE_LEN)))
 			if(!isnull(new_text))
 				menu_text = pencode2html(new_text)
 				update_icon()
@@ -145,7 +145,8 @@
 	. += "Note that holodecks do not support RAVE MODE."
 
 /obj/item/holomenu/holodeck/attack_hand(mob/user)
-	var/new_text = sanitize(input(user, "Enter new text for the hologram to display.", "Hologram Display", html2pencode(menu_text, TRUE)) as null|message)
+	SHOULD_CALL_PARENT(FALSE) // The parent already opens a text prompt; this subtype supplies its own.
+	var/new_text = sanitize(tgui_input_text(user, "Enter new text for the hologram to display.", "Hologram Display", html2pencode(menu_text, TRUE), multiline = TRUE, encode = FALSE, preview_context = get_pencode_preview_context(FALSE, TRUE, TRUE, FALSE, MAX_MESSAGE_LEN)))
 	if(!isnull(new_text))
 		menu_text = pencode2html(new_text)
 		update_icon()

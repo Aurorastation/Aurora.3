@@ -12,7 +12,7 @@
 	icon_state = "generator0"
 	density = TRUE
 	use_power = POWER_USE_OFF	//doesn't use APC power
-	req_one_access = list(/datum/access/captain::id, /datum/access/security::id, /datum/access/engine::id)
+	req_one_access = list(/datum/access/horizon/captain::id, /datum/access/horizon/security::id, /datum/access/horizon/engine::id)
 	/// Our owned energy field.
 	var/datum/energy_field/energy_field
 	/// If the machine is powered or not.
@@ -141,6 +141,7 @@
 	return attack_hand(user)
 
 /obj/structure/machinery/shield_gen/attack_hand(mob/user)
+	. = ..()
 	if(stat & BROKEN)
 		return
 	interact(user)
