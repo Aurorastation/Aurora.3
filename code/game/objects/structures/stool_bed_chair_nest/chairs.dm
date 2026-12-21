@@ -405,6 +405,7 @@
 	icon = 'icons/obj/handrail.dmi'
 	icon_state = "handrail"
 	base_icon = "handrail"
+	surface_height = 0
 	material_alteration = MATERIAL_ALTERATION_NONE
 	buckle_dir = FALSE
 	buckle_lying = FALSE

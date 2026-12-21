@@ -60,4 +60,5 @@ changes:
   - bugfix: "The machinist's chair no longer has an elevation."
   - bugfix: "Restored the buckled HUD alert."
   - bugfix: "Fixed several buggy interactions with buckling in vehicles, and elevation."
+  - bugfix: "Handrails no longer elevate."
   - admin: "Editing surface height variables now directly refreshes occupants."
