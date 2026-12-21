@@ -29,6 +29,8 @@
 #define MEDIBOT_INFECTABLE_WOUND_DAMAGE 10
 /// Total limb pain at which perconol is given
 #define MEDIBOT_PAIN_THRESHOLD 30
+/// Added to the healing threshold for oxygen loss, which is less worrying than other damage in small amounts
+#define MEDIBOT_OXYGEN_THRESHOLD_OFFSET 15
 
 #define MEDIBOT_TRIAGE_RED_BRAIN_DAMAGE 20
 #define MEDIBOT_TRIAGE_RED_DAMAGE 100
@@ -50,12 +52,25 @@
 	/// The triage tag being applied
 	var/triage_tag
 
+/**
+ * Sets up a step of treatment
+ *
+ * * action - One of the `MEDIBOT_TREATMENT_*` values
+ * * limb - The limb being treated, if any
+ * * wound - The wound being treated, if any
+ */
 /datum/medibot_treatment/New(action, obj/item/organ/external/limb, datum/wound/wound)
 	src.action = action
 	src.limb = limb
 	src.wound = wound
 
-/// Whether this is the same step of treatment as `other`
+/**
+ * Whether this is the same step of treatment as another
+ *
+ * * other - The step to compare against
+ *
+ * Returns `TRUE` or `FALSE`
+ */
 /datum/medibot_treatment/proc/matches(datum/medibot_treatment/other)
 	return action == other.action && limb == other.limb && wound == other.wound && reagent_type == other.reagent_type && triage_tag == other.triage_tag
 
@@ -84,7 +99,8 @@
 	var/heal_threshold = 10 //Start healing when they have this much damage in a category
 	var/use_beaker = 0 //Use reagents in beaker instead of default treatment agents.
 	var/treatment_emag = /singleton/reagent/toxin
-	var/declare_treatment = 0 //When attempting to treat a patient, should it report it on the medical radio channel?
+	/// Whether treating a patient is reported on the Medical radio channel
+	var/declare_treatment = FALSE
 	/// Whether this medibot applies triage tags to its patients
 	var/triage_enabled = TRUE
 	/// Whether this medibot gives injections. Emagging it overrides this.
@@ -205,13 +221,22 @@
 				last_newpatient_speak = world.time
 			break
 
-/// Says a line, along with its recorded voice line if chatter is on
+/**
+ * Says a line, along with its recorded voice line if chatter is on
+ *
+ * * text - What to say
+ * * voice_line - The sound file to play alongside it
+ */
 /mob/living/bot/medbot/proc/say_line(text, voice_line)
 	say(text)
 	if(chatter && voice_line)
 		playsound(src, voice_line, 50)
 
-/// Calls out to a patient we have just noticed
+/**
+ * Calls out to a patient we have just noticed
+ *
+ * * patient_name - The name of the patient
+ */
 /mob/living/bot/medbot/proc/greet_patient(patient_name)
 	if(!on)
 		return
@@ -224,7 +249,11 @@
 		if(3)
 			say_line("[patient_name], you appear to be injured!", 'sound/voice/medbot/minjured.ogg')
 
-/// Signs off once there is nothing more we can do for a living patient
+/**
+ * Signs off once there is nothing more we can do for a living patient
+ *
+ * * target - The patient being treated
+ */
 /mob/living/bot/medbot/proc/say_farewell(mob/living/carbon/human/target)
 	if(assess_triage(target) != TRIAGE_NONE)
 		if(prob(50))
@@ -262,7 +291,7 @@
 		return
 
 	announce_treatment(H, treatment)
-	currently_healing = 1
+	currently_healing = TRUE
 	update_icon()
 
 	var/treatment_time = MEDIBOT_TREATMENT_TIME
@@ -281,10 +310,14 @@
 		if(current_treatment && current_treatment.matches(treatment))
 			apply_treatment(H, current_treatment)
 
-	currently_healing = 0
+	currently_healing = FALSE
 	update_icon()
 
-/// Says what we are doing, unless narration is off or we have only just said it
+/**
+ * Says what we are doing, unless narration is off or we have only just said it
+ *
+ * * text - What to say
+ */
 /mob/living/bot/medbot/proc/narrate(text)
 	if(!narrate_treatment || text == last_narration)
 		return
@@ -292,7 +325,14 @@
 	last_narration = text
 	say(text)
 
-/// Returns the line we say when starting a step of treatment, or null if there is nothing to say yet
+/**
+ * Picks the line we say when starting a step of treatment
+ *
+ * * target - The patient being treated
+ * * treatment - The step being started
+ *
+ * Returns the line, or null if there is nothing to say yet
+ */
 /mob/living/bot/medbot/proc/get_narration(mob/living/carbon/human/target, datum/medibot_treatment/treatment)
 	// An emagged medibot does not admit to what it is injecting.
 	if(emagged)
@@ -313,7 +353,12 @@
 		if(MEDIBOT_TREATMENT_BEAKER)
 			return "Injecting you from my beaker, [target.name]."
 
-/// Tells onlookers, and medical HUD wearers if enabled, what we are about to do
+/**
+ * Tells onlookers, and the Medical radio channel if enabled, what we are about to do
+ *
+ * * target - The patient being treated
+ * * treatment - The step being started
+ */
 /mob/living/bot/medbot/proc/announce_treatment(mob/living/carbon/human/target, datum/medibot_treatment/treatment)
 	var/narration = get_narration(target, treatment)
 	if(narration)
@@ -335,7 +380,11 @@
 
 	report_treatment(target)
 
-/// Reports on the medical radio channel that we are treating someone, once per patient
+/**
+ * Reports on the Medical radio channel that we are treating someone, once per patient
+ *
+ * * target - The patient being treated
+ */
 /mob/living/bot/medbot/proc/report_treatment(mob/living/carbon/human/target)
 	if(!declare_treatment)
 		return
@@ -348,10 +397,20 @@
 	last_report_time = world.time
 	radio_medical("Treating [target.name] in [get_area(src)].")
 
+/**
+ * Says something on the Medical radio channel
+ *
+ * * text - What to say
+ */
 /mob/living/bot/medbot/proc/radio_medical(text)
 	GLOB.global_announcer.autosay(text, name, "Medical")
 
-/// Carries out a step of treatment and uses up the supplies for it
+/**
+ * Carries out a step of treatment and uses up the supplies for it
+ *
+ * * target - The patient being treated
+ * * treatment - The step to carry out
+ */
 /mob/living/bot/medbot/proc/apply_treatment(mob/living/carbon/human/target, datum/medibot_treatment/treatment)
 	switch(treatment.action)
 		if(MEDIBOT_TREATMENT_BANDAGE)
@@ -397,12 +456,23 @@
 		if(MEDIBOT_TREATMENT_TRIAGE)
 			apply_triage_tag(target, treatment.triage_tag)
 
-/// Updates a limb's bleeding status and bandage overlay after it has been treated
+/**
+ * Updates a limb's bleeding status and bandage overlay after it has been treated
+ *
+ * * target - The patient being treated
+ * * limb - The limb which was treated
+ */
 /mob/living/bot/medbot/proc/refresh_limb(mob/living/carbon/human/target, obj/item/organ/external/limb)
 	limb.update_damages()
 	limb.bandage_level = limb.possible_bandage_level()
 	target.update_bandages(TRUE)
 
+/**
+ * Tags a patient, calling for a doctor if they are critical
+ *
+ * * target - The patient being treated
+ * * new_tag - The `TRIAGE_*` tag to apply
+ */
 /mob/living/bot/medbot/proc/apply_triage_tag(mob/living/carbon/human/target, new_tag)
 	target.triage_tag = new_tag
 	target.triage_tag_is_automatic = TRUE
@@ -463,6 +533,13 @@
 
 	return get_injection_treatment(target)
 
+/**
+ * Picks the injection an emagged medibot gives, ignoring safety and settings
+ *
+ * * target - The patient being assessed
+ *
+ * Returns a `/datum/medibot_treatment`, or null if the patient is dead or cannot be injected
+ */
 /mob/living/bot/medbot/proc/get_emag_treatment(mob/living/carbon/human/target)
 	if(target.stat == DEAD)
 		return null
@@ -521,7 +598,13 @@
 			if(is_needed)
 				return new /datum/medibot_treatment(action, limb, wound)
 
-/// Returns a treatment to splint one of the patient's broken limbs, or null
+/**
+ * Finds a broken limb which we can splint
+ *
+ * * target - The patient being assessed
+ *
+ * Returns a `/datum/medibot_treatment`, or null
+ */
 /mob/living/bot/medbot/proc/get_splint_treatment(mob/living/carbon/human/target)
 	if(!splinting_enabled || splint_charges <= 0)
 		return null
@@ -533,7 +616,14 @@
 		if((limb.limb_name in splintable_limbs) && can_treat_limb(target, limb))
 			return new /datum/medibot_treatment(MEDIBOT_TREATMENT_SPLINT, limb)
 
-/// Whether first aid can be applied to a limb. Robotic limbs, surgical incisions and spacesuits all prevent it.
+/**
+ * Whether first aid can be applied to a limb. Robotic limbs, surgical incisions and spacesuits all prevent it.
+ *
+ * * target - The patient being assessed
+ * * limb - The limb to check
+ *
+ * Returns `TRUE` or `FALSE`
+ */
 /mob/living/bot/medbot/proc/can_treat_limb(mob/living/carbon/human/target, obj/item/organ/external/limb)
 	if((limb.status & (ORGAN_ASSISTED|ORGAN_ROBOT)) || limb.open)
 		return FALSE
@@ -543,7 +633,13 @@
 
 	return !istype(target.wear_suit, /obj/item/clothing/suit/space)
 
-/// Returns a body zone which we can get a needle into, or null
+/**
+ * Finds somewhere we can get a needle into
+ *
+ * * target - The patient being assessed
+ *
+ * Returns a body zone, or null
+ */
 /mob/living/bot/medbot/proc/find_injection_zone(mob/living/carbon/human/target)
 	// Coverage is checked directly, as can_inject() announces itself to onlookers.
 	for(var/zone in list(BP_CHEST, BP_L_ARM, BP_R_ARM, BP_L_LEG, BP_R_LEG))
@@ -553,7 +649,13 @@
 		if(target.get_bp_coverage(zone) != INJECTION_FAIL)
 			return zone
 
-/// Picks a medicine to inject, based on the kinds of injury the patient has
+/**
+ * Picks a medicine to inject, based on the kinds of injury the patient has
+ *
+ * * target - The patient being assessed
+ *
+ * Returns a `/datum/medibot_treatment`, or null
+ */
 /mob/living/bot/medbot/proc/get_injection_treatment(mob/living/carbon/human/target)
 	if(!injection_enabled)
 		return null
@@ -565,7 +667,7 @@
 	var/has_brute = target.getBruteLoss() >= heal_threshold
 	var/has_burn = target.getFireLoss() >= heal_threshold
 	var/has_toxin = target.getToxLoss() >= heal_threshold
-	var/has_oxygen_loss = target.getOxyLoss() >= (heal_threshold + 15)
+	var/has_oxygen_loss = target.getOxyLoss() >= (heal_threshold + MEDIBOT_OXYGEN_THRESHOLD_OFFSET)
 
 	if(use_beaker && reagent_glass?.reagents.total_volume)
 		if(!has_brute && !has_burn && !has_toxin && !has_oxygen_loss)
@@ -602,7 +704,14 @@
 		treatment.injection_zone = injection_zone
 		return treatment
 
-/// Whether the patient already has a reagent in their blood, or in their stomach waiting to be absorbed
+/**
+ * Whether the patient already has a reagent in their blood, or in their stomach waiting to be absorbed
+ *
+ * * target - The patient being assessed
+ * * reagent_type - Typepath of the reagent to look for
+ *
+ * Returns `TRUE` or `FALSE`
+ */
 /mob/living/bot/medbot/proc/has_medicine(mob/living/carbon/human/target, reagent_type)
 	if(target.reagents.has_reagent(reagent_type))
 		return TRUE
@@ -610,7 +719,13 @@
 	var/datum/reagents/ingested = target.get_ingested_reagents()
 	return ingested?.has_reagent(reagent_type)
 
-/// How much of the beaker we can inject without any one reagent in the mix exceeding its overdose level
+/**
+ * Works out how much of the beaker we can inject without any one reagent in the mix exceeding its overdose level
+ *
+ * * target - The patient being treated
+ *
+ * Returns a number of units
+ */
 /mob/living/bot/medbot/proc/get_safe_beaker_amount(mob/living/carbon/human/target)
 	. = injection_amount
 	for(var/reagent_type in reagent_glass.reagents.reagent_volumes)
@@ -622,7 +737,13 @@
 		var/share_of_mix = REAGENT_VOLUME(reagent_glass.reagents, reagent_type) / reagent_glass.reagents.total_volume
 		. = min(., overdose_volume / share_of_mix)
 
-/// Whether inaprovaline is called for, either for the heart and brain or to stabilise someone in serious condition
+/**
+ * Whether inaprovaline is called for, either for the heart and brain or to stabilise someone in serious condition
+ *
+ * * target - The patient being assessed
+ *
+ * Returns `TRUE` or `FALSE`
+ */
 /mob/living/bot/medbot/proc/needs_stabilising(mob/living/carbon/human/target)
 	if(target.is_asystole() || target.getBrainLoss() >= heal_threshold)
 		return TRUE
@@ -636,7 +757,13 @@
 
 	return target.get_blood_oxygenation() < BLOOD_VOLUME_SAFE
 
-/// Whether the patient already has a painkiller which perconol should not be stacked on top of
+/**
+ * Whether the patient already has a painkiller which perconol should not be stacked on top of
+ *
+ * * target - The patient being assessed
+ *
+ * Returns `TRUE` or `FALSE`
+ */
 /mob/living/bot/medbot/proc/has_strong_painkiller(mob/living/carbon/human/target)
 	var/static/list/strong_painkillers = list(
 		/singleton/reagent/mortaphenyl,
@@ -649,7 +776,13 @@
 			return TRUE
 	return FALSE
 
-/// Returns a treatment to change the patient's triage tag, or null if it should be left alone
+/**
+ * Works out whether the patient's triage tag should change
+ *
+ * * target - The patient being assessed
+ *
+ * Returns a `/datum/medibot_treatment`, or null if the tag should be left alone
+ */
 /mob/living/bot/medbot/proc/get_triage_treatment(mob/living/carbon/human/target)
 	if(!triage_enabled)
 		return null
@@ -670,7 +803,13 @@
 	treatment.triage_tag = new_tag
 	return treatment
 
-/// Returns the `TRIAGE_*` tag which matches the patient's condition, or `TRIAGE_NONE` if they are unharmed
+/**
+ * Judges how badly hurt a patient is
+ *
+ * * target - The patient being assessed
+ *
+ * Returns a `TRIAGE_*` tag, or `TRIAGE_NONE` if they are unharmed
+ */
 /mob/living/bot/medbot/proc/assess_triage(mob/living/carbon/human/target)
 	if(target.stat == DEAD || (target.status_flags & FAKEDEATH))
 		return TRIAGE_BLACK
@@ -687,7 +826,7 @@
 			return TRIAGE_RED
 
 	var/is_urgent = physical_damage >= MEDIBOT_TRIAGE_YELLOW_DAMAGE || toxin_damage >= MEDIBOT_TRIAGE_YELLOW_TOX_OXY || oxygen_loss >= MEDIBOT_TRIAGE_YELLOW_TOX_OXY
-	var/is_hurt = physical_damage >= MEDIBOT_MINOR_WOUND_DAMAGE || toxin_damage >= heal_threshold || oxygen_loss >= (heal_threshold + 15)
+	var/is_hurt = physical_damage >= MEDIBOT_MINOR_WOUND_DAMAGE || toxin_damage >= heal_threshold || oxygen_loss >= (heal_threshold + MEDIBOT_OXYGEN_THRESHOLD_OFFSET)
 
 	for(var/obj/item/organ/external/limb as anything in target.organs)
 		if(limb.status & ORGAN_ARTERY_CUT)
@@ -730,7 +869,13 @@
 		ui = new(user, src, "Medibot", "Automatic Medibot Controls")
 		ui.open()
 
-/// Whether a user may change the behaviour settings
+/**
+ * Whether a user may change the behaviour settings
+ *
+ * * user - The mob using the interface
+ *
+ * Returns `TRUE` or `FALSE`
+ */
 /mob/living/bot/medbot/proc/can_configure(mob/user)
 	return !locked || issilicon(user)
 
@@ -852,11 +997,15 @@
 			if(!new_message || !can_configure(user) || !has_ui_access(user))
 				return
 			message = new_message
-			speech = 1
+			speech = TRUE
 
 	return TRUE
 
-/// Moves any medicine which we stock from the loaded beaker into storage
+/**
+ * Moves any medicine which we stock from the loaded beaker into storage
+ *
+ * * user - The mob restocking us
+ */
 /mob/living/bot/medbot/proc/restock_from_beaker(mob/user)
 	if(!reagent_glass)
 		return
@@ -891,31 +1040,39 @@
 		if(chatter)
 			say_line("Delicious!", 'sound/voice/medbot/mdelicious.ogg')
 		SStgui.update_uis(src)
-		return 1
+		return TRUE
 
 	if(istype(attacking_item, /obj/item/stack/medical/bruise_pack))
 		bandage_charges += load_supplies(attacking_item, user, MEDIBOT_MAX_BANDAGES - bandage_charges)
 		SStgui.update_uis(src)
-		return 1
+		return TRUE
 
 	if(istype(attacking_item, /obj/item/stack/medical/ointment))
 		ointment_charges += load_supplies(attacking_item, user, MEDIBOT_MAX_OINTMENT - ointment_charges)
 		SStgui.update_uis(src)
-		return 1
+		return TRUE
 
 	if(istype(attacking_item, /obj/item/stack/medical/splint))
 		// Makeshift splints only fit arms and legs, while ours are used on hands and feet too.
 		if(istype(attacking_item, /obj/item/stack/medical/splint/makeshift))
 			to_chat(user, SPAN_WARNING("\The [src] can only use proper medical splints."))
-			return 1
+			return TRUE
 		splint_charges += load_supplies(attacking_item, user, MEDIBOT_MAX_SPLINTS - splint_charges)
 		SStgui.update_uis(src)
-		return 1
+		return TRUE
 
 	. = ..()
 	SStgui.update_uis(src)
 
-/// Takes up to `space` uses from a stack of medical supplies, and returns how many were taken
+/**
+ * Takes uses from a stack of medical supplies
+ *
+ * * supplies - The stack to take from
+ * * user - The mob loading us
+ * * space - The most uses we have room for
+ *
+ * Returns how many uses were taken
+ */
 /mob/living/bot/medbot/proc/load_supplies(obj/item/stack/medical/supplies, mob/user, space)
 	var/amount = min(supplies.get_amount(), space)
 	var/supply_name = supplies.name
@@ -1062,6 +1219,7 @@
 #undef MEDIBOT_MINOR_WOUND_DAMAGE
 #undef MEDIBOT_INFECTABLE_WOUND_DAMAGE
 #undef MEDIBOT_PAIN_THRESHOLD
+#undef MEDIBOT_OXYGEN_THRESHOLD_OFFSET
 #undef MEDIBOT_TRIAGE_RED_BRAIN_DAMAGE
 #undef MEDIBOT_TRIAGE_RED_DAMAGE
 #undef MEDIBOT_TRIAGE_YELLOW_DAMAGE
