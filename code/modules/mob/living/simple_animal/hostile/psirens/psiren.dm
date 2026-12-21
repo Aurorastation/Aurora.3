@@ -1,5 +1,102 @@
+#define PSI_HUNT_TARGET_SEARCH_COOLDOWN (5 SECONDS)
+
+/datum/ai_holder/simple_animal/hostile/psiren
+	use_pathfinding = TRUE
+	combat_use_pathfinding = TRUE
+	/// Whether this psiren actively seeks out psionically sensitive players while idle.
+	var/hunt_psionics = FALSE
+	/// Weakref to the current psionically sensitive player this psiren is hunting while idle.
+	var/datum/weakref/psi_hunt_target
+	/// Last turf used as the goal for the active psi-hunt path.
+	var/turf/psi_hunt_path_goal
+	/// World time when we may next scan for a psi-hunt target after finding none.
+	var/next_psi_hunt_search = 0
+
+/datum/ai_holder/simple_animal/hostile/psiren/attune_to_holder()
+	. = ..()
+	var/mob/living/simple_animal/hostile/psiren/psiren = holder
+	if(istype(psiren) && psiren.hunt_psionics)
+		enable_psi_hunt()
+
+/datum/ai_holder/simple_animal/hostile/psiren/proc/enable_psi_hunt()
+	hunt_psionics = TRUE
+	can_breakthrough = TRUE
+	violent_breakthrough = TRUE
+
+/datum/ai_holder/simple_animal/hostile/psiren/uses_pathfinding()
+	var/mob/living/simple_animal/hostile/psiren/psiren = holder
+	if(istype(psiren) && psiren.is_exterior_jump_turf(get_turf(psiren)))
+		return FALSE
+	return ..()
+
+/datum/ai_holder/simple_animal/hostile/psiren/should_wander()
+	return !psi_hunt_target && ..()
+
+/datum/ai_holder/simple_animal/hostile/psiren/should_go_home()
+	return !psi_hunt_target && ..()
+
+/datum/ai_holder/simple_animal/hostile/psiren/proc/is_valid_psi_hunt_target(mob/living/candidate)
+	if(QDELETED(candidate) || !candidate.client || candidate.stat == DEAD)
+		return FALSE
+	var/turf/candidate_turf = get_turf(candidate)
+	if(!candidate_turf || candidate_turf.z != holder.z)
+		return FALSE
+	return candidate.check_psi_sensitivity() >= PSI_RANK_SENSITIVE
+
+/datum/ai_holder/simple_animal/hostile/psiren/proc/clear_psi_hunt(delay = 0)
+	psi_hunt_target = null
+	psi_hunt_path_goal = null
+	forget_path()
+	if(delay)
+		next_psi_hunt_search = world.time + delay
+
+/datum/ai_holder/simple_animal/hostile/psiren/handle_special_strategical()
+	if(!hunt_psionics || QDELETED(holder) || stance != AI_STANCE_IDLE || target || leader || destination || commanding_spell || is_disabled() || !isturf(holder.loc))
+		return
+	var/mob/living/simple_animal/hostile/psiren/psiren = holder
+	if(!istype(psiren))
+		return
+	var/mob/living/current_target = psi_hunt_target?.resolve()
+	if(is_valid_psi_hunt_target(current_target))
+		return
+	clear_psi_hunt()
+	if(world.time < next_psi_hunt_search)
+		return
+	var/mob/living/new_target = psiren.find_psi_hunt_target()
+	if(!new_target)
+		next_psi_hunt_search = world.time + PSI_HUNT_TARGET_SEARCH_COOLDOWN
+		return
+	psi_hunt_target = WEAKREF(new_target)
+	if(!(WEAKREF(new_target) in psiren.psi_hunt_warned))
+		psiren.psi_hunt_warned |= WEAKREF(new_target)
+		to_chat(new_target, SPAN_CULT("You feel a faint, otherworldly presence watching you from somewhere far beyond..."))
+
+/datum/ai_holder/simple_animal/hostile/psiren/handle_special_tactic()
+	if(!hunt_psionics || !psi_hunt_target)
+		return
+	if(QDELETED(holder) || stance != AI_STANCE_IDLE || target || leader || destination || commanding_spell || !holder.AICanMove() || !isturf(holder.loc))
+		psi_hunt_path_goal = null
+		forget_path()
+		return
+	var/mob/living/hunt_mob = psi_hunt_target.resolve()
+	if(!is_valid_psi_hunt_target(hunt_mob))
+		clear_psi_hunt()
+		return
+	if(holder.Adjacent(hunt_mob))
+		return
+	var/turf/hunt_turf = get_turf(hunt_mob)
+	if(!hunt_turf || hunt_turf.z != holder.z)
+		clear_psi_hunt()
+		return
+	if(!psi_hunt_path_goal || get_dist(psi_hunt_path_goal, hunt_turf) > 2)
+		psi_hunt_path_goal = hunt_turf
+		forget_path()
+	if(walk_path(hunt_mob, 1) == AI_MOVEMENT_FAILED && !QDELETED(holder) && !length(path) && !path_request_goal && failed_breakthroughs >= 5)
+		clear_psi_hunt(PSI_HUNT_TARGET_SEARCH_COOLDOWN)
+
 /// Psiren "Lasher"
 /mob/living/simple_animal/hostile/psiren
+	ai_holder_type = /datum/ai_holder/simple_animal/hostile/psiren
 	name = "psiren lasher"
 	desc = "A strange, squid-like xenofauna. Its eye is full of malevolence."
 	icon = 'icons/mob/npc/psirens.dmi'
@@ -95,8 +192,6 @@
 	var/can_window_jump = FALSE
 	/// Minimum damage dealt when smashing ship obstacles while hunting psionics.
 	var/smash_damage = 12
-	/// Weakref to the current psionically sensitive player this psiren is pathing toward while idle.
-	var/datum/weakref/psi_hunt_target
 	/// Weakrefs of living mobs that have attacked any psiren, shared telepathically so all psirens retaliate even if the attacker is psi-deaf.
 	var/static/list/provoked_by = list()
 	/// Weakrefs of players who have already received the one-time psionic hunt warning.
@@ -167,7 +262,6 @@
 	try_deal_psychic_damage(hit_mob, src, psi_damage, psi_sensitivity_multiplier, adpi_chance)
 
 /mob/living/simple_animal/hostile/psiren/Destroy()
-	psi_hunt_target = null
 	return ..()
 
 /mob/living/simple_animal/hostile/psiren/Allow_Spacemove(var/check_drift = 0)
@@ -179,6 +273,33 @@
 	can_window_jump = TRUE
 	destroy_surroundings = TRUE
 	environment_smash = max(environment_smash, 1)
+	var/datum/ai_holder/simple_animal/hostile/psiren/psiren_ai = ai_holder
+	if(istype(psiren_ai))
+		psiren_ai.enable_psi_hunt()
+
+/mob/living/simple_animal/hostile/psiren/AIClearDirection(direction, violent, demolish)
+	if(violent && can_window_jump)
+		var/turf/problem_turf = get_step(src, direction)
+		if(try_window_jump(problem_turf, direction))
+			return AI_ATTACK_SUCCESS
+	return ..()
+
+/mob/living/simple_animal/hostile/psiren/AIAttackObstacle(atom/obstacle)
+	if(!hunt_psionics)
+		return ..()
+	if(QDELETED(obstacle))
+		return AI_ATTACK_FAILED
+	if(ON_ATTACK_COOLDOWN(src))
+		return AI_ATTACK_ON_COOLDOWN
+	var/damage = max(rand(melee_damage_lower, melee_damage_upper), smash_damage)
+	setClickCooldown(attack_delay)
+	face_atom(obstacle)
+	do_attack_animation(obstacle)
+	obstacle.attack_generic(src, damage, attacktext, TRUE, armor_penetration, attack_flags, damage_type)
+	if(attack_sound)
+		playsound(loc, attack_sound, 50, TRUE)
+	hostile_last_attack = world.time
+	return AI_ATTACK_SUCCESS
 
 /// Checks whether a turf is an exterior space or hull turf from which a psiren can window-jump.
 /mob/living/simple_animal/hostile/psiren/proc/is_exterior_jump_turf(turf/candidate)
@@ -239,8 +360,8 @@
 /mob/living/simple_animal/hostile/psiren/proc/find_psi_hunt_target()
 	var/mob/living/best_target
 	var/best_dist = INFINITY
-	for(var/mob/living/candidate in GLOB.living_mob_list)
-		if(!candidate.client || candidate.stat == DEAD)
+	for(var/mob/living/candidate in GLOB.player_list)
+		if(!isliving(candidate) || !candidate.client || candidate.stat == DEAD)
 			continue
 		var/turf/candidate_turf = get_turf(candidate)
 		if(!candidate_turf || candidate_turf.z != z)
@@ -253,34 +374,6 @@
 			best_target = candidate
 	return best_target
 
-/mob/living/simple_animal/hostile/psiren/think()
-	. = ..()
-	if(stop_thinking || stat || !hunt_psionics)
-		return
-
-	if(stance != HOSTILE_STANCE_IDLE || last_found_target)
-		return
-
-	var/mob/living/target = psi_hunt_target?.resolve()
-	var/turf/target_turf = get_turf(target)
-	if(QDELETED(target) || !target.client || target.stat == DEAD || !target_turf || target_turf.z != z || target.check_psi_sensitivity() < PSI_RANK_SENSITIVE)
-		target = find_psi_hunt_target()
-		psi_hunt_target = target ? WEAKREF(target) : null
-		if(target && !(WEAKREF(target) in psi_hunt_warned))
-			psi_hunt_warned |= WEAKREF(target)
-			to_chat(target, SPAN_CULT("You feel a faint, otherworldly presence watching you from somewhere far beyond..."))
-
-	if(!target)
-		if(stop_automated_movement)
-			stop_automated_movement = FALSE
-			GLOB.move_manager.stop_looping(src)
-		return
-
-	stop_automated_movement = TRUE
-	GLOB.move_manager.move_to(src, target, 1, speed)
-	if(get_dist(src, target) > 1)
-		DestroySurroundings(TRUE)
-
 /mob/living/simple_animal/hostile/psiren/DestroySurroundings(bypass_prob = FALSE)
 	if(!hunt_psionics)
 		return ..()
@@ -292,7 +385,8 @@
 		return FALSE
 
 	var/list/dirs_to_check = GLOB.cardinals.Copy()
-	var/atom/priority_target = last_found_target || psi_hunt_target?.resolve()
+	var/datum/ai_holder/simple_animal/hostile/psiren/psiren_ai = ai_holder
+	var/atom/priority_target = last_found_target || (istype(psiren_ai) ? psiren_ai.psi_hunt_target?.resolve() : null)
 	if(priority_target)
 		var/target_dir = get_dir(src, priority_target)
 		var/list/priority_dirs = list()
@@ -366,3 +460,5 @@
 /obj/effect/smoke/psiren
 	color = "#21093a"
 	time_to_live = 20 SECONDS
+
+#undef PSI_HUNT_TARGET_SEARCH_COOLDOWN
