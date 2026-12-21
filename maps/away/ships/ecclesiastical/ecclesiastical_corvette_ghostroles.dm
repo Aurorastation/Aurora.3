@@ -127,14 +127,16 @@
 	name = "Ecclesiastical Missionary"
 	head = /obj/item/clothing/head/trinary/ecclesiastical
 	suit = /obj/item/clothing/accessory/poncho/trinary
-	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1)
+	accessory = /obj/item/clothing/accessory/badge/trinary
 	uniform = /obj/item/clothing/under/dressshirt/axiom_tunic/ecclesiastical
 	pants = null
 	shoes = /obj/item/clothing/shoes/jackboots
 	id = /obj/item/card/id
 	l_ear = /obj/item/radio/headset/ship
 	back = /obj/item/storage/backpack/satchel/leather
-	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/axiom = 1, /obj/item/gun/projectile/revolver/detective = 1)
+	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/axiom = 1, \
+		/obj/item/gun/projectile/revolver/security = 1, /obj/item/clothing/accessory/flagpatch/axiom = 1, \
+		/obj/item/clothing/accessory/holster/hip = 1)
 
 /obj/outfit/admin/ecclesiastical_missionary/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
