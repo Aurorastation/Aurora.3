@@ -356,6 +356,71 @@
 	pass("Tech processor logarithmic scaling verified")
 	return 1
 
+/datum/unit_test/research_tech_processor_console_trickle
+	name = "RESEARCH: Tech Processor Trickle Distribution"
+	groups = list("generic")
+
+/datum/unit_test/research_tech_processor_console_trickle/start_test()
+	var/turf/T = locate(1, 1, 1)
+	if(!T)
+		pass("Skipped tech processor console trickle test (no turf at 1,1,1)")
+		return 1
+
+	var/obj/structure/machinery/r_n_d/server/S = new(T)
+	var/obj/structure/machinery/r_n_d/tech_processor/TP = new(T)
+	var/obj/structure/machinery/computer/rdconsole/synced_console = new(T)
+	var/obj/structure/machinery/computer/rdconsole/unsynced_console = new(T)
+
+	S.stat = 0
+	TP.stat = 0
+	synced_console.stat = 0
+	synced_console.sync = TRUE
+	unsynced_console.stat = 0
+	unsynced_console.sync = FALSE
+	TP.set_server(S)
+
+	var/initial_server_pts = S.files.research_points
+	var/initial_synced_pts = synced_console.files.research_points
+	var/initial_unsynced_pts = unsynced_console.files.research_points
+
+	S.processor_tick_counter = 14
+	S.upgrade_techs()
+
+	var/gained_server = S.files.research_points - initial_server_pts
+	var/gained_synced = synced_console.files.research_points - initial_synced_pts
+	var/gained_unsynced = unsynced_console.files.research_points - initial_unsynced_pts
+
+	if(gained_server <= 0)
+		fail("Server did not generate points from linked tech processor")
+		qdel(unsynced_console)
+		qdel(synced_console)
+		qdel(TP)
+		qdel(S)
+		return 1
+
+	if(gained_synced != gained_server)
+		fail("Synced console did not receive processor trickle ([gained_synced] vs [gained_server])")
+		qdel(unsynced_console)
+		qdel(synced_console)
+		qdel(TP)
+		qdel(S)
+		return 1
+
+	if(gained_unsynced != 0)
+		fail("Unsynced console should not receive processor trickle (got [gained_unsynced])")
+		qdel(unsynced_console)
+		qdel(synced_console)
+		qdel(TP)
+		qdel(S)
+		return 1
+
+	qdel(unsynced_console)
+	qdel(synced_console)
+	qdel(TP)
+	qdel(S)
+	pass("Tech processor trickle points distribute to synced R&D consoles")
+	return 1
+
 /datum/unit_test/xenoarch_artifact_persistence
 	name = "XENOARCH: Artifact Persistence Serialization and Container Spawn"
 	groups = list("generic")
