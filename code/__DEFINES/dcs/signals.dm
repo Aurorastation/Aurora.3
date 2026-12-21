@@ -143,6 +143,15 @@
 #define COMSIG_MECH_TOGGLE_POWER "mech_toggle_power"
 
 /**
+ * Sent to a mech's pilot when checking if a running move should ram obstacles regardless of intent.
+ * PARAMS:
+ * mob/living/heavy_vehicle/mech -- Reference to the mech being piloted.
+ * &has_control_skill -- boolean Pointer, defaulted to FALSE. Set to TRUE if the pilot has enough skill to avoid accidental ramming.
+ * &force_ram -- boolean Pointer, defaulted to FALSE. Set to TRUE if a condition (e.g. panic) forces ramming anyway.
+ **/
+#define COMSIG_MECH_CHECK_RAM "mech_check_ram"
+
+/**
  * Relayed to a mech's pilots when making melee attacks.
  * PARAMS:
  * mob/living/heavy_vehicle/mech -- Reference to the mech being piloted.

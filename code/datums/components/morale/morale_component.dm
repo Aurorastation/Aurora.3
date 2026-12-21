@@ -267,6 +267,7 @@
 	RegisterSignal(parent, COMSIG_MECH_MOVE_WASD, PROC_REF(handle_user_move), override = TRUE)
 	RegisterSignal(parent, COMSIG_MECH_MOVE_STRAFE, PROC_REF(handle_user_strafe), override = TRUE)
 	RegisterSignal(parent, COMSIG_MECH_TOGGLE_POWER, PROC_REF(handle_mech_toggle_power), override = TRUE)
+	RegisterSignal(parent, COMSIG_MECH_CHECK_RAM, PROC_REF(handle_mech_check_ram), override = TRUE)
 	RegisterSignal(parent, COMSIG_GET_SURGERY_SUCCESS_MODIFIERS, PROC_REF(handle_surgery_modifiers), override = TRUE)
 	RegisterSignal(parent, COMSIG_GET_CRAFTING_MODIFIERS, PROC_REF(handle_crafting_speed), override = TRUE)
 	RegisterSignal(parent, COMSIG_PLANT_HARVESTER, PROC_REF(modify_yield), override = TRUE)
@@ -301,6 +302,7 @@
 	UnregisterSignal(parent, COMSIG_MECH_MOVE_WASD)
 	UnregisterSignal(parent, COMSIG_MECH_MOVE_STRAFE)
 	UnregisterSignal(parent, COMSIG_MECH_TOGGLE_POWER)
+	UnregisterSignal(parent, COMSIG_MECH_CHECK_RAM)
 	UnregisterSignal(parent, COMSIG_GET_SURGERY_SUCCESS_MODIFIERS)
 	UnregisterSignal(parent, COMSIG_GET_CRAFTING_MODIFIERS)
 	UnregisterSignal(parent, COMSIG_PLANT_HARVESTER)
@@ -414,7 +416,7 @@
 	if (parent != user)
 		return
 
-	if (morale_points < 0 && prob(floor(panic_chance_ceiling * -morale_ratio)))
+	if (user.m_intent != M_WALK && morale_points < 0 && prob(floor(panic_chance_ceiling * -morale_ratio)))
 		user.visible_message(
 			SPAN_DANGER("\The [user] fumbles with their mech's controls in a blind panic!"),
 			SPAN_DANGER("You fumble with your mech's controls in a blind panic!"))
@@ -425,6 +427,8 @@
 
 	var/effective_morale = morale_ratio
 	if (effective_morale < 0)
+		if (user.m_intent == M_WALK)
+			return
 		effective_morale *= psi_panic_effect_modifier
 		if (prob(5)) // Don't spam it on every move
 			to_chat(user, SPAN_WARNING("The pressure on your mind makes it hard to focus on piloting the mech..."))
@@ -437,7 +441,7 @@
 	if (parent != user)
 		return
 
-	if (morale_points < 0 && prob(floor(panic_chance_ceiling * -morale_ratio)))
+	if (user.m_intent != M_WALK && morale_points < 0 && prob(floor(panic_chance_ceiling * -morale_ratio)))
 		user.visible_message(
 			SPAN_DANGER("\The [user] fumbles with their mech's controls in a blind panic!"),
 			SPAN_DANGER("You fumble with your mech's controls in a blind panic!"))
@@ -445,6 +449,8 @@
 
 	var/effective_morale = morale_ratio
 	if (effective_morale < 0)
+		if (user.m_intent == M_WALK)
+			return
 		effective_morale *= psi_panic_effect_modifier
 		if (prob(5)) // Don't spam it on every move
 			to_chat(user, SPAN_WARNING("The pressure on your mind makes it hard to focus on piloting the mech..."))
@@ -463,6 +469,17 @@
 
 	*delay = *delay - (5 * morale_ratio) SECONDS
 	to_chat(user, SPAN_WARNING("The pressure on your mind causes you to stumble in searching for the power switch..."))
+
+/datum/component/morale/proc/handle_mech_check_ram(mob/living/user, mob/living/heavy_vehicle/mech, has_control_skill, force_ram)
+	SIGNAL_HANDLER
+	if (parent != user || *force_ram || morale_points >= 0)
+		return
+
+	if (prob(panic_chance_ceiling * -morale_ratio))
+		user.visible_message(
+			SPAN_DANGER("\The [user] slams the throttle forward in a blind panic!"),
+			SPAN_DANGER("You slam the throttle forward in a blind panic!"))
+		*force_ram = TRUE
 
 /// Positive morale makes surgery easier/faster. Psi-panic from megative morale makes it much harder.
 /datum/component/morale/proc/handle_surgery_modifiers(mob/living/user, mob/living/carbon/target, success_rate, duration)
