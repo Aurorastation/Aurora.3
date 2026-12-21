@@ -59,4 +59,4 @@ changes:
   - rscadd: "Medibots now bandage, salve, splint and sterilize patients and automatically apply triage cards. They won't override manually-placed triage cards."
   - rscadd: "Medibots now call out patients they're treating over the medical radio channel. This can be turned off in the settings panel."
   - rscadd: "Medibots can have their various settings tweaked by unlocking them with an ID with medical access."
-  - soundadd: "Readds (some of) the charming little voicelines Medibots have on stock SS13. This can also be turned off in the settings panel"
+  - soundadd: "Readds (some of) the charming little voicelines Medibots have on stock SS13. This can also be turned off in the settings panel."
