@@ -7994,6 +7994,8 @@
 /obj/item/vitals_monitor,
 /obj/item/robotanalyzer,
 /obj/item/robotanalyzer,
+/obj/item/suit_cooling_unit,
+/obj/item/suit_cooling_unit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
 "VW" = (
@@ -8336,9 +8338,6 @@
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/captain_quarters)
 "Ye" = (
-/obj/structure/closet/crate/drop{
-	name = "Mission Supplies"
-	},
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/item/material/folding_table,
 /obj/item/material/folding_table,
@@ -8388,6 +8387,7 @@
 /obj/item/versebook/templeist{
 	pixel_x = -7
 	},
+/obj/structure/table/rack,
 /turf/simulated/floor,
 /area/ship/ecclesiastical_corvette/cargo)
 "Yg" = (

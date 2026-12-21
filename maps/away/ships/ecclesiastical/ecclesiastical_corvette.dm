@@ -8,6 +8,7 @@
 	// These are conditional on Golden Deep (Arusha) and Konyang (Haneunim) tolerance of Axiomite gunships in their space.
 	sectors = list(SECTOR_BADLANDS, SECTOR_ARUSHA, SECTOR_WEEPING_STARS, SECTOR_HANEUNIM, SECTOR_LIBERTYS_CRADLE,
 		SECTOR_CRESCENT_EXPANSE_EAST, SECTOR_CRESCENT_EXPANSE_WEST)
+	template_flags = TEMPLATE_FLAG_SPAWN_GUARANTEED
 	spawn_weight = 1
 
 	ship_cost = 1
