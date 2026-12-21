@@ -210,6 +210,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	magazine_type = /obj/item/ammo_magazine/c762
 	allowed_magazines = list(/obj/item/ammo_magazine/c762)
 	fire_delay = ROF_RIFLE
+	burst_delay = ROF_PISTOL
 
 	is_wieldable = TRUE
 	can_suppress = FALSE
@@ -492,6 +493,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	load_method = MAGAZINE
 	magazine_type = /obj/item/ammo_magazine/a762
 	has_unique_gun_action = TRUE
+	burst_delay = ROF_SMG
 
 	firemodes = list(
 		list(mode_name="short bursts",	burst=5, burst_accuracy = list(1,0,0,-1,-1), dispersion = list(3, 6, 9)),
@@ -928,6 +930,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	caliber = "a556"
 	magazine_type = /obj/item/ammo_magazine/a556/dlmg
 	allowed_magazines = list(/obj/item/ammo_magazine/a556/dlmg)
+	burst_delay = ROF_SMG
 	firemodes = list(
 		list(mode_name="short bursts",	burst=5, burst_accuracy = list(1,0,0,-1,-1), dispersion = list(3, 6, 9)),
 		list(mode_name="long bursts",	burst=8, burst_accuracy = list(1,0,0,-1,-1,-1,-2,-2), dispersion = list(8)),
@@ -1030,6 +1033,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	caliber = "5.8mm"
 	magazine_type = /obj/item/ammo_magazine/hookmg
 	allowed_magazines = list(/obj/item/ammo_magazine/hookmg)
+	burst_delay = ROF_SMG
 	firemodes = list(
 		list(mode_name="short bursts",	burst=5, burst_accuracy = list(1,0,0,-1,-1), dispersion = list(3, 6, 9)),
 		list(mode_name="long bursts",	burst=8, burst_accuracy = list(1,0,0,-1,-1,-1,-2,-2), dispersion = list(8)),
