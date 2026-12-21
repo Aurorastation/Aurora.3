@@ -60,14 +60,14 @@ ABSTRACT_TYPE(/obj/structure/machinery/atmospherics/unary/temperature)
 			icon_state = "[initial(icon_state)]_1"
 		else
 			icon_state = "[initial(icon_state)]_0"
-		AddOverlays(emissive_appearance(icon, "[icon_state]-emis", alpha = alpha))
+		AddOverlays(emissive_appearance(icon, "[icon_state]-emis", src, alpha = alpha))
 	else
 		icon_state = initial(icon_state)
 
 	if(panel_open)
 		var/panel_icon_state = "[initial(icon_state)]-panel"
 		AddOverlays(panel_icon_state)
-		AddOverlays(emissive_blocker(icon, panel_icon_state, alpha = alpha))
+		AddOverlays(emissive_blocker(icon, panel_icon_state, src, alpha = alpha))
 
 // Modify air_contents in this proc.
 /obj/structure/machinery/atmospherics/unary/temperature/proc/modify_gas(seconds_per_tick)
