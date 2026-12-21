@@ -1,7 +1,6 @@
 /**
  * Component used for the Melee Combat skill, combining armed melee weapon handling,
- * unarmed hand-to-hand/disarm modifiers, active weapon parrying, sparring warmup,
- * and tactical disarming strikes.
+ * unarmed hand-to-hand/disarm modifiers, active weapon parrying, and sparring warmup.
  */
 /datum/component/skill/melee_combat
 	/// Percent chance modifier for unarmed harm intent miss chance per skill diff.
@@ -22,11 +21,6 @@
 	var/parry_chance_per_rank = 10
 	/// Bonus parry chance while Sparring Warmup is active.
 	var/warmup_parry_bonus = 5
-	/// Base chance to disarm a target with a melee weapon on Disarm intent at Trained.
-	var/disarm_strike_base_chance = 25
-	/// Cooldown between tactical disarming strikes.
-	var/disarm_strike_cooldown = 10 SECONDS
-	var/next_disarm_strike = 0
 	/// Cooldown between Professional Riposte counter-attacks on parry.
 	var/riposte_cooldown = 10 SECONDS
 	var/next_riposte = 0
@@ -200,23 +194,6 @@
 	*power = *power * (1 + armed_damage_mod_per_skill_diff * (skill_level - skill_diff_reference))
 	if(isliving(target) && target != owner)
 		record_warmup(owner)
-
-	// Tactical technique: Disarming Strike on Disarm intent with a melee weapon at Trained+
-	if(skill_level >= skill_diff_reference && owner.a_intent == I_DISARM && ishuman(target) && target != owner)
-		if(istype(weapon) && weapon.force >= 5 && !istype(weapon, /obj/item/gun) && world.time >= next_disarm_strike)
-			var/mob/living/carbon/human/H = target
-			var/list/inactive_held = H.get_inactive_held_items()
-			var/obj/item/target_held = H.get_active_hand() || (length(inactive_held) ? inactive_held[1] : null)
-			var/strike_chance = disarm_strike_base_chance + (skill_level - skill_diff_reference) * 15
-			if(target_held && !istype(target_held, /obj/item/grab) && prob(strike_chance))
-				next_disarm_strike = world.time + disarm_strike_cooldown
-				H.drop_from_inventory(target_held)
-				playsound(H, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
-				owner.visible_message(
-					SPAN_DANGER("[owner] hooks \the [weapon] and knocks \the [target_held] from [H]'s grasp!"),
-					SPAN_NOTICE("You hook \the [weapon] and knock \the [target_held] from [H]'s grasp!")
-				)
-				owner.balloon_alert(owner, "Disarmed!")
 
 /datum/component/skill/melee_combat/proc/handle_harm_attack(mob/attacker, mob/defender, attacker_skill_level, miss_chance, rand_damage, block_chance)
 	SIGNAL_HANDLER

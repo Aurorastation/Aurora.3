@@ -112,16 +112,22 @@
 
 #define COMSIG_GUN_SCOPE "gun_scope"
 
+/// Signal raised against a user attempting to unjam a projectile gun: (obj/item/gun/projectile/gun, &clear_amount, &cancelled)
 #define COMSIG_GUN_UNJAM_ATTEMPT "gun_unjam_attempt"
 
+/// Signal raised against a user when checking if a projectile gun jams before firing: (obj/item/gun/projectile/gun, &effective_jam_chance)
 #define COMSIG_GUN_JAM_CHECK "gun_jam_check"
 
+/// Signal raised against a user after loading ammo into a projectile gun: (obj/item/gun/projectile/gun, obj/item/ammo)
 #define COMSIG_GUN_LOAD "gun_load"
 
+/// Signal raised against a user when unloading a projectile gun: (obj/item/gun/projectile/gun, &drop_mag, &retention_mode)
 #define COMSIG_GUN_UNLOAD "gun_unload"
 
+/// Signal raised against a user attempting to load a magazine into a projectile gun that already has one loaded: (obj/item/gun/projectile/gun, obj/item/ammo_magazine/new_mag, &tactical_reload, &retention_mode)
 #define COMSIG_GUN_TACTICAL_RELOAD "gun_tactical_reload"
 
+/// Signal raised against a user when dual-wielding to modify the offhand gun's accuracy penalty: (obj/item/gun/offhand_gun, &decreased_accuracy)
 #define COMSIG_GUN_OFFHAND_ACCURACY "gun_offhand_accuracy"
 
 // Mech signals

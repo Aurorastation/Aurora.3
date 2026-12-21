@@ -15,7 +15,7 @@
 /singleton/skill/melee_combat
 	name = "Melee Combat"
 	description = "\[PHYSICAL SKILL\] Melee Combat represents your training in close-quarters fighting, both unarmed and with melee weapons. " \
-		+ "Higher ranks improve your unarmed accuracy, defense, and disarm resistance, unlock weapon parries and disarming strikes, and increase melee weapon damage."
+		+ "Higher ranks improve your unarmed accuracy, defense, and disarm resistance, unlock weapon parries, and increase melee weapon damage."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	skill_level_descriptions = alist(
 		SKILL_LEVEL_UNFAMILIAR = "You have rarely, if ever, fought someone in your life, and have no training with melee weapons.<br>" \
@@ -31,14 +31,12 @@
 		SKILL_LEVEL_TRAINED = "You have been trained, whether by being in the military, taking close-quarters-combat classes, or through experience, to fight effectively with fists or melee weapons.<br>" \
 			+ " - You suffer no unarmed maluses, no melee damage penalty, and never overextend swings.<br>" \
 			+ " - Holding a melee weapon on Harm or Grab intent grants a <b>10% chance</b> to parry incoming melee weapon attacks.<br>" \
-			+ " - Attacking with a melee weapon on Disarm intent has a <b>25% chance</b> to knock a held item from your target's hand (6s cooldown).<br>" \
 			+ " - Landing 12 strikes or sparring warms you up for <b>20 minutes</b> (+3 morale, +5% parry chance; stacks twice).",
 		SKILL_LEVEL_PROFESSIONAL = "You are a seasoned close-quarters combatant with years of formal martial training or real-world brawling and bladework.<br>" \
 			+ " - Your unarmed strikes are 2% more accurate, you are 2% more likely to block unarmed attacks, and enemies are 2% less likely to block yours.<br>" \
 			+ " - Your melee weapon attacks deal <b>10% more damage</b>.<br>" \
 			+ " - Holding a melee weapon on Harm or Grab intent grants a <b>20% chance</b> to parry incoming melee weapon attacks.<br>" \
 			+ " - <b>Riposte:</b> Parrying while on Harm intent automatically retaliates with your held weapon (10s cooldown).<br>" \
-			+ " - Attacking with a melee weapon on Disarm intent has a <b>40% chance</b> to knock a held item from your target's hand (6s cooldown).<br>" \
 			+ " - Landing 12 strikes or sparring warms you up for <b>25 minutes</b> (+3 morale, +5% parry chance; stacks twice)."
 	)
 	category = /singleton/skill_category/combat
