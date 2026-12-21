@@ -3,21 +3,22 @@
  * They share their attack and defense pattern with the Omen.
  * But also gain a periodic psychic damage aura.
  */
-/datum/ai_holder/simple_animal/hostile/psiren_beckoner
+/datum/ai_holder/simple_animal/hostile/psiren/beckoner
 	var/next_aura_pulse
 
-/datum/ai_holder/simple_animal/hostile/psiren_beckoner/proc/start_aura()
+/datum/ai_holder/simple_animal/hostile/psiren/beckoner/proc/start_aura()
 	var/mob/living/simple_animal/hostile/psiren/omen/beckoner/beckoner = holder
 	next_aura_pulse = REALTIMEOFDAY + rand(beckoner.min_pulse_time, beckoner.max_pulse_time)
 	beckoner.hunting_pulse()
 
-/datum/ai_holder/simple_animal/hostile/psiren_beckoner/handle_special_strategical()
+/datum/ai_holder/simple_animal/hostile/psiren/beckoner/handle_special_strategical()
+	. = ..()
 	if(next_aura_pulse > REALTIMEOFDAY)
 		return
 	start_aura()
 
 /mob/living/simple_animal/hostile/psiren/omen/beckoner
-	ai_holder_type = /datum/ai_holder/simple_animal/hostile/psiren_beckoner
+	ai_holder_type = /datum/ai_holder/simple_animal/hostile/psiren/beckoner
 	name = "psiren beckoner"
 	icon = 'icons/mob/npc/psiren_beckoner.dmi'
 	icon_state = "psiren_beckoner"
@@ -63,7 +64,7 @@
 
 /mob/living/simple_animal/hostile/psiren/omen/beckoner/Initialize()
 	. = ..()
-	var/datum/ai_holder/simple_animal/hostile/psiren_beckoner/beckoner_ai = ai_holder
+	var/datum/ai_holder/simple_animal/hostile/psiren/beckoner/beckoner_ai = ai_holder
 	beckoner_ai?.start_aura()
 
 /mob/living/simple_animal/hostile/psiren/omen/beckoner/proc/hunting_pulse()
