@@ -43,6 +43,7 @@ export type MedibotData = {
   splinting_enabled: BooleanLike;
   speech: BooleanLike;
   narrate_treatment: BooleanLike;
+  chatter: BooleanLike;
   message: string | null;
 };
 
@@ -63,22 +64,39 @@ const SupplyBar = (props: { value: number; max: number; unit: string }) => {
   );
 };
 
+const ToggleButton = (props: {
+  enabled: BooleanLike;
+  icon?: string;
+  onClick: () => void;
+}) => {
+  const { enabled, icon, onClick } = props;
+
+  return (
+    <Button
+      icon={icon}
+      selected={enabled}
+      color={enabled ? undefined : 'bad'}
+      onClick={onClick}
+    >
+      {enabled ? 'On' : 'Off'}
+    </Button>
+  );
+};
+
 export const Medibot = (props) => {
   const { act, data } = useBackend<MedibotData>();
 
   return (
-    <Window width={420} height={700}>
+    <Window width={420} height={750}>
       <Window.Content scrollable>
         <Section
           title="Status"
           buttons={
-            <Button
+            <ToggleButton
               icon="power-off"
-              selected={data.on}
+              enabled={data.on}
               onClick={() => act('power')}
-            >
-              {data.on ? 'On' : 'Off'}
-            </Button>
+            />
           }
         >
           <LabeledList>
@@ -141,7 +159,6 @@ export const Medibot = (props) => {
               <Button
                 icon="fill-drip"
                 disabled={!data.beaker || !data.can_configure}
-                tooltip="Draws any matching medicine from the beaker into storage."
                 onClick={() => act('restock')}
               >
                 Restock
@@ -156,129 +173,144 @@ export const Medibot = (props) => {
             </>
           }
         >
-          {data.beaker
-            ? `Loaded: ${Math.round(data.beaker.volume)} / ${data.beaker.max_volume} units`
-            : 'None loaded'}
+          <LabeledList>
+            <LabeledList.Item
+              label="Contents"
+              tooltip="Restock draws any matching medicine from the beaker into storage."
+            >
+              {data.beaker
+                ? `${Math.round(data.beaker.volume)} / ${data.beaker.max_volume} units`
+                : 'None loaded'}
+            </LabeledList.Item>
+          </LabeledList>
         </Section>
 
         {data.can_configure ? (
           <Section title="Behaviour">
             <LabeledList>
-              <LabeledList.Item label="Bandaging">
-                <Button
-                  selected={data.bandaging_enabled}
-                  tooltip="Dress wounds with gauze, ointment and antiseptic. Off also stops it treating bleeding."
+              <LabeledList.Item
+                label="Bandaging"
+                tooltip="Dress wounds with gauze, ointment and antiseptic. Off also stops it treating bleeding."
+              >
+                <ToggleButton
+                  enabled={data.bandaging_enabled}
                   onClick={() => act('bandaging')}
-                >
-                  {data.bandaging_enabled ? 'On' : 'Off'}
-                </Button>
+                />
               </LabeledList.Item>
-              <LabeledList.Item label="Splinting">
-                <Button
-                  selected={data.splinting_enabled}
-                  tooltip="Splint broken arms, legs, hands and feet."
+              <LabeledList.Item
+                label="Splinting"
+                tooltip="Splint broken arms, legs, hands and feet."
+              >
+                <ToggleButton
+                  enabled={data.splinting_enabled}
                   onClick={() => act('splinting')}
-                >
-                  {data.splinting_enabled ? 'On' : 'Off'}
-                </Button>
+                />
               </LabeledList.Item>
-              <LabeledList.Item label="Injections">
-                <Button
-                  selected={data.injection_enabled}
-                  tooltip="Inject medicine to match injuries, from internal stores or the beaker."
+              <LabeledList.Item
+                label="Injections"
+                tooltip="Inject medicine to match injuries, from internal stores or the beaker."
+              >
+                <ToggleButton
+                  enabled={data.injection_enabled}
                   onClick={() => act('injections')}
-                >
-                  {data.injection_enabled ? 'On' : 'Off'}
-                </Button>
+                />
               </LabeledList.Item>
-              <LabeledList.Item label="Healing threshold">
+              <LabeledList.Item
+                label="Healing threshold"
+                tooltip="How much damage a patient needs before medicine is given."
+              >
                 <Button
                   icon="angle-double-left"
-                  tooltip="Lower by 10 the damage needed before medicine is given."
                   onClick={() => act('adjust_threshold', { amount: -10 })}
                 />
                 <Button
                   icon="angle-left"
-                  tooltip="Lower by 5 the damage needed before medicine is given."
                   onClick={() => act('adjust_threshold', { amount: -5 })}
                 />
                 {` ${data.heal_threshold} `}
                 <Button
                   icon="angle-right"
-                  tooltip="Raise by 5 the damage needed before medicine is given."
                   onClick={() => act('adjust_threshold', { amount: 5 })}
                 />
                 <Button
                   icon="angle-double-right"
-                  tooltip="Raise by 10 the damage needed before medicine is given."
                   onClick={() => act('adjust_threshold', { amount: 10 })}
                 />
               </LabeledList.Item>
-              <LabeledList.Item label="Injection amount">
+              <LabeledList.Item
+                label="Injection amount"
+                tooltip="Units of medicine given per injection."
+              >
                 <Button
                   icon="angle-left"
-                  tooltip="Give 5 fewer units per injection."
                   onClick={() => act('adjust_injection', { amount: -5 })}
                 />
                 {` ${data.injection_amount} `}
                 <Button
                   icon="angle-right"
-                  tooltip="Give 5 more units per injection."
                   onClick={() => act('adjust_injection', { amount: 5 })}
                 />
               </LabeledList.Item>
-              <LabeledList.Item label="Injection source">
-                <Button
-                  tooltip="Choose between the stored medicines and whatever is in the loaded beaker."
-                  onClick={() => act('use_beaker')}
-                >
+              <LabeledList.Item
+                label="Injection source"
+                tooltip="Choose between the stored medicines and whatever is in the loaded beaker."
+              >
+                <Button onClick={() => act('use_beaker')}>
                   {data.use_beaker
                     ? 'Loaded beaker (when available)'
                     : 'Internal stores'}
                 </Button>
               </LabeledList.Item>
-              <LabeledList.Item label="Triage tagging">
-                <Button
-                  selected={data.triage_enabled}
-                  tooltip="Tag patients by how badly hurt they are. Tags set by people are left alone."
+              <LabeledList.Item
+                label="Triage tagging"
+                tooltip="Tag patients by how badly hurt they are. Tags set by people are left alone."
+              >
+                <ToggleButton
+                  enabled={data.triage_enabled}
                   onClick={() => act('triage')}
-                >
-                  {data.triage_enabled ? 'On' : 'Off'}
-                </Button>
+                />
               </LabeledList.Item>
-              <LabeledList.Item label="Treatment report">
-                <Button
-                  selected={data.declare_treatment}
-                  tooltip="Alert medical HUD wearers when treating someone, with their location."
+              <LabeledList.Item
+                label="Treatment report"
+                tooltip="Alert medical HUD wearers when treating someone, with their location."
+              >
+                <ToggleButton
+                  enabled={data.declare_treatment}
                   onClick={() => act('declare_treatment')}
-                >
-                  {data.declare_treatment ? 'On' : 'Off'}
-                </Button>
+                />
               </LabeledList.Item>
-              <LabeledList.Item label="Narration">
-                <Button
-                  selected={data.narrate_treatment}
-                  tooltip="Say each treatment aloud. Critical patients are called out either way."
+              <LabeledList.Item
+                label="Narration"
+                tooltip="Say each treatment aloud. Critical patients are called out either way."
+              >
+                <ToggleButton
+                  enabled={data.narrate_treatment}
                   onClick={() => act('narrate')}
-                >
-                  {data.narrate_treatment ? 'On' : 'Off'}
-                </Button>
+                />
               </LabeledList.Item>
-              <LabeledList.Item label="Catchphrase">
-                <Button
-                  selected={data.speech}
-                  tooltip="Now and then say the catchphrase below, at random."
+              <LabeledList.Item
+                label="Chatter"
+                tooltip="Play recorded voice lines to go with what it is doing."
+              >
+                <ToggleButton
+                  enabled={data.chatter}
+                  onClick={() => act('chatter')}
+                />
+              </LabeledList.Item>
+              <LabeledList.Item
+                label="Catchphrase"
+                tooltip="Now and then say the catchphrase below, at random."
+              >
+                <ToggleButton
+                  enabled={data.speech}
                   onClick={() => act('speaker')}
-                >
-                  {data.speech ? 'On' : 'Off'}
-                </Button>
+                />
               </LabeledList.Item>
-              <LabeledList.Item label="Catchphrase text">
-                <Button
-                  icon="pen"
-                  tooltip="Set the catchphrase. This also turns it on."
-                  onClick={() => act('set_message')}
-                >
+              <LabeledList.Item
+                label="Catchphrase text"
+                tooltip="Set the catchphrase. This also turns it on."
+              >
+                <Button icon="pen" onClick={() => act('set_message')}>
                   {data.message || 'Unset'}
                 </Button>
               </LabeledList.Item>

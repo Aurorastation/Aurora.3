@@ -16,6 +16,8 @@
 /// Time taken to treat a wound or give an injection, deliberately slower than a trained medic
 #define MEDIBOT_TREATMENT_TIME (3 SECONDS)
 #define MEDIBOT_TRIAGE_TIME (1 SECONDS)
+/// Pause between pointing at a new patient and speaking to them, so the two messages do not overlap
+#define MEDIBOT_GREETING_DELAY (0.5 SECONDS)
 /// Splinting takes longer than other treatments, as it does for people
 #define MEDIBOT_SPLINT_TIME (7 SECONDS)
 
@@ -93,6 +95,10 @@
 	var/narrate_treatment = TRUE
 	/// The last thing we said about our work, so that we do not repeat it for every wound on a limb
 	var/last_narration
+	/// Whether this medibot plays recorded voice lines to go with what it does
+	var/chatter = FALSE
+	/// The last patient we beeped about, so that we do not beep again each time we lose and find them
+	var/datum/weakref/last_noticed_patient
 
 	//Supplies
 	/// Number of wounds which can still be bandaged
@@ -178,11 +184,56 @@
 			patient = candidate
 			frustration = 0
 			last_narration = null
-			if(candidate.stat != DEAD && last_newpatient_speak + 30 SECONDS < world.time)
-				say(pick("Hey, [candidate.name]! Hold on, I'm coming.", "Wait [candidate.name]! I want to help!", "[candidate.name], you appear to be injured!"))
+			if(candidate.stat == DEAD)
+				break
+
+			var/is_due_greeting = last_newpatient_speak + 30 SECONDS < world.time
+			var/datum/weakref/candidate_reference = WEAKREF(candidate)
+			if(is_due_greeting || candidate_reference != last_noticed_patient)
+				last_noticed_patient = candidate_reference
+				playsound(src, 'sound/machines/boop1.ogg', 50)
+
+			if(is_due_greeting)
 				custom_emote(VISIBLE_MESSAGE, "points at [candidate.name].")
+				addtimer(CALLBACK(src, PROC_REF(greet_patient), candidate.name), MEDIBOT_GREETING_DELAY)
 				last_newpatient_speak = world.time
 			break
+
+/// Says a line, along with its recorded voice line if chatter is on
+/mob/living/bot/medbot/proc/say_line(text, voice_line)
+	say(text)
+	if(chatter && voice_line)
+		playsound(src, voice_line, 50)
+
+/// Calls out to a patient we have just noticed
+/mob/living/bot/medbot/proc/greet_patient(patient_name)
+	if(!on)
+		return
+
+	switch(rand(1, 3))
+		if(1)
+			say_line("Hey, [patient_name]! Hold on, I'm coming.", 'sound/voice/medbot/mcoming.ogg')
+		if(2)
+			say_line("Wait [patient_name]! I want to help!", 'sound/voice/medbot/mhelp.ogg')
+		if(3)
+			say_line("[patient_name], you appear to be injured!", 'sound/voice/medbot/minjured.ogg')
+
+/// Signs off once there is nothing more we can do for a living patient
+/mob/living/bot/medbot/proc/say_farewell(mob/living/carbon/human/target)
+	if(assess_triage(target) != TRIAGE_NONE)
+		if(prob(50))
+			say_line("Feel better soon!", 'sound/voice/medbot/mfeelbetter.ogg')
+		else
+			say("That's all I can do for now.")
+		return
+
+	switch(rand(1, 3))
+		if(1)
+			say_line("All patched up!", 'sound/voice/medbot/mpatchedup.ogg')
+		if(2)
+			say_line("Feel better soon!", 'sound/voice/medbot/mfeelbetter.ogg')
+		if(3)
+			say("An apple a day keeps me away.")
 
 /mob/living/bot/medbot/UnarmedAttack(var/mob/living/carbon/human/H, var/proximity)
 	. = ..()
@@ -200,7 +251,7 @@
 			else
 				say(pick("No! NO!", "Live, damnit! LIVE!", "I... I've never lost a patient before. Not today, I mean."))
 		else
-			say(pick("That's all I can do for now.", "An apple a day keeps me away.", "Feel better soon!"))
+			say_farewell(H)
 		patient = null
 		return
 
@@ -315,10 +366,12 @@
 				amount = min(amount, medicine_stock[treatment.reagent_type])
 				medicine_stock[treatment.reagent_type] -= amount
 			target.reagents.add_reagent(treatment.reagent_type, amount)
+			playsound(src, 'sound/items/hypospray.ogg', 50)
 			visible_message(SPAN_WARNING("[src] injects [target] with the syringe!"))
 
 		if(MEDIBOT_TREATMENT_BEAKER)
 			reagent_glass.reagents.trans_to_mob(target, get_safe_beaker_amount(target), CHEM_BLOOD)
+			playsound(src, 'sound/items/hypospray.ogg', 50)
 			visible_message(SPAN_WARNING("[src] injects [target] with the syringe!"))
 
 		if(MEDIBOT_TREATMENT_TRIAGE)
@@ -342,6 +395,7 @@
 		return
 
 	// A critical patient is called out even with narration off.
+	playsound(src, 'sound/machines/ringer.ogg', 50)
 	say("Tagging [target.name] as [new_tag]. [target.name] needs a doctor!")
 	if(declare_treatment)
 		var/area/location = get_area(src)
@@ -697,6 +751,7 @@
 	data["splinting_enabled"] = splinting_enabled
 	data["speech"] = speech
 	data["narrate_treatment"] = narrate_treatment
+	data["chatter"] = chatter
 	data["message"] = message ? html_decode(message) : null
 	return data
 
@@ -725,7 +780,11 @@
 				to_chat(user, SPAN_NOTICE("You cannot eject the beaker because the panel is locked."))
 				return
 			if(reagent_glass)
-				reagent_glass.forceMove(get_turf(src))
+				// Silicons can use this window from afar, so only hand it to someone who is here.
+				if(Adjacent(user) && !issilicon(user))
+					user.put_in_hands(reagent_glass)
+				else
+					reagent_glass.forceMove(get_turf(src))
 				reagent_glass = null
 			return TRUE
 
@@ -763,6 +822,9 @@
 		if("narrate")
 			narrate_treatment = !narrate_treatment
 
+		if("chatter")
+			chatter = !chatter
+
 		if("speaker")
 			speech = !speech
 
@@ -790,6 +852,7 @@
 		total_moved += amount
 
 	if(total_moved)
+		playsound(src, 'sound/machines/reagent_dispense.ogg', 50)
 		to_chat(user, SPAN_NOTICE("\The [src] draws [total_moved] units from \the [reagent_glass]."))
 	else
 		to_chat(user, SPAN_WARNING("There is nothing in \the [reagent_glass] that \the [src] has room to store."))
@@ -806,6 +869,8 @@
 		user.drop_from_inventory(attacking_item, src)
 		reagent_glass = attacking_item
 		to_chat(user, SPAN_NOTICE("You insert [attacking_item]."))
+		if(chatter)
+			say_line("Delicious!", 'sound/voice/medbot/mdelicious.ogg')
 		SStgui.update_uis(src)
 		return 1
 
@@ -972,6 +1037,7 @@
 #undef MEDIBOT_STERILIZINE_PER_WOUND
 #undef MEDIBOT_TREATMENT_TIME
 #undef MEDIBOT_TRIAGE_TIME
+#undef MEDIBOT_GREETING_DELAY
 #undef MEDIBOT_SPLINT_TIME
 #undef MEDIBOT_MINOR_WOUND_DAMAGE
 #undef MEDIBOT_INFECTABLE_WOUND_DAMAGE
