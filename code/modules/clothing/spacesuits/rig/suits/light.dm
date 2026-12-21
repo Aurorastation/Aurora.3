@@ -364,8 +364,12 @@
 	desc = "Patterned off of the advanced Exo-Stellar Skeleton, the Scarabs saw this innovation in technology but lacked the assets to tangibly create as advanced a replacement; instead, they created with, what scraps the Fleet could collect, sealed environment suits to prevent bacterial exposures in worlder populated environments. These are tailor made to the owner, with no two being the same. Despite being made of extremely low quality components, it is quite reliable. These suits are not graded for vacuum exposure."
 	icon = 'icons/obj/item/clothing/rig/offworlder_scarab.dmi'
 	icon_state = "scarab_rig"
+	helm_type = /obj/item/clothing/head/lightrig/offworlder/scarab
 	glove_type = /obj/item/clothing/gloves/lightrig
 	boot_type = /obj/item/clothing/shoes/lightrig
+
+/obj/item/clothing/head/lightrig/offworlder/scarab
+	flags_inv = BLOCKHEADHAIR
 
 /obj/item/rig/light/falcata
 	name = "falcata exoskeleton control module"
