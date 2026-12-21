@@ -152,6 +152,14 @@
 #define COMSIG_MECH_CHECK_RAM "mech_check_ram"
 
 /**
+ * Sent to a mech's pilot when ramming an obstacle to determine the chance of the mech falling over.
+ * PARAMS:
+ * mob/living/heavy_vehicle/mech -- Reference to the mech being piloted.
+ * &fall_chance -- number Pointer, defaulted to the base fall chance.
+ **/
+#define COMSIG_MECH_RAM_FALL_CHECK "mech_ram_fall_check"
+
+/**
  * Relayed to a mech's pilots when making melee attacks.
  * PARAMS:
  * mob/living/heavy_vehicle/mech -- Reference to the mech being piloted.

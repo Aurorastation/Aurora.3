@@ -2,7 +2,7 @@
 	if(world.time < next_mecha_move)
 		return
 
-	if(incapacitated() || (user && user.incapacitated()) || lockdown)
+	if(incapacitated() || (user && user.incapacitated()) || lockdown || fallen_over)
 		return
 
 	if(!legs)
@@ -38,7 +38,7 @@
 	if(world.time < next_mecha_turn)
 		return
 
-	if(incapacitated() || (user && user.incapacitated()) || lockdown)
+	if(incapacitated() || (user && user.incapacitated()) || lockdown || fallen_over)
 		return
 
 	if(!legs)
@@ -74,7 +74,7 @@
 	if (world.time < next_mecha_move)
 		return
 
-	if(incapacitated() || (user && user.incapacitated()) || lockdown)
+	if(incapacitated() || (user && user.incapacitated()) || lockdown || fallen_over)
 		return
 
 	if(!legs)

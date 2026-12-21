@@ -405,6 +405,10 @@
 			pod.relaymove(src, direction)
 		return
 
+	if(fallen_over)
+		INVOKE_ASYNC(src, PROC_REF(try_stand_up), user)
+		return
+
 	var/delay_modifier = 0
 	SEND_SIGNAL(user, COMSIG_MECH_MOVE_WASD, &direction, &delay_modifier)
 
@@ -440,6 +444,10 @@
 	if (!legs)
 		return
 
+	if(fallen_over)
+		INVOKE_ASYNC(src, PROC_REF(try_stand_up), user)
+		return
+
 	var/delay_modifier = 0
 	SEND_SIGNAL(user, COMSIG_MECH_MOVE_STRAFE, &direction, &delay_modifier)
 
@@ -472,15 +480,57 @@
 		return
 
 	running_on_move = should_ram_on_move(user)
+	rammed_on_move = FALSE
 	trample_on_move = (user?.m_intent == M_RUN && user?.a_intent == I_HURT)
 	try
 		Move(target_loc, direction, 0, FALSE)
 	catch(var/exception/error)
 		running_on_move = FALSE
+		rammed_on_move = FALSE
 		trample_on_move = FALSE
 		log_exception(error)
+	var/did_ram = rammed_on_move
 	running_on_move = FALSE
+	rammed_on_move = FALSE
 	trample_on_move = FALSE
+
+	if(did_ram && !fallen_over && legs?.can_fall_over && user)
+		var/fall_chance = 25
+		SEND_SIGNAL(user, COMSIG_MECH_RAM_FALL_CHECK, src, &fall_chance)
+		if(fall_chance > 0 && prob(fall_chance))
+			fall_over(user)
+
+/mob/living/heavy_vehicle/proc/fall_over(mob/living/user)
+	if(fallen_over || !legs || !legs.can_fall_over)
+		return
+	fallen_over = TRUE
+	var/matrix/fall_matrix = matrix()
+	fall_matrix.Turn(pick(-90, 90))
+	animate(src, transform = fall_matrix, time = 2)
+	playsound(src.loc, 'sound/weapons/heavysmash.ogg', 100, TRUE, extrarange = MEDIUM_RANGE_SOUND_EXTRARANGE)
+	playsound(src.loc, 'sound/effects/bang.ogg', 100, TRUE, extrarange = MEDIUM_RANGE_SOUND_EXTRARANGE)
+	visible_message(SPAN_DANGER("\The [src] loses its balance and crashes to the floor!"))
+
+	apply_damage(rand(15, 25), DAMAGE_BRUTE, pick(BP_CHEST, BP_L_LEG, BP_R_LEG, BP_HEAD))
+
+	for(var/mob/living/pilot in pilots)
+		pilot.apply_damage(rand(12, 20), DAMAGE_BRUTE, BP_HEAD, used_weapon = "cockpit impact")
+		to_chat(pilot, SPAN_DANGER("You smash your head against the inside of \the [src]'s cockpit as it crashes down!"))
+
+/mob/living/heavy_vehicle/proc/try_stand_up(mob/living/user)
+	if(!fallen_over || standing_up || !user || user.incapacitated() || incapacitated() || lockdown)
+		return FALSE
+
+	standing_up = TRUE
+	to_chat(user, SPAN_NOTICE("You begin righting \the [src]..."))
+	visible_message(SPAN_NOTICE("\The [src]'s actuators whine as it tries to push itself back up."))
+	if(do_after(user, 3 SECONDS, src, DO_DEFAULT | DO_USER_UNIQUE_ACT | DO_TARGET_UNIQUE_ACT))
+		fallen_over = FALSE
+		animate(src, transform = matrix(), time = 3)
+		playsound(src.loc, 'sound/mecha/hydraulic.ogg', 60, TRUE)
+		visible_message(SPAN_NOTICE("\The [src] lurches back onto its feet!"))
+	standing_up = FALSE
+	return !fallen_over
 
 /mob/living/heavy_vehicle/proc/rotate_by_angle(mob/living/user, direction, delay_modifier)
 	if (!legs || !can_turn(user, delay_modifier))
@@ -588,6 +638,7 @@
 		visible_message(SPAN_DANGER("\The [src] crashes into [target_name]!"))
 
 	if(damaged)
+		rammed_on_move = TRUE
 		playsound(src.loc, 'sound/weapons/heavysmash.ogg', 100, TRUE, extrarange = MEDIUM_RANGE_SOUND_EXTRARANGE)
 		return TRUE
 	return FALSE

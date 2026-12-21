@@ -11,6 +11,8 @@
 
 	/// Extra move delay added to
 	var/move_delay_per_skill_diff = 0.5
+	/// Percentage chance reduction per rank above Unfamiliar to avoid falling over when ramming.
+	var/ram_fall_reduction_per_rank = 10
 
 /datum/component/skill/pilot_mechs/Initialize()
 	. = ..()
@@ -23,6 +25,7 @@
 	RegisterSignal(parent, COMSIG_MECH_AVOID_PILOT_HIT_RELAYED, PROC_REF(handle_avoid_pilot_hit), override = TRUE)
 	RegisterSignal(parent, COMSIG_MECH_MELEE_ATTACK, PROC_REF(handle_melee_attack), override = TRUE)
 	RegisterSignal(parent, COMSIG_MECH_CHECK_RAM, PROC_REF(handle_check_ram), override = TRUE)
+	RegisterSignal(parent, COMSIG_MECH_RAM_FALL_CHECK, PROC_REF(handle_ram_fall_check), override = TRUE)
 
 /datum/component/skill/pilot_mechs/Destroy(force)
 	if (!parent)
@@ -34,6 +37,7 @@
 	UnregisterSignal(parent, COMSIG_MECH_AVOID_PILOT_HIT_RELAYED)
 	UnregisterSignal(parent, COMSIG_MECH_MELEE_ATTACK)
 	UnregisterSignal(parent, COMSIG_MECH_CHECK_RAM)
+	UnregisterSignal(parent, COMSIG_MECH_RAM_FALL_CHECK)
 	return ..()
 
 /datum/component/skill/pilot_mechs/proc/handle_melee_attack(mob/user, mob/living/heavy_vehicle/mech, melee_damage, attack_delay)
@@ -108,3 +112,10 @@
 
 	if (skill_level > SKILL_LEVEL_UNFAMILIAR)
 		*has_control_skill = TRUE
+
+/datum/component/skill/pilot_mechs/proc/handle_ram_fall_check(mob/living/user, mob/living/heavy_vehicle/mech, fall_chance)
+	SIGNAL_HANDLER
+	if (parent != user)
+		return
+
+	*fall_chance = max(0, *fall_chance - (skill_level - SKILL_LEVEL_UNFAMILIAR) * ram_fall_reduction_per_rank)

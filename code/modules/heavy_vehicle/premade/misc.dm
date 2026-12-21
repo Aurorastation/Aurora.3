@@ -11,6 +11,7 @@
 	damaged_delay = 4
 	power_use = 1250
 	trample_damage = 10
+	can_fall_over = FALSE
 
 /obj/item/mech_component/propulsion/spider/heavy
 	name = "industrial quadlegs"
@@ -40,3 +41,4 @@
 	mech_step_sound = 'sound/mecha/tanktread.ogg'
 	trample_damage = 25
 	can_strafe = FALSE
+	can_fall_over = FALSE
