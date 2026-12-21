@@ -18,6 +18,8 @@
 #define MEDIBOT_TRIAGE_TIME (1 SECONDS)
 /// Pause between pointing at a new patient and speaking to them, so the two messages do not overlap
 #define MEDIBOT_GREETING_DELAY (0.5 SECONDS)
+/// How long before we will report treating the same patient on the radio again
+#define MEDIBOT_REPORT_COOLDOWN (5 MINUTES)
 /// Splinting takes longer than other treatments, as it does for people
 #define MEDIBOT_SPLINT_TIME (7 SECONDS)
 
@@ -82,7 +84,7 @@
 	var/heal_threshold = 10 //Start healing when they have this much damage in a category
 	var/use_beaker = 0 //Use reagents in beaker instead of default treatment agents.
 	var/treatment_emag = /singleton/reagent/toxin
-	var/declare_treatment = 0 //When attempting to treat a patient, should it notify everyone wearing medhuds?
+	var/declare_treatment = 0 //When attempting to treat a patient, should it report it on the medical radio channel?
 	/// Whether this medibot applies triage tags to its patients
 	var/triage_enabled = TRUE
 	/// Whether this medibot gives injections. Emagging it overrides this.
@@ -96,9 +98,13 @@
 	/// The last thing we said about our work, so that we do not repeat it for every wound on a limb
 	var/last_narration
 	/// Whether this medibot plays recorded voice lines to go with what it does
-	var/chatter = FALSE
+	var/chatter = TRUE
 	/// The last patient we beeped about, so that we do not beep again each time we lose and find them
 	var/datum/weakref/last_noticed_patient
+	/// The last patient whose treatment we reported on the radio
+	var/datum/weakref/last_reported_patient
+	/// The `world.time` at which we last reported a treatment
+	var/last_report_time
 
 	//Supplies
 	/// Number of wounds which can still be bandaged
@@ -327,9 +333,23 @@
 		if(MEDIBOT_TREATMENT_TRIAGE)
 			return
 
-	if(declare_treatment)
-		var/area/location = get_area(src)
-		broadcast_medical_hud_message("[src] is treating <b>[target]</b> in <b>[location]</b>", src)
+	report_treatment(target)
+
+/// Reports on the medical radio channel that we are treating someone, once per patient
+/mob/living/bot/medbot/proc/report_treatment(mob/living/carbon/human/target)
+	if(!declare_treatment)
+		return
+
+	var/datum/weakref/target_reference = WEAKREF(target)
+	if(target_reference == last_reported_patient && world.time < last_report_time + MEDIBOT_REPORT_COOLDOWN)
+		return
+
+	last_reported_patient = target_reference
+	last_report_time = world.time
+	radio_medical("Treating [target.name] in [get_area(src)].")
+
+/mob/living/bot/medbot/proc/radio_medical(text)
+	GLOB.global_announcer.autosay(text, name, "Medical")
 
 /// Carries out a step of treatment and uses up the supplies for it
 /mob/living/bot/medbot/proc/apply_treatment(mob/living/carbon/human/target, datum/medibot_treatment/treatment)
@@ -398,8 +418,7 @@
 	playsound(src, 'sound/machines/ringer.ogg', 50)
 	say("Tagging [target.name] as [new_tag]. [target.name] needs a doctor!")
 	if(declare_treatment)
-		var/area/location = get_area(src)
-		broadcast_medical_hud_message("[src] has tagged <b>[target]</b> as critical in <b>[location]</b>", src)
+		radio_medical("[target.name] is in critical condition in [get_area(src)].")
 
 /**
  * Picks the most urgent thing we can do for a patient with the supplies we have left
@@ -1038,6 +1057,7 @@
 #undef MEDIBOT_TREATMENT_TIME
 #undef MEDIBOT_TRIAGE_TIME
 #undef MEDIBOT_GREETING_DELAY
+#undef MEDIBOT_REPORT_COOLDOWN
 #undef MEDIBOT_SPLINT_TIME
 #undef MEDIBOT_MINOR_WOUND_DAMAGE
 #undef MEDIBOT_INFECTABLE_WOUND_DAMAGE
