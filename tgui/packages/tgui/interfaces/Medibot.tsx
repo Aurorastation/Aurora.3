@@ -272,7 +272,7 @@ export const Medibot = (props) => {
               </LabeledList.Item>
               <LabeledList.Item
                 label="Treatment report"
-                tooltip="Report patients and their location on the Medical radio channel."
+                tooltip="Report patients and their location on the Medical radio channel. Silent away from the station."
               >
                 <ToggleButton
                   enabled={data.declare_treatment}

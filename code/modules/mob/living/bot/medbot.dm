@@ -32,8 +32,7 @@
 /// Added to the healing threshold for oxygen loss, which is less worrying than other damage in small amounts
 #define MEDIBOT_OXYGEN_THRESHOLD_OFFSET 15
 
-#define MEDIBOT_TRIAGE_RED_BRAIN_DAMAGE 20
-#define MEDIBOT_TRIAGE_RED_DAMAGE 100
+#define MEDIBOT_TRIAGE_YELLOW_BRAIN_DAMAGE 20
 #define MEDIBOT_TRIAGE_YELLOW_DAMAGE 40
 #define MEDIBOT_TRIAGE_YELLOW_TOX_OXY 30
 
@@ -114,7 +113,7 @@
 	var/use_beaker = 0 //Use reagents in beaker instead of default treatment agents.
 	var/treatment_emag = /singleton/reagent/toxin
 	/// Whether treating a patient is reported on the Medical radio channel
-	var/declare_treatment = FALSE
+	var/declare_treatment = TRUE
 	/// Whether this medibot applies triage tags to its patients
 	var/triage_enabled = TRUE
 	/// Whether this medibot gives injections. Emagging it overrides this.
@@ -514,11 +513,16 @@
 	radio_medical("Treating [target.name] in [get_area(src)].")
 
 /**
- * Says something on the Medical radio channel
+ * Says something on the Medical radio channel, if we are on a station level
  *
  * * text - What to say
  */
 /mob/living/bot/medbot/proc/radio_medical(text)
+	// Announcements reach the station from anywhere, which would give away away sites and their visitors.
+	var/turf/our_turf = get_turf(src)
+	if(!our_turf || !is_station_level(our_turf.z))
+		return
+
 	GLOB.global_announcer.autosay(text, name, "Medical")
 
 /**
@@ -584,18 +588,23 @@
 	target.update_bandages(TRUE)
 
 /**
- * Tags a patient, calling for a doctor if they are critical
+ * Tags a patient or clears their tag, calling for a doctor if they are critical
  *
  * * target - The patient being treated
- * * new_tag - The `TRIAGE_*` tag to apply
+ * * new_tag - The `TRIAGE_*` tag to apply, or `TRIAGE_NONE` to clear it
  */
 /mob/living/bot/medbot/proc/apply_triage_tag(mob/living/carbon/human/target, new_tag)
 	target.triage_tag = new_tag
 	target.triage_tag_is_automatic = TRUE
 	BITSET(target.hud_updateflag, HEALTH_HUD)
 	target.handle_hud_list()
-	visible_message(SPAN_NOTICE("[src] tags [target] as <b>[new_tag]</b>."))
+	// Someone we tagged earlier has since recovered.
+	if(new_tag == TRIAGE_NONE)
+		visible_message(SPAN_NOTICE("[src] removes [target]'s triage tag."))
+		narrate("Clearing triage tag from [target.name].")
+		return
 
+	visible_message(SPAN_NOTICE("[src] tags [target] as <b>[new_tag]</b>."))
 	if(new_tag != TRIAGE_RED)
 		narrate("Tagging [target.name] as [new_tag].")
 		return
@@ -908,16 +917,27 @@
 		return null
 
 	var/new_tag = assess_triage(target)
-	// Someone we tagged earlier has since recovered.
-	if(new_tag == TRIAGE_NONE && target.triage_tag != TRIAGE_NONE)
-		new_tag = TRIAGE_GREEN
-
 	if(new_tag == target.triage_tag)
 		return null
 
 	var/datum/medibot_treatment/treatment = new(MEDIBOT_TREATMENT_TRIAGE)
 	treatment.triage_tag = new_tag
 	return treatment
+
+/**
+ * Whether one of the patient's vital organs has failed
+ *
+ * * target - The patient being assessed
+ *
+ * Returns `TRUE` or `FALSE`
+ */
+/mob/living/bot/medbot/proc/has_organ_failure(mob/living/carbon/human/target)
+	var/static/list/vital_organs = list(BP_BRAIN, BP_HEART, BP_LUNGS, BP_LIVER, BP_KIDNEYS)
+	for(var/organ_name in vital_organs)
+		var/obj/item/organ/internal/organ = target.internal_organs_by_name[organ_name]
+		if(organ && (organ.is_broken() || (organ.status & ORGAN_DEAD)))
+			return TRUE
+	return FALSE
 
 /**
  * Judges how badly hurt a patient is
@@ -934,14 +954,15 @@
 	var/toxin_damage = target.getToxLoss()
 	var/oxygen_loss = target.getOxyLoss()
 
-	if(target.is_asystole() || target.getBrainLoss() >= MEDIBOT_TRIAGE_RED_BRAIN_DAMAGE || physical_damage >= MEDIBOT_TRIAGE_RED_DAMAGE)
+	// Critical means a code blue: cardiac arrest, organ failure, or about to arrest from blood or oxygen loss.
+	if(target.is_asystole() || has_organ_failure(target))
 		return TRIAGE_RED
 
 	if(!(target.species.flags & NO_BLOOD))
 		if(target.get_blood_volume() < BLOOD_VOLUME_OKAY || target.get_blood_oxygenation() < BLOOD_VOLUME_OKAY)
 			return TRIAGE_RED
 
-	var/is_urgent = physical_damage >= MEDIBOT_TRIAGE_YELLOW_DAMAGE || toxin_damage >= MEDIBOT_TRIAGE_YELLOW_TOX_OXY || oxygen_loss >= MEDIBOT_TRIAGE_YELLOW_TOX_OXY
+	var/is_urgent = physical_damage >= MEDIBOT_TRIAGE_YELLOW_DAMAGE || toxin_damage >= MEDIBOT_TRIAGE_YELLOW_TOX_OXY || oxygen_loss >= MEDIBOT_TRIAGE_YELLOW_TOX_OXY || target.getBrainLoss() >= MEDIBOT_TRIAGE_YELLOW_BRAIN_DAMAGE
 	var/is_hurt = physical_damage >= MEDIBOT_MINOR_WOUND_DAMAGE || toxin_damage >= heal_threshold || oxygen_loss >= (heal_threshold + MEDIBOT_OXYGEN_THRESHOLD_OFFSET)
 
 	for(var/obj/item/organ/external/limb as anything in target.organs)
@@ -1336,8 +1357,7 @@
 #undef MEDIBOT_INFECTABLE_WOUND_DAMAGE
 #undef MEDIBOT_PAIN_THRESHOLD
 #undef MEDIBOT_OXYGEN_THRESHOLD_OFFSET
-#undef MEDIBOT_TRIAGE_RED_BRAIN_DAMAGE
-#undef MEDIBOT_TRIAGE_RED_DAMAGE
+#undef MEDIBOT_TRIAGE_YELLOW_BRAIN_DAMAGE
 #undef MEDIBOT_TRIAGE_YELLOW_DAMAGE
 #undef MEDIBOT_TRIAGE_YELLOW_TOX_OXY
 #undef MEDIBOT_URGENCY_DEAD
