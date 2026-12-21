@@ -130,7 +130,9 @@
 	var/tmp/last_airflow = 0
 
 	var/can_be_unanchored = 0
-	var/obj/buckled_to
+	var/atom/movable/buckled_to
+	/// Lets a seat move its occupant with collision checks while keeping the buckle link intact.
+	var/tmp/moving_with_buckle = FALSE
 	var/can_be_buckled = FALSE
 
 	/** Used to check wether or not an atom is being handled by SSfalling. */
@@ -197,6 +199,10 @@
 	return .
 
 /atom/movable/Destroy(force)
+	if(buckled_to?.buckled == src)
+		buckled_to.unbuckle()
+	if(buckled)
+		unbuckle()
 	orbiting?.end_orbit(src)
 	if(emissive_overlay != em_block)
 		QDEL_NULL(emissive_overlay)
@@ -236,7 +242,6 @@
 	QDEL_NULL(em_block)
 	airflow_dest = null
 	loc = null
-	buckled_to?.buckled = null
 	buckled_to = null
 	return ..()
 
@@ -339,9 +344,12 @@
 /atom/movable/attack_hand(mob/user)
 	. = ..()
 	if(!.)
-		if(buckled)
+		if(buckled && can_click_unbuckle(user))
 			user_unbuckle(user)
 			return TRUE
+
+/atom/movable/proc/can_click_unbuckle(mob/user)
+	return TRUE
 
 /atom/movable/mouse_drop_receive(atom/dropped, mob/user, params)
 	. = ..()
@@ -361,7 +369,7 @@
 
 /atom/movable/proc/buckle(atom/movable/buckling_atom, mob/user)
 
-	if(!buckling_atom || buckled || !buckling_atom.can_be_buckled || buckling_atom.buckled_to)
+	if(QDELETED(src) || QDELETED(buckling_atom) || src == buckling_atom || buckled || !buckling_atom.can_be_buckled || buckling_atom.buckled_to)
 		return FALSE
 
 	if(!can_buckle_target(buckling_atom))
@@ -381,12 +389,21 @@
 		if(!buckling_mob.lying && !isnull(user) && !do_mob(user, buckling_mob, 3 SECONDS))
 			return FALSE
 
+	if(QDELETED(src) || QDELETED(buckling_atom) || buckled || buckling_atom.buckled_to || buckling_atom.loc != loc || !buckling_atom.can_be_buckled || !can_buckle_target(buckling_atom))
+		return FALSE
+	var/atom/movable/support = buckled_to
+	while(support)
+		if(support == buckling_atom)
+			return FALSE
+		support = support.buckled_to
+
 	if(isliving(buckling_atom))
 		var/mob/living/buckling_mob = buckling_atom
 		if(length(buckling_mob.pinned) || (buckle_require_restraints && !buckling_mob.restrained()))
 			return FALSE
 	buckling_atom.buckled_to = src
 	buckled = buckling_atom
+	buckled_original_layer = buckling_atom.layer
 
 	if(istype(buckling_atom, /mob/living))
 		var/mob/living/buckling_mob = buckling_atom
@@ -398,11 +415,13 @@
 	else
 		buckling_atom.anchored = TRUE
 
+	if(QDELETED(buckling_atom) || buckling_atom.buckled_to != src)
+		return FALSE
 	post_buckle(buckling_atom)
-	buckled_original_layer = buckling_atom.layer
+	if(QDELETED(buckling_atom) || buckling_atom.buckled_to != src)
+		return FALSE
 	buckling_atom.layer = layer + 0.1
-	if(isliving(buckling_atom) && buckling_atom.buckled_to == src)
-		SEND_SIGNAL(buckling_atom, COMSIG_LIVING_SET_BUCKLED, src)
+	buckling_atom.update_buckle_state()
 	return TRUE
 
 /atom/movable/proc/unbuckle()
@@ -410,17 +429,38 @@
 	if(MA && MA.buckled_to == src)
 		. = MA
 		MA.buckled_to = null
-		if(buckled_original_layer)
+		if(!isnull(buckled_original_layer))
 			MA.layer = buckled_original_layer
 			buckled_original_layer = null
 		MA.anchored = initial(MA.anchored)
 		buckled = null
-		if(istype(MA, /mob/living))
+		if(istype(MA, /mob/living) && !QDELETED(MA))
 			var/mob/living/M = MA
 			M.update_canmove()
 		post_buckle(.)
-		if(isliving(MA) && !MA.buckled_to)
-			SEND_SIGNAL(MA, COMSIG_LIVING_SET_BUCKLED, null)
+		if(!MA.buckled_to)
+			MA.update_buckle_state()
+
+/atom/movable/proc/update_buckle_state()
+	if(QDELETED(src))
+		return
+	update_surface_elevation()
+	if(!isliving(src))
+		return
+	var/mob/living/occupant = src
+	if(buckled_to)
+		occupant.throw_alert(ALERT_BUCKLED, /atom/movable/screen/alert/buckled)
+	else
+		occupant.clear_alert(ALERT_BUCKLED)
+	SEND_SIGNAL(src, COMSIG_LIVING_SET_BUCKLED, buckled_to)
+
+/// Moves an occupant with normal collision checks without releasing it from the seat.
+/atom/movable/proc/move_with_buckle(turf/destination, direction)
+	if(!destination)
+		return
+	moving_with_buckle = TRUE
+	Move(destination, direction)
+	moving_with_buckle = FALSE
 
 /atom/movable/proc/post_buckle(atom/movable/MA)
 	return
@@ -428,6 +468,7 @@
 /atom/movable/proc/user_buckle(atom/movable/MA, mob/user)
 	if(!ROUND_IS_STARTED)
 		to_chat(user, SPAN_WARNING("You can't buckle anything in before the game starts."))
+		return
 	if(!user.Adjacent(MA) || user.restrained() || user.stat || istype(user, /mob/living/silicon/pai))
 		return
 	if(!MA.can_be_buckled)

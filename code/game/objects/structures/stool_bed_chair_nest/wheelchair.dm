@@ -49,12 +49,7 @@
 
 	// move occupant
 	if(buckled)
-		var/footfall_trait_source = REF(src)
-		ADD_TRAIT(buckled, TRAIT_NO_FOOTFALL, footfall_trait_source)
-		buckled.buckled_to = null
-		step(buckled, direction)
-		buckled.buckled_to = src
-		REMOVE_TRAIT(buckled, TRAIT_NO_FOOTFALL, footfall_trait_source)
+		buckled.move_with_buckle(get_step(buckled, direction), direction)
 
 
 	// move driver

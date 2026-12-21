@@ -955,6 +955,8 @@
 
 /obj/structure/bed/sleeping_bag/buckle(mob/living/M)
 	. = ..()
+	if(!.)
+		return
 	var/image/I = overlay_image(icon, "[base_icon]_top", color)
 	M.AddOverlays(I)
 

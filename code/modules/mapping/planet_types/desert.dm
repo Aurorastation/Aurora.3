@@ -97,7 +97,7 @@
 	icon_state = "intact0"
 	density = 0
 	anchored = 1
-	can_buckle = 1
+	can_buckle = list(/mob/living)
 	buckle_dir = SOUTH
 	var/exposed = 0
 	var/busy
