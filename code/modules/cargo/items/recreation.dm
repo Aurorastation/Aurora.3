@@ -14,7 +14,7 @@
 /singleton/cargo_item/painting_kit
 	category = "recreation"
 	name = "painting kit"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A painter's kit containing an easel, a small canvas, and some paints. Additional canvases sold separately."
 	price = 350
 	items = list(
@@ -30,7 +30,7 @@
 /singleton/cargo_item/canvas_small
 	category = "recreation"
 	name = "small canvas"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A painting canvas. Does not include the tools required to use it."
 	price = 50
 	items = list(
@@ -43,7 +43,7 @@
 /singleton/cargo_item/canvas_medium
 	category = "recreation"
 	name = "medium canvas"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A painting canvas. Does not include the tools required to use it."
 	price = 80
 	items = list(
@@ -56,7 +56,7 @@
 /singleton/cargo_item/canvas_large
 	category = "recreation"
 	name = "large canvas"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A painting canvas. Does not include the tools required to use it."
 	price = 100
 	items = list(
@@ -69,7 +69,7 @@
 /singleton/cargo_item/trumpet
 	category = "recreation"
 	name = "trumpet"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A trumpet for those triumphant tooting sessions."
 	price = 300
 	items = list(
@@ -82,7 +82,7 @@
 /singleton/cargo_item/guitar
 	category = "recreation"
 	name = "guitar"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "An acoustic guitar for those balcony serenades."
 	price = 190
 	items = list(
@@ -95,7 +95,7 @@
 /singleton/cargo_item/violin
 	category = "recreation"
 	name = "violin"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A wooden musical instrument with four strings and a bow."
 	price = 250
 	items = list(
@@ -108,7 +108,7 @@
 /singleton/cargo_item/polyguitar
 	category = "recreation"
 	name = "polyguitar"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "An electric polyguitar. 100% digital audio."
 	price = 250
 	items = list(
@@ -121,7 +121,7 @@
 /singleton/cargo_item/piano
 	category = "recreation"
 	name = "piano"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "Like a regular piano, but always in tune! Even if the musician isn't."
 	price = 1200
 	items = list(
@@ -134,7 +134,7 @@
 /singleton/cargo_item/pianosoundsynthesizer
 	category = "recreation"
 	name = "synthesizer 3.0"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "An expensive sound synthesizer. Great for those orchestra-of-one performances."
 	price = 1900
 	items = list(
@@ -160,7 +160,7 @@
 /singleton/cargo_item/adhomian_phonograph
 	category = "recreation"
 	name = "adhomian phonograph"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "An Adhomian record player."
 	price = 700
 	items = list(
@@ -277,7 +277,7 @@
 /singleton/cargo_item/therapydoll
 	category = "recreation"
 	name = "therapy doll"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A toy for therapeutic and recreational purposes."
 	price = 22
 	items = list(

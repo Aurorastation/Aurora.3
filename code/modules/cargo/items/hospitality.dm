@@ -40,7 +40,7 @@
 /singleton/cargo_item/adhomianmeat
 	category = "hospitality"
 	name = "adhomian meat (x5)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A handful of meat slices from Adhomian animals. Freshly frozen."
 	price = 75
 	items = list(
@@ -66,7 +66,7 @@
 /singleton/cargo_item/moghresianmeat
 	category = "hospitality"
 	name = "moghresian meat (x5)"
-	supplier = "arizi"
+	supplier = "orion"
 	description = "Slabs of meat from animals native to Moghes. Freshly frozen."
 	price = 80
 	items = list(
@@ -132,7 +132,7 @@
 /singleton/cargo_item/rasvalclams_box
 	category = "hospitality"
 	name = "box of Ras'val clams"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A box filled with clams from the Ras'val sea, imported from Adhomai."
 	price = 85
 	items = list(
@@ -145,7 +145,7 @@
 /singleton/cargo_item/hmatrrafillet
 	category = "hospitality"
 	name = "Hma'trra fillet"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A fillet of glacier worm meat."
 	price = 45
 	items = list(
@@ -171,7 +171,7 @@
 /singleton/cargo_item/producebox_adhomai
 	category = "hospitality"
 	name = "adhomian produce box"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A large box of random, leftover produce from Adhomai."
 	price = 45
 	items = list(
@@ -314,7 +314,7 @@
 /singleton/cargo_item/honey
 	category = "hospitality"
 	name = "honey"
-	supplier = "vysoka"
+	supplier = "orion"
 	description = "A premium bottle of bee honey."
 	price = 20
 	items = list(
@@ -418,7 +418,7 @@
 /singleton/cargo_item/triglyceridebottle
 	category = "hospitality"
 	name = "triglyceride bottle"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A small bottle. Contains triglyceride."
 	price = 20
 	items = list(
@@ -431,7 +431,7 @@
 /singleton/cargo_item/drinkingglasses_box
 	category = "hospitality"
 	name = "box of drinking glasses"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A box of drinking glasses, for drinking purposes."
 	price = 25
 	items = list(
@@ -444,7 +444,7 @@
 /singleton/cargo_item/eggcarton
 	category = "hospitality"
 	name = "egg carton"
-	supplier = "vysoka"
+	supplier = "orion"
 	description = "Eggs from mostly chicken."
 	price = 25
 	items = list(
@@ -483,7 +483,7 @@
 /singleton/cargo_item/ricesack
 	category = "hospitality"
 	name = "rice sack"
-	supplier = "vysoka"
+	supplier = "orion"
 	description = "A big bag of rice. For all your rice needs."
 	price = 22
 	items = list(
@@ -683,7 +683,7 @@
 /singleton/cargo_item/flask
 	category = "hospitality"
 	name = "flask"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "For those who can't be bothered to hang out at the bar to drink."
 	price = 15
 	items = list(
@@ -696,7 +696,7 @@
 /singleton/cargo_item/goldschlager
 	category = "hospitality"
 	name = "Goldschlager"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A gold laced drink imported from noble houses within S'rand'marr."
 	price = 40
 	items = list(
@@ -735,7 +735,7 @@
 /singleton/cargo_item/sarezhiwine
 	category = "hospitality"
 	name = "Sarezhi Wine"
-	supplier = "arizi"
+	supplier = "orion"
 	description = "A premium Moghean wine made from Sareszhi berries. Bottled by the Arizi Guild for over 200 years."
 	price = 35
 	items = list(
@@ -748,7 +748,7 @@
 /singleton/cargo_item/shaker
 	category = "hospitality"
 	name = "shaker"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A metal shaker to mix drinks in."
 	price = 20
 	items = list(
@@ -852,7 +852,7 @@
 /singleton/cargo_item/xuizijuicekeg
 	category = "hospitality"
 	name = "xuizi juice keg"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A keg full of Xuizi juice, blended flower buds from the Moghean Xuizi cactus. The export stamp of the Arizi Guild is imprinted on the side."
 	price = 80
 	items = list(
@@ -865,7 +865,7 @@
 /singleton/cargo_item/beerkeg
 	category = "hospitality"
 	name = "beer keg"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A keg of refreshing, intoxicating beer."
 	price = 220
 	items = list(
@@ -878,7 +878,7 @@
 /singleton/cargo_item/meadbarrel
 	category = "hospitality"
 	name = "mead barrel"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A wooden mead barrel."
 	price = 300
 	items = list(
