@@ -35,6 +35,7 @@
 
 // This is a semi-hot proc. It mirrors tg's fast path for common emissive blockers
 /proc/fast_emissive_blocker(atom/make_blocker)
+	// Leave dir unset so the blocker follows its owner through turns.
 	var/mutable_appearance/blocker = new()
 	blocker.icon = make_blocker.icon
 	blocker.icon_state = make_blocker.icon_state
@@ -43,7 +44,6 @@
 	else
 		blocker.layer = make_blocker.layer
 	blocker.appearance_flags |= make_blocker.appearance_flags | EMISSIVE_APPEARANCE_FLAGS
-	blocker.dir = make_blocker.dir
 	if(make_blocker.alpha == 255)
 		blocker.color = GLOB.em_block_color
 	else

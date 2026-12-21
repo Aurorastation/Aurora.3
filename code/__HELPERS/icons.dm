@@ -850,7 +850,8 @@ world
 		for(var/i = 1; gap + i <= result.len; i++)
 			var/atom/l = result[i]		//Fucking hate
 			var/atom/r = result[gap+i]	//how lists work here
-			if(l.layer > r.layer)		//no "result[i].layer" for me
+			// Floor layers use TOPDOWN_LAYER, so compare them only within their plane.
+			if(l.plane > r.plane || (l.plane == r.plane && l.layer > r.layer))
 				result.Swap(i, gap + i)
 				swapped = 1
 	return result

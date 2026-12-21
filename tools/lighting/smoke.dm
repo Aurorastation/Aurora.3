@@ -39,6 +39,7 @@
 		suite.run_checks()
 		suite.check_fixture_lighting()
 		suite.check_skybox()
+		suite.check_deck_rendering()
 		world.log << "LIGHTING_SMOKE_RESULT checks=[suite.checks] failures=[suite.failures]"
 		text2file("checks=[suite.checks] failures=[suite.failures]", "lighting-smoke.test.result")
 		del(world)
@@ -128,6 +129,64 @@
 	qdel(grate)
 	check(site.can_lay_cable(), "removing the grate restores access to the plating")
 	qdel(wire)
+
+/datum/lighting_smoke_suite/proc/check_deck_rendering()
+	var/turf/site = locate(5, 12, 1)
+	var/turf/simulated/lava/lava = site.ChangeTurf(/turf/simulated/lava)
+	lava.smooth_icon()
+	check(lava.plane == GET_NEW_PLANE(FLOOR_PLANE, 1) && lava.layer == LOW_FLOOR_LAYER && length(lava.atom_overlay_cache), "smoothed lava draws on the lower floor")
+
+	var/turf/floor = locate(7, 12, 1)
+	var/obj/effect/decal/cleanable/foam/foam = new(floor, 2)
+	var/obj/effect/effect/water/spray = new(floor)
+	check(!spray.Move(null) && spray.loc == floor, "an extinguisher particle rejects a missing drift destination")
+	qdel(spray)
+	var/obj/item/crowbar/tool = new(floor)
+	check(foam.plane == floor.plane && foam.plane < tool.plane, "extinguisher foam stays below objects on the lower deck")
+	var/obj/effect/decal/cleanable/foam/extra = new(floor, 3)
+	check(QDELETED(extra) && foam.amount == 5, "repeated foam applications merge")
+	var/list/ordered = sort_atoms_by_layer(list(tool, foam, floor))
+	check(ordered[1] == floor && ordered[2] == foam && ordered[3] == tool, "photos draw floor layers before ordinary items")
+	qdel(foam)
+	qdel(tool)
+
+	var/obj/effect/elevator/animation_overlay/hatch/left/left = new()
+	var/obj/effect/elevator/animation_overlay/hatch/right/right = new()
+	var/obj/effect/elevator/animation_overlay/platform = new()
+	check((left.vis_flags & VIS_INHERIT_PLANE) && (right.vis_flags & VIS_INHERIT_PLANE) && (platform.vis_flags & VIS_INHERIT_PLANE), "both cargo hatches and the platform follow the shaft's deck")
+	qdel(left)
+	qdel(right)
+	qdel(platform)
+
+	var/obj/item/paper_bundle/bundle = new(floor)
+	var/obj/item/paper/front = new(bundle)
+	var/obj/item/paper/back = new(bundle)
+	bundle.pages = list(front, back)
+	bundle.amount = 2
+	bundle.update_icon()
+	var/mutable_appearance/sheet = bundle.underlays[2]
+	check(!sheet.pixel_y && sheet.pixel_z == -1, "offset paper stays behind the front page and clip on SIDE_MAP")
+	qdel(bundle)
+
+	// Only exercise the visual setup, without starting AI or registering a ghost role.
+	SSatoms.map_loader_begin(REF(src))
+	var/mob/living/simple_animal/hostile/carp/carp = new(floor)
+	var/mob/living/silicon/robot/drone/construction/matriarch/drone = new(floor)
+	SSatoms.map_loader_stop(REF(src))
+	carp.update_plane_from_z()
+	carp.update_emissive_block()
+	carp.set_stat(DEAD)
+	carp.update_icon()
+	check(carp.generic_emissive_blocker.icon_state == carp.icon_dead, "a dead carp no longer masks light with its living sprite")
+	drone.update_plane_from_z()
+	drone.update_emissive_block()
+	drone.setup_eye_cache()
+	check(drone.eye_emissive.plane == drone.generic_emissive_blocker.plane && drone.eye_emissive.layer > drone.generic_emissive_blocker.layer, "matriarch eyes draw above their own blocker")
+	drone.layer = HIDING_MOB_LAYER
+	drone.setup_eye_cache()
+	check(!drone.eye_emissive, "a hiding drone still suppresses its eye glow")
+	qdel(carp)
+	qdel(drone)
 
 /datum/lighting_smoke_suite/proc/check_skybox()
 	// A client can build its HUD while map loading defers regular atom initialization.

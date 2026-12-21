@@ -976,6 +976,9 @@
 	else if (icon_living)
 		icon_state = icon_living
 
+	if(generic_emissive_blocker && (generic_emissive_blocker.icon_state != icon_state || generic_emissive_blocker.icon != icon))
+		update_emissive_block()
+
 /mob/living/simple_animal/lay_down()
 	set name = "Rest"
 	set category = "Abilities"

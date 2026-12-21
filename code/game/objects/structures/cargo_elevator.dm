@@ -50,6 +50,8 @@
 
 /obj/effect/elevator/animation_overlay
 	icon_state = null
+	// The platform and hatches live in nullspace and share the shaft's deck via vis_contents.
+	vis_flags = VIS_INHERIT_PLANE
 	layer = HIGH_TURF_LAYER
 	blend_mode = BLEND_INSET_OVERLAY
 	appearance_flags = KEEP_TOGETHER
