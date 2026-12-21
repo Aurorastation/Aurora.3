@@ -565,7 +565,7 @@ var/global/list/default_interrogation_channels = list(
 		return user.shared_ui_interaction(src)
 	return ..()
 
-/obj/item/radio/proc/autosay(var/message, var/from, var/channel) //BS12 EDIT
+/obj/item/radio/proc/autosay(var/message, var/from, var/channel, var/language = get_default_language(), var/say_verb = "states") //BS12 EDIT
 	var/datum/radio_frequency/connection = null
 	if(channel && channels && channels.len > 0)
 		if(channel == "department")
@@ -584,7 +584,7 @@ var/global/list/default_interrogation_channels = list(
 	if (!istype(connection))
 		return
 
-	var/datum/signal/subspace/vocal/signal = new(src, connection.frequency, WEAKREF(src), get_default_language(), message, "states")
+	var/datum/signal/subspace/vocal/signal = new(src, connection.frequency, WEAKREF(src), language, message, say_verb)
 	signal.data["name"] = from
 	signal.send_to_receivers()
 

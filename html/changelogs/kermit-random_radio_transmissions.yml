@@ -1,0 +1,6 @@
+author: kermit
+
+delete-after: True
+
+changes:
+  - rscadd: "Adds random/scripted radio transmissions, primarily for use on the Hailing frequency and with lore representation in mind, using a similar system as analogue lore radios."
