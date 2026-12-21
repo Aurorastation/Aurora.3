@@ -28,6 +28,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/atmospherics/unary/temperature)
 		/obj/item/circuitboard/unary_atmos/heater,
 		/obj/item/stock_parts/matter_bin,
 		/obj/item/stock_parts/capacitor = 2,
+		/obj/item/stock_parts/manipulator,
 		/obj/item/stack/cable_coil{amount = 5}
 	)
 
