@@ -1,0 +1,5 @@
+author: Fenodyree
+
+changes:
+  - balance: "Increase the delay between shots in a burst by 1 tick for rifles. From 2 ticks to 3 ticks. This means SMGs now shoot faster than them."
+
