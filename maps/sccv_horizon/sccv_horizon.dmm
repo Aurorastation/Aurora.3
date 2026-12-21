@@ -12189,13 +12189,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/rnd/test_range)
-"bBz" = (
-/obj/effect/floor_decal/industrial/outline/medical,
-/obj/structure/closet/walllocker/medical/firstaid{
-	pixel_y = 32
-	},
-/turf/simulated/floor/tiled/dark,
-/area/horizon/hallway/primary/deck_3/central)
 "bBD" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/universal,
 /obj/structure/lattice,
@@ -19597,11 +19590,6 @@
 	},
 /turf/simulated/floor/tiled/full,
 /area/horizon/crew/lounge)
-"czj" = (
-/obj/effect/floor_decal/industrial/outline/emergency_closet,
-/obj/structure/closet/emcloset,
-/turf/simulated/floor/tiled/dark,
-/area/horizon/hallway/primary/deck_3/central)
 "czk" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/fake_object{
@@ -51762,6 +51750,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/horizon/engineering/atmos/air)
+"gED" = (
+/obj/structure/weight_rack,
+/turf/simulated/floor/carpet/rubber,
+/area/horizon/crew/fitness/gym)
 "gEF" = (
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 5
@@ -93386,16 +93378,6 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/crew/media_office)
-"lTU" = (
-/obj/structure/machinery/conveyor{
-	dir = 8
-	},
-/obj/structure/railing/mapped{
-	dir = 8
-	},
-/obj/random/dirt_75,
-/turf/simulated/floor/carpet/rubber,
-/area/horizon/crew/fitness/gym)
 "lTV" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/floor_decal/industrial/warning{
@@ -135698,6 +135680,8 @@
 /turf/simulated/floor/plating,
 /area/horizon/engineering/atmos/air)
 "rnJ" = (
+/obj/structure/closet/emcloset,
+/obj/effect/floor_decal/industrial/outline/emergency_closet,
 /obj/effect/floor_decal/spline/plain,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/hallway/primary/deck_3/central)
@@ -141203,6 +141187,8 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
+/obj/structure/closet/emcloset,
+/obj/effect/floor_decal/industrial/outline/emergency_closet,
 /obj/effect/floor_decal/spline/plain,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/hallway/primary/deck_3/central)
@@ -152591,6 +152577,14 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_2/central)
+"ttL" = (
+/obj/effect/floor_decal/industrial/outline/medical,
+/obj/effect/floor_decal/spline/plain,
+/obj/structure/closet/walllocker/medical/firstaid{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/horizon/hallway/primary/deck_3/central)
 "ttN" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -156805,10 +156799,7 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/operations/mining_main/eva)
 "tXX" = (
-/obj/structure/machinery/conveyor{
-	dir = 8
-	},
-/obj/structure/railing/mapped{
+/obj/structure/treadmill{
 	dir = 8
 	},
 /turf/simulated/floor/carpet/rubber,
@@ -357206,7 +357197,7 @@ iyG
 iyG
 eNi
 nlk
-lTU
+tXX
 eEo
 tXX
 nbD
@@ -357464,7 +357455,7 @@ iyG
 eMo
 tUz
 xDE
-xDE
+gED
 fWc
 nbD
 sBz
@@ -358751,7 +358742,7 @@ lZj
 gbq
 gbq
 nLb
-czj
+nLb
 rnJ
 sBz
 kcM
@@ -359008,8 +358999,8 @@ dlo
 jQL
 lzr
 nLb
-bBz
-rnJ
+nLb
+ttL
 sBz
 npq
 nmC
@@ -359265,7 +359256,7 @@ dlo
 pKC
 oyv
 nLb
-czj
+nLb
 rYf
 mPS
 yaw
