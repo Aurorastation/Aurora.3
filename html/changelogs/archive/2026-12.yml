@@ -839,6 +839,10 @@
       capable of spacewalking without a cooler, and all other industrials remain capable
       of spacewalking with a cooler.
 2026-12-21:
+  Fenodyree:
+  - bugfix: Spreads out the capacitors across tech tiers, instead of all of them being
+      tier 4.
+  - bugfix: Fixes the list sorter circuit sorting numerical lists alphabetically.
   GeneralCamo:
   - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
       fortification types.
@@ -852,3 +856,10 @@
   - refactor: Separated barricade sprites into individual icon files.
   - rscadd: You can now make and throw snowballs, and compact them into compacted
       snowballs.
+  Hellfirejag:
+  - bugfix: Fixed the tech processors to update the displays of synced research consoles
+      with the research point trickle.
+  kermit:
+  - rscadd: Adds random/scripted radio transmissions, primarily for use on the Hailing
+      frequency and with lore representation in mind, using a similar system as analogue
+      lore radios.
