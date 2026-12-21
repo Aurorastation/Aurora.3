@@ -295,8 +295,7 @@
 /area/cursed/bridge)
 "bBh" = (
 /obj/structure/machinery/atmospherics/unary/temperature/freezer{
-	dir = 4;
-	icon_state = "freezer"
+	dir = 4
 	},
 /turf/simulated/floor,
 /area/cursed/medical)

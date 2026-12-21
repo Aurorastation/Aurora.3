@@ -14800,7 +14800,6 @@
 /area/quarantined_outpost/medbay)
 "kap" = (
 /obj/structure/machinery/atmospherics/unary/temperature/freezer{
-	icon_state = "freezer";
 	dir = 4
 	},
 /turf/simulated/floor/plating,

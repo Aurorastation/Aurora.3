@@ -9777,8 +9777,7 @@
 /area/abandoned_industrial_station/medical)
 "EG" = (
 /obj/structure/machinery/atmospherics/unary/temperature/freezer{
-	dir = 1;
-	icon_state = "freezer"
+	dir = 1
 	},
 /turf/simulated/floor/plating,
 /area/abandoned_industrial_station/engineering)

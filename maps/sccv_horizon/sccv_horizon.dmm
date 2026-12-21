@@ -1474,9 +1474,7 @@
 /area/horizon/rnd/xenobiology/xenoflora)
 "ahq" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/atmospherics/unary/temperature/freezer{
-	icon_state = "freezer"
-	},
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/industrial/warning,
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/medical/cryo)
@@ -3123,8 +3121,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/atmospherics/unary/temperature/freezer{
-	dir = 8;
-	icon_state = "freezer"
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/engineering/reactor/supermatter/waste)
@@ -64979,8 +64976,7 @@
 /area/horizon/engineering/atmos/air)
 "ipl" = (
 /obj/structure/machinery/atmospherics/unary/temperature/freezer{
-	dir = 1;
-	icon_state = "freezer"
+	dir = 1
 	},
 /obj/effect/floor_decal/corner/yellow,
 /obj/effect/floor_decal/corner/dark_blue{
@@ -68196,9 +68192,7 @@
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_2/central)
 "iKv" = (
-/obj/structure/machinery/atmospherics/unary/temperature/freezer{
-	icon_state = "freezer"
-	},
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/light/small{
 	brightness_power = 0.5;
@@ -108844,8 +108838,7 @@
 /area/centcom/shared_dream)
 "nSp" = (
 /obj/structure/machinery/atmospherics/unary/temperature/freezer{
-	dir = 8;
-	icon_state = "freezer"
+	dir = 8
 	},
 /obj/effect/floor_decal/corner/yellow/full{
 	dir = 1
@@ -139367,8 +139360,7 @@
 /area/horizon/service/bar/backroom)
 "rMk" = (
 /obj/structure/machinery/atmospherics/unary/temperature/freezer{
-	dir = 4;
-	icon_state = "freezer"
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/rnd/xenobiology/xenoflora)
@@ -162872,8 +162864,7 @@
 /area/horizon/engineering/atmos/storage)
 "uJa" = (
 /obj/structure/machinery/atmospherics/unary/temperature/freezer{
-	dir = 4;
-	icon_state = "freezer"
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10

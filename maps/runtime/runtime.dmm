@@ -4587,9 +4587,7 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/runtime/floor_two/main)
 "wq" = (
-/obj/structure/machinery/atmospherics/unary/temperature/freezer{
-	icon_state = "freezer"
-	},
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 5
 	},
