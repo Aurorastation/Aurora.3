@@ -184,8 +184,6 @@
 	name = "Sidearm Ammunition";
 	req_access = list(268)
 	},
-/obj/item/grenade/smokebomb,
-/obj/item/grenade/smokebomb,
 /obj/item/ammo_magazine/a357,
 /obj/item/ammo_magazine/a357,
 /obj/item/ammo_magazine/a357,
@@ -7931,6 +7929,8 @@
 /obj/item/clothing/accessory/holster/utility/machete,
 /obj/item/material/hatchet/machete/deluxe,
 /obj/item/material/hatchet/machete/deluxe,
+/obj/item/grenade/smokebomb,
+/obj/item/grenade/smokebomb,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "VO" = (
