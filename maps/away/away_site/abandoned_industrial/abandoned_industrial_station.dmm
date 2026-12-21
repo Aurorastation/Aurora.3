@@ -9776,7 +9776,7 @@
 /turf/simulated/floor/tiled/white,
 /area/abandoned_industrial_station/medical)
 "EG" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 1;
 	icon_state = "freezer"
 	},
@@ -13402,7 +13402,7 @@
 /turf/simulated/floor/plating,
 /area/abandoned_industrial_station/atmos)
 "QA" = (
-/obj/structure/machinery/atmospherics/unary/heater{
+/obj/structure/machinery/atmospherics/unary/temperature/heater{
 	dir = 1
 	},
 /turf/simulated/floor/plating,

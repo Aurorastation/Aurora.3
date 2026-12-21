@@ -294,7 +294,7 @@
 	},
 /area/cursed/bridge)
 "bBh" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 4;
 	icon_state = "freezer"
 	},

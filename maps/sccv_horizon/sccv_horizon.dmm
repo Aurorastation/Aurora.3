@@ -1474,7 +1474,7 @@
 /area/horizon/rnd/xenobiology/xenoflora)
 "ahq" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	icon_state = "freezer"
 	},
 /obj/effect/floor_decal/industrial/warning,
@@ -3122,7 +3122,7 @@
 	dir = 6
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 8;
 	icon_state = "freezer"
 	},
@@ -4041,7 +4041,7 @@
 /turf/simulated/floor/shuttle/black,
 /area/shuttle/distress)
 "azo" = (
-/obj/structure/machinery/atmospherics/unary/heater{
+/obj/structure/machinery/atmospherics/unary/temperature/heater{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
@@ -46941,7 +46941,7 @@
 	},
 /area/centcom/holding)
 "fYm" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	icon_state = "freezer_1";
 	power_setting = 20;
 	set_temperature = 80;
@@ -51218,7 +51218,7 @@
 /obj/effect/floor_decal/industrial/warning/cee{
 	dir = 4
 	},
-/obj/structure/machinery/atmospherics/unary/heater{
+/obj/structure/machinery/atmospherics/unary/temperature/heater{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
@@ -63508,7 +63508,7 @@
 	network = list("Command","Security","Tcomsat");
 	c_tag = "Telecommunications - Control Room"
 	},
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 8;
 	icon_state = "freezer_1";
 	use_power = 1
@@ -64978,7 +64978,7 @@
 /turf/simulated/floor/plating,
 /area/horizon/engineering/atmos/air)
 "ipl" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 1;
 	icon_state = "freezer"
 	},
@@ -68196,7 +68196,7 @@
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_2/central)
 "iKv" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	icon_state = "freezer"
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -86935,7 +86935,7 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/shuttle/canary)
 "ldz" = (
-/obj/structure/machinery/atmospherics/unary/heater{
+/obj/structure/machinery/atmospherics/unary/temperature/heater{
 	dir = 1
 	},
 /obj/effect/floor_decal/corner/yellow,
@@ -108843,7 +108843,7 @@
 /turf/simulated/floor/exoplanet/snow,
 /area/centcom/shared_dream)
 "nSp" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 8;
 	icon_state = "freezer"
 	},
@@ -139366,7 +139366,7 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar/backroom)
 "rMk" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 4;
 	icon_state = "freezer"
 	},
@@ -139622,7 +139622,7 @@
 /turf/simulated/floor/tiled,
 /area/horizon/hangar/intrepid)
 "rOd" = (
-/obj/structure/machinery/atmospherics/unary/heater{
+/obj/structure/machinery/atmospherics/unary/temperature/heater{
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/warning{
@@ -162871,7 +162871,7 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/engineering/atmos/storage)
 "uJa" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 4;
 	icon_state = "freezer"
 	},
@@ -163737,7 +163737,7 @@
 /obj/effect/floor_decal/industrial/warning/cee{
 	dir = 1
 	},
-/obj/structure/machinery/atmospherics/unary/freezer,
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/hydroponics)
 "uOH" = (
