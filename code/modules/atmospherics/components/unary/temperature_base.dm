@@ -8,6 +8,8 @@ ABSTRACT_TYPE(/obj/structure/machinery/atmospherics/unary/temperature)
 	connect_types = CONNECT_TYPE_REGULAR|CONNECT_TYPE_AUX
 
 	var/max_temperature = 1000
+	/// Whether better matter bins and capacitors raise the thermostat limit.
+	var/upgrade_temperature_limit = FALSE
 	var/gas_temperature_display_max = T20C + 600
 	var/internal_volume = 600	//L
 
@@ -161,3 +163,23 @@ ABSTRACT_TYPE(/obj/structure/machinery/atmospherics/unary/temperature)
 /obj/structure/machinery/atmospherics/unary/temperature/proc/set_power_level(new_power_setting)
 	power_setting = new_power_setting
 	power_rating = max_power_rating * (power_setting/100)
+
+/obj/structure/machinery/atmospherics/unary/temperature/RefreshParts()
+	..()
+	var/cap_rating = 0
+	var/bin_rating = 0
+	var/manip_rating = 0
+	for(var/obj/item/stock_parts/part in component_parts)
+		if(iscapacitor(part))
+			cap_rating += part.rating
+		else if(ismatterbin(part))
+			bin_rating += part.rating
+		else if(ismanipulator(part))
+			manip_rating += part.rating
+
+	performance_multiplier = initial(performance_multiplier) * (bin_rating + manip_rating) / 2
+	max_power_rating = initial(max_power_rating) * cap_rating / 2
+	air_contents.volume = max(initial(internal_volume) - 200, 0) + 200 * bin_rating
+	if(upgrade_temperature_limit)
+		max_temperature = max(initial(max_temperature) - T20C, 0) * ((bin_rating * 4 + cap_rating) / 5) + T20C
+	set_power_level(power_setting)

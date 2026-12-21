@@ -29,7 +29,7 @@
 	build_path = /obj/structure/machinery/atmospherics/unary/temperature/freezer
 	origin_tech = list(TECH_MAGNET = 2, TECH_ENGINEERING = 2)
 	req_components = list(
-							"/obj/item/stack/cable_coil" = 2,
+							"/obj/item/stack/cable_coil" = 5,
 							"/obj/item/stock_parts/matter_bin" = 1,
 							"/obj/item/stock_parts/capacitor" = 2,
 							"/obj/item/stock_parts/manipulator" = 1)
