@@ -155,6 +155,7 @@ GLOBAL_LIST_INIT(admin_verbs_fun, list(
 	))
 
 GLOBAL_LIST_INIT(admin_verbs_spawn, list(
+	/client/proc/spawn_job_test_crew,
 	/client/proc/game_panel,
 	/datum/admins/proc/spawn_fruit,
 	/datum/admins/proc/spawn_custom_item,
@@ -192,6 +193,7 @@ GLOBAL_LIST_INIT(admin_verbs_server, list(
 	))
 
 GLOBAL_LIST_INIT(admin_verbs_debug, list(
+	/client/proc/spawn_job_test_crew,
 	/client/proc/cmd_admin_list_open_jobs,
 	/client/proc/Debug2,
 	/client/proc/DebugToggle,
@@ -279,6 +281,7 @@ GLOBAL_LIST_INIT(admin_verbs_rejuv, list(
 
 //verbs which can be hidden
 GLOBAL_LIST_INIT(admin_verbs_hideable, list(
+	/client/proc/spawn_job_test_crew,
 	/client/proc/allow_character_respawn,
 	/client/proc/toggle_view_range,
 	/client/proc/stealth,
