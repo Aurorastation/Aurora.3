@@ -12,7 +12,7 @@ ABSTRACT_TYPE(/obj/item/clothing/pants)
 	contained_sprite = TRUE
 	body_parts_covered = LOWER_TORSO | LEGS
 	tearable = TRUE
-	var/mob_wear_layer = ABOVE_UNIFORM_LAYER_PA
+	var/mob_wear_layer = UNDER_UNIFORM_LAYER_PA
 	gender = PLURAL // some pants vs. a skirt
 	valid_accessory_slots = list(ACCESSORY_SLOT_PANTS)
 	center_of_mass = list("x" = 16,"y" = 8)
