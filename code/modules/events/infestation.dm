@@ -28,7 +28,7 @@
 		INFESTATION_SNAKES = 1
 	)
 	/// If this is enabled, twice the number of mobs will spawn, in two different locations!
-	var/list/two_spawnpoints = FALSE
+	var/two_spawnpoints = FALSE
 
 /datum/event/infestation/moderate
 	possible_mobs = list(
