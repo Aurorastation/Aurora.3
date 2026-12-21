@@ -4,8 +4,8 @@
 /obj/structure/machinery/atmospherics/unary/heater
 	name = "gas heating system"
 	desc = "Heats gas when connected to a pipe network."
-	icon = 'icons/obj/machinery/sleeper.dmi'
-	icon_state = "heater_0"
+	icon = 'icons/obj/machinery/atmospherics/heater.dmi'
+	icon_state = "heater"
 	density = 1
 	anchored = 1
 	use_power = POWER_USE_OFF
@@ -63,18 +63,17 @@
 
 
 /obj/structure/machinery/atmospherics/unary/heater/update_icon()
-	ClearOverlays()
-	if(node)
-		if(use_power && heating)
+	if(node && powered() && use_power)
+		if(heating)
 			icon_state = "heater_1"
-			AddOverlays(emissive_appearance(icon, "[icon_state]-e", src))
 		else
-			icon_state = "heater"
+			icon_state = "heater_0"
 	else
-		icon_state = "heater_0"
-		AddOverlays(emissive_appearance(icon, "[icon_state]-e", src))
+		icon_state = "heater"
+	return
 
-/obj/structure/machinery/atmospherics/unary/heater/process()
+
+/obj/structure/machinery/atmospherics/unary/heater/process(seconds_per_tick)
 	..()
 
 	if(stat & (NOPOWER|BROKEN) || !use_power)
@@ -83,8 +82,10 @@
 		return
 
 	if(network && air_contents.total_moles && air_contents.temperature < set_temperature)
-		air_contents.add_thermal_energy(power_rating * HEATER_PERF_MULT)
-		use_power_oneoff(power_rating)
+		var/heat_transfer = max(air_contents.get_thermal_energy_change(set_temperature + 5), 0)
+		heat_transfer = min(heat_transfer, HEATER_PERF_MULT * power_rating * seconds_per_tick)
+		air_contents.add_thermal_energy(heat_transfer)
+		use_power_oneoff(power_rating * seconds_per_tick)
 
 		heating = 1
 		network.update = 1

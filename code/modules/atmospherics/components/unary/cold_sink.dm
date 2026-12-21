@@ -4,8 +4,8 @@
 /obj/structure/machinery/atmospherics/unary/freezer
 	name = "gas cooling system"
 	desc = "Cools gas when connected to pipe network."
-	icon = 'icons/obj/machinery/sleeper.dmi'
-	icon_state = "freezer_0"
+	icon = 'icons/obj/machinery/atmospherics/freezer.dmi'
+	icon_state = "freezer"
 	density = 1
 	anchored = 1
 	use_power = POWER_USE_OFF
@@ -65,16 +65,14 @@
 	update_icon()
 
 /obj/structure/machinery/atmospherics/unary/freezer/update_icon()
-	ClearOverlays()
-	if(node)
-		if(use_power && cooling)
+	if(node && powered() && use_power)
+		if(cooling)
 			icon_state = "freezer_1"
-			AddOverlays(emissive_appearance(icon, "[icon_state]-e", src))
 		else
-			icon_state = "freezer"
+			icon_state = "freezer_0"
 	else
-		icon_state = "freezer_0"
-		AddOverlays(emissive_appearance(icon, "[icon_state]-e", src))
+		icon_state = "freezer"
+	return
 
 /obj/structure/machinery/atmospherics/unary/freezer/attack_ai(mob/user)
 	if(!ai_can_interact(user))
@@ -150,13 +148,13 @@
 		//Assume the heat is being pumped into the hull which is fixed at heatsink_temperature
 		//not /really/ proper thermodynamics but whatever
 		var/cop = FREEZER_PERF_MULT * air_contents.temperature/heatsink_temperature	//heatpump coefficient of performance from thermodynamics -> power used = heat_transfer/cop
-		heat_transfer = min(heat_transfer, cop * power_rating)	//limit heat transfer by available power
+		heat_transfer = min(heat_transfer, cop * power_rating * seconds_per_tick)	//limit heat transfer by available power
 
-		var/removed = -air_contents.add_thermal_energy(-heat_transfer*seconds_per_tick)		//remove the heat
+		var/removed = -air_contents.add_thermal_energy(-heat_transfer)		//remove the heat
 		if(debug)
-			visible_message("[src]: Removing [removed] W.", visible_message_flags = LOCAL_MESSAGE)
+			visible_message("[src]: Removed [removed] J.", visible_message_flags = LOCAL_MESSAGE)
 
-		use_power_oneoff(power_rating*seconds_per_tick)
+		use_power_oneoff(power_rating * seconds_per_tick)
 
 		network.update = 1
 	else
