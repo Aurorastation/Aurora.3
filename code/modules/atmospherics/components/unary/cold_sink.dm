@@ -65,14 +65,19 @@
 	update_icon()
 
 /obj/structure/machinery/atmospherics/unary/freezer/update_icon()
+	ClearOverlays()
 	if(node && powered() && use_power)
 		if(cooling)
 			icon_state = "freezer_1"
 		else
 			icon_state = "freezer_0"
+		AddOverlays(emissive_appearance(icon, "[icon_state]-emis", alpha = alpha))
 	else
 		icon_state = "freezer"
-	return
+
+	if(panel_open)
+		AddOverlays("freezer-panel")
+		AddOverlays(emissive_blocker(icon, "freezer-panel", alpha = alpha))
 
 /obj/structure/machinery/atmospherics/unary/freezer/attack_ai(mob/user)
 	if(!ai_can_interact(user))

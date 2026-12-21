@@ -63,14 +63,19 @@
 
 
 /obj/structure/machinery/atmospherics/unary/heater/update_icon()
+	ClearOverlays()
 	if(node && powered() && use_power)
 		if(heating)
 			icon_state = "heater_1"
 		else
 			icon_state = "heater_0"
+		AddOverlays(emissive_appearance(icon, "[icon_state]-emis", alpha = alpha))
 	else
 		icon_state = "heater"
-	return
+
+	if(panel_open)
+		AddOverlays("heater-panel")
+		AddOverlays(emissive_blocker(icon, "heater-panel", alpha = alpha))
 
 
 /obj/structure/machinery/atmospherics/unary/heater/process(seconds_per_tick)
