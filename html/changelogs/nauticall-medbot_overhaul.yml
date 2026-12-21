@@ -57,6 +57,7 @@ delete-after: True
 changes:
   - rscadd: "Overhauled the Medibot to become a proper medical assistant."
   - rscadd: "Medibots now bandage, salve, splint and sterilize patients and automatically apply triage cards. They won't override manually-placed triage cards."
+  - rscadd: "Medibots prioritize more urgent patients based on their condition."
   - rscadd: "Medibots now call out patients they're treating over the medical radio channel. This can be turned off in the settings panel."
   - rscadd: "Medibots can have their various settings tweaked by unlocking them with an ID with medical access."
   - rscadd: "Tweaks the existing medibots in away sites to be pre-filled. Those that come in cargo shipments or are built by hand start off empty."

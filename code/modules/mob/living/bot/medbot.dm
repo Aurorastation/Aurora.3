@@ -37,6 +37,20 @@
 #define MEDIBOT_TRIAGE_YELLOW_DAMAGE 40
 #define MEDIBOT_TRIAGE_YELLOW_TOX_OXY 30
 
+// How badly a patient needs us, higher first
+#define MEDIBOT_URGENCY_DEAD 0
+#define MEDIBOT_URGENCY_NONE 1
+#define MEDIBOT_URGENCY_MINOR 2
+#define MEDIBOT_URGENCY_SERIOUS 3
+#define MEDIBOT_URGENCY_BLEEDING 4
+#define MEDIBOT_URGENCY_CRITICAL 5
+/// How much more urgent someone else must be before we leave our current patient for them
+#define MEDIBOT_URGENCY_SWITCH_MARGIN 2
+/// How often we look for someone worse off while we already have a patient
+#define MEDIBOT_RESCAN_INTERVAL (5 SECONDS)
+/// How long we ignore a patient we could not get to
+#define MEDIBOT_UNREACHABLE_TIMEOUT (30 SECONDS)
+
 /// A single step of first aid which a medibot intends to perform on a patient
 /datum/medibot_treatment
 	/// One of the `MEDIBOT_TREATMENT_*` values
@@ -121,6 +135,14 @@
 	var/datum/weakref/last_reported_patient
 	/// The `world.time` at which we last reported a treatment
 	var/last_report_time
+	/// The `world.time` at which we may next look for someone worse off than our patient
+	var/next_rescan_time
+	/**
+	 * Patients we recently could not get to
+	 *
+	 * Key is a `/datum/weakref` to a `/mob/living/carbon/human`, value is the `world.time` at which to try them again
+	 */
+	var/list/unreachable_patients = list()
 
 	//Supplies
 	/// Number of wounds which can still be bandaged
@@ -176,50 +198,144 @@
 	if(speech && prob(1))
 		say(message)
 
-	if(patient)
-		if(Adjacent(patient))
-			if(!currently_healing)
-				INVOKE_ASYNC(src, PROC_REF(UnarmedAttack), patient)
-		else
-			if(path.len && (get_dist(patient, path[path.len]) > 2)) // We have a path, but it's off
-				path = list()
-			if(!path.len && (get_dist(src, patient) > 1))
-				path = get_path_to(src, patient, 30, 0, botcard.GetAccess())
-				if(!length(path))
-					path = list()
-			if(path.len)
-				icon_state = "medibots"
-				var/turf/next_step = path[1]
-				if(step_to(src, next_step) && get_turf(src) == next_step)
-					path.Cut(1, 2)
-					frustration = 0
-				else
-					++frustration
-			if(get_dist(src, patient) > 7 || frustration > 8)
-				patient = null
-				icon_state = "medibot[on]"
-	else
-		for(var/mob/living/carbon/human/candidate in view(7, src)) // Time to find a patient!
-			if(!get_treatment(candidate))
-				continue
+	if(patient && !currently_healing && world.time >= next_rescan_time)
+		switch_to_worse_patient()
 
-			patient = candidate
+	if(!patient)
+		var/mob/living/carbon/human/new_patient = find_patient()
+		if(new_patient)
+			set_patient(new_patient)
+		return
+
+	if(Adjacent(patient))
+		if(!currently_healing)
+			INVOKE_ASYNC(src, PROC_REF(UnarmedAttack), patient)
+		return
+
+	if(path.len && (get_dist(patient, path[path.len]) > 2)) // We have a path, but it's off
+		path = list()
+	if(!path.len && (get_dist(src, patient) > 1))
+		path = get_path_to(src, patient, 30, 0, botcard.GetAccess())
+		if(!length(path))
+			path = list()
+	if(path.len)
+		icon_state = "medibots"
+		var/turf/next_step = path[1]
+		if(step_to(src, next_step) && get_turf(src) == next_step)
+			path.Cut(1, 2)
 			frustration = 0
-			last_narration = null
-			if(candidate.stat == DEAD)
-				break
+		else
+			++frustration
+	else // No way there, such as when they are behind a window
+		++frustration
 
-			var/is_due_greeting = last_newpatient_speak + 30 SECONDS < world.time
-			var/datum/weakref/candidate_reference = WEAKREF(candidate)
-			if(is_due_greeting || candidate_reference != last_noticed_patient)
-				last_noticed_patient = candidate_reference
-				playsound(src, 'sound/machines/boop1.ogg', 50)
+	if(frustration > 8)
+		unreachable_patients[WEAKREF(patient)] = world.time + MEDIBOT_UNREACHABLE_TIMEOUT
+		drop_patient()
+	else if(get_dist(src, patient) > 7)
+		drop_patient()
 
-			if(is_due_greeting)
-				custom_emote(VISIBLE_MESSAGE, "points at [candidate.name].")
-				addtimer(CALLBACK(src, PROC_REF(greet_patient), candidate.name), MEDIBOT_GREETING_DELAY)
-				last_newpatient_speak = world.time
-			break
+/**
+ * Finds whoever in view needs us most, preferring the closest of those equally badly off
+ *
+ * Returns a `/mob/living/carbon/human`, or null if there is nobody we can help
+ */
+/mob/living/bot/medbot/proc/find_patient()
+	var/mob/living/carbon/human/best_candidate
+	var/best_urgency
+	var/best_distance
+
+	for(var/mob/living/carbon/human/candidate in view(7, src))
+		var/datum/weakref/candidate_reference = WEAKREF(candidate)
+		if(unreachable_patients[candidate_reference] > world.time && !Adjacent(candidate))
+			continue
+
+		// Ranking is cheaper than working out a treatment, so only do that for someone who would win.
+		var/urgency = get_urgency(candidate)
+		var/distance = get_dist(src, candidate)
+		if(best_candidate && (urgency < best_urgency || (urgency == best_urgency && distance >= best_distance)))
+			continue
+		if(!get_treatment(candidate))
+			continue
+
+		best_candidate = candidate
+		best_urgency = urgency
+		best_distance = distance
+
+	return best_candidate
+
+/**
+ * Ranks how badly a patient needs us
+ *
+ * * target - The patient being assessed
+ *
+ * Returns one of the `MEDIBOT_URGENCY_*` values
+ */
+/mob/living/bot/medbot/proc/get_urgency(mob/living/carbon/human/target)
+	// An emagged medibot does not care who it gets.
+	if(emagged)
+		return MEDIBOT_URGENCY_NONE
+
+	var/condition = assess_triage(target)
+	if(condition == TRIAGE_BLACK)
+		return MEDIBOT_URGENCY_DEAD
+	if(condition == TRIAGE_RED)
+		return MEDIBOT_URGENCY_CRITICAL
+
+	for(var/obj/item/organ/external/limb as anything in target.organs)
+		if(limb.status & ORGAN_BLEEDING)
+			return MEDIBOT_URGENCY_BLEEDING
+
+	switch(condition)
+		if(TRIAGE_YELLOW)
+			return MEDIBOT_URGENCY_SERIOUS
+		if(TRIAGE_GREEN)
+			return MEDIBOT_URGENCY_MINOR
+	return MEDIBOT_URGENCY_NONE
+
+/// Leaves our current patient if someone in view is much worse off
+/mob/living/bot/medbot/proc/switch_to_worse_patient()
+	next_rescan_time = world.time + MEDIBOT_RESCAN_INTERVAL
+
+	var/mob/living/carbon/human/candidate = find_patient()
+	if(!candidate || candidate == patient)
+		return
+	if(get_urgency(candidate) < get_urgency(patient) + MEDIBOT_URGENCY_SWITCH_MARGIN)
+		return
+
+	set_patient(candidate)
+
+/**
+ * Takes on a new patient, letting people know we have noticed them
+ *
+ * * new_patient - The patient to take on
+ */
+/mob/living/bot/medbot/proc/set_patient(mob/living/carbon/human/new_patient)
+	patient = new_patient
+	path = list()
+	frustration = 0
+	last_narration = null
+	next_rescan_time = world.time + MEDIBOT_RESCAN_INTERVAL
+	if(new_patient.stat == DEAD)
+		return
+
+	var/is_due_greeting = last_newpatient_speak + 30 SECONDS < world.time
+	var/datum/weakref/patient_reference = WEAKREF(new_patient)
+	if(is_due_greeting || patient_reference != last_noticed_patient)
+		last_noticed_patient = patient_reference
+		playsound(src, 'sound/machines/boop1.ogg', 50)
+
+	if(is_due_greeting)
+		custom_emote(VISIBLE_MESSAGE, "points at [new_patient.name].")
+		addtimer(CALLBACK(src, PROC_REF(greet_patient), new_patient.name), MEDIBOT_GREETING_DELAY)
+		last_newpatient_speak = world.time
+
+/// Gives up on our current patient
+/mob/living/bot/medbot/proc/drop_patient()
+	patient = null
+	path = list()
+	frustration = 0
+	icon_state = "medibot[on]"
 
 /**
  * Says a line, along with its recorded voice line if chatter is on
@@ -1224,3 +1340,12 @@
 #undef MEDIBOT_TRIAGE_RED_DAMAGE
 #undef MEDIBOT_TRIAGE_YELLOW_DAMAGE
 #undef MEDIBOT_TRIAGE_YELLOW_TOX_OXY
+#undef MEDIBOT_URGENCY_DEAD
+#undef MEDIBOT_URGENCY_NONE
+#undef MEDIBOT_URGENCY_MINOR
+#undef MEDIBOT_URGENCY_SERIOUS
+#undef MEDIBOT_URGENCY_BLEEDING
+#undef MEDIBOT_URGENCY_CRITICAL
+#undef MEDIBOT_URGENCY_SWITCH_MARGIN
+#undef MEDIBOT_RESCAN_INTERVAL
+#undef MEDIBOT_UNREACHABLE_TIMEOUT
