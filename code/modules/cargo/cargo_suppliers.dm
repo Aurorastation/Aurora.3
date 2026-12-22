@@ -51,36 +51,11 @@
 
 /singleton/cargo_supplier/generic_supplier
 
-/singleton/cargo_supplier/arizi
-	short_name = "arizi"
-	name = "Arizi Guild"
-	description = "An Unathi guild of craftsmen dedicated to making artisan products such as fine liquor."
-	tag_line = "Arizi: The best of Moghes."
-
 /singleton/cargo_supplier/bishop
 	short_name = "bishop"
 	name = "Bishop Cybernetics"
 	description = "A robotics company that specializes in manufacturing high-end IPC chassis, mechanical organs, and prosthetics. A subsidiary of Zeng-Hu."
 	tag_line = "Without compromise."
-
-/singleton/cargo_supplier/blam
-	short_name = "blam"
-	name = "BLAM! Products"
-	description = "A janitorial supplies company best known for their highly-effective and mostly-non-toxic 'space cleaner' formula, in wide usage throughout the Spur."
-	tag_line = "Just say BLAM! And it's gone!"
-
-/// Unused with the removal of Antimatter-based energy sources from the codebase.
-/singleton/cargo_supplier/eckharts
-	short_name = "eckharts"
-	name = "Eckhart's Energy Solutions Limited"
-	description = "A small Solarian energy company mostly concerned with the research and development of antimatter and antimatter power."
-	tag_line = "The future is in the atom."
-
-/singleton/cargo_supplier/einstein
-	short_name = "einstein"
-	name = "Einstein Engines"
-	description = "A Solarian megacorporation that specializes in faster-than-light warp travel and robotics."
-	tag_line = "Lead by our history, leading our future."
 
 /singleton/cargo_supplier/getmore
 	short_name = "getmore"
@@ -94,23 +69,11 @@
 	description = "An industrial giant, Hephaestus Industries specializes in all things from mining, to robotics, to manufacturing everything under the stars."
 	tag_line = "The anvil on which the world is shaped."
 
-/singleton/cargo_supplier/iac
-	short_name = "iac"
-	name = "Interstellar Aid Corps"
-	description = "A nonprofit humanitarian organization dedicated to providing aid to the needy, especially in the less-affluent areas of the galaxy."
-	tag_line = "Making the Spur a better place."
-
 /singleton/cargo_supplier/idris
 	short_name = "idris"
 	name = "Idris Incorporated"
 	description = "A financial and service giant that operates the largest banking and finances network in the galaxy."
 	tag_line = "Astronomical figures. Unlimited power."
-
-/singleton/cargo_supplier/molinaris
-	short_name = "molinaris"
-	name = "Molinari's Animal Shipping Company"
-	description = "A logistics courier specializing in delivering live animals across the galaxy. It's become well-known for being the only large carrier to deliver animals alive, well-fed, and not violently killed by blunt force trauma."
-	tag_line = "We care about the little guys."
 
 /singleton/cargo_supplier/nanotrasen
 	short_name = "nanotrasen"
@@ -123,18 +86,6 @@
 	name = "Orion Express"
 	description = "A massive logistics and shipping company that operates as the logistics division of the Stellar Corporate Conglomerate's constitutent companies."
 	tag_line = "Faster than light."
-
-/singleton/cargo_supplier/virgo
-	short_name = "virgo"
-	name = "Virgo Freight Carriers"
-	description = "A Xanan shipping company that operates across the Spur. It's carved a niche in making small-volume, high-priority deliveries from smaller manufacturers and suppliers."
-	tag_line = "Virgo: There when you need us, and not a moment too late."
-
-/singleton/cargo_supplier/vysoka
-	short_name = "vysoka"
-	name = "Vysoka Farming Supplies Association"
-	description = "A collective of farming vendors from Vysoka that provide high-quality agricultural products to farmers, gardeners and hydroponicists across the galaxy."
-	tag_line = "All organic. All Vysokan."
 
 /singleton/cargo_supplier/xion
 	short_name = "xion"
@@ -154,14 +105,14 @@
 	description = "A trans-stellar medical, research, and pharmaceutical conglomerate who has a hand in almost every form of medicine and science throughout the Orion Spur."
 	tag_line = "Building a brighter future."
 
-/singleton/cargo_supplier/zharkov
-	short_name = "zharkov"
-	name = "Zharkov Shipping Company"
-	description = "One of the largest logistics companies native to Adhomai, Zharkov specializes in interstellar exports bringing Adhomian goods to alien worlds."
-	tag_line = "All around Adhomai in a day or less."
+/singleton/cargo_supplier/zephyr
+	short_name = "zephyr"
+	name = "Zephyr Shipping Company"
+	description = "A subsidiary of Orion Express, Zephyr specializes in exports from the various nations of the Sparring Sea, from Adhomai to Persepolis to Moroz."
+	tag_line = "From the Sea to you!"
 
-/singleton/cargo_supplier/zora
-	short_name = "zora"
-	name = "Zo'ra Hive Logistics"
-	description = "The logistics branch of the Zo'ra hive, one of the main Vaurca hive societies."
-	tag_line = "The Unstoppable."
+/singleton/cargo_supplier/meng
+	short_name = "meng"
+	name = "Meng Logistics Incorporated"
+	description = "A subsidiary of Orion Express, the company is essentially a loophole to get around on Solarian Alliance export restrictions to the Conglomerate. It specialises in Solarian Alliance goods."
+	tag_line = "Right to your doorstep."
