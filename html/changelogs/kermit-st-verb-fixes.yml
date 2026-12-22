@@ -1,0 +1,4 @@
+author: kermit
+delete-after: True
+changes:
+  - bugfix: "Storytellers now have proper permissions for the Damage-Menu and Send-Radio-Transmission verbs."
