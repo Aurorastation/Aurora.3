@@ -557,6 +557,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	GLOB.directory -= ckey
 	GLOB.clients -= src
 	if(holder)
+		QDEL_NULL(holder.path_debug)
 		holder.owner = null
 		GLOB.staff -= src
 

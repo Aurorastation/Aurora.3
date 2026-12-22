@@ -208,6 +208,7 @@ GLOBAL_LIST_INIT(admin_verbs_debug, list(
 	/client/proc/cmd_debug_del_all,
 	/client/proc/air_report,
 	/client/proc/toggle_nonhorizon_temperature_graphics,
+	/client/proc/test_pathfinding,
 	/client/proc/reload_admins,
 	/client/proc/print_random_map,
 	/client/proc/create_random_map,
@@ -588,6 +589,8 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 		if(holder.rights & R_CCIAA)			add_verb(src, GLOB.admin_verbs_cciaa)
 
 /client/proc/remove_admin_verbs()
+	if(holder)
+		QDEL_NULL(holder.path_debug)
 	remove_verb(src, GLOB.admin_verbs_default)
 	remove_verb(src, /client/proc/open_mob_ai_panel)
 	remove_verb(src, /client/proc/togglebuildmodeself)
