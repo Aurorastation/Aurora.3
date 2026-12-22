@@ -134,6 +134,8 @@
 	var/list/datum/martial_art/known_martial_arts = null
 
 	var/triage_tag = TRIAGE_NONE
+	/// Whether the triage tag was set by a medibot, which may then change it, rather than by a person
+	var/triage_tag_is_automatic = FALSE
 
 	var/lobotomized = FALSE //additional check for isAdvancedToolUser that can be set manually by things
 

@@ -1048,7 +1048,7 @@
 /turf/simulated/floor/airless,
 /area/cursed/bridge)
 "ghD" = (
-/mob/living/bot/medbot,
+/mob/living/bot/medbot/prefilled,
 /turf/simulated/floor/tiled/white,
 /area/cursed/medical)
 "gkr" = (
