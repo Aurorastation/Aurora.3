@@ -118,6 +118,8 @@ Class Procs:
 	/// How much power should this be drawing in the active power state?
 	var/active_power_usage = 0
 	var/power_init_complete = FALSE
+	/// Portable supply connected to this machine alone.
+	var/obj/item/jumper_cables/jumper_cables
 	/// What power channel does this fall under in APCs? Possible channels include: AREA_USAGE_EQUIP, AREA_USAGE_ENVIRON or AREA_USAGE_LIGHT
 	var/power_channel = AREA_USAGE_EQUIP
 	/**
@@ -182,6 +184,8 @@ Class Procs:
 
 /obj/structure/machinery/feedback_hints(mob/user, distance, is_adjacent)
 	. = list()
+	if(jumper_cables)
+		. += SPAN_NOTICE("Jumper cables are supplying power to \the [src].")
 	if(signaler && is_adjacent)
 		. += SPAN_WARNING("\The [src] has a hidden signaler attached to it. You might or might not notice this.")
 	// Still needs some work- must be able to be distinguish between thinobjectsgs that are anchored that can be casually

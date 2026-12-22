@@ -251,6 +251,13 @@
 	QDEL_NULL(wifi_receiver)
 	return ..()
 
+// The airlock's pixel offsets center oversized artwork. Attach at the center of its physical footprint.
+/obj/structure/machinery/door/airlock/get_cable_anchor_x()
+	return bound_x + (bound_width - world.icon_size) / 2
+
+/obj/structure/machinery/door/airlock/get_cable_anchor_y()
+	return bound_y + (bound_height - world.icon_size) / 2
+
 /obj/structure/machinery/door/airlock/Click(location, control, params)
 	if(ishuman(usr))
 		var/mob/living/carbon/human/H = usr

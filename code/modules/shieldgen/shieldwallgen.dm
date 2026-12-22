@@ -21,7 +21,7 @@
 	//There have to be at least two posts, so these are effectively doubled
 
 	///How much power is drawn from powernet. Increase this to allow the generator to sustain longer shields, at the cost of more power draw.
-	var/power_draw = 200 KILO WATTS
+	active_power_usage = 200 KILO WATTS
 	var/max_stored_power = 1000 KILO WATTS
 	/// Draws directly from power net. Does not use APC power.
 	use_power = POWER_USE_OFF
@@ -58,7 +58,7 @@
 		balloon_alert(user, "locked!")
 		return TRUE
 	if(!is_powered)
-		to_chat(user, SPAN_WARNING("The shield generator needs to be powered by wire underneath."))
+		to_chat(user, SPAN_WARNING("The shield generator needs a cable knot or jumper cables."))
 		return TRUE
 
 	if(power_state >= POWER_STARTING)
@@ -81,18 +81,13 @@
 		return FALSE
 
 	var/obj/structure/cable/C = T.get_cable_node()
-	var/datum/powernet/PN
-	if(C)
-		PN = C.powernet // find the powernet of the connected cable
-
-	if(!PN)
+	var/datum/powernet/PN = C?.powernet
+	if(!PN && !jumper_cables)
 		is_powered = FALSE
 		return FALSE
 
-	var/shieldload = between(500, max_stored_power - storedpower, (power_draw*seconds_per_tick))	//what we try to draw
-	shieldload = POWERNET_POWER_DRAW(PN, shieldload) //what we actually get
-	DRAW_FROM_POWERNET(PN, shieldload)
-	storedpower += shieldload
+	var/shieldload = between(500, max_stored_power - storedpower, (active_power_usage * seconds_per_tick))	//what we try to draw
+	storedpower += draw_wired_power(shieldload, PN)
 
 	//If we're still in the red, then there must not be enough available power to cover our load.
 	if(storedpower <= 0)

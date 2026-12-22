@@ -1,6 +1,6 @@
 /obj/structure/machinery/power/radial_floodlight
 	name = "radial floodlight"
-	desc = "A floodlight that illuminates a wide area around it. It has to be wrenched down on top of a knot to work."
+	desc = "A floodlight that illuminates a wide area around it. Wrench it down over a cable knot or secure it and attach jumper cables."
 	icon = 'icons/obj/machinery/floodlight.dmi'
 	icon_state = "radial_floodlight"
 	anchored = FALSE
@@ -31,9 +31,7 @@
 	update_icon()
 
 /obj/structure/machinery/power/radial_floodlight/process()
-	var/actual_load = POWER_DRAW(src, active_power_usage)
-	DRAW_POWER(src, active_power_usage)
-	if(!on || !anchored || (stat & BROKEN) || !powernet || actual_load < active_power_usage)
+	if(!on || !anchored || (stat & BROKEN) || draw_wired_power(active_power_usage, powernet, full_load = TRUE) < active_power_usage)
 		STOP_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
 		update_use_power(POWER_USE_OFF)
 		toggle_active(FALSE)
@@ -58,11 +56,11 @@
 	if(!anchored)
 		to_chat(user, SPAN_WARNING("\The [src] isn't anchored."))
 		return
-	if(!powernet)
+	if(!HAS_POWER_CONNECTION(src))
 		to_chat(user, SPAN_WARNING("\The [src] isn't connected to a power network."))
 		return
 	if(POWER_AVAIL(src) < active_power_usage)
-		to_chat(user, SPAN_WARNING("\The [src]'s power network doesn't have enough power."))
+		to_chat(user, SPAN_WARNING("\The [src] doesn't have enough power."))
 		return
 	toggle_active()
 	update_icon()

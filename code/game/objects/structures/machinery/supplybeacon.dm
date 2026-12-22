@@ -45,8 +45,8 @@
 
 /obj/structure/machinery/power/supply_beacon/attackby(obj/item/attacking_item, mob/user)
 	if(!use_power && attacking_item.tool_behaviour == TOOL_WRENCH)
-		if(!anchored && !connect_to_network())
-			to_chat(user, SPAN_WARNING("This device must be placed over an exposed cable."))
+		if(!anchored && !connect_to_network() && !HAS_POWER_CONNECTION(src))
+			to_chat(user, SPAN_WARNING("This device needs an exposed cable or jumper cables."))
 			return TRUE
 		anchored = !anchored
 		user.visible_message(SPAN_NOTICE("\The [user] [anchored ? "secures" : "unsecures"] \the [src]."))
@@ -104,9 +104,7 @@
 		return PROCESS_KILL
 	if(!use_power)
 		return
-	var/can_draw = (POWER_DRAW(src, 500) >= 500)
-	DRAW_POWER(src, can_draw)
-	if(!can_draw)
+	if(draw_wired_power(500, powernet) < 500)
 		deactivate()
 		return
 	if(!target_drop_time)

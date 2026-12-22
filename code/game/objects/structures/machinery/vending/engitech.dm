@@ -74,6 +74,8 @@
 		/obj/item/airalarm_electronics = 10,
 		/obj/item/firealarm_electronics = 10,
 		/obj/item/cell/high = 10,
+		/obj/item/storage/backpack/cell = 2,
+		/obj/item/jumper_cables = 4,
 		/obj/item/grenade/chem_grenade/antifuel = 5,
 		/obj/item/geiger = 5,
 		/obj/item/reagent_containers/spray/cleaner/glass_glue = 8
@@ -102,6 +104,8 @@
 		/obj/item/airalarm_electronics = 7,
 		/obj/item/firealarm_electronics = 8,
 		/obj/item/cell/high = 4,
+		/obj/item/storage/backpack/cell = 1,
+		/obj/item/jumper_cables = 2,
 		/obj/item/grenade/chem_grenade/antifuel = 3,
 		/obj/item/geiger = 1
 	)
@@ -178,6 +182,8 @@
 		/obj/item/cell = 5,
 		/obj/item/analyzer = 5,
 		/obj/item/cell/high = 2,
+		/obj/item/storage/backpack/cell = 1,
+		/obj/item/jumper_cables = 2,
 		/obj/item/weldingtool = 8,
 		/obj/item/clothing/head/welding = 8,
 		/obj/item/light/tube = 10,

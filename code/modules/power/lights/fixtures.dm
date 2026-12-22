@@ -459,6 +459,8 @@
 // returns whether this light has power
 // true if area has power
 /obj/structure/machinery/light/proc/has_power()
+	if(jumper_cables)
+		return TRUE
 	var/area/A = get_area(src)
 	return A && (!A.requires_power || A.power_light)
 

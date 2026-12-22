@@ -1234,6 +1234,7 @@
 #include "code\game\objects\items\stacks\tiles\light.dm"
 #include "code\game\objects\items\stacks\tiles\tile_types.dm"
 #include "code\game\objects\items\tools\crowbar.dm"
+#include "code\game\objects\items\tools\jumper_cables.dm"
 #include "code\game\objects\items\tools\mop.dm"
 #include "code\game\objects\items\tools\tools.dm"
 #include "code\game\objects\items\weapons\AI_modules.dm"

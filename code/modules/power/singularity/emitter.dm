@@ -92,7 +92,7 @@
 
 /obj/structure/machinery/power/emitter/update_icon()
 	ClearOverlays()
-	if(active && powernet && POWER_AVAIL(src))
+	if(active && POWER_AVAIL(src))
 		AddOverlays(emissive_appearance(icon, "[icon_state]_lights"))
 		AddOverlays("[icon_state]_lights")
 	if(anchored)
@@ -123,7 +123,7 @@
 
 /obj/structure/machinery/power/emitter/proc/activate(mob/user)
 	if(state == EMITTER_WELDED)
-		if(!powernet)
+		if(!HAS_POWER_CONNECTION(src))
 			if(user)
 				to_chat(user, SPAN_WARNING("\The [src] isn't connected to a powered wire."))
 			return TRUE
@@ -165,13 +165,12 @@
 /obj/structure/machinery/power/emitter/process(seconds_per_tick)
 	if(stat & (BROKEN))
 		return
-	if(state != EMITTER_WELDED || (!powernet && active_power_usage))
+	if(state != EMITTER_WELDED || (!HAS_POWER_CONNECTION(src) && active_power_usage))
 		active = FALSE
 		update_icon()
 		return
 	if(((last_shot + fire_delay) <= world.time) && active)
-		var/actual_load = POWER_DRAW(src, active_power_usage)
-		DRAW_POWER(src, actual_load)
+		var/actual_load = draw_wired_power(active_power_usage, powernet)
 		if(actual_load >= active_power_usage) //does the laser have enough power to shoot?
 			if(!powered)
 				powered = TRUE

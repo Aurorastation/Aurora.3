@@ -64,8 +64,8 @@
 			disconnect_from_network()
 			return TRUE
 		else
-			if(!connect_to_network())
-				to_chat(user, SPAN_NOTICE("\The [src] must be placed over an exposed cable."))
+			if(!connect_to_network() && !HAS_POWER_CONNECTION(src))
+				to_chat(user, SPAN_NOTICE("\The [src] needs an exposed cable or jumper cables."))
 				return TRUE
 			anchored = 1
 			to_chat(user, SPAN_NOTICE("You screw \the [src] to the floor and attach the cable."))
@@ -81,7 +81,5 @@
 /obj/structure/machinery/power/tesla_beacon/process()
 	if(!active)
 		return PROCESS_KILL
-	var/can_draw = POWER_DRAW(src, 1500) >= 1500
-	DRAW_POWER(src, can_draw)
-	if(!can_draw)
+	if(draw_wired_power(1500, powernet) < 1500)
 		deactivate()

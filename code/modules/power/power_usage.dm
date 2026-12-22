@@ -20,6 +20,9 @@ This is /obj/machinery level code to properly manage power usage from the area.
 	//if(!use_power)
 	//	return 1
 
+	if(jumper_cables)
+		return TRUE
+
 	if(!check_area)
 		check_area = src.loc.loc		// make sure it's in an area
 	if(!check_area || !isarea(check_area))
@@ -46,8 +49,9 @@ This is /obj/machinery level code to properly manage power usage from the area.
 	if(.)
 		queue_icon_update()
 
-/obj/structure/machinery/proc/get_power_usage()
-	if(internal)
+/// The load reported to the area, or the actual continuous demand when requested by a portable supply.
+/obj/structure/machinery/proc/get_power_usage(include_external = FALSE)
+	if(internal || (jumper_cables && !include_external))
 		return 0
 
 	switch(use_power)
@@ -56,10 +60,31 @@ This is /obj/machinery level code to properly manage power usage from the area.
 		if(POWER_USE_ACTIVE)
 			return active_power_usage
 		else
-			return 0
+			// update_current_power_usage() can store the wattage itself in use_power.
+			return include_external ? use_power : 0
+
+/// Area-powered equipment includes switched-off machines and devices with only one-off loads.
+/obj/structure/machinery/proc/accepts_jumper_cables()
+	return use_power || initial(use_power) || idle_power_usage || active_power_usage || initial(active_power_usage)
+
+/// Transfer the continuous load between the APC and the cables, then refresh the machine's normal power state.
+/obj/structure/machinery/proc/set_jumper_cables(obj/item/jumper_cables/cables)
+	var/old_power = get_power_usage()
+	jumper_cables = cables
+	REPORT_POWER_CONSUMPTION_CHANGE(old_power, get_power_usage())
+	if(!QDELING(src))
+		power_change()
+
+/// Draw up to the requested wattage from this device's local supply or its wire. Never feed the network.
+/// Some hardwired devices register their full load even when the grid cannot meet it.
+/obj/structure/machinery/proc/draw_wired_power(amount, datum/powernet/network, full_load = FALSE)
+	if(jumper_cables)
+		return jumper_cables.supply_power(amount)
+	. = POWERNET_POWER_DRAW(network, amount)
+	DRAW_FROM_POWERNET(network, (full_load ? amount : .))
 
 /**
- * This will have this machine have its area eat this much power next tick, and not afterwards
+ * Bill the portable supply immediately, or the area on its next tick.
  *
  * Do not use for continued power draw.
  *
@@ -67,6 +92,9 @@ This is /obj/machinery level code to properly manage power usage from the area.
  * * chan - The channel to consume it from, see `code\__DEFINES\machinery.dm`
  */
 /obj/structure/machinery/proc/use_power_oneoff(var/amount, var/chan = POWER_CHAN)
+	if(jumper_cables)
+		jumper_cables.supply_power(amount)
+		return
 	var/area/A = get_area(src)		// make sure it's in an area
 	if(!A)
 		return
@@ -217,7 +245,7 @@ This is /obj/machinery level code to properly manage power usage from the area.
 			active_power_usage = new_power_consumption
 		else
 			return
-	if(power_init_complete && (use_power_mode == use_power))
+	if(power_init_complete && !jumper_cables && (use_power_mode == use_power))
 		REPORT_POWER_CONSUMPTION_CHANGE(old_power, new_power_consumption)
 
 #undef REPORT_POWER_CONSUMPTION_CHANGE

@@ -281,8 +281,7 @@
 
 /obj/structure/machinery/ntnet_relay/field/process()
 	var/old_stat = stat
-	var/area/relay_area = get_area(src)
-	if(relay_area?.powered(power_channel))
+	if(powered(power_channel))
 		stat &= ~NOPOWER
 	else
 		var/power_demand = enabled && !dos_failure && !(stat & (BROKEN|EMPED)) ? active_power_usage : idle_power_usage
