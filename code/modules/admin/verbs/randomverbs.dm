@@ -1178,7 +1178,8 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	set category = "Special Verbs.Narration/Messaging"
 	set name = "Toggle Random Radio Transmissions & Lore Radios"
 
-	if(!check_rights(R_MOD, TRUE) || isstoryteller(usr))
+	if(!check_rights(R_MOD) && !isstoryteller(usr))
+		to_chat("Only admins and storytellers can use this verb.")
 		return
 
 	if(!SSatlas.current_sector)
@@ -1199,7 +1200,8 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	set name = "Send Radio Transmission"
 	set desc = "Sends a single radio transmission with a given frequency, speaker, and language."
 
-	if(!check_rights(R_MOD, TRUE) || isstoryteller(usr))
+	if(!check_rights(R_MOD) && !isstoryteller(usr))
+		to_chat("Only admins and storytellers can use this verb.")
 		return
 
 	var/message = tgui_input_text(usr, "Input a message", "Set Message", null)
