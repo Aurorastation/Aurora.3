@@ -313,6 +313,31 @@
 /obj/item/shovel/is_shovel()
 	return TRUE
 
+/obj/item/shovel/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Use in your hand while standing on snow to gather loose snow. Use the shovel on empty sandbags to fill them from loose ground."
+
+/obj/item/shovel/attack_self(mob/user)
+	if(..())
+		return TRUE
+	var/turf/T = get_turf(user)
+	if(!T || !T.is_fortification_snow())
+		balloon_alert(user, "needs snow-covered ground")
+		return TRUE
+	if(T.fortification_snow_remaining <= 0)
+		balloon_alert(user, "no loose snow left")
+		return TRUE
+	balloon_alert_to_viewers("gathering snow...")
+	if(!use_tool(T, user, 3 SECONDS, volume = 40) || get_turf(user) != T || !T.is_fortification_snow())
+		return TRUE
+	var/gathered = T.fortification_snow_remaining
+	if(gathered <= 0)
+		return TRUE
+	T.fortification_snow_remaining = 0
+	var/obj/item/stack/snow/snow = new(T, gathered)
+	snow.add_to_stacks(user)
+	return TRUE
+
 /obj/item/shovel/spade
 	name = "spade"
 	desc = "A small tool for digging and moving dirt."
