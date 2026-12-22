@@ -15,6 +15,8 @@ SUBSYSTEM_DEF(odyssey)
 	var/list/mob/living/carbon/human/actors
 	/// A list of currently spawned storytellers for easy access.
 	var/list/mob/abstract/ghost/storyteller/storytellers
+	/// If the roundstart storyteller for Secret rounds has been spawned already.
+	var/roundstart_storyteller_spawned = FALSE
 	/// In case the gamemode is not odyssey, this is how we will spawn a storyteller.
 	var/obj/effect/landmark/normal_round_storyteller/non_odyssey_storyteller_landmark
 	/// Whether or not we've sent the odyssey's roundstart report yet.
