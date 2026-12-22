@@ -350,6 +350,14 @@
 /obj/effect/floor_decal/corner_wide/seafoam/diagonal,
 /turf/simulated/floor/tiled/white,
 /area/horizon/medical/ward/isolation)
+"abS" = (
+/obj/random/gift{
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/structure/flora/grass/green,
+/turf/simulated/floor/snow,
+/area/horizon/service/mess_hall)
 "abV" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
@@ -10991,7 +10999,6 @@
 	pixel_y = 32
 	},
 /obj/structure/machinery/appliance/cooker/microwave{
-	pixel_y = 8;
 	pixel_x = -1
 	},
 /obj/structure/table/steel,
@@ -19666,16 +19673,7 @@
 /turf/simulated/wall/r_wall,
 /area/horizon/command/bridge/bridge_crew)
 "czH" = (
-/obj/item/reagent_containers/food/condiment/shaker/salt{
-	pixel_x = -7;
-	pixel_y = -8
-	},
-/obj/item/reagent_containers/food/condiment/shaker/peppermill{
-	pixel_x = -1;
-	pixel_y = -8
-	},
-/obj/structure/table/wood/gamblingtable,
-/turf/simulated/floor/lino/diamond,
+/turf/simulated/floor/snow,
 /area/horizon/service/mess_hall)
 "czI" = (
 /obj/structure/machinery/light{
@@ -37189,6 +37187,10 @@
 	pixel_y = -1;
 	pixel_x = 9
 	},
+/obj/item/toy/xmastree{
+	pixel_x = -6;
+	pixel_y = 3
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar)
 "eHF" = (
@@ -37643,6 +37645,17 @@
 /obj/effect/map_effect/marker/access/req_all/merchant,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/merchant)
+"eLS" = (
+/obj/random/gift{
+	pixel_x = 6;
+	pixel_y = 21
+	},
+/obj/random/gift{
+	pixel_x = 4
+	},
+/obj/structure/flora/grass/both,
+/turf/simulated/floor/snow,
+/area/horizon/service/mess_hall)
 "eMi" = (
 /obj/effect/floor_decal/carpet{
 	dir = 4
@@ -40488,6 +40501,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
+/obj/structure/sign/christmas/wreath,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/stairwell/starboard/deck_2)
 "ffT" = (
@@ -80410,6 +80424,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
+/obj/structure/sign/christmas/wreath,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/hallway/primary/deck_2/fore)
 "kmF" = (
@@ -82339,14 +82354,14 @@
 	pixel_x = 6;
 	pixel_y = 21
 	},
-/obj/item/lore_radio{
-	pixel_x = -2;
-	pixel_y = 4
-	},
 /obj/structure/machinery/light/small,
 /obj/structure/sign/flag/scc/large/west{
 	dir = 8;
 	pixel_x = -32
+	},
+/obj/item/toy/xmastree{
+	pixel_x = -3;
+	pixel_y = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/mess_hall)
@@ -86528,8 +86543,12 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/gunnery/hallway)
 "las" = (
-/obj/structure/table/wood/gamblingtable,
-/turf/simulated/floor/lino/diamond,
+/obj/random/gift{
+	pixel_x = 10;
+	pixel_y = -3
+	},
+/obj/structure/flora/grass/both,
+/turf/simulated/floor/snow,
 /area/horizon/service/mess_hall)
 "lat" = (
 /obj/structure/table/rack/retail_shelf{
@@ -117920,20 +117939,27 @@
 	pixel_y = 6
 	},
 /obj/item/reagent_containers/food/condiment/shaker/salt{
-	pixel_y = 15;
-	pixel_x = -6
+	pixel_y = 16;
+	pixel_x = -9
 	},
 /obj/item/reagent_containers/food/condiment/shaker/peppermill{
-	pixel_x = -1;
-	pixel_y = 15
-	},
-/obj/item/flame/candle{
-	pixel_x = 11;
-	pixel_y = 2
+	pixel_x = -4;
+	pixel_y = 16
 	},
 /obj/structure/table/steel,
 /obj/structure/railing/mapped{
 	dir = 4
+	},
+/obj/item/toy/xmas_cracker{
+	pixel_x = -8;
+	pixel_y = 3
+	},
+/obj/item/toy/xmastree{
+	pixel_x = 7;
+	pixel_y = 2
+	},
+/obj/item/toy/xmas_cracker{
+	pixel_x = -5
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/mess_hall)
@@ -125908,6 +125934,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/yellow{
 	dir = 8
 	},
+/obj/structure/sign/christmas/wreath,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/stairwell/starboard/deck_2)
 "qem" = (
@@ -134170,10 +134197,17 @@
 /turf/simulated/floor/wood,
 /area/horizon/rnd/xenoarch/presentation)
 "req" = (
-/obj/structure/bed/stool/chair/wood{
-	dir = 4
+/obj/structure/sign/christmas/snowflakes,
+/obj/random/gift{
+	pixel_x = -5;
+	pixel_y = -2
 	},
-/turf/simulated/floor/lino/diamond,
+/obj/random/gift{
+	pixel_x = 16;
+	pixel_y = 10
+	},
+/obj/structure/flora/grass/both,
+/turf/simulated/floor/snow,
 /area/horizon/service/mess_hall)
 "rer" = (
 /obj/structure/grille/broken,
@@ -136313,6 +136347,7 @@
 	name = "Service Wing";
 	door_color = "#6f8751"
 	},
+/obj/structure/sign/christmas/wreath,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/hallway/primary/deck_2/fore)
 "rsB" = (
@@ -136875,14 +136910,38 @@
 /turf/simulated/floor/tiled,
 /area/horizon/security/brig)
 "rwn" = (
-/obj/structure/machinery/power/outlet{
-	pixel_y = 3
-	},
-/obj/structure/closet/firecloset/full,
 /obj/effect/floor_decal/industrial/hatch/firefighting_closet,
 /obj/structure/railing/mapped{
 	dir = 4
 	},
+/obj/item/clothing/head/festive/santa,
+/obj/item/clothing/head/festive/santa,
+/obj/item/clothing/head/festive/santa,
+/obj/item/clothing/head/festive/santa,
+/obj/item/clothing/head/festive/santa,
+/obj/item/clothing/head/festive/santa,
+/obj/item/clothing/head/festive/santa,
+/obj/item/clothing/head/festive/santa,
+/obj/item/clothing/head/festive/santa,
+/obj/item/clothing/head/festive/santa{
+	pixel_y = 5
+	},
+/obj/item/clothing/head/festive/santa{
+	pixel_y = 5
+	},
+/obj/item/clothing/head/festive/santa{
+	pixel_y = 5
+	},
+/obj/item/clothing/head/festive/santa{
+	pixel_y = 5
+	},
+/obj/item/clothing/head/festive/santa{
+	pixel_y = 5
+	},
+/obj/item/clothing/head/festive/santa{
+	pixel_y = 5
+	},
+/obj/structure/table/rack,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/mess_hall)
 "rwq" = (
@@ -138068,10 +138127,6 @@
 /obj/effect/floor_decal/industrial/hatch_door/service{
 	dir = 8
 	},
-/obj/structure/sign/urban/staff{
-	pixel_y = 19;
-	pixel_x = -1
-	},
 /obj/effect/map_effect/marker/access/req_one/bar,
 /obj/effect/map_effect/marker/access/req_one/paramedic,
 /obj/structure/machinery/door/airlock/glass_service{
@@ -138079,6 +138134,7 @@
 	},
 /obj/effect/map_effect/marker/access/req_one/janitor,
 /obj/effect/map_effect/door_helper/unres,
+/obj/structure/sign/christmas/wreath,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar)
 "rDZ" = (
@@ -142752,6 +142808,14 @@
 	},
 /turf/simulated/floor/wood,
 /area/horizon/service/chapel/office)
+"shE" = (
+/obj/random/gift{
+	pixel_x = -5;
+	pixel_y = -3
+	},
+/obj/structure/flora/grass/brown,
+/turf/simulated/floor/snow,
+/area/horizon/service/mess_hall)
 "shJ" = (
 /obj/item/clothing/mask/balaclava{
 	pixel_x = 6;
@@ -147495,10 +147559,6 @@
 	dir = 8
 	},
 /obj/structure/machinery/door/firedoor,
-/obj/structure/sign/urban/staff{
-	pixel_y = 19;
-	pixel_x = -1
-	},
 /obj/effect/map_effect/marker/access/req_one/galley,
 /obj/structure/machinery/door/airlock/glass_service{
 	name = "Galley Preparations"
@@ -147506,6 +147566,7 @@
 /obj/effect/map_effect/marker/access/req_one/janitor,
 /obj/effect/map_effect/door_helper/unres,
 /obj/effect/map_effect/marker/access/req_one/paramedic,
+/obj/structure/sign/christmas/wreath,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/kitchen)
 "sNe" = (
@@ -148640,6 +148701,7 @@
 	dir = 4
 	},
 /obj/structure/sign/floor_plaque/horizon/service,
+/obj/effect/floor_decal/spline/fancy/wood/full,
 /turf/simulated/floor/lino/diamond,
 /area/horizon/service/mess_hall)
 "sUQ" = (
@@ -150626,15 +150688,12 @@
 /obj/effect/floor_decal/industrial/hatch_door/service{
 	dir = 8
 	},
-/obj/structure/sign/urban/staff{
-	pixel_y = 19;
-	pixel_x = -1
-	},
 /obj/effect/map_effect/door_helper/unres{
 	dir = 1
 	},
 /obj/effect/map_effect/marker/access/req_one/hydroponics,
 /obj/effect/map_effect/marker/access/req_one/paramedic,
+/obj/structure/sign/christmas/wreath,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/hydroponics)
 "thl" = (
@@ -155549,6 +155608,14 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/security/hallway)
+"tOH" = (
+/obj/random/gift{
+	pixel_x = -3;
+	pixel_y = -1
+	},
+/obj/structure/flora/grass/both,
+/turf/simulated/floor/snow,
+/area/horizon/service/mess_hall)
 "tON" = (
 /obj/item/reagent_containers/food/snacks/skrellsnacks{
 	pixel_x = -10;
@@ -162957,6 +163024,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/service{
 	dir = 8
 	},
+/obj/structure/sign/christmas/wreath,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/hallway/primary/deck_2/fore)
 "uJu" = (
@@ -178349,23 +178417,10 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_3/aft/starboard/far)
 "wFJ" = (
-/obj/structure/machinery/power/outlet{
-	pixel_y = 3
+/obj/structure/flora/tree/pine/xmas{
+	pixel_y = -5
 	},
-/obj/item/flame/candle{
-	pixel_x = 7;
-	pixel_y = 11
-	},
-/obj/item/flame/candle{
-	pixel_x = 3;
-	pixel_y = 11
-	},
-/obj/structure/table/wood/gamblingtable,
-/obj/item/flora/pottedplant_small/unusual{
-	pixel_x = 6;
-	pixel_y = -13
-	},
-/turf/simulated/floor/lino/diamond,
+/turf/simulated/floor/snow,
 /area/horizon/service/mess_hall)
 "wFX" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -182906,10 +182961,12 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/hangar/operations)
 "xhP" = (
-/obj/structure/bed/stool/chair/wood{
-	dir = 8
+/obj/random/gift{
+	pixel_x = 6;
+	pixel_y = 14
 	},
-/turf/simulated/floor/lino/diamond,
+/obj/structure/flora/grass/brown,
+/turf/simulated/floor/snow,
 /area/horizon/service/mess_hall)
 "xhS" = (
 /obj/structure/machinery/atmospherics/pipe/simple/visible/black{
@@ -189613,6 +189670,7 @@
 /obj/effect/floor_decal/industrial/hatch_door/service{
 	dir = 8
 	},
+/obj/structure/sign/christmas/wreath,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/hallway/primary/deck_2/fore)
 "ydc" = (
@@ -287599,8 +287657,8 @@ bzv
 uhZ
 hSF
 xVx
-req
-req
+tOH
+shE
 req
 aZb
 hjI
@@ -288113,9 +288171,9 @@ gCp
 uhZ
 oWT
 bGU
+abS
 xhP
-xhP
-xhP
+eLS
 vWC
 aWi
 dMx
