@@ -16,3 +16,4 @@ changes:
   - rscadd: "Ported predator/prey behavior from Nebula, made cats use it."
   - rscadd: "Harrons and diyaabs now use the new predator behavior, and are now territorial animals rather than innately hostile; they will warn off intruders into their territory before attacking them."
   - admin: "Ported AI control mode from Polaris; select it in build mode, and check the help for more information."
+  - admin: "Ported pathfinding debug from /tg/station, to make debugging mobs easier."
