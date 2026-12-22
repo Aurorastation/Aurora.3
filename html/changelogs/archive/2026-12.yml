@@ -863,3 +863,21 @@
   - rscadd: Adds random/scripted radio transmissions, primarily for use on the Hailing
       frequency and with lore representation in mind, using a similar system as analogue
       lore radios.
+2026-12-22:
+  Fenodyree:
+  - bugfix: Spreads out the capacitors across tech tiers, instead of all of them being
+      tier 4.
+  - bugfix: Fixes the list sorter circuit sorting numerical lists alphabetically.
+  GeneralCamo:
+  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
+      fortification types.
+  - bugfix: Fixed several interactions between barricades and the object health system.
+  - rscadd: Added sandbags, a primitive alternative to liquid bags.
+  - rscadd: Added portable folding barricades that can be easily deployed and packed
+      up in the field.
+  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
+  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
+      be ordered from Operations.
+  - refactor: Separated barricade sprites into individual icon files.
+  - rscadd: You can now make and throw snowballs, and compact them into compacted
+      snowballs.
