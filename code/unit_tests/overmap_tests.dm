@@ -51,6 +51,7 @@
 // handoff without firing a real projectile across one of the live ship maps.
 /obj/effect/overmap/visitable/unit_test_combat_target/Initialize()
 	SHOULD_CALL_PARENT(FALSE)
+	map_z = list(z) //A single z-level is sufficient for the combat test, no Z level results in a failure to locate the target turf.
 	// Avoid registering this lightweight collision target as a real sector.
 	return INITIALIZE_HINT_NORMAL
 

@@ -186,7 +186,7 @@ GLOBAL_DATUM(map_overmap, /area/overmap)
 		SSatlas.current_map.map_levels |= map_z
 
 //Helper for init.
-/obj/effect/overmap/visitable/proc/check_ownership(obj/object)
+/obj/effect/overmap/visitable/proc/check_ownership(atom/object)
 	if((object.z in map_z) && !(get_area(object) in SSshuttle.shuttle_areas))
 		return 1
 
