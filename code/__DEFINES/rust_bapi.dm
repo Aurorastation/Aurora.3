@@ -41,3 +41,7 @@
 // Should only call functions ending with `_ffi`.
 
 #define bapi_read_dmm_file(arg) BAPI_CALL(read_dmm_file_ffi, arg)
+
+/// Renders the galactic starmap to a png file. Returns 1 on success, null on error.
+/// See `rust/bapi/src/starmap/mod.rs` for the params.
+#define bapi_render_starmap(data_json, params_json, out_path) BAPI_CALL(render_starmap_ffi, data_json, params_json, out_path)
