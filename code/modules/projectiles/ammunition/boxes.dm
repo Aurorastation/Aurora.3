@@ -817,3 +817,59 @@ If nothing is chosen, reload sounds revert to the default, which is metal_slide_
 	mag_type = MAGAZINE
 	ammo_type = /obj/item/ammo_casing/moghes_pistol
 	max_ammo = 20
+
+// EE Smart Gun Magazines
+/obj/item/ammo_magazine/smart_pistol
+	name = "12mm micromissile pistol magazine"
+	desc = "A micromissile magazine for a smart pistol. Standard."
+	icon = 'icons/obj/terminator.dmi' //placeholder
+	icon_state = "flechette" //placeholder
+	caliber = "12mm missile"
+	mag_type = MAGAZINE
+	ammo_type = /obj/item/ammo_casing/smart_pistol
+	max_ammo = 12
+
+/obj/item/ammo_magazine/smart_pistol/low_velocity
+	name = "12mm micromissile pistol magazine (low-velocity)"
+	desc = "A micromissile magazine for a smart pistol. The micromissiles fired are at a reduced velocity; less lethal."
+	ammo_type = /obj/item/ammo_casing/smart_pistol/low_velocity
+
+/obj/item/ammo_magazine/smart_smg
+	name = "12mm micromissile smg magazine"
+	desc = "A micromissile magazine for a smart SMG. Standard."
+	icon = 'icons/obj/terminator.dmi' //placeholder
+	icon_state = "flechette" //placeholder
+	caliber = "12mm missile"
+	mag_type = MAGAZINE
+	ammo_type = /obj/item/ammo_casing/smart_pistol
+	max_ammo = 25
+
+/obj/item/ammo_magazine/smart_smg/radioactive
+	name = "12mm micromissile smg magazine (radioactive)"
+	desc = "A micromissile magazine for a smart SMG. The micromissiles fired are laced with a radioactive isotope; likely to cause radiation sickness and disrupt electronics."
+	ammo_type = /obj/item/ammo_casing/smart_pistol/radioactive
+
+/obj/item/ammo_magazine/smart_smg/low_velocity
+	name = "12mm micromissile smg magazine (low velocity)"
+	desc = "A micromissile magazine for a smart SMG. The micromissiles fired are at a reduced velocity; less lethal."
+	ammo_type = /obj/item/ammo_casing/smart_pistol/low_velocity
+
+/obj/item/ammo_magazine/smart_carbine
+	name = "18mm micromissile magazine"
+	desc = "A large micromissile magazine for a smart carbine. Standard."
+	icon = 'icons/obj/terminator.dmi' //placeholder
+	icon_state = "flechette" //placeholder
+	caliber = "18mm missile"
+	mag_type = MAGAZINE
+	ammo_type = /obj/item/ammo_casing/smart_carbine
+	max_ammo = 18
+
+/obj/item/ammo_magazine/smart_carbine/low_velocity
+	name = "18mm micromissile magazine (low velocity)"
+	desc = "A micromissile magazine for a smart carbine. The micromissiles fired are at a reduced velocity; less lethal."
+	icon = 'icons/obj/terminator.dmi' //placeholder
+	icon_state = "flechette" //placeholder
+	caliber = "18mm missile"
+	mag_type = MAGAZINE
+	ammo_type = /obj/item/ammo_casing/smart_carbine/low_velocity
+	max_ammo = 18

@@ -12,10 +12,10 @@
 	glasses = /obj/item/clothing/glasses/night
 	l_pocket = /obj/item/tank/emergency_oxygen/double
 	r_pocket = /obj/item/crowbar/red
-	suit_store = /obj/item/gun/energy/gun/nuclear
+	suit_store = /obj/item/gun/projectile/automatic/smart_carbine
 	accessory = /obj/item/clothing/accessory/holster/hip
 	accessory_contents = list(
-		/obj/item/gun/projectile/colt = 1
+		/obj/item/gun/projectile/automatic/smart_pistol = 1
 	)
 	belt_contents = list(
 			/obj/item/shield/energy = 1,
@@ -23,7 +23,8 @@
 			/obj/item/handcuffs/ziptie = 2,
 			/obj/item/melee/baton/loaded = 1,
 			/obj/item/grenade/flashbang = 2,
-			/obj/item/ammo_magazine/c45m = 2
+			/obj/item/ammo_magazine/smart_pistol = 2,
+			/obj/item/ammo_magazine/smart_carbine = 2
 	)
 	id_iff = IFF_EE
 
@@ -38,7 +39,7 @@
 	backpack = /obj/item/storage/backpack/satchel/med
 	backpack_contents = list(
 		/obj/item/storage/firstaid/combat = 1,
-		/obj/item/ammo_magazine/c45m = 2,
+		/obj/item/ammo_magazine/smart_pistol = 2,
 		/obj/item/storage/firstaid/adv = 1,
 		/obj/item/handcuffs/ziptie = 1,
 		/obj/item/healthanalyzer = 1,
@@ -46,7 +47,7 @@
 		/obj/item/stack/medical/advanced/ointment = 1,
 		/obj/item/melee/baton/loaded = 1,
 		/obj/item/shield/energy = 1,
-		/obj/item/gun/projectile/colt = 1
+		/obj/item/gun/projectile/automatic/smart_pistol = 1
 	)
 
 	belt_contents = list(
@@ -72,19 +73,19 @@
 		/obj/item/plastique = 5
 	)
 	backpack_contents = list(
-		/obj/item/ammo_magazine/c45m = 2,
+		/obj/item/ammo_magazine/smart_pistol = 2,
 		/obj/item/handcuffs/ziptie = 1,
 		/obj/item/melee/baton/loaded = 1,
 		/obj/item/shield/energy = 1,
 		/obj/item/clothing/glasses/welding/superior = 1,
-		/obj/item/gun/projectile/colt = 1
+		/obj/item/ammo_magazine/smart_pistol = 1
 	)
 	belt_contents = null
 
 /obj/outfit/admin/ert/einstein/leader
 	name = "Einstein Squad Leader"
 	back = /obj/item/rig/merc/einstein
-	hands = list(/obj/item/gun/energy/gun/nuclear)
+	hands = list(/obj/item/gun/projectile/automatic/smart_carbine)
 	suit_store = null
 	suit = null
 	head = null

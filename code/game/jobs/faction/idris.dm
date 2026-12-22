@@ -263,7 +263,8 @@
 
 	backpack_contents = list(
 		/obj/item/camera = 1,
-		/obj/item/gun/energy/pistol = 1,
+		/obj/item/gun/projectile/automatic/smart_pistol/idris = 1,
+		/obj/item/ammo_magazine/smart_pistol,
 		/obj/item/stamp/idris = 1
 	)
 
