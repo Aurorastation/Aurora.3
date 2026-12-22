@@ -753,18 +753,17 @@
 #undef FAILURE
 
 /datum/unit_test/item_offer
-	name = "MOB: Item offers require consent and an available hand"
+	name = "MOB: Item offers require an available hand in the selected pair"
 	groups = list("mob")
 
-/datum/unit_test/item_offer/proc/click_offer(atom/movable/screen/item_offer/offer)
-	offer.Click(null, null, "left=1")
+/datum/unit_test/item_offer/proc/click_offer(atom/movable/screen/item_offer/offer, params = "left=1")
+	offer.Click(null, null, params)
 
 /datum/unit_test/item_offer/start_test()
 	var/turf/origin = get_turf(pick(GLOB.tdome1))
 	TEST_ASSERT(origin, "No test turf is available.")
 	var/mob/living/carbon/human/giver = new(origin)
 	var/mob/living/carbon/human/recipient = new(origin, SPECIES_VAURCA_BREEDER)
-	var/mob/living/carbon/human/bystander = new(origin)
 	var/obj/item/stack/material/steel/full/item = new(origin)
 	var/obj/item/first = new(origin)
 	var/obj/item/second = new(origin)
@@ -776,14 +775,12 @@
 	var/atom/movable/screen/item_offer/offer = giver.item_offer
 	TEST_ASSERT(offer && (offer in giver.vis_contents), "Give did not display an offer.")
 	TEST_ASSERT(length(offer.filters) > length(item.filters), "The clickable offer lacked a highlight separate from the held stack.")
-	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer))
-	TEST_ASSERT(giver.is_holding(item) && giver.item_offer == offer, "A bystander took or cancelled the offer.")
 	world.push_usr(recipient, CALLBACK(src, PROC_REF(click_offer), offer))
 	TEST_ASSERT(giver.is_holding(item) && giver.item_offer == offer, "An empty hand outside the selected pair allowed a transfer.")
 
 	recipient.drop_from_inventory(second)
 	item.canremove = FALSE
-	offer.respond(recipient, "accept")
+	world.push_usr(recipient, CALLBACK(src, PROC_REF(click_offer), offer))
 	TEST_ASSERT(giver.is_holding(item), "An item that became non-removable was transferred.")
 	item.canremove = TRUE
 	giver.swap_hand()
@@ -798,52 +795,61 @@
 	qdel(second)
 	qdel(giver)
 	qdel(recipient)
-	qdel(bystander)
-	TEST_PASS("Only the intended recipient can take the original item into a free hand of the selected pair.")
+	TEST_PASS("The recipient can take the original stack into a free hand of the selected pair.")
 	return TRUE
 
-/datum/unit_test/item_offer/discreet
-	name = "MOB: Discreet item offers and chat responses"
+/datum/unit_test/item_offer/snatch
+	name = "MOB: Hovering and snatching a public item offer"
 
-/datum/unit_test/item_offer/discreet/proc/follow_link(atom/movable/screen/item_offer/offer, list/response)
-	offer.Topic(null, response)
-
-/datum/unit_test/item_offer/discreet/start_test()
+/datum/unit_test/item_offer/snatch/start_test()
 	var/turf/origin = get_turf(pick(GLOB.tdome1))
 	TEST_ASSERT(origin, "No test turf is available.")
 	var/mob/living/carbon/human/giver = new(origin)
 	var/mob/living/carbon/human/recipient = new(origin)
-	var/obj/item/pen/item = new(origin)
-	TEST_ASSERT(giver.put_in_active_hand(item), "Could not hold the pen.")
-	giver.give_discreetly(recipient)
+	var/mob/living/carbon/human/bystander = new(get_step(get_step(origin, EAST), EAST))
+	var/obj/item/storage/toolbox/item = new(origin)
+	TEST_ASSERT(giver.put_in_active_hand(item), "Could not hold the toolbox.")
+	giver.give(recipient)
 	var/atom/movable/screen/item_offer/offer = giver.item_offer
-	TEST_ASSERT(offer?.private_display && (offer in offer.private_display.vis_contents) && !(offer in giver.vis_contents), "The discreet offer was missing or public.")
-	TEST_ASSERT(length(offer.filters) > length(item.filters), "The discreet offer lacked a private highlight.")
-	var/list/response = list("offer" = "[offer.expires_at]", "action" = "decline")
-	world.push_usr(recipient, CALLBACK(src, PROC_REF(follow_link), offer, response))
-	TEST_ASSERT(!giver.item_offer && giver.is_holding(item), "Declining failed to leave the pen with its owner.")
+	TEST_ASSERT(offer, "The toolbox offer did not appear.")
+	for(var/mob/viewer in list(giver, recipient, bystander))
+		TEST_ASSERT(offer.available_to(viewer), "[viewer] could not hover over the offer.")
+	var/image/highlight = offer.create_highlight()
+	TEST_ASSERT(!highlight.maptext && length(highlight.filters) > length(item.filters), "Hovering should show a glow without text.")
+	TEST_ASSERT(highlight.loc == giver && highlight.mouse_opacity == MOUSE_OPACITY_TRANSPARENT, "The hover could block the offer click or appear off the giver.")
+	var/offer_glow = offer.filters[length(offer.filters)]
+	var/hover_glow = highlight.filters[length(highlight.filters)]
+	TEST_ASSERT_EQUAL(offer_glow:color, "[COLOR_RED]cc", "The offer lost its soft red glow.")
+	TEST_ASSERT_EQUAL(hover_glow:color, COLOR_RED, "Hovering changed the glow away from red.")
+	qdel(highlight)
+	TEST_ASSERT(!offer.maptext && offer.mouse_opacity == MOUSE_OPACITY_ICON, "Hovering changed the shared offer.")
 
-	COOLDOWN_RESET(giver, item_offer_cooldown)
-	giver.give_discreetly(recipient)
-	offer = giver.item_offer
-	TEST_ASSERT(offer, "Could not offer the pen again.")
-	response = list("offer" = "expired", "action" = "accept")
-	world.push_usr(recipient, CALLBACK(src, PROC_REF(follow_link), offer, response))
-	TEST_ASSERT(giver.is_holding(item), "A stale link accepted a new offer.")
-	var/normal_pickup_sound = item.pickup_sound
-	response["offer"] = "[offer.expires_at]"
-	world.push_usr(recipient, CALLBACK(src, PROC_REF(follow_link), offer, response))
-	TEST_ASSERT(!giver.item_offer && recipient.is_holding(item), "Chat acceptance failed to transfer the pen.")
-	TEST_ASSERT_EQUAL(item.pickup_sound, normal_pickup_sound, "A discreet transfer permanently silenced the pen.")
+	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(giver.is_holding(item) && giver.item_offer == offer, "A distant bystander took or cancelled the offer.")
+	bystander.forceMove(origin)
+	var/obj/item/first = new(origin)
+	var/obj/item/second = new(origin)
+	TEST_ASSERT(bystander.put_in_active_hand(first) && bystander.put_in_inactive_hand(second), "Could not fill the bystander's hands.")
+	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(giver.is_holding(item) && giver.item_offer == offer, "A bystander with full hands interrupted the offer.")
+	bystander.drop_from_inventory(second)
+	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer, "left=1;ctrl=1"))
+	TEST_ASSERT(giver.item_offer == offer, "A bystander could decline someone else's offer.")
+	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(bystander.is_holding(item) && !giver.is_holding(item) && !recipient.is_holding(item), "A bystander could not snatch the original toolbox.")
+	TEST_ASSERT(!giver.item_offer && !(offer in giver.vis_contents), "Snatching left the offer open.")
 
 	qdel(item)
+	qdel(first)
+	qdel(second)
 	qdel(giver)
 	qdel(recipient)
-	TEST_PASS("Discreet offers stay off the public appearance and accept only current chat links.")
+	qdel(bystander)
+	TEST_PASS("Public offers glow without labels and can be snatched in reach with a free hand.")
 	return TRUE
 
 /datum/unit_test/item_offer/cleanup
-	name = "MOB: Help throws, withdrawing offers and breaking reach"
+	name = "MOB: Help throws, cancelling offers and breaking reach"
 
 /datum/unit_test/item_offer/cleanup/start_test()
 	var/turf/origin = get_turf(pick(GLOB.tdome1))
@@ -858,6 +864,12 @@
 	TEST_ASSERT(giver.item_offer && giver.is_holding(item), "A Help throw bypassed the offer.")
 	world.push_usr(giver, CALLBACK(src, PROC_REF(click_offer), giver.item_offer))
 	TEST_ASSERT(!giver.item_offer && giver.is_holding(item), "Clicking did not withdraw the offer.")
+
+	COOLDOWN_RESET(giver, item_offer_cooldown)
+	giver.give(recipient)
+	TEST_ASSERT(giver.item_offer, "Could not create the decline test offer.")
+	world.push_usr(recipient, CALLBACK(src, PROC_REF(click_offer), giver.item_offer, "left=1;ctrl=1"))
+	TEST_ASSERT(!giver.item_offer && giver.is_holding(item), "Declining failed to leave the pen with its owner.")
 
 	COOLDOWN_RESET(giver, item_offer_cooldown)
 	giver.give(recipient)
@@ -884,7 +896,7 @@
 	qdel(item)
 	qdel(giver)
 	qdel(recipient)
-	TEST_PASS("Withdrawing, separating, dropping and stowing cancel offers. A ready recipient still catches a Help throw.")
+	TEST_PASS("Withdrawing, declining, separating, dropping and stowing cancel offers. A ready recipient still catches a Help throw.")
 	return TRUE
 
 /datum/unit_test/hand_slot_lifecycle

@@ -1,0 +1,4 @@
+author: geeves
+delete-after: True
+changes:
+  - rscadd: "Ported In-Game giving. Giving an item to someone now makes its icon appear between you. You can click to withdraw the offer, they can click it to accept it (or ctrl-click to reject it), and someone else can run up to snatch it."
