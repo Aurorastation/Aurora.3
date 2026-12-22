@@ -520,7 +520,7 @@
 	return -1
 
 //Checks if a mob has solid ground to stand on
-//If there's no gravity then there's no up or down so naturally you can't stand on anything, unless you have grip.
+//If there's no gravity then there's no up or down so naturally you can't stand on anything, unless your footwear provides footing.
 //For the same reason lattices in space don't count - those are things you grip, presumably.
 /mob/proc/check_solid_ground()
 	var/turf/T = get_turf(src)
@@ -531,7 +531,7 @@
 		return FALSE
 
 	var/area/A = T.loc
-	if (!A.has_gravity() && !Check_Shoegrip())
+	if(!A.has_gravity() && !Check_Shoegrip(grip_types = SHOE_GRIP_TRACTION | SHOE_GRIP_ZERO_GRAVITY, ground = T))
 		return FALSE
 
 	return TRUE
@@ -558,8 +558,9 @@
 
 	return FALSE
 
-/mob/proc/Check_Shoegrip()
-	return 0
+/// Returns whether the mob has any of the requested grip types. Zero-gravity footing requires a solid ground turf.
+/mob/proc/Check_Shoegrip(checkSpecies = TRUE, grip_types = SHOE_GRIP_TRACTION, turf/ground)
+	return (grip_types & SHOE_GRIP_ZERO_GRAVITY) && HAS_TRAIT(src, TRAIT_ZERO_GRAVITY_FOOTING) && ground && !ground.is_hole && !lying && !buckled_to && !length(grabbed_by)
 
 /mob/proc/slip_chance(var/prob_slip = 5)
 	if(stat)
