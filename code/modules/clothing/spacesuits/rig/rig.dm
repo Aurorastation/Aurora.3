@@ -661,8 +661,6 @@
 
 /obj/item/rig/get_mob_overlay(var/mob/living/carbon/human/H, var/mob_icon, var/mob_state, var/slot)
 	var/image/I = ..()
-	if(slot == slot_back_str)
-		add_emissive(I, mob_icon, mob_state)
 	if(length(installed_modules))
 		if((chest_type && (chest && wearer?.wear_suit == chest)))
 			for(var/obj/item/rig_module/module in installed_modules)
@@ -670,14 +668,18 @@
 					I.AddOverlays(image('icons/mob/rig_modules.dmi', null, module.suit_overlay))
 	return I
 
-/// Adds an emissive overlay if the worn sprite has a matching emissive state.
-/obj/item/rig/proc/add_emissive(image/worn_overlay, mob_icon, mob_state)
+/obj/item/rig/get_mob_emissive_overlays(mob/living/carbon/human/H, mob_icon, mob_state, slot)
+	if(slot == slot_back_str)
+		return get_worn_emissive(H, mob_icon, mob_state)
+
+/// Return the matching glow on the wearer's emissive plane for the pack, helmet or chestpiece.
+/obj/item/rig/proc/get_worn_emissive(mob/living/carbon/human/H, mob_icon, mob_state)
 	if(worn_emissives_require_power && offline)
 		return
 
 	var/emissive_state = "[mob_state]-emissive"
 	if(emissive_state in GLOB.mob_icon_icon_states[mob_icon])
-		worn_overlay.AddOverlays(emissive_appearance(mob_icon, emissive_state))
+		return emissive_appearance(mob_icon, emissive_state, H)
 
 /obj/item/rig/get_cell()
 	if(cell)

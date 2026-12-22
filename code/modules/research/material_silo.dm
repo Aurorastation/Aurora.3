@@ -49,7 +49,7 @@
 	. = ..()
 	ClearOverlays()
 	if(!(stat & (NOPOWER | BROKEN)))
-		AddOverlays(emissive_appearance(icon, "[icon_state]_lights"))
+		AddOverlays(emissive_appearance(icon, "[icon_state]_lights", src))
 		AddOverlays("[icon_state]_lights")
 
 /obj/structure/machinery/r_n_d/material_silo/proc/TotalMaterials()

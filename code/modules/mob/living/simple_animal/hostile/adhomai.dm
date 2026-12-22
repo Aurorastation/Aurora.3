@@ -111,7 +111,7 @@
 	environment_smash = 1
 
 	attack_emote = "wiggles toward"
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 	blood_type = "#281C2D"
 
 /mob/living/simple_animal/hostile/wriggler/Initialize()
@@ -145,7 +145,7 @@
 	mob_size = 5
 
 	attack_emote = "hums at"
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 
 	smart_ranged = TRUE
 

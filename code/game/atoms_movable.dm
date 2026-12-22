@@ -88,10 +88,10 @@
 	/// Either [EMISSIVE_BLOCK_NONE], [EMISSIVE_BLOCK_GENERIC], or [EMISSIVE_BLOCK_UNIQUE]
 	var/blocks_emissive = EMISSIVE_BLOCK_NONE
 	///Internal holder for emissive blocker object, DO NOT USE DIRECTLY. Use blocks_emissive
-	var/mutable_appearance/em_block
+	var/atom/movable/render_step/emissive_blocker/em_block
 
 	///Lazylist to keep track on the sources of illumination.
-	var/list/affected_movable_lights
+	var/list/affected_dynamic_lights
 	///Highest-intensity light affecting us, which determines our visibility.
 	var/affecting_dynamic_lumi = 0
 
@@ -142,11 +142,6 @@
 	var/tmp/airflow_process_delay
 	var/tmp/airflow_skip_speedcheck
 
-	/// The mimic (if any) that's *directly* copying us.
-	var/tmp/atom/movable/openspace/mimic/bound_overlay
-	/// If TRUE, this atom is ignored by Z-Mimic.
-	var/z_flags
-
 	var/atmos_canpass = CANPASS_ALWAYS
 
 	/**
@@ -165,22 +160,46 @@
 /atom/movable/Initialize(mapload, ...)
 	. = ..()
 	ENFORCE_POSITIVE_MASS(mass)
-	update_emissive_blocker()
-
-	// Spawning directly on a turf doesn't call Entered() like movement does.
-	if(!mapload && isturf(loc) && !(z_flags & ZMM_IGNORE))
-		loc.update_above()
+	update_emissive_block()
+	update_plane_from_z()
 
 	if(opacity)
 		AddElement(/datum/element/light_blocking)
-	if(light_system == MOVABLE_LIGHT)
-		AddComponent(/datum/component/overlay_lighting)
-	if(light_system == DIRECTIONAL_LIGHT)
-		AddComponent(/datum/component/overlay_lighting, is_directional = TRUE)
+	switch(light_system)
+		if(MOVABLE_LIGHT)
+			AddComponent(/datum/component/overlay_lighting)
+		if(DIRECTIONAL_LIGHT)
+			AddComponent(/datum/component/overlay_lighting, is_directional = TRUE)
+
+/// Atoms, on init, need to understand what z-level they're on and therefore what plane to live on (or appear to live on).
+/atom/movable/proc/update_plane_from_z()
+	var/true_plane = PLANE_TO_TRUE(plane)
+	if(!isnull(true_plane))
+		SET_PLANE_EXPLICIT(src, true_plane, src)
+
+/atom/movable/proc/update_underfloor_from_turf()
+	var/turf/turf = get_turf(src)
+	if(turf)
+		SEND_SIGNAL(src, COMSIG_OBJ_HIDE, turf.underfloor_accessibility)
+
+/atom/movable/proc/undertile_layer()
+	return BELOW_CATWALK_LAYER
+
+/atom/movable/proc/undertile_restored_plane()
+	return initial(plane)
+
+/atom/movable/proc/undertile_restored_layer()
+	return initial(layer)
+
+/atom/movable/reset_plane_and_layer()
+	. = ..()
+	update_plane_from_z()
+	return .
 
 /atom/movable/Destroy(force)
 	orbiting?.end_orbit(src)
-	QDEL_NULL(emissive_overlay)
+	if(emissive_overlay != em_block)
+		QDEL_NULL(emissive_overlay)
 	generic_emissive_blocker = null
 	particles = null
 
@@ -214,7 +233,6 @@
 
 	screen_loc = null
 
-	QDEL_NULL(bound_overlay)
 	QDEL_NULL(em_block)
 	airflow_dest = null
 	loc = null
@@ -240,6 +258,9 @@
 			old_area.Exited(src, NONE)
 
 	RESOLVE_ACTIVE_MOVEMENT
+
+	if(oldloc)
+		Moved(oldloc, NONE, TRUE)
 
 // Make sure you know what you're doing if you call this
 // You probably want CanPass()
@@ -623,39 +644,38 @@
 		turfs -= get_turf(src)
 	src.throw_at(pick(turfs), maxrange, speed)
 
-/atom/movable/proc/update_emissive_blocker()
+/atom/movable/proc/update_emissive_block()
 	if(generic_emissive_blocker)
 		CutOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
-		generic_emissive_blocker = null
-	if(emissive_overlay)
+	if(emissive_overlay && emissive_overlay != generic_emissive_blocker)
 		CutOverlays(emissive_overlay)
+	generic_emissive_blocker = null
+	emissive_overlay = null
 
 	switch(blocks_emissive)
+		if(EMISSIVE_BLOCK_NONE)
+			return
+		if(EMISSIVE_BLOCK_UNIQUE)
+			if(em_block)
+				SET_PLANE(em_block, EMISSIVE_PLANE, src)
+			else if(!QDELETED(src))
+				if(!render_target)
+					render_target = REF(src)
+				em_block = new(null, src)
+			emissive_overlay = em_block
 		if(EMISSIVE_BLOCK_GENERIC)
-			generic_emissive_blocker = get_generic_emissive_blocker()
+			generic_emissive_blocker = fast_emissive_blocker(src)
 			emissive_overlay = generic_emissive_blocker
 			AddOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+			return emissive_overlay
 
-		if(EMISSIVE_BLOCK_UNIQUE)
-			render_target = REF(src)
-			em_block = new(src, render_target)
-			emissive_overlay = em_block
-			AddOverlays(emissive_overlay)
-
-/atom/movable/proc/get_generic_emissive_blocker()
-	var/mutable_appearance/blocker = emissive_blocker(icon, icon_state, alpha = alpha)
-	blocker.dir = dir
-	blocker.appearance_flags |= appearance_flags
-	return blocker
+	if(emissive_overlay)
+		AddOverlays(emissive_overlay)
+	return emissive_overlay
 
 /atom/movable/update_icon()
 	..()
-	UPDATE_OO_IF_PRESENT
-	if (em_block)
-		CutOverlays(em_block)
-	update_emissive_blocker()
-	if (em_block)
-		AddOverlays(em_block)
+	update_emissive_block()
 
 //Overlays
 /atom/movable/overlay
@@ -775,9 +795,6 @@
 	// Resolve the packet here so the final cleanup cannot notify listeners twice.
 	RESOLVE_ACTIVE_MOVEMENT
 
-	if(bound_overlay)
-		move_bound_overlay()
-
 	if(opacity)
 		updateVisibility(src)
 
@@ -804,11 +821,20 @@
 
 	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, forced)
 
+	var/turf/old_turf = get_turf(old_loc)
+	var/turf/new_turf = get_turf(src)
+	if(old_turf?.z != new_turf?.z)
+		var/same_z_layer = (GET_TURF_PLANE_OFFSET(old_turf) == GET_TURF_PLANE_OFFSET(new_turf))
+		on_changed_z_level(old_turf, new_turf, same_z_layer)
+
+	// Lighting refresh must run even on movables without spatial-grid contents.
+	for(var/datum/dynamic_light_source/source as anything in hybrid_light_sources?.Copy())
+		source.source_atom?.update_light()
+	for(var/datum/static_light_source/source as anything in static_light_sources?.Copy())
+		source.source_atom?.static_update_light()
+
 	/* START Spatial grid stuffs */
 	if(HAS_SPATIAL_GRID_CONTENTS(src) && SSspatial_grid.initialized)
-		var/turf/old_turf = get_turf(old_loc)
-		var/turf/new_turf = get_turf(src)
-
 		if(old_turf && new_turf && (old_turf.z != new_turf.z \
 			|| ROUND_UP(old_turf.x / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.x / SPATIAL_GRID_CELLSIZE) \
 			|| ROUND_UP(old_turf.y / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.y / SPATIAL_GRID_CELLSIZE)))
@@ -823,22 +849,34 @@
 			SSspatial_grid.enter_cell(src, new_turf)
 	/* END Spatial grid stuffs */
 
-	for(var/datum/dynamic_light_source/light as anything in hybrid_light_sources)
-		if(!light) // datum was deleted but list entry not yet pruned
-			LAZYREMOVE(hybrid_light_sources, light)
-			continue
-		if(!light.source_atom)
-			continue
-		light.source_atom.update_light()
-		if(QDELETED(light))
-			continue
-		if(!isturf(loc))
-			light.find_containing_atom()
-	for(var/datum/static_light_source/L as anything in static_light_sources) // Cycle through the light sources on this atom and tell them to update.
-		if(!L) // datum was deleted but list entry not yet pruned
-			LAZYREMOVE(static_light_sources, L)
-			continue
-		L.source_atom?.static_update_light()
+/atom/movable/proc/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents = TRUE)
+	SHOULD_CALL_PARENT(TRUE)
+
+	if(!same_z_layer && !QDELETED(src))
+		SET_PLANE(src, PLANE_TO_TRUE(src.plane), new_turf)
+		update_icon()
+
+		// Some update_icon overrides only rebuild normal overlays (e.g. intercoms).
+		if(generic_emissive_blocker && generic_emissive_blocker.plane != MUTATE_PLANE(EMISSIVE_PLANE, new_turf))
+			CutOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+			SET_PLANE(generic_emissive_blocker, EMISSIVE_PLANE, new_turf)
+			AddOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+
+		if(update_on_z)
+			for(var/image/update as anything in update_on_z)
+				SET_PLANE(update, PLANE_TO_TRUE(update.plane), new_turf)
+
+		if(update_overlays_on_z)
+			CutOverlays(update_overlays_on_z)
+			for(var/mutable_appearance/update as anything in update_overlays_on_z)
+				SET_PLANE(update, PLANE_TO_TRUE(update.plane), new_turf)
+			AddOverlays(update_overlays_on_z)
+
+	if(notify_contents)
+		for(var/atom/movable/content as anything in src)
+			content.on_changed_z_level(old_turf, new_turf, same_z_layer)
+
+	SEND_SIGNAL(src, COMSIG_MOVABLE_Z_CHANGED, old_turf, new_turf, same_z_layer)
 
 /atom/movable/Exited(atom/movable/gone, direction)
 	. = ..()
@@ -1384,9 +1422,6 @@
 	if(oldarea != newarea)
 		newarea.Entered(src, oldarea)
 
-	if(bound_overlay)
-		move_bound_overlay()
-
 	if(opacity)
 		updateVisibility(src)
 
@@ -1482,10 +1517,10 @@
 ///Keeps track of the sources of dynamic luminosity and updates our visibility with the highest.
 /atom/movable/proc/update_dynamic_luminosity()
 	var/highest = 0
-	for(var/i in affected_movable_lights)
-		if(affected_movable_lights[i] <= highest)
+	for(var/i in affected_dynamic_lights)
+		if(affected_dynamic_lights[i] <= highest)
 			continue
-		highest = affected_movable_lights[i]
+		highest = affected_dynamic_lights[i]
 	if(highest == affecting_dynamic_lumi)
 		return
 	luminosity -= affecting_dynamic_lumi
@@ -1493,7 +1528,7 @@
 	luminosity += affecting_dynamic_lumi
 
 
-///Helper to change several lighting overlay settings.
+///Helper to change several lighting overlay settings. This needs to be replaced EVERYWHERE with /atom/proc/set_light().
 /atom/movable/proc/set_light_range_power_color(range, power, color)
 	set_light_range(range)
 	set_light_power(power)
@@ -1533,3 +1568,4 @@
 		stack_trace("[caller.name] requested an Effective Mass and got a non-positive number")
 		return 1.0
 	return effective_mass
+

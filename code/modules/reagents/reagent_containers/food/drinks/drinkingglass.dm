@@ -19,15 +19,19 @@
 	. += "To toast with someone, aim for the right or left hand and click them on help intent with the glass in hand. They must be holding a glass in the targeted hand."
 	. += "Characters with high bartending skill can click on a drink with a spoon to stir it, improving the quality of the drink and the morale boost it provides."
 
+/obj/item/reagent_containers/food/drinks/drinkingglass/update_icon()
+	. = ..()
+	var/singleton/reagent/primary = reagents.get_primary_reagent_decl()
+	icon_state = primary ? (primary.glass_icon_state || "nothing") : initial(icon_state)
+
 /obj/item/reagent_containers/food/drinks/drinkingglass/on_reagent_change()
+	. = ..()
 	var/singleton/reagent/R = reagents.get_primary_reagent_decl()
-	if (LAZYLEN(reagents.reagent_volumes) && R)
-		icon_state = R.glass_icon_state || "nothing"
+	if(R)
 		name = R.glass_name || "glass of something"
 		desc = R.glass_desc || "You can't really tell what this is."
 		center_of_mass = R.glass_center_of_mass || list("x"=16, "y"=10)
 	else
-		icon_state = "glass_empty"
 		item_state = "glass_empty"
 		name = "glass"
 		desc = "Your standard drinking glass."

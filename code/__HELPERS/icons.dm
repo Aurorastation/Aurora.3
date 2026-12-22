@@ -691,11 +691,13 @@ world
 			if(!add)
 				continue
 
-			// Find the new dimensions of the flat icon to fit the added overlay
-			addX1 = min(flatX1, layer_image.pixel_x + 1)
-			addX2 = max(flatX2, layer_image.pixel_x + add.Width())
-			addY1 = min(flatY1, layer_image.pixel_y + 1)
-			addY2 = max(flatY2, layer_image.pixel_y + add.Height())
+			// Include visual offsets used to position overlays without changing SIDE_MAP depth.
+			var/offset_x = layer_image.pixel_x + layer_image.pixel_w
+			var/offset_y = layer_image.pixel_y + layer_image.pixel_z
+			addX1 = min(flatX1, offset_x + 1)
+			addX2 = max(flatX2, offset_x + add.Width())
+			addY1 = min(flatY1, offset_y + 1)
+			addY2 = max(flatY2, offset_y + add.Height())
 
 			if(addX1 != flatX1 || addX2 != flatX2 || addY1 != flatY1 || addY2 != flatY2)
 				// Resize the flattened icon so the new icon fits
@@ -712,7 +714,7 @@ world
 				flatY2 = addY2
 
 			// Blend the overlay into the flattened icon
-			flat.Blend(add, blendMode2iconMode(curblend), layer_image.pixel_x + 2 - flatX1, layer_image.pixel_y + 2 - flatY1)
+			flat.Blend(add, blendMode2iconMode(curblend), offset_x + 2 - flatX1, offset_y + 2 - flatY1)
 
 		if(appearance.color)
 			if(islist(appearance.color))
@@ -850,7 +852,8 @@ world
 		for(var/i = 1; gap + i <= result.len; i++)
 			var/atom/l = result[i]		//Fucking hate
 			var/atom/r = result[gap+i]	//how lists work here
-			if(l.layer > r.layer)		//no "result[i].layer" for me
+			// Floor layers use TOPDOWN_LAYER, so compare them only within their plane.
+			if(l.plane > r.plane || (l.plane == r.plane && l.layer > r.layer))
 				result.Swap(i, gap + i)
 				swapped = 1
 	return result

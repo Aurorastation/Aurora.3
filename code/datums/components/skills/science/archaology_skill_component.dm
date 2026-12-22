@@ -72,7 +72,7 @@
 					continue
 				if(M.deactivated)
 					continue
-				if(M.layer == ABOVE_TILE_LAYER)
+				if(M.layer == ABOVE_NORMAL_TURF_LAYER)
 					M.layer = initial(M.layer)
 					revealed_hidden++
 				active_highlights += create_trap_highlight(M, T)
@@ -192,7 +192,7 @@
 	if(evade_chance && prob(evade_chance))
 		if(reveal_trap && trap.invisibility > 0)
 			trap.invisibility = 0
-		if(istype(trap, /obj/item/landmine) && trap.layer == ABOVE_TILE_LAYER)
+		if(istype(trap, /obj/item/landmine) && trap.layer == ABOVE_NORMAL_TURF_LAYER)
 			trap.layer = initial(trap.layer)
 		to_chat(L, SPAN_WARNING("You spot \the [trap] beneath your feet at the last second and avoid triggering it!"))
 		return TRUE

@@ -29,7 +29,7 @@ SUBSYSTEM_DEF(lighting)
 	. = ..("ShCalcs:[total_shadow_calculations]|SourcQ:[length(static_sources_queue)]|CcornQ:[length(corners_queue)]|ObjQ:[length(objects_queue)]|HybrQ:[length(mask_queue)]")
 
 /datum/controller/subsystem/lighting/fire(resumed, init_tick_checks)
-	MC_SPLIT_TICK_INIT(3)
+	MC_SPLIT_TICK_INIT(4)
 	if(!init_tick_checks)
 		MC_SPLIT_TICK
 	var/updators_num = 0
@@ -93,6 +93,7 @@ SUBSYSTEM_DEF(lighting)
 				continue
 			objects_queue.Cut(1, updators_num + 1)
 			updators_num = 0
+			stoplag()
 		else if (MC_TICK_CHECK)
 			break
 	if(updators_num)
@@ -121,3 +122,10 @@ SUBSYSTEM_DEF(lighting)
 /datum/controller/subsystem/lighting/Recover()
 	initialized = SSlighting.initialized
 	return ..()
+
+/// Template loads use the same area policy as initial static-light setup.
+/datum/controller/subsystem/lighting/proc/setup_static_lighting_if_needed(list/turfs)
+	for(var/turf/unlit as anything in turfs)
+		var/area/loc_area = unlit.loc
+		if(loc_area.static_lighting && !unlit.static_lighting_object)
+			unlit.static_lighting_build_overlay()
