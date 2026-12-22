@@ -908,7 +908,7 @@
 		AC = attacking_item
 		to_chat(user, SPAN_NOTICE("You insert \the [AC] into \the [src]."))
 		anomaly_overlay = image(AC.icon, null, AC.icon_state)
-		anomaly_overlay.pixel_y = 3
+		anomaly_overlay.pixel_z = 3
 		AddOverlays(anomaly_overlay)
 		return TRUE
 	if(attacking_item.tool_behaviour == TOOL_WRENCH)

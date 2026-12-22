@@ -54,14 +54,14 @@
 		i++
 		var/image/I = new(src.icon, "sandwich_filling")
 		I.color = O.filling_color
-		I.pixel_x = pick(list(-1,0,1))
-		I.pixel_y = (i*2)+1
+		I.pixel_w = pick(list(-1,0,1))
+		I.pixel_z = (i*2)+1
 		I.appearance_flags |= RESET_COLOR // You grill the bread, not the ingredients.
 		ovr += I
 
 	var/image/T = new(src.icon, topper)
-	T.pixel_x = pick(list(-1,0,1))
-	T.pixel_y = (ingredients.len * 2)+1
+	T.pixel_w = pick(list(-1,0,1))
+	T.pixel_z = (ingredients.len * 2)+1
 	ovr += T
 
 	AddOverlays(ovr)

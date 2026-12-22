@@ -49,8 +49,8 @@
 		food_image.color = I.color
 		food_image.AddOverlays(I.overlays)
 		food_image.transform *= 0.7 - (num * 0.05)
-		food_image.pixel_x = rand(-2,2)
-		food_image.pixel_y = rand(-3,5)
+		food_image.pixel_w = rand(-2,2)
+		food_image.pixel_z = rand(-3,5)
 
 
 		if (!images[I.icon_state])
@@ -65,4 +65,4 @@
 
 	result.color = result.filling_color
 	for (var/i in images)
-		result.overlays += images[i]
+		result.AddOverlays(images[i])

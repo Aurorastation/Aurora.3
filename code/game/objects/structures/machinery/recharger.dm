@@ -43,6 +43,9 @@
 	var/icon_state_charged = "recharger100"
 	var/icon_state_charging = "recharger"
 	var/icon_state_idle = "recharger_empty"
+	/// Position the open panel on the casing without changing its SIDE_MAP depth.
+	var/panel_offset_x = -2
+	var/panel_offset_y = 11
 	var/portable = 1
 	var/list/chargebars
 
@@ -211,10 +214,13 @@
 /obj/structure/machinery/recharger/update_icon()
 	ClearOverlays()
 	if(panel_open)
-		AddOverlays(image(icon, "npanel_open", pixel_x = -2, pixel_y = 11))
+		var/mutable_appearance/panel = mutable_appearance('icons/obj/stationobjs.dmi', "npanel_open")
+		panel.pixel_w = panel_offset_x
+		panel.pixel_z = panel_offset_y
+		AddOverlays(panel)
 
 	if(stat & (NOPOWER|BROKEN) || !anchored)
-		icon_state = "recharger_off"
+		icon_state = initial(icon_state)
 		return
 
 	if(!charging)
@@ -254,6 +260,8 @@
 	icon_state_charged = "wrecharger100"
 	icon_state_charging = "wrecharger"
 	icon_state_idle = "wrecharger_empty"
+	panel_offset_x = -1
+	panel_offset_y = 12
 	appearance_flags = TILE_BOUND // prevents people from viewing us through a wall
 	portable = FALSE
 	component_types = list(
@@ -264,40 +272,6 @@
 /obj/structure/machinery/recharger/wallcharger/mechanics_hints(mob/user, distance, is_adjacent)
 	. = list()
 	. += "This device can recharge energy weapons, stun batons, and flashlights."
-
-/// Duplicate of parent proc except with different npanel pixel shifting. Whenever panel placement on objs in normalized, can remove this entire proc.
-/obj/structure/machinery/recharger/wallcharger/update_icon()
-	ClearOverlays()
-	if(panel_open)
-		AddOverlays(image(icon, "npanel_open", pixel_x = -1, pixel_y = 12))
-
-	if(stat & (NOPOWER|BROKEN) || !anchored)
-		icon_state = "recharger_off"
-		return
-
-	if(!charging)
-		update_use_power(POWER_USE_IDLE)
-		icon_state = icon_state_idle
-		AddOverlays(emissive_appearance(icon, icon_state_idle + "-e", src))
-	else
-		var/obj/item/cell/cell = charging.get_cell()
-		if(istype(cell))
-			var/obj/item/cell/C = cell
-			if(!C.fully_charged())
-				if(cell.charge / cell.maxcharge * 100 < 20)
-					icon_state = icon_state_charging + "0"
-				else if(cell.charge / cell.maxcharge * 100 < 40)
-					icon_state = icon_state_charging + "20"
-				else if(cell.charge / cell.maxcharge * 100 < 60)
-					icon_state = icon_state_charging + "40"
-				else if(cell.charge / cell.maxcharge * 100 < 80)
-					icon_state = icon_state_charging + "60"
-				else
-					icon_state = icon_state_charging + "80"
-				AddOverlays(emissive_appearance(icon, icon_state + "-e", src))
-			else
-				icon_state = icon_state_charged
-				AddOverlays(emissive_appearance(icon, icon_state_charged + "-e", src))
 
 /obj/structure/machinery/recharger/wallcharger/attackby(obj/item/attacking_item, mob/user)
 	if(charging && (attacking_item.tool_behaviour == TOOL_SCREWDRIVER || attacking_item.tool_behaviour == TOOL_CROWBAR))

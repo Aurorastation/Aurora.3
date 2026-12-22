@@ -38,6 +38,7 @@
 		var/datum/lighting_smoke_suite/suite = new
 		suite.run_checks()
 		suite.check_fixture_lighting()
+		suite.check_overlay_offsets()
 		suite.check_skybox()
 		suite.check_deck_rendering()
 		world.log << "LIGHTING_SMOKE_RESULT checks=[suite.checks] failures=[suite.failures]"
@@ -153,6 +154,32 @@
 	qdel(grate)
 	check(site.can_lay_cable(), "removing the grate restores access to the plating")
 	qdel(wire)
+
+/datum/lighting_smoke_suite/proc/check_overlay_offsets()
+	var/turf/site = locate(9, 12, 1)
+	for(var/charger_type in list(/obj/structure/machinery/recharger, /obj/structure/machinery/recharger/wallcharger))
+		var/obj/structure/machinery/recharger/charger = new charger_type(site)
+		charger.stat |= NOPOWER
+		charger.panel_open = TRUE
+		charger.update_icon()
+		var/mutable_appearance/panel = charger.atom_overlay_cache[1]
+		check(charger.icon_state == initial(charger.icon_state), "unpowered [charger.name] retains its casing")
+		check(panel.icon_state == "npanel_open" && (panel.icon_state in icon_states(panel.icon)), "[charger.name] uses an existing open panel sprite")
+		check(!panel.pixel_x && !panel.pixel_y && panel.pixel_w == charger.panel_offset_x && panel.pixel_z == charger.panel_offset_y, "[charger.name] panel stays in front of the casing")
+		charger.panel_open = FALSE
+		charger.update_icon()
+		check(!length(charger.atom_overlay_cache), "closing [charger.name] removes the panel")
+		qdel(charger)
+
+	var/obj/structure/bigDelivery/parcel = new(site)
+	parcel.examtext = "test"
+	parcel.label_y = 4
+	parcel.sortTag = "Cargo"
+	parcel.update_icon()
+	var/mutable_appearance/label = parcel.atom_overlay_cache[1]
+	var/mutable_appearance/destination = parcel.atom_overlay_cache[2]
+	check(label.pixel_z == 4 && !label.pixel_y && destination.pixel_z == 9 && !destination.pixel_y, "both parcel markings draw in front of the wrapping")
+	qdel(parcel)
 
 /datum/lighting_smoke_suite/proc/check_deck_rendering()
 	var/turf/site = locate(5, 12, 1)
