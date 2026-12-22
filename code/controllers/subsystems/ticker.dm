@@ -938,7 +938,7 @@ SUBSYSTEM_DEF(ticker)
 			[round_canon.should_spawn_storyteller ? SPAN_DANGER("A storyteller will be present this round.") : SPAN_DANGER("A storyteller will not be present this round.")]")
 		to_world(EXAMINE_BLOCK_ODYSSEY(FONT_LARGE(announcement)))
 
-	if(round_canon.should_spawn_storyteller && SSodyssey.non_odyssey_storyteller_landmark && !length(SSodyssey.storytellers) && roundstart_storyteller_spawned)
+	if(round_canon.should_spawn_storyteller && SSodyssey.non_odyssey_storyteller_landmark && !length(SSodyssey.storytellers) && SSodyssey.roundstart_storyteller_spawned)
 		var/turf/T = get_turf(SSodyssey.non_odyssey_storyteller_landmark)
 		if(istype(T))
 			new /mob/abstract/ghost/storyteller(T)
