@@ -504,3 +504,9 @@ example:
 #define MIN_WIND_PRESSURE 10
 
 #define NO_EMAG_ACT -50
+
+#define ATTRIBUTE_STRENGTH "strength"
+#define ATTRIBUTE_DEXTERITY "dexterity"
+#define ATTRIBUTE_CONSTITUTION "constitution"
+#define ATTRIBUTE_INTELLIGENCE "intelligence"
+#define ATTRIBUTE_SPEED "speed"

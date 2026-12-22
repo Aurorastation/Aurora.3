@@ -120,8 +120,9 @@
 
 /obj/item/organ/internal/brain/Initialize(mapload)
 	. = ..()
+	var/con_mult = SEND_SIGNAL(owner, COMSIG_ATTRIBUTE_GET_MULTIPLIER, ATTRIBUTE_CONSTITUTION)
 	if(species)
-		set_max_damage(species.total_health)
+		set_max_damage(species.total_health * con_mult)
 	else
 		set_max_damage(200)
 	if(!mapload)
