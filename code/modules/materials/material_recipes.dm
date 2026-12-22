@@ -201,6 +201,8 @@
 			new /datum/stack_recipe("beehive frame", /obj/item/honey_frame, 1),
 			new /datum/stack_recipe("book shelf", /obj/structure/bookcase, BUILD_AMT, time = 15, one_per_turf = 1, on_floor = 1),
 			new /datum/stack_recipe("ore box", /obj/structure/ore_box, BUILD_AMT, time = 15, one_per_turf = 1, on_floor = 1),
+			new /datum/stack_recipe("wooden fishing rod", /obj/item/fishing_rod/improvised, 4, time = 3 SECONDS),
+			new /datum/stack_recipe("fishing float", /obj/item/fishing_tackle/rig, 1, time = 1 SECOND),
 			new /datum/stack_recipe("wooden bucket", /obj/item/reagent_containers/glass/bucket/wood, 2, time = 4, one_per_turf = 0, on_floor = 0),
 			new /datum/stack_recipe("shaft", /obj/item/material/shaft, 10, time = 25, one_per_turf = 0, on_floor = 0),
 			new /datum/stack_recipe("buckler donut", /obj/item/material/woodenshield, 20, time = 25, one_per_turf = 0, on_floor = 0),

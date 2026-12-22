@@ -1,0 +1,233 @@
+.theme-fishing {
+  .TitleBar {
+    --titlebar-background: #19283c;
+    --titlebar-text: #fff1bf;
+    --titlebar-shadow-core: #112136;
+  }
+
+  .TitleBar__title {
+    font: 16px Pixellari, Verdana, sans-serif;
+  }
+
+  .Fishing {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px;
+    background: linear-gradient(#233951, #141d33);
+    user-select: none;
+  }
+}
+
+.Fishing {
+  &__panel {
+    height: 252px;
+    display: grid;
+    grid-template-rows: 101px 1fr;
+    color: #563632;
+    background: #ffedbe;
+    border: 3px solid #683e35;
+    border-radius: 9px;
+    box-shadow:
+      0 0 0 2px #14162c,
+      0 4px 0 2px #101629,
+      inset 0 0 0 3px #eeb168;
+    overflow: hidden;
+    font: bold 12px/1.25 'Trebuchet MS', sans-serif;
+    text-align: center;
+  }
+
+  &__water {
+    --rating: #bdf9cd;
+    display: grid;
+    padding: 4px 9px 8px;
+    color: #ffffe2;
+    border-bottom: 3px solid #8f573d;
+    background: linear-gradient(#439ca5, #34648c 54%, #293b6b);
+    box-shadow: inset 0 3px #8bdecb, inset 0 -3px #1d3058;
+    font: 16px/1 Pixellari, Verdana, sans-serif;
+    text-shadow: 0 2px #1c2850;
+
+    &[data-rating='Clean'] {
+      --rating: #ffe18c;
+    }
+
+    &[data-rating='Poor'] {
+      --rating: #ffb6ab;
+    }
+  }
+
+  &__surface,
+  &__time,
+  &__rating,
+  &__progress,
+  &__mode {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  &__surface {
+    justify-content: space-between;
+  }
+
+  &__time {
+    font-size: 32px;
+    white-space: nowrap;
+    text-shadow: 0 3px #1b3353;
+
+    i {
+      font-size: 15px;
+      color: #ffe295;
+    }
+
+    &[data-urgent='true'] {
+      color: #ffb3a6;
+    }
+  }
+
+  &__mascot {
+    position: relative;
+    flex: 0 0 46px;
+    height: 28px;
+    background:
+      radial-gradient(circle at 39px 13px, #d0fffb 1px, transparent 2px),
+      radial-gradient(circle at 43px 6px, #b9fffa 2px, transparent 3px);
+
+    i {
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: #ffabc2;
+      font-size: 10px;
+    }
+  }
+
+  // The same 10x6 fish used on the gauge starts at (5, 87) in its HUD frame.
+  &__fish {
+    position: absolute;
+    top: 9px;
+    left: 5px;
+    width: 10px;
+    height: 6px;
+    overflow: hidden;
+    image-rendering: pixelated;
+    transform-origin: top left;
+    transform: scale(3);
+
+    .fish {
+      margin: -87px 0 0 -5px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: Fishing__bob 2s steps(2) infinite alternate;
+    }
+  }
+
+  &__rating {
+    color: var(--rating);
+
+    i {
+      font-size: 9px;
+    }
+  }
+
+  &__progress span {
+    width: 36px;
+    text-align: right;
+  }
+
+  &__meter {
+    flex: 1;
+    height: 14px;
+    background: #172345;
+    border: 2px solid #101d38;
+    border-radius: 4px;
+    overflow: hidden;
+
+    div {
+      height: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #93df88 0 7px,
+        #64ba82 7px 9px
+      );
+      box-shadow: inset 0 2px #ceffac, inset 0 -2px #4a9c73;
+      transition: width 100ms linear;
+    }
+  }
+
+  &__guide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 3px 9px 6px;
+
+    strong {
+      color: #26623c;
+    }
+
+    > i {
+      color: #357675;
+      font-size: 20px;
+    }
+  }
+
+  &__mode {
+    width: 100%;
+    font: 16px/1 Pixellari, Verdana, sans-serif;
+    color: #843e2c;
+    text-shadow: 0 1px #fff9dd;
+
+    i {
+      font-size: 12px;
+    }
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      border-top: 2px solid #dc995b;
+    }
+  }
+
+  &__controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 6px;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+
+    kbd {
+      background: #fff9dc;
+      border: 1px solid #aa663f;
+      box-shadow: 0 2px #c38a56;
+      border-radius: 4px;
+      text-align: center;
+      font: bold 11px/16px 'Trebuchet MS', sans-serif;
+
+      &[data-held='true'] {
+        transform: translateY(2px);
+        background: #bef0ae;
+        border-color: #528453;
+        color: #225541;
+        box-shadow: none;
+      }
+    }
+
+    i {
+      color: #38746b;
+      width: 12px;
+    }
+  }
+}
+
+@keyframes Fishing__bob {
+  to {
+    top: 6px;
+  }
+}
