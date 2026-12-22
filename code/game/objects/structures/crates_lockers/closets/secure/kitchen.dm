@@ -23,7 +23,7 @@
 		new /obj/item/storage/box/fancy/egg_box(src)
 	// 1 Stick of Butter
 	for(var/i = 0 to 1)
-		new /obj/item/reagent_containers/food/snacks/spreads/butter(src)
+		new /obj/item/reagent_containers/food/snacks/spreads/sliceable/butter(src)
 	// 4 Random Condiments
 	for(var/i = 0 to 4)
 		new /obj/random/condiment(src)
@@ -60,7 +60,7 @@
 		new /obj/random/kitchen_staples(src)
 	for(var/i = 0 to 4)
 		new /obj/random/condiment(src)
-	new /obj/item/reagent_containers/food/snacks/spreads/butter(src)
+	new /obj/item/reagent_containers/food/snacks/spreads/sliceable/butter(src)
 
 /obj/structure/closet/secure_closet/refrigerator/station/alt
 	name = "refrigerator"

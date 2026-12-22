@@ -68,15 +68,24 @@
 	reagent_data = list(/singleton/reagent/nutriment = list("margarine" = 1))
 	filling_color = "#FFFBB8"
 
-/obj/item/reagent_containers/food/snacks/spreads/butter
+/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter
 	name = "butter"
 	desc = "A stick of pure butterfat made from milk products."
 	icon = 'icons/obj/item/reagent_containers/food/ingredients.dmi'
 	icon_state = "butter"
+	slice_path = /obj/item/reagent_containers/food/snacks/butter_slice
+	slices_num = 4
 	bitesize = 2
 	center_of_mass = list("x"=16, "y"=16)
 	reagents_to_add = list(/singleton/reagent/nutriment/triglyceride = 20, /singleton/reagent/sodiumchloride = 1)
 	reagent_data = list(/singleton/reagent/nutriment = list("butter" = 1))
+
+/obj/item/reagent_containers/food/snacks/butter_slice
+	name = "butter slice"
+	desc = "A simple square of butter. Enough for taste and texture without getting all carnival food about it."
+	icon = 'icons/obj/item/reagent_containers/food/ingredients.dmi'
+	icon_state = "butter_slice"
+	bitesize = 2
 
 /obj/item/reagent_containers/food/snacks/spreads/lard
 	name = "lard"
