@@ -163,7 +163,8 @@
 	if(!is_in_playable_species)
 		pref.species = SPECIES_HUMAN
 
-	pref.height		= sanitize_integer(text2num(pref.height), pref.getMinHeight(), pref.getMaxHeight(), 170)
+	var/datum/species/S = pref.get_species_datum()
+	pref.height = S.sanitize_height(pref.height)
 	pref.age                = sanitize_integer(text2num(pref.age), pref.getMinAge(), pref.getMaxAge(), initial(pref.age))
 
 	var/calculated_age = birthdate_to_age(pref.birthdate)
@@ -195,7 +196,6 @@
 	pref.machine_tag_status = text2num(pref.machine_tag_status) // SQL queries return as text, so make this a num
 	pref.hidden_shell_status = text2num(pref.hidden_shell_status) // this too
 	pref.floating_chat_color = sanitize_hexcolor(pref.floating_chat_color, get_random_colour(0, 160, 230))
-	var/datum/species/S = GLOB.all_species[pref.species]
 	if(!pref.speech_bubble_type || !(pref.speech_bubble_type in S.possible_speech_bubble_types))
 		if(istype(S))
 			pref.speech_bubble_type = S.possible_speech_bubble_types[1]
@@ -221,7 +221,14 @@
 		fields += list(list("label" = "Pronouns", "value" = capitalize_first_letters(pref.pronouns), "action" = "pronouns"))
 	fields += list(list("label" = "Age", "value" = pref.age, "action" = null)) //age is calcuated from birthdate, instead of being set directly.
 	fields += list(list("label" = "Birthdate", "value" = display_birthdate(pref.birthdate), "action" = "birthdate"))
-	fields += list(list("label" = "Height", "value" = pref.height, "action" = "height"))
+	var/list/height_field = list("label" = "Height", "value" = "[pref.height] cm", "action" = "height")
+	if(S.supports_sprite_height())
+		height_field["height_steps"] = list(
+			"offset" = S.get_height_offset(pref.height),
+			"shorter" = S.get_next_height(pref.height, -1),
+			"taller" = S.get_next_height(pref.height, 1)
+		)
+	fields += list(height_field)
 	fields += list(list("label" = "Spawn Point", "value" = pref.spawnpoint, "action" = "spawnpoint"))
 	fields += list(list("label" = "Floating Chat Color", "value" = pref.floating_chat_color, "color" = pref.floating_chat_color, "action" = "select_floating_chat_color"))
 	fields += list(list("label" = "Speech Bubble Type", "value" = capitalize_first_letters(pref.speech_bubble_type), "action" = "speech_bubble_type"))
@@ -386,13 +393,20 @@
 		pref.age = calculated_age
 		return TOPIC_REFRESH
 
+	else if(href_list["height_step"])
+		var/datum/species/char_spec = GLOB.all_species[pref.species]
+		var/new_height = char_spec.get_next_height(pref.height, href_list["height_step"])
+		if(isnull(new_height))
+			return TOPIC_NOACTION
+		pref.height = new_height
+		return TOPIC_REFRESH_UPDATE_PREVIEW
 
 	else if(href_list["height"])
 		var/datum/species/char_spec = GLOB.all_species[pref.species]
-		var/new_height = input(user, "Choose your character's height: (Values in Centimetres. [char_spec.name] height range [pref.getMinHeight()] - [pref.getMaxHeight()])", "Character Preference", pref.height) as num|null
-		if(new_height && CanUseTopic(user))
-			pref.height = max(min(round(text2num(new_height)),  pref.getMaxHeight()),pref.getMinHeight())
-			return TOPIC_REFRESH
+		var/new_height = input(user, "Choose your character's height in centimetres ([char_spec.name], [char_spec.height_min] to [char_spec.height_max] cm).", "Character Preference", pref.height) as num|null
+		if(isnum(new_height) && char_spec == GLOB.all_species[pref.species] && CanUseTopic(user))
+			pref.height = clamp(round(new_height), pref.getMinHeight(), pref.getMaxHeight())
+			return TOPIC_REFRESH_UPDATE_PREVIEW
 
 	else if(href_list["spawnpoint"])
 		var/list/spawnkeys = list()

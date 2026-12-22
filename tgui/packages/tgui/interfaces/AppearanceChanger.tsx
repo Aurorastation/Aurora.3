@@ -15,6 +15,7 @@ export type ChangerData = {
   valid_species: string[];
   owner_speech_bubble: string;
   valid_speech_bubbles: string[];
+  change_height: BooleanLike;
   height_max: number;
   height_min: number;
   owner_height: number;
@@ -71,7 +72,7 @@ export const AppearanceChanger = (props) => {
       <Window.Content scrollable>
         {data.change_race ? <SpeciesWindow /> : ''}
         {data.change_gender ? <GenderWindow /> : ''}
-        <BodyWindow />
+        {data.change_height || data.change_prosthetics ? <BodyWindow /> : null}
         {data.change_culture ? <CultureWindow /> : ''}
         {data.change_language ? <LanguagesWindow /> : ''}
         <ColorsWindow />
@@ -146,15 +147,17 @@ export const BodyWindow = (props) => {
       ) : (
         ''
       )}
-      <Section title="Height">
-        <NumberInput
-          value={data.owner_height}
-          maxValue={data.height_max}
-          minValue={data.height_min}
-          unit="cm"
-          onChange={(value) => act('set_height', { height: value })}
-        />
-      </Section>
+      {data.change_height ? (
+        <Section title="Height">
+          <NumberInput
+            value={data.owner_height}
+            maxValue={data.height_max}
+            minValue={data.height_min}
+            unit="cm"
+            onChange={(value) => act('set_height', { height: value })}
+          />
+        </Section>
+      ) : null}
     </Section>
   );
 };

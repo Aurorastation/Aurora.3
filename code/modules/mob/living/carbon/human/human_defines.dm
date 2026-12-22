@@ -32,6 +32,10 @@
 	var/g_skin = 0
 	var/b_skin = 0
 
+	/// Whole pixels added above the feet by the current body height filters.
+	var/height_offset = 0
+	/// Displacement filters shared by the body and full-length clothing.
+	var/list/height_filters
 	var/size_multiplier = 1 //multiplier for the mob's icon size
 	var/damage_multiplier = 1 //multiplies melee combat damage
 

@@ -39,8 +39,6 @@
 			mind.name = real_name
 		if(get_hearing_sensitivity())
 			add_verb(src, /mob/living/carbon/human/proc/listening_close)
-		if(!height)
-			height = species.species_height
 
 	// Randomize nutrition and hydration. Defines are in __defines/mobs.dm
 	if(max_nutrition > 0)
@@ -1502,6 +1500,10 @@
 		holder_type = null
 
 	species = GLOB.all_species[new_species]
+	if(species.spawn_flags & CAN_JOIN)
+		height = species.sanitize_height(height)
+	else if(!height)
+		height = species.species_height
 
 	if(species.language)
 		add_language(species.language)
