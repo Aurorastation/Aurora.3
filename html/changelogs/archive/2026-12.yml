@@ -794,3 +794,42 @@
   - rscadd: Adds random/scripted radio transmissions, primarily for use on the Hailing
       frequency and with lore representation in mind, using a similar system as analogue
       lore radios.
+2026-12-22:
+  FabianK3:
+  - config: Removed the obsolete delete-after property from the changelog generation.
+  Fenodyree:
+  - bugfix: Spreads out the capacitors across tech tiers, instead of all of them being
+      tier 4.
+  - bugfix: Fixes the list sorter circuit sorting numerical lists alphabetically.
+  GeneralCamo:
+  - rscadd: Added near-empty non-persistent reagent tanks that randomly spawn in maintenance.
+  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
+      fortification types.
+  - bugfix: Fixed several interactions between barricades and the object health system.
+  - rscadd: Added sandbags, a primitive alternative to liquid bags.
+  - rscadd: Added portable folding barricades that can be easily deployed and packed
+      up in the field.
+  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
+  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
+      be ordered from Operations.
+  - refactor: Separated barricade sprites into individual icon files.
+  - rscadd: You can now make and throw snowballs, and compact them into compacted
+      snowballs.
+  - bugfix: Fixes the weapon mount blocking bullets and immediately breaking.
+  TheGreyWolf:
+  - rscadd: NanoMed Plus vendors now stock one bottle containing seven 5u Inacusiate
+      pills for acquired hearing loss.
+  - rscadd: Medical scanners now diagnose temporary and persistent hearing loss, and
+      identify the deafness disability as permanent, untreatable hearing loss.
+  - bugfix: Fixes the cargo elevator throwing an error during testing.
+  Wowzewow (Wezzy):
+  - rscadd: Allows all non-shell IPCs to take all head variants.
+  - rscadd: Scarab helmet hides hair now. Fixes transparency.
+  geeves:
+  - balance: Geras and Coeus Diona now withstand ambient heat and extreme pressure
+      while still receiving temperature and pressure warnings.
+  kermit:
+  - bugfix: Storytellers now have proper permissions for the Damage-Menu and Send-Radio-Transmission
+      verbs.
+  rattydew:
+  - rscadd: Added a little more feedback to certain persistence-related vendor interactions.
