@@ -52,6 +52,7 @@
 	equipment_tint_total = 0
 	equipment_see_invis	= 0
 	equipment_vision_flags = 0
+	equipment_thermal_vision = FALSE
 	equipment_prescription = 0
 	equipment_lighting_cutoff = null
 	equipment_color_cutoffs = null
@@ -78,6 +79,7 @@
 /mob/living/carbon/human/proc/process_glasses(var/obj/item/clothing/glasses/G)
 	if(G && G.active)
 		equipment_vision_flags |= G.vision_flags
+		equipment_thermal_vision ||= G.thermal_vision
 		equipment_prescription = equipment_prescription || G.prescription
 		if(G.overlay)
 			equipment_overlays |= G.overlay
@@ -166,6 +168,7 @@
 									I.robotize()
 							if (ORGAN_PREF_REMOVED)
 								qdel(I)
+		update_thermal_signature()
 
 	if (apply_markings)
 		for(var/N in organs_by_name)

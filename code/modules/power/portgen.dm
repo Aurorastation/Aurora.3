@@ -168,6 +168,11 @@
 	if(anchored)
 		connect_to_network()
 
+/obj/structure/machinery/power/portgen/basic/process()
+	. = ..()
+	if(!QDELETED(src))
+		set_thermal_signature(temperature >= THERMAL_MACHINERY_TEMPERATURE)
+
 /obj/structure/machinery/power/portgen/basic/Destroy()
 	DropFuel()
 	return ..()

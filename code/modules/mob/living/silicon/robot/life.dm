@@ -159,21 +159,20 @@
 	if(stat == DEAD || (mutations & XRAY) || (sight_mode & BORGXRAY))
 		set_sight(sight|SEE_TURFS|SEE_MOBS|SEE_OBJS)
 		set_see_invisible(SEE_INVISIBLE_LEVEL_TWO)
-	else if((sight_mode & BORGMESON) && (sight_mode & BORGTHERM))
-		set_sight(sight|SEE_TURFS|SEE_MOBS)
-		lighting_cutoff = LIGHTING_CUTOFF_ALMOST_FULLBRIGHT
-	else if(sight_mode & BORGMESON)
-		set_sight(sight|SEE_TURFS)
-		lighting_cutoff = LIGHTING_CUTOFF_ALMOST_FULLBRIGHT
-	else if(sight_mode & BORGMATERIAL)
-		set_sight(sight|SEE_OBJS)
-	else if(sight_mode & BORGTHERM)
-		set_sight(sight|SEE_MOBS)
-		set_see_invisible(SEE_INVISIBLE_LEVEL_TWO)
-	else if(stat != DEAD)
-		set_sight(sight&(~SEE_TURFS)&(~SEE_MOBS)&(~SEE_OBJS))
+	else
+		// Switching from X-ray to combined thermal and meson sensors must also clear SEE_MOBS.
+		var/sensor_sight = sight & ~(SEE_TURFS|SEE_MOBS|SEE_OBJS)
+		if(sight_mode & BORGMESON)
+			sensor_sight |= SEE_TURFS
+			lighting_cutoff = LIGHTING_CUTOFF_ALMOST_FULLBRIGHT
+		else if(sight_mode & BORGMATERIAL)
+			sensor_sight |= SEE_OBJS
+		set_sight(sensor_sight)
 		set_see_invisible(SEE_INVISIBLE_LIVING)
 
+	set_thermal_vision(stat != DEAD && (sight_mode & BORGTHERM) && (!client || client.eye == src))
+	if(thermal_vision)
+		lighting_cutoff = max(lighting_cutoff, LIGHTING_CUTOFF_MEDIUM)
 	sync_lighting_plane_cutoff()
 
 	switch(sensor_mode)

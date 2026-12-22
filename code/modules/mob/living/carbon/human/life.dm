@@ -1532,7 +1532,7 @@
 
 /mob/living/carbon/human/handle_vision()
 	if(client)
-		client.screen.Remove(GLOB.global_hud.blurry, GLOB.global_hud.druggy, GLOB.global_hud.vimpaired, GLOB.global_hud.nvg, GLOB.global_hud.thermal, GLOB.global_hud.meson, GLOB.global_hud.science)
+		client.screen.Remove(GLOB.global_hud.blurry, GLOB.global_hud.druggy, GLOB.global_hud.vimpaired, GLOB.global_hud.nvg, GLOB.global_hud.meson, GLOB.global_hud.science)
 	if(machine)
 		var/viewflags = machine.check_eye(src)
 		if(viewflags < 0)
@@ -1582,10 +1582,15 @@
 
 	if(stat == DEAD || (eyeobj && !eyeobj.living_eye))
 		update_dead_sight()
+		set_thermal_vision(FALSE)
 		sync_lighting_plane_cutoff()
 		return
 
 	update_living_sight()
+
+	var/datum/changeling/changeling = get_antag_datum(MODE_CHANGELING)
+	var/local_view = !client || client.eye == src || client.eye == loc || client.eye == z_eye
+	set_thermal_vision(local_view && (equipment_thermal_vision || changeling?.using_thermals))
 
 	var/list/vision = get_accumulated_vision_handlers()
 	var/new_sight = sight | vision[1]

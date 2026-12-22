@@ -18,6 +18,8 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses)
 	body_parts_covered = EYES
 	light_system = MOVABLE_LIGHT
 	var/vision_flags = 0
+	/// Draw heat on the game plate without granting through-wall sight.
+	var/thermal_vision = FALSE
 	var/prescription = 0
 	/// tg-style lighting cutoff. Null means these glasses do not alter lighting cutoff.
 	var/lighting_cutoff = null
@@ -1066,7 +1068,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses/aug)
 
 /obj/item/clothing/glasses/thermal
 	name = "optical thermal scanner"
-	desc = "Thermals in the shape of glasses."
+	desc = "These glasses highlight living creatures and hot machinery in your line of sight."
 	icon_state = "thermal"
 	item_state = "thermal"
 	sprite_sheets = list(
@@ -1075,8 +1077,8 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses/aug)
 	action_button_name = "Toggle Goggles"
 	origin_tech = list(TECH_MAGNET = 3)
 	toggleable = 1
-	vision_flags = SEE_MOBS
-	color_cutoffs = list(25, 8, 5)
+	thermal_vision = TRUE
+	lighting_cutoff = LIGHTING_CUTOFF_MEDIUM
 	flash_protection = FLASH_PROTECTION_REDUCED
 	item_flags = ITEM_FLAG_AIRTIGHT
 
@@ -1093,10 +1095,6 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses/aug)
 			if(!(M.disabilities & NEARSIGHTED))
 				M.disabilities |= NEARSIGHTED
 				addtimer(CALLBACK(M, TYPE_PROC_REF(/mob/living/carbon/human, thermal_reset_blindness)), 100)
-
-/obj/item/clothing/glasses/thermal/Initialize()
-	. = ..()
-	overlay = GLOB.global_hud.thermal
 
 /mob/living/carbon/human/proc/thermal_reset_blindness()
 	disabilities &= ~NEARSIGHTED
@@ -1297,13 +1295,9 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses/aug)
 /obj/item/clothing/glasses/eyepatch/hud/thermal
 	name = "HEATpatch"
 	desc = "A thermal-type heads-up display that connects directly to the optic nerve of the user. Double the tacticool, half the eyes."
-	vision_flags = SEE_MOBS
-	color_cutoffs = list(25, 8, 5)
+	thermal_vision = TRUE
+	lighting_cutoff = LIGHTING_CUTOFF_MEDIUM
 	eye_color = COLOR_ORANGE
-
-/obj/item/clothing/glasses/eyepatch/hud/thermal/Initialize()
-	. = ..()
-	overlay = GLOB.global_hud.thermal
 
 /obj/item/clothing/glasses/eyepatch/hud/welder
 	name = "WELDpatch"

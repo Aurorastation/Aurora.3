@@ -82,6 +82,7 @@
 		update_icon()
 
 /obj/structure/machinery/atmospherics/binary/circulator/update_icon()
+	set_thermal_signature(anchored && !(stat & (BROKEN|NOPOWER)) && recent_moles_transferred > 0 && last_temperature >= T0C + THERMAL_MACHINERY_TEMPERATURE)
 	icon_state = anchored ? "circ-assembled" : "circ-unassembled"
 	ClearOverlays()
 	if (stat & (BROKEN|NOPOWER) || !anchored)

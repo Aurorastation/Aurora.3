@@ -223,6 +223,83 @@
 	TEST_PASS("Both species retain night vision across sight updates and can switch it off.")
 	return TRUE
 
+/datum/unit_test/thermal_vision
+	name = "MOB: Thermal optics respect sight and release their rendering filters"
+	groups = list("mob")
+
+/datum/unit_test/thermal_vision/start_test()
+	var/turf/site = length(GLOB.tdome1) ? get_turf(pick(GLOB.tdome1)) : locate(/turf/simulated/floor)
+	TEST_ASSERT(site, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(site)
+	user.hud_used = new /datum/hud(user)
+	var/atom/movable/screen/plane_master/rendering_plate/game_plate/plate = user.hud_used.get_plane_master(MUTATE_PLANE(RENDER_PLANE_GAME, user))
+	var/atom/movable/screen/plane_master/thermal/heat = user.hud_used.get_plane_master(MUTATE_PLANE(THERMAL_PLANE, user))
+	TEST_ASSERT(plate && heat, "Missing game or thermal plane on the viewer's deck.")
+	user.update_sight()
+	var/original_sight = user.sight
+	var/original_cutoff = user.lighting_cutoff
+	var/obj/item/clothing/glasses/thermal/glasses = new(site)
+	TEST_ASSERT(user.equip_to_slot_if_possible(glasses, slot_glasses_str), "Could not equip thermal glasses.")
+	user.update_sight()
+	TEST_ASSERT(user.thermal_vision, "Equipped glasses did not activate thermal vision.")
+	TEST_ASSERT_EQUAL(user.sight, original_sight, "Thermal vision must not grant sight through walls.")
+	TEST_ASSERT(plate.get_filter("thermal_scene") && plate.get_filter("thermal_overlay"), "The wearer's game plate did not activate.")
+	TEST_ASSERT(heat.get_filter("thermal_visibility") && heat.get_filter("thermal_foreground"), "Missing thermal visibility masks.")
+	glasses.attack_self(user)
+	TEST_ASSERT(!user.thermal_vision, "Disabled glasses still show heat.")
+	TEST_ASSERT(!plate.get_filter("thermal_overlay") && !plate.get_filter("thermal_scene") && !heat.get_filter("thermal_visibility"), "Thermal filters survived deactivation.")
+	TEST_ASSERT_EQUAL(user.lighting_cutoff, original_cutoff, "Thermal lighting persisted after deactivation.")
+	glasses.attack_self(user)
+	TEST_ASSERT(user.thermal_vision, "Reactivating the glasses failed.")
+	user.drop_from_inventory(glasses)
+	user.update_sight()
+	TEST_ASSERT(!user.thermal_vision, "Removed glasses still show heat.")
+	qdel(glasses)
+	qdel(user)
+	TEST_PASS("Worn thermal optics toggle the game plate and respect sight flags.")
+	return TRUE
+
+/datum/unit_test/thermal_signatures
+	name = "MOB: Thermal signatures follow body state, cloaking and generator temperature"
+	groups = list("mob")
+
+/datum/unit_test/thermal_signatures/start_test()
+	var/turf/site = length(GLOB.tdome1) ? get_turf(pick(GLOB.tdome1)) : locate(/turf/simulated/floor)
+	TEST_ASSERT(site, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(site)
+	var/obj/item/cloaking_device/cloak = new(site)
+	user.put_in_hands(cloak)
+	cloak.attack_self(user)
+	TEST_ASSERT(user.cloaked && !(locate(/atom/movable/render_step/thermal) in user.vis_contents), "Cloaking did not hide body heat.")
+	cloak.attack_self(user)
+	TEST_ASSERT(locate(/atom/movable/render_step/thermal) in user.vis_contents, "Missing body heat after uncloaking.")
+	qdel(cloak)
+	qdel(user)
+
+	var/mob/living/carbon/human/synthetic = new(site, SPECIES_IPC)
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in synthetic.vis_contents), "Synthetic body emitted organic heat.")
+	qdel(synthetic)
+
+	var/mob/living/simple_animal/corgi/pet = new(site)
+	pet.set_stat(UNCONSCIOUS)
+	TEST_ASSERT(locate(/atom/movable/render_step/thermal) in pet.vis_contents, "Unconscious animal lost its heat signature.")
+	pet.set_stat(DEAD)
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in pet.vis_contents), "Dead animal retained its heat signature.")
+	pet.set_stat(CONSCIOUS)
+	TEST_ASSERT(locate(/atom/movable/render_step/thermal) in pet.vis_contents, "Revived animal lost its heat signature.")
+	qdel(pet)
+
+	var/obj/structure/machinery/power/portgen/basic/advanced/generator = new(site)
+	generator.temperature = generator.max_temperature
+	generator.process()
+	TEST_ASSERT(locate(/atom/movable/render_step/thermal) in generator.vis_contents, "A hot generator should retain residual heat.")
+	generator.temperature = 20
+	generator.process()
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in generator.vis_contents), "A cold generator should not glow.")
+	qdel(generator)
+	TEST_PASS("Living bodies and hot generators produce signatures only while eligible.")
+	return TRUE
+
 /datum/unit_test/closed_eyes
 	name = "MOB: Closing eyes blinds and protects from flashes"
 	groups = list("mob")

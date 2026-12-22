@@ -1442,6 +1442,17 @@
 	for(var/atom/movable/screen/plane_master/rendering_plate/lighting/lighting as anything in hud_used.get_true_plane_masters(RENDER_PLANE_LIGHTING))
 		lighting.set_light_cutoff(lighting_cutoff, lighting_color_cutoffs)
 
+/// Only the main map uses the wearer's sensors. Camera popups keep their own vision.
+/mob/proc/set_thermal_vision(enabled)
+	enabled = !!enabled
+	if(thermal_vision == enabled)
+		return
+	thermal_vision = enabled
+	if(!hud_used)
+		return
+	for(var/atom/movable/screen/plane_master/rendering_plate/game_plate/plate as anything in hud_used.get_true_plane_masters(RENDER_PLANE_GAME))
+		plate.set_thermal_vision(enabled)
+
 /// Can this mob see in the dark?
 /mob/proc/has_nightvision()
 	var/light_offset = lighting_cutoff

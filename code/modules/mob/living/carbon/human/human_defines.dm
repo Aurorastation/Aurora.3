@@ -101,6 +101,8 @@
 
 	var/flash_protection = 0				// Total level of flash protection
 	var/equipment_tint_total = 0			// Total level of visualy impairing items
+	/// True if any active eyewear or visor supplies thermal imaging.
+	var/equipment_thermal_vision = FALSE
 	var/equipment_vision_flags				// Extra vision flags from equipped items
 	var/equipment_see_invis					// Max see invibility level granted by equipped items
 	var/equipment_lighting_cutoff			// tg-style lighting cutoff granted by equipped vision items

@@ -176,6 +176,7 @@
 	..()
 	var/mob/living/L = target
 	L.cloaked = 1
+	L.update_thermal_signature()
 	L.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	L.update_icon()
 
@@ -200,6 +201,7 @@
 		GLOB.cloaking_devices -= invalid_cloaking_devices
 	var/mob/living/L = target
 	L.cloaked = 0
+	L.update_thermal_signature()
 	L.mouse_opacity = MOUSE_OPACITY_ICON
 	L.update_icon()
 

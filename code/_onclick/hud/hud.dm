@@ -11,7 +11,6 @@ GLOBAL_LIST(global_huds)
 	var/atom/movable/screen/blurry
 	var/list/vimpaired
 	var/atom/movable/screen/nvg
-	var/atom/movable/screen/thermal
 	var/atom/movable/screen/meson
 	var/atom/movable/screen/science
 
@@ -52,7 +51,6 @@ GLOBAL_LIST(global_huds)
 	vr_control.alpha = 120
 
 	nvg = setup_overlay("scanline", "#06ff00")
-	thermal = setup_overlay("scanline", "#ff0000")
 	meson = setup_overlay("scanline", "#9fd800")
 	science = setup_overlay("scanline", "#d600d6")
 

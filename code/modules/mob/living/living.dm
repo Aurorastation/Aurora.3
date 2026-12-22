@@ -968,6 +968,7 @@ default behaviour is:
 
 /mob/living/Initialize()
 	. = ..()
+	update_thermal_signature()
 	add_to_target_grid()
 	ability_master = new /atom/movable/screen/movable/ability_master(FALSE, src)
 
@@ -986,6 +987,10 @@ default behaviour is:
 	load_footstep_component()
 	if(footstep_sound)
 		SEND_SIGNAL(src, COMSIG_MOB_ADD_FOOTSTEP_SOUND, src, footstep_sound)
+
+/// Unconscious creatures still radiate heat. Corpses, cloaked targets and synthetic bodies do not.
+/mob/living/proc/update_thermal_signature()
+	set_thermal_signature((iscarbon(src) || isanimal(src)) && stat != DEAD && !cloaked && !isSynthetic())
 
 /mob/living/Destroy()
 	for(var/slot in held_item_slots)

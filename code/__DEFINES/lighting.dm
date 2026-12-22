@@ -138,6 +138,9 @@
 // How many tiles standard fires glow.
 #define LIGHT_RANGE_FIRE 3
 
+/// Minimum temperature in Celsius for generators and flowing gas to register on thermal optics.
+#define THERMAL_MACHINERY_TEMPERATURE 50
+
 // Lighting cutoff defines.
 // These are a percentage of how much darkness to cut off from the lighting plane.
 #define LIGHTING_CUTOFF_VISIBLE 0

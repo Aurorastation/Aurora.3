@@ -139,6 +139,10 @@
 /// Source plane for temperature haze/fog visuals before the game plate samples them.
 #define HEAT_EFFECT_PLANE 43
 
+/// Per-deck heat signatures, sampled by the main game plate for thermal viewers.
+#define THERMAL_PLANE 44
+#define THERMAL_RENDER_TARGET "*THERMAL_RENDER_TARGET"
+
 // The largest plane here must still be less than RENDER_PLANE_GAME.
 
 //---------- Rendering -------------

@@ -433,12 +433,45 @@
 	. = ..()
 	if(!. || !mymob)
 		return .
+	if(home.key == PLANE_GROUP_MAIN)
+		set_thermal_vision(mymob.thermal_vision)
 	RegisterSignal(mymob, SIGNAL_ADDTRAIT(TRAIT_FOV_APPLIED), PROC_REF(fov_enabled), override = TRUE)
 	RegisterSignal(mymob, SIGNAL_REMOVETRAIT(TRAIT_FOV_APPLIED), PROC_REF(fov_disabled), override = TRUE)
 	if(HAS_TRAIT(mymob, TRAIT_FOV_APPLIED))
 		fov_enabled(mymob)
 	else
 		fov_disabled(mymob)
+
+/// Cool the lit scene, then composite this deck's heat before displacement, FOV and the HUD.
+/atom/movable/screen/plane_master/rendering_plate/game_plate/proc/set_thermal_vision(enabled)
+	if(enabled == !!get_filter("thermal_scene"))
+		return
+	var/atom/movable/screen/plane_master/thermal/signatures = home.get_plane(GET_NEW_PLANE(THERMAL_PLANE, offset))
+	if(!signatures)
+		return
+
+	if(!enabled)
+		remove_filter(list("thermal_scene", "thermal_overlay"))
+		signatures.remove_filter(list("thermal_glow", "thermal_visibility", "thermal_foreground", "thermal_roof", "thermal_canopy"))
+		return
+
+	// Clip the glow as well as its source. Never paint into unseen tiles or over foreground cover.
+	signatures.add_filter("thermal_glow", 1, bloom_filter(threshold = COLOR_BLACK, size = 3, offset = 1, alpha = 110))
+	signatures.add_filter("thermal_visibility", 2, alpha_mask_filter(render_source = OFFSET_RENDER_TARGET(LIGHT_MASK_RENDER_TARGET, offset)))
+	var/static/list/cover_planes = list("thermal_foreground" = ABOVE_GAME_PLANE, "thermal_roof" = ROOF_PLANE, "thermal_canopy" = TREE_CANOPY_PLANE)
+	for(var/filter_name in cover_planes)
+		var/atom/movable/screen/plane_master/cover = home.get_plane(GET_NEW_PLANE(cover_planes[filter_name], offset))
+		if(cover?.render_target)
+			signatures.add_filter(filter_name, 3, alpha_mask_filter(render_source = cover.render_target, flags = MASK_INVERSE))
+
+	add_filter("thermal_scene", -2, color_matrix_filter(list(
+		0.08, 0.12, 0.17, 0,
+		0.15, 0.24, 0.34, 0,
+		0.03, 0.04, 0.06, 0,
+		0, 0, 0, 1,
+		0, 0, 0, 0,
+	)))
+	add_filter("thermal_overlay", -1, layering_filter(render_source = signatures.render_target, blend_mode = BLEND_INSET_OVERLAY))
 
 /atom/movable/screen/plane_master/rendering_plate/game_plate/proc/fov_enabled(mob/source)
 	SIGNAL_HANDLER

@@ -8,6 +8,8 @@
 	pass_flags_self = PASSMOB
 	/// Determines how much of the lighting plane darkness this mob can cut through.
 	var/lighting_cutoff = LIGHTING_CUTOFF_VISIBLE
+	/// Whether the main map should composite heat signatures over the scene.
+	var/thermal_vision = FALSE
 	var/client/canon_client
 	var/lighting_cutoff_red = 0
 	var/lighting_cutoff_green = 0

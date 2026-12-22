@@ -53,6 +53,7 @@
 	return ..()
 
 /obj/structure/machinery/space_heater/update_icon()
+	set_thermal_signature(on && active > 0)
 	ClearOverlays()
 	if(panel_open)
 		AddOverlays("sheater-open")
