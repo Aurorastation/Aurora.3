@@ -252,3 +252,6 @@
 #define TRAIT_AGGRESSIVE_GRAB "aggressive_grab"
 /// All living plant/fungal fauna EG: Pine Trees, Walking Mushrooms, Killer Tomatoes
 #define TRAIT_MC_PLANT "plant_fauna"
+
+/// Allows the mob to operate ship and shuttle consoles regardless of Pilot: Spacecraft skill level, without granting any skill bonuses.
+#define TRAIT_CAN_PILOT_SHIPS "can_pilot_ships"

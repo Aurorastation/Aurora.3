@@ -3,6 +3,7 @@
 /datum/shuttle
 	var/name = ""
 	var/warmup_time = 0
+	var/pilot_skill_level = null
 	var/moving_status = SHUTTLE_IDLE
 
 	/// Can be both a single area type or a list of areas.
@@ -108,7 +109,7 @@
 		if(!fuel_check(TRUE)) // Check for fuel, but don't use any.
 			return
 		playsound(current_location, sound_takeoff, 25, 20)
-	spawn(warmup_time*10)
+	spawn(get_effective_warmup_time())
 		if(moving_status == SHUTTLE_IDLE)
 			return	//someone cancelled the launch
 
@@ -134,7 +135,7 @@
 		if(!fuel_check(TRUE)) // Check for fuel, but don't use any.
 			return
 		playsound(current_location, sound_takeoff, 50, 20)
-	spawn(warmup_time*10)
+	spawn(get_effective_warmup_time())
 		if(moving_status == SHUTTLE_IDLE)
 			return	//someone cancelled the launch
 
@@ -160,6 +161,12 @@
 				attempt_move(start_location) //try to go back to where we started. If that fails, I guess we're stuck in the interim location
 
 		moving_status = SHUTTLE_IDLE
+
+/datum/shuttle/proc/get_effective_warmup_time()
+	if(isnull(pilot_skill_level))
+		return warmup_time * 10
+	var/mod = max(0.5, 1 - (pilot_skill_level - SKILL_LEVEL_FAMILIAR) * 0.15)
+	return warmup_time * 10 * mod
 
 /datum/shuttle/proc/fuel_check()
 	return 1 //fuel check should always pass in non-overmap shuttles (they have magic engines)

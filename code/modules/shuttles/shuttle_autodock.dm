@@ -120,6 +120,7 @@
 
 	next_location = null
 	in_use = null	//release lock
+	pilot_skill_level = null
 
 /datum/shuttle/autodock/proc/get_travel_time()
 	if(is_station_level(current_location.loc.z) && is_station_level(next_location.loc.z) && move_time > minimum_move_time)
@@ -176,6 +177,7 @@
 	moving_status = SHUTTLE_IDLE
 	set_process_state(WAIT_FINISH)
 	in_use = null
+	pilot_skill_level = null
 
 	//whatever we were doing with docking: stop it, then redock
 	force_undock()

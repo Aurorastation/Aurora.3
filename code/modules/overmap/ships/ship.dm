@@ -361,15 +361,15 @@
 		return TRUE
 	return FALSE
 
-/obj/effect/overmap/visitable/ship/proc/turn_ship(var/new_dir)
-	burn(0.25)
+/obj/effect/overmap/visitable/ship/proc/turn_ship(var/new_dir, var/power_modifier = 1)
+	burn(0.25 * power_modifier)
 	var/angle = new_dir == WEST ? 45 : -45
 	dir = turn(dir, angle)
 	update_icon()
 	last_turn = world.time
 
-/obj/effect/overmap/visitable/ship/proc/combat_turn(var/new_dir)
-	burn(1.0)
+/obj/effect/overmap/visitable/ship/proc/combat_turn(var/new_dir, var/power_modifier = 1)
+	burn(1.0 * power_modifier)
 	var/angle = -45
 	if(new_dir == WEST)
 		angle = 45
@@ -403,8 +403,8 @@
 			L.playsound_local(soundin = 'sound/machines/thruster.ogg', vol = 50)
 	last_combat_turn = world.time
 
-/obj/effect/overmap/visitable/ship/proc/combat_roll(var/new_dir)
-	burn()
+/obj/effect/overmap/visitable/ship/proc/combat_roll(var/new_dir, var/power_modifier = 1)
+	burn(power_modifier)
 	var/dir_to_move = turn(dir, new_dir == WEST ? 90 : -90)
 	forceMove(get_step(src, dir_to_move))
 	for(var/mob/living/L in GLOB.living_mob_list)
