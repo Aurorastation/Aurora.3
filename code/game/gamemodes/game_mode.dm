@@ -293,11 +293,11 @@ GLOBAL_LIST_EMPTY(additional_antag_types)
 	if(GLOB.evacuation_controller && auto_recall_shuttle)
 		GLOB.evacuation_controller.auto_recall(1)
 
+	var/singleton/canonicity/round_canon = GET_SINGLETON(SSticker.round_canon)
 	if(round_canon.should_spawn_storyteller && SSodyssey.non_odyssey_storyteller_landmark && !length(SSodyssey.storytellers))
 		var/turf/T = get_turf(SSodyssey.non_odyssey_storyteller_landmark)
 		if(istype(T))
 			new /mob/abstract/ghost/storyteller(T)
-			SSodyssey.roundstart_storyteller_spawned = TRUE
 		else
 			message_admins(SPAN_WARNING("Normal-round storyteller not spawned due to missing landmark turf."))
 
