@@ -55,3 +55,42 @@
 
 	TEST_PASS("Shuttle offsets rotated correctly for every cardinal orientation.")
 	return TRUE
+
+/datum/unit_test/shuttle_docking_air
+	name = "SHUTTLE: Docking skips pumping only for clean, equalized air."
+	groups = list("generic")
+
+/datum/unit_test/shuttle_docking_air/start_test()
+	var/datum/computer/file/embedded_program/airlock/docking/program = new
+	var/datum/gas_mixture/earth_standard/sample = new
+	TEST_ASSERT(program.is_cabin_air(sample), "Standard cabin air failed the docking check.")
+	TEST_ASSERT(!program.can_skip_dock_cycle(), "Default data without live instruments bypassed cycling.")
+	program.memory["internal_sensor_pressure"] = ONE_ATMOSPHERE / 2
+	TEST_ASSERT(!program.is_cabin_air(sample), "A pressure mismatch bypassed cycling.")
+	program.memory["internal_sensor_pressure"] = ONE_ATMOSPHERE
+	sample.adjust_gas(GAS_NITROGEN, -1)
+	sample.adjust_gas(GAS_PHORON, 1)
+	TEST_ASSERT(!program.is_cabin_air(sample), "Contamination at matching pressure bypassed cycling.")
+	qdel(sample)
+	qdel(program)
+	TEST_PASS("Docking checks pressure and composition and requires live instruments.")
+	return TRUE
+
+/datum/unit_test/shuttle_hangar_controllers
+	name = "SHUTTLE: Horizon hangars have matching shuttle controllers."
+	groups = list("map")
+	map_path = list("sccv_horizon")
+
+/datum/unit_test/shuttle_hangar_controllers/start_test()
+	for(var/shuttle_name in list("Intrepid", "Quark", "Spark", "Canary"))
+		var/datum/shuttle/autodock/overmap/shuttle = SSshuttle.shuttles[shuttle_name]
+		TEST_ASSERT_NOTNULL(shuttle, "Missing [shuttle_name] shuttle.")
+		var/datum/computer/file/embedded_program/docking/onboard = SSshuttle.docking_registry[shuttle.dock_target]
+		var/obj/effect/shuttle_landmark/home = SSshuttle.get_landmark(initial(shuttle.current_location))
+		var/obj/structure/machinery/embedded_controller/radio/ship_port = onboard?.master
+		var/obj/structure/machinery/embedded_controller/radio/hangar_port = home?.docking_controller?.master
+		TEST_ASSERT_NOTNULL(ship_port, "No [shuttle_name] controller for [shuttle.dock_target].")
+		TEST_ASSERT_NOTNULL(hangar_port, "Missing [shuttle_name] hangar controller.")
+		TEST_ASSERT_EQUAL(ship_port.frequency, hangar_port.frequency, "Mismatched [shuttle_name] docking frequencies.")
+	TEST_PASS("All four Horizon hangars have matching controllers.")
+	return TRUE

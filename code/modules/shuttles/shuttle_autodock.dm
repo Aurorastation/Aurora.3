@@ -88,13 +88,7 @@
 	switch(process_state)
 		if (WAIT_LAUNCH)
 			if(check_undocked())
-				//*** ready to go
-				if(next_location.is_valid(src))
-					process_launch()
-					set_process_state(WAIT_ARRIVE)
-				else
-					set_process_state(IDLE_STATE)
-					in_use = null
+				process_launch()
 
 		if (FORCE_LAUNCH)
 			process_launch()
@@ -103,7 +97,6 @@
 			if (moving_status == SHUTTLE_IDLE)
 				//*** we made it to the destination, update stuff
 				process_arrived()
-				set_process_state(WAIT_FINISH)
 
 		if (WAIT_FINISH)
 			if (world.time > last_dock_attempt_time + DOCK_ATTEMPT_TIMEOUT || check_docked())
@@ -120,6 +113,7 @@
 
 	next_location = null
 	in_use = null	//release lock
+	set_process_state(WAIT_FINISH)
 
 /datum/shuttle/autodock/proc/get_travel_time()
 	if(is_station_level(current_location.loc.z) && is_station_level(next_location.loc.z) && move_time > minimum_move_time)
@@ -177,7 +171,8 @@
 	set_process_state(WAIT_FINISH)
 	in_use = null
 
-	//whatever we were doing with docking: stop it, then redock
+	// Do not time out against the previous dock attempt while waiting to redock.
+	last_dock_attempt_time = world.time
 	force_undock()
 	spawn(1 SECOND)
 		dock()
