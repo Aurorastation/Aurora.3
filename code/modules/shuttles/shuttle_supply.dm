@@ -42,7 +42,7 @@
 /datum/shuttle/autodock/ferry/supply/New(var/_name, var/obj/effect/shuttle_landmark/start_waypoint)
 	..(_name, start_waypoint)
 	SScargo.shuttle = src
-	addtimer(CALLBACK(src, PROC_REF(prepare_elevator)), 1 MINUTE) // pseudo initialize. We give mapload some time before initializing rest of the properties
+	prepare_elevator()
 
 /datum/shuttle/autodock/ferry/supply/proc/prepare_elevator()
 	var/obj/dest_helper = SSshuttle.cargo_dest_helper
