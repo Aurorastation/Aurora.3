@@ -1,0 +1,4 @@
+author: geeves
+delete-after: True
+changes:
+  - rscadd: "In addition to the recently added typewriter click for speech, you can now select different options by going to Character Setup > Global > Audio."

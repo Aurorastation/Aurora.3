@@ -6,6 +6,7 @@ import { ListInputModal } from './ListInputModal';
 type ListInputData = {
   init_value: string;
   items: string[];
+  preview_items?: string[];
   large_buttons: boolean;
   message: string;
   timeout: number;
@@ -19,13 +20,17 @@ export const ListInputWindow = () => {
     message = '',
     init_value,
     large_buttons,
+    preview_items,
     timeout,
     title,
   } = data;
 
   // Dynamically changes the window height based on the message.
   const windowHeight =
-    325 + Math.ceil(message.length / 3) + (large_buttons ? 5 : 0);
+    325 +
+    Math.ceil(message.length / 3) +
+    (large_buttons ? 5 : 0) +
+    (preview_items?.length ? 32 : 0);
 
   return (
     <Window title={title} width={325} height={windowHeight}>
@@ -35,6 +40,8 @@ export const ListInputWindow = () => {
           items={items}
           default_item={init_value}
           message={message}
+          previewItems={preview_items}
+          onPreview={(entry) => act('preview', { entry })}
           on_selected={(entry) => act('submit', { entry })}
           on_cancel={() => act('cancel')}
         />
