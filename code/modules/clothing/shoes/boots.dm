@@ -90,16 +90,26 @@
 /obj/item/clothing/shoes/workboots/gravshoes/equipped(mob/user, slot, assisted_equip)
 	. = ..()
 	if(slot == slot_shoes_str)
-		ADD_TRAIT(user, TRAIT_ZERO_GRAVITY_FOOTING, REF(src))
+		set_footing(user, TRUE)
 
 /obj/item/clothing/shoes/workboots/gravshoes/dropped(mob/user)
-	if(user)
-		REMOVE_TRAIT(user, TRAIT_ZERO_GRAVITY_FOOTING, REF(src))
+	set_footing(user, FALSE)
 	return ..()
 
 /obj/item/clothing/shoes/workboots/gravshoes/on_slotmove(mob/user, slot)
-	REMOVE_TRAIT(user, TRAIT_ZERO_GRAVITY_FOOTING, REF(src))
+	set_footing(user, FALSE)
 	return ..()
+
+/obj/item/clothing/shoes/workboots/gravshoes/proc/set_footing(mob/user, active)
+	if(!user || active == HAS_TRAIT_FROM(user, TRAIT_ZERO_GRAVITY_FOOTING, REF(src)))
+		return
+
+	if(active)
+		ADD_TRAIT(user, TRAIT_ZERO_GRAVITY_FOOTING, REF(src))
+	else
+		REMOVE_TRAIT(user, TRAIT_ZERO_GRAVITY_FOOTING, REF(src))
+
+	user.custom_emote(VISIBLE_MESSAGE, "clicks their heels together.")
 
 /obj/item/clothing/shoes/workboots/toeless
 	name = "toe-less workboots"
