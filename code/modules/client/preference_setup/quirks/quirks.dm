@@ -46,6 +46,7 @@
 	)
 
 /datum/category_item/player_setup_item/quirks/load_character_special(savefile/S)
+	SSquirks.ensure_quirks_loaded()
 	var/loaded_quirks = pref.quirks
 	if(istext(loaded_quirks))
 		try
@@ -78,6 +79,7 @@
 		pref.quirks[quirk.type] = length(quirk.selections) ? value : TRUE
 
 /datum/category_item/player_setup_item/quirks/sanitize_character(sql_load = FALSE)
+	SSquirks.ensure_quirks_loaded()
 	if(!islist(pref.quirks))
 		pref.quirks = list()
 
@@ -146,8 +148,9 @@
 		current_category = selected_category.name
 
 	var/list/quirk_data = list()
+	var/list/effective_quirks = pref.get_effective_quirks()
 	for(var/singleton/quirk/quirk as anything in SSquirks.quirk_tree[selected_category])
-		var/selected = (quirk.type in pref.quirks)
+		var/selected = (quirk.type in effective_quirks)
 		var/available = quirk.can_select(pref)
 		quirk_data += list(list(
 			"type" = "[quirk.type]",
@@ -156,10 +159,11 @@
 			"point_cost" = quirk.get_point_cost(pref),
 			"slot_cost" = quirk.get_slot_cost(pref),
 			"selected" = selected,
+			"required" = quirk.is_required_for_background(pref),
 			"available" = available,
 			"unavailable_reason" = available ? null : quirk.get_unavailable_reason(pref),
 			"selections" = quirk.selections,
-			"selection" = selected && length(quirk.selections) ? pref.quirks[quirk.type] : null
+			"selection" = selected && length(quirk.selections) ? effective_quirks[quirk.type] : null
 		))
 
 	var/list/costs = get_quirk_costs(pref.quirks)
@@ -190,6 +194,8 @@
 	var/quirk_path = text2path(quirk_identifier)
 	var/singleton/quirk/quirk = GET_SINGLETON(quirk_path)
 	if(!istype(quirk) || !(quirk in SSquirks.all_quirks))
+		return TOPIC_NOACTION
+	if(quirk.is_required_for_background(pref))
 		return TOPIC_NOACTION
 
 	if(href_list["select"])

@@ -407,6 +407,23 @@
 /mob/living/carbon/human/get_hearing_sensitivity()
 	return species.hearing_sensitivity
 
+/// Distinguishes acquired hearing loss from the permanent deafness disability.
+/mob/living/carbon/human/proc/get_hearing_scan_result()
+	if(sdisabilities & DEAF)
+		return "Permanent, untreatable hearing loss."
+	if(ear_damage >= HEARING_DAMAGE_LIMIT)
+		return "Persistent hearing loss."
+	if(ear_deaf > 0)
+		return "Temporary hearing loss."
+	return "No issues"
+
+/mob/living/carbon/human/proc/get_hearing_scan_color()
+	if((sdisabilities & DEAF) || ear_damage >= HEARING_DAMAGE_LIMIT)
+		return "red"
+	if(ear_deaf > 0)
+		return "orange"
+	return "green"
+
 /mob/living/carbon/human/proc/is_listening()
 	if(src in GLOB.intent_listener)
 		return TRUE

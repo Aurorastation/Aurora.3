@@ -581,3 +581,33 @@
 	container_type = "box"
 	groupable = FALSE
 	spawn_amount = 1
+
+/singleton/cargo_item/christmas_decorations
+	category = "recreation"
+	name = "christmas decorations"
+	supplier = "orion"
+	description = "A bundle of Christmas lights, garlands, stickers, and everything you need to give your workplace a proper Christmas makeover!"
+	price = 15
+	items = list(
+		/obj/item/storage/box/xmas_decorations,
+		/obj/item/storage/box/xmas_toy_bundle
+	)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/deluxe_christmas_decorations
+	category = "recreation"
+	name = "christmas decorations, deluxe bundle"
+	supplier = "orion"
+	description = "A deluxe bundle of Christmas decorations and more to give your workplace a proper Christmas makeover!"
+	price = 40
+	items = list(
+		/obj/item/storage/box/xmas_decorations,
+		/obj/item/storage/box/xmas_toy_bundle,
+		/obj/item/storage/box/santa_hat_bundle,
+		/obj/item/storage/box/partypopper
+	)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 2

@@ -44,6 +44,9 @@
 
 	var/affected_by_emp_until = 0
 
+/obj/structure/machinery/camera/fireproof
+	uses_material_fire_damage = FALSE
+
 /obj/structure/machinery/camera/Initialize()
 	wires = new(src)
 	assembly = new(src)

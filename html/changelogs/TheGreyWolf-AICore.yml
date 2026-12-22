@@ -1,4 +1,0 @@
-author: TheGreyWolf
-delete-after: true
-changes:
-  - bugfix: "Fixed the chance of two AIs spawning in a round."

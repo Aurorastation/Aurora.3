@@ -528,7 +528,7 @@
 		shock_damage *= 0.4
 		playsound(loc, SFX_SPARKS, 50, 1, -1)
 
-	if (effective_shock_damage > 15)
+	if (effective_shock_damage > 18)
 		visible_message(
 		SPAN_WARNING("[src] was shocked by the [source]!"),
 		SPAN_DANGER("You feel a powerful shock course through your body!"),
@@ -537,11 +537,18 @@
 		Stun(10)//This should work for now, more is really silly and makes you lay there forever
 		Weaken(10)
 
-	else
+	else if (effective_shock_damage > 1)
 		visible_message(
 		SPAN_WARNING("[src] was mildly shocked by the [source]."),
 		SPAN_WARNING("You feel a mild shock course through your body."),
 		SPAN_WARNING("You hear a light zapping.")
+		)
+
+	else
+		visible_message(
+		SPAN_WARNING("[src] resisted the shock from the [source]."),
+		SPAN_WARNING("You feel a tingle where the [source] touched your body."),
+		SPAN_WARNING("You hear a tiny spark.")
 		)
 
 	spark(loc, 5, GLOB.alldirs)
@@ -1493,6 +1500,8 @@
 			remove_language(species.default_language)
 		// Clear out their species abilities.
 		species.remove_inherent_verbs(src)
+		if(species.name == SPECIES_REVENANT)
+			REMOVE_TRAIT(src, TRAIT_IGNORE_ELEVATION, SPECIES_REVENANT)
 		holder_type = null
 
 	species = GLOB.all_species[new_species]

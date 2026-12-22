@@ -237,7 +237,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 		limb.add_autopsy_data("Mauling by [src.name]")
 
 /mob/living/simple_animal/hostile/proc/AttackingTarget()
-	if(QDELETED(last_found_target) || !see_target(last_found_target) || !Adjacent(last_found_target))
+	if(QDELETED(last_found_target) || !see_target(last_found_target) || last_found_target.IsObscured() || !Adjacent(last_found_target))
 		LoseTarget()
 		return
 
@@ -444,7 +444,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 			var/obj/found_obj = null
 
 			found_obj = locate(/obj/effect/energy_field) in target_turf
-			if(found_obj && !found_obj.invisibility && found_obj.density)
+			if(found_obj && !found_obj.invisibility && found_obj.density && !found_obj.IsObscured())
 				var/obj/effect/energy_field/e = found_obj
 				e.damage_field(rand(0.5, 1.5))
 				visible_message(SPAN_DANGER("[capitalize_first_letters(src.name)] [attacktext] \the [e]!"))
@@ -454,8 +454,15 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 				hostile_last_attack = world.time
 				return TRUE
 
+			for(var/obj/structure/machinery/door/blast/shutters/shutter in target_turf)
+				if(!shutter.density || shutter.IsObscured())
+					continue
+				shutter.attack_generic(src, rand(melee_damage_lower, melee_damage_upper), attacktext, TRUE)
+				hostile_last_attack = world.time
+				return TRUE
+
 			found_obj = locate(/obj/structure/window) in target_turf
-			if(found_obj)
+			if(found_obj && !found_obj.IsObscured())
 				if((found_obj.atom_flags & ATOM_FLAG_CHECKS_BORDER) && found_obj.dir != REVERSE_DIR(card_dir))
 					continue
 				found_obj.attack_generic(src, rand(melee_damage_lower, melee_damage_upper), attacktext, TRUE)
@@ -463,19 +470,19 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 				return TRUE
 
 			found_obj = locate(/obj/structure/window_frame) in target_turf
-			if(found_obj)
+			if(found_obj && !found_obj.IsObscured())
 				found_obj.attack_generic(src, rand(melee_damage_lower, melee_damage_upper), attacktext, TRUE)
 				hostile_last_attack = world.time
 				return TRUE
 
 			found_obj = locate(/obj/structure/closet) in target_turf
-			if(found_obj)
+			if(found_obj && !found_obj.IsObscured())
 				found_obj.attack_generic(src, rand(melee_damage_lower, melee_damage_upper), attacktext, TRUE)
 				hostile_last_attack = world.time
 				return TRUE
 
 			found_obj = locate(/obj/structure/table) in target_turf
-			if(found_obj)
+			if(found_obj && !found_obj.IsObscured())
 				var/obj/structure/table/table = found_obj
 				if(!table.maxhealth)
 					continue
@@ -484,19 +491,21 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 				return TRUE
 
 			found_obj = locate(/obj/structure/grille) in target_turf
-			if(found_obj)
+			if(found_obj && !found_obj.IsObscured())
 				found_obj.attack_generic(src, rand(melee_damage_lower, melee_damage_upper), attacktext, TRUE)
 				hostile_last_attack = world.time
 				return TRUE
 
 			found_obj = locate(/obj/structure/girder) in target_turf
-			if(found_obj)
+			if(found_obj && !found_obj.IsObscured())
 				found_obj.attack_generic(src, rand(melee_damage_lower, melee_damage_upper), attacktext, TRUE)
 				hostile_last_attack = world.time
 				return TRUE
 
 			found_obj = null
 			for (var/obj/structure/barricade/B in target_turf)
+				if(B.IsObscured())
+					continue
 				found_obj = B
 				break
 			if(found_obj)

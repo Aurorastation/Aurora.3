@@ -349,6 +349,12 @@
 	icon_state = "pill19"
 	reagents_to_add = list(/singleton/reagent/cetahydramine = 5)
 
+/obj/item/reagent_containers/pill/inacusiate
+	name = "5u Inacusiate Pill"
+	desc = "Used to treat acquired hearing loss."
+	icon_state = "pill19"
+	reagents_to_add = list(/singleton/reagent/inacusiate = 5)
+
 /obj/item/reagent_containers/pill/skrell_nootropic
 	name = "5u Co'qnixq Wuxi Pill"
 	desc = "Used to treat dementia."

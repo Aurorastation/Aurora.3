@@ -422,9 +422,11 @@ ABSTRACT_TYPE(/obj/item/gun)
 		return FALSE
 
 	if(!user)
-		// Automated controllers must explicitly own and authorize this gun. Preserve their
-		// existing policy: no mob safety, firing-pin, clumsiness or reliability checks.
+		// Automated controllers must explicitly own and authorize this gun.
+		// Firing pins still apply, even when there is no mob operating the trigger.
 		if(QDELETED(controller) || !controller.can_operate_gun(src) || world.time < next_fire_time)
+			return FALSE
+		if(needspin && (!pin || (!pin.emagged && !pin.pin_auth())))
 			return FALSE
 		next_fire_time = world.time + get_appropriate_delay()
 		return TRUE
@@ -961,7 +963,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 		if(!isnull(accuracy_wielded))
 			accuracy = initial(accuracy)
 
-/obj/item/gun/throw_at()
+/obj/item/gun/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	..()
 	update_maptext()
 
