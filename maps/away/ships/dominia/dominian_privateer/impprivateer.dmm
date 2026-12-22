@@ -182,6 +182,15 @@
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
+"cs" = (
+/obj/structure/bunk_bed,
+/obj/structure/curtain/open/bed,
+/obj/effect/ghostspawpoint{
+	name = "gs-privateerpriest";
+	identifier = "imperial_privateer_priest"
+	},
+/turf/simulated/floor/tiled/gunmetal,
+/area/space)
 "ct" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/fuel{
 	dir = 8
@@ -392,11 +401,12 @@
 /turf/simulated/floor,
 /area/space)
 "eX" = (
-/obj/structure/bunk_bed,
-/obj/structure/curtain/open/bed,
+/obj/structure/bed/stool/chair{
+	dir = 1
+	},
 /obj/effect/ghostspawpoint{
-	name = "gs-privateerpriest";
-	identifier = "imperial_privateer_priest"
+	name = "gs- privateercrew";
+	identifier = "imperial_privateer"
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -416,16 +426,6 @@
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	name = "EVA Equipment";
 	req_one_access = list(113)
-	},
-/turf/simulated/floor/tiled/gunmetal,
-/area/space)
-"fL" = (
-/obj/structure/bed/stool/chair{
-	dir = 1
-	},
-/obj/effect/ghostspawpoint{
-	name = "gs- privateercrew";
-	identifier = "imperial_privateer"
 	},
 /turf/simulated/floor/tiled/gunmetal,
 /area/space)
@@ -2514,7 +2514,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 8
 	},
-/obj/effect/map_effect/marker/airlock/sol_frigate/mid_starboard,
 /turf/simulated/floor/tiled/dark/full,
 /area/space)
 "Ef" = (
@@ -3574,7 +3573,6 @@
 	pixel_y = 25
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/map_effect/marker/airlock/sol_frigate/mid_starboard,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /turf/simulated/floor/tiled/dark/full,
 /area/space)
@@ -3928,6 +3926,13 @@
 "Xj" = (
 /obj/random/dirt_75,
 /turf/simulated/floor,
+/area/space)
+"Xl" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/obj/effect/overmap/visitable/ship/dominian_privateer,
+/turf/simulated/floor/tiled/gunmetal,
 /area/space)
 "Xo" = (
 /obj/structure/table/steel,
@@ -39316,7 +39321,7 @@ PQ
 vA
 mv
 TG
-fL
+eX
 KZ
 KZ
 YJ
@@ -39575,7 +39580,7 @@ ms
 MN
 Kv
 KZ
-eX
+cs
 cv
 Ws
 KZ
@@ -42658,7 +42663,7 @@ lF
 ZE
 KZ
 zy
-tN
+Xl
 ez
 uj
 KZ
