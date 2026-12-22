@@ -6,6 +6,7 @@
 	var/track_footprint = 0
 
 /obj/item/reagent_containers/glass/rag
+	crafting_category = CRAFTING_CATEGORY_TOOLS
 	name = "rag"
 	desc = "For cleaning up messes, you suppose."
 	w_class = WEIGHT_CLASS_TINY
@@ -27,6 +28,21 @@
 	var/cleantime = 30
 	var/last_clean
 	var/clean_msg = FALSE
+
+/datum/crafting_recipe/rag
+	result = /obj/item/reagent_containers/glass/rag
+	title = "Rags (1–3)"
+	requirements = list(MATERIAL_CLOTH = 1)
+	tool = CRAFTING_TOOL_SHARP
+	time = 2 SECONDS
+
+/datum/crafting_recipe/rag/wait_for_craft(mob/living/user, list/parts, delay)
+	var/obj/item/blade = parts[2]
+	return blade.use_tool(parts[1], user, delay, volume = 50)
+
+/datum/crafting_recipe/rag/make_item(mob/living/user, list/parts)
+	for(var/index in 1 to rand(1, 3))
+		new result(user.loc)
 
 /obj/item/reagent_containers/glass/rag/Initialize()
 	. = ..()

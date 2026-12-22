@@ -665,27 +665,6 @@ By design, d1 is the smallest direction and d2 is the highest
 		w_class = WEIGHT_CLASS_SMALL
 		slot_flags = SLOT_BELT
 
-/obj/item/stack/cable_coil/verb/make_restraint()
-	set name = "Make Cable Restraints"
-	set category = "Object"
-	set src in usr
-
-	if(ishuman(usr) && !usr.restrained() && !usr.stat && !usr.paralysis && ! usr.stunned)
-		if(!isturf(usr.loc))
-			return
-		if(src.amount <= 14)
-			to_chat(usr, SPAN_WARNING("You need at least 15 lengths to make restraints!"))
-			return
-		to_chat(usr, SPAN_NOTICE("You start winding some cable together to make some restraints."))
-		if(do_after(usr, 150))
-			var/obj/item/handcuffs/cable/cuffs = new /obj/item/handcuffs/cable(usr.loc, color)
-			to_chat(usr, SPAN_NOTICE("You wind some cable together to make some restraints."))
-			playsound(src.loc, 'sound/weapons/cablecuff.ogg', 30, 1, -2)
-			use(15)
-			usr.put_in_hands(cuffs)
-	else
-		to_chat(usr, SPAN_WARNING("You cannot do that."))
-
 /obj/item/stack/cable_coil/cyborg
 	name = "cable coil synthesizer"
 	desc = "A device that makes cable."

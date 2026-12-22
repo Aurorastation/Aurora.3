@@ -13,6 +13,7 @@
 	layer = HUD_BASE_LAYER
 
 /obj/item/storage
+	crafting_category = CRAFTING_CATEGORY_STORAGE
 	name = "storage"
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -821,6 +822,11 @@
 			for(var/i=0, i<starts_with[t], i++)
 				new t(src)
 	return
+
+/// Crafted containers start empty, even when the mapped variant comes stocked.
+/obj/item/storage/on_stack_crafted(quantity, mob/user)
+	for(var/obj/item/content in contents)
+		qdel(content)
 
 /obj/item/storage/Initialize(mapload, defer_shrinkwrap = FALSE)
 	. = ..()

@@ -1,4 +1,5 @@
 /obj/item/clothing/head/helmet
+	crafting_category = CRAFTING_CATEGORY_ARMOR_SHIELDS
 	name = "helmet"
 	desc = "Standard Security gear. Protects the head from impacts."
 	maxhealth = 250

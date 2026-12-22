@@ -1,4 +1,6 @@
 /obj/item/reagent_containers/chem_disp_cartridge
+	CRAFTING_RECIPE(reagent_dispenser_cartridge_large, list(MATERIAL_PLASTIC = 5), title = "reagent dispenser cartridge (large)", tool = CRAFTING_TOOL_SHARP)
+	crafting_category = CRAFTING_CATEGORY_MEDICAL
 	name = "chemical dispenser cartridge"
 	desc = "This goes in a chemical dispenser."
 	icon = 'icons/obj/item/reagent_containers/cartridge.dmi'

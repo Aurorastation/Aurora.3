@@ -1,4 +1,6 @@
 /obj/structure/easel
+	CRAFTING_RECIPE(easel, list(MATERIAL_WOOD), time = 15, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_HAMMER)
+	crafting_category = CRAFTING_CATEGORY_HOUSEWARES
 	name = "easel"
 	desc = "Only for the finest of art!"
 	icon = 'icons/obj/canvas.dmi'

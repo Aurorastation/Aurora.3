@@ -13,7 +13,6 @@
 	gender = PLURAL
 	origin_tech = list(TECH_MATERIAL = 1)
 	item_flags = ITEM_FLAG_HELD_MAP_TEXT
-	var/list/datum/stack_recipe/recipes
 	var/singular_name
 	var/amount = 1
 	var/max_amount //also see stack recipes initialisation, param "max_res_amount" must be equal to this max_amount
@@ -28,6 +27,24 @@
 	var/icon_has_variants = FALSE
 	icon = 'icons/obj/item/stacks/materials.dmi'
 	contained_sprite = TRUE
+
+/obj/item/stack/crafting_units()
+	return get_amount()
+
+/obj/item/stack/consume_for_crafting(mob/living/user, quantity)
+	use(quantity)
+
+/obj/item/stack/on_assembled(mob/living/user)
+	add_to_stacks(user)
+
+/obj/item/stack/on_stack_crafted(quantity, mob/user)
+	amount = quantity
+	update_icon()
+	if(user)
+		add_to_stacks(user)
+
+/obj/item/stack/proc/crafting_key()
+	return stacktype
 
 /obj/item/stack/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -58,12 +75,6 @@
 /obj/item/stack/LateInitialize()
 	check_maptext(MAPTEXT_TINY_UNICODE(get_amount()))
 
-/obj/item/stack/Destroy()
-	if (src && usr && usr.machine == src)
-		usr << browse(null, "window=stack")
-		usr.unset_machine()
-	return ..()
-
 /obj/item/stack/update_icon()
 	check_maptext(MAPTEXT_TINY_UNICODE(get_amount()))
 
@@ -77,9 +88,6 @@
 	else
 		icon_state = "[initial(icon_state)]_3"
 
-/obj/item/stack/attack_self(mob/user)
-	list_recipes(user, recipes)
-
 /// Find the flooring this stack would install over exposed plating.
 /obj/item/stack/proc/get_build_flooring()
 	var/list/flooring_types = GET_SINGLETON_SUBTYPE_MAP(/singleton/flooring)
@@ -88,171 +96,6 @@
 		if(candidate.accepts_build_material(src))
 			return candidate
 	return null
-
-/obj/item/stack/proc/list_recipes(mob/user, recipes_sublist, var/datum/stack_recipe/sublist)
-	if(!recipes)
-		return
-	if(!src || get_amount() <= 0)
-		user << browse(null, "window=stack")
-	user.set_machine(src) //for correct work of onclose
-
-	var/t1 = "<html><head><title>Constructions from [capitalize_first_letters(src.name)]</title></head><body><tt>Amount Left: [src.get_amount()]<br>"
-
-	if(sublist)
-		t1 += "<a href='byond://?src=[REF(src)];go_back=1'>Back</a><br>"
-	if(locate(/datum/stack_recipe_list) in recipes_sublist)
-		t1 += "<h2>Recipe Categories</h2>"
-	for(var/datum/stack_recipe_list/srl in recipes_sublist)
-		t1 += "<a href='byond://?src=[REF(src)];sublist=[REF(srl)]'>[capitalize_first_letters(srl.title)]</a><br>"
-
-	if(locate(/datum/stack_recipe) in recipes_sublist)
-		var/sublist_title = sublist ? " ([capitalize_first_letters(sublist.title)])" : ""
-		t1 += "<h2>Recipes[sublist_title]</h2>"
-
-	// Cache "skill visits" to avoid having to constantly recheck for components.
-	var/alist/checked_skills = alist()
-	var/visited_skill = null // Trinary boolean as null/0/nonzero
-
-	for(var/datum/stack_recipe/R in recipes_sublist)
-		var/lacks_skill = FALSE
-		// If you put anything other than a skill component in the required skills for a recipe, I will destroy you.
-		for(var/skill_comp, skill_level_requirement in R.required_skills_hard)
-			visited_skill = checked_skills[skill_comp]
-			// ** Trinary Check for Null, 0, or Nonzero. **
-			// Case for skill hasn't been checked yet.
-			if (isnull(visited_skill))
-				// null if no component at all, otherwise equal to the skill level (which can be any real number).
-				var/visited_comp = astype(user.GetComponent(skill_comp), SKILL_COMPONENT)?.skill_level
-
-				// Case for "Non-Player Characters", which will never have the component at all.
-				if (isnull(visited_comp))
-					checked_skills[skill_comp] = SKILL_LEVEL_PROFESSIONAL
-					continue // Not a player character, just assume they can craft everything.
-
-				// Player characters will always have the component if relevant.
-				checked_skills[skill_comp] = visited_comp
-				if (visited_comp < skill_level_requirement)
-					lacks_skill = TRUE
-					break
-			// Case for skill has been checked AND the character has the component.
-			else if (visited_skill < skill_level_requirement)
-				lacks_skill = TRUE
-				break
-
-		var/max_multiplier = round(src.get_amount() / R.req_amount)
-		var/title = ""
-		var/can_build = TRUE
-		can_build = (max_multiplier > 0)
-		if(lacks_skill)
-			can_build = FALSE
-
-		if(R.res_amount > 1)
-			title += "[R.res_amount]x [R.title]\s"
-		else
-			title += "[capitalize_first_letters(R.title)]"
-
-		title += " ([R.req_amount] [src.singular_name]\s)"
-
-		if(can_build)
-			var/sublist_var = sublist ? "[REF(sublist)]" : ""
-			t1 += "<a href='byond://?src=[REF(src)];make=[REF(R)];sublist=[sublist_var];multiplier=1'>[title]</a>"
-		else
-			t1 += "[lacks_skill ? "<span class='warning'>Missing Skill — " : ""]<div class='no-build inline'>[title]</div>[lacks_skill ? "</span>" : ""]<br>"
-			continue
-
-		if(R.max_res_amount > 1 && max_multiplier > 1)
-			max_multiplier = min(max_multiplier, round(R.max_res_amount / R.res_amount))
-			t1 += " |"
-			var/list/multipliers = list(5, 10, 25)
-			for(var/n in multipliers)
-				if(max_multiplier >= n)
-					var/sublist_var = sublist ? "[REF(sublist)]" : ""
-					t1 += " <a href='byond://?src=[REF(src)];make=[REF(R)];sublist=[sublist_var];multiplier=[n]'>[n * R.res_amount]x</a>"
-			if(!(max_multiplier in multipliers))
-				var/sublist_var = sublist ? "[REF(sublist)]" : ""
-				t1 += " <a href='byond://?src=[REF(src)];make=[REF(R)];sublist=[sublist_var];multiplier=[max_multiplier]'>[max_multiplier * R.res_amount]x</a>"
-		t1 += "<br>"
-
-	t1 += "</tt></body></html>"
-
-	var/datum/browser/stack_win = new(user, "stack", capitalize_first_letters(name))
-	stack_win.set_content(t1)
-	stack_win.add_stylesheet("misc", 'html/browser/misc.css')
-	stack_win.open()
-
-/obj/item/stack/proc/produce_recipe(datum/stack_recipe/recipe, var/quantity, mob/user)
-	var/required = quantity*recipe.req_amount
-	var/produced = min(quantity*recipe.res_amount, recipe.max_res_amount)
-
-	if (!can_use(required))
-		if (produced>1)
-			to_chat(user, SPAN_WARNING("You haven't got enough [src] to build \the [produced] [recipe.title]\s!"))
-		else
-			to_chat(user, SPAN_WARNING("You haven't got enough [src] to build \the [recipe.title]!"))
-		return
-
-	if (recipe.one_per_turf && (locate(recipe.result_type) in user.loc))
-		to_chat(user, SPAN_WARNING("There is another [recipe.title] here!"))
-		return
-
-	if (recipe.on_floor && !isfloor(user.loc))
-		to_chat(user, SPAN_WARNING("\The [recipe.title] must be constructed on the floor!"))
-		return
-	var/is_barricade = ispath(recipe.result_type, /obj/structure/barricade)
-	var/turf/barricade_turf = is_barricade ? get_turf(user) : null
-	var/barricade_dir = user.dir
-	if(is_barricade && (user.loc != barricade_turf || !can_place_barricade(barricade_turf, barricade_dir)))
-		to_chat(user, SPAN_WARNING("You cannot construct a barricade on this edge."))
-		return
-	var/skill_diff = 0
-	for (var/skill_type, required_level in recipe.required_skills_soft)
-		skill_diff += required_level - astype(user.GetComponent(skill_type), SKILL_COMPONENT)?.skill_level
-
-	to_chat(user, SPAN_NOTICE("Building [recipe.title]..."))
-	var/doafter_time = recipe.time
-	SEND_SIGNAL(user, COMSIG_GET_CRAFTING_MODIFIERS, &doafter_time)
-	if (doafter_time)
-
-		// Approximately no crafting time if you beat the skill req by 4, approximately twice as long to craft if you're under by 4.
-		// No need to do an expensive min because it is mathematically impossible for this to ever be negative.
-		doafter_time += doafter_time * ftanh(0.5 * skill_diff)
-		if (!do_after(user, doafter_time, do_flags = DO_REPAIR_CONSTRUCT))
-			return
-
-	if(is_barricade && (user.loc != barricade_turf || !can_place_barricade(barricade_turf, barricade_dir)))
-		to_chat(user, SPAN_WARNING("You cannot construct a barricade on this edge."))
-		return
-
-	if (use(required))
-		recipe.Produce(produced, user.loc, is_barricade ? barricade_dir : user.dir, user, skill_diff)
-
-/obj/item/stack/Topic(href, href_list)
-	..()
-	if((usr.restrained() || usr.stat || usr.get_active_hand() != src))
-		return
-
-	if(href_list["go_back"])
-		list_recipes(usr, recipes)
-		return
-
-	if(href_list["sublist"] && !href_list["make"])
-		var/datum/stack_recipe_list/recipe_list = locate(href_list["sublist"]) in recipes
-		list_recipes(usr, recipe_list.recipes, recipe_list)
-
-	if(href_list["make"])
-		if(src.get_amount() < 1)
-			qdel(src) //Never should happen
-
-		var/datum/stack_recipe/R = locate(href_list["make"]) in recipes
-		if(href_list["sublist"])
-			var/datum/stack_recipe_list/recipe_list = locate(href_list["sublist"]) in recipes
-			R = locate(href_list["make"]) in recipe_list.recipes
-		var/multiplier = text2num(href_list["multiplier"])
-		if(!multiplier || (multiplier <= 0)) //href exploit protection
-			return
-
-		produce_recipe(R, multiplier, usr)
-		updateUsrDialog()
 
 //Return 1 if an immediate subsequent call to use() would succeed.
 //Ensures that code dealing with stacks uses the same logic
@@ -269,8 +112,9 @@
 	if(!uses_charge)
 		amount -= used
 		if (amount <= 0)
-			if(usr)
-				usr.remove_from_mob(src)
+			if(ismob(loc))
+				var/mob/holder = loc
+				holder.remove_from_mob(src)
 			qdel(src) //should be safe to qdel immediately since if someone is still using this stack it will persist for a little while longer
 		update_icon()
 		return 1
@@ -389,9 +233,6 @@
 			user.put_in_hands(F)
 			src.add_fingerprint(user)
 			F.add_fingerprint(user)
-			spawn(0)
-				if (src && usr.machine==src)
-					src.interact(usr)
 	else
 		..()
 	return
@@ -403,12 +244,6 @@
 			src.transfer_to(S, 1)
 		else
 			src.transfer_to(S)
-
-		spawn(0) //give the stacks a chance to delete themselves if necessary
-			if (S && usr.machine==S)
-				S.interact(usr)
-			if (src && usr.machine==src)
-				src.interact(usr)
 	else
 		return ..()
 
@@ -417,6 +252,8 @@
  */
 /datum/stack_recipe
 	var/title = "ERROR"
+	/// Material-independent label for the dropdown row. Crafting messages keep the full title.
+	var/menu_title
 	var/result_type
 	var/req_amount = 1 //amount of material needed for this recipe
 	var/res_amount = 1 //amount of stuff that is produced in one batch (e.g. 4 for floor tiles)
@@ -424,7 +261,11 @@
 	var/time = 0
 	var/one_per_turf = 0
 	var/on_floor = 0
+	/// Preserve the original turf and direction across a timed build.
+	var/lock_placement = FALSE
 	var/use_material
+	/// Reusable tool checked by the crafting menu, independent of batch size.
+	var/required_tool
 	/**
 	 * Assoc list of required skills to required skill levels. Requirements are taken as a "soft" requirement used to generate a "skill difference", which is applied as a modifier to a d20 roll.
 	 * This roll currently just affects the name of the resulting item and is for fun, but should be later expanded to have more unique effects.
@@ -439,8 +280,8 @@
 	 */
 	var/alist/required_skills_hard
 
-/datum/stack_recipe/New(title, result_type, req_amount = 1, res_amount = 1, max_res_amount = 1, time = 0, one_per_turf = 0, on_floor = 0, supplied_material = null, alist/required_skills_soft, alist/required_skills_hard)
-	src.title = title
+/datum/stack_recipe/New(title, obj/result_type, req_amount = 1, res_amount = 1, max_res_amount = 1, time = 0, one_per_turf = 0, on_floor = 0, supplied_material = null, alist/required_skills_soft, alist/required_skills_hard, required_tool)
+	src.title = title || initial(result_type.name)
 	src.result_type = result_type
 	if(ispath(result_type, /obj/structure))
 		var/obj/structure/S = result_type
@@ -453,40 +294,20 @@
 	src.one_per_turf = one_per_turf
 	src.on_floor = on_floor
 	src.use_material = supplied_material
+	src.required_tool = required_tool
 	src.required_skills_soft = required_skills_soft
 	src.required_skills_hard = required_skills_hard
 
-/datum/stack_recipe/proc/Produce(var/amount = 1, var/loc = null, var/dir = NORTH, var/user = null, var/skill_diff = 0)
+/datum/stack_recipe/proc/create_product(loc, dir, mob/user)
+	if(use_material)
+		return new result_type(loc, use_material)
+	return new result_type(loc)
+
+/datum/stack_recipe/proc/Produce(amount = 1, loc = null, dir = NORTH, mob/user = null, skill_diff = 0)
 	if(amount < 1)
 		return null
-
-	var/atom/O
-	if(use_material)
-		O = new result_type(loc, use_material)
-	else
-		O = new result_type(loc)
-	O.set_dir(dir)
-	O.add_fingerprint(user)
-
-	if (istype(O, /obj/item/stack))
-		var/obj/item/stack/S = O
-		S.amount = amount
-		S.update_icon()
-		if(user)
-			S.add_to_stacks(user)
-
-	if (istype(O, /obj/item/storage)) //BubbleWrap - so newly formed boxes are empty
-		for (var/obj/item/I in O)
-			qdel(I)
-	return O
-
-/*
- * Recipe list datum
- */
-/datum/stack_recipe_list
-	var/title = "ERROR"
-	var/list/recipes = null
-
-/datum/stack_recipe_list/New(new_title, new_recipes)
-	src.title = new_title
-	src.recipes = new_recipes
+	var/obj/product = create_product(loc, dir, user)
+	product.set_dir(dir)
+	product.add_fingerprint(user)
+	product.on_stack_crafted(amount, user)
+	return product

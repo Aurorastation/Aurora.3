@@ -92,6 +92,7 @@
 		. |= DAMAGE_FLAG_FIRE
 
 /obj/item/flashlight/flare/torch
+	CRAFTING_RECIPE(torch, list(/obj/item/torch = 1, /obj/item/reagent_containers/glass/rag = 1))
 	name = "torch"
 	desc = "A rustic source of light."
 	w_class = WEIGHT_CLASS_BULKY
@@ -159,6 +160,9 @@
 			qdel(src)
 
 /obj/item/torch
+	CRAFTING_RECIPE(torch_handle_wood, list(MATERIAL_WOOD = 3), time = 5, tool = CRAFTING_TOOL_BLADE)
+	CRAFTING_RECIPE(torch_handle_branch, list(MATERIAL_WOOD_BRANCH = 1), time = 15)
+	crafting_category = CRAFTING_CATEGORY_LIGHTING
 	name = "torch handle"
 	desc = "A torch handle without its head."
 	w_class = WEIGHT_CLASS_NORMAL
@@ -168,14 +172,6 @@
 	contained_sprite = TRUE
 	drop_sound = 'sound/items/drop/woodweapon.ogg'
 	pickup_sound = 'sound/items/pickup/woodweapon.ogg'
-
-/obj/item/torch/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/reagent_containers/glass/rag))
-		to_chat(user, SPAN_NOTICE("You add \the [attacking_item] to \the [src]."))
-		var/obj/item/flashlight/flare/torch/T = new()
-		qdel(attacking_item)
-		user.put_in_hands(T)
-		qdel(src)
 
 /obj/item/flashlight/flare/torch/stick
 	name = "flaming stick"

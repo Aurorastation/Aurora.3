@@ -259,6 +259,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/hooded)
 	item_state = "coatscc_alt"
 
 /obj/item/clothing/suit/storage/hooded/wintercoat/corgi
+	CRAFTING_RECIPE(corgi_costume, list(MATERIAL_HIDE_CORGI = 3), tool = CRAFTING_TOOL_BLADE)
 	name = "corgi costume"
 	desc = "A corgi costume made of legit corgi hide."
 	icon_state = "corgi"

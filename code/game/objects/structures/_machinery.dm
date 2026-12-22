@@ -81,6 +81,7 @@ Class Procs:
 */
 
 /obj/structure/machinery
+	crafting_category = CRAFTING_CATEGORY_MACHINES_DEVICES
 	name = "machinery"
 	icon = 'icons/obj/stationobjs.dmi'
 	init_flags = INIT_MACHINERY_PROCESS_SELF

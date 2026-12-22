@@ -1,4 +1,5 @@
 /obj/structure/machinery/portable_atmospherics/hydroponics
+	crafting_category = CRAFTING_CATEGORY_FARMING
 	name = "hydroponics tray"
 	desc = "A mechanical basin designed to nurture plants and other aquatic life. It has various useful sensors."
 	icon = 'icons/obj/hydroponics_machines.dmi'
