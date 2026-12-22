@@ -399,7 +399,7 @@
 			var/obj/item/clothing/accessory/holster/holster = A
 			var/w_type = accessory_contents[1]
 			var/obj/item/W = new w_type(H.loc)
-			if(W)
+			if(istype(W))
 				holster.holster(W, H)
 
 /obj/outfit/proc/equip_suit_accessory(mob/living/carbon/human/H)
@@ -443,7 +443,8 @@
 /obj/outfit/proc/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	//to be overriden for changing items post equip (such as toggeling internals, ...)
 
-/obj/outfit/proc/equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+/// The visible slots can be tried on without running role-specific effects or issuing credentials.
+/obj/outfit/proc/equip_clothing(mob/living/carbon/human/H)
 	SHOULD_NOT_SLEEP(TRUE)
 	//Start with uniform,suit,backpack for additional slots
 	if(back)
@@ -523,6 +524,10 @@
 			else
 				pda = tab_pda
 
+/obj/outfit/proc/equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	SHOULD_NOT_SLEEP(TRUE)
+	equip_clothing(H)
+
 	if(pda && !visualsOnly)
 		var/obj/item/I = new pda(H)
 		switch(H.pda_choice)
@@ -564,10 +569,7 @@
 					var/number = backpack_contents[path]
 					for(var/i in 1 to number)
 						storage_item.handle_item_insertion(new path(H.loc), TRUE)
-		for(var/path in belt_contents)
-			var/number = belt_contents[path]
-			for(var/i in 1 to number)
-				H.equip_or_collect(new path(H), slot_in_belt_str)
+		equip_belt_contents(H)
 
 		if(id)
 			var/obj/item/modular_computer/personal_computer
@@ -610,6 +612,13 @@
 
 	H.update_body()
 	return 1
+
+/// Tools in a belt can add overlays to its worn appearance.
+/obj/outfit/proc/equip_belt_contents(mob/living/carbon/human/H)
+	SHOULD_NOT_SLEEP(TRUE)
+	for(var/path in belt_contents)
+		for(var/i in 1 to belt_contents[path])
+			H.equip_or_collect(new path(H), slot_in_belt_str)
 
 // this proc takes all the scattered voidsuit pieces and reassembles them into one piece
 /obj/outfit/proc/organize_voidsuit(mob/living/carbon/human/H, var/add_magboots = TRUE)

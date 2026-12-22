@@ -1069,7 +1069,9 @@ There are several things that need to be remembered:
 			mob_icon = 'icons/mob/mask.dmi'
 			mob_state = wear_mask.icon_state
 
-		overlays_raw[wear_mask.mob_wear_layer] = wear_mask.get_mob_overlay(src, mob_icon, mob_state, slot_wear_mask_str)
+		// Dogtags and other mask-slot accessories are not subtypes of clothing/mask.
+		var/mask_layer = istype(wear_mask) ? wear_mask.mob_wear_layer : FACEMASK_LAYER
+		overlays_raw[mask_layer] = wear_mask.get_mob_overlay(src, mob_icon, mob_state, slot_wear_mask_str)
 
 	if (recurse)
 		update_inv_head(FALSE, FALSE)

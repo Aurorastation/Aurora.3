@@ -34,28 +34,33 @@
 
 /obj/outfit/admin/random_employee
 	name = "Random Employee"
+	/// A preview and its subsequent application must use the same job and title.
+	var/datum/job/job
+	var/alt_title
+
+/obj/outfit/admin/random_employee/proc/choose_job()
+	job = SSjobs.GetRandomJob()
+	alt_title = length(job.alt_titles) && prob(50) ? pick(job.alt_titles) : null
 
 /obj/outfit/admin/random_employee/pre_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
-	if(!visualsOnly)
-		//Select a random job, set the assigned_role / job var and equip it
-		var/datum/job/job = SSjobs.GetRandomJob()
-		var/alt_title = null
-		if(job.alt_titles && prob(50))
-			alt_title = pick(job.alt_titles)
-
-		if(H.mind)
-			H.mind.assigned_role = alt_title ? alt_title : job.title
-		H.job = alt_title ? alt_title : job.title
-
-		job.equip(H, FALSE, FALSE, alt_title)
-
+	if(visualsOnly)
+		return
+	if(!job)
+		choose_job()
+	if(H.mind)
+		H.mind.assigned_role = alt_title || job.title
+	H.job = alt_title || job.title
+	job.equip(H, FALSE, FALSE, alt_title)
+	job = null
 
 /obj/outfit/admin/random
 	name = "Random Civilian"
+	/// Optional gear rolled during preview, keyed by equipment slot.
+	var/list/extras
 
 	uniform = "suit selection"
-	shoes = "shoe selection"
+	shoes = /datum/gear/shoes/color::display_name
 	l_ear = list(
 		/obj/item/radio/headset,
 		/obj/item/radio/headset/alt,
@@ -71,33 +76,48 @@
 /obj/outfit/admin/random/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(!visualsOnly)
-		if(prob(10)) //Equip something smokable
-			var/path = pick(list(
-				/obj/item/clothing/mask/smokable/pipe,
-				/obj/item/clothing/mask/smokable/pipe/cobpipe,
-				/obj/item/storage/box/fancy/cigarettes/cigar,
-				/obj/item/storage/box/fancy/cigarettes
-			))
-			H.equip_or_collect(new path(), slot_wear_mask_str)
+		equip_extras(H, extras || roll_extras())
 
-		if(prob(20)) //Equip some headgear
-			var/datum/gear/G = GLOB.gear_datums[pick(list("cap selection","beret, red","hat selection","hijab selection","turban selection"))]
-			H.equip_or_collect(G.spawn_random(), slot_head_str)
+/obj/outfit/admin/random/proc/roll_extras()
+	var/list/choices = list()
+	if(prob(10))
+		choices[slot_wear_mask_str] = pick(list(
+			/obj/item/clothing/mask/smokable/pipe,
+			/obj/item/clothing/mask/smokable/pipe/cobpipe,
+			/obj/item/storage/box/fancy/cigarettes/cigar,
+			/obj/item/storage/box/fancy/cigarettes
+		))
+	if(prob(20))
+		choices[slot_head_str] = pick(list(
+			/datum/gear/head/softcap::display_name,
+			/datum/gear/head/beret::display_name,
+			/datum/gear/head/hats::display_name,
+			/datum/gear/head/hats_colourable::display_name
+		))
+	if(prob(20))
+		choices[slot_glasses_str] = pick(list(
+			/obj/item/clothing/glasses/eyepatch,
+			/obj/item/clothing/glasses/regular,
+			/obj/item/clothing/glasses/regular/hipster,
+			/obj/item/clothing/glasses/monocle,
+			/obj/item/clothing/glasses/sunglasses/aviator,
+			/obj/item/clothing/glasses/sunglasses/prescription
+		))
+	if(prob(20))
+		choices[slot_gloves_str] = /datum/gear/gloves/color::display_name
+	return choices
 
-		if(prob(20)) //Equip some sunglasses
-			var/path = pick(list(
-				/obj/item/clothing/glasses/eyepatch,
-				/obj/item/clothing/glasses/regular,
-				/obj/item/clothing/glasses/regular/hipster,
-				/obj/item/clothing/glasses/monocle,
-				/obj/item/clothing/glasses/sunglasses/aviator,
-				/obj/item/clothing/glasses/sunglasses/prescription
-			))
-			H.equip_or_collect(new path(), slot_glasses_str)
-
-		if(prob(20)) //Equip some gloves
-			var/datum/gear/G = GLOB.gear_datums["gloves selection"]
-			H.equip_or_collect(G.spawn_random(), slot_gloves_str)
+/// Retain the chosen item types so applying a preview does not roll a second set of accessories.
+/obj/outfit/admin/random/proc/equip_extras(mob/living/carbon/human/H, list/choices)
+	for(var/slot in choices)
+		var/item_type = choices[slot]
+		if(istext(item_type))
+			var/datum/gear/gear = GLOB.gear_datums[item_type]
+			var/obj/item/item = gear.spawn_random()
+			choices[slot] = item.type
+			H.equip_or_collect(item, slot)
+		else
+			H.equip_or_collect(new item_type(), slot)
 
 /obj/outfit/admin/random/visitor
 	name = "Random Visitor"

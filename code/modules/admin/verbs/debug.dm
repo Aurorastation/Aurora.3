@@ -344,36 +344,6 @@
 		return
 	do_dressing(H)
 
-/proc/do_dressing(var/mob/living/carbon/human/M = null)
-	if(!M || !istype(M))
-		M = tgui_input_list(usr, "Select a mob you would like to dress.", "Set Human Outfit", GLOB.human_mob_list)
-	if(!M)
-		return
-
-
-	var/chosen_outfit = tgui_input_list(usr, "Select an outfit.", "Set Human Outfit", GLOB.outfit_cache)
-	if(isnull(chosen_outfit))
-		return
-
-	feedback_add_details("admin_verb","SEQ") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc
-
-	var/obj/outfit/O = GLOB.outfit_cache[chosen_outfit]
-	if(O)
-		for(var/obj/item/I in M)
-			if(istype(I, /obj/item/implant))
-				continue
-			M.drop_from_inventory(I)
-			if(I.loc != M)
-				qdel(I)
-		M.preEquipOutfit(O, FALSE)
-		M.equipOutfit(O, FALSE)
-
-	M.regenerate_icons()
-
-	log_admin("[key_name(usr)] changed the equipment of [key_name(M)] to [chosen_outfit].")
-	message_admins(SPAN_NOTICE("[key_name_admin(usr)] changed the equipment of [key_name_admin(M)] to [chosen_outfit]."), 1)
-	return
-
 /client/proc/cmd_debug_mob_lists()
 	set category = "Debug"
 	set name = "Debug Mob Lists"

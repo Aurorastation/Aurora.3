@@ -1747,6 +1747,7 @@
 #include "code\modules\admin\law_manager.dm"
 #include "code\modules\admin\map_capture.dm"
 #include "code\modules\admin\NewBan.dm"
+#include "code\modules\admin\outfit_picker.dm"
 #include "code\modules\admin\player_notes.dm"
 #include "code\modules\admin\player_notes_sql.dm"
 #include "code\modules\admin\player_panel.dm"
