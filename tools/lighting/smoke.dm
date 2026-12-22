@@ -104,6 +104,30 @@
 	qdel(assembly)
 	qdel(analyzer)
 
+	var/obj/structure/machinery/cell_charger/rack/charger = new(site)
+	var/obj/item/cell/battery = new(site)
+	battery.forceMove(charger)
+	charger.update_icon()
+	charger.ImmediateOverlayUpdate()
+	var/cell_visible = FALSE
+	var/indicators = 0
+	for(var/mutable_appearance/part as anything in charger.overlays)
+		if(part.pixel_w != -11 || part.pixel_z != 9 || part.pixel_x || part.pixel_y)
+			continue
+		if(part.icon_state == "charger_cell")
+			cell_visible = TRUE
+		else if(part.icon_state == "charger_indicator")
+			indicators++
+	check(cell_visible && indicators == 2, "the top cell and both indicator overlays stay in front of the rack")
+	var/icon/loaded = getFlatIcon(charger)
+	battery.moveToNullspace()
+	charger.update_icon()
+	charger.ImmediateOverlayUpdate()
+	var/icon/unloaded = getFlatIcon(charger)
+	check(loaded.Width() == unloaded.Width() + 11 && loaded.Height() == unloaded.Height() + 9, "flattened rack images include the upper-left slot offsets")
+	qdel(battery)
+	qdel(charger)
+
 	// Racks collect loose items on their tile during LateInitialize.
 	var/obj/structure/weapons_rack/rack = new(locate(13, 12, 1))
 	var/obj/item/gun/projectile/shotgun/pump/unloaded/shotgun = new(rack)

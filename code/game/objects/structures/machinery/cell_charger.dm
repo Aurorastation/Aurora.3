@@ -284,8 +284,9 @@
 
 /// Adds an overlay shifted into one of the rack's battery slots.
 /obj/structure/machinery/cell_charger/rack/proc/add_slot_overlay(mutable_appearance/overlay, list/offset)
-	overlay.pixel_x = offset[1]
-	overlay.pixel_y = offset[2]
+	// Keep cells and indicators in front of the rack when SIDE_MAP sorts by depth.
+	overlay.pixel_w = offset[1]
+	overlay.pixel_z = offset[2]
 	AddOverlays(overlay)
 
 /obj/structure/machinery/cell_charger/rack/Destroy()
