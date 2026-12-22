@@ -60,6 +60,8 @@ ABSTRACT_TYPE(/obj/item/gun/energy)
 	/// Is the gun in lethal (secondary) mode by default?
 	var/turret_is_lethal = TRUE
 
+	accuracy = 1
+
 /obj/item/gun/energy/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "This is an energy weapon. Most energy weapons can fire through windows harmlessly. Energy weapons must be recharged once depleted."
