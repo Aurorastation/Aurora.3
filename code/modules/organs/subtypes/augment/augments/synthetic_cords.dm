@@ -12,7 +12,9 @@
 /obj/item/organ/internal/augment/synthetic_cords/replaced(var/mob/living/carbon/human/target, obj/item/organ/external/affected)
 	. = ..()
 	target.sdisabilities &= ~MUTE
+	target.update_emotes()
 
 /obj/item/organ/internal/augment/synthetic_cords/removed(var/mob/living/carbon/human/target, mob/living/user)
 	target.sdisabilities |= MUTE
+	target.update_emotes()
 	..()
