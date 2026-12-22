@@ -645,6 +645,9 @@ default behaviour is:
 		return
 	var/adjacent_step = isturf(old_loc) && isturf(loc) && old_loc.z == z && get_dist(old_loc, loc) == 1
 	update_surface_elevation(adjacent_step)
+	if(client && (space_boundary_markers || isspaceturf(loc)))
+		update_space_boundary(old_loc)
+
 	for(var/obj/item/grab/G as anything in get_active_grabs())
 		if(istype(G.current_grab, /singleton/grab/fireman) && G.validate_grab(check_range = FALSE))
 			G.adjust_position(TRUE)
@@ -896,7 +899,10 @@ default behaviour is:
 				to_chat(src, SPAN_WARNING("Something you are carrying is preventing you from leaving."))
 				return
 
-	..()
+	var/turf/origin = loc
+	. = ..()
+	if(client && stat != DEAD && isturf(loc) && loc != origin)
+		to_chat(src, SPAN_WARNING("You drift beyond the edge of local space. Your surroundings shift."))
 
 //damage/heal the mob ears and adjust the deaf amount
 /mob/living/adjustEarDamage(var/damage, var/deaf, var/ringing = FALSE)

@@ -1720,6 +1720,7 @@
 #include "code\game\turfs\simulated\walls.dm"
 #include "code\game\turfs\simulated\water.dm"
 #include "code\game\turfs\space\space.dm"
+#include "code\game\turfs\space\space_boundary.dm"
 #include "code\game\turfs\space\transit.dm"
 #include "code\game\turfs\unsimulated\beach.dm"
 #include "code\game\turfs\unsimulated\floor.dm"
