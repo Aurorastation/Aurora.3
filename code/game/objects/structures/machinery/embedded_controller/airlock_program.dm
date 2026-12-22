@@ -10,6 +10,12 @@
 #define TARGET_OUTOPEN		-2
 
 #define SENSOR_TOLERANCE	1
+/// Vents are limited by their power rating at first, then by a cap on how much of the chamber they can remove per tick,
+/// which makes the last kPa an exponential tail that takes disproportionately long to drain, especially in large chambers.
+/// When it is safe to waste some air, finish within this many kPa of the target, the remainder bleeds off when the door opens.
+#define RELAXED_DEPRESSURIZE_TOLERANCE	5
+/// An exterior sensor reading at or below this many kPa counts as vacuum, i.e. nothing outside that could contaminate the interior.
+#define EXTERIOR_VACUUM_THRESHOLD	1
 
 
 /datum/computer/file/embedded_program/airlock
@@ -42,6 +48,7 @@
 	memory["target_pressure"] = ONE_ATMOSPHERE
 	memory["purge"] = 0
 	memory["secure"] = 0
+	memory["fast_cycle"] = TRUE	//fast mode saves time at the cost of some air, total mode prioritizes thorough air exchange
 
 	if (istype(M, /obj/structure/machinery/embedded_controller/radio/airlock))	//if our controller is an airlock controller than we can auto-init our tags
 		var/obj/structure/machinery/embedded_controller/radio/airlock/controller = M
@@ -69,9 +76,11 @@
 	if(receive_tag==tag_chamber_sensor)
 		if(signal.data["pressure"])
 			memory["chamber_sensor_pressure"] = text2num(signal.data["pressure"])
+			memory["chamber_sensor_seen"] = TRUE
 
 	else if(receive_tag==tag_exterior_sensor)
 		memory["external_sensor_pressure"] = text2num(signal.data["pressure"])
+		memory["external_sensor_seen"] = TRUE
 
 	else if(receive_tag==tag_interior_sensor)
 		memory["internal_sensor_pressure"] = text2num(signal.data["pressure"])
@@ -144,6 +153,8 @@
 			cycleDoors(TARGET_INOPEN)
 
 		if("abort")
+			if(state != STATE_IDLE || target_state != TARGET_NONE)
+				memory["fault"] = "Cycle aborted manually."
 			stop_cycling()
 
 		if("force_ext")
@@ -155,6 +166,7 @@
 		if("purge")
 			memory["purge"] = !memory["purge"]
 			if(memory["purge"])
+				memory["fault"] = null
 				close_doors()
 				state = STATE_PREPARE
 				target_state = TARGET_NONE
@@ -169,10 +181,7 @@
 				signalDoor(tag_exterior_door, "unlock")
 
 	if(shutdown_pump)
-		signalPump(tag_airpump, 0)		//send a signal to stop pressurizing
-		if(cycle_to_external_air)
-			signalPump(tag_pump_out_internal, 0)
-			signalPump(tag_pump_out_external, 0)
+		stop_pumps()		//send a signal to stop pressurizing
 
 
 /datum/computer/file/embedded_program/airlock/process()
@@ -187,17 +196,16 @@
 			//lock down the airlock before activating pumps
 			close_doors()
 
+			memory["fault"] = null
 			state = STATE_PREPARE
 		else
 			//make sure to return to a sane idle state
 			if(memory["pump_status"] != "off")	//send a signal to stop pumping
-				signalPump(tag_airpump, 0)
-				if(cycle_to_external_air)
-					signalPump(tag_pump_out_internal, 0)
-					signalPump(tag_pump_out_external, 0)
+				stop_pumps()
 
 	if ((state == STATE_PRESSURIZE || state == STATE_DEPRESSURIZE) && !check_doors_secured())
 		//the airlock will not allow itself to continue to cycle when any of the doors are forced open.
+		memory["fault"] = "Cycle aborted: [english_list(get_door_problems())]."
 		stop_cycling()
 
 	switch(state)
@@ -235,26 +243,22 @@
 
 		if(STATE_PRESSURIZE)
 			if(memory["chamber_sensor_pressure"] >= memory["target_pressure"] - SENSOR_TOLERANCE)
-				//not done until the pump has reported that it's off
+				//not done until the pump has reported that it's off, unless in fast mode, where the doors open right away
+				//(a pump reporting back adds a delay of a few seconds, the idle state resends the stop signal if it gets lost)
 				if(memory["pump_status"] != "off")
-					signalPump(tag_airpump, 0)
-					if(cycle_to_external_air)
-						signalPump(tag_pump_out_internal, 0)
-						signalPump(tag_pump_out_external, 0)
-				else
+					stop_pumps()
+				if(memory["pump_status"] == "off" || memory["fast_cycle"])
 					cycleDoors(target_state)
 					state = STATE_IDLE
 					target_state = TARGET_NONE
 
 
 		if(STATE_DEPRESSURIZE)
-			if(memory["chamber_sensor_pressure"] <= memory["target_pressure"] + SENSOR_TOLERANCE)
+			if(memory["chamber_sensor_pressure"] <= memory["target_pressure"] + get_depressurize_tolerance())
+				//fast mode doesn't wait for the pump to confirm it has stopped, the stop signal is still sent and any refill that follows overrides the pump's mode anyway
 				if(memory["pump_status"] != "off")
-					signalPump(tag_airpump, 0)
-					if(cycle_to_external_air)
-						signalPump(tag_pump_out_internal, 0)
-						signalPump(tag_pump_out_external, 0)
-				else
+					stop_pumps()
+				if(memory["pump_status"] == "off" || memory["fast_cycle"])
 					if(memory["purge"])
 						memory["purge"] = 0
 						memory["target_pressure"] = (target_state == TARGET_INOPEN ? memory["internal_sensor_pressure"] : memory["external_sensor_pressure"])
@@ -283,7 +287,83 @@
 			else
 				memory["cycle_status"] = "Idle"
 
+	update_activity()
+
 	return 1
+
+/// How close to the target the chamber must get before depressurizing counts as finished.
+/// Only fast mode relaxes this, and only when cycling to the exterior, where wasting a little of our own air is fine, or
+/// when the exterior is a known vacuum. Otherwise the chamber holds outside air when cycling to the interior, so any
+/// residue left behind would be mixed into the safe side.
+/datum/computer/file/embedded_program/airlock/proc/get_depressurize_tolerance()
+	if(memory["fast_cycle"] && (target_state == TARGET_OUTOPEN || is_exterior_vacuum()))
+		return RELAXED_DEPRESSURIZE_TOLERANCE
+	return SENSOR_TOLERANCE
+
+/// Whether an exterior sensor is installed, has reported in, and reads vacuum. Without a working sensor this is false.
+/datum/computer/file/embedded_program/airlock/proc/is_exterior_vacuum()
+	return tag_exterior_sensor && memory["external_sensor_seen"] && memory["external_sensor_pressure"] <= EXTERIOR_VACUUM_THRESHOLD
+
+/// Lists the doors that are stopping the airlock from being considered sealed, e.g. "exterior door open".
+/datum/computer/file/embedded_program/airlock/proc/get_door_problems()
+	var/list/problems = list()
+	var/list/doors = list("exterior" = memory["exterior_status"], "interior" = memory["interior_status"])
+	for(var/door_name in doors)
+		var/list/door_status = doors[door_name]
+		var/problem
+		if(door_status["state"] != "closed")
+			problem = "[door_name] door open"
+		else if(door_status["lock"] != "locked")
+			problem = "[door_name] door unbolted"
+		if(problem)
+			if(!isnull(door_status["power"]) && !door_status["power"])
+				problem += " (no power)"
+			problems += problem
+	if(!length(problems))
+		problems += "doors not sealed"
+	return problems
+
+/// Builds the human readable description of what the airlock is currently doing, or what it is waiting on.
+/datum/computer/file/embedded_program/airlock/proc/update_activity()
+	var/chamber = round(memory["chamber_sensor_pressure"])
+	var/target = round(memory["target_pressure"])
+	var/pump_status = memory["pump_status"]
+	var/activity
+
+	switch(state)
+		if(STATE_IDLE)
+			if(target_state != TARGET_NONE)
+				activity = "Starting cycle..."
+			else if(memory["fault"])
+				activity = memory["fault"]
+			else
+				activity = "Standing by."
+		if(STATE_PREPARE)
+			if(!check_doors_secured())
+				activity = "Verifying doors are sealed... Waiting on: [english_list(get_door_problems())]."
+			else if(memory["purge"])
+				activity = "Doors sealed. Preparing to purge chamber..."
+			else
+				activity = "Doors sealed. Selecting pump mode..."
+		if(STATE_PRESSURIZE)
+			if(chamber >= target - SENSOR_TOLERANCE)
+				activity = "Target pressure reached. Waiting for pump to confirm shutdown (pump reports: [pump_status])..."
+			else
+				activity = "Pressurizing chamber: [chamber] kPa, stopping at [round(target - SENSOR_TOLERANCE)] kPa."
+				if(pump_status != "release")
+					activity += " Pump reports: [pump_status]."
+		if(STATE_DEPRESSURIZE)
+			if(chamber <= target + get_depressurize_tolerance())
+				activity = "Target pressure reached. Waiting for pump to confirm shutdown (pump reports: [pump_status])..."
+			else
+				activity = "[memory["purge"] ? "Purging chamber" : "Depressurizing chamber"]: [chamber] kPa, stopping at [round(target + get_depressurize_tolerance())] kPa."
+				if(pump_status != "siphon")
+					activity += " Pump reports: [pump_status]."
+
+	if((state == STATE_PRESSURIZE || state == STATE_DEPRESSURIZE) && !memory["chamber_sensor_seen"])
+		activity += " Warning: no chamber sensor readings received."
+
+	memory["activity"] = activity
 
 //these are here so that other types don't have to make so many assumptions about our implementation
 
@@ -300,6 +380,13 @@
 	state = STATE_IDLE
 	target_state = TARGET_OUTOPEN
 	memory["purge"] = cycle_to_external_air
+
+/// Sends the stop signal to every pump this airlock controls, without waiting for them to report back.
+/datum/computer/file/embedded_program/airlock/proc/stop_pumps()
+	signalPump(tag_airpump, 0)
+	if(cycle_to_external_air)
+		signalPump(tag_pump_out_internal, 0)
+		signalPump(tag_pump_out_external, 0)
 
 /datum/computer/file/embedded_program/airlock/proc/close_doors()
 	toggleDoor(memory["interior_status"], tag_interior_door, 1, "close")
@@ -444,3 +531,5 @@ send an additional command to open the door again.
 #undef TARGET_OUTOPEN
 
 #undef SENSOR_TOLERANCE
+#undef RELAXED_DEPRESSURIZE_TOLERANCE
+#undef EXTERIOR_VACUUM_THRESHOLD
