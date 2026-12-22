@@ -1,0 +1,4 @@
+author: kermit
+delete-after: True
+changes:
+  - rscadd: "The synthetic vocal cords allow a user to use synthetic audible emotes (eg. *beep)"

@@ -7,6 +7,10 @@
 /singleton/emote/audible/synth/check_user(var/mob/living/user)
 	if(istype(user) && user.isSynthetic())
 		return ..()
+	if(istype(user, /mob/living/carbon/human))
+		var/mob/living/carbon/human/human = user
+		if(human.has_functioning_augment(BP_AUG_CORDS) || human.has_functioning_augment(BP_AUG_ACC_CORDS))
+			return ..()
 	return FALSE
 
 /singleton/emote/audible/synth/ping
