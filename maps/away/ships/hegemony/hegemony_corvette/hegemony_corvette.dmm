@@ -626,7 +626,6 @@
 /area/hegemony_ship)
 "dX" = (
 /obj/structure/lattice/catwalk,
-/obj/structure/magshield/nav_light/red,
 /turf/template_noop,
 /area/space)
 "eb" = (
@@ -7125,7 +7124,6 @@
 /area/hegemony_ship/docking_port)
 "OW" = (
 /obj/structure/lattice/catwalk,
-/obj/structure/magshield/nav_light,
 /turf/template_noop,
 /area/space)
 "OY" = (
