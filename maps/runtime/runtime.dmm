@@ -8261,7 +8261,6 @@
 "Rt" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/computer/telecomms/traffic{
-	network = "tcommsat";
 	dir = 1
 	},
 /turf/simulated/floor/tiled/techfloor,
@@ -8445,7 +8444,7 @@
 /area/runtime/floor_one/main)
 "Sr" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
-/obj/structure/machinery/telecomms/bus/preset_four,
+/obj/structure/machinery/telecomms/bus/preset_four/runtime,
 /turf/simulated/floor/tiled/techfloor,
 /area/runtime/floor_two/comms)
 "Ss" = (

@@ -139,6 +139,12 @@
 	freq_listening = list(ENG_FREQ, SUP_FREQ)
 	autolinkers = list("processor4", "engineering", "supply")
 
+// Runtime has a single bus and uses it for both Engineering and Common.
+/obj/structure/machinery/telecomms/bus/preset_four/runtime/Initialize()
+	freq_listening |= PUB_FREQ
+	autolinkers |= "common"
+	return ..()
+
 /obj/structure/machinery/telecomms/bus/preset_cent
 	id = "CentComm Bus"
 	network = "tcommsat"
