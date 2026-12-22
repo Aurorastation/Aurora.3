@@ -276,8 +276,10 @@
 			// Keep the copied sprite separate from the holder's movement animation.
 			var/mutable_appearance/reflected_appearance = copy_reflection_appearance(source.appearance, source.plane)
 			reflected_appearance.dir = visual.dir
+			// The mirror flattens the scene onto one plane. Floor TOPDOWN_LAYER values would cover the occupants.
+			visual.layer = source == T ? TURF_LAYER : source.layer
+			reflected_appearance.layer = FLOAT_LAYER
 			visual.overlays = list(reflected_appearance)
-			visual.layer = source.layer
 			visual.source_appearance = source.appearance
 			visual.distorted = distorted
 			visual.filters = distorted ? list(blur_filter) : null

@@ -12,7 +12,6 @@
 	var/allowed_model = PROSTHETIC_TESLA //what robotic model allows this eyes to use the night vision
 	var/cooldown = 30
 	zoom_out_message = "'s eyes widens as they stop focusing ahead."
-	color_cutoffs = null
 
 /obj/item/organ/internal/eyes/night/Destroy()
 	disable_night_vision()
@@ -119,7 +118,7 @@
 		owner.visible_message("[SPAN_BOLD("\The [owner]")][eye_emote]")
 
 	night_vision = TRUE
-	color_cutoffs = list(10, 25, 10)
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 	if(status & ORGAN_ROBOT)
 		if(vision_mechanical_color)
 			owner.add_client_color(vision_mechanical_color)
@@ -134,7 +133,7 @@
 	if(!night_vision)
 		return
 	night_vision = FALSE
-	color_cutoffs = null
+	lighting_cutoff = initial(lighting_cutoff)
 	if(status & ORGAN_ROBOT)
 		if(vision_mechanical_color)
 			owner.remove_client_color(vision_mechanical_color)

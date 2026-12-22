@@ -198,6 +198,14 @@
 	check(QDELETED(extra) && foam.amount == 5, "repeated foam applications merge")
 	var/list/ordered = sort_atoms_by_layer(list(tool, foam, floor))
 	check(ordered[1] == floor && ordered[2] == foam && ordered[3] == tool, "photos draw floor layers before ordinary items")
+
+	var/obj/structure/mirror/mirror = new(floor)
+	var/obj/effect/reflection/reflection = mirror.ref.resolve()
+	var/atom/movable/mirror_reflection/reflected_floor = reflection.reflections[floor]
+	var/atom/movable/mirror_reflection/reflected_tool = reflection.reflections[tool]
+	check(reflected_floor && reflected_tool && reflected_floor.layer < reflected_tool.layer, "a mirror draws the floor behind reflected objects")
+	check(reflection.plane == tool.plane && !reflection.reflections[foam], "the mirror stays on its deck and excludes off-plane effects")
+	qdel(mirror)
 	qdel(foam)
 	qdel(tool)
 
