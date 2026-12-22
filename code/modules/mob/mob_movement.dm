@@ -1,3 +1,57 @@
+// Pixel shifting uses Azure Peak's one-pixel increments, limits and movement input.
+#define PIXEL_SHIFT_MAXIMUM 16
+#define PIXEL_SHIFT_PASSABLE_THRESHOLD 8
+
+/client
+	/// Whether the pixel shift key is held.
+	var/pixel_shift_held = FALSE
+
+/client/verb/pixel_shift_down()
+	set hidden = TRUE
+	pixel_shift_held = TRUE
+
+/client/verb/pixel_shift_up()
+	set hidden = TRUE
+	pixel_shift_held = FALSE
+
+/mob
+	/// Current pixel shift relative to the mob's default position.
+	var/pixel_shift_x = 0
+	var/pixel_shift_y = 0
+
+/mob/living/carbon/proc/shift_pixels(direction)
+	if(!isturf(loc) || buckled_to || lying || resting || !canmove || incapacitated() || length(pinned) || length(grabbed_by) || length(get_active_grabs()) || HAS_TRAIT(src, TRAIT_LEANING))
+		return
+
+	var/was_shifted = pixel_shift_x || pixel_shift_y
+	pixel_shift_x = clamp(pixel_shift_x + !!(direction & EAST) - !!(direction & WEST), -PIXEL_SHIFT_MAXIMUM, PIXEL_SHIFT_MAXIMUM)
+	pixel_shift_y = clamp(pixel_shift_y + !!(direction & NORTH) - !!(direction & SOUTH), -PIXEL_SHIFT_MAXIMUM, PIXEL_SHIFT_MAXIMUM)
+	if(!pixel_shift_x && !pixel_shift_y)
+		if(was_shifted)
+			UnregisterSignal(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN, COMSIG_GUN_FIRED))
+	else if(!was_shifted)
+		RegisterSignals(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN, COMSIG_GUN_FIRED), PROC_REF(reset_pixel_shift))
+
+	if(abs(pixel_shift_x) > PIXEL_SHIFT_PASSABLE_THRESHOLD || abs(pixel_shift_y) > PIXEL_SHIFT_PASSABLE_THRESHOLD)
+		ADD_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_PIXEL_SHIFT)
+	else
+		REMOVE_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_PIXEL_SHIFT)
+	reset_offsets(0)
+
+/mob/proc/reset_pixel_shift()
+	SIGNAL_HANDLER
+
+	if(!pixel_shift_x && !pixel_shift_y)
+		return
+	pixel_shift_x = 0
+	pixel_shift_y = 0
+	UnregisterSignal(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN, COMSIG_GUN_FIRED))
+	REMOVE_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_PIXEL_SHIFT)
+	reset_offsets(0)
+
+#undef PIXEL_SHIFT_MAXIMUM
+#undef PIXEL_SHIFT_PASSABLE_THRESHOLD
+
 /mob/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
 	if(air_group || (height==0))
 		return TRUE
@@ -189,6 +243,12 @@
 			mob.recalculate_glide_size(old_move_delay, move_delay, direct)
 			Process_Incorpmove(direct, mob)
 			return
+		if(iscarbon(L))
+			var/mob/living/carbon/shifter = L
+			if(pixel_shift_held && !shifter.buckled_to && isturf(shifter.loc) && !shifter.control_object)
+				shifter.shift_pixels(direct)
+				return FALSE
+			shifter.reset_pixel_shift()
 		if(mob.client && ((mob.client.view != world.view) || (mob.client.pixel_x != 0) || (mob.client.pixel_y != 0)))		// If mob moves while zoomed in with device, unzoom them.
 			for(var/obj/item/item in mob)
 				if(item.zoom)

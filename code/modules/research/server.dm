@@ -120,6 +120,16 @@
 	if(whole_points > 0)
 		processor_point_buffer -= whole_points
 		files.add_research_points(whole_points)
+		if(!istype(src, /obj/structure/machinery/r_n_d/server/centcom))
+			var/turf/server_turf = get_turf(src)
+			for(var/obj/structure/machinery/computer/rdconsole/console in SSmachinery.machinery)
+				if(!console.sync || (console.stat & (NOPOWER|BROKEN)) || !console.files)
+					continue
+				var/turf/console_turf = get_turf(console)
+				if(server_turf && console_turf && !AreConnectedZLevels(server_turf.z, console_turf.z))
+					continue
+				console.files.add_research_points(whole_points)
+				SStgui.update_uis(console)
 
 /obj/structure/machinery/r_n_d/server/emp_act(severity)
 	. = ..()

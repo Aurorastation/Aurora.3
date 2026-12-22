@@ -163,6 +163,36 @@
 	qdel(P)
 	qdel(B)
 
+	var/datum/research_bounty/firearm/nonlethal_stun/SB = new
+	var/obj/item/gun/energy/laser/prototype/SP = new(null)
+	SP.projectile_type = /obj/projectile/beam/stun
+	SP.max_shots = 12
+	if(!SB.matches_item(SP))
+		fail("Prototype gun with /obj/projectile/beam/stun and 12 max_shots should match nonlethal_stun bounty")
+		qdel(SP)
+		qdel(SB)
+		qdel(R)
+		return 1
+	qdel(SP)
+	qdel(SB)
+
+	var/datum/research_bounty/firearm/rapid_fire/RFB = new
+	var/obj/item/gun/energy/laser/prototype/RFP = new(null)
+	RFP.capacitor = new /obj/item/laser_components/capacitor/highcap(RFP)
+	RFP.focusing_lens = new /obj/item/laser_components/focusing_lens(RFP)
+	RFP.modulator = new /obj/item/laser_components/modulator(RFP)
+	RFP.gun_mods += new /obj/item/laser_components/modifier/grip/improved(RFP)
+	RFP.updatetype()
+	RFP.update_firing_delays()
+	if(!RFB.matches_item(RFP))
+		fail("Prototype gun with enhanced grip MK2 and high-cap should match rapid_fire bounty even after update_firing_delays")
+		qdel(RFP)
+		qdel(RFB)
+		qdel(R)
+		return 1
+	qdel(RFP)
+	qdel(RFB)
+
 	var/datum/research_bounty/xenobotany/bioluminescent/XB = new
 	var/obj/item/seeds/pkt = new(null)
 	var/datum/seed/S = new
@@ -324,6 +354,71 @@
 
 	qdel(S)
 	pass("Tech processor logarithmic scaling verified")
+	return 1
+
+/datum/unit_test/research_tech_processor_console_trickle
+	name = "RESEARCH: Tech Processor Trickle Distribution"
+	groups = list("generic")
+
+/datum/unit_test/research_tech_processor_console_trickle/start_test()
+	var/turf/T = locate(1, 1, 1)
+	if(!T)
+		pass("Skipped tech processor console trickle test (no turf at 1,1,1)")
+		return 1
+
+	var/obj/structure/machinery/r_n_d/server/S = new(T)
+	var/obj/structure/machinery/r_n_d/tech_processor/TP = new(T)
+	var/obj/structure/machinery/computer/rdconsole/synced_console = new(T)
+	var/obj/structure/machinery/computer/rdconsole/unsynced_console = new(T)
+
+	S.stat = 0
+	TP.stat = 0
+	synced_console.stat = 0
+	synced_console.sync = TRUE
+	unsynced_console.stat = 0
+	unsynced_console.sync = FALSE
+	TP.set_server(S)
+
+	var/initial_server_pts = S.files.research_points
+	var/initial_synced_pts = synced_console.files.research_points
+	var/initial_unsynced_pts = unsynced_console.files.research_points
+
+	S.processor_tick_counter = 14
+	S.upgrade_techs()
+
+	var/gained_server = S.files.research_points - initial_server_pts
+	var/gained_synced = synced_console.files.research_points - initial_synced_pts
+	var/gained_unsynced = unsynced_console.files.research_points - initial_unsynced_pts
+
+	if(gained_server <= 0)
+		fail("Server did not generate points from linked tech processor")
+		qdel(unsynced_console)
+		qdel(synced_console)
+		qdel(TP)
+		qdel(S)
+		return 1
+
+	if(gained_synced != gained_server)
+		fail("Synced console did not receive processor trickle ([gained_synced] vs [gained_server])")
+		qdel(unsynced_console)
+		qdel(synced_console)
+		qdel(TP)
+		qdel(S)
+		return 1
+
+	if(gained_unsynced != 0)
+		fail("Unsynced console should not receive processor trickle (got [gained_unsynced])")
+		qdel(unsynced_console)
+		qdel(synced_console)
+		qdel(TP)
+		qdel(S)
+		return 1
+
+	qdel(unsynced_console)
+	qdel(synced_console)
+	qdel(TP)
+	qdel(S)
+	pass("Tech processor trickle points distribute to synced R&D consoles")
 	return 1
 
 /datum/unit_test/xenoarch_artifact_persistence

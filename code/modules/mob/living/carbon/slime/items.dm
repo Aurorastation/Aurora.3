@@ -21,8 +21,13 @@
 		if(!uses)
 			to_chat(user, SPAN_WARNING("You can't enhance a used extract!"))
 			return ..()
-		to_chat(user, SPAN_NOTICE("You apply the enhancer. It now has triple the amount of uses."))
-		uses *= 3
+		var/extra_enhancer_uses = 0
+		SEND_SIGNAL(user, COMSIG_XENOBIO_SLIME_EXTRACT, src, null, null, &extra_enhancer_uses)
+		uses = uses * 3 + extra_enhancer_uses
+		if(extra_enhancer_uses)
+			to_chat(user, SPAN_NOTICE("You carefully stabilize the enhancer, giving \the [src] [uses] total uses."))
+		else
+			to_chat(user, SPAN_NOTICE("You apply the enhancer. It now has triple the amount of uses."))
 		enhanced = TRUE
 		qdel(attacking_item)
 		return TRUE
