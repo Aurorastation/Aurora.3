@@ -27,6 +27,12 @@ jobs:
           echo "Pull request is labelled Do Not Merge and cannot be merged in this state. Refer to the developer who set this label for information."
           exit 1
 
+      - name: Enforce Test Merge Candidate Label
+        if: contains(github.event.pull_request.labels.*.name, 'Test Merge Candidate')
+        run: |
+          echo "Pull request is labelled Test Merge Candidate and cannot be merged in this state. Remove the label if the PR is out of the test-merge phase."
+          exit 1
+
       - name: Enforce Changes Required Label
         if: contains(github.event.pull_request.labels.*.name, 'Changes Required')
         run: |
