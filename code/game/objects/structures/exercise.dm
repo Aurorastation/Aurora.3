@@ -1,3 +1,20 @@
+// Shared starting stock for the physical rack and the fitness dispenser.
+#define GYM_WEIGHT_STOCK list( \
+	/obj/item/gym_dumbbell = 2, \
+	/obj/item/gym_dumbbell/twenty = 2, \
+	/obj/item/gym_dumbbell/barbell = 2, \
+	/obj/item/gym_dumbbell/barbell/sixty = 2, \
+	/obj/item/gym_dumbbell/barbell/eighty = 2, \
+	/obj/item/gym_dumbbell/barbell/hundred = 2, \
+	/obj/item/gym_dumbbell/barbell/hundredforty = 2, \
+	/obj/item/gym_dumbbell/barbell/hundredeighty = 2, \
+	/obj/item/gym_dumbbell/barbell/twohundred = 2, \
+	/obj/item/gym_dumbbell/barbell/twohundredtwenty = 2, \
+	/obj/item/gym_dumbbell/barbell/twohundredforty = 2, \
+	/obj/item/gym_dumbbell/barbell/twohundredsixty = 2, \
+	/obj/item/gym_dumbbell/barbell/threehundred = 2, \
+)
+
 /obj/structure/treadmill
 	name = "treadmill"
 	desc = "An exercise treadmill. Step onto the belt and click it to start or stop running."
@@ -102,8 +119,7 @@
 /obj/structure/weight_rack/Initialize(mapload)
 	. = ..()
 	// Keep the rack's starting selection in sync with the fitness dispenser.
-	var/obj/structure/machinery/vending/fitness/dispenser_type = /obj/structure/machinery/vending/fitness
-	var/list/starting_weights = initial(dispenser_type.products)
+	var/list/starting_weights = GYM_WEIGHT_STOCK
 	for(var/weight_type in starting_weights)
 		for(var/_ in 1 to starting_weights[weight_type])
 			var/obj/item/gym_dumbbell/weight = new weight_type(src)
@@ -438,7 +454,7 @@
 
 	var/selected_weight = tgui_input_list(usr, "Select the machine's weight level.", "Adjust Weight", weight_options)
 
-	if(isnull(selected_weight))
+	if(isnull(selected_weight) || QDELETED(src) || QDELETED(usr) || !Adjacent(usr) || usr.incapacitated() || being_used)
 		return FALSE
 
 	var/new_weight = weight_options[selected_weight]
@@ -456,7 +472,7 @@
 
 /obj/structure/weightlifter/attack_hand(mob/living/carbon/human/user)
 	. = ..()
-	if(!istype(user))
+	if(. || !istype(user) || user.incapacitated())
 		return
 
 	var/synth = user.isSynthetic()
@@ -473,8 +489,11 @@
 		being_used = TRUE
 		playsound(src.loc, 'sound/effects/weightlifter.ogg', 50, 1)
 		user.set_dir(SOUTH)
-		flick("[icon_state]_[weight]", src)
-		if(do_after(user, (2 + weight) SECONDS, src, DO_DEFAULT | DO_BOTH_UNIQUE_ACT))
+		start_lift_animation()
+		var/completed_lift = do_after(user, (2 + weight) SECONDS, src, DO_DEFAULT | DO_BOTH_UNIQUE_ACT)
+		if(QDELETED(src))
+			return
+		if(completed_lift)
 			playsound(src.loc, 'sound/effects/weightdrop.ogg', 25, 1)
 			var/lift_capacity = user.get_lift_capacity()
 			var/selected_mass = weight * weight_per_level
@@ -499,7 +518,39 @@
 				var/success_index = clamp(1 + round((lift_capacity - selected_mass) / weight_per_level), 1, length(success_message))
 				message = success_message[success_index]
 				user.visible_message(SPAN_NOTICE("\The [user] lift\s the weights [message]."), SPAN_NOTICE("You lift the weights [message]."))
+		stop_lift_animation()
 		being_used = FALSE
+
+/// Starts the visual feedback for one repetition, independently of its outcome.
+/obj/structure/weightlifter/proc/start_lift_animation()
+	flick("[icon_state]_[weight]", src)
+
+/obj/structure/weightlifter/proc/stop_lift_animation()
+	return
+
+/** A seated chest press using the same resistance and strength checks as the weight bench. */
+/obj/structure/weightlifter/stacklifter
+	name = "chest press machine"
+	desc = "An adjustable chest press machine. Stand on its seat and click it to push the weights."
+	icon_state = "stacklifter"
+	/// Foreground handles, drawn in front of the user while the rear weights animate behind them.
+	var/image/lift_overlay
+
+/obj/structure/weightlifter/stacklifter/start_lift_animation()
+	// The supplied animation loops for the duration of the repetition.
+	icon_state = "stacklifter-u"
+	lift_overlay = overlay_image(icon, "stacklifter-o", flags = KEEP_APART, layer = ABOVE_HUMAN_LAYER)
+	AddOverlays(lift_overlay)
+
+/obj/structure/weightlifter/stacklifter/stop_lift_animation()
+	icon_state = initial(icon_state)
+	if(lift_overlay)
+		CutOverlays(lift_overlay)
+		lift_overlay = null
+
+/obj/structure/weightlifter/stacklifter/Destroy()
+	stop_lift_animation()
+	return ..()
 
 /obj/structure/machinery/vending/fitness
 	name = "fitness equipment dispenser"
@@ -512,23 +563,11 @@
 	vend_to_hands = FALSE
 	restock_items = TRUE
 	random_itemcount = FALSE
-	products = list(
-		/obj/item/gym_dumbbell = 2,
-		/obj/item/gym_dumbbell/twenty = 2,
-		/obj/item/gym_dumbbell/barbell = 2,
-		/obj/item/gym_dumbbell/barbell/sixty = 2,
-		/obj/item/gym_dumbbell/barbell/eighty = 2,
-		/obj/item/gym_dumbbell/barbell/hundred = 2,
-		/obj/item/gym_dumbbell/barbell/hundredforty = 2,
-		/obj/item/gym_dumbbell/barbell/hundredeighty = 2,
-		/obj/item/gym_dumbbell/barbell/twohundred = 2,
-		/obj/item/gym_dumbbell/barbell/twohundredtwenty = 2,
-		/obj/item/gym_dumbbell/barbell/twohundredforty = 2,
-		/obj/item/gym_dumbbell/barbell/twohundredsixty = 2,
-		/obj/item/gym_dumbbell/barbell/threehundred = 2,
-	)
+	products = GYM_WEIGHT_STOCK
 
 /obj/item/vending_refill/fitness
 	name = "fitness equipment resupply canister"
 	vend_id = "fitness"
 	charges = 26
+
+#undef GYM_WEIGHT_STOCK
