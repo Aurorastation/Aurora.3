@@ -129,7 +129,7 @@
 		if(pulse == PULSE_THREADY)
 			take_internal_damage(heart_fibrillation_damage * seconds_per_tick)
 		handle_heartbeat()
-	handle_blood()
+	handle_blood(seconds_per_tick)
 	..()
 
 /obj/item/organ/internal/heart/proc/handle_pulse()
@@ -216,7 +216,7 @@
 		else
 			heartbeat++
 
-/obj/item/organ/internal/heart/proc/handle_blood()
+/obj/item/organ/internal/heart/proc/handle_blood(seconds_per_tick = 2)
 	if(!owner)
 		return
 
@@ -250,14 +250,13 @@
 				for(var/datum/wound/W as anything in temp.wounds)
 					if(W.bleeding())
 						open_wound = TRUE
+						var/wound_loss = W.bleed_rate * seconds_per_tick * species.bleed_mod * cut_bloodloss_modifier
 						if(temp.applied_pressure)
 							if(ishuman(temp.applied_pressure))
 								var/mob/living/carbon/human/H = temp.applied_pressure
 								H.bloody_hands(src, 0)
-							var/min_eff_damage = max(0, W.damage - 10) / 6
-							blood_max += max(min_eff_damage, W.damage - 30) / 40 * cut_bloodloss_modifier
-						else
-							blood_max += ((W.damage / 40) * species.bleed_mod * cut_bloodloss_modifier)
+							wound_loss *= 0.35
+						blood_max += wound_loss
 
 			if(temp.status & ORGAN_ARTERY_CUT)
 				var/bleed_amount = FLOOR((owner.vessel.total_volume / (temp.applied_pressure || !open_wound ? 450 : 250)) * temp.arterial_bleed_severity, 0.1)

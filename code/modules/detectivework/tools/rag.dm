@@ -129,7 +129,7 @@
 			var/obj/item/organ/external/affecting = H.get_organ(user.zone_sel.selecting)
 			if(LAZYLEN(affecting.wounds))
 				for (var/datum/wound/W in affecting.wounds)
-					if(W.bandaged || W.clamped)
+					if(W.is_bandaged() || W.clamped)
 						continue
 					to_chat(user, SPAN_NOTICE("You begin to bandage \a [W.desc] on [M]'s [affecting.name] with a rag."))
 					if(!do_mob(user, M, W.damage/10)) // takes twice as long as a normal bandage

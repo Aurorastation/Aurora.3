@@ -50,7 +50,7 @@
 		for(var/datum/wound/W as anything in E.wounds)
 			if(W.bleeding())
 				to_chat(user, SPAN_NOTICE("You knit together severed veins and broken flesh, stemming the bleeding."))
-				W.bleed_timer = 0
+				W.bleed_rate = 0
 				E.status &= ~ORGAN_BLEEDING
 				return 1
 

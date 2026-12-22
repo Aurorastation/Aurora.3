@@ -413,7 +413,7 @@ GLOBAL_LIST_INIT(robot_hud_colours, list("#ffffff","#cccccc","#aaaaaa","#888888"
 /obj/item/organ/external/proc/possible_bandage_level()
 	if(damage_state_text() == "00")
 		return BANDAGE_LEVEL_NONE
-	if(!is_bandaged())
+	if(!has_bandages())
 		return BANDAGE_LEVEL_NONE
 	if(burn_dam + brute_dam == 0)
 		. = BANDAGE_LEVEL_NONE
