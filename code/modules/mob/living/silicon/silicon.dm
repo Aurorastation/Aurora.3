@@ -269,7 +269,9 @@
 	set desc = "Sets an extended description of your character's features."
 	set category = "IC"
 
-	flavor_text = sanitize(input(usr, "Please enter your new flavour text.", "Flavour text", null) as text)
+	var/msg = tgui_input_text(src, "Please enter your new flavour text.", "Flavour text", html_decode(flavor_text), multiline = TRUE)
+	if(!isnull(msg))
+		flavor_text = msg
 
 /mob/living/silicon/binarycheck()
 	return TRUE

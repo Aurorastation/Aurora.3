@@ -814,11 +814,21 @@
 				src << browse(null, "window=flavor_changes")
 				return
 			if("general")
-				var/msg = sanitize(input(usr,"Update the general description of your character. This will be shown regardless of clothing, and may include OOC notes and preferences.","Flavor Text",html_decode(flavor_texts[href_list["flavor_change"]])) as message, extra = 0)
+				var/msg = tgui_input_text(usr, "Update the general description of your character. This will be shown regardless of clothing.", "Flavor Text", html_decode(flavor_texts[href_list["flavor_change"]]), multiline = TRUE)
+				if(isnull(msg))
+					return
 				flavor_texts[href_list["flavor_change"]] = msg
 				return
+			if("ooc")
+				var/msg = tgui_input_text(usr, "Update the OOC notes for your character. This could be anything you want people to know about your character OOCly, such as mentioning that antagonists are free to kill you without escalation, or that your character intentionally behaves a certain way. These will be shown separately from their physical description.", "OOC Notes", html_decode(flavor_texts["ooc"]), multiline = TRUE)
+				if(isnull(msg))
+					return
+				flavor_texts["ooc"] = msg
+				return
 			else
-				var/msg = sanitize(input(usr,"Update the flavor text for your [href_list["flavor_change"]].","Flavor Text",html_decode(flavor_texts[href_list["flavor_change"]])) as message, extra = 0)
+				var/msg = tgui_input_text(usr, "Update the flavor text for your [href_list["flavor_change"]].", "Flavor Text", html_decode(flavor_texts[href_list["flavor_change"]]), multiline = TRUE)
+				if(isnull(msg))
+					return
 				flavor_texts[href_list["flavor_change"]] = msg
 				set_flavor()
 				return
@@ -1763,6 +1773,8 @@
 
 	flavor_text = ""
 	for (var/T in flavor_texts)
+		if(T == "portrait" || T == "ooc")
+			continue
 		if(flavor_texts[T] && flavor_texts[T] != "")
 			if((T == "general") || (T == BP_HEAD && head_exposed) || (T == "face" && face_exposed) || (T == BP_EYES && eyes_exposed) || (T == "torso" && torso_exposed) || (T == "arms" && arms_exposed) || (T == "hands" && hands_exposed) || (T == "legs" && legs_exposed) || (T == "feet" && feet_exposed))
 				flavor_text += flavor_texts[T]
@@ -1770,7 +1782,7 @@
 	if(!shrink)
 		return flavor_text
 	else
-		return ..()
+		return ..(!!normalize_character_portrait_url(flavor_texts["portrait"]), !!flavor_texts["ooc"])
 
 /mob/living/carbon/human/getDNA()
 	if(species.flags & NO_SCAN)
