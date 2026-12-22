@@ -1,5 +1,7 @@
 // Cross-round persistence and IRL-time decay for unlocked research technology nodes via SSpersistence.
 
+#define RESEARCH_DECAY_PERIOD (36 HOURS)
+
 /singleton/persistent_type/generic/research_tech_nodes
 	title = "Research Tech Nodes"
 	description = "Unlocked research technology nodes and invested maintenance points across rounds."
@@ -77,7 +79,7 @@
 	if(elapsed <= 0)
 		return
 
-	var/days_elapsed = elapsed / (1 DAYS)
+	var/decay_fraction = elapsed / RESEARCH_DECAY_PERIOD
 	var/list/outermost = list()
 	for(var/node_id in node_investments)
 		if(is_outermost_node(node_id))
@@ -87,7 +89,7 @@
 		var/datum/tech_node/N = GLOB.tech_nodes[node_id]
 		if(!N)
 			continue
-		var/decay = round(N.cost * days_elapsed)
+		var/decay = round(N.cost * decay_fraction)
 		if(decay <= 0)
 			continue
 		var/remaining = node_investments[node_id] - decay
@@ -108,3 +110,5 @@
 		node_investments[node_id] = min(N.cost, round(new_amount))
 	if(!last_decay_time)
 		last_decay_time = world.realtime
+
+#undef RESEARCH_DECAY_PERIOD
