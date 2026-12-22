@@ -405,6 +405,10 @@
 			pod.relaymove(src, direction)
 		return
 
+	if(fallen_over)
+		INVOKE_ASYNC(src, PROC_REF(try_stand_up), user)
+		return
+
 	var/delay_modifier = 0
 	SEND_SIGNAL(user, COMSIG_MECH_MOVE_WASD, &direction, &delay_modifier)
 
@@ -432,25 +436,16 @@
 		return
 
 	if (reverse)
-		next_mecha_move += legs.reverse_delay
+		next_mecha_move += legs.reverse_delay * (user?.m_intent == M_WALK ? 2 : 1)
 
-	// Then send a move command
-	if(incorporeal_move)
-		if(legs.mech_step_sound)
-			playsound(src.loc,legs.mech_step_sound,40,1)
-		use_cell_power(legs.power_use * CELLRATE)
-		user.client.Process_Incorpmove(direction, src)
-	else
-		trample_on_move = (user.m_intent == M_RUN && user.a_intent == I_HURT)
-		try
-			Move(target_loc, direction, 0, FALSE)
-		catch(var/exception/error)
-			trample_on_move = FALSE
-			log_exception(error)
-		trample_on_move = FALSE
+	perform_move(user, target_loc, direction)
 
 /mob/living/heavy_vehicle/proc/strafe_move(mob/user, direction)
 	if (!legs)
+		return
+
+	if(fallen_over)
+		INVOKE_ASYNC(src, PROC_REF(try_stand_up), user)
 		return
 
 	var/delay_modifier = 0
@@ -464,20 +459,78 @@
 	if(!legs.can_move_on(loc, target_loc))
 		return
 
-	// Then send a move command
+	perform_move(user, target_loc, direction)
+
+/mob/living/heavy_vehicle/proc/should_ram_on_move(mob/living/user)
+	if(!user || user.m_intent != M_RUN)
+		return FALSE
+	if(user.a_intent == I_HURT)
+		return TRUE
+	var/has_control_skill = FALSE
+	var/force_ram = FALSE
+	SEND_SIGNAL(user, COMSIG_MECH_CHECK_RAM, src, &has_control_skill, &force_ram)
+	return !has_control_skill || force_ram
+
+/mob/living/heavy_vehicle/proc/perform_move(mob/living/user, turf/target_loc, direction)
 	if(incorporeal_move)
 		if(legs.mech_step_sound)
-			playsound(src.loc,legs.mech_step_sound,40,1)
+			playsound(src.loc, legs.mech_step_sound, 40, 1)
 		use_cell_power(legs.power_use * CELLRATE)
 		user.client.Process_Incorpmove(direction, src)
-	else
-		trample_on_move = (user.m_intent == M_RUN && user.a_intent == I_HURT)
-		try
-			Move(target_loc, direction, 0, FALSE)
-		catch(var/exception/error)
-			trample_on_move = FALSE
-			log_exception(error)
+		return
+
+	running_on_move = should_ram_on_move(user)
+	rammed_on_move = FALSE
+	trample_on_move = (user?.m_intent == M_RUN && user?.a_intent == I_HURT)
+	try
+		Move(target_loc, direction, 0, FALSE)
+	catch(var/exception/error)
+		running_on_move = FALSE
+		rammed_on_move = FALSE
 		trample_on_move = FALSE
+		log_exception(error)
+	var/did_ram = rammed_on_move
+	running_on_move = FALSE
+	rammed_on_move = FALSE
+	trample_on_move = FALSE
+
+	if(did_ram && !fallen_over && legs?.can_fall_over && user)
+		var/fall_chance = 25
+		SEND_SIGNAL(user, COMSIG_MECH_RAM_FALL_CHECK, src, &fall_chance)
+		if(fall_chance > 0 && prob(fall_chance))
+			fall_over(user)
+
+/mob/living/heavy_vehicle/proc/fall_over(mob/living/user)
+	if(fallen_over || !legs || !legs.can_fall_over)
+		return
+	fallen_over = TRUE
+	var/matrix/fall_matrix = matrix()
+	fall_matrix.Turn(pick(-90, 90))
+	animate(src, transform = fall_matrix, time = 2)
+	playsound(src.loc, 'sound/weapons/heavysmash.ogg', 100, TRUE, extrarange = MEDIUM_RANGE_SOUND_EXTRARANGE)
+	playsound(src.loc, 'sound/effects/bang.ogg', 100, TRUE, extrarange = MEDIUM_RANGE_SOUND_EXTRARANGE)
+	visible_message(SPAN_DANGER("\The [src] loses its balance and crashes to the floor!"))
+
+	apply_damage(rand(15, 25), DAMAGE_BRUTE, pick(BP_CHEST, BP_L_LEG, BP_R_LEG, BP_HEAD))
+
+	for(var/mob/living/pilot in pilots)
+		pilot.apply_damage(rand(12, 20), DAMAGE_BRUTE, BP_HEAD, used_weapon = "cockpit impact")
+		to_chat(pilot, SPAN_DANGER("You smash your head against the inside of \the [src]'s cockpit as it crashes down!"))
+
+/mob/living/heavy_vehicle/proc/try_stand_up(mob/living/user)
+	if(!fallen_over || standing_up || !user || user.incapacitated() || incapacitated() || lockdown)
+		return FALSE
+
+	standing_up = TRUE
+	to_chat(user, SPAN_NOTICE("You begin righting \the [src]..."))
+	visible_message(SPAN_NOTICE("\The [src]'s actuators whine as it tries to push itself back up."))
+	if(do_after(user, 3 SECONDS, src, DO_DEFAULT | DO_USER_UNIQUE_ACT | DO_TARGET_UNIQUE_ACT))
+		fallen_over = FALSE
+		animate(src, transform = matrix(), time = 3)
+		playsound(src.loc, 'sound/mecha/hydraulic.ogg', 60, TRUE)
+		visible_message(SPAN_NOTICE("\The [src] lurches back onto its feet!"))
+	standing_up = FALSE
+	return !fallen_over
 
 /mob/living/heavy_vehicle/proc/rotate_by_angle(mob/living/user, direction, delay_modifier)
 	if (!legs || !can_turn(user, delay_modifier))
@@ -508,7 +561,7 @@
 	// They shouldn't get to this proc without legs in the first place, but its okay to guard here.
 	if (!legs || !legs.motivator)
 		return
-	if(trample_on_move && isturf(loc) && isturf(newloc) && loc != newloc)
+	if(running_on_move && isturf(loc) && isturf(newloc) && loc != newloc)
 		ram_obstacles(newloc)
 	trample_retry = FALSE
 	. = ..()
@@ -544,7 +597,10 @@
 	if(legs)
 		pass_flags |= legs.obstacle_pass_flags
 
-/// Running on harm intent damages low obstacles before attempting to cross them.
+/mob/living/heavy_vehicle/proc/get_ram_damage()
+	return legs.trample_damage
+
+/// Running damages low obstacles before attempting to cross them.
 /mob/living/heavy_vehicle/proc/ram_obstacles(turf/destination)
 	if(destination.density)
 		return
@@ -560,29 +616,57 @@
 		var/blocked = obstacle.loc == loc ? !obstacle.CheckExit(src, destination) : !obstacle.CanPass(src, loc, 1)
 		pass_flags = saved_pass_flags
 		if(blocked)
-			var/ram_damage = max(50, legs.trample_damage * 4)
-			var/obstacle_name = "\the [obstacle]"
-			if(istype(obstacle, /obj/structure/table))
-				obstacle.attack_generic(src, ram_damage, "rams", environment_smash = TRUE)
-			else if(obstacle.add_damage(ram_damage, damage_type = DAMAGE_BRUTE))
-				visible_message(SPAN_DANGER("\The [src] rams [obstacle_name]!"))
+			ram_atom(obstacle)
 
-/mob/living/heavy_vehicle/Collide(atom/movable/target_movable_atom)
-	if(!trample_on_move || !isliving(target_movable_atom))
+/mob/living/heavy_vehicle/proc/ram_atom(atom/target)
+	if(istype(target, /obj/structure/window/full/reinforced/indestructible) || istype(target, /obj/structure/window/full/reinforced/polarized/indestructible))
+		return FALSE
+
+	var/ram_damage = get_ram_damage()
+	var/target_name = "\the [target]"
+	var/damaged = FALSE
+
+	if(istype(target, /obj/structure/table))
+		damaged = target.attack_generic(src, ram_damage, "rams", environment_smash = TRUE)
+	else if(istype(target, /obj/structure/window))
+		var/obj/structure/window/W = target
+		damaged = W.add_damage(W.reinf ? ram_damage * 0.5 : ram_damage, damage_type = DAMAGE_BRUTE)
+		if(damaged)
+			visible_message(SPAN_DANGER("\The [src] crashes into [target_name]!"))
+	else if(target.add_damage(ram_damage, damage_type = DAMAGE_BRUTE))
+		damaged = TRUE
+		visible_message(SPAN_DANGER("\The [src] crashes into [target_name]!"))
+
+	if(damaged)
+		rammed_on_move = TRUE
+		playsound(src.loc, 'sound/weapons/heavysmash.ogg', 100, TRUE, extrarange = MEDIUM_RANGE_SOUND_EXTRARANGE)
+		return TRUE
+	return FALSE
+
+/mob/living/heavy_vehicle/Collide(atom/bumped_atom)
+	if(isliving(bumped_atom))
+		if(!trample_on_move)
+			return ..()
+
+		var/mob/living/target_mob = bumped_atom
+		if(target_mob.mob_size > max_trample_size)
+			return ..()
+
+		var/was_lying = target_mob.lying
+		target_mob.apply_effect(2, WEAKEN)
+		if(target_mob.lying)
+			if(!was_lying)
+				visible_message(SPAN_DANGER("\The [src] knocks \the [target_mob] over!"))
+				trample_retry = TRUE
+			// Leave them here; entering their tile applies the existing trample damage.
+			return
 		return ..()
 
-	var/mob/living/target_mob = target_movable_atom
-	if(target_mob.mob_size > max_trample_size)
-		return ..()
-
-	var/was_lying = target_mob.lying
-	target_mob.apply_effect(2, WEAKEN)
-	if(target_mob.lying)
-		if(!was_lying)
-			visible_message(SPAN_DANGER("\The [src] knocks \the [target_mob] over!"))
-			trample_retry = TRUE
-		// Leave them here; entering their tile applies the existing trample damage.
-		return
+	if(running_on_move && (istype(bumped_atom, /turf/simulated/wall) || istype(bumped_atom, /obj/structure) || istype(bumped_atom, /obj/item/modular_computer/console)))
+		if(ram_atom(bumped_atom))
+			if(QDELETED(bumped_atom) || !bumped_atom.density)
+				trample_retry = TRUE
+			return
 	return ..()
 
 /mob/living/heavy_vehicle/can_move_mob(mob/living/swapped, swapping = FALSE, passive = FALSE)

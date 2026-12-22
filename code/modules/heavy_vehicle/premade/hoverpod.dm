@@ -13,6 +13,7 @@
 	power_use = 2500
 	trample_damage = 0
 	hover = TRUE
+	can_fall_over = FALSE
 
 /obj/item/mech_component/propulsion/hover/light
 	name = "light thrusters"
