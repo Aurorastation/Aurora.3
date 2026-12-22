@@ -145951,6 +145951,7 @@
 /obj/effect/floor_decal/spline/plain/corner{
 	dir = 8
 	},
+/obj/effect/landmark/normal_round_storyteller,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/hallway/primary/deck_2/central)
 "sCa" = (
