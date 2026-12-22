@@ -1,0 +1,4 @@
+author: Hellfirejag
+delete-after: True
+changes:
+  - rscadd: "Added four different tiers of surgery complications that have a chance to apply based on how unskilled a character is at a given surgery."
