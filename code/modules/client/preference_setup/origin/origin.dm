@@ -79,14 +79,15 @@
 		pref.culture = "[CI.type]"
 
 	var/singleton/origin_item/culture/our_culture = GET_SINGLETON(text2path(pref.culture))
+	var/list/possible_origins = our_culture.get_possible_origins(pref.species)
 	if(!istext(pref.origin) || !ispath(text2path(pref.origin), /singleton/origin_item/origin))
-		var/singleton/origin_item/origin/OI = pick(our_culture.possible_origins)
+		var/singleton/origin_item/origin/OI = pick(possible_origins)
 		pref.origin = "[OI.type]"
 	else
 		var/singleton/origin_item/origin/origin_check = text2path(pref.origin)
-		if(!(origin_check in our_culture.possible_origins))
-			to_client_chat(SPAN_WARNING("Your origin has been reset due to it being incompatible with your culture!"))
-			var/singleton/origin_item/origin/OI = pick(our_culture.possible_origins)
+		if(!(origin_check in possible_origins))
+			to_client_chat(SPAN_WARNING("Your origin has been reset due to it being incompatible with your culture or species!"))
+			var/singleton/origin_item/origin/OI = pick(possible_origins)
 			pref.origin = "[OI.type]"
 
 	var/singleton/origin_item/origin/our_origin = GET_SINGLETON(text2path(pref.origin))
@@ -179,7 +180,7 @@
 	if(href_list["open_origin_menu"])
 		var/list/options = list()
 		var/singleton/origin_item/culture/our_culture = GET_SINGLETON(text2path(pref.culture)) //plutonians be like
-		var/list/singleton/origin_item/origin/origins_list = GLOB.Singletons.GetMap(our_culture.possible_origins)
+		var/list/singleton/origin_item/origin/origins_list = GLOB.Singletons.GetMap(our_culture.get_possible_origins(pref.species))
 		for(var/decl_type in origins_list)
 			var/singleton/origin_item/origin/OR = origins_list[decl_type]
 			options[OR.name] = OR

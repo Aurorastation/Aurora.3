@@ -64,7 +64,7 @@
 	display_name = "pioneer scarf"
 	path = /obj/item/clothing/mask/offworlder
 	flags = GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
-	origin_restriction = list(/singleton/origin_item/origin/coa_spacer)
+	origin_restriction = list(/singleton/origin_item/origin/coa_spacer/scarab)
 
 /datum/gear/gloves/offworlder
 	display_name = "starmitts"
@@ -112,14 +112,14 @@
 	display_name = "scarab exo-stellar skeleton"
 	path = /obj/item/rig/light/offworlder/scarab
 	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
-	origin_restriction = list(/singleton/origin_item/origin/coa_spacer)
+	origin_restriction = list(/singleton/origin_item/origin/coa_spacer/scarab)
 
 /datum/gear/accessory/offworlder_card
 	display_name = "scarab passblade"
 	path = /obj/item/clothing/accessory/badge/passcard/scarab
 	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
 	flags = GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
-	origin_restriction = list(/singleton/origin_item/origin/coa_spacer)
+	origin_restriction = list(/singleton/origin_item/origin/coa_spacer/scarab)
 
 /datum/gear/accessory/offworlder_mantle
 	display_name = "native Burzsian mantle"

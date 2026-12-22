@@ -198,26 +198,19 @@
 		M.preEquipOutfit(outfit, FALSE)
 		M.equipOutfit(outfit, FALSE)
 
-	//Setup the appearance
-	if(allow_appearance_change)
-		M.change_appearance(allow_appearance_change, M, culture_restriction = src.culture_restriction, origin_restriction = src.origin_restriction, update_id = TRUE)
-	else //otherwise randomize
+	if(!allow_appearance_change)
 		M.client.prefs.randomize_appearance_for(M, FALSE, culture_restriction, origin_restriction)
 
-	if(length(culture_restriction))
-		for(var/culture in culture_restriction)
-			var/singleton/origin_item/culture/CL = GET_SINGLETON(culture)
-			if(CL.type in M.species.possible_cultures)
-				M.set_culture(CL)
-				break
-		for(var/origin in M.culture.possible_origins)
-			var/singleton/origin_item/origin/OI = GET_SINGLETON(origin)
-			if(length(origin_restriction))
-				if(!(OI.type in origin_restriction))
-					continue
-			M.set_origin(OI)
-			M.accent = pick(OI.possible_accents)
-			break
+	// Only constrain the editor when the role assigned a background compatible with this species.
+	var/assigned_background = apply_background(M)
+	if(allow_appearance_change)
+		M.change_appearance(
+			allow_appearance_change,
+			M,
+			culture_restriction = assigned_background ? culture_restriction : null,
+			origin_restriction = assigned_background ? origin_restriction : null,
+			update_id = TRUE
+		)
 
 	for(var/language in extra_languages)
 		M.add_language(language)
@@ -232,6 +225,21 @@
 		M.offer_skills_menu(bonus_skill_points)
 
 	return M
+
+/// Assigns the first compatible culture and origin pair, returning whether a role background was applied.
+/datum/ghostspawner/human/proc/apply_background(mob/living/carbon/human/character)
+	for(var/culture_type in culture_restriction)
+		if(!(culture_type in character.species.possible_cultures))
+			continue
+		var/singleton/origin_item/culture/culture = GET_SINGLETON(culture_type)
+		var/list/origins = culture.get_possible_origins(character.species.name, origin_restriction)
+		if(!length(origins))
+			continue
+		character.set_culture(culture)
+		character.set_origin(GET_SINGLETON(origins[1]))
+		character.accent = pick(character.origin.possible_accents)
+		return TRUE
+	return FALSE
 
 /// Apply role training before the one-time menu snapshots its minimum skill levels.
 /datum/ghostspawner/human/proc/apply_starting_skills(mob/living/carbon/human/target)

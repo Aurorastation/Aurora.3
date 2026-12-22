@@ -14,6 +14,18 @@
 /singleton/origin_item/culture
 	name = "generic culture"
 	var/list/singleton/origin_item/origin/possible_origins = list()
+	/// Additional origin paths available to specific species, keyed by species name.
+	var/list/species_origins
+
+/// Returns the origin paths available to this species, optionally restricted by a ghost role.
+/singleton/origin_item/culture/proc/get_possible_origins(species_name, list/origin_restriction)
+	var/list/origins = possible_origins
+	var/list/additional_origins = species_origins?[species_name]
+	if(length(additional_origins))
+		origins = origins + additional_origins
+	if(length(origin_restriction))
+		return origins & origin_restriction
+	return origins
 
 /singleton/origin_item/origin
 	name = "generic origin"

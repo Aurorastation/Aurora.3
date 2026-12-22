@@ -1,6 +1,6 @@
 /datum/unit_test/cultures
 	name = "Cultures Test - All cultures shall be filled out"
-	groups = list("generic")
+	groups = list("generic", "origins")
 
 /datum/unit_test/cultures/start_test()
 	var/failures = 0
@@ -26,7 +26,7 @@
 
 /datum/unit_test/origins
 	name = "Origins Test - All origins shall be filled out"
-	groups = list("generic")
+	groups = list("generic", "origins")
 
 /datum/unit_test/origins/start_test()
 	var/failures = 0
@@ -50,9 +50,77 @@
 		TEST_PASS("All origins are filled out properly.")
 	return TRUE
 
+/datum/unit_test/scarab_fleet
+	name = "Scarab Fleet - Offworlder origin, vision and equipment"
+	groups = list("generic", "origins")
+
+/datum/unit_test/scarab_fleet/start_test()
+	var/singleton/origin_item/culture/coalition = GET_SINGLETON(/singleton/origin_item/culture/coalition)
+	var/singleton/origin_item/origin/scarab = GET_SINGLETON(/singleton/origin_item/origin/coa_spacer/scarab)
+	var/singleton/origin_item/origin/spacer = GET_SINGLETON(/singleton/origin_item/origin/coa_spacer)
+	TEST_ASSERT(scarab.type in coalition.get_possible_origins(SPECIES_HUMAN_OFFWORLD), "Offworlders cannot select the Scarab Fleet.")
+	TEST_ASSERT(!(scarab.type in coalition.get_possible_origins(SPECIES_HUMAN)), "Baseline humans can select the Scarab Fleet.")
+
+	var/mob/living/carbon/human/character = new(locate(1, 1, 1), SPECIES_HUMAN_OFFWORLD)
+	character.set_culture(coalition)
+	character.set_origin(spacer)
+	var/normal_protection = character.get_flash_protection()
+
+	for(var/role_type in list(/datum/ghostspawner/human/coc_scarab, /datum/ghostspawner/human/sadar_crew))
+		var/datum/ghostspawner/human/role = new role_type
+		character.set_origin(spacer)
+		TEST_ASSERT(role.apply_background(character), "[role.name] did not assign a background.")
+		TEST_ASSERT_EQUAL(character.origin, scarab, "[role.name] did not assign the Scarab Fleet.")
+		character.update_equipment_vision()
+		TEST_ASSERT(character.lighting_alpha < character.species.default_lighting_alpha, "Scarabs have no low-light vision bonus.")
+		TEST_ASSERT(character.get_flash_protection() < normal_protection, "Directly assigned Scarabs lack photosensitivity.")
+		var/datum/tgui_module/appearance_changer/editor = new(
+			character,
+			culture_restriction = role.culture_restriction,
+			origin_restriction = role.origin_restriction
+		)
+		TEST_ASSERT_EQUAL(length(editor.valid_origins), 1, "[role.name] can select another origin.")
+		TEST_ASSERT(scarab.name in editor.valid_origins, "[role.name] cannot select the Scarab Fleet.")
+		qdel(editor)
+		qdel(role)
+
+	var/datum/ghostspawner/human/incompatible_role = new
+	incompatible_role.culture_restriction = list(/singleton/origin_item/culture/ipc_coalition)
+	TEST_ASSERT(!incompatible_role.apply_background(character), "An incompatible role replaced the character's background.")
+	TEST_ASSERT_EQUAL(character.origin, scarab, "An incompatible role changed the origin.")
+	qdel(incompatible_role)
+
+	var/datum/preferences/preferences = new(null)
+	preferences.species = SPECIES_HUMAN_OFFWORLD
+	preferences.culture = "[coalition.type]"
+	preferences.origin = "[scarab.type]"
+	TEST_ASSERT(/singleton/quirk/photosensitivity in preferences.get_effective_quirks(), "Scarab photosensitivity is optional.")
+	preferences.apply_spawn_quirks(character)
+	TEST_ASSERT_EQUAL(character.get_flash_protection(), normal_protection - 1, "Scarab photosensitivity should apply exactly once.")
+
+	var/list/scarab_gear = list(
+		/datum/gear/mask/offworlder/overmask/scarf::display_name,
+		/datum/gear/offworlder_rig_scarab::display_name,
+		/datum/gear/accessory/offworlder_card::display_name
+	)
+	for(var/gear_name in scarab_gear)
+		var/datum/gear/gear = GLOB.gear_datums[gear_name]
+		TEST_ASSERT_NULL(gear.cant_spawn_item_reason(character, list(), character, null, preferences), "Scarabs cannot spawn with [gear_name].")
+		TEST_ASSERT(!gear.check_origin(spacer.type), "Other Coalition Offworlders can spawn with [gear_name].")
+
+	preferences.origin = "[spacer.type]"
+	character.set_origin(spacer)
+	character.update_equipment_vision()
+	TEST_ASSERT_EQUAL(character.lighting_alpha, character.species.default_lighting_alpha, "Removing the origin left the low-light bonus.")
+	TEST_ASSERT_EQUAL(character.get_flash_protection(), normal_protection, "Removing the origin left photosensitivity.")
+	TEST_ASSERT(!(/singleton/quirk/photosensitivity in preferences.get_effective_quirks()), "Photosensitivity persisted in preferences.")
+	qdel(preferences)
+	qdel(character)
+	return TEST_PASS("Scarab Fleet eligibility, vision and equipment checks passed.")
+
 /datum/unit_test/accent_tags
 	name = "All accent tags shall have a text tag"
-	groups = list("generic")
+	groups = list("generic", "origins")
 
 /datum/unit_test/accent_tags/start_test()
 	var/failures = 0

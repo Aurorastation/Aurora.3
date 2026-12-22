@@ -373,6 +373,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	required_origins = list(
 		/singleton/origin_item/origin/jupiter_eur,
 		/singleton/origin_item/origin/himeo,
+		/singleton/origin_item/origin/coa_spacer/scarab,
 		/singleton/origin_item/origin/caria
 	)
 

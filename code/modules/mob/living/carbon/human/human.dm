@@ -1619,7 +1619,7 @@
 	var/new_culture_type = pick(species.possible_cultures)
 	var/culture_singleton = GET_SINGLETON(new_culture_type)
 	set_culture(culture_singleton)
-	var/new_origin = pick(culture.possible_origins)
+	var/new_origin = pick(culture.get_possible_origins(species.name))
 	var/origin_singleton = GET_SINGLETON(new_origin)
 	set_origin(origin_singleton)
 	accent = pick(origin.possible_accents)

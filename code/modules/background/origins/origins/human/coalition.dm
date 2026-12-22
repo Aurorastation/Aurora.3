@@ -15,6 +15,9 @@
 		/singleton/origin_item/origin/salamasian,
 		/singleton/origin_item/origin/other_coalition
 	)
+	species_origins = list(
+		SPECIES_HUMAN_OFFWORLD = list(/singleton/origin_item/origin/coa_spacer/scarab)
+	)
 
 /singleton/origin_item/origin/xanu_prime
 	name = "All-Xanu Republic"
@@ -62,6 +65,31 @@
 	possible_accents = list(ACCENT_NCF, ACCENT_SCARAB, ACCENT_COC, ACCENT_BURZSIA)
 	possible_citizenships = CITIZENSHIPS_COALITION
 	possible_religions = list(RELIGION_NONE, RELIGION_CHRISTIANITY, RELIGION_ISLAM, RELIGION_BUDDHISM, RELIGION_HINDU, RELIGION_TAOISM, RELIGION_JUDAISM, RELIGION_OTHER, RELIGION_TRINARY, RELIGION_SCARAB)
+
+/singleton/origin_item/origin/coa_spacer/scarab
+	name = "Scarab Fleet (Solarian Frontier Expedition 528)"
+	desc = "Solarian Frontier Expedition 528 launched in 2268. Drastic cuts to the fleet's design budget and the loss of external navigation systems \
+	during the First Interstellar War soon left the expedition lost in space. By the time the fleet limped into worlder space in 2418, \
+	generations in microgravity had changed every member of the fleet. Nearly two centuries of isolation and a desperate struggle for survival had shaped the Scarabs into a deeply \
+	superstitious people who prize utility above all else and put the collective before the individual. Many Scarabs struggle to find a place in worlder societies. \
+	Today, the Conclave of Captains is divided over whether the fleet should stay in the Spur or leave it for good."
+	important_information = "<b>Scarabs traditionally have two surnames. The first is their family name and the second is the name of their ship of origin. \
+	Your character's name should follow the format \[Firstname\] \[Surname\]-\[Shipname\].<br> \
+	Scarabs grow up aboard some of the dimmest ships in space. Their eyes have adapted to low light over generations, and bright lights cause them discomfort. \
+	Planetary gravity can make them ill.</b>"
+	possible_accents = list(ACCENT_SCARAB)
+	origin_traits_descriptions = list("are more sensitive to bright lights", "can see slightly better in the dark")
+
+/singleton/origin_item/origin/coa_spacer/scarab/on_apply(mob/living/carbon/human/H)
+	. = ..()
+	H.default_lighting_alpha = LIGHTING_PLANE_ALPHA_VERY_VISIBLE
+	// Ghost roles receive their origin directly, without applying character preferences.
+	H.AddElement(/datum/element/light_sensitivity)
+
+/singleton/origin_item/origin/coa_spacer/scarab/on_remove(mob/living/carbon/human/H)
+	. = ..()
+	H.default_lighting_alpha = H.species.default_lighting_alpha
+	H.RemoveElement(/datum/element/light_sensitivity)
 
 /singleton/origin_item/origin/gadpathur
 	name = "United Planetary Defense Council of Gadpathur"
