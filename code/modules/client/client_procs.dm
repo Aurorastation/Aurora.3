@@ -59,6 +59,10 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	if(tgui_Topic(href_list))
 		return
 
+	if(href_list["tguiless_adminhelp"])
+		no_tgui_adminhelp(input(src, "Enter your ahelp", "Ahelp") as null|message)
+		return
+
 	if(href_list["reload_tguipanel"])
 		nuke_chat()
 	if(href_list["reload_statbrowser"])
@@ -431,6 +435,12 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	prefs.client = src					// Safety reasons here.
 	prefs.last_ip = address				//these are gonna be used for banning
 	prefs.last_id = computer_id			//these are gonna be used for banning
+	if(prefs.initialize_keybindings() && prefs.path)
+		prefs.save_preferences()
+	prefs.key_bindings_by_key = prefs.get_key_bindings_by_key(prefs.keybinding_overrides[hotkeys ? "hotkeys" : "classic"])
+	update_special_keybinds()
+	if(SSinput.initialized)
+		set_macros()
 	if (byond_version >= 511 && prefs.clientfps)
 		fps = prefs.clientfps
 
@@ -551,6 +561,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	return ..()
 
 /client/Destroy(force)
+	reset_held_keys()
 	SScursor.unregister_client(src)
 	GLOB.ticket_panels -= src
 	GLOB.staff -= src
@@ -973,7 +984,10 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		CRASH("Age check regex failed for [src.ckey]")
 
 /client/Click(atom/object, atom/location, control, params)
+	winset(src, null, hotkeys ? "mapwindow.map.focus=true" : "input.focus=true")
 	SEND_SIGNAL(src, COMSIG_CLIENT_CLICK, object, location, control, params, usr)
+	if(!QDELETED(object) && TRY_QUEUE_VERB(VERB_CALLBACK(object, TYPE_PROC_REF(/atom, _Click), location, control, params), VERB_HIGH_PRIORITY_QUEUE_THRESHOLD, SSinput, control))
+		return
 	..()
 
 /client/MouseDrag(src_object, over_object, src_location, over_location, src_control, over_control, params)

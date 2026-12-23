@@ -2,18 +2,6 @@
 #define PIXEL_SHIFT_MAXIMUM 16
 #define PIXEL_SHIFT_PASSABLE_THRESHOLD 8
 
-/client
-	/// Whether the pixel shift key is held.
-	var/pixel_shift_held = FALSE
-
-/client/verb/pixel_shift_down()
-	set hidden = TRUE
-	pixel_shift_held = TRUE
-
-/client/verb/pixel_shift_up()
-	set hidden = TRUE
-	pixel_shift_held = FALSE
-
 /mob
 	/// Current pixel shift relative to the mob's default position.
 	var/pixel_shift_x = 0
@@ -84,62 +72,6 @@
 /client/proc/client_dir(input, direction=-1)
 	return turn(input, direction*dir2angle(dir))
 
-/client/Northeast()
-	diagonal_action(NORTHEAST)
-/client/Northwest()
-	diagonal_action(NORTHWEST)
-/client/Southeast()
-	diagonal_action(SOUTHEAST)
-/client/Southwest()
-	diagonal_action(SOUTHWEST)
-
-/client/proc/diagonal_action(direction)
-	if (!mob)
-		return
-
-	switch(client_dir(direction, 1))
-		if(NORTHEAST)
-			swap_hand()
-			return
-		if(SOUTHEAST)
-			attack_self()
-			return
-		if(SOUTHWEST)
-			if(iscarbon(usr))
-				var/mob/living/carbon/C = usr
-				C.toggle_throw_mode()
-			else
-				to_chat(usr, SPAN_WARNING("This mob type cannot throw items."))
-			return
-		if(NORTHWEST)
-			var/cancelled = FALSE
-			SEND_SIGNAL(mob, COMSIG_INPUT_KEY_DROP, &cancelled)
-			if (cancelled)
-				return
-
-			if(iscarbon(usr))
-				var/mob/living/carbon/C = usr
-				if(!C.get_active_hand())
-					to_chat(usr, SPAN_WARNING("You have nothing to drop in your hand."))
-					return
-				drop_item()
-			else if(isrobot(usr))
-				var/mob/living/silicon/robot/R = usr
-				var/I = R.get_active_hand()
-				if(istype(I, /obj/item/gripper))
-					var/obj/item/gripper/G = I
-					G.drop_item()
-			else
-				to_chat(usr, SPAN_WARNING("This mob type cannot drop items."))
-			return
-
-//This gets called when you press the delete button.
-/client/verb/delete_key_pressed()
-	set hidden = 1
-
-	for(var/obj/item/grab/G as anything in mob.get_active_grabs())
-		G.current_grab.let_go(G)
-
 /client/verb/swap_hand()
 	set hidden = 1
 	if(istype(mob, /mob/living/carbon))
@@ -205,6 +137,21 @@
  * This is called when a client tries to move, usually it dispatches the moving request to the mob it's controlling
  */
 /client/Move(new_loc, direct)
+	if(world.time < move_delay)
+		return FALSE
+	next_move_dir_add = NONE
+	next_move_dir_sub = NONE
+	if(NSCOMPONENT(direct) && EWCOMPONENT(direct))
+		var/vertical = NSCOMPONENT(direct)
+		var/horizontal = EWCOMPONENT(direct)
+		if(last_cardinal_direction == vertical)
+			direct = horizontal
+		else if(last_cardinal_direction == horizontal)
+			direct = vertical
+		else
+			direct = pick(vertical, horizontal)
+		new_loc = get_step(mob, direct)
+	last_cardinal_direction = direct
 	if(moving || world.time < move_delay) //do not move anything ahead of this check please
 		return FALSE
 
@@ -382,6 +329,10 @@
 			// Vertical following already ran from living/Moved(), including zMove() verbs.
 			if(!isturf(old_loc) || !isturf(mob.loc) || old_loc.z == mob.z)
 				mob.handle_grabs_after_move(old_loc, direct, grab_glide_size)
+
+		// Charge the longer distance only when both halves of the diagonal move succeeded.
+		if(NSCOMPONENT(direct) && EWCOMPONENT(direct) && mob.loc == new_loc)
+			move_delay = world.time + (move_delay - world.time) * sqrt(2)
 
 		moving = FALSE
 
@@ -576,30 +527,6 @@
 		step(src, src.inertia_dir)
 		return 1
 	return 0
-
-// /tg/ movement procs
-
-//The byond version of these verbs wait for the next tick before acting.
-//	instant verbs however can run mid tick or even during the time between ticks.
-/client/verb/moveup()
-	set name = ".moveup"
-	set instant = 1
-	Move(get_step(mob, NORTH), NORTH)
-
-/client/verb/movedown()
-	set name = ".movedown"
-	set instant = 1
-	Move(get_step(mob, SOUTH), SOUTH)
-
-/client/verb/moveright()
-	set name = ".moveright"
-	set instant = 1
-	Move(get_step(mob, EAST), EAST)
-
-/client/verb/moveleft()
-	set name = ".moveleft"
-	set instant = 1
-	Move(get_step(mob, WEST), WEST)
 
 /mob/proc/update_gravity()
 	return

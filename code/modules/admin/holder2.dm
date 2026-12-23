@@ -60,6 +60,7 @@ var/list/admin_datums = list()
 		owner.remove_admin_verbs()
 		owner.deadmin_holder = owner.holder
 		owner.holder = null
+		owner.update_special_keybinds()
 
 /datum/admins/proc/reassociate()
 	if(owner)
