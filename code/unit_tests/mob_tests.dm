@@ -1450,6 +1450,189 @@
 	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "The stair ascent broke the carry.")
 	return TRUE
 
+/datum/unit_test/mech_stair_ascent
+	name = "MOB: Piloted mechs climb stairs onto clear landings"
+	groups = list("map", "mob")
+	map_path = list("runtime")
+
+/datum/unit_test/mech_stair_ascent/start_test()
+	var/area/hall = locate(/area/runtime/floor_one/main)
+	var/obj/structure/stairs/staircase = locate() in hall
+	TEST_ASSERT(staircase, "No staircase found in the lower hallway.")
+	var/turf/top_step = get_turf(staircase)
+	var/turf/landing = get_step(GET_TURF_ABOVE(top_step), staircase.dir)
+	TEST_ASSERT(istype(landing, /turf/simulated/floor), "The stairs need a solid upper landing.")
+
+	var/mob/living/heavy_vehicle/premade/ripley/loader/mech = new(get_step(top_step, REVERSE_DIR(staircase.dir)))
+	var/mob/living/carbon/human/pilot = new(mech.loc)
+	mech.hatch_closed = FALSE
+	mech.power = MECH_POWER_ON
+	mech.set_dir(staircase.dir)
+	var/boarded = mech.enter(pilot, instant = TRUE)
+
+	// Forward throttle follows the mech's facing, regardless of the stair direction.
+	mech.relaymove(pilot, NORTH)
+	var/reached_top = mech.loc == top_step
+	var/obj/grab_movement_blocker/blocker = new(landing)
+	mech.next_mecha_move = 0
+	mech.relaymove(pilot, NORTH)
+	var/stayed_on_stairs = mech.loc == top_step
+	qdel(blocker)
+
+	mech.next_mecha_move = 0
+	mech.relaymove(pilot, NORTH)
+	var/ascended = mech.loc == landing
+	var/pilot_aboard = pilot.loc == mech && (pilot in mech.pilots)
+	qdel(mech)
+	qdel(pilot)
+
+	var/obj/vehicle/unicycle/cycle = new(top_step)
+	cycle.set_dir(staircase.dir)
+	var/cycle_ascended = staircase.stair_ascend(cycle) && cycle.loc == landing
+	var/turf/opening = GET_TURF_ABOVE(top_step)
+	var/cycle_can_fall = cycle.can_fall(top_step, opening)
+	cycle.flying = TRUE
+	var/flying_can_fall = cycle.can_fall(top_step, opening)
+	qdel(cycle)
+
+	TEST_ASSERT(cycle_ascended, "An ordinary vehicle could not ascend onto a solid landing.")
+	TEST_ASSERT(cycle_can_fall && !flying_can_fall, "An ordinary vehicle ignored the opening or its flight state.")
+	TEST_ASSERT(boarded, "The pilot could not enter the loader.")
+	TEST_ASSERT(reached_top, "The loader could not drive onto the top step.")
+	TEST_ASSERT(stayed_on_stairs, "The loader moved through a blocked landing.")
+	TEST_ASSERT(ascended, "The loader could not ascend onto the cleared landing.")
+	TEST_ASSERT(pilot_aboard, "The pilot was lost during the ascent.")
+	return TEST_PASS("The loader and its pilot ascended once the landing was clear.")
+
+/datum/unit_test/mech_controls
+	name = "MOB: Mech controls respect thrusters, charge, turn delays and damage types"
+	groups = list("map", "mob")
+	map_path = list("runtime")
+	priority = 1100 // Run timed interactions after the checks of the initial map layout.
+
+/datum/unit_test/mech_controls/start_test()
+	var/area/hall = locate(/area/runtime/floor_one/main)
+	var/obj/structure/stairs/staircase = locate() in hall
+	TEST_ASSERT(staircase, "No staircase found in the lower hallway.")
+	var/turf/below = get_turf(staircase)
+	var/turf/simulated/open/opening = GET_TURF_ABOVE(below)
+	TEST_ASSERT(istype(opening) && opening.is_hole, "No opening above the staircase.")
+	var/mob/living/heavy_vehicle/premade/light/salvage/mech = new(get_step(opening, staircase.dir))
+	var/mob/living/carbon/human/pilot = new(mech.loc)
+	pilot.disconnect_time = world.realtime
+	var/result = check_controls(mech, pilot, below, opening)
+	qdel(mech)
+	qdel(pilot)
+	if(result)
+		TEST_PASS("The salvage mech respected power, turning, hover and damage checks.")
+	return result
+
+/datum/unit_test/mech_controls/proc/check_controls(mob/living/heavy_vehicle/mech, mob/living/carbon/human/pilot, turf/below, turf/simulated/open/opening)
+	mech.hatch_closed = FALSE
+	TEST_ASSERT(mech.enter(pilot, instant = TRUE), "The pilot could not board the salvage mech.")
+	var/obj/item/cell/cell = mech.body.cell
+	mech.body.cell = null
+	mech.toggle_power(pilot)
+	mech.body.cell = cell
+	TEST_ASSERT_EQUAL(mech.power, MECH_POWER_OFF, "The mech started without a cell.")
+	cell.charge = 1
+	mech.toggle_power(pilot)
+	TEST_ASSERT(!mech.hud_power_control.toggled && mech.power == MECH_POWER_OFF, "Low charge indicated a successful startup.")
+	TEST_ASSERT(mech.can_fall(below, opening), "The powered-off thrusters stopped a fall.")
+
+	cell.charge = cell.maxcharge
+	mech.toggle_power(pilot)
+	TEST_ASSERT(mech.hud_power_control.toggled && mech.power == MECH_POWER_ON, "The charged mech failed to start.")
+	cell.charge = 1
+	TEST_ASSERT(mech.can_fall(below, opening), "Undercharged thrusters stopped a fall.")
+	var/arm_cost = mech.arms.power_use * CELLRATE
+	TEST_ASSERT(!mech.checked_use_cell(arm_cost), "Undercharged manipulators could operate.")
+	cell.charge = cell.maxcharge
+	TEST_ASSERT(mech.checked_use_cell(arm_cost), "Charged manipulators could not operate.")
+	TEST_ASSERT_EQUAL(cell.charge, cell.maxcharge - arm_cost, "The manipulators drew the wrong charge.")
+	var/before_hover = cell.charge
+	TEST_ASSERT(!mech.can_fall(below, opening), "Working thrusters failed to arrest a fall.")
+	TEST_ASSERT_EQUAL(cell.charge, before_hover - (mech.legs.power_use * CELLRATE) / 2, "Hovering drew the wrong charge.")
+
+	mech.set_dir(EAST)
+	var/turf/start = get_turf(mech)
+	pilot.facedir(NORTH)
+	TEST_ASSERT(mech.dir == NORTH && mech.loc == start, "Facing north applied throttle or failed to turn.")
+	TEST_ASSERT_EQUAL(mech.next_mecha_turn, world.time + mech.legs.turn_delay, "Movement delay overrode the faster turn delay.")
+	mech.next_mecha_turn = 0
+	pilot.facedir(SOUTH)
+	TEST_ASSERT(mech.dir == SOUTH && mech.loc == start, "Facing south applied reverse throttle or failed to turn.")
+
+	mech.adjustFireLoss(5, mech.arms)
+	mech.adjustBruteLoss(3)
+	TEST_ASSERT_EQUAL(mech.arms.burn_damage, 5, "Targeted burns did not damage the wiring.")
+	TEST_ASSERT_EQUAL(mech.getBruteLoss(), 3, "Untargeted impacts did not inflict brute damage.")
+	mech.forceMove(opening)
+	var/deadline = world.time + 5 SECONDS
+	UNTIL(!mech.multiz_falling || world.time >= deadline)
+	TEST_ASSERT(mech.loc == opening && !mech.multiz_falling, "The powered mech did not stabilize over the opening.")
+	QDEL_NULL(mech.legs.motivator)
+	TEST_ASSERT(mech.can_fall(below, opening), "Thrusters without an actuator stopped a fall.")
+	deadline = world.time + 5 SECONDS
+	UNTIL(mech.loc != opening || world.time >= deadline)
+	TEST_ASSERT_EQUAL(mech.loc, below, "The stationary mech remained suspended after losing its actuator.")
+	return TRUE
+
+/datum/unit_test/mech_hardpoints
+	name = "MOB: Mech hardpoints preserve equipment on rejected or interrupted changes"
+	groups = list("map", "mob")
+	map_path = list("runtime")
+	priority = 1100 // Run timed interactions after the checks of the initial map layout.
+	var/mob/living/heavy_vehicle/premade/ripley/loader/sol/damaged/mech
+	var/mob/living/carbon/human/technician
+	var/obj/item/mecha_equipment/clamp/clamp
+	var/obj/item/mecha_equipment/mounted_system/combat/gauss/weapon
+
+/datum/unit_test/mech_hardpoints/start_test()
+	var/area/hall = locate(/area/runtime/floor_one/main)
+	var/turf/site = locate(/turf/simulated/floor) in hall
+	TEST_ASSERT(site, "No floor for the hardpoint test.")
+	mech = new(site)
+	technician = new(site)
+	// A clientless human otherwise falls asleep during the timed interactions.
+	technician.disconnect_time = world.realtime
+	clamp = new(site)
+	weapon = new(site)
+	var/result = check_hardpoints()
+	qdel(weapon)
+	qdel(clamp)
+	qdel(mech)
+	qdel(technician)
+	return result
+
+/datum/unit_test/mech_hardpoints/proc/lock_hardpoints()
+	SIGNAL_HANDLER
+	mech.hardpoints_locked = TRUE
+
+/datum/unit_test/mech_hardpoints/proc/check_hardpoints()
+	TEST_ASSERT(technician.put_in_active_hand(weapon), "The technician could not hold the weapon.")
+	TEST_ASSERT(!mech.install_system(weapon, HARDPOINT_LEFT_HAND, technician), "The Ripley accepted a weapon without combat software.")
+	TEST_ASSERT_EQUAL(technician.get_active_hand(), weapon, "The failed installation dropped the weapon.")
+	technician.drop_from_inventory(weapon, get_turf(technician))
+	TEST_ASSERT(technician.put_in_active_hand(clamp), "The technician could not hold the clamp.")
+	TEST_ASSERT(!mech.install_system(clamp, HARDPOINT_BACK, technician), "A clamp fit in the back slot.")
+	RegisterSignal(technician, COMSIG_DO_AFTER_BEGAN, PROC_REF(lock_hardpoints))
+	TEST_ASSERT(!mech.install_system(clamp, HARDPOINT_LEFT_HAND, technician), "A lock applied during installation was ignored.")
+	UnregisterSignal(technician, COMSIG_DO_AFTER_BEGAN)
+	TEST_ASSERT(mech.hardpoints_locked, "Installation did not reach the timed action.")
+	TEST_ASSERT_EQUAL(technician.get_active_hand(), clamp, "The interrupted installation lost the clamp.")
+	mech.hardpoints_locked = FALSE
+	TEST_ASSERT(mech.install_system(clamp, HARDPOINT_LEFT_HAND, technician), "The compatible clamp failed to install.")
+
+	RegisterSignal(technician, COMSIG_DO_AFTER_BEGAN, PROC_REF(lock_hardpoints))
+	TEST_ASSERT(!mech.remove_system_interact(HARDPOINT_LEFT_HAND, technician), "A lock applied during removal was ignored.")
+	UnregisterSignal(technician, COMSIG_DO_AFTER_BEGAN)
+	TEST_ASSERT(clamp.loc == mech && clamp.owner == mech && mech.hardpoints[HARDPOINT_LEFT_HAND] == clamp && mech.hardpoints_locked, "A locked clamp left its hardpoint.")
+	mech.hardpoints_locked = FALSE
+	TEST_ASSERT(mech.remove_system_interact(HARDPOINT_LEFT_HAND, technician), "The unlocked removal reported failure.")
+	TEST_ASSERT(!clamp.owner && !mech.hardpoints[HARDPOINT_LEFT_HAND] && clamp.loc == technician, "The removed clamp was not handed back.")
+	return TEST_PASS("The Ripley rejected unsupported equipment and respected a mid-removal lock.")
+
 /datum/unit_test/grab_ladder_object
 	name = "MOB: Ladder grip checks use the same lift capacity for objects and mobs"
 	groups = list("mob")

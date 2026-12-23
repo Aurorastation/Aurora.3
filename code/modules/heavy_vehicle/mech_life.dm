@@ -34,6 +34,10 @@
 	if(get_cell())
 		powered = drain_cell_power(calc_power_draw()) > 0
 
+	// A hover that stopped a fall is no longer queued for gravity checks.
+	if(legs?.hover && isopenturf(loc) && !can_ztravel())
+		ADD_FALLING_ATOM(src)
+
 	if(!powered)
 		//Shut down all systems
 		if (!power && sound_looping) // This is stupid why is this a second var?

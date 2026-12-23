@@ -432,11 +432,7 @@
 	return FALSE
 
 /mob/living/heavy_vehicle/can_fall(turf/below, turf/simulated/open/dest = src.loc)
-	// The var/climbers API is implemented here.
-	if (LAZYLEN(dest.climbers) && (src in dest.climbers))
-		return FALSE
-
-	if (!dest.is_hole)
+	if(!istype(dest) || !dest.is_hole)
 		return FALSE
 
 	// See if something prevents us from falling.
@@ -444,11 +440,9 @@
 		if(!A.CanPass(src, dest))
 			return FALSE
 
-	// Hover thrusters
-	if(legs)
-		if(legs.hover && legs.motivator.is_functional())
-			get_cell().use((legs.power_use * CELLRATE) / 2)
-			return FALSE
+	if(can_ztravel())
+		get_cell().use((legs.power_use * CELLRATE) / 2)
+		return FALSE
 
 	// True otherwise.
 	return TRUE
