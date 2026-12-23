@@ -216,7 +216,9 @@
 		return
 	var/datum/gas_mixture/air = site.return_air()
 	if(air?.total_moles > 0 && air.temperature < T0C + 15 && bodytemperature > air.temperature + 15 && !isSynthetic())
-		new /obj/effect/temp_visual/thermal_footprint(site, get_dir(site, loc))
+		var/obj/item/clothing/shoes/footwear = shoes
+		var/transfer = istype(footwear) ? footwear.footprint_heat_transfer(air.temperature) : 1
+		new /obj/effect/temp_visual/thermal_footprint(site, get_dir(site, loc), bodytemperature, air.temperature, transfer)
 
 /mob/living/carbon/human/forceMove(atom/destination)
 	if(crawling_under_table && destination != loc)

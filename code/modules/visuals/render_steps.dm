@@ -112,10 +112,11 @@
 		return
 	sampled_temperature = temperature
 	sampled_contrast = contrast
-	update_thermal_color()
+	color = thermal_color_matrix(temperature, contrast)
 
-/atom/movable/render_step/thermal/proc/update_thermal_color()
-	var/list/rgb_channels = rgb2num(rgb_gradient(sampled_temperature, \
+/// Shared by live signatures and the cooling frames of a thermal footprint.
+/proc/thermal_color_matrix(temperature, contrast)
+	var/list/rgb_channels = rgb2num(rgb_gradient(temperature, \
 		0, "#72FFFF", \
 		T0C, "#209BFF", \
 		T20C, "#65336F", \
@@ -128,13 +129,13 @@
 	))
 	// Reserve full red for the wide bloom on the thermal plane. Even white clothing
 	// must stay below the cutoff at body temperature, including its texture shading.
-	var/red = sampled_temperature >= THERMAL_BLOOM_TEMPERATURE ? 1 : rgb_channels[1] / 300
+	var/red = temperature >= THERMAL_BLOOM_TEMPERATURE ? 1 : rgb_channels[1] / 300
 	var/red_detail = clamp((0.96 - red) / 0.30, 0, 1)
-	color = list(
+	return list(
 		0.09 * red_detail, 0.09, 0.09, 0,
 		0.18 * red_detail, 0.18, 0.18, 0,
 		0.03 * red_detail, 0.03, 0.03, 0,
-		0, 0, 0, sampled_contrast,
+		0, 0, 0, contrast,
 		red, rgb_channels[2] / 300, rgb_channels[3] / 300, 0,
 	)
 

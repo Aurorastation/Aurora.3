@@ -75,6 +75,25 @@
 	held_heat.overlays = list(hand)
 	held_heat.color = color
 
+/// Fraction of the skin-to-floor temperature difference transferred through the sole.
+/obj/item/clothing/shoes/proc/footprint_heat_transfer(ambient)
+	var/transfer = 0.9
+	if(item_flags & ITEM_FLAG_THICK_MATERIAL)
+		transfer -= 0.25
+	if((cold_protection & FEET) && min_cold_protection_temperature && min_cold_protection_temperature <= ambient)
+		if(min_cold_protection_temperature <= WINTER_MIN_COLD_PROTECTION_TEMPERATURE)
+			transfer -= 0.5
+		else if(min_cold_protection_temperature <= MODERATE_MIN_COLD_PROTECTION_TEMPERATURE)
+			transfer -= 0.3
+		else
+			transfer -= 0.15
+	return transfer
+
+/obj/item/clothing/shoes/magboots/footprint_heat_transfer(ambient)
+	. = ..()
+	if(shoes)
+		. *= shoes.footprint_heat_transfer(ambient)
+
 /// A short-lived mark visible only on the thermal plane. Never create blood or forensic evidence.
 /obj/effect/temp_visual/thermal_footprint
 	name = "residual warmth"
@@ -84,8 +103,21 @@
 	layer = BELOW_OBJ_LAYER
 	duration = 4 SECONDS
 	randomdir = FALSE
-	alpha = 65
 
-/obj/effect/temp_visual/thermal_footprint/Initialize(mapload, new_dir)
+/obj/effect/temp_visual/thermal_footprint/Initialize(mapload, new_dir, temperature, ambient, transfer = 1)
+	// The parent schedules deletion using duration.
+	duration = max(1, round(duration * transfer, 1))
 	. = ..()
-	animate(src, alpha = 0, time = duration)
+
+	// Interpolate palette samples on the client without processing each step on the server.
+	var/warmth = (temperature - ambient) * transfer
+	alpha = round(255 * transfer, 1)
+	filters = filter(type = "color", color = thermal_color_matrix(ambient + warmth, 1))
+	var/heat_filter = filters[1]
+	var/elapsed = 0
+	for(var/i in 1 to 4)
+		var/remaining = 1 - i / 4
+		var/next_time = round(duration * i / 4, 1)
+		var/list/frame = thermal_color_matrix(ambient + warmth * remaining, remaining)
+		animate(heat_filter, color = frame, time = next_time - elapsed, flags = i == 1 ? 0 : ANIMATION_CONTINUE)
+		elapsed = next_time

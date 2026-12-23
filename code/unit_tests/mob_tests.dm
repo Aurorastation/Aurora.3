@@ -548,7 +548,29 @@
 	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in gun.vis_contents), "A cold gun still glows.")
 	qdel(gun)
 	qdel(user)
-	TEST_PASS("Residual heat expires, and hidden or empty items do not glow.")
+
+	var/obj/item/clothing/shoes/sneakers/black/shoes = new(site)
+	var/obj/item/clothing/shoes/winter/boots = new(site)
+	var/shoe_transfer = shoes.footprint_heat_transfer(T0C)
+	var/boot_transfer = boots.footprint_heat_transfer(T0C)
+	TEST_ASSERT(boot_transfer > 0 && boot_transfer < shoe_transfer && shoe_transfer < 1, "Footwear insulation did not reduce heat transfer.")
+	TEST_ASSERT(shoes.footprint_heat_transfer(SHOE_MIN_COLD_PROTECTION_TEMPERATURE - 1) > shoe_transfer, "Shoes insulated below their cold rating.")
+
+	var/obj/effect/temp_visual/thermal_footprint/bare = new(site, EAST, T0C + 37, T0C)
+	var/obj/effect/temp_visual/thermal_footprint/shod = new(site, EAST, T0C + 37, T0C, shoe_transfer)
+	var/obj/effect/temp_visual/thermal_footprint/insulated = new(site, EAST, T0C + 37, T0C, boot_transfer)
+	TEST_ASSERT(shod.dir == EAST && PLANE_TO_TRUE(shod.plane) == THERMAL_PLANE && length(shod.filters), "A footprint lost its direction or thermal filter.")
+	TEST_ASSERT(bare.duration > shod.duration && shod.duration > insulated.duration, "Insulated footprints should fade sooner.")
+	TEST_ASSERT(bare.alpha > shod.alpha && shod.alpha > insulated.alpha && insulated.alpha > 0, "Footprint strength did not follow heat transfer.")
+	var/list/fresh = thermal_color_matrix(T0C + 37 * shoe_transfer, 1)
+	var/list/cooling = thermal_color_matrix(T0C + 37 * shoe_transfer / 2, 0.5)
+	TEST_ASSERT(fresh[17] > cooling[17] && fresh[19] < cooling[19] && fresh[16] > cooling[16], "Cooling footprints should lose red, gain blue and fade.")
+	qdel(bare)
+	qdel(shod)
+	qdel(insulated)
+	qdel(shoes)
+	qdel(boots)
+	TEST_PASS("Residual heat expires, footwear insulates tracks, and hidden or empty items do not glow.")
 	return TRUE
 
 /datum/unit_test/thermal_cooling
