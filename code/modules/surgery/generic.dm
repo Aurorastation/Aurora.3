@@ -26,7 +26,7 @@
 /singleton/surgery_step/generic/keyhole
 	name = "Make Keyhole Incision"
 	allowed_tools = list(
-	/obj/item/surgery/scalpel = 100
+	TOOL_SCALPEL = 100
 	)
 	priority = 2
 	base_surgery_time = 8 SECONDS
@@ -172,8 +172,9 @@
 	name = "Make Incision"
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
-	/obj/item/material/knife = 75,
-	/obj/item/material/shard = 50
+	TOOL_KNIFE = 75,
+	/obj/item/material/shard = 50,
+	TOOL_WIRECUTTER = 25
 	)
 	base_surgery_time = 8 SECONDS
 	// Basic surgery any novice surgeon can do
@@ -217,7 +218,7 @@
 	name = "Cut Open Vaurca"
 	allowed_tools = list(
 	TOOL_DRILL = 100,
-	/obj/item/pickaxe/ = 15
+	TOOL_MINING = 15
 	)
 	base_surgery_time = 10 SECONDS
 	// Basic surgery any novice surgeon can do
@@ -358,9 +359,9 @@
 	name = "Cauterize Incision"
 	allowed_tools = list(
 	TOOL_CAUTERY = 100,
-	/obj/item/clothing/mask/smokable/cigarette = 25,
+	TOOL_WELDER = 75,
 	/obj/item/flame/lighter = 50,
-	/obj/item/weldingtool = 75
+	/obj/item/clothing/mask/smokable/cigarette = 25
 	)
 	base_surgery_time = 7 SECONDS
 	// Basic surgery any novice surgeon can do

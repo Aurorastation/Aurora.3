@@ -52,8 +52,8 @@
 	shock_level = 20
 	name = "Alter Face"
 	allowed_tools = list(
-	TOOL_HEMOSTAT = 100, 	\
-	TOOL_CABLECOIL = 75, 	\
+	TOOL_HEMOSTAT = 100,
+	TOOL_CABLECOIL = 75,
 	/obj/item/assembly/mousetrap = 10	//I don't know. Don't ask me. But I'm leaving it because hilarity.
 	)
 	base_surgery_time = 7 SECONDS
@@ -98,10 +98,10 @@
 /singleton/surgery_step/face/cauterize
 	name = "Cauterize Face"
 	allowed_tools = list(
-	TOOL_CAUTERY = 100,			\
-	/obj/item/clothing/mask/smokable/cigarette = 75,	\
-	/obj/item/flame/lighter = 50,			\
-	/obj/item/weldingtool = 25
+	TOOL_CAUTERY = 100,
+	TOOL_WLDER = 25,
+	/obj/item/clothing/mask/smokable/cigarette = 75,
+	/obj/item/flame/lighter = 50
 	)
 	base_surgery_time = 8 SECONDS
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
@@ -189,7 +189,7 @@
 	name = "Retract facial incisions"
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
-	/obj/item/material/knife = 75,
+	TOOL_KNIFE = 75,
 	/obj/item/material/shard = 50
 	)
 	base_surgery_time = 9 SECONDS
