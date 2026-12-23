@@ -5,6 +5,9 @@
 
 
 /singleton/surgery_step/fix_vein
+	shock_level = 40
+	surgery_candidate_flags = SURGERY_NEEDS_RETRACTED
+	strict_access_requirement = FALSE
 	name = "Repair Arterial Bleeding"
 	priority = 3
 	allowed_tools = list(
@@ -184,6 +187,8 @@
 	//no damage or anything, just wastes medicine
 
 /singleton/surgery_step/fix_tendon
+	shock_level = 40
+	surgery_candidate_flags = SURGERY_NEEDS_RETRACTED
 	name = "Repair Tendons"
 	priority = 2
 	allowed_tools = list(

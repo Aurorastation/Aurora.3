@@ -2,6 +2,10 @@
 
 /singleton/surgery_step
 	var/name
+	var/surgery_candidate_flags = 0
+	var/strict_access_requirement = TRUE
+	var/shock_level = 0
+	var/organ_selection_prompt
 	var/priority = 0	//steps with higher priority would be attempted first
 
 	/// type path referencing tools that can be used for this step, and how well are they suited for it
@@ -141,7 +145,67 @@
 	if(canceled)
 		return FALSE
 
+	if(affected)
+		if(BP_IS_ROBOTIC(affected))
+			if((surgery_candidate_flags & (SURGERY_NEEDS_INCISION | SURGERY_NEEDS_RETRACTED | SURGERY_NEEDS_ENCASEMENT)) && affected.open != ORGAN_ENCASED_RETRACTED)
+				return FALSE
+		else
+			var/open_threshold = ORGAN_CLOSED
+			if(surgery_candidate_flags & SURGERY_NEEDS_INCISION)
+				open_threshold = ORGAN_OPEN_INCISION
+			else if(surgery_candidate_flags & SURGERY_NEEDS_RETRACTED)
+				open_threshold = ORGAN_OPEN_RETRACTED
+			else if(surgery_candidate_flags & SURGERY_NEEDS_ENCASEMENT)
+				open_threshold = affected.encased ? ORGAN_ENCASED_RETRACTED : ORGAN_OPEN_RETRACTED
+			if(open_threshold && !(possible_with_keyhole && affected.open == ORGAN_OPEN_KEYHOLE) && (affected.open < open_threshold || (strict_access_requirement && affected.open != open_threshold)))
+				return FALSE
+
+		for(var/obj/item/covering_item in target.get_covering_equipped_items(affected.body_part))
+			if(covering_item.item_flags & ITEM_FLAG_THICK_MATERIAL)
+				FEEDBACK_FAILURE(user, "The [covering_item.name] covering [target]'s [parse_zone(target_zone)] is too thick for you to do surgery through!")
+				return FALSE
+
+	return !organ_selection_prompt || length(get_organ_choices(target, target_zone))
+
+/// Returns a list of eligible internal organs keyed by organ tag.
+/singleton/surgery_step/proc/get_organ_choices(mob/living/carbon/human/target, target_zone)
+	return null
+
+/singleton/surgery_step/proc/choose_organ(mob/living/user, obj/item/tool, list/choices)
+	if(!user.client)
+		return choices[1]
+	return tgui_input_list(user, organ_selection_prompt, "Surgery", choices)
+
+/singleton/surgery_step/proc/prepare_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	if(!organ_selection_prompt)
+		return TRUE
+
+	var/list/choices = get_organ_choices(target, target_zone)
+	if(!length(choices))
+		return FALSE
+	var/organ_tag = choose_organ(user, tool, choices)
+	if(isnull(organ_tag))
+		return FALSE
+	var/obj/item/organ/selected_organ = choices[organ_tag]
+	if(QDELETED(target) || QDELETED(selected_organ))
+		return FALSE
+
+	target.op_stage.selected_organs[target_zone] = selected_organ
 	return TRUE
+
+/singleton/surgery_step/proc/can_finish(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool, standing_self_surgery_only = FALSE)
+	if(QDELETED(user) || QDELETED(target) || QDELETED(tool) || user.a_intent == I_HURT)
+		return FALSE
+	if((standing_self_surgery_only && !standing_self_surgery) || !tool_quality(tool) || !is_valid_target(target))
+		return FALSE
+	var/eligibility = can_use(user, target, target_zone, tool)
+	if(!eligibility || eligibility == SURGERY_FAILURE)
+		return FALSE
+	if(!organ_selection_prompt)
+		return TRUE
+	var/obj/item/organ/selected_organ = target.op_stage.selected_organs[target_zone]
+	var/list/choices = get_organ_choices(target, target_zone)
+	return !QDELETED(selected_organ) && choices[selected_organ.organ_tag] == selected_organ
 
 /// Does stuff to begin the step, usually just printing messages. Moved germs transfering and bloodying here too
 /singleton/surgery_step/proc/begin_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -154,6 +218,8 @@
 			H.bloody_hands(target,0)
 		if(blood_level > 1)
 			H.bloody_body(target,0)
+	if(shock_level && ishuman(target))
+		target.shock_stage = max(target.shock_stage, shock_level)
 	playsound(target.loc, tool.surgerysound, 50, TRUE)
 	return TRUE
 
@@ -215,7 +281,9 @@
 		var/can_use = S.can_use(user, M, zone, tool)
 		// SURGERY_FAILURE is negative and must not be treated as permission to operate.
 		if(can_use && can_use != SURGERY_FAILURE)
-			LAZYSET(possible_surgeries, S, TRUE)
+			var/image/radial_button = image(icon = tool.icon, icon_state = tool.icon_state)
+			radial_button.name = S.name
+			LAZYSET(possible_surgeries, S, radial_button)
 
 	// Which surgery, if any, do we actually want to do?
 	var/singleton/surgery_step/S
@@ -223,7 +291,11 @@
 		S = possible_surgeries[1]
 	else if(LAZYLEN(possible_surgeries) >= 1)
 		if(user.client) // In case of future autodocs.
-			S = tgui_input_list(user, "Which surgery would you like to perform?", "Surgery", possible_surgeries)
+			S = show_radial_menu(user, M, possible_surgeries, radius = 42, tooltips = TRUE, require_near = TRUE, use_labels = TRUE)
+			if(!S)
+				return TRUE
+		else
+			S = possible_surgeries[1]
 
 	// We didn't find a surgery, or decided not to perform one.
 	if(!istype(S))
@@ -245,7 +317,14 @@
 		if(zone in M.op_stage.in_progress)
 			to_chat(user, SPAN_WARNING("You can't operate on this area while surgery is already in progress."))
 		else if(S.is_valid_target(M))
-			M.op_stage.in_progress += list(zone = user)
+			var/mob/living/carbon/human/patient = M
+			var/obj/item/organ/external/operated_limb = ishuman(patient) ? patient.get_organ(zone) : null
+			M.op_stage.in_progress[zone] = user
+			if(!S.prepare_step(user, M, zone, tool) || !S.can_finish(user, M, zone, tool, standing_self_surgery_only) || (ishuman(patient) && patient.get_organ(zone) != operated_limb))
+				if(!QDELETED(M))
+					M.op_stage.selected_organs -= zone
+					M.op_stage.in_progress -= zone
+				return TRUE
 			S.begin_step(user, M, zone, tool)
 
 			// Get the base surgery time before modifiers.
@@ -254,6 +333,9 @@
 			// Get the base surgery success rate based on tools.
 			// This should eventually be reworked to use ToolQualityComponents when we add that.
 			var/success_rate = S.tool_quality(tool)
+			if(ishuman(user))
+				var/mob/living/carbon/human/human_surgeon = user
+				success_rate -= round(human_surgeon.shock_stage * 0.5)
 
 			// Apply any modifier from the surgical surface being used.
 			if(!standing_self_surgery_only)
@@ -287,13 +369,17 @@
 			// End of skill modifier checks
 
 			if(prob(success_rate) && do_mob(user, M, duration))
-				S.end_step(user, M, zone, tool)
+				if((!ishuman(patient) || patient.get_organ(zone) == operated_limb) && S.can_finish(user, M, zone, tool, standing_self_surgery_only))
+					S.end_step(user, M, zone, tool)
+				else
+					FEEDBACK_FAILURE(user, "You can no longer perform that surgical step.")
 			else if ((tool in user.contents) && user.Adjacent(M))
 				S.fail_step(user, M, zone, tool)
 			else
 				to_chat(user, SPAN_WARNING("You must remain close to your patient to conduct surgery."))
 			if(!QDELETED(M))
-				M.op_stage.in_progress -= list(zone = user)
+				M.op_stage.selected_organs -= zone
+				M.op_stage.in_progress -= zone
 				if(ishuman(M))
 					var/mob/living/carbon/human/H = M
 					H.update_surgery()
@@ -304,9 +390,11 @@
 	var/eyes = 0
 	var/face = 0
 	var/head_reattach = 0
-	var/current_organ = "organ"
+	/// Internal organ chosen for each occupied surgery zone.
+	var/list/selected_organs = list()
 	var/list/in_progress = list()
 
 /datum/surgery_status/Destroy(force)
 	in_progress?.Cut()
+	selected_organs?.Cut()
 	return ..()

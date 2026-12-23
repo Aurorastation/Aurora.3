@@ -5,6 +5,7 @@
 
 ABSTRACT_TYPE(/singleton/surgery_step/limb)
 	can_infect = FALSE
+	shock_level = 40
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 
 /singleton/surgery_step/limb/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)

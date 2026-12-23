@@ -351,12 +351,12 @@
 				stage++
 				return
 		if(1)
-			if(istype(attacking_item, /obj/item/surgery/retractor) || attacking_item.iscrowbar())
+			if(istype(attacking_item, /obj/item/surgery/retractor) || attacking_item.tool_behaviour == TOOL_CROWBAR)
 				user.visible_message(SPAN_DANGER("<b>[user]</b> cracks [src] open like an egg with [attacking_item]!"))
 				stage++
 				return
 		if(2)
-			if(istype(attacking_item, /obj/item/surgery/hemostat) || attacking_item.sharp || attacking_item.iswirecutter())
+			if(istype(attacking_item, /obj/item/surgery/hemostat) || attacking_item.sharp || attacking_item.tool_behaviour == TOOL_WIRECUTTER)
 				var/list/organs = get_contents_recursive()
 				if(length(organs))
 					var/list/choices = list()
