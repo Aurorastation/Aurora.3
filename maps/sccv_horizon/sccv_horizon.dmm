@@ -14221,6 +14221,19 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/medical/pharmacy)
+"bOU" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 4
+	},
+/obj/effect/floor_decal/corner/dark_blue{
+	dir = 1
+	},
+/obj/random/dirt_75,
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/shuttle/merchant)
 "bOV" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -22575,6 +22588,7 @@
 /obj/effect/decal/fake_object{
 	pixel_x = -8
 	},
+/obj/structure/extinguisher_cabinet/east,
 /turf/simulated/floor/wood/walnut,
 /area/shuttle/merchant)
 "cRQ" = (
@@ -22841,6 +22855,9 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/effect/map_effect/marker/access/req_all/merchant,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/full,
 /area/shuttle/merchant)
 "cTb" = (
@@ -25913,6 +25930,7 @@
 	},
 /obj/effect/floor_decal/industrial/warning/corner,
 /obj/random/dirt_75,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "dlC" = (
@@ -29288,7 +29306,7 @@
 	dir = 1
 	},
 /obj/structure/machinery/disposal/small/west,
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "dGk" = (
 /obj/structure/disposalpipe/segment/mainline,
@@ -35081,9 +35099,6 @@
 /turf/simulated/floor/tiled/white,
 /area/horizon/security/forensic_laboratory)
 "err" = (
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 7
-	},
 /obj/effect/floor_decal/spline/fancy/wood/corner{
 	dir = 4
 	},
@@ -40022,6 +40037,9 @@
 	dir = 4
 	},
 /obj/random/dirt_75,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 9
+	},
 /turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "fbq" = (
@@ -43288,6 +43306,15 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/engineering/hallway/fore)
+"fxs" = (
+/obj/structure/machinery/light/floor{
+	dir = 1
+	},
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 4
+	},
+/turf/simulated/floor/wood/walnut,
+/area/merchant_station/warehouse)
 "fxt" = (
 /obj/effect/decal/fake_object{
 	dir = 1;
@@ -48413,6 +48440,9 @@
 /obj/structure/machinery/light/floor{
 	dir = 8
 	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 4
+	},
 /turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "ggv" = (
@@ -52150,6 +52180,9 @@
 /obj/structure/bed/stool/padded/brown{
 	dir = 4
 	},
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 8
+	},
 /turf/unsimulated/floor/linoleum,
 /area/merchant_station)
 "gFq" = (
@@ -52681,6 +52714,12 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/engineering/storage_hard/upper)
+"gIm" = (
+/obj/structure/machinery/light/floor{
+	dir = 4
+	},
+/turf/simulated/floor/wood/walnut,
+/area/merchant_station)
 "gIo" = (
 /obj/structure/machinery/atmospherics/pipe/tank/air,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -54645,7 +54684,7 @@
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 5
 	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "gVt" = (
 /obj/effect/floor_decal/corner_wide/seafoam{
@@ -59028,12 +59067,6 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/command/bridge/controlroom)
 "hyH" = (
-/obj/effect/floor_decal/spline/plain/corner/black{
-	dir = 8
-	},
-/obj/effect/floor_decal/spline/plain/corner/black{
-	dir = 4
-	},
 /obj/structure/machinery/light/floor{
 	dir = 8
 	},
@@ -59410,6 +59443,9 @@
 /area/template_noop)
 "hAS" = (
 /obj/effect/floor_decal/corner/dark_blue/diagonal,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 4
+	},
 /turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "hBc" = (
@@ -72703,9 +72739,7 @@
 /turf/unsimulated/floor,
 /area/antag/mercenary)
 "jlc" = (
-/obj/structure/machinery/vending/robotics{
-	pixel_y = 16
-	},
+/obj/structure/machinery/atmospherics/pipe/tank/air,
 /turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "jle" = (
@@ -75716,7 +75750,7 @@
 /obj/structure/machinery/light/floor{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "jEG" = (
 /obj/structure/bed/stool/chair/shuttle/double{
@@ -84788,6 +84822,12 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/crew/vacantoffice)
+"kLt" = (
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 4
+	},
+/turf/simulated/floor/wood/walnut,
+/area/merchant_station/warehouse)
 "kLx" = (
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/effect/floor_decal/spline/plain{
@@ -95733,6 +95773,9 @@
 /obj/structure/machinery/light/floor{
 	dir = 4
 	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 4
+	},
 /turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "mgJ" = (
@@ -97817,9 +97860,6 @@
 "msQ" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 7
-	},
-/obj/effect/floor_decal/spline/fancy/wood{
-	dir = 1
 	},
 /obj/structure/machinery/light/floor{
 	dir = 1
@@ -101216,7 +101256,7 @@
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /turf/unsimulated/floor/dark_monotile,
-/area/merchant_station/warehouse)
+/area/merchant_station)
 "mQh" = (
 /obj/structure/bed/stool/chair/padded/brown{
 	dir = 8
@@ -112198,7 +112238,7 @@
 /obj/structure/machinery/light/floor{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "okW" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -112369,7 +112409,7 @@
 /area/centcom/holding)
 "omm" = (
 /obj/structure/bed/stool/chair/office/bridge/pilot,
-/turf/simulated/floor/tiled/dark/full,
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "omu" = (
 /obj/effect/floor_decal/corner/yellow{
@@ -112650,9 +112690,6 @@
 	},
 /area/shuttle/legion)
 "onV" = (
-/obj/structure/machinery/light{
-	dir = 8
-	},
 /obj/structure/machinery/papershredder,
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 9
@@ -113571,7 +113608,7 @@
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 10
 	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "otK" = (
 /obj/structure/machinery/portable_atmospherics/canister/oxygen,
@@ -124614,6 +124651,10 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/corner/dark_blue,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden{
+	dir = 8
+	},
+/obj/structure/machinery/meter,
 /turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "pQX" = (
@@ -125112,7 +125153,7 @@
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/machinery/fabricator/autolathe/hacked,
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "pUW" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -128788,7 +128829,7 @@
 /obj/structure/machinery/light/floor{
 	dir = 1
 	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "qsX" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -129827,6 +129868,12 @@
 /obj/structure/machinery/alarm/south,
 /turf/simulated/floor/tiled,
 /area/horizon/command/bridge/upperdeck)
+"qzB" = (
+/obj/effect/floor_decal/spline/plain/black{
+	dir = 4
+	},
+/turf/unsimulated/floor/linoleum,
+/area/merchant_station)
 "qzK" = (
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 4
@@ -140477,6 +140524,7 @@
 	name = "Ship External Access"
 	},
 /obj/effect/map_effect/marker/access/req_all/merchant,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/floor/tiled/full,
 /area/shuttle/merchant)
 "rOZ" = (
@@ -142175,7 +142223,7 @@
 "rZs" = (
 /obj/effect/floor_decal/corner/dark_blue,
 /obj/random/dirt_75,
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "rZt" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -163393,7 +163441,7 @@
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 8
 	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "uHC" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -164214,7 +164262,7 @@
 	pixel_y = 2;
 	dir = 4
 	},
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "uMa" = (
 /obj/effect/map_effect/marker/airlock/external{
@@ -166944,6 +166992,9 @@
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/extinguisher_cabinet/west,
 /obj/random/dirt_75,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 5
+	},
 /turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "vcP" = (
@@ -171094,7 +171145,7 @@
 /obj/effect/map_effect/marker/access/req_all/merchant,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /turf/unsimulated/floor/dark_monotile,
-/area/merchant_station/warehouse)
+/area/merchant_station)
 "vHj" = (
 /obj/structure/table/wood,
 /obj/item/paper_bin{
@@ -180474,6 +180525,9 @@
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 8
 	},
+/obj/structure/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/wood/walnut,
 /area/merchant_station)
 "wOu" = (
@@ -184801,7 +184855,10 @@
 	dir = 8
 	},
 /obj/structure/extinguisher_cabinet/west,
-/turf/simulated/floor/tiled/dark,
+/obj/structure/closet/walllocker/emerglocker{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "xpH" = (
 /obj/structure/railing/mapped{
@@ -184920,6 +184977,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
 /turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "xqm" = (
@@ -189820,7 +189878,7 @@
 	dir = 4
 	},
 /obj/item/modular_computer/console/preset/civilian,
-/turf/simulated/floor/tiled/dark,
+/turf/simulated/floor/tiled,
 /area/shuttle/merchant)
 "xYe" = (
 /obj/structure/machinery/light{
@@ -191125,10 +191183,6 @@
 /turf/simulated/floor/tiled,
 /area/horizon/security/hallway)
 "yhf" = (
-/obj/effect/floor_decal/spline/plain/corner/black,
-/obj/effect/floor_decal/spline/plain/corner/black{
-	dir = 1
-	},
 /obj/structure/machinery/light/floor{
 	dir = 4
 	},
@@ -445941,10 +445995,10 @@ oKD
 oKD
 lAt
 oKD
-hpz
+oKD
 vHd
-hpz
-hpz
+oKD
+oKD
 raB
 jTh
 tYg
@@ -446201,7 +446255,7 @@ gia
 fDk
 fxW
 wkJ
-hpz
+oKD
 vsx
 tfC
 iGc
@@ -446460,8 +446514,8 @@ oTp
 oTp
 mQc
 sMY
-feu
-tfC
+fxs
+kLt
 enb
 jWl
 mMg
@@ -446713,9 +446767,9 @@ bAX
 rqM
 dYX
 msI
-oTp
+gIm
 ezR
-hpz
+oKD
 hpz
 aue
 aue
@@ -446973,7 +447027,7 @@ lbD
 htu
 lbD
 oKD
-hpz
+oKD
 nZo
 aXM
 hpz
@@ -447230,7 +447284,7 @@ kdo
 hyH
 gFn
 wfy
-eEK
+lbD
 efA
 cRi
 tTB
@@ -447487,7 +447541,7 @@ mZv
 mZv
 aJb
 rDw
-eEK
+lbD
 efA
 cRi
 tTB
@@ -447744,7 +447798,7 @@ mZv
 mZv
 ueN
 mnh
-eEK
+lbD
 efA
 cRi
 tTB
@@ -447999,9 +448053,9 @@ oKD
 eAQ
 ltU
 yhf
-mZv
+qzB
 fef
-eEK
+lbD
 efA
 cRi
 tTB
@@ -448258,7 +448312,7 @@ oKD
 htu
 oKD
 lbD
-hpz
+oKD
 nZo
 aXM
 hpz
@@ -449035,7 +449089,7 @@ res
 pEA
 kaW
 kyR
-kyR
+bOU
 iKj
 nAT
 bvO
