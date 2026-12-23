@@ -15,15 +15,18 @@
 		return
 
 	// The program is active and connected to one of the station's networks. Has a very small chance to trigger IDS alarm every tick.
-	if(current_network && (current_network in SSatlas.current_map.station_networks) && prob(0.1))
-		if(GLOB.ntnet_global.intrusion_detection_enabled)
-			GLOB.ntnet_global.add_log("IDS WARNING - Unauthorised access detected to camera network [current_network] by device with NID [computer.network_card.get_network_tag()]")
+	if(!GLOB.ntnet_global.intrusion_detection_enabled || !prob(0.1))
+		return
+	for(var/datum/tgui/ui as anything in feeds)
+		var/atom/movable/screen/map_view/camera/feed = feeds[ui]
+		if(feed.network in SSatlas.current_map.station_networks)
+			GLOB.ntnet_global.add_log("IDS WARNING - Unauthorised access detected to camera network [feed.network] by device with NID [computer.network_card.get_network_tag()]")
 			GLOB.ntnet_global.intrusion_detection_alarm = TRUE
+			break
 
 /datum/computer_file/program/camera_monitor/hacked/can_access_network(var/mob/user, var/network_access)
 	return TRUE
 
 // The hacked variant has access to all commonly used networks.
-/datum/computer_file/program/camera_monitor/hacked/modify_networks_list(var/list/networks)
-	networks.Add(list(list("tag" = NETWORK_CRESCENT, "has_access" = TRUE)))
-	return networks
+/datum/computer_file/program/camera_monitor/hacked/supported_networks()
+	return ..() | list(NETWORK_CRESCENT)

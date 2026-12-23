@@ -92,3 +92,109 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/map_view)
 
 	var/datum/plane_master_group/popup/pop_planes = clear_from.get_plane_group(PLANE_GROUP_POPUP_WINDOW(src))
 	qdel(pop_planes)
+
+/atom/movable/screen/map_view/camera
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	var/mob/viewer
+	/// Network selected by this viewer, retained when the feed is stopped.
+	var/network
+	var/obj/structure/machinery/camera/camera
+	var/mob/living/tracked_mob
+	var/atom/movable/screen/background/background
+	var/list/atom/movable/screen/fullscreen/lighting_backdrop/backdrops
+
+/atom/movable/screen/map_view/camera/Destroy()
+	set_camera(null)
+	viewer = null
+	QDEL_NULL(background)
+	QDEL_LIST(backdrops)
+	return ..()
+
+/atom/movable/screen/map_view/camera/proc/set_camera(obj/structure/machinery/camera/selected)
+	if(camera == selected)
+		return
+	if(camera)
+		LAZYREMOVE(camera.active_feeds, src)
+	camera = selected
+	if(camera)
+		LAZYADD(camera.active_feeds, src)
+		if(!assigned_map)
+			var/static/next_id = 0
+			generate_view("camera[++next_id]map")
+	else
+		hide_from_client(viewer?.client)
+		vis_contents.Cut()
+	update_tracking()
+
+/// A carried camera may change hands without changing the selected camera.
+/atom/movable/screen/map_view/camera/proc/update_tracking()
+	var/mob/living/carrier = isliving(camera?.loc) ? camera.loc : null
+	if(tracked_mob == carrier)
+		return
+	tracked_mob?.tracking_cancelled()
+	tracked_mob = carrier
+	tracked_mob?.tracking_initiated()
+
+/atom/movable/screen/map_view/camera/generate_view(map_key)
+	. = ..()
+	background = new
+	background.assigned_map = assigned_map
+	background.del_on_map_removal = FALSE
+	backdrops = list(
+		new /atom/movable/screen/fullscreen/lighting_backdrop/lit_secondary,
+		new /atom/movable/screen/fullscreen/lighting_backdrop/backplane,
+	)
+	for(var/atom/movable/screen/fullscreen/lighting_backdrop/backdrop as anything in backdrops)
+		backdrop.assigned_map = assigned_map
+		backdrop.del_on_map_removal = FALSE
+
+/// Only send remote turfs once the native control exists. Turf contents then update live.
+/atom/movable/screen/map_view/camera/proc/refresh(datum/tgui/ui)
+	var/client/client = viewer.client
+	var/datum/weakref/hud_ref = viewers_to_huds[WEAKREF(client)]
+	var/mounted = ui.window?.visible && (assigned_map in ui.open_byondui_elements)
+	if(hud_ref && (!mounted || hud_ref.resolve() != viewer.hud_used))
+		hide_from_client(client)
+	if(!mounted || !viewer.hud_used)
+		return
+
+	update_tracking()
+	var/turf/origin = get_turf(camera)
+	var/list/visible_turfs = list()
+	var/min_x = origin.x
+	var/min_y = origin.y
+	for(var/turf/visible in camera.can_see())
+		visible_turfs += visible
+		min_x = min(min_x, visible.x)
+		min_y = min(min_y, visible.y)
+	if(!(vis_contents ~= visible_turfs))
+		vis_contents = visible_turfs
+
+	// BYOND anchors a turf group at its lower left. Keep the camera centered near walls.
+	var/radius = camera.view_range
+	set_position(1 + radius + min_x - origin.x, 1 + radius + min_y - origin.y)
+	background.fill_rect(1, 1, 2 * radius + 1, 2 * radius + 1)
+	client.register_map_obj(background)
+	for(var/atom/movable/screen/fullscreen/lighting_backdrop/backdrop as anything in backdrops)
+		if(backdrop.view != radius)
+			backdrop.update_for_view(radius)
+			backdrop.screen_loc = "[assigned_map]:[backdrop.screen_loc]"
+		SET_PLANE(backdrop, LIGHTING_PLANE, origin)
+		client.register_map_obj(backdrop)
+
+	// Register before the plane group attaches so it can enable the space mask.
+	// The map owns this skybox and clears it with the rest of the feed.
+	if(SSparallax.initialized)
+		var/atom/movable/screen/parallax_home/skybox = locate() in client.screen_maps[assigned_map]
+		if(!skybox)
+			skybox = new
+			skybox.assigned_map = assigned_map
+			skybox.screen_loc = "[assigned_map]:[skybox.screen_loc]"
+		if(skybox.sync_map_view(origin, radius, !(client.prefs?.toggles_secondary & PARALLAX_IS_STATIC)))
+			client.register_map_obj(skybox)
+
+	var/datum/plane_master_group/popup/group = display_to_client(client)
+	var/offset = GET_TURF_PLANE_OFFSET(origin)
+	if(group.view_offset != offset)
+		group.view_offset = offset
+		group.build_planes_offset(viewer.hud_used, offset)

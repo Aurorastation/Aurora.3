@@ -396,7 +396,7 @@
 		return
 
 	idle_threads.Add(active_program)
-	active_program.program_state = PROGRAM_STATE_BACKGROUND // Should close any existing UIs
+	active_program.background_program()
 	active_program = null
 	update_icon()
 	if(istype(user))

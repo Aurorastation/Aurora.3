@@ -31,7 +31,17 @@
 	effects.apply_skybox_layer_data(TRUE, list())
 	TEST_ASSERT(!length(effects.overlays) && effects.invisibility == INVISIBILITY_ABSTRACT, "Expired effects must clear and hide the layer.")
 	qdel(effects)
-	TEST_PASS("Storm layers switch between large, regular and empty content.")
+
+	var/atom/movable/screen/parallax_home/skybox = new
+	var/turf/origin = locate(1, 1, 1)
+	TEST_ASSERT(skybox.sync_map_view(origin, 7, TRUE), "A camera without a client eye must load its own skybox.")
+	var/atom/movable/screen/parallax_layer/skybox/events/storm = locate() in skybox.parallax_layers
+	TEST_ASSERT(skybox.current_sector_z == origin.z && skybox.has_valid_layers(), "The popup needs the complete skybox for the camera's deck.")
+	TEST_ASSERT(storm.working_view == 7 && storm.pixel_w == -origin.x && storm.pixel_z == -origin.y, "A popup storm must use the camera's position and range.")
+	skybox.sync_map_view(origin, 2, FALSE)
+	TEST_ASSERT((storm in skybox.parallax_layers) && storm.working_view == 2, "Short-range cameras should resize and reuse the same skybox layers.")
+	qdel(skybox)
+	TEST_PASS("Skybox layers handle storm changes and independent camera views.")
 	return TRUE
 
 /datum/unit_test/icon_test/tradeshelves
