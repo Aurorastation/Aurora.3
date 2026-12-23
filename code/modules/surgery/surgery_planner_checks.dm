@@ -76,14 +76,15 @@
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && affected.open > ORGAN_CLOSED && (affected.status & ORGAN_BLEEDING)
+	return affected && affected.get_surgical_access() > ORGAN_CLOSED && (affected.status & ORGAN_BLEEDING)
 
 /singleton/surgery_step/generic/retract_skin/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
 	if(!..())
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && (affected.open == ORGAN_OPEN_INCISION || affected.open == ORGAN_OPEN_KEYHOLE)
+	var/access = affected?.get_surgical_access()
+	return access == ORGAN_OPEN_INCISION || access == ORGAN_OPEN_KEYHOLE
 
 /singleton/surgery_step/generic/cauterize/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
 	if(!..())

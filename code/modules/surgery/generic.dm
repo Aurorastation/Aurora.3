@@ -274,7 +274,7 @@
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && affected.open > ORGAN_CLOSED && (affected.status & ORGAN_BLEEDING)
+	return affected && affected.get_surgical_access() > ORGAN_CLOSED && (affected.status & ORGAN_BLEEDING)
 
 /singleton/surgery_step/generic/clamp_bleeders/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
@@ -315,33 +315,26 @@
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && (affected.open == ORGAN_OPEN_INCISION || affected.open == ORGAN_OPEN_KEYHOLE)
+	var/access = affected?.get_surgical_access()
+	return access == ORGAN_OPEN_INCISION || access == ORGAN_OPEN_KEYHOLE
 
 /singleton/surgery_step/generic/retract_skin/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	var/msg = "<b>[user]</b> starts to pry open the incision on [target]'s [affected.name] with \the [tool]."
-	var/self_msg = "You start to pry open the incision on [target]'s [affected.name] with \the [tool]."
-	if(target_zone == BP_CHEST)
-		msg = "<b>[user]</b> starts to separate the ribcage and rearrange the organs in [target]'s torso with \the [tool]."
-		self_msg = "You start to separate the ribcage and rearrange the organs in [target]'s torso with \the [tool]."
-	if(target_zone == BP_GROIN)
-		msg = "<b>[user]</b> starts to pry open the incision and rearrange the organs in [target]'s lower abdomen with \the [tool]."
-		self_msg = "You start to pry open the incision and rearrange the organs in [target]'s lower abdomen with \the [tool]."
-	user.visible_message(msg, SPAN_NOTICE(self_msg))
+	var/opening = affected.open == ORGAN_CLOSED ? "wound" : "incision"
+	user.visible_message("<b>[user]</b> starts widening the [opening] on [target]'s [affected.name] with \the [tool].", \
+		SPAN_NOTICE("You start widening the [opening] on [target]'s [affected.name] with \the [tool]."))
 	target.custom_pain("It feels like the skin on your [affected.name] is on fire!", 175)
 	..()
 
 /singleton/surgery_step/generic/retract_skin/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	var/msg = "<b>[user]</b> keeps the incision open on [target]'s [affected.name] with \the [tool]."
-	var/self_msg = SPAN_NOTICE("You keep the incision open on [target]'s [affected.name] with \the [tool].")
-	if(target_zone == BP_CHEST)
-		msg = "<b>[user]</b> keeps the ribcage open on [target]'s torso with \the [tool]."
-		self_msg = SPAN_NOTICE("You keep the ribcage open on [target]'s torso with \the [tool].")
-	if(target_zone == BP_GROIN)
-		msg = "<b>[user]</b> keeps the incision open on [target]'s lower abdomen with \the [tool]."
-		self_msg = SPAN_NOTICE("You keep the incision open on [target]'s lower abdomen with \the [tool].")
-	user.visible_message(msg, self_msg)
+	var/opening = affected.open == ORGAN_CLOSED ? "wound" : "incision"
+	affected.retracted_wound = null
+	if(affected.open == ORGAN_CLOSED)
+		var/datum/wound/cut/wound = affected.get_traumatic_incision()
+		affected.retracted_wound = WEAKREF(wound)
+	user.visible_message("<b>[user]</b> retracts the [opening] on [target]'s [affected.name] with \the [tool].", \
+		SPAN_NOTICE("You retract the [opening] on [target]'s [affected.name] with \the [tool]."))
 	affected.open = ORGAN_OPEN_RETRACTED
 
 	if(!affected.encased)
@@ -391,6 +384,10 @@
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message("<b>[user]</b> cauterizes the incision on [target]'s [affected.name] with \the [tool].", \
 		SPAN_NOTICE("You cauterize the incision on [target]'s [affected.name] with \the [tool]."))
+	var/datum/wound/cut/wound = affected.retracted_wound?.resolve()
+	if(affected.open == ORGAN_OPEN_RETRACTED && wound && (wound in affected.wounds))
+		wound.close()
+	affected.retracted_wound = null
 	affected.open = ORGAN_CLOSED
 	affected.germ_level = 0
 	affected.status &= ~ORGAN_BLEEDING
