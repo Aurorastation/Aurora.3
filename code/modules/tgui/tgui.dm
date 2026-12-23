@@ -27,6 +27,8 @@
 	var/interface
 	/// Update the UI every MC tick.
 	var/autoupdate = TRUE
+	/// Last regular inventory poll for this UI only. Never share payloads between viewers.
+	var/last_inventory_update
 	/// If the UI has been initialized yet.
 	var/initialized = FALSE
 	/// Time of opening the window.
@@ -234,6 +236,7 @@
 		addtimer(CALLBACK(src, PROC_REF(send_full_update), custom_data, force), COOLDOWN_TIMELEFT(src, refresh_cooldown), TIMER_UNIQUE)
 		return
 	refreshing = FALSE
+	last_inventory_update = null
 	var/should_update_data = force || status >= UI_UPDATE
 	window.send_message("update", get_payload(
 		custom_data,
@@ -253,9 +256,22 @@
 	if(!user.client || !initialized || closing)
 		return
 	var/should_update_data = force || status >= UI_UPDATE
-	window.send_message("update", get_payload(
-		custom_data,
-		with_data = should_update_data))
+	var/list/payload = get_payload(custom_data, with_data = should_update_data)
+	if(interface == "EquipmentMenu" || interface == "ItemStorage")
+		var/message = inventory_update_message(payload, force || !isnull(custom_data))
+		if(message)
+			window.send_raw_message(message)
+		return
+	window.send_message("update", payload)
+
+/// Compare the whole packet, including permissions and settings, before URL encoding.
+/// A forced or partial update is never a baseline for subsequent regular polls.
+/datum/tgui/proc/inventory_update_message(list/payload, bypass_cache = FALSE)
+	var/serialized = json_encode(payload)
+	if(!bypass_cache && serialized == last_inventory_update)
+		return
+	last_inventory_update = bypass_cache ? null : serialized
+	return TGUI_CREATE_MESSAGE_FROM_JSON("update", serialized)
 
 /**
  * private
@@ -330,6 +346,7 @@
 		close()
 		return
 	if(needs_update)
+		last_inventory_update = null
 		window.send_message("update", get_payload())
 
 /**

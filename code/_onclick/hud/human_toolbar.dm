@@ -241,9 +241,11 @@
 
 /datum/human_toolbar/ui_static_data(mob/user)
 	var/mob/living/carbon/human/H = user
-	var/list/hand_overlays = list()
-	for(var/state in list("l_hand_removed", "r_hand_removed", "l_hand_disabled", "r_hand_disabled", "l_hand_hud_handcuffs", "r_hand_hud_handcuffs"))
-		hand_overlays[state] = icon2base64html(icon('icons/hud/mob/screen_gen.dmi', state, SOUTH, 1), TRUE)
+	var/static/list/hand_overlays
+	if(!hand_overlays)
+		hand_overlays = list()
+		for(var/state in list("l_hand_removed", "r_hand_removed", "l_hand_disabled", "r_hand_disabled", "l_hand_hud_handcuffs", "r_hand_hud_handcuffs"))
+			hand_overlays[state] = icon2base64html(icon('icons/hud/mob/screen_gen.dmi', state, SOUTH, 1), TRUE)
 	return list(
 		"sprites" = hud.hud_sprites(user, list(user.zone_sel?.icon_state)),
 		"healthParts" = sidebar_doll_parts(H.species.damage_mask),

@@ -786,10 +786,24 @@
 	menu = new(wearer, wearer.hud_used, "EquipmentMenu")
 	menu.status = UI_INTERACTIVE
 
+	check_inventory_updates()
 	check_storage_shortcuts()
 	. = check_layers()
 	QDEL_NULL(menu)
 	QDEL_NULL(wearer)
+
+/datum/unit_test/equipment_menu/proc/check_inventory_updates()
+	var/list/packet = list("config" = list("status" = UI_INTERACTIVE), "data" = menu.src_object.ui_data(wearer))
+	var/first = menu.inventory_update_message(packet)
+	TEST_ASSERT(first == TGUI_CREATE_MESSAGE("update", packet), "Inventory updates must use normal TGUI encoding.")
+	TEST_ASSERT(!menu.inventory_update_message(packet), "Unchanged equipment was sent twice.")
+	TEST_ASSERT(menu.inventory_update_message(packet, TRUE) == first, "Forced updates must not be suppressed.")
+	TEST_ASSERT(menu.inventory_update_message(packet) == first, "A partial update suppressed the next regular poll.")
+	packet["config"]["status"] = UI_DISABLED
+	TEST_ASSERT(menu.inventory_update_message(packet), "A permission change was suppressed.")
+	packet["data"] = list("items" = list(list("sprite" = hud_sprite(wearer))))
+	TEST_ASSERT(menu.inventory_update_message(packet), "Changed item data was suppressed.")
+	TEST_ASSERT(!menu.inventory_update_message(packet), "Unchanged layers were sent twice.")
 
 /datum/unit_test/equipment_menu/proc/check_storage_shortcuts()
 	var/obj/item/storage/backpack/backpack = new(wearer)
@@ -1070,6 +1084,7 @@
 	H.hud_used.toolbar.set_active(TRUE)
 	TEST_ASSERT(H.healths.invisibility == INVISIBILITY_ABSTRACT, "Vitals still drawn on the map.")
 	var/list/baseline = H.hud_used.toolbar.health_doll_data(H.healths)
+	TEST_ASSERT(H.hud_used.toolbar.health_doll_data(H.healths) == baseline, "Unchanged health doll rebuilt its sprite.")
 	H.healths.overlays.Cut()
 	H.healths.overlays += image('icons/hud/mob/screen1_health.dmi', "hardcrit")
 	var/list/critical = H.hud_used.toolbar.health_doll_data(H.healths)
