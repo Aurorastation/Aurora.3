@@ -2001,7 +2001,7 @@
 /turf/simulated/floor/tiled/dark,
 /area/ship/modular_freelancer_ship/aft/hallway)
 "afR" = (
-/obj/structure/machinery/atmospherics/unary/freezer,
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/structure/machinery/light/small{
 	dir = 1
 	},

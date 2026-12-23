@@ -40,9 +40,7 @@
 /turf/simulated/floor,
 /area/ship/iac_rescue_ship/pharmacy)
 "aap" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
-	icon_state = "freezer"
-	},
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/industrial/outline/blue,
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4

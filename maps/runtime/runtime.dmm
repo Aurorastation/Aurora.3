@@ -2308,7 +2308,7 @@
 /obj/effect/floor_decal/spline/plain/paleblue{
 	dir = 1
 	},
-/obj/structure/machinery/atmospherics/unary/heater,
+/obj/structure/machinery/atmospherics/unary/temperature/heater,
 /turf/simulated/floor/tiled/dark/full,
 /area/runtime/floor_one/main)
 "jz" = (
@@ -4587,9 +4587,7 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/runtime/floor_two/main)
 "wq" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
-	icon_state = "freezer"
-	},
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 5
 	},
@@ -8461,7 +8459,7 @@
 /obj/effect/floor_decal/spline/plain/paleblue{
 	dir = 1
 	},
-/obj/structure/machinery/atmospherics/unary/freezer,
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/random/pottedplant_small{
 	pixel_x = -9;
 	pixel_y = 4

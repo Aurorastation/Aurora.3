@@ -3206,7 +3206,7 @@
 /turf/simulated/floor/wood/mahogany,
 /area/ship/fishing_trawler/Captain)
 "yt" = (
-/obj/structure/machinery/atmospherics/unary/heater{
+/obj/structure/machinery/atmospherics/unary/temperature/heater{
 	dir = 4
 	},
 /turf/simulated/floor,
