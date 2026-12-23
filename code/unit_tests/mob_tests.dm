@@ -362,6 +362,7 @@
 	cloak.attack_self(user)
 	TEST_ASSERT(locate(/atom/movable/render_step/thermal) in user.vis_contents, "Missing body heat after uncloaking.")
 	qdel(cloak)
+	TEST_ASSERT_NULL(cloak?.cell, "The deleted cloaking device retained its power cell.")
 	qdel(user)
 
 	var/mob/living/carbon/human/synthetic = new(site, SPECIES_IPC)

@@ -47,6 +47,7 @@
 
 /obj/item/cloaking_device/Destroy()
 	GLOB.cloaking_devices -= src
+	QDEL_NULL(cell)
 	return ..()
 
 /obj/item/cloaking_device/equipped(var/mob/user, var/slot)
