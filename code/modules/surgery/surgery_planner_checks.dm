@@ -377,19 +377,6 @@
 		&& sponge.can_prepare \
 		&& !sponge.prepared
 
-/singleton/surgery_step/internal/fix_dead_tissue/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
-	if(!..())
-		return FALSE
-
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	// Live can_use() selects the first dead organic organ, then validates its
-	// damage. Do the same here so a later repairable organ cannot create a false
-	// positive while an earlier irreparable organ blocks the real procedure.
-	for(var/obj/item/organ/internal/I in affected.internal_organs)
-		if((I.status & ORGAN_DEAD) && !BP_IS_ROBOTIC(I))
-			return I.get_damage() <= I.max_damage
-
-	return FALSE
 
 
 // ---------------------------------------------------------------------------
@@ -410,17 +397,14 @@
 		&& (affected.tendon_status() & TENDON_CUT) \
 		&& affected.open >= ORGAN_OPEN_RETRACTED
 
-/singleton/surgery_step/treat_necrosis/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
-	if(target_zone == BP_MOUTH)
-		return FALSE
-
+/singleton/surgery_step/sterilize/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
+	return affected && !BP_IS_ROBOTIC(affected) && !affected.is_disinfected()
 
-	// The actual tool must still contain peridaxon; that is an item-specific
-	// property and is checked by the live can_use().
-	return affected \
-		&& surgery_planner_fully_open(affected) \
-		&& (affected.status & ORGAN_DEAD)
+/singleton/surgery_step/necrotic/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
+	return target_zone != BP_MOUTH && affected && !BP_IS_ROBOTIC(affected) \
+		&& surgery_planner_fully_open(affected) && length(get_organ_choices(target, target_zone))
 
 
 // ---------------------------------------------------------------------------
@@ -783,15 +767,4 @@
 	return FALSE
 
 /singleton/surgery_step/robotics/repair_endoskeleton/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
-	if(!..())
-		return FALSE
-
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	if(!affected \
-		|| affected.open != ORGAN_ENCASED_RETRACTED \
-		|| affected.limb_name != BP_CHEST \
-		|| target_zone == BP_MOUTH)
-		return FALSE
-
-	var/datum/component/synthetic_endoskeleton/endoskeleton = target.GetComponent(/datum/component/synthetic_endoskeleton)
-	return istype(endoskeleton) && endoskeleton.damage > 0
+	return ..() && get_repair_target(target, target_zone)

@@ -961,49 +961,89 @@
 	playsound(target, 'sound/effects/drain_blood.ogg', 50)
 	user.visible_message(SPAN_NOTICE("[user] extracts the refuse in [target]'s biological reactor."), SPAN_NOTICE("You drain the refuse in [target]'s biological reactor to [tool]."))
 
-/singleton/surgery_step/robotics/repair_endoskeleton
-	name = "Repair Endoskeleton"
-	allowed_tools = list(
-		TOOL_WELDER = 100,
-		/obj/item/gun/energy/plasmacutter = 50
-	)
-	base_surgery_time = 2.5 SECONDS
+ABSTRACT_TYPE(/singleton/surgery_step/robotics/repair_endoskeleton)
+	surgery_candidate_flags = SURGERY_NEEDS_ENCASEMENT
 	skill_requirements = alist(ROBOTICS_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 	skill_diff_fail_modifier = SURGERY_DIFFICULTY_MEDIUM
+	var/required_repair_stage = SUPPORT_REPAIR_UNSTARTED
+
+/singleton/surgery_step/robotics/repair_endoskeleton/proc/get_repair_target(mob/living/carbon/human/target, target_zone)
+	if(target_zone != BP_CHEST)
+		return null
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
+	if(!affected || affected.open != ORGAN_ENCASED_RETRACTED)
+		return null
+	var/datum/component/synthetic_endoskeleton/endoskeleton = target.GetComponent(/datum/component/synthetic_endoskeleton)
+	if(endoskeleton?.damage > 0 && endoskeleton.repair_stage == required_repair_stage)
+		return endoskeleton
 
 /singleton/surgery_step/robotics/repair_endoskeleton/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!..())
+	if(!..() || !get_repair_target(target, target_zone))
 		return FALSE
-
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	if(tool.tool_behaviour == TOOL_WELDER)
+	if(istype(tool, /obj/item/weldingtool))
 		var/obj/item/weldingtool/welder = tool
-		if(!welder.isOn() || welder.get_fuel() < 5)
-			return FALSE
-	var/datum/component/synthetic_endoskeleton/endoskeleton = target.GetComponent(/datum/component/synthetic_endoskeleton)
-	if(!istype(endoskeleton))
-		return FALSE
-
-	return affected && affected.open == ORGAN_ENCASED_RETRACTED && affected.limb_name == BP_CHEST && target_zone != BP_MOUTH && endoskeleton.damage > 0
+		return welder.isOn() && welder.get_fuel() >= 5
+	return TRUE
 
 /singleton/surgery_step/robotics/repair_endoskeleton/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> begins to repair the support structures of [target]'s endoskeleton with \the [tool]." , \
-		SPAN_NOTICE("You begin to repair the support structures of [target]'s endoskeleton  with \the [tool]."))
+	user.visible_message(SPAN_NOTICE("[user] starts working on [target]'s endoskeleton with \the [tool]."), \
+		SPAN_NOTICE("You start working on [target]'s endoskeleton with \the [tool]."))
 	..()
 
-/singleton/surgery_step/robotics/repair_endoskeleton/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(tool.tool_behaviour == TOOL_WELDER)
-		var/obj/item/weldingtool/welder = tool
-		if(!welder.isOn() && !welder.use(5, user))
-			user.visible_message(SPAN_WARNING("[user]'s [tool] shut off before the procedure was finished."), \
-			SPAN_WARNING("Your [tool] is shut off!"))
-			return
-	user.visible_message("<b>[user]</b> finishes repairing some damage to [target]'s endoskeleton with \the [tool].", \
-		SPAN_NOTICE("You finish repairing some damage to [target]'s endoskeleton with \the [tool]."))
-	SEND_SIGNAL(target, COMSIG_SYNTH_ENDOSKELETON_REPAIR, rand(30, 50))
-
 /singleton/surgery_step/robotics/repair_endoskeleton/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	user.visible_message(SPAN_WARNING("[user]'s [tool.name] slips, damaging some of the support structure of [target]'s endoskeleton!"),
-		SPAN_WARNING("Your [tool.name] slips, damaging some of the support structure of [target]'s endoskeleton!"))
-	target.apply_damage(rand(5,10), DAMAGE_BURN, affected)
+	FEEDBACK_FAILURE(user, "Your hand slips and damages the endoskeleton.")
+	SEND_SIGNAL(target, COMSIG_DAMAGE_TO_ENDOSKELETON, 5)
+
+ABSTRACT_TYPE(/singleton/surgery_step/robotics/repair_endoskeleton/secure_support)
+	allowed_tools = list(
+		TOOL_WELDER = 50,
+		/obj/item/tape_roll = 30,
+		/obj/item/surgery/bone_gel = 30
+	)
+	base_surgery_time = 5.5 SECONDS
+
+/singleton/surgery_step/robotics/repair_endoskeleton/secure_support/proc/use_repair_tool(mob/living/user, obj/item/tool)
+	if(istype(tool, /obj/item/weldingtool))
+		var/obj/item/weldingtool/welder = tool
+		return welder.isOn() && welder.use(5, user)
+	return TRUE
+
+/singleton/surgery_step/robotics/repair_endoskeleton/secure_support/prepare_support
+	name = "Begin Structural Support Repair"
+
+/singleton/surgery_step/robotics/repair_endoskeleton/secure_support/prepare_support/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/datum/component/synthetic_endoskeleton/endoskeleton = get_repair_target(target, target_zone)
+	if(!endoskeleton || !use_repair_tool(user, tool))
+		return
+	endoskeleton.repair_stage = SUPPORT_REPAIR_PREPARED
+	to_chat(user, SPAN_NOTICE("You prepare the damaged supports for realignment."))
+
+/singleton/surgery_step/robotics/repair_endoskeleton/realign_support
+	name = "Realign Structural Support"
+	allowed_tools = list(
+		TOOL_DRILL = 100,
+		TOOL_WRENCH = 70,
+		TOOL_BONESET = 50
+	)
+	base_surgery_time = 6.5 SECONDS
+	shock_level = 40
+	required_repair_stage = SUPPORT_REPAIR_PREPARED
+
+/singleton/surgery_step/robotics/repair_endoskeleton/realign_support/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/datum/component/synthetic_endoskeleton/endoskeleton = get_repair_target(target, target_zone)
+	if(!endoskeleton)
+		return
+	endoskeleton.repair_stage = SUPPORT_REPAIR_REALIGNED
+	to_chat(user, SPAN_NOTICE("You realign the damaged structural supports."))
+
+/singleton/surgery_step/robotics/repair_endoskeleton/secure_support/finish
+	name = "Finish Structural Support Repair"
+	required_repair_stage = SUPPORT_REPAIR_REALIGNED
+
+/singleton/surgery_step/robotics/repair_endoskeleton/secure_support/finish/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/datum/component/synthetic_endoskeleton/endoskeleton = get_repair_target(target, target_zone)
+	if(!endoskeleton || !use_repair_tool(user, tool))
+		return
+	endoskeleton.repair_stage = SUPPORT_REPAIR_UNSTARTED
+	SEND_SIGNAL(target, COMSIG_SYNTH_ENDOSKELETON_REPAIR, rand(30, 50))
+	to_chat(user, SPAN_NOTICE("You finish repairing some of the endoskeleton's structural damage."))

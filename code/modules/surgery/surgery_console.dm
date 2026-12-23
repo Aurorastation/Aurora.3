@@ -566,8 +566,10 @@
 		return "The prosthetic assembly must contain the selected body part."
 	if(istype(S, /singleton/surgery_step/robotics/install_mmi))
 		return "The MMI must contain a living, client-controlled brain."
-	if(istype(S, /singleton/surgery_step/treat_necrosis))
-		return "The selected reagent container must contain peridaxon."
+	if(istype(S, /singleton/surgery_step/necrotic/regenerate))
+		return "The selected reagent container must contain at least 5 units of peridaxon."
+	if(istype(S, /singleton/surgery_step/sterilize))
+		return "The selected reagent container must contain sterilizine or ethanol."
 
 	return ""
 
@@ -621,7 +623,8 @@
 
 	if(istype(S, /singleton/surgery_step/fix_vein) \
 		|| istype(S, /singleton/surgery_step/fix_tendon) \
-		|| istype(S, /singleton/surgery_step/treat_necrosis))
+		|| istype(S, /singleton/surgery_step/necrotic) \
+		|| istype(S, /singleton/surgery_step/sterilize))
 		return "Trauma"
 
 	if(istype(S, /singleton/surgery_step/amputate))

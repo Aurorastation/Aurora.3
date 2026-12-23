@@ -7,6 +7,8 @@
 	 * taken down nonlethally, or before they die.
 	 */
 	var/damage = 0
+	/// Progress through staged structural support repair.
+	var/repair_stage = 0
 	/// The maximum damage the endoskeleton can take before triggering the safety shutdown.
 	var/max_damage = 200
 
@@ -69,6 +71,7 @@
 			owner.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/endoskeleton, multiplicative_slowdown = 1.5)
 	SEND_SIGNAL(owner, COMSIG_SYNTH_SET_SELF_PRESERVATION, FALSE)
 	if(!damage)
+		repair_stage = initial(repair_stage)
 		STOP_PROCESSING(SSprocessing, src)
 
 /**
