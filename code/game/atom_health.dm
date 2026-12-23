@@ -16,7 +16,7 @@
 	if(!damage || !maxhealth || (damage < 1) || !should_use_health)
 		return FALSE
 
-	var/datum/component/armor/armor = GetComponent(/datum/component/armor)
+	var/datum/armor/armor = get_armor()
 	if(armor)
 		var/blocked = armor.get_blocked(damage_type, damage_flags, armor_penetration, damage)
 		damage *= 1 - blocked

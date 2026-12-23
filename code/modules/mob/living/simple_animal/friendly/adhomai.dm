@@ -304,7 +304,7 @@
 
 	meat_amount = 4
 	vehicle_version = /obj/vehicle/animal/climber
-	natural_armor = list(
+	armor = list(
 		MELEE = ARMOR_MELEE_STEEL,
 		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		BOMB = ARMOR_BOMB_MINOR

@@ -347,7 +347,7 @@
 	bump_flag = HEAVY
 	species_height = HEIGHT_CLASS_TALL
 
-	natural_armor = list(
+	armor = list(
 		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		MELEE = ARMOR_MELEE_PLASTEEL,
 		BOMB = null,
@@ -427,7 +427,7 @@
 	mob_size = MOB_LARGE
 	grab_mod = 5
 
-	natural_armor = list(
+	armor = list(
 		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		LASER = ARMOR_LASER_LOW_HEAT,
 		MELEE = ARMOR_MELEE_STEEL,

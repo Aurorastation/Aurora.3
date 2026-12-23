@@ -893,14 +893,15 @@ This function completely restores a damaged organ to perfect condition.
 
 				return W
 
-	// TODOMATT shitty placeholder test code
-	if(length(possible_conditions))
-		for(var/condition_type in possible_conditions)
-			if(!has_condition(condition_type))
-				var/datum/condition/organ/new_condition = new condition_type(src, type)
-				if(!QDELETED(new_condition))
-					LAZYADD(conditions, new_condition)
-					break //only one at a time please
+	if(!(damage_flags & DAMAGE_FLAG_NO_CRITICAL))
+		// TODOMATT shitty placeholder test code
+		if(length(possible_conditions))
+			for(var/condition_type in possible_conditions)
+				if(!has_condition(condition_type))
+					var/datum/condition/organ/new_condition = new condition_type(src, type)
+					if(!QDELETED(new_condition))
+						LAZYADD(conditions, new_condition)
+						break //only one at a time please
 
 	//Creating wound
 	var/wound_type = get_wound_type(type, damage, damage_flags)

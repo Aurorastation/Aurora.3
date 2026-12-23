@@ -189,7 +189,7 @@
 		var/inject_probability = 100
 		var/list/armors = target.get_armors_by_zone(limb.limb_name, DAMAGE_BRUTE, DAMAGE_FLAG_SHARP)
 		for(var/armor in armors)
-			var/datum/component/armor/armor_datum = armor
+			var/datum/armor/armor_datum = armor
 			inject_probability -= armor_datum.armor_values[MELEE] * 1.8
 		if(prob(inject_probability) && !BP_IS_ROBOTIC(limb))
 			to_chat(target, SPAN_WARNING("You feel a tiny prick."))

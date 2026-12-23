@@ -3,18 +3,7 @@ ABSTRACT_TYPE(/obj/item/armor_plate)
 	icon = 'icons/obj/item/clothing/suit/armor/modular_armor/armor_plates.dmi'
 	should_use_health = TRUE
 	maxhealth = 100
-	armor_component_type = /datum/component/armor/plate
-	/// Flags used to track various states, such as the plate being broken.
-	var/plate_flags
-
-/obj/item/armor_plate/on_death(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
-	return // The actual breaking is handled on the component; it's easier to track the user there.
-
-/obj/item/armor_plate/proc/get_integrity()
-	if(plate_flags & ARMOUR_PLATE_BROKEN)
-		return 0
-	else
-		return health / maxhealth
+	armor_type = /datum/armor/integrity
 
 /obj/item/armor_plate/standard
 	name = "level II armor plate"
@@ -33,6 +22,7 @@ ABSTRACT_TYPE(/obj/item/armor_plate)
 	desc = "A heavy and menacing level III armor plate. Tan armor plates went out of style centuries ago!"
 	icon_state = "plate_heavy"
 	item_state = "plate_heavy"
+	maxhealth = 300
 	armor = list(
 		MELEE = ARMOR_MELEE_PLASTEEL,
 		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
@@ -46,6 +36,7 @@ ABSTRACT_TYPE(/obj/item/armor_plate)
 	name = "level III ballistic armor plate"
 	desc = "A level III heavy alloy ballistic armor plate in gunmetal grey. Shockingly stylish, but also shockingly tiring to wear!"
 	icon_state = "plate_ballistic"
+	maxhealth = 250
 	armor = list(
 		MELEE = ARMOR_MELEE_PLASTEEL,
 		BULLET = ARMOR_BALLISTIC_FULL_CALIBER,
@@ -59,6 +50,7 @@ ABSTRACT_TYPE(/obj/item/armor_plate)
 	name = "riot armor plate"
 	desc = "A heavily padded riot armor plate. Many Biesellites wish they had these for Black Friday!"
 	icon_state = "plate_ballistic" //todomatt
+	maxhealth = 250
 	armor = list(
 		MELEE = ARMOR_MELEE_PLASTITANIUM,
 		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
@@ -72,6 +64,7 @@ ABSTRACT_TYPE(/obj/item/armor_plate)
 	name = "ablative armor plate"
 	desc = "A heavy ablative armor plate. Shine like a diamond!"
 	icon_state = "plate_ablative"
+	maxhealth = 250
 	armor = list(
 		MELEE = ARMOR_MELEE_STEEL,
 		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,

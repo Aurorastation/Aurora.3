@@ -30,7 +30,7 @@
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/moghes
 	meat_amount = 20
 	vehicle_version = /obj/vehicle/animal/threshbeast
-	natural_armor = list(
+	armor = list(
 		MELEE = ARMOR_MELEE_STEEL,
 		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		BOMB = ARMOR_BOMB_MINOR
@@ -80,7 +80,7 @@
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/moghes
 	meat_amount = 30
 	vehicle_version = /obj/vehicle/animal/hegeranzi
-	natural_armor = list( //big tough war beast, has some more armor particularly against bullets and melee
+	armor = list( //big tough war beast, has some more armor particularly against bullets and melee
 		MELEE = ARMOR_MELEE_PLASTEEL,
 		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		LASER = ARMOR_LASER_LOW_HEAT,

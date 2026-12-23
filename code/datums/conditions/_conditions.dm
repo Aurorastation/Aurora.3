@@ -8,6 +8,8 @@
 	var/name
 	/// The description of the condition. Shows up in scans, gives a better idea of what the condition does, should still be IC.
 	var/desc
+	/// The message printed to the chat for everyone to see when this condition is applied, if any. "Critical hit! The skull shatters!". List, randomly picked item.
+	var/list/critical_message
 	/// Condition flags. Used to determine, for example, if a condition needs self-processing without stages.
 	var/flags
 	/// Severity of the condition. Totally relative, mostly used for sounds.
@@ -71,6 +73,9 @@
  * If you want to have a condition that can be blocked, shouldn't apply due to organ/human traits, or has a chance to fail application, override this and return FALSE if the condition shouldn't be applied.
  */
 /datum/condition/proc/pre_apply(atom/movable/new_parent)
+	if(max_condition_amount > 0)
+		if(new_parent.has_condition(type))
+			return FALSE
 	return TRUE
 
 /**
@@ -91,11 +96,43 @@
 			if(CONDITION_SEVERITY_HIGH)
 				var/list/high_sounds = list('sound/effects/conditions/condition_high_1.ogg')
 				playsound(parent, pick(high_sounds), 100, FALSE)
+
 	if(apply_sound)
 		playsound(parent, apply_sound, 100, FALSE)
+
 	if(length(traits))
 		for(var/trait in traits)
 			ADD_TRAIT(parent, trait, TRAIT_ORIGIN_CONDITION)
+
+	handle_critical_message()
+
+/**
+ * Handles the sending of critical messages in the chat. Done after application.
+ */
+/datum/condition/proc/handle_critical_message()
+	if(!length(critical_message))
+		return
+
+	var/message = pick(critical_message)
+	message = "Critical hit! " + message
+	if(findtext(message, "%VICTIM%"))
+		message = replacetext(message, "%VICTIM%", "[parent.name]")
+
+	switch(severity)
+		if(CONDITION_SEVERITY_LOW)
+			message = SPAN_CONDITION(message)
+		if(CONDITION_SEVERITY_MEDIUM)
+			message = SPAN_BAD_CONDITION(message)
+		if(CONDITION_SEVERITY_HIGH)
+			message = SPAN_HIGH_BAD_CONDITION(message)
+
+	send_critical_message(message)
+
+/**
+ * Some conditions might have unorthodox parents, such as organs. In this case, we override this proc to make those conditions send a visible_message from the human rather than the organ.
+ */
+/datum/condition/proc/send_critical_message(message)
+	parent.visible_message(message)
 
 /**
  * Called when a condition is removed from something.

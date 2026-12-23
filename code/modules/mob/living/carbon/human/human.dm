@@ -2365,7 +2365,7 @@
 /**
  * Check if this human has a certain condition. Can be type or ref.
  */
-/mob/living/carbon/human/proc/has_condition(condition)
+/mob/living/carbon/human/has_condition(condition)
 	var/datum/condition/found_condition
 	if(ispath(condition))
 		for(var/datum/condition/condition_ref in conditions)

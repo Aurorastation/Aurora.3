@@ -38,7 +38,7 @@
 	fall_mod = 1.2				// They are heavy and ungraceful.
 	grab_mod = 1.5				// Huge, usually have horns
 
-	natural_armor = list(
+	armor = list(
 		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		MELEE = ARMOR_MELEE_STEEL,
 		LASER = ARMOR_LASER_LOW_HEAT,

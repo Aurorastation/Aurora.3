@@ -434,7 +434,7 @@
 
 	machine_ui_theme = "hephaestus"
 
-	natural_armor = list(
+	armor = list(
 		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		MELEE = ARMOR_MELEE_STEEL
 	)

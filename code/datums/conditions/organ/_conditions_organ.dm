@@ -14,6 +14,8 @@
 	return ..()
 
 /datum/condition/organ/pre_apply(atom/movable/new_parent, injury_type)
+	if(!..())
+		return FALSE
 	if(!istype(new_parent, /obj/item/organ))
 		return FALSE
 	if(length(injury_types) && !(injury_type in injury_types))
@@ -23,3 +25,6 @@
 		return FALSE
 	organ = new_parent
 	return TRUE
+
+/datum/condition/organ/send_critical_message(message)
+	organ.owner?.visible_message(message)

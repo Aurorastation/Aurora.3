@@ -2,7 +2,7 @@
 	var/list/armors = get_armors_by_zone(def_zone, damage_type, damage_flags, check_armor)
 	. = args.Copy(2)
 	for(var/armor in armors)
-		var/datum/component/armor/armor_datum = armor
+		var/datum/armor/armor_datum = armor
 		. = armor_datum.apply_damage_modifications(arglist(.))
 
 /mob/living/check_projectile_armor(def_zone, obj/projectile/impacting_projectile, is_silent)
@@ -15,17 +15,18 @@
 	var/list/armors = get_armors_by_zone(def_zone, damage_type, damage_flags, check_armor)
 	. = 0
 	for(var/armor in armors)
-		var/datum/component/armor/armor_datum = armor
+		var/datum/armor/armor_datum = armor
 		. = 1 - (1 - .) * (1 - armor_datum.get_blocked(damage_type, damage_flags, armor_pen, damage, check_armor)) // multiply the amount we let through
 	. = min(1, .)
 
 /mob/living/proc/get_armors_by_zone(def_zone, damage_type, damage_flags, check_armor)
 	. = list()
-	var/natural_armor = GetComponent(/datum/component/armor)
+	var/natural_armor = get_armor()
 	if(natural_armor)
 		. += natural_armor
+
 	if(psi)
-		var/armor = psi.GetComponent(/datum/component/armor/psionic)
+		var/armor = psi.armor
 		if(armor)
 			. += armor
 
@@ -228,7 +229,7 @@
 
 	for (var/def_zone in BP_ALL_LIMBS)
 		var/list/armors = get_armors_by_zone(def_zone, DAMAGE_BURN, null)
-		for(var/datum/component/armor/armor_datum in armors)
+		for(var/datum/armor/armor_datum in armors)
 			total_energy_armor += armor_datum.get_value(ENERGY) * GLOB.organ_rel_size[def_zone]
 		limb_size_weight += GLOB.organ_rel_size[def_zone]
 

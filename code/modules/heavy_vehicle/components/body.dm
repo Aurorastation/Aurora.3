@@ -49,7 +49,7 @@
 
 /obj/item/mech_component/chassis/Initialize()
 	. = ..()
-	AddComponent(/datum/component/armor, armor, ARMOR_TYPE_STANDARD|ARMOR_TYPE_EXOSUIT)
+	set_armor(src, armor, ARMOR_TYPE_STANDARD|ARMOR_TYPE_EXOSUIT)
 	if(isnull(pilot_positions))
 		pilot_positions = list(
 			list(

@@ -14,7 +14,7 @@
 	organ_names = list("core", "harvesting array")
 	speed = -1
 	environment_smash = 1
-	natural_armor = list(
+	armor = list(
 		MELEE = ARMOR_MELEE_STEEL,
 		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		LASER = ARMOR_LASER_LOW_HEAT,

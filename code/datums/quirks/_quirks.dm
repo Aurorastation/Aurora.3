@@ -659,5 +659,5 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 
 /singleton/quirk/rad_resistance/on_spawn(mob/living/carbon/human/character, selection)
 	..()
-	var/datum/component/armor/armor_component = character.LoadComponent(character.species.natural_armor_type, list())
-	armor_component.set_quirk_radiation_resistance(TRUE)
+	var/datum/armor/armor_datum = character.LoadComponent(character.species.natural_armor_type, list())
+	armor_datum.set_quirk_radiation_resistance(TRUE)

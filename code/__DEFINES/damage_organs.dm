@@ -20,11 +20,16 @@
 #define DAMAGE_FLAG_LASER     4
 #define DAMAGE_FLAG_BULLET    8
 #define DAMAGE_FLAG_EXPLODE   16
-#define DAMAGE_FLAG_DISPERSED 32 // Makes apply_damage calls without specified zone distribute damage rather than randomly choose organ (for humans)
+/// Makes apply_damage calls without specified zone distribute damage rather than randomly choose organ (for humans)
+#define DAMAGE_FLAG_DISPERSED 32
 #define DAMAGE_FLAG_BIO       64
 #define DAMAGE_FLAG_PSIONIC   128
-#define DAMAGE_FLAG_IGNORE_PROSTHETICS 256 // Ignores prosthetics when applying damage, for things like radiation poisoning and toxins.
-#define DAMAGE_FLAG_FIRE      512 // Open flames and lava, distinct from lasers and other burns.
+/// Ignores prosthetics when applying damage, for things like radiation poisoning and toxins.
+#define DAMAGE_FLAG_IGNORE_PROSTHETICS 256
+/// Open flames and lava, distinct from lasers and other burns.
+#define DAMAGE_FLAG_FIRE      512
+/// Damage that should NOT cause critical hits/conditions. Think damage applied to the mob by a condition.
+#define DAMAGE_FLAG_NO_CRITICAL 1024
 
 #define STUN      "stun"
 #define WEAKEN    "weaken"

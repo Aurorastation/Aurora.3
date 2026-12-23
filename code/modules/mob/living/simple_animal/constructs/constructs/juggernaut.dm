@@ -20,7 +20,7 @@
 	attack_sound = 'sound/weapons/heavysmash.ogg'
 	status_flags = 0
 	resistance = 10
-	natural_armor = list(
+	armor = list(
 		MELEE = ARMOR_MELEE_PLASTITANIUM, // Shouldnt crowbar these guys
 		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
 		LASER = ARMOR_LASER_MEDIUM_HEAT,

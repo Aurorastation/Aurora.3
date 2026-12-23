@@ -33,12 +33,8 @@
 	var/armor_penetration = 0
 	/// To make it not able to slice things. Used for curtains, flaps, pumpkins... why aren't you just using edge?
 	var/noslice = FALSE
-	/// The armor of this object, turned into an armor component.
-	var/list/armor
 	/// Whether ambient fire damages this object's health through its material's melting point.
 	var/uses_material_fire_damage = TRUE
-	/// The type of armour component to spawn.
-	var/armor_component_type = /datum/component/armor
 	/// Set to TRUE when shocked by the tesla ball, to not repeatedly shock the object.
 	var/being_shocked = FALSE
 
@@ -143,10 +139,10 @@
 	if(islist(armor))
 		for(var/type in armor)
 			if(armor[type])
-				AddComponent(armor_component_type, armor)
+				set_armor(armor)
 				break
 	else if(should_use_health)
-		AddComponent(armor_component_type, GLOB.default_object_armor, TRUE)
+		set_armor(GLOB.default_object_armor)
 
 	if(req_access)
 		if(!islist(req_access))

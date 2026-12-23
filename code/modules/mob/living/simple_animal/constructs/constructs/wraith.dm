@@ -13,7 +13,7 @@
 	organ_names = list("core", "right arm", "left arm")
 	speed = -1
 	environment_smash = TRUE
-	natural_armor = list(
+	armor = list(
 		MELEE = ARMOR_MELEE_STEEL,
 		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		LASER = ARMOR_LASER_LOW_HEAT,

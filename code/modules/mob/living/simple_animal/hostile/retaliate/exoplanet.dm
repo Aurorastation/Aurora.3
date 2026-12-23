@@ -22,7 +22,7 @@
 	speed = 3
 	melee_damage_lower = 10
 	melee_damage_upper = 15
-	natural_armor = list(
+	armor = list(
 		MELEE = ARMOR_MELEE_PLASTEEL
 		)
 
@@ -46,7 +46,7 @@
 	melee_damage_lower = 5
 	melee_damage_upper = 10
 	blood_color = COLOR_RED
-	natural_armor = list(
+	armor = list(
 		LASER = ARMOR_LASER_LOW_HEAT
 	)
 

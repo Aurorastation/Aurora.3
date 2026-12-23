@@ -116,6 +116,11 @@
 /datum/condition/organ/fracture/comminuted
 	name = "Comminuted Fracture"
 	desc = "The bone is shattered into several pieces."
+	critical_message = list(
+		"The bone is shattered!",
+		"The bone cracks!",
+		"The bone breaks!"
+	)
 	severity = CONDITION_SEVERITY_MEDIUM
 	apply_sound = SFX_FRACTURE
 	max_condition_amount = 2
@@ -148,6 +153,11 @@
 /datum/condition/organ/fracture/compound
 	name = "Compound Fracture"
 	desc = "The bone is totally broken and has pierced the skin."
+	critical_message = list(
+		"THE BONE PIERCES THROUGH THE SKIN!",
+		"THE BONE SPLITS INTO TWO!",
+		"THE BONE BREAKS HORRENDOUSLY!"
+	)
 	severity = CONDITION_SEVERITY_HIGH
 	apply_sound = SFX_FRACTURE
 	max_condition_amount = 1
@@ -165,7 +175,7 @@
 	. = ..()
 	organ.status |= ORGAN_BROKEN
 	var/obj/item/organ/external/affected = organ
-	affected.createwound(INJURY_TYPE_CUT, 20)
+	affected.createwound(INJURY_TYPE_CUT, 20, DAMAGE_FLAG_EDGE|DAMAGE_FLAG_NO_CRITICAL)
 	affected.check_rigsplints()
 
 /datum/condition/organ/fracture/compound/fracture_message()
@@ -180,6 +190,10 @@
 /datum/condition/organ/blunt/fracture/broken_spine
 	name = "Broken Spine"
 	desc = "The spinal cord has been broken."
+	critical_message = list(
+		"THE SPINE SHATTERS!",
+		"THE SPINE SPLITS!"
+	)
 	severity = CONDITION_SEVERITY_HIGH
 	traits = list(TRAIT_BROKEN_SPINE)
 	injury_types = list(INJURY_TYPE_BRUISE)
@@ -242,6 +256,7 @@
 /datum/condition/organ/blunt/intracranial_bleeding
 	name = "Intracranial Bleeding"
 	desc = "Excessive blunt damage to the skull has damaged the brain."
+	critical_message = list("THE SKULL SHATTERS!")
 	max_condition_amount = 1
 	apply_sound = 'sound/effects/conditions/concussion.ogg'
 	severity = CONDITION_SEVERITY_HIGH
@@ -268,7 +283,7 @@
 
 /datum/condition/organ/blunt/intracranial_bleeding/on_apply()
 	. = ..()
-	concussee.visible_message(SPAN_CONDITION("[concussee]'s skull cracks with a wet noise and [concussee.get_pronoun("he")] goes unconscious!"), SPAN_CONDITION("You feel a heavy impact on your skull - and the world goes dark."))
+	to_chat(concussee, SPAN_CONDITION("You feel a heavy impact on your skull - and the world goes dark."))
 	concussee.SetParalysis(5)
 
 /datum/condition/organ/blunt/intracranial_bleeding/process()

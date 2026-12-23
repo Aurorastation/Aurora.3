@@ -921,7 +921,7 @@
 			return FALSE
 
 	var/armor_damaged = FALSE
-	var/datum/component/armor/synthetic/synth_armor = target.GetComponent(/datum/component/armor/synthetic)
+	var/datum/armor/synthetic/synth_armor = target.get_armor()
 	if(synth_armor)
 		var/list/damage = synth_armor.get_damage()
 		if(length(damage))
@@ -937,7 +937,7 @@
 /singleton/surgery_step/internal/replace_external_plating/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	. = ..()
 	user.visible_message(SPAN_NOTICE("[user] finished replacing [target]'s old armour plating with new plates."), SPAN_NOTICE("You finish replacing [target]'s old armour plating with new plates."))
-	var/datum/component/armor/synthetic/synth_armor = target.GetComponent(/datum/component/armor/synthetic)
+	var/datum/armor/synthetic/synth_armor = target.get_armor()
 	if(istype(synth_armor))
 		for(var/key in synth_armor.armor_values)
 			synth_armor.armor_values[key] = synth_armor.max_armor_values[key]

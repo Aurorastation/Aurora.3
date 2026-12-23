@@ -57,9 +57,6 @@
 //#define  ARMOR_ENERGY_STRONG		75
 //#define  ARMOR_ENERGY_SHIELDED		100
 
-/// If this armour plate is broken or not.
-#define ARMOUR_PLATE_BROKEN			1
-
 /**
  * New armour takes a lot of inspiration from the implementation used on Azure Peak. The way it works is essentially
  * that armour values and damage given function on a 4-pip system. Each "dot" represents a caliber or damage tier.

@@ -611,7 +611,7 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 /**
  * Check if this organ has a certain condition. Can be type or ref.
  */
-/obj/item/organ/proc/has_condition(condition)
+/obj/item/organ/has_condition(condition)
 	var/datum/condition/found_condition
 	if(ispath(condition))
 		for(var/datum/condition/condition_ref in conditions)

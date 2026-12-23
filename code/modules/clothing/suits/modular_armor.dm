@@ -15,28 +15,35 @@
 	siemens_coefficient = 0.9
 	mass = 3
 	mass_based_slowdown = TRUE
-	/// The armor plate connected to this carrier. No plate stacking for you!
-	var/obj/item/armor_plate/plate
 
 /obj/item/clothing/suit/armor/carrier/get_effective_mass()
 	. = ..()
 	for(var/obj/item/clothing/accessory/bling as anything in accessories)
 		. += bling.get_effective_mass() //todomatt: ???
 
+/obj/item/clothing/suit/armor/carrier/proc/get_plate()
+	var/obj/item/clothing/accessory/armor_plate/plate
+	for(var/obj/item/clothing/accessory/bling as anything in accessories)
+		if(bling.slot == ACCESSORY_SLOT_ARMOR_PLATE)
+			plate = bling
+			break
+	return plate
+
 /obj/item/clothing/suit/armor/carrier/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
 	. = ..()
+	var/obj/item/clothing/accessory/armor_plate/plate = get_plate()
 	if(plate)
-		examine_armor_plate(user)
+		examine_armor_plate(user, plate)
 	else
 		. += SPAN_NOTICE("It does not have an armour plate slotted in.")
 
-/obj/item/clothing/suit/armor/carrier/proc/examine_armor_plate(mob/user)
+/obj/item/clothing/suit/armor/carrier/proc/examine_armor_plate(mob/user, obj/item/clothing/accessory/armor_plate/plate)
 	if(!plate)
 		return
-	if(plate.plate_flags & ARMOUR_PLATE_BROKEN)
+	if(plate.health <= 0)
 		. += SPAN_DANGER("The [SPAN_DANGER("[plate]")] is [SPAN_BOLD("SHATTERED")] and will not provide any protection!")
 	else
-		. += SPAN_NOTICE("The [SPAN_NOTICE("[plate]")] looks to be [get_armor_plate_status(plate.get_integrity())].")
+		. += SPAN_NOTICE("The [SPAN_NOTICE("[plate]")] looks to be [get_armor_plate_status(plate.maxhealth / plate.health * 100)].")
 
 /obj/item/clothing/suit/armor/carrier/proc/get_armor_plate_status(integrity_percentage)
 	switch(integrity_percentage)
@@ -49,10 +56,7 @@
 		if(76 to 100)
 			return "in good condition"
 
-/obj/item/clothing/suit/armor/carrier/mechanics_hints(mob/user, distance, is_adjacent)
-	. = ..()
-	. += SPAN_NOTICE("<b>Alt-Click</b> to remove the armour plate.")
-
+/* todomatt: attach delays for accessories
 /obj/item/clothing/suit/armor/carrier/attackby(obj/item/attacking_item, mob/user)
 	..()
 	if(istype(attacking_item, /obj/item/armor_plate))
@@ -88,10 +92,10 @@
 /obj/item/clothing/suit/armor/carrier/AltClick(mob/user)
 	. = ..()
 	if(plate)
-		remove_plate(user)
+		remove_plate(user)*/
 
-/obj/item/clothing/suit/armor/carrier/get_armor_component(obj/item/organ/external/def_zone)
-	return plate ? plate.GetComponent(/datum/component/armor) : ..()
+/obj/item/clothing/suit/armor/carrier/get_armor_datum()
+	return get_plate()
 
 /obj/item/clothing/suit/armor/carrier/dominia
 	name = "imperial army flak vest"
@@ -261,7 +265,7 @@
 	examine_group = ACCESSORY_EX_GROUP_ARMOR
 	name = "corporate armor plate"
 	desc = "A particularly light-weight armor plate in stylish corporate black. Unfortunately, not very good if you hold it with your hands."
-	maxhealth = 275
+	maxhealth = 150
 	icon = 'icons/obj/item/clothing/suit/armor/modular_armor/modular_armor.dmi'
 	icon_state = "plate_sec"
 	item_state = "plate_sec"
@@ -279,6 +283,9 @@
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
+
+/obj/item/clothing/accessory/armor_plate/on_death(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
+	return // The actual breaking is handled on the component; it's easier to track the user there.
 
 /obj/item/clothing/accessory/armor_plate/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -307,6 +314,7 @@
 /obj/item/clothing/accessory/armor_plate/ballistic
 	name = "ballistic armor plate"
 	desc = "A heavy alloy ballistic armor plate in gunmetal grey. Shockingly stylish, but also shockingly tiring to wear!"
+	maxhealth = 250
 	icon_state = "plate_ballistic"
 	item_state = "plate_ballistic"
 	armor = list(
@@ -321,6 +329,7 @@
 /obj/item/clothing/accessory/armor_plate/riot
 	name = "riot armor plate"
 	desc = "A heavily padded riot armor plate. Many Biesellites wish they had these for Black Friday!"
+	maxhealth = 250
 	icon_state = "plate_riot"
 	item_state = "plate_riot"
 	armor = list(
@@ -335,6 +344,7 @@
 /obj/item/clothing/accessory/armor_plate/ablative
 	name = "ablative armor plate"
 	desc = "A heavy ablative armor plate. Shine like a diamond!"
+	maxhealth = 250
 	icon_state = "plate_ablative"
 	item_state = "plate_ablative"
 	armor = list(
@@ -349,6 +359,7 @@
 /obj/item/clothing/accessory/armor_plate/military
 	name = "sol army armor plate"
 	desc = "A heavy military armor plate. Standard-issue to the oft-forgotten Solarian Army."
+	maxhealth = 300
 	icon_state = "plate_military"
 	item_state = "plate_military"
 	armor = list(
@@ -363,7 +374,7 @@
 /obj/item/clothing/accessory/armor_plate/heavy
 	name = "heavy armor plate"
 	desc = "A heavy and menacing armor plate. Tan armor plates went out of style centuries ago!"
-	maxhealth = 350
+	maxhealth = 300
 	icon_state = "plate_heavy"
 	item_state = "plate_heavy"
 	armor = list(
@@ -410,7 +421,8 @@
 	desc_extended = "The NT Tactical Segmented 'Carapace' Body Armour 3 (NT-TSBA3) is the standard, segmented, carapace-like body armour used \
 	across the Tau Ceti Armed Forces that combines effective armour with high manoeuvrability. The plate inserts are designed with \
 	a Caprician Weave kevlar-like synthetic fibre, with incredible tensile strength, overlaying a final titanium plate. Designed by \
-	NanoTrasen Corporation in 2465 alongside the Zo’ra Hive"
+	NanoTrasen Corporation in 2465 alongside the Zo’ra Hive."
+	maxhealth = 300
 	icon = 'icons/obj/item/clothing/suit/armor/modular_armor/modular_armor.dmi'
 	icon_state = "tcaf_plate"
 	item_state = "tcaf_plate"
@@ -431,6 +443,7 @@
 	used across the Tau Ceti Armed Forces that combines effective armour with high manoeuvrability. The plate inserts are designed with \
 	a Caprician Weave kevlar-like synthetic fibre, with incredible tensile strength. The usual additional titanium plate is not included. Designed by \
 	NanoTrasen Corporation in 2465 alongside the Zo’ra Hive"
+	maxhealth = 200
 	icon_state = "tcaf_plate_light"
 	item_state = "tcaf_plate_light"
 	armor = list(
@@ -448,6 +461,7 @@
 	desc = "A state-of-the-art armor plate used by Ceres Lance. It is made with an additional layer of padding and is designed to protect operatives attempting to physically restrain hostile IPCs, but has poor heat dissipation characteristics as a result."
 	icon_state = "lancer_plate"
 	item_state = "lancer_plate"
+	maxhealth = 300
 	armor = list(
 		MELEE = ARMOR_MELEE_PLASTITANIUM,
 		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
@@ -529,6 +543,7 @@
 	name = "corporate helmet"
 	desc = "A shiny helmet in corporate black! Goes well with the respective plate carrier."
 	icon = 'icons/obj/item/clothing/head/modular_armor_helmets.dmi'
+	maxhealth = 300
 	contained_sprite = TRUE
 	icon_state = "helm_sec"
 	item_state = "helm_sec"

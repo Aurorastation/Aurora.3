@@ -112,7 +112,7 @@
 	update_material()
 	hitsound = material.hitsound
 	set_maxhealth(material.integrity + (reinf_material ? (reinf_material.integrity) : 0), TRUE)
-	var/datum/component/armor/wall_armor = GetComponent(/datum/component/armor)
+	var/datum/armor/wall_armor = get_armor()
 	if(wall_armor)
 		if(reinf_material)
 			wall_armor.calculate_material_armor_values(reinf_material, 1, TRUE) //These walls are designed to be tough, give them the full armor value.

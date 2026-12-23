@@ -52,7 +52,7 @@
 	if(storage_type)
 		storage_compartment = new storage_type(src)
 	if(LAZYLEN(armor_values))
-		AddComponent(/datum/component/armor, armor_values)
+		set_armor(src, armor_values)
 
 /obj/vehicle/animal/load(var/atom/movable/C)
 	var/mob/living/M = C
@@ -92,8 +92,8 @@
 			to_chat(load, "You were unbuckled from \the [src] by [user]")
 
 /obj/vehicle/animal/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
-	var/datum/component/armor/armor_component = GetComponent(/datum/component/armor)
-	if(buckled && prob((1 - armor_component.get_blocked(hitting_projectile.damage_type, hitting_projectile.damage_flags, hitting_projectile.armor_penetration))*100))
+	var/datum/armor/armor_datum = get_armor()
+	if(buckled && prob((1 - armor_datum.get_blocked(hitting_projectile.damage_type, hitting_projectile.damage_flags, hitting_projectile.armor_penetration))*100))
 		return buckled.bullet_act(arglist(args))
 	..()
 

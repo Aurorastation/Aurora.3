@@ -50,7 +50,7 @@
 	bleed_mod = 1.1				// They pump blood very quickly
 	metabolism_mod = 1.1		// They pump blood very quickly
 
-	natural_armor = list(
+	armor = list(
 		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		MELEE = ARMOR_MELEE_STEEL,
 		LASER = ARMOR_LASER_LOW_HEAT,
@@ -148,7 +148,7 @@
 	grab_mod = 1.25				// Easier to grab than Urawani
 	flash_mod = 1.1				// Parietal eye sensitivity
 
-	natural_armor = list(
+	armor = list(
 		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		MELEE = ARMOR_MELEE_STEEL,
 		LASER = ARMOR_LASER_LOW_HEAT,

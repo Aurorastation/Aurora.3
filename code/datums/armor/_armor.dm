@@ -1,4 +1,6 @@
-/datum/component/armor
+/datum/armor
+	/// Our parent, what this armor datum is attached to.
+	var/atom/parent
 	var/list/armor_values
 	/// Actual radiation armor supplied by the quirk, accounting for the armor cap.
 	var/quirk_radiation_bonus = 0
@@ -25,20 +27,29 @@
 	/// Used with ARMOR_TYPE_RIG.
 	var/sealed = FALSE
 
-/datum/component/armor/Initialize(list/armor, armor_type, hidden)
+/datum/armor/New(atom/armor_parent, list/armor, armor_type, hidden)
 	..()
+	if(!isatom(armor_parent))
+		return FALSE
+	parent = armor_parent
 	if(armor)
 		armor_values = armor.Copy()
 	if(armor_type)
 		armor_flags = armor_type
 	if(hidden)
 		hidden = TRUE
+
+/datum/armor/Destroy(force)
+	if(istype(parent))
+		parent.armor_datum = null
+	return ..()
+
 /**
  * Takes in incoming damage value
  * Applies state changes to self, holder, and whatever else caused by damage mitigation
  * Returns modified damage, a list to allow for flag modification or damage conversion, in the same format as the arguments.
  */
-/datum/component/armor/proc/apply_damage_modifications(damage, damage_type, damage_flags, mob/living/victim, penetration_pips, silent = FALSE, check_armor)
+/datum/armor/proc/apply_damage_modifications(damage, damage_type, damage_flags, mob/living/victim, penetration_pips, silent = FALSE, check_armor)
 	if(armor_flags & ARMOR_TYPE_EXOSUIT)
 		if(prob(get_blocked(damage_type, damage_flags, penetration_pips) * 100)) //extra removal of sharp and edge on account of us being big robots
 			damage_flags &= ~(DAMAGE_FLAG_SHARP | DAMAGE_FLAG_EDGE)
@@ -67,16 +78,16 @@
 			to_chat(victim, SPAN_NOTICE(partial_block_message))
 	return args.Copy()
 
-/datum/component/armor/proc/on_blocking(damage, damage_type, damage_flags, penetration_pips, blocked, mob/living/victim)
+/datum/armor/proc/on_blocking(damage, damage_type, damage_flags, penetration_pips, blocked, mob/living/victim)
 
 /**
  * A simpler proc used as a helper for above but can also be used externally. Does not modify state.
- * Returns a value between 0 and 1, representing the percentage of damage blocked by this armor component.
+ * Returns a value between 0 and 1, representing the percentage of damage blocked by this armor datum.
  * penetration_pips determines the tier of armor penetration.
  * See comments at the top of the file for details.
  * Returns the multiplier of damage blocked.
  */
-/datum/component/armor/proc/get_blocked(damage_type, damage_flags, penetration_pips = 0, damage = 0, check_armor)
+/datum/armor/proc/get_blocked(damage_type, damage_flags, penetration_pips = 0, damage = 0, check_armor)
 	var/key = check_armor
 	if(!key)
 		key = get_armor_key(damage_type, damage_flags)
@@ -91,9 +102,9 @@
 	else if(penetration_pips == armor)
 		return max(1 - equal_pip_multiplier, 0)
 	else
-		return 0
+		return 1
 
-/datum/component/armor/proc/get_value(key)
+/datum/armor/proc/get_value(key)
 	if(isnull(armor_values[key]))
 		return 0
 	if(armor_flags & ARMOR_TYPE_RIG)
@@ -101,11 +112,11 @@
 			return 4
 	return min(armor_values[key], 4)
 
-/datum/component/armor/proc/set_value(key, newval)
+/datum/armor/proc/set_value(key, newval)
 	armor_values[key] = clamp(newval, 0, 4)
 
 /// Refresh or remove the quirk's bonus without stacking it or deleting natural armor.
-/datum/component/armor/proc/set_quirk_radiation_resistance(enabled)
+/datum/armor/proc/set_quirk_radiation_resistance(enabled)
 	set_value(RAD, get_value(RAD) - quirk_radiation_bonus)
 	quirk_radiation_bonus = 0
 	if(enabled)
@@ -141,14 +152,16 @@
 	return key
 
 ///Helper proc for calculating material armor values.
-/datum/component/armor/proc/calculate_material_armor(amount)
+/datum/armor/proc/calculate_material_armor(amount)
 	var/result = 1 - MATERIAL_ARMOR_COEFFICENT * amount / (1 + MATERIAL_ARMOR_COEFFICENT * abs(amount))
 	result = result * 100
 	result = abs(result - 100)
+	// transform into a pip
+	result = round(result / 20, 1)
 	return round(result)
 
 /// Calculates fire resistance from the material's ignition/melting point, conductivity, and opacity. These numbers need tweaks when fire damage is in, they were chosen pretty arbitarily.
-/datum/component/armor/proc/calculate_material_fire_armor(singleton/material/material, armor_modifier = 1)
+/datum/armor/proc/calculate_material_fire_armor(singleton/material/material, armor_modifier = 1)
 	var/fire_threshold = isnull(material.ignition_point) ? material.melting_point : min(material.ignition_point, material.melting_point) //Use the worse of ignition or melting point, so wood isn't magically excellent fire armor.
 	var/temperature_resistance = clamp(fire_threshold / 6000, 0, 1) //Map the melting/ignition point values from Kelvin to more or less 0-100.
 	var/conductivity = isnull(material.conductivity) ? 10 : material.conductivity //If the material is set to conductive, but has no conductivity value, default to 10.
@@ -158,7 +171,7 @@
 	return calculate_material_armor(fire_resistance * 20 * armor_modifier)
 
 ///Calculates and sets the armor values based on the material an object is made from. Parameters are a material, a multiplier and if it should overwrite existing values.
-/datum/component/armor/proc/calculate_material_armor_values(singleton/material/material, armor_modifier = 1, overwrite = FALSE)
+/datum/armor/proc/calculate_material_armor_values(singleton/material/material, armor_modifier = 1, overwrite = FALSE)
 	var/melee_armor = calculate_material_armor(material.protectiveness * armor_modifier)
 	var/bullet_armor = calculate_material_armor((material.protectiveness * (material.hardness / 100) * armor_modifier) * 0.7)
 	var/laser_armor = calculate_material_armor((material.protectiveness * (material.reflectivity + 1) * armor_modifier) * 0.7)
@@ -185,15 +198,15 @@
 			set_value(armor_type, material_armor_values[armor_type])
 
 // Used for natural armor for species.
-/datum/component/armor/natural
+/datum/armor/natural
 	full_block_message = "Your natural armor blocks the blow!"
 	partial_block_message = "Your natural armor softens the blow!"
 
-/datum/component/armor/toggle
+/datum/armor/toggle
 	var/active = TRUE
 
-/datum/component/armor/toggle/proc/toggle(new_state)
+/datum/armor/toggle/proc/toggle(new_state)
 	active = new_state
 
-/datum/component/armor/toggle/get_value(key)
+/datum/armor/toggle/get_value(key)
 	return active ? ..() : 0

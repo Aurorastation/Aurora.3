@@ -352,7 +352,7 @@
 		/singleton/maneuver/kick
 	)
 
-	natural_armor = list(
+	armor = list(
 		MELEE = ARMOR_MELEE_STEEL
 	)
 

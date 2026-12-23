@@ -226,10 +226,10 @@
 		piece.unacidable = unacidable
 		piece.species_restricted = species_restricted
 		if(islist(armor))
-			var/datum/component/armor/armor_component = piece.GetComponent(/datum/component/armor)
-			if(istype(armor_component))
-				qdel(armor_component)
-			piece.AddComponent(/datum/component/armor, armor, ARMOR_TYPE_STANDARD|ARMOR_TYPE_RIG)
+			var/datum/armor/armor_datum = piece.get_armor()
+			if(istype(armor_datum))
+				qdel(armor_datum)
+			piece.set_armor(src, armor, ARMOR_TYPE_STANDARD|ARMOR_TYPE_RIG)
 
 	if(chest.flags_inv & HIDEJUMPSUIT)
 		has_hidden_jumpsuit = TRUE
@@ -448,9 +448,9 @@
 								helmet.update_light(wearer)
 
 					//sealed pieces become airtight, protecting against diseases
-					var/datum/component/armor/armor_component = piece.GetComponent(/datum/component/armor)
-					if(istype(armor_component))
-						armor_component.sealed = !seal_target
+					var/datum/armor/armor_datum = piece.get_armor()
+					if(istype(armor_datum))
+						armor_datum.sealed = !seal_target
 					playsound(src, "[!seal_target ? 'sound/machines/rig/rig_deploy.ogg' : 'sound/machines/rig/rig_retract.ogg']", 30, FALSE)
 
 				else

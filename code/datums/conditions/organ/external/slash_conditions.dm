@@ -55,6 +55,10 @@
 /datum/condition/organ/slash/disembowelment
 	name = "Disemboweled"
 	desc = "The guts are torn open."
+	critical_message = list(
+		"The guts are torn open!",
+		"%VICTIM% is disemboweled!"
+	)
 	max_condition_amount = 1 //can't disembowel more than once
 	apply_sound = 'sound/effects/conditions/disembowelment.ogg'
 	severity = CONDITION_SEVERITY_HIGH
