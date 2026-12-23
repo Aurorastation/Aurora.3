@@ -302,9 +302,13 @@
 			to_chat(user, SPAN_WARNING("The blades aren't spinning, you can't cut anything!"))
 			return FALSE
 
-	if(affected.limb_flags & ORGAN_CAN_AMPUTATE)
-		var/confirmation = tgui_alert(usr, "You are about to amputate [target]'s [affected.name]! Are you sure you want to do that?", "Amputation confirmation", list("Yes", "No"))
-		return confirmation == "Yes"
+	return (affected.limb_flags & ORGAN_CAN_AMPUTATE) != 0
+
+/singleton/surgery_step/amputate/prepare_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	if(!..() || !can_use(user, target, target_zone, tool))
+		return FALSE
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
+	return tgui_alert(user, "You are about to amputate [target]'s [affected.name]! Are you sure you want to do that?", "Amputation confirmation", list("Yes", "No")) == "Yes"
 
 /singleton/surgery_step/amputate/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)

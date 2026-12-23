@@ -216,10 +216,14 @@
 /singleton/surgery_step/proc/can_finish(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool, standing_self_surgery_only = FALSE)
 	if(QDELETED(user) || QDELETED(target) || QDELETED(tool) || user.a_intent == I_HURT)
 		return FALSE
+	if(!can_reach_surgery_patient(user, target))
+		return FALSE
 	if((standing_self_surgery_only && !standing_self_surgery) || !tool_quality(tool) || !is_valid_target(target))
 		return FALSE
 	var/eligibility = can_use(user, target, target_zone, tool)
 	if(!eligibility || eligibility == SURGERY_FAILURE)
+		return FALSE
+	if(!can_reach_surgery_patient(user, target))
 		return FALSE
 	if(!organ_selection_prompt)
 		return TRUE
@@ -227,13 +231,17 @@
 	var/list/choices = get_organ_choices(target, target_zone)
 	return !QDELETED(selected_organ) && choices[selected_organ.organ_tag] == selected_organ
 
+/// Recheck proximity when a surgery or organ selection menu returns control.
+/singleton/surgery_step/proc/can_reach_surgery_patient(mob/living/user, mob/living/carbon/patient)
+	return !QDELETED(user) && !QDELETED(patient) && (user == patient || user.Adjacent(patient))
+
 /// Checks the original active item, including grippers, and the same incapacitation states as do_mob.
-/singleton/surgery_step/proc/can_continue_surgery(mob/living/user, obj/item/held_item)
-	return user.get_active_hand() == held_item && !user.stat && !user.weakened && !user.stunned
+/singleton/surgery_step/proc/can_continue_surgery(mob/living/user, mob/living/carbon/patient, obj/item/held_item)
+	return can_reach_surgery_patient(user, patient) && user.get_active_hand() == held_item && !user.stat && !user.weakened && !user.stunned
 
 /singleton/surgery_step/proc/wait_for_surgery(mob/living/user, mob/living/carbon/patient, duration)
 	var/obj/item/held_item = user.get_active_hand()
-	var/interruption = do_after_detailed(user, duration, patient, DO_SHOW_PROGRESS | DO_BOTH_CAN_TURN, INCAPACITATION_NONE, extra_checks = CALLBACK(src, PROC_REF(can_continue_surgery), user, held_item))
+	var/interruption = do_after_detailed(user, duration, patient, DO_SHOW_PROGRESS | DO_BOTH_CAN_TURN, INCAPACITATION_NONE, extra_checks = CALLBACK(src, PROC_REF(can_continue_surgery), user, patient, held_item))
 	if(QDELETED(user))
 		return FALSE
 
@@ -247,7 +255,9 @@
 		if(DO_TARGET_CAN_MOVE)
 			FEEDBACK_FAILURE(user, "Your patient moved and interrupted the surgery.")
 		if(DO_EXTRA_CHECKS)
-			if(user.stat || user.weakened || user.stunned)
+			if(!can_reach_surgery_patient(user, patient))
+				FEEDBACK_FAILURE(user, "You can no longer reach your patient.")
+			else if(user.stat || user.weakened || user.stunned)
 				FEEDBACK_FAILURE(user, "You became incapacitated and could not continue the surgery.")
 			else
 				FEEDBACK_FAILURE(user, "You changed your active item and interrupted the surgery.")
@@ -335,15 +345,12 @@
 
 	// Which surgery, if any, do we actually want to do?
 	var/singleton/surgery_step/S
-	if(LAZYLEN(possible_surgeries) == 1)
+	if(LAZYLEN(possible_surgeries))
 		S = possible_surgeries[1]
-	else if(LAZYLEN(possible_surgeries) >= 1)
-		if(user.client) // In case of future autodocs.
+		if(user.client && length(possible_surgeries) > 1)
 			S = show_radial_menu(user, M, possible_surgeries, radius = 42, tooltips = TRUE, require_near = TRUE, use_labels = TRUE)
 			if(!S)
 				return TRUE
-		else
-			S = possible_surgeries[1]
 
 	// We didn't find a surgery, or decided not to perform one.
 	if(!istype(S))
@@ -360,6 +367,9 @@
 			return TRUE
 		return FALSE //Just do the normal use for the tool instead
 	// Otherwise we can make a start on surgery!
+	if(!S.can_reach_surgery_patient(user, M))
+		FEEDBACK_FAILURE(user, "You must be next to your patient to conduct surgery.")
+		return TRUE
 	if(istype(M) && !QDELETED(M) && tool)
 		// Double-check this in case it changed between initial check and now.
 		if(zone in M.op_stage.in_progress)
@@ -369,6 +379,8 @@
 			var/obj/item/organ/external/operated_limb = ishuman(patient) ? patient.get_organ(zone) : null
 			M.op_stage.in_progress[zone] = user
 			if(!S.prepare_step(user, M, zone, tool) || !S.can_finish(user, M, zone, tool, standing_self_surgery_only) || (ishuman(patient) && patient.get_organ(zone) != operated_limb))
+				if(!S.can_reach_surgery_patient(user, M))
+					FEEDBACK_FAILURE(user, "You can no longer reach your patient.")
 				if(!QDELETED(M))
 					M.op_stage.selected_organs -= zone
 					M.op_stage.in_progress -= zone
