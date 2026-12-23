@@ -5,6 +5,7 @@ import type { BooleanLike } from 'tgui-core/react';
 type Address = string;
 
 export type CommunicatorData = {
+  videoMap: string | null;
   noID?: BooleanLike;
   canReset: BooleanLike;
   currentTab: CommunicatorTab;

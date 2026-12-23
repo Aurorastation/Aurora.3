@@ -31,6 +31,10 @@
 	var/criticality = 1 //multiplier for the negative effects of capacitor failures. Not just limited to critical failures.
 	///This multiplies the malus of all components, above 1 the gun degrades faster, below 1 it degrades slower.
 	var/fragility = 1
+	///Calculated unwielded fire delay from components, preserved across unwield/unscope.
+	var/base_fire_delay
+	///Calculated unwielded accuracy from components, preserved across unwield/unscope.
+	var/base_accuracy
 	///True if the gun has a custom name.
 	var/named = 0
 	///True if the gun has a custom description.
@@ -62,6 +66,14 @@
 /obj/item/gun/energy/laser/prototype/Destroy()
 	UnregisterSignal(src, COMSIG_PROJECTILE_ON_HIT)
 	return ..()
+
+/obj/item/gun/energy/laser/prototype/update_firing_delays()
+	. = ..()
+	if(!wielded)
+		if(!isnull(base_fire_delay))
+			fire_delay = base_fire_delay
+		if(!isnull(base_accuracy))
+			accuracy = base_accuracy
 
 ///This handles the improvement potential gain from firing the weapon. The actual improvement is handled in repair of the individual compoents, this just determines how much improvement potential is gained.
 /obj/item/gun/energy/laser/prototype/proc/on_projectile_hit(fired_from, atom/movable/firer, atom/target, angle, def_zone, blocked)
@@ -242,7 +254,9 @@
 	chargetime = initial(chargetime)
 	fire_delay = initial(fire_delay)
 	fire_delay_wielded = initial(fire_delay_wielded)
+	base_fire_delay = null
 	accuracy = initial(accuracy)
+	base_accuracy = null
 	criticality = initial(criticality)
 	fragility = initial(fragility)
 	fire_sound = initial(fire_sound)
@@ -323,6 +337,8 @@
 
 	power_supply.maxcharge = max_shots*charge_cost
 	charge_cost /= max(1, (burst - 1))
+	base_fire_delay = fire_delay
+	base_accuracy = accuracy
 	fire_delay_wielded = fire_delay * 0.75
 	accuracy_wielded = accuracy + abs(accuracy)/2
 	scoped_accuracy = accuracy_wielded + abs(accuracy)

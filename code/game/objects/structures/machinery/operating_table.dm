@@ -6,6 +6,7 @@
 	pass_flags_self = PASSTABLE
 	density = TRUE
 	anchored = TRUE
+	surface_height = 12
 	use_power = POWER_USE_IDLE
 	idle_power_usage = 1
 	active_power_usage = 5
@@ -112,7 +113,7 @@
 
 	//Perspective according to the eye
 	patient.client.perspective = EYE_PERSPECTIVE
-	patient.client.eye = src
+	patient.client.set_eye(src)
 
 /**
  * Releases the view of the patient back to the mob

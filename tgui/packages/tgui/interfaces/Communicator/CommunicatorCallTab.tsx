@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, Button, Flex, Icon, Stack } from 'tgui-core/components';
+import { Box, Button, ByondUi, Flex, Icon, Stack } from 'tgui-core/components';
 import { useBackend } from '../../backend';
 import { GetUserByAddress } from './helpers';
 import { CommunicatorTab } from './types';
@@ -28,7 +28,20 @@ export const CommunicatorCallTab = () => {
           .map((addr) => GetUserByAddress(data, addr)?.username)
           .join(', ')}
         subtitle={activeCall.duration}
-        centerItem={<OptionButtons />}
+        video={!!data.videoMap}
+        centerItem={
+          <>
+            {data.videoMap && (
+              <ByondUi
+                key={data.videoMap}
+                width="100%"
+                height="180px"
+                params={{ id: data.videoMap, type: 'map', 'is-disabled': true }}
+              />
+            )}
+            <OptionButtons />
+          </>
+        }
         buttons={
           <Button
             icon="phone-slash"
@@ -130,6 +143,7 @@ const CallScreen = (
   props: {
     name?: string;
     subtitle: string;
+    video?: boolean;
     centerItem?: ReactNode;
     buttons: ReactNode;
   },
@@ -138,7 +152,11 @@ const CallScreen = (
 
   return (
     <Flex
-      className="comm-call-screen"
+      className={
+        props.video
+          ? 'comm-call-screen comm-call-screen--video'
+          : 'comm-call-screen'
+      }
       direction="column"
       justify="space-between"
       height="100%"

@@ -43,8 +43,8 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	var/video_call_on = FALSE
 	var/mob/video_viewer
 	var/datum/computer_file/program/communicator/video_target
-	/// Map zoom in use before video temporarily applies the client's High zoom setting.
-	var/video_previous_zoom
+	/// Native map control embedded in the requesting viewer's communicator UI.
+	var/atom/movable/screen/map_view/communicator/video_feed
 	/// Whether this caller is currently being projected by holographic peers.
 	var/hologram_on = FALSE
 	/// Receiver approvals pending for video/hologram features, keyed by feature then address.
@@ -89,29 +89,9 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	return .
 
 /datum/computer_file/program/communicator/process_tick()
-	if(video_call_on && (!video_viewer?.client || !active_call || !(video_target in active_call.connected_comms)))
+	if(video_call_on && !update_video_view())
 		stop_video_call()
-	else if(video_call_on)
-		if(video_viewer.machine != computer)
-			video_viewer.set_machine(computer)
-		if(!update_video_view())
-			stop_video_call()
 	return TRUE
-
-/// Keeps a live communicator feed from being cancelled by the mob vision subsystem.
-/datum/computer_file/program/communicator/check_eye(mob/user)
-	if(user != video_viewer || !video_call_on || user.stat || user.blinded)
-		return -1
-	var/atom/video_eye = get_video_eye_target()
-	if(!active_call || !(video_target in active_call.connected_comms) || !video_eye)
-		return -1
-	if(user.client && user.client.eye != video_eye)
-		user.reset_view(video_eye)
-	return 0
-
-/// Remote video should retain the viewer's normal corrective and equipment vision.
-/datum/computer_file/program/communicator/grants_equipment_vision(mob/user)
-	return check_eye(user) >= 0
 
 /datum/computer_file/program/communicator/event_registered()
 	. = ..()
@@ -389,72 +369,45 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	return request_feature(target_comm, VIDEO_REQUESTS, user)
 
 /datum/computer_file/program/communicator/proc/begin_video_call(mob/user, datum/computer_file/program/communicator/target_comm)
-	if(isobserver(user) || !user?.client || !active_call || !(target_comm in active_call.connected_comms))
+	if(isobserver(user) || !user?.client || !(target_comm in get_video_targets()))
 		return FALSE
+	var/datum/tgui/ui = SStgui.get_open_ui(user, computer)
+	if(!ui || ui.status != UI_INTERACTIVE)
+		return FALSE
+	QDEL_NULL(video_feed)
 	video_call_on = TRUE
-	if(isliving(user))
-		var/mob/living/living_user = user
-		living_user.set_fullscreen(FALSE, "communicator_video_transition", /atom/movable/screen/fullscreen/blackout)
 	video_viewer = user
 	video_target = target_comm
-	video_previous_zoom = winget(user.client, "mapwindow.map", "zoom")
-	if(!length(video_previous_zoom))
-		video_previous_zoom = "0"
-	winset(user.client, "mapwindow.map", "zoom=[COMMUNICATOR_VIDEO_ZOOM]")
-	if(user.machine != computer)
-		user.set_machine(computer)
+	video_feed = new
 	if(!update_video_view())
 		stop_video_call()
 		return FALSE
+	current_tab = COMM_CALL_TAB
 	refresh_icon_state()
 	return TRUE
 
 /datum/computer_file/program/communicator/proc/stop_video_call()
-	var/mob/old_viewer = video_viewer
-	if(old_viewer?.client)
-		if(isliving(old_viewer))
-			var/mob/living/living_viewer = old_viewer
-			living_viewer.set_fullscreen(TRUE, "communicator_video_transition", /atom/movable/screen/fullscreen/blackout)
-		if(is_video_camera_eye(old_viewer))
-			old_viewer.reset_view(null)
-		if(!isnull(video_previous_zoom))
-			addtimer(CALLBACK(src, PROC_REF(restore_video_zoom), old_viewer, old_viewer.client, video_previous_zoom), 1 SECOND)
+	QDEL_NULL(video_feed)
 	video_call_on = FALSE
 	video_viewer = null
 	video_target = null
-	video_previous_zoom = null
 	refresh_icon_state()
 
-/// Client camera updates have no acknowledgement; keep the transition black until the remote view is certainly gone.
-/datum/computer_file/program/communicator/proc/restore_video_zoom(mob/viewer, client/viewer_client, previous_zoom)
-	if(video_call_on || !viewer_client)
-		return
-	winset(viewer_client, "mapwindow.map", "zoom=[previous_zoom]")
-	if(isliving(viewer))
-		var/mob/living/living_viewer = viewer
-		living_viewer.set_fullscreen(FALSE, "communicator_video_transition", /atom/movable/screen/fullscreen/blackout)
 /// Resolves the selected device's physical carrier, regardless of inventory nesting.
 /datum/computer_file/program/communicator/proc/get_video_camera_target()
 	RETURN_TYPE(/atom/movable)
 	var/atom/movable/subject = get_atom_on_turf(video_target?.computer)
 	return subject && isturf(subject.loc) ? subject : null
 
-/// Returns the top-level atom containing the selected communicator.
-/datum/computer_file/program/communicator/proc/get_video_eye_target()
-	RETURN_TYPE(/atom)
-	return get_video_camera_target()
-
-/// Whether this program currently owns the user's eye through its resolved camera target.
-/datum/computer_file/program/communicator/proc/is_video_camera_eye(mob/user)
-	return video_call_on && video_viewer == user && user?.client?.eye == get_video_eye_target()
-
 /datum/computer_file/program/communicator/proc/update_video_view()
-	var/atom/video_eye = get_video_eye_target()
-	if(!video_viewer?.client || video_viewer.stat || video_viewer.blinded || !video_eye)
+	if(!video_feed || !video_viewer?.client || video_viewer.stat || video_viewer.blinded || !active_call || !(video_target in active_call.connected_comms))
 		return FALSE
-	if(video_viewer.client.eye != video_eye)
-		video_viewer.reset_view(video_eye)
-	return video_viewer.client.eye == video_eye
+	var/datum/tgui/ui = SStgui.get_open_ui(video_viewer, computer)
+	var/turf/origin = get_turf(get_video_camera_target())
+	if(!ui || ui.closing || ui.status != UI_INTERACTIVE || !origin)
+		return FALSE
+	video_feed.refresh(ui, origin)
+	return TRUE
 
 /datum/computer_file/program/communicator/proc/toggle_hologram(mob/user)
 	if(!active_call || get_device_tier() < COMMUNICATOR_TIER_HOLOGRAPHIC)

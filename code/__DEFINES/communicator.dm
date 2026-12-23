@@ -1,9 +1,6 @@
 #define MAX_NTNET_ADDRESS_LEN 19
 #define COMMUNICATOR_MAX_TEXT_LENGTH 512
 
-/// Matches the "High" option in the client's Set View Zoom verb.
-#define COMMUNICATOR_VIDEO_ZOOM 10
-
 /// Voice calls and text messages only.
 #define COMMUNICATOR_TIER_BASIC 1
 /// Adds a short-range camera feed of the other end of a call.

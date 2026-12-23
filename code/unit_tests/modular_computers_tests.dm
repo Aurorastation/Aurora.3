@@ -245,18 +245,16 @@ ABSTRACT_TYPE(/datum/unit_test/modular_computers)
 	TEST_ASSERT(video_app.active_call.remove_device(holographic_app), "The additional camera picker test participant could not leave the call.")
 	video_app.video_target = landline_app
 	TEST_ASSERT_EQUAL(video_app.get_video_camera_target(), landline, "The video view did not resolve a distant communicator resting directly on the ground.")
-	TEST_ASSERT_EQUAL(COMMUNICATOR_VIDEO_ZOOM, 10, "Communicator video did not use the client's High view zoom setting.")
 	video_app.video_call_on = TRUE
 	video_app.video_viewer = video_camera_carrier
-	video_app.video_previous_zoom = "3"
+	video_app.video_feed = new
 	var/atom/movable/video_subject = video_app.get_video_camera_target()
 	TEST_ASSERT_EQUAL(video_subject, landline, "The remote video feed did not resolve the topmost atom containing the target communicator.")
-	TEST_ASSERT_EQUAL(video_app.get_video_eye_target(), landline, "A bare communicator on the ground did not remain the camera eye target.")
-	TEST_ASSERT_EQUAL(video_app.check_eye(video_camera_carrier), 0, "The communicator program did not preserve its active remote camera during mob vision processing.")
-	TEST_ASSERT(video_app.grants_equipment_vision(video_camera_carrier), "The active communicator camera did not grant normal equipment vision.")
+	TEST_ASSERT_NOTNULL(video_app.video_feed.assigned_map, "The video feed did not allocate a native map control.")
+	TEST_ASSERT_EQUAL(video_app.check_eye(video_camera_carrier), -1, "The communicator should not take control of the viewer's eye.")
 	video_device.ui_close(video_camera_carrier)
-	TEST_ASSERT(!video_app.video_call_on && !video_app.video_target, "Closing the communicator UI did not clear the remote-eye state.")
-	TEST_ASSERT_NULL(video_app.video_previous_zoom, "Closing the communicator UI did not clear the saved client zoom.")
+	TEST_ASSERT(!video_app.video_call_on && !video_app.video_target, "Closing the communicator UI did not clear video state.")
+	TEST_ASSERT_NULL(video_app.video_feed, "Closing the communicator UI did not release the map feed.")
 	video_app.end_call("Unit test ended the video call.")
 
 	TEST_ASSERT(holographic_app.request_voice_call(holographic_peer_app, holographic_peer_app.get_computer_address()), "A holographic communicator could not call its peer.")

@@ -691,8 +691,29 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		character.update_underwear(0)
 		character.update_icon()
 
+/// Combines player selections with mandatory quirks from the current background.
+/// Keep origin grants out of the saved selections so changing origins removes them automatically.
+/datum/preferences/proc/get_effective_quirks()
+	var/list/effective_quirks = quirks.Copy()
+	for(var/singleton/quirk/quirk as anything in SSquirks.all_quirks)
+		if(quirk.is_required_for_background(src) && !(quirk.type in effective_quirks))
+			effective_quirks[quirk.type] = length(quirk.selections) ? quirk.selections[1] : TRUE
+	return effective_quirks
+
 /// Applies early-stage quirk hooks (elements, components, traits) during character creation.
 /datum/preferences/proc/apply_spawn_quirks(mob/character)
+	if(!ishuman(character))
+		return
+	// Preview mobs are reused across origin and quirk changes. Clear the old
+	// background quirk effects before applying the current selections and grants.
+	character.RemoveElement(/datum/element/light_sensitivity)
+	character.RemoveElement(/datum/element/dark_afraid)
+	for(var/singleton/quirk/quirk as anything in SSquirks.all_quirks)
+		if(quirk.background_trait)
+			REMOVE_TRAIT(character, quirk.background_trait, TRAIT_SOURCE_QUIRK)
+	var/mob/living/carbon/human/human = character
+	var/datum/component/armor/armor_component = human.GetComponent(human.species.natural_armor_type)
+	armor_component?.set_quirk_radiation_resistance(FALSE)
 	apply_quirk_stage(character, post_spawn = FALSE)
 
 /**
@@ -705,14 +726,15 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 /datum/preferences/proc/apply_quirk_stage(mob/character, post_spawn = FALSE)
 	if(!ishuman(character))
 		return
-	for(var/quirk_type in quirks)
+	var/list/effective_quirks = get_effective_quirks()
+	for(var/quirk_type in effective_quirks)
 		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
 		if(!istype(quirk) || !quirk.can_select(src))
 			continue
 		if(post_spawn)
-			quirk.on_post_spawn(character, quirks[quirk_type])
+			quirk.on_post_spawn(character, effective_quirks[quirk_type])
 		else
-			quirk.on_spawn(character, quirks[quirk_type])
+			quirk.on_spawn(character, effective_quirks[quirk_type])
 
 /datum/preferences/proc/get_character_slot_data(mob/user)
 	var/list/slots = list()

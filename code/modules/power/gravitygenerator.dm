@@ -487,6 +487,9 @@
 		if(M.z in connected_z_levels)
 			if(ishuman(M))
 				var/mob/living/carbon/human/H = M
+				if(isoffworlder(H))
+					H.apply_gravity_crush()
+					continue
 				var/obj/item/clothing/shoes/magboots/boots = H.get_equipped_item(slot_shoes_str)
 				if(istype(boots) || H.buckled_to)
 					to_chat(M, SPAN_WARNING("You feel a surge of nausea and g-force, but you avoid being thrown around!"))

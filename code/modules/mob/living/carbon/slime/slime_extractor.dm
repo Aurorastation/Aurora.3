@@ -39,9 +39,9 @@
 		var/mutable_appearance/panel_overlay = mutable_appearance(icon, "[icon_state]-panel")
 		AddOverlays(panel_overlay)
 	if(length(extract_slimes))
-		var/mutable_appearance/interior_overlay = mutable_appearance(icon, "[icon_state]-interior", plane = ABOVE_LIGHTING_PLANE)
+		var/mutable_appearance/interior_overlay = mutable_appearance(icon, "[icon_state]-interior", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
 		AddOverlays(interior_overlay)
-		var/mutable_appearance/spinning_overlay = mutable_appearance(icon, "[icon_state]-running", plane = ABOVE_LIGHTING_PLANE)
+		var/mutable_appearance/spinning_overlay = mutable_appearance(icon, "[icon_state]-running", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
 		AddOverlays(spinning_overlay)
 		set_light(2.5, 1, COLOR_VIOLET)
 	else
@@ -80,20 +80,25 @@
 			to_chat(user, SPAN_WARNING("\The [src] is fully loaded!"))
 			return
 		user.visible_message(SPAN_NOTICE("\The [user] starts loading \the [slimey] into \the [src]..."), SPAN_NOTICE("You start loading \the [slimey] into \the [src]..."))
-		if(do_after(user, 20))
-			user.visible_message(SPAN_NOTICE("\The user loads \the [slimey] into \the [src]."), SPAN_NOTICE("You load \the [slimey] into \the [src]."))
+		var/speed_mult = 1
+		var/bonus_core_chance = 0
+		SEND_SIGNAL(user, COMSIG_XENOBIO_SLIME_EXTRACT, src, &speed_mult, &bonus_core_chance, null)
+		if(do_after(user, max(5, round(20 * speed_mult))))
+			user.visible_message(SPAN_NOTICE("\The [user] loads \the [slimey] into \the [src]."), SPAN_NOTICE("You load \the [slimey] into \the [src]."))
 			slimey.forceMove(src)
 			extract_slimes[slimey] = slimey
-			addtimer(CALLBACK(src, PROC_REF(extraction_process), slimey), extraction_speed)
+			var/bonus_core = bonus_core_chance && prob(bonus_core_chance)
+			addtimer(CALLBACK(src, PROC_REF(extraction_process), slimey, bonus_core), max(20, round(extraction_speed * speed_mult)))
 			update_icon()
 
-/obj/structure/machinery/slime_extractor/proc/extraction_process(var/slime)
+/obj/structure/machinery/slime_extractor/proc/extraction_process(var/slime, var/bonus_core = FALSE)
 	var/mob/living/carbon/slime/extracted_slime = extract_slimes[slime]
 	if(!extracted_slime)
 		extract_slimes -= slime
 		update_icon()
 		return
-	for(var/i = 1 to extracted_slime.cores + 1)
+	var/total_cores = extracted_slime.cores + 1 + (bonus_core ? 1 : 0)
+	for(var/i = 1 to total_cores)
 		var/obj/extract = new extracted_slime.coretype(get_turf(src))
 		var/obj/item/storage/slimes/slime_bag = locate() in range(1, get_turf(src))
 		if(slime_bag && Adjacent(slime_bag))

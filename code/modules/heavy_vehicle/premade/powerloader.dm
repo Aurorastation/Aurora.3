@@ -25,6 +25,10 @@
 	name = "damaged solarian powerloader"
 	h_l_hand = null
 
+/mob/living/heavy_vehicle/premade/ripley/loader/ecclesiastical
+	name = "ecclesiastical powerloader"
+	e_color = COLOR_BLUE_LIGHT
+
 /mob/living/heavy_vehicle/premade/ripley/loader/tcaf
 	name = "TCAF powerloader"
 	e_color = COLOR_TCAF
@@ -164,7 +168,7 @@
 	gender = PLURAL
 	power_use = 50000
 	vision_flags = SEE_MOBS
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 
 /obj/item/mech_component/sensors/combatripley/prebuild()
 	..()

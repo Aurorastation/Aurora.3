@@ -62,6 +62,21 @@ $phone-button-spacing: 0.5rem;
   }
 }
 
+.comm-call-screen--video {
+  padding: 0.5em 1em;
+
+  .option-buttons .Button {
+    width: 4rem;
+    height: 4rem;
+    line-height: 4rem;
+    margin: 0.4rem 1.5rem;
+
+    .Icon {
+      font-size: 2rem;
+    }
+  }
+}
+
 .comm-address-input {
   padding: 0 0.6rem;
   text-align: center;

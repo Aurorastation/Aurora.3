@@ -102,6 +102,7 @@
  * * border_lean - use a small shift towards the edge without wall occlusion
  */
 /mob/living/proc/start_leaning(atom/lean_target, leaning_offset, lean_direction = null, border_lean = FALSE)
+	reset_pixel_shift()
 	var/direction = isnull(lean_direction) ? get_dir(lean_target, src) : lean_direction
 	var/shift_pixel_x = 0
 	var/shift_pixel_y = 0

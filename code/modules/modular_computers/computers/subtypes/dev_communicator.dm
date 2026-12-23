@@ -97,16 +97,7 @@
 	unread_notification = FALSE
 	update_icon()
 
-/// Preserve the controlling machine while video is active. A remote eye can make
-/// normal visibility/distance status non-interactive without actually closing TGUI,
-/// and the modular-computer parent would otherwise unset the user's machine.
-/obj/item/modular_computer/handheld/communicator/ui_status(mob/user, datum/ui_state/state)
-	var/datum/computer_file/program/communicator/communicator_app = get_communicator_program()
-	if(communicator_app?.video_call_on && communicator_app.video_viewer == user)
-		return user.shared_ui_interaction(src)
-	return ..()
-
-/// Closing the communicator also exits any remote camera view owned by that user.
+/// Closing the communicator also releases its embedded video feed.
 /obj/item/modular_computer/handheld/communicator/ui_close(mob/user)
 	. = ..()
 	var/datum/computer_file/program/communicator/communicator_app = get_communicator_program()

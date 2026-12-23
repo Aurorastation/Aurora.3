@@ -267,7 +267,7 @@
 	var/obj/item/organ/internal/machine/internal_diagnostics/diagnostics = internal_organs_by_name[BP_DIAGNOSTICS_SUITE]
 	if(diagnostics)
 		if((diagnostics.get_integrity() < IPC_INTEGRITY_THRESHOLD_HIGH) || !diagnostics.is_broken())
-			. += "Temperature: [round(bodytemperature - T0C, 1)]°C"
+			. += "Temperature: [round(bodytemperature - T0C, 1)]Â°C"
 		else
 			. += "Temperature: E#RR"
 
@@ -525,7 +525,7 @@
 		shock_damage *= 0.4
 		playsound(loc, SFX_SPARKS, 50, 1, -1)
 
-	if (effective_shock_damage > 15)
+	if (effective_shock_damage > 18)
 		visible_message(
 		SPAN_WARNING("[src] was shocked by the [source]!"),
 		SPAN_DANGER("You feel a powerful shock course through your body!"),
@@ -534,11 +534,18 @@
 		Stun(10)//This should work for now, more is really silly and makes you lay there forever
 		Weaken(10)
 
-	else
+	else if (effective_shock_damage > 1)
 		visible_message(
 		SPAN_WARNING("[src] was mildly shocked by the [source]."),
 		SPAN_WARNING("You feel a mild shock course through your body."),
 		SPAN_WARNING("You hear a light zapping.")
+		)
+
+	else
+		visible_message(
+		SPAN_WARNING("[src] resisted the shock from the [source]."),
+		SPAN_WARNING("You feel a tingle where the [source] touched your body."),
+		SPAN_WARNING("You hear a tiny spark.")
 		)
 
 	spark(loc, 5, GLOB.alldirs)
@@ -1490,6 +1497,8 @@
 			remove_language(species.default_language)
 		// Clear out their species abilities.
 		species.remove_inherent_verbs(src)
+		if(species.name == SPECIES_REVENANT)
+			REMOVE_TRAIT(src, TRAIT_IGNORE_ELEVATION, SPECIES_REVENANT)
 		holder_type = null
 
 	species = GLOB.all_species[new_species]
@@ -1556,7 +1565,7 @@
 	nutrition_loss = HUNGER_FACTOR * species.nutrition_loss_factor
 	hydration_loss = THIRST_FACTOR * species.hydration_loss_factor
 
-	default_lighting_alpha = species.default_lighting_alpha
+	default_lighting_cutoff = species.default_lighting_cutoff
 
 	speech_bubble_type = species.possible_speech_bubble_types[1]
 	if(typing_indicator)
@@ -2275,7 +2284,7 @@
 		if(was_looking_up)
 			return
 		var/turf/above = GET_TURF_ABOVE(T)
-		if(TURF_IS_MIMICING(above))
+		if(above?.can_look_through())
 			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_up(T, src, T)
 			if(QDELETED(observer))
 				return
@@ -2301,7 +2310,7 @@
 		clear_z_eye()
 		if(was_looking_down)
 			return
-		if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
+		if(T?.can_look_through() && GET_TURF_BELOW(T))
 			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
 			if(QDELETED(observer))
 				return
@@ -2312,7 +2321,7 @@
 			return
 		else
 			T = get_step(T, dir)
-			if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
+			if(T?.can_look_through() && GET_TURF_BELOW(T))
 				var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
 				if(QDELETED(observer))
 					return

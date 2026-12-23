@@ -36,16 +36,19 @@
 	if(SSlighting.initialized)
 		if (new_area.static_lighting != old_area.static_lighting)
 			if (new_area.static_lighting)
-				static_lighting_build_overlay(new_area)
+				static_lighting_build_overlay()
 			else
 				static_lighting_clear_overlay()
-	//Inherit overlay of new area
-	if(old_area.lighting_effect)
-		overlays -= old_area.lighting_effect
-		CutOverlays(old_area.lighting_effect)
-	if(new_area.lighting_effect)
-		AddOverlays(new_area.lighting_effect)
 
+	// We will only run this logic on turfs off the prime z layer
+	// Since on the prime z layer, we use an overlay on the area instead, to save time
+	if(SSmapping.z_level_to_plane_offset[z])
+		var/index = SSmapping.z_level_to_plane_offset[z] + 1
+		//Inherit overlay of new area
+		if(old_area.lighting_effects)
+			CutOverlays(old_area.lighting_effects[index])
+		if(new_area.lighting_effects)
+			AddOverlays(new_area.lighting_effects[index])
 
 
 /turf/proc/static_generate_missing_corners()

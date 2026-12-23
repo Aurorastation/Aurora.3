@@ -74,6 +74,7 @@
 	data["silent"] = computer.silent
 	data["observer"] = isobserver(user)
 	data["activeCall"] = active_call_data
+	data["videoMap"] = video_viewer == user ? video_feed?.assigned_map : null
 	data["activeChats"] = active_chats_data
 	data["callSettings"] = alist(
 		"speakerphoneOn" = speakerphone_on,

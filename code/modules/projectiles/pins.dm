@@ -132,7 +132,7 @@ Pins Below.
 	fail_message = SPAN_WARNING("PSIONICS CHECK FAILED.")
 
 /obj/item/firing_pin/psionic/pin_auth(mob/living/user)
-	if(user.has_psionics())
+	if(user?.has_psionics())
 		return 1
 	else
 		return 0
@@ -145,7 +145,7 @@ Pins Below.
 	var/req_implant
 
 /obj/item/firing_pin/implant/pin_auth(mob/living/user)
-	if (locate(req_implant) in user)
+	if (user && (locate(req_implant) in user))
 		return 1
 	else
 		return 0
@@ -246,7 +246,7 @@ Pins Below.
 	req_access = list(/datum/access/horizon/weapons::id)
 
 /obj/item/firing_pin/access/pin_auth(mob/living/user)
-	return allowed(user)
+	return user && allowed(user)
 
 /obj/item/firing_pin/away_site
 	name = "away site firing pin"
@@ -255,7 +255,7 @@ Pins Below.
 
 /obj/item/firing_pin/away_site/pin_auth(mob/living/user)
 	var/turf/T = get_turf(src)
-	return !is_station_level(T.z)
+	return T && !is_station_level(T.z)
 
 ///A list of all initialized wireless firing pins. Used in the firearm tracking program in guntracker.dm
 GLOBAL_LIST_EMPTY_TYPED(wireless_firing_pins, /obj/item/firing_pin/wireless)

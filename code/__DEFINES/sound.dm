@@ -200,3 +200,4 @@
 #define SFX_HEAVY_ARMOUR_FOOTSTEPS "heavy_armour_footsteps"
 #define SFX_VOIDSUIT_FOOTSTEPS "voidsuit_footsteps"
 #define SFX_ARMOURED_VOIDSUIT_FOOTSTEPS "armoured_voidsuit_footsteps"
+#define SFX_PAPER_WRAPPER "paper_wrapper"

@@ -96,10 +96,6 @@
 	origin_traits = list(TRAIT_ORIGIN_COLD_RESISTANCE)
 	origin_traits_descriptions = list("are more acclimatised to the cold.", "are more sensitive to bright lights")
 
-/singleton/origin_item/origin/jupiter_eur/on_apply(mob/living/carbon/human/H)
-	. = ..()
-	H.AddElement(/datum/element/light_sensitivity)
-
 /singleton/origin_item/origin/saturn
 	name = "Saturn"
 	desc = "The moons of Saturn, while not as populated as the Jovian moons of Jupiter, are an important part of the Alliance and major population centers in the Sol System. Many tourists visit Saturn to see its massive rings, the largest and most complex in the Solar System."

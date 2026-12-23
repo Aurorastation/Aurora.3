@@ -15,6 +15,7 @@
 	melee_damage_upper = 40
 	melee_reach = 2
 	armor_penetration = 30
+	tameable = FALSE
 	meat_amount = 5
 	meat_type = /obj/item/reagent_containers/food/snacks/psiren_tentacle_meat
 	butchering_products = list(/obj/item/reagent_containers/food/snacks/psiren_body_meat = 5)

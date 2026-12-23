@@ -42,6 +42,9 @@
 	if(!(communicator in connected_comms))
 		return FALSE
 	connected_comms -= communicator
+	for(var/datum/computer_file/program/communicator/viewing_comm as anything in connected_comms)
+		if(viewing_comm.video_target == communicator)
+			viewing_comm.stop_video_call()
 	communicator.stop_video_call()
 	communicator.hologram_on = FALSE
 	communicator.computer?.lose_hearing_sensitivity()
