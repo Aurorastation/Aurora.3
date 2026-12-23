@@ -112,25 +112,30 @@
 		return
 	sampled_temperature = temperature
 	sampled_contrast = contrast
+	update_thermal_color()
 
-	var/list/rgb_channels = rgb2num(rgb_gradient(temperature, \
+/atom/movable/render_step/thermal/proc/update_thermal_color()
+	var/list/rgb_channels = rgb2num(rgb_gradient(sampled_temperature, \
 		0, "#72FFFF", \
 		T0C, "#209BFF", \
 		T20C, "#65336F", \
 		T0C + 30, "#BD2046", \
 		T0C + 37, "#FF4810", \
 		T0C + 42, "#FF8812", \
-		T0C + 80, "#FFBD31", \
+		THERMAL_BLOOM_TEMPERATURE, "#FFBD31", \
 		T0C + 300, "#FFEEA3", \
 		1500, "#FFFFFF" \
 	))
-	// Hue represents absolute temperature. Contrast measures the difference from local air.
+	// Reserve full red for the wide bloom on the thermal plane. Even white clothing
+	// must stay below the cutoff at body temperature, including its texture shading.
+	var/red = sampled_temperature >= THERMAL_BLOOM_TEMPERATURE ? 1 : rgb_channels[1] / 300
+	var/red_detail = clamp((0.96 - red) / 0.30, 0, 1)
 	color = list(
-		0.09, 0.09, 0.09, 0,
-		0.18, 0.18, 0.18, 0,
-		0.03, 0.03, 0.03, 0,
-		0, 0, 0, contrast,
-		rgb_channels[1] / 300, rgb_channels[2] / 300, rgb_channels[3] / 300, 0,
+		0.09 * red_detail, 0.09, 0.09, 0,
+		0.18 * red_detail, 0.18, 0.18, 0,
+		0.03 * red_detail, 0.03, 0.03, 0,
+		0, 0, 0, sampled_contrast,
+		red, rgb_channels[2] / 300, rgb_channels[3] / 300, 0,
 	)
 
 /atom/movable/render_step/thermal/proc/on_deck_changed(atom/movable/source, turf/old_turf, turf/new_turf, same_z_layer)

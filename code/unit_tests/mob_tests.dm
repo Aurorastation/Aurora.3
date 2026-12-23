@@ -261,8 +261,11 @@
 	TEST_ASSERT(plate.get_filter("thermal_scene") && plate.get_filter("thermal_overlay"), "The wearer's game plate did not activate.")
 	TEST_ASSERT(heat.get_filter("thermal_visibility") && heat.get_filter("thermal_foreground"), "Missing thermal visibility masks.")
 	TEST_ASSERT(heat.get_filter("thermal_glass") && heat.get_filter("thermal_glass_clip") && heat.get_filter("thermal_saturation"), "Missing glass or saturation filters.")
+	var/list/glow = heat.filter_data["thermal_glow"]
+	TEST_ASSERT(glow && glow["offset"] == 0 && glow["size"] <= 1 && glow["alpha"] <= 24, "Ordinary thermal signatures should only have a faint edge.")
+	TEST_ASSERT_EQUAL(heat.filter_data["thermal_saturation"]["threshold"], THERMAL_BLOOM_THRESHOLD, "Wide bloom used the wrong threshold.")
 	glasses.attack_self(user)
-	TEST_ASSERT(!heat.get_filter("thermal_glass") && !heat.get_filter("thermal_saturation"), "Glass or saturation filters survived deactivation.")
+	TEST_ASSERT(!heat.get_filter("thermal_glass") && !heat.get_filter("thermal_saturation") && !heat.get_filter("thermal_glow"), "Glass or bloom filters survived deactivation.")
 	TEST_ASSERT(!user.thermal_vision, "Disabled glasses still show heat.")
 	TEST_ASSERT(!plate.get_filter("thermal_overlay") && !plate.get_filter("thermal_scene") && !heat.get_filter("thermal_visibility"), "Thermal filters survived deactivation.")
 	TEST_ASSERT_EQUAL(user.lighting_cutoff, original_cutoff, "Thermal lighting persisted after deactivation.")
@@ -297,8 +300,16 @@
 	var/list/fever = body.color
 	TEST_ASSERT(body in user.vis_contents, "Temperature changes replaced the live signature.")
 	TEST_ASSERT(cold_body[18] < normal_body[18] && normal_body[18] < fever[18], "Body heat did not progress from red to amber with temperature.")
+	var/list/threshold = rgb2num(THERMAL_BLOOM_THRESHOLD)
+	TEST_ASSERT(threshold[2] == 255 && threshold[3] == 255, "Cold sources can trigger wide bloom through green or blue.")
+	// White pixels contribute all three texture coefficients to the red channel.
+	for(var/list/reading in list(cold_body, normal_body, fever))
+		var/peak_red = reading[1] + reading[5] + reading[9] + reading[17]
+		TEST_ASSERT(peak_red * 255 < threshold[1], "Bright clothing triggered wide bloom at body temperature.")
 	user.IgniteMob(2)
 	TEST_ASSERT(body.sampled_temperature >= THERMAL_FLAME_TEMPERATURE, "Flames did not override body heat.")
+	var/list/flames = body.color
+	TEST_ASSERT(flames[17] * 255 > threshold[1], "Fire on a dark surface lost its wide bloom.")
 	user.ExtinguishMobCompletely()
 	TEST_ASSERT_EQUAL(body.sampled_temperature, round(user.bodytemperature, 0.25), "Extinguishing flames did not restore body heat.")
 
@@ -350,6 +361,8 @@
 	generator.process()
 	var/list/warm_engine = engine.color
 	TEST_ASSERT(hot_engine[19] > warm_engine[19], "Hot and warm generators were the same color.")
+	TEST_ASSERT(hot_engine[17] * 255 > threshold[1], "A hot generator did not bloom.")
+	TEST_ASSERT((warm_engine[1] + warm_engine[5] + warm_engine[9] + warm_engine[17]) * 255 < threshold[1], "A cooling generator retained wide bloom.")
 	TEST_ASSERT(abs(engine.sampled_temperature - (T0C + generator.temperature)) <= 1, "Generator reading did not convert Celsius to kelvin.")
 	generator.temperature = 20
 	generator.process()

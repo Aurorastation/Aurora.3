@@ -458,9 +458,10 @@
 	// Suppress hidden sources before blooming. Clip again so glow cannot spill across glass.
 	var/glass_mask = OFFSET_RENDER_TARGET(THERMAL_GLASS_RENDER_TARGET, offset)
 	signatures.add_filter("thermal_glass", -1, alpha_mask_filter(render_source = glass_mask, flags = MASK_INVERSE))
-	signatures.add_filter("thermal_saturation", 0, bloom_filter(threshold = "#DBC47A", size = 9, offset = 3, alpha = 170))
+	// BYOND blooms if any channel exceeds its threshold. Only hot sources reach full red.
+	signatures.add_filter("thermal_saturation", 0, bloom_filter(threshold = THERMAL_BLOOM_THRESHOLD, size = 9, offset = 3, alpha = 170))
+	signatures.add_filter("thermal_glow", 1, bloom_filter(threshold = COLOR_BLACK, size = 1, offset = 0, alpha = 16))
 	signatures.add_filter("thermal_glass_clip", 2, alpha_mask_filter(render_source = glass_mask, flags = MASK_INVERSE))
-	signatures.add_filter("thermal_glow", 1, bloom_filter(threshold = COLOR_BLACK, size = 3, offset = 1, alpha = 110))
 	signatures.add_filter("thermal_visibility", 2, alpha_mask_filter(render_source = OFFSET_RENDER_TARGET(LIGHT_MASK_RENDER_TARGET, offset)))
 	var/static/list/cover_planes = list("thermal_foreground" = ABOVE_GAME_PLANE, "thermal_roof" = ROOF_PLANE, "thermal_canopy" = TREE_CANOPY_PLANE)
 	for(var/filter_name in cover_planes)
