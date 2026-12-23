@@ -2,6 +2,36 @@
 	name = "ICON STATE template"
 	groups = list("graphic")
 
+/datum/unit_test/icon_test/deck_transition
+	name = "Rendering: Depth blur stays on the lower-deck preview across repeated crossings"
+
+/datum/unit_test/icon_test/deck_transition/start_test()
+	var/datum/plane_master_group/hudless/group = new("deck_transition")
+	// Exercise two depths even on the two-deck Runtime map.
+	var/atom/movable/screen/plane_master/rendering_plate/master/plate = group.get_plane(GET_NEW_PLANE(RENDER_PLANE_MASTER, 2))
+	if(!plate)
+		plate = new(null, null, group, 2)
+	var/preview_plane = GET_NEW_PLANE(RENDER_PLANE_TRANSPARENT, 1)
+	var/atom/movable/render_plane_relay/preview = plate.get_relay_to(preview_plane)
+	TEST_ASSERT_NOTNULL(preview, "The lower deck needs a relay to the floor above.")
+
+	for(var/eye_offset in list(0, 1, 2, 1, 2, 0))
+		plate.offset_change(eye_offset)
+		TEST_ASSERT(!plate.get_filter("multizblur"), "Depth blur reached the main view.")
+		TEST_ASSERT(plate.get_relay_to(preview_plane) == preview && length(plate.relays) == 1, "Crossing decks replaced or duplicated the preview.")
+		if(eye_offset == plate.offset)
+			TEST_ASSERT(!plate.render_target && !preview.alpha, "The current deck must draw directly with its preview hidden.")
+			continue
+		TEST_ASSERT(preview.alpha == 255 && plate.render_target && preview.render_source == plate.render_target, "The lower deck did not resume rendering through the floor.")
+		TEST_ASSERT(preview.get_filter("multizblur"), "The lower deck lost its depth blur.")
+		var/expected_size = eye_offset == 0 ? 0.375 : 0.5
+		TEST_ASSERT_EQUAL(preview.filter_data["multizblur"]["size"], expected_size, "The blur contribution changed.")
+
+	qdel(plate)
+	qdel(group)
+	TEST_PASS("Crossing decks preserves the preview and keeps the active view sharp.")
+	return TRUE
+
 /datum/unit_test/icon_test/skybox
 	name = "Skybox: Oversized imagery stays out of map overlays"
 

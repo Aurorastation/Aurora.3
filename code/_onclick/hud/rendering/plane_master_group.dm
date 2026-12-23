@@ -151,15 +151,14 @@
 	if(isnull(multiz_boundary))
 		multiz_boundary = MULTIZ_PERFORMANCE_DISABLE
 
-	// We accept negatives so going down "zooms" away the drop above as it goes
+	// Offsets above the eye are hidden. Keep them at native size ready for an ascent.
 	for(var/offset in -SSmapping.max_plane_offset to SSmapping.max_plane_offset)
 		// Multiz boundaries disable transforms
 		if(multiz_boundary != MULTIZ_PERFORMANCE_DISABLE && (multiz_boundary < abs(offset)))
 			offsets += null
 			continue
 
-		// No transformations if we're landing ON you or if flat multiz debugging is active.
-		if(offset == 0 || neutralize_transforms)
+		if(offset <= 0 || neutralize_transforms)
 			offsets += null
 			continue
 
