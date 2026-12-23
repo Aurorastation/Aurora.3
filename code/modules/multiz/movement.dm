@@ -435,9 +435,6 @@
 	if(!istype(dest) || !dest.is_hole)
 		return FALSE
 
-	if(LAZYLEN(dest.climbers) && (src in dest.climbers))
-		return FALSE
-
 	// See if something prevents us from falling.
 	for(var/atom/A in below)
 		if(!A.CanPass(src, dest))
