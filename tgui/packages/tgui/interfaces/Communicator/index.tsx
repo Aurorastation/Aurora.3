@@ -37,7 +37,12 @@ const NormalScreen = () => {
   };
 
   return (
-    <Flex height="100%" mt={2} direction="column" justify="space-between">
+    <Flex
+      height="100%"
+      mt={data.videoMap && data.currentTab === CommunicatorTab.ActiveCall ? 0 : 2}
+      direction="column"
+      justify="space-between"
+    >
       {!!data.featureRequests.length && (
         <Section title={`${data.featureRequests[0].feature === 'video' ? 'Video' : 'Hologram'} request`}>
           <Stack align="center">

@@ -32,12 +32,20 @@ export const CommunicatorCallTab = () => {
         centerItem={
           <>
             {data.videoMap && (
-              <ByondUi
-                key={data.videoMap}
-                width="100%"
-                height="180px"
-                params={{ id: data.videoMap, type: 'map', 'is-disabled': true }}
-              />
+              <Box className="comm-video-feed">
+                <ByondUi
+                  key={data.videoMap}
+                  width="100%"
+                  height="100%"
+                  params={{
+                    id: data.videoMap,
+                    type: 'map',
+                    'is-disabled': true,
+                    border: 'none',
+                    letterbox: false,
+                  }}
+                />
+              </Box>
             )}
             <OptionButtons />
           </>
@@ -158,14 +166,14 @@ const CallScreen = (
           : 'comm-call-screen'
       }
       direction="column"
-      justify="space-between"
+      justify={props.video ? 'space-evenly' : 'space-between'}
       height="100%"
     >
       <Flex.Item>
         <Box className="caller-name">{name ?? '[UNKNOWN]'}</Box>
         <Box fontSize={1.5}>{subtitle}</Box>
       </Flex.Item>
-      <Flex.Item>{centerItem}</Flex.Item>
+      <Flex.Item className="comm-call-center">{centerItem}</Flex.Item>
       <Flex.Item>{buttons}</Flex.Item>
     </Flex>
   );

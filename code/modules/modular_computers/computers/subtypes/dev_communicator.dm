@@ -97,12 +97,12 @@
 	unread_notification = FALSE
 	update_icon()
 
-/// Closing the communicator also releases its embedded video feed.
+/// Release the native map while retaining the approved video session.
 /obj/item/modular_computer/handheld/communicator/ui_close(mob/user)
 	. = ..()
 	var/datum/computer_file/program/communicator/communicator_app = get_communicator_program()
 	if(communicator_app?.video_viewer == user)
-		communicator_app.stop_video_call()
+		QDEL_NULL(communicator_app.video_feed)
 
 /obj/item/modular_computer/handheld/communicator/update_icon()
 	var/datum/computer_file/program/communicator/communicator_app = get_communicator_program()

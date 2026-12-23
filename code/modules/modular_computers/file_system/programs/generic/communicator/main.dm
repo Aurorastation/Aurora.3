@@ -400,12 +400,17 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	return subject && isturf(subject.loc) ? subject : null
 
 /datum/computer_file/program/communicator/proc/update_video_view()
-	if(!video_feed || !video_viewer?.client || video_viewer.stat || video_viewer.blinded || !active_call || !(video_target in active_call.connected_comms))
+	if(!video_viewer?.client || video_viewer.stat || video_viewer.blinded || !active_call || !(video_target in active_call.connected_comms))
 		return FALSE
 	var/datum/tgui/ui = SStgui.get_open_ui(video_viewer, computer)
 	var/turf/origin = get_turf(get_video_camera_target())
-	if(!ui || ui.closing || ui.status != UI_INTERACTIVE || !origin)
+	if(!origin)
 		return FALSE
+	if(!ui || ui.closing || ui.status != UI_INTERACTIVE)
+		QDEL_NULL(video_feed)
+		return TRUE
+	if(!video_feed)
+		video_feed = new
 	video_feed.refresh(ui, origin)
 	return TRUE
 
