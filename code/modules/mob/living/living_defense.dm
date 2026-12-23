@@ -88,7 +88,7 @@
 	##################################*/
 
 	//If the projectile has damage and it's not completely blocked, apply it
-	if(damage > 0 && blocked < 100)
+	if(damage > 0)
 		//Apply the damage to the living mob
 		var/damage_result = apply_damage(damage, hitting_projectile.damage_type, def_zone, used_weapon = hitting_projectile, damage_flags = hitting_projectile.damage_flags(), armor_pen = hitting_projectile.armor_penetration, check_armor = hitting_projectile.check_armor)
 		if(istype(damage_result, /datum/wound))
@@ -124,29 +124,18 @@
 			E = GET_EXTERNAL_ORGAN(H, def_zone)
 		var/impacted_organ = E ? E::name : "body"
 
-		//If the projectile was blocked and it's not at point blank range, then it missed
-		if(blocked >= 100 && !hitting_projectile.point_blank)
-			src.visible_message(SPAN_NOTICE("\The [hitting_projectile] misses [src] narrowly!"))
-			playsound(src, SFX_BULLET_MISS, 50, 1)
+		//If the projectile is suppressed, give a message only to the mob, and a smaller one
+		if(hitting_projectile.suppressed)
+			to_chat(src, SPAN_DANGER("You've been hit in the [impacted_organ] by \a [hitting_projectile]!"))
 
-		//Otherwise it hit
+		//Otherwise announce it as a visible message, and make it larger
 		else
-
-			//If the projectile is suppressed, give a message only to the mob, and a smaller one
-			if(hitting_projectile.suppressed)
-				to_chat(src, SPAN_DANGER("You've been hit in the [impacted_organ] by \a [hitting_projectile]!"))
-
-			//Otherwise announce it as a visible message, and make it larger
-			else
-				//X has fired Y is now given by the guns so you cant tell who shot you if you could not see the shooter
-				src.visible_message(SPAN_DANGER("\The [src] is hit by \a [hitting_projectile] in the [impacted_organ]!"),
-									SPAN_DANGER(FONT_LARGE("You are hit by \a [hitting_projectile] in the [impacted_organ]!")))
+			//X has fired Y is now given by the guns so you cant tell who shot you if you could not see the shooter
+			src.visible_message(SPAN_DANGER("\The [src] is hit by \a [hitting_projectile] in the [impacted_organ]!"),
+								SPAN_DANGER(FONT_LARGE("You are hit by \a [hitting_projectile] in the [impacted_organ]!")))
 
 
-	if(blocked < 100)
-		return BULLET_ACT_HIT
-	else
-		return BULLET_ACT_BLOCK
+	return BULLET_ACT_HIT
 
 /mob/living/proc/get_flash_protection(ignore_inherent = FALSE)
 	return FLASH_PROTECTION_NONE
