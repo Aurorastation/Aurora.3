@@ -157,8 +157,10 @@
 				open_threshold = ORGAN_OPEN_RETRACTED
 			else if(surgery_candidate_flags & SURGERY_NEEDS_ENCASEMENT)
 				open_threshold = affected.encased ? ORGAN_ENCASED_RETRACTED : ORGAN_OPEN_RETRACTED
-			if(open_threshold && !(possible_with_keyhole && affected.open == ORGAN_OPEN_KEYHOLE) && (affected.open < open_threshold || (strict_access_requirement && affected.open != open_threshold)))
-				return FALSE
+			if(open_threshold)
+				var/access = affected.get_surgical_access()
+				if(!(possible_with_keyhole && access == ORGAN_OPEN_KEYHOLE) && (access < open_threshold || (strict_access_requirement && access != open_threshold)))
+					return FALSE
 
 		for(var/obj/item/covering_item in target.get_covering_equipped_items(affected.body_part))
 			if(covering_item.item_flags & ITEM_FLAG_THICK_MATERIAL)
@@ -166,6 +168,24 @@
 				return FALSE
 
 	return !organ_selection_prompt || length(get_organ_choices(target, target_zone))
+
+/// Returns the deepest unbandaged cut large enough to substitute for an incision.
+/obj/item/organ/external/proc/get_traumatic_incision()
+	// A flesh wound starts at 25 damage per cut. Merged cuts are measured individually.
+	var/deepest_cut = 25
+	for(var/datum/wound/cut/wound in wounds)
+		if(wound.bandaged || wound.current_stage > wound.max_bleeding_stage)
+			continue
+		var/depth = wound.wound_damage()
+		if(depth >= deepest_cut)
+			. = wound
+			deepest_cut = depth
+
+/// Traumatic cuts can provide an initial opening. Deeper access requires explicit surgery stages.
+/obj/item/organ/external/proc/get_surgical_access()
+	if(open == ORGAN_CLOSED && !BP_IS_ROBOTIC(src) && get_traumatic_incision())
+		return ORGAN_OPEN_INCISION
+	return open
 
 /// Returns a list of eligible internal organs keyed by organ tag.
 /singleton/surgery_step/proc/get_organ_choices(mob/living/carbon/human/target, target_zone)

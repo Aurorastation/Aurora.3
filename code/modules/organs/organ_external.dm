@@ -143,6 +143,8 @@
 	var/damage_msg = SPAN_WARNING("You feel an intense pain!")
 	var/broken_description
 	var/open = 0
+	/// Traumatic cut used in place of the initial incision.
+	var/datum/weakref/retracted_wound
 	var/stage = 0
 	var/cavity = 0
 
