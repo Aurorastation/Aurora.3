@@ -547,7 +547,6 @@
 	target.apply_damage(rand(5,10), DAMAGE_BURN, affected)
 
 /singleton/surgery_step/robotics/detach_organ_robotic
-	organ_selection_prompt = "Which organ do you want to prepare for removal?"
 	surgery_candidate_flags = SURGERY_NEEDS_ENCASEMENT
 	name = "Detach Robotic Organ"
 	allowed_tools = list(
@@ -581,7 +580,6 @@
 	SPAN_WARNING("Your hand slips, disconnecting \the [tool]."))
 
 /singleton/surgery_step/robotics/attach_organ_robotic
-	organ_selection_prompt = "Which organ do you want to reattach?"
 	surgery_candidate_flags = SURGERY_NEEDS_ENCASEMENT
 	name = "Attach Robotic Organ"
 	allowed_tools = list(
