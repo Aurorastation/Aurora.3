@@ -29515,10 +29515,6 @@
 	},
 /obj/item/storage/briefcase,
 /obj/item/flash,
-/obj/item/storage/secure/briefcase{
-	pixel_x = 14;
-	pixel_y = 3
-	},
 /obj/item/eftpos{
 	eftpos_name = "Internal Affairs EFTPOS scanner"
 	},
@@ -29534,6 +29530,7 @@
 /obj/item/folder/white,
 /obj/item/destTagger,
 /obj/item/stack/packageWrap,
+/obj/item/storage/secure/briefcase,
 /turf/simulated/floor/carpet,
 /area/horizon/repoffice/representative_two)
 "dHI" = (
@@ -85764,16 +85761,13 @@
 	opacity = 0
 	},
 /obj/structure/disposalpipe/segment/mainline,
-/obj/item/storage/secure/briefcase{
-	pixel_x = 14;
-	pixel_y = 3
-	},
 /obj/structure/machinery/button/switch/windowtint{
 	dir = 4;
 	id = "cap";
 	pixel_x = 19;
 	pixel_y = 1
 	},
+/obj/item/storage/secure/briefcase,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/command/heads/captain)
 "kSt" = (
@@ -127447,10 +127441,6 @@
 	},
 /obj/item/storage/briefcase,
 /obj/item/flash,
-/obj/item/storage/secure/briefcase{
-	pixel_x = 14;
-	pixel_y = 3
-	},
 /obj/item/eftpos{
 	eftpos_name = "Internal Affairs EFTPOS scanner"
 	},
@@ -127466,6 +127456,7 @@
 /obj/item/folder/yellow,
 /obj/item/destTagger,
 /obj/item/stack/packageWrap,
+/obj/item/storage/secure/briefcase,
 /turf/simulated/floor/carpet,
 /area/horizon/repoffice/consular_two)
 "qlu" = (
@@ -136334,10 +136325,6 @@
 	},
 /obj/item/storage/briefcase,
 /obj/item/flash,
-/obj/item/storage/secure/briefcase{
-	pixel_x = 14;
-	pixel_y = 3
-	},
 /obj/item/eftpos{
 	eftpos_name = "Internal Affairs EFTPOS scanner"
 	},
@@ -136353,6 +136340,7 @@
 /obj/structure/closet,
 /obj/item/destTagger,
 /obj/item/stack/packageWrap,
+/obj/item/storage/secure/briefcase,
 /turf/simulated/floor/carpet,
 /area/horizon/repoffice/consular_one)
 "rnm" = (
@@ -153636,10 +153624,6 @@
 	},
 /obj/item/storage/briefcase,
 /obj/item/flash,
-/obj/item/storage/secure/briefcase{
-	pixel_x = 14;
-	pixel_y = 3
-	},
 /obj/item/eftpos{
 	eftpos_name = "Internal Affairs EFTPOS scanner"
 	},
@@ -153659,6 +153643,7 @@
 /obj/structure/machinery/power/apc/west,
 /obj/item/destTagger,
 /obj/item/stack/packageWrap,
+/obj/item/storage/secure/briefcase,
 /turf/simulated/floor/carpet,
 /area/horizon/repoffice/representative_one)
 "tvJ" = (
