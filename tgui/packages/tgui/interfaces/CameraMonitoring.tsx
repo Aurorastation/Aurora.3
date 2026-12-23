@@ -1,118 +1,163 @@
-import { Button, NoticeBox, Section } from 'tgui-core/components';
+import { useState } from 'react';
+import {
+  Button,
+  ByondUi,
+  NoticeBox,
+  Section,
+  Stack,
+} from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
-import { useBackend, useLocalState } from '../backend';
+import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
 import { SearchBar } from './common/SearchBar';
 
-export type CameraData = {
-  current_camera: Camera;
-  current_network: string;
-  networks: Network[];
-  cameras: Camera[];
+type CameraData = {
+  ai: BooleanLike;
+  camera_map: string | null;
+  current_camera: Camera | null;
+  current_network: string | null;
+  networks: string[];
+  cameras: Camera[] | null;
 };
 
 type Camera = {
   name: string;
-  deact: BooleanLike; // deactivated
-  camera: string; // ref
-  x: number;
-  y: number;
-  z: number;
+  deact: BooleanLike;
+  camera: string;
 };
 
-type Network = {
-  tag: string;
-  has_access: BooleanLike;
-};
-
-export const CameraMonitoring = (props) => {
+export function CameraMonitoring() {
   const { act, data } = useBackend<CameraData>();
+  const { ai, camera_map, current_camera, current_network, networks } = data;
 
   return (
-    <NtosWindow resizable height={800} width={900}>
-      <NtosWindow.Content scrollable>
-        {data.networks?.length ? (
-          <ShowNetworks />
-        ) : (
-          <NoticeBox>No networks available.</NoticeBox>
-        )}
-        {data.current_network ? <ShowNetworkCameras /> : ''}
+    <NtosWindow height={710} width={930}>
+      <NtosWindow.Content>
+        <Stack fill>
+          <Stack.Item basis={ai ? '100%' : '34%'}>
+            <Stack vertical fill>
+              <Stack.Item basis={current_network ? '30%' : '100%'}>
+                <Section
+                  fill
+                  scrollable
+                  title="Networks"
+                  buttons={
+                    !!ai && (
+                      <Button icon="user-circle" onClick={() => act('reset')}>
+                        Reset
+                      </Button>
+                    )
+                  }
+                >
+                  {networks?.length ? (
+                    networks.map((network) => (
+                      <Button
+                        key={network}
+                        selected={current_network === network}
+                        onClick={() =>
+                          act('switch_network', { switch_network: network })
+                        }
+                      >
+                        {network}
+                      </Button>
+                    ))
+                  ) : (
+                    <NoticeBox>No networks available.</NoticeBox>
+                  )}
+                </Section>
+              </Stack.Item>
+              {current_network && (
+                <Stack.Item grow>
+                  <CameraList key={current_network} />
+                </Stack.Item>
+              )}
+            </Stack>
+          </Stack.Item>
+          {!ai && (
+            <Stack.Item grow>
+              <Section
+                fill
+                title={current_camera?.name || 'Camera feed'}
+                buttons={
+                  camera_map && (
+                    <Button icon="stop" onClick={() => act('reset')}>
+                      Stop feed
+                    </Button>
+                  )
+                }
+              >
+                {camera_map ? (
+                  <ByondUi
+                    key={camera_map}
+                    width="100%"
+                    height="100%"
+                    params={{
+                      id: camera_map,
+                      type: 'map',
+                      'is-disabled': true,
+                    }}
+                  />
+                ) : (
+                  <NoticeBox>
+                    {current_network
+                      ? 'Select a camera to watch its live feed.'
+                      : 'Select a network to browse its cameras.'}
+                  </NoticeBox>
+                )}
+              </Section>
+            </Stack.Item>
+          )}
+        </Stack>
       </NtosWindow.Content>
     </NtosWindow>
   );
-};
+}
 
-export const ShowNetworks = (props) => {
+function CameraList() {
   const { act, data } = useBackend<CameraData>();
-
-  return (
-    <Section
-      title="Networks"
-      buttons={
-        <Button
-          content="Reset"
-          icon="user-circle"
-          onClick={() => act('reset')}
-        />
-      }
-    >
-      {data.networks
-        .filter((n) => n.has_access)
-        .map((network) => (
-          <Button
-            content={network.tag}
-            selected={data.current_network === network.tag}
-            key={network.tag}
-            onClick={() =>
-              act('switch_network', { switch_network: network.tag })
-            }
-          />
-        ))}
-    </Section>
+  const [query, setQuery] = useState('');
+  const cameras = data.cameras?.filter((camera) =>
+    camera.name?.toLowerCase().includes(query.toLowerCase()),
   );
-};
-
-export const ShowNetworkCameras = (props) => {
-  const { act, data } = useBackend<CameraData>();
-  const [searchTerm, setSearchTerm] = useLocalState<string>(`searchTerm`, ``);
 
   return (
     <Section
+      fill
+      scrollable
       title="Cameras"
       buttons={
         <SearchBar
-          autoFocus
           placeholder="Search by name"
-          query={searchTerm}
-          onSearch={(value) => {
-            setSearchTerm(value);
-          }}
-          style={{ width: '40vw' }}
+          query={query}
+          onSearch={setQuery}
+          style={{ width: '12em' }}
         />
       }
     >
-      {data.cameras?.length ? (
-        data.cameras
-          .filter(
-            (c) => c.name?.toLowerCase().indexOf(searchTerm.toLowerCase()) > -1,
-          )
-          .map((camera) => (
-            <Button
-              content={camera.name}
-              key={camera.camera}
-              disabled={camera.deact}
-              selected={
-                data.current_camera &&
-                data.current_camera.camera === camera.camera
-              } // thanks whoever named this nanoui bit this and then shat it around everywhere
-              onClick={() =>
-                act('switch_camera', { switch_camera: camera.camera })
-              }
-            />
-          ))
+      {cameras?.length ? (
+        cameras.map((camera) => (
+          <Button
+            key={camera.camera}
+            fluid
+            textAlign="left"
+            icon={camera.deact ? 'video-slash' : 'video'}
+            disabled={camera.deact}
+            selected={data.current_camera?.camera === camera.camera}
+            style={{ whiteSpace: 'normal' }}
+            onClick={() =>
+              act('switch_camera', { switch_camera: camera.camera })
+            }
+          >
+            {camera.name}
+          </Button>
+        ))
       ) : (
-        <NoticeBox>No cameras detected.</NoticeBox>
+        <NoticeBox>
+          {data.cameras?.length
+            ? 'No matching cameras.'
+            : 'No cameras detected.'}
+        </NoticeBox>
       )}
     </Section>
   );
-};
+}

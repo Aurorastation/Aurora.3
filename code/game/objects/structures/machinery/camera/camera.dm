@@ -17,6 +17,8 @@
 	)
 
 	var/list/network = list(NETWORK_STATION)
+	/// Live map views connected to this camera, one per monitoring window.
+	var/list/atom/movable/screen/map_view/camera/active_feeds
 	var/c_tag = null
 	var/c_tag_order = 999
 	var/status = 1
@@ -258,12 +260,11 @@
 			else
 				to_chat(O, "<b><a href='byond://?src=[REF(O)];track2=[REF(O)];track=[REF(U)];trackname=[html_encode(U.name)]'>[U]</a></b> holds \a [itemname] up to one of your cameras ...<a href='byond://?src=[REF(O)];readcapturedpaper=[entry]'>view message</a>")
 
-		for(var/mob/O in GLOB.player_list)
-			if (istype(O.machine, /obj/structure/machinery/computer/security))
-				var/obj/structure/machinery/computer/security/S = O.machine
-				if (S.current_camera == src)
-					to_chat(O, "[U] holds \a [itemname] up to one of the cameras ...")
-					O << browse("<HTML><HEAD><TITLE>[itemname]</TITLE></HEAD><BODY><TT>[info]</TT></BODY></HTML>", "window=[itemname]") //Force people watching to open the page so they can't see it again)
+		for(var/atom/movable/screen/map_view/camera/feed as anything in active_feeds)
+			if(!length(feed.viewers_to_huds))
+				continue
+			to_chat(feed.viewer, "[U] holds \a [itemname] up to one of the cameras ...")
+			X.show_content(feed.viewer)
 		return TRUE
 
 	else if (istype(attacking_item, /obj/item/camera_bug))
@@ -360,15 +361,10 @@
 /obj/structure/machinery/camera/grants_equipment_vision(mob/user)
 	return can_use()
 
-//This might be redundant, because of check_eye()
 /obj/structure/machinery/camera/proc/kick_viewers()
-	for(var/mob/O in GLOB.player_list)
-		if (istype(O.machine, /obj/structure/machinery/computer/security))
-			var/obj/structure/machinery/computer/security/S = O.machine
-			if (S.current_camera == src)
-				O.unset_machine()
-				O.reset_view(null)
-				to_chat(O, "The screen bursts into static.")
+	for(var/atom/movable/screen/map_view/camera/feed as anything in active_feeds?.Copy())
+		to_chat(feed.viewer, SPAN_WARNING("The screen bursts into static."))
+		feed.set_camera(null)
 
 /obj/structure/machinery/camera/update_icon()
 	if (!status || (stat & BROKEN))

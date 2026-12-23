@@ -91,14 +91,13 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/plane_master)
 	if(old_hud)
 		UnregisterSignal(old_hud, list(
 			COMSIG_HUD_EYE_CHANGED,
-			COMSIG_HUD_OFFSET_CHANGED,
 			SIGNAL_ADDTRAIT(TRAIT_ESCAPE_MENU_OPEN),
 			SIGNAL_REMOVETRAIT(TRAIT_ESCAPE_MENU_OPEN),
 			SIGNAL_ADDTRAIT(TRAIT_PARALLAX_DISPLAYED),
 			SIGNAL_REMOVETRAIT(TRAIT_PARALLAX_DISPLAYED),
 		))
 	if(old_home)
-		UnregisterSignal(old_home, COMSIG_GROUP_HUD_CHANGED)
+		UnregisterSignal(old_home, list(COMSIG_GROUP_HUD_CHANGED, COMSIG_GROUP_OFFSET_CHANGED))
 		// NOTE! We do not clear ourselves from client screens
 		// We relay on whoever qdel'd us to reset our hud, and properly purge us
 		old_home.plane_masters -= "[plane]"
