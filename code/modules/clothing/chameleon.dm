@@ -188,12 +188,12 @@
 	origin_tech = list(TECH_ILLEGAL = 3)
 	var/global/list/clothing_choices
 
-	/// The carrier traps waste heat while its thermal masking layer is active.
+	/// Active thermal camouflage traps body heat.
 	var/thermal_camouflage = FALSE
 
-/obj/item/clothing/suit/armor/chameleon/mechanics_hints(mob/user, distance, is_adjacent)
+/obj/item/clothing/suit/armor/chameleon/antagonist_hints(mob/user, distance, is_adjacent)
 	. = ..()
-	. += "Wear the carrier and use Toggle Thermal Camouflage to mask most of your heat. This traps heat inside the suit. Removing the carrier shuts it down."
+	. += "While wearing this item, use Toggle Thermal Camouflage to mask most of your body heat. The camouflage traps heat while active and shuts off when you remove the item."
 
 /obj/item/clothing/suit/armor/chameleon/verb/toggle_thermal_camouflage()
 	set name = "Toggle Thermal Camouflage"
@@ -205,7 +205,7 @@
 		return
 	thermal_camouflage = !thermal_camouflage
 	wearer.update_thermal_signature()
-	to_chat(wearer, thermal_camouflage ? SPAN_WARNING("Thermal camouflage engaged. Heat starts building up inside the carrier.") : SPAN_NOTICE("Thermal camouflage disengaged."))
+	to_chat(wearer, thermal_camouflage ? SPAN_WARNING("Thermal camouflage engaged. You feel heat building up.") : SPAN_NOTICE("Thermal camouflage disengaged."))
 
 /obj/item/clothing/suit/armor/chameleon/proc/disable_thermal_camouflage()
 	if(!thermal_camouflage)
