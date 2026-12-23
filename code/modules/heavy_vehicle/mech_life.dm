@@ -31,8 +31,12 @@
 		body.update_air(hatch_closed && use_air)
 
 	var/powered = FALSE
+	var/power_draw = 0
 	if(get_cell())
-		powered = drain_cell_power(calc_power_draw()) > 0
+		power_draw = drain_cell_power(calc_power_draw())
+		powered = power_draw > 0
+	var/motor_heat = world.time < next_mecha_move + 2 SECONDS ? 20 : 0
+	set_thermal_signature(powered && !cloaked ? T20C + 12 + min(power_draw / 10, 70) + motor_heat : null)
 
 	if(!powered)
 		//Shut down all systems

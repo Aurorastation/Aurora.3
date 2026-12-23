@@ -31,6 +31,8 @@
 
 	/// Time of death
 	var/tod = null
+	/// Surface temperature in kelvin for thermal vision only. Medical systems use bodytemperature.
+	var/corpse_temperature
 	var/update_slimes = 1
 	/// Can't talk. Value goes down every life proc.
 	var/silent = null

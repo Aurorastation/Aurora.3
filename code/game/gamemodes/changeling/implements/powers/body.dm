@@ -679,16 +679,12 @@
 
 	changeling.use_charges(5)
 
-	if(H.sight & SEE_MOBS)
-		H.clear_sight(SEE_MOBS)
-		changeling.using_thermals = FALSE
-		H.stop_sight_update = FALSE
-		to_chat(H, SPAN_NOTICE("We have turned off our heat receptors. We are now more vulnerable to sudden lights."))
+	changeling.using_thermals = !changeling.using_thermals
+	H.update_sight()
+	if(changeling.using_thermals)
+		to_chat(H, SPAN_NOTICE("We have turned on our heat receptors. We are now more vulnerable to sudden lights."))
 	else
-		H.add_sight(SEE_MOBS)
-		changeling.using_thermals = TRUE
-		H.stop_sight_update = TRUE
-		to_chat(H, SPAN_NOTICE("We have turned on our heat receptors."))
+		to_chat(H, SPAN_NOTICE("We have turned off our heat receptors."))
 
 /mob/proc/changeling_electric_lockpick()
 	set category = "Changeling"

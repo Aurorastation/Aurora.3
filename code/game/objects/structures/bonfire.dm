@@ -131,6 +131,7 @@ GLOBAL_LIST_EMPTY(total_active_bonfires)
 		GLOB.total_active_bonfires += src
 
 /obj/structure/bonfire/proc/check_light()
+	set_thermal_signature(on_fire ? THERMAL_FLAME_TEMPERATURE : null)
 	if(on_fire)
 		switch(fuel)
 			if(0 to 200)

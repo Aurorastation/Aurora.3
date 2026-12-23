@@ -220,6 +220,7 @@
 	playsound(src, 'sound/machines/microwave/microwave-start.ogg', 50, TRUE)
 
 /obj/structure/machinery/appliance/cooker/microwave/update_icon()
+	set_thermal_signature(temperature)
 	..()
 	ClearOverlays()
 	icon_state = initial(icon_state)

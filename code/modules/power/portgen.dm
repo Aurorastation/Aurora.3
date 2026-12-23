@@ -168,6 +168,12 @@
 	if(anchored)
 		connect_to_network()
 
+/obj/structure/machinery/power/portgen/basic/process()
+	. = ..()
+	if(!QDELETED(src))
+		// Generators start at 0 on a Celsius gauge and only model heating above ambient.
+		set_thermal_signature(temperature > 20 ? T0C + temperature : null)
+
 /obj/structure/machinery/power/portgen/basic/Destroy()
 	DropFuel()
 	return ..()

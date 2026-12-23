@@ -4175,6 +4175,8 @@
 #include "code\modules\ventcrawl\ventcrawl_atmospherics.dm"
 #include "code\modules\ventcrawl\ventcrawl_verb.dm"
 #include "code\modules\visuals\render_steps.dm"
+#include "code\modules\visuals\thermal_occlusion.dm"
+#include "code\modules\visuals\thermal_traces.dm"
 #include "code\modules\weather\_weather.dm"
 #include "code\modules\weather\weather_debug.dm"
 #include "code\modules\weather\weather_effects.dm"

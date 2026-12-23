@@ -1,5 +1,6 @@
 /mob/Destroy()//This makes sure that mobs with clients/keys are not just deleted from the game.
 	MOB_STOP_THINKING(src)
+	QDEL_NULL(thermal_occlusion)
 	// Delete and null the grab objects that are touching this mob.
 	QDEL_LIST(grabbed_by)
 	GLOB.mob_list -= src
@@ -1441,6 +1442,21 @@
 		lighting_color_cutoffs = list(lighting_cutoff_red, lighting_cutoff_green, lighting_cutoff_blue)
 	for(var/atom/movable/screen/plane_master/rendering_plate/lighting/lighting as anything in hud_used.get_true_plane_masters(RENDER_PLANE_LIGHTING))
 		lighting.set_light_cutoff(lighting_cutoff, lighting_color_cutoffs)
+
+/// Only the main map uses the wearer's sensors. Camera popups keep their own vision.
+/mob/proc/set_thermal_vision(enabled)
+	enabled = !!enabled
+	if(enabled && client && !thermal_occlusion)
+		thermal_occlusion = new(src)
+	else if(!enabled)
+		QDEL_NULL(thermal_occlusion)
+	if(thermal_vision == enabled)
+		return
+	thermal_vision = enabled
+	if(!hud_used)
+		return
+	for(var/atom/movable/screen/plane_master/rendering_plate/game_plate/plate as anything in hud_used.get_true_plane_masters(RENDER_PLANE_GAME))
+		plate.set_thermal_vision(enabled)
 
 /// Can this mob see in the dark?
 /mob/proc/has_nightvision()

@@ -292,6 +292,10 @@
 	if(ishuman(source))
 		var/mob/living/carbon/human/donor = source
 		blood_data = donor.get_blood_data()
+		if(donor.has_body_heat() && !splatter.dry_on_start)
+			var/temperature = donor.stat == DEAD ? donor.corpse_temperature : donor.bodytemperature
+			if(!isnull(temperature))
+				splatter.leave_thermal_trace(temperature, large ? 40 SECONDS : 15 SECONDS, 0.7)
 	else if(isatom(source))
 		var/atom/donor = source
 		blood_data = REAGENT_DATA(donor.reagents, /singleton/reagent/blood)

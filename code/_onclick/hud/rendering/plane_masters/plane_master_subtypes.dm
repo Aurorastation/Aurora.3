@@ -276,6 +276,27 @@
 	QDEL_NULL(gas_cold_object)
 	return ..()
 
+/// A named target with no direct output. Removing this master would expose its contents to ordinary viewers.
+/atom/movable/screen/plane_master/thermal
+	name = "Thermal signatures"
+	documentation = "Collects the visible appearances of living creatures and hot machinery on this deck for thermal vision."
+	plane = THERMAL_PLANE
+	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	render_target = THERMAL_RENDER_TARGET
+	render_relay_planes = list()
+	critical = PLANE_CRITICAL_DISPLAY
+
+/atom/movable/screen/plane_master/thermal_glass
+	name = "Thermal glass mask"
+	documentation = "Masks thermal signatures behind windows without blocking the visible scene."
+	plane = THERMAL_GLASS_PLANE
+	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	render_target = THERMAL_GLASS_RENDER_TARGET
+	render_relay_planes = list()
+	critical = PLANE_CRITICAL_DISPLAY
+
 /// Contains just the floor
 /atom/movable/screen/plane_master/floor
 	name = "Floor"

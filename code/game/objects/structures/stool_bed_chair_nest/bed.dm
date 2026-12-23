@@ -89,6 +89,15 @@
 		painted_colour = new_painted_colour
 	update_icon()
 
+/obj/structure/bed/unbuckle()
+	. = ..()
+	var/mob/living/occupant = .
+	if(istype(occupant) && occupant.has_body_heat() && !occupant.cloaked)
+		var/temperature = occupant.stat == DEAD ? occupant.corpse_temperature : occupant.bodytemperature
+		var/ambient = thermal_ambient()
+		if(temperature > ambient)
+			leave_thermal_trace(ambient + (temperature - ambient) * 0.5, 25 SECONDS, 0.45)
+
 /obj/structure/bed/buckle(mob/living/M)
 	. = ..()
 	if(. && buckling_sound)

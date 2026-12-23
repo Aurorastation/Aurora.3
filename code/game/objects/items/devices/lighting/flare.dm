@@ -41,6 +41,7 @@
 
 /obj/item/flashlight/flare/update_icon()
 	..()
+	set_thermal_signature(on && produce_heat ? produce_heat : null)
 	item_state = icon_state
 	if(ismob(src.loc))
 		var/mob/H = src.loc

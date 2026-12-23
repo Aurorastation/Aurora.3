@@ -55,6 +55,7 @@
 
 		container =  RC
 		user.drop_from_inventory(RC,src)
+		update_beaker_heat()
 		to_chat(user, SPAN_NOTICE("You set \the [RC] in \the [src]."))
 		updateUsrDialog()
 		return TRUE
@@ -109,6 +110,7 @@
 			if(container)
 				container.forceMove(src.loc)
 				container = null
+				update_beaker_heat()
 				update_icon()
 		if("adjusttemp")
 			target_temperature = max(min_temperature,min(target_temperature + text2num(href_list["power"]),max_temperature))
@@ -119,10 +121,14 @@
 
 	updateUsrDialog()
 
+/// Track the beaker itself, including residual heat after the thermostat shuts off.
+/obj/structure/machinery/chem_heater/proc/update_beaker_heat()
+	var/datum/reagents/sample = container?.reagents
+	set_thermal_signature(sample?.total_volume > 0 ? sample.get_temperature() : null)
+
 /obj/structure/machinery/chem_heater/process()
-
 	..()
-
+	update_beaker_heat()
 	if(!use_power)
 		return
 
@@ -152,6 +158,7 @@
 
 		container.reagents.add_thermal_energy(thermal_energy_change)
 		container.reagents.handle_reactions()
+		update_beaker_heat()
 		use_power_oneoff(joules_to_use)
 		updateUsrDialog()
 

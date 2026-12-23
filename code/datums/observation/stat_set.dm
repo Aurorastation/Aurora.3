@@ -22,4 +22,8 @@ GLOBAL_DATUM_INIT(stat_set_event, /singleton/observ/stat_set, new)
 	var/old_stat = stat
 	. = ..()
 	if(stat != old_stat)
+		if(stat == DEAD || old_stat == DEAD)
+			reset_corpse_temperature()
+		if(stat == DEAD)
+			set_thermal_vision(FALSE)
 		GLOB.stat_set_event.raise_event(src, old_stat, new_stat)

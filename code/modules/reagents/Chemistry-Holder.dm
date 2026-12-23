@@ -64,6 +64,15 @@
 
 	if(my_atom)
 		my_atom.on_reagent_change()
+		update_container_heat()
+
+/// Only exposed drinks and chemical vessels report the temperature of their contents.
+/datum/reagents/proc/update_container_heat()
+	if(!istype(my_atom, /obj/item/reagent_containers/food/drinks) && !istype(my_atom, /obj/item/reagent_containers/glass) && !istype(my_atom, /obj/item/reagent_containers/chem_disp_cartridge))
+		return
+	var/obj/item/reagent_containers/container = my_atom
+	if(container.reagents == src)
+		container.set_thermal_signature(total_volume > 0 ? get_temperature() : null)
 
 /datum/reagents/proc/delete()
 	if(my_atom)

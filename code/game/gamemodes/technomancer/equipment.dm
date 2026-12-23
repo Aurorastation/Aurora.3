@@ -151,7 +151,7 @@
 
 /datum/technomancer/equipment/thermals
 	name = "Thermonocle"
-	desc = "A fancy monocle with a thermal optics lens installed.  Allows you to see people across walls."
+	desc = "A fancy monocle with a thermal lens that highlights living creatures and hot machinery in your line of sight."
 	cost = 150
 	obj_path = /obj/item/clothing/glasses/thermal/plain/monocle
 

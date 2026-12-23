@@ -8,7 +8,7 @@
 	name = "Thermal Scanner"
 	telecrystal_cost = 2
 	path = /obj/item/rig_module/vision/thermal
-	desc = "A module granting the hardsuit thermal sensors, showing heat signatures through obstacles."
+	desc = "A hardsuit module that highlights living creatures and hot machinery in your line of sight."
 
 /datum/uplink_item/item/hardsuit_modules/energy_net
 	name = "Net Projector"

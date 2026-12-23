@@ -20,6 +20,7 @@
 		light()
 
 /obj/item/flame/candle/update_icon()
+	set_thermal_signature(lit ? THERMAL_FLAME_TEMPERATURE : null)
 	var/i
 	if(wax > 2000)
 		i = 1

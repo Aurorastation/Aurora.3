@@ -157,6 +157,11 @@ There are several things that need to be remembered:
 
 		SetOverlays(ovr)
 
+		// Rolling sleeves or opening a coat changes its outline without changing inventory slots.
+		var/atom/movable/render_step/thermal/signature = locate() in vis_contents
+		if(!isnull(signature?.insulation_ambient))
+			signature.refresh_clothing_mask(src)
+
 	if(update_lying) //Only rotate them if we're not drawing a specific icon for being prone.
 		var/matrix/M = matrix()
 		M.Scale(size_multiplier)
@@ -1262,6 +1267,9 @@ There are several things that need to be remembered:
 			if(hand_overlay)
 				held_item_overlays[bp] = hand_overlay
 				overlays_raw[layer] += hand_overlay
+				if(istype(held, /obj/item/gun))
+					var/atom/movable/render_step/thermal/barrel = locate() in held.vis_contents
+					barrel?.sync_held_heat()
 
 	if(update_icons)
 		update_icon(TRUE)

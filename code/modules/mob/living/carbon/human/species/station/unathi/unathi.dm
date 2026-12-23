@@ -96,7 +96,8 @@
 	heat_level_3 = 1040 //Default 1000
 
 	inherent_verbs = list(
-		/mob/living/carbon/human/proc/tongue_flick
+		/mob/living/carbon/human/proc/tongue_flick,
+		/mob/living/carbon/human/proc/toggle_heat_pits
 	)
 
 
@@ -160,6 +161,12 @@
 
 		"Thuy: Janvir Black" = "#1C1C1C"
 	)
+
+/datum/species/unathi/remove_inherent_verbs(mob/living/carbon/human/H)
+	. = ..()
+	if(H.heat_pits_active)
+		H.heat_pits_active = FALSE
+		H.update_sight()
 
 /datum/species/unathi/after_equip(var/mob/living/carbon/human/H)
 	. = ..()

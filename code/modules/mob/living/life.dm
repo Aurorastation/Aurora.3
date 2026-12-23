@@ -29,6 +29,10 @@
 
 	//Check if we're on fire
 	handle_fire(seconds_per_tick, environment)
+	if(!isnull(corpse_temperature))
+		adjust_corpse_temperature(environment, seconds_per_tick)
+	if(on_fire || iscarbon(src) || isanimal(src))
+		update_thermal_signature(environment)
 
 	process_grabs()
 
@@ -45,6 +49,38 @@
 	handle_instability()
 
 	return 1
+
+/// Seconds to halve the surface-to-air temperature difference at one atmosphere without insulation.
+#define CORPSE_THERMAL_HALF_LIFE 120
+
+/mob/living/proc/adjust_corpse_temperature(datum/gas_mixture/environment, seconds_per_tick)
+	if(istype(loc, /obj/structure/machinery/atmospherics/unary/cryo_cell))
+		var/obj/structure/machinery/atmospherics/unary/cryo_cell/cell = loc
+		environment = cell.air_contents
+
+	var/relative_pressure = environment ? clamp(XGM_PRESSURE(environment) / ONE_ATMOSPHERE, 0, 2) : 0
+	// An empty gas mixture can retain an arbitrary temperature. Use the surroundings instead.
+	var/ambient = isspaceturf(loc) ? COSMIC_RADIATION_TEMPERATURE : T20C
+	if(relative_pressure > 0)
+		ambient = environment.temperature
+
+	var/difference = ambient - corpse_temperature
+	if(abs(difference) < 0.25)
+		corpse_temperature = ambient
+		return
+
+	var/protection = difference < 0 ? get_cold_protection(ambient) : get_heat_protection(ambient)
+	// Even a fully sealed suit eventually exchanges heat.
+	var/exposure = seconds_per_tick / (1 + 2 * protection)
+	var/change = difference * (1 - 0.5 ** (exposure * relative_pressure / CORPSE_THERMAL_HALF_LIFE))
+	// Blend toward radiative cooling as the atmosphere thins. In vacuum this is the only heat transfer.
+	if(relative_pressure < 1)
+		var/radiation = HUMAN_EXPOSED_SURFACE_AREA * STEFAN_BOLTZMANN_CONSTANT * (ambient**4 - corpse_temperature**4)
+		change += (1 - relative_pressure) * radiation * exposure / HUMAN_HEAT_CAPACITY
+
+	corpse_temperature += clamp(change, -abs(difference), abs(difference))
+
+#undef CORPSE_THERMAL_HALF_LIFE
 
 /mob/living/proc/handle_breathing()
 	return

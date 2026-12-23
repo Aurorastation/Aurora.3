@@ -1530,6 +1530,8 @@
 	icon_state = lowertext(species.name)
 
 	species.create_organs(src)
+	if(flags_1 & INITIALIZED_1)
+		update_thermal_signature()
 
 	species.handle_post_spawn(src,kpg) // should be zero by default
 

@@ -21,6 +21,7 @@
 		to_chat(user, SPAN_NOTICE("You pull the cord and [src] ignites."))
 		light_range = light_range
 		on = TRUE
+		set_thermal_signature(1500)
 		update_icon()
 		playsound(src.loc, activation_sound, 75, 1)
 		air_contents = new /datum/gas_mixture()
@@ -38,6 +39,7 @@
 	var/turf/pos = get_turf(src)
 	if(volume <= 0 || istype(pos, /turf/simulated/floor/beach/water) || istype(pos, /turf/unsimulated/beach/water))
 		STOP_PROCESSING(SSprocessing, src)
+		set_thermal_signature(null)
 		icon_state = "oxycandle_burnt"
 		item_state = icon_state
 		set_light(0)

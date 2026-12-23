@@ -138,6 +138,16 @@
 // How many tiles standard fires glow.
 #define LIGHT_RANGE_FIRE 3
 
+/// Small temperature fluctuations around ambient temperature should not flicker on thermals.
+#define THERMAL_NEUTRAL_RANGE 2
+
+/// Only sources at this temperature or hotter use full red to trigger the wide thermal bloom.
+#define THERMAL_BLOOM_TEMPERATURE (T0C + 80)
+#define THERMAL_BLOOM_THRESHOLD "#FAFFFF"
+
+/// Temperature used by open flames when exposing nearby gas to heat, in kelvin.
+#define THERMAL_FLAME_TEMPERATURE 700
+
 // Lighting cutoff defines.
 // These are a percentage of how much darkness to cut off from the lighting plane.
 #define LIGHTING_CUTOFF_VISIBLE 0
