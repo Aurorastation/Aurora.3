@@ -21,14 +21,14 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 
 /obj/structure/machinery/computer/antagonist_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Consoles like these are typically access-locked."
-	. += "You can remove this lock with <b>wirecutters</b>, but it would take awhile! Alternatively, you can also use a cryptographic sequencer (emag) for instant removal."
-	. += "Hotwiring with wirecutters looks identical to attempting an emergency power bypass at first glance. You can avoid early suspicion doing it with equipment power out."
+	. += " - Consoles like these are typically access-locked."
+	. += " - You can remove this lock with <b>wirecutters</b>, but it would take awhile! Alternatively, you can also use a cryptographic sequencer (emag) for instant removal."
+	. += " - Hotwiring with wirecutters looks identical to attempting an emergency power bypass at first glance. You can avoid early suspicion doing it with equipment power out."
 
 /obj/structure/machinery/computer/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	if(user.GetComponent(ELECTRICAL_ENGINEERING_SKILL_COMPONENT)?.skill_level >= SKILL_LEVEL_FAMILIAR)
-		. += "Ship consoles like these can be directly given batterylife in emergencies. Simply use a power cell on it when unpowered to attempt a bypass with some of the charge." \
+	if(isghost(user) || user.GetComponent(ELECTRICAL_ENGINEERING_SKILL_COMPONENT)?.skill_level >= SKILL_LEVEL_FAMILIAR)
+		. += " - Ship consoles like these can be directly given batterylife in emergencies. Simply use a power cell on it when unpowered to attempt a bypass with some of the charge." \
 		+ " Batterylife efficiency scales with Electrical Engineering and bypass completion is faster when Familiar with Piloting Spacecraft."
 
 /obj/structure/machinery/computer/ship/attackby(obj/item/attacking_item, mob/user)
@@ -36,10 +36,10 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 
 	if(electrical_level > SKILL_LEVEL_UNFAMILIAR && (emergency_power_window || stat & NOPOWER) && istype(attacking_item, /obj/item/cell))
 		var/obj/item/cell/battery = attacking_item
-		var/pilot_level = user.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
+		var/pilot_skill = user.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
 		user.visible_message("<b>[user]<b> opens a panel underneath \the [src]...", SPAN_NOTICE("You start searching for the power port to attempt an emergency power bypass..."))
 		emergency_power_window = world.time
-		if(pilot_level <= SKILL_LEVEL_UNFAMILIAR && Adjacent(user) && user.get_active_hand() == battery)
+		if(pilot_skill <= SKILL_LEVEL_UNFAMILIAR && Adjacent(user) && user.get_active_hand() == battery)
 			if(do_after(user, 3 SECONDS))
 				to_chat(user, SPAN_NOTICE("Although unfamiliar with spacecraft to find it fast, your electrical intuition knows there's a port somewhere..."))
 			else
@@ -47,11 +47,11 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 				return
 		while(battery.percent() > 0 && Adjacent(user) && user.get_active_hand() == battery)
 			if(do_after(user, 3 SECONDS))
-				if((pilot_level <= SKILL_LEVEL_UNFAMILIAR && do_after(user, 2 SECONDS)) || pilot_level >= SKILL_LEVEL_FAMILIAR)
+				if((pilot_skill <= SKILL_LEVEL_UNFAMILIAR && do_after(user, 2 SECONDS)) || pilot_skill >= SKILL_LEVEL_FAMILIAR)
 					var/bypass_value = battery.maxcharge/10
-					emergency_power_window += bypass_value/((100 - pilot_level * 3)/electrical_level) SECONDS // should be 10m for high-caps
+					emergency_power_window += bypass_value/((100 - pilot_skill * 3)/electrical_level) SECONDS // should be 10m for high-caps
 					playsound(src.loc, 'sound/machines/click.ogg', 30)
-					battery.charge -= bypass_value
+					battery.use(bypass_value)
 					user.visible_message("<b>[user]</b> presses into some port with a click.<BR><i>\The [src]'s power bypass timer notifies there are <b>[round((emergency_power_window - world.time)/10)]</b> seconds of emergency power remaining.</i>", SPAN_NOTICE("You press into the port with \the [battery] transferring 10% into \the [src] and leaving \the [battery] with [battery.percent()]%<BR>\The [src]'s power bypass timer notifies there are <b>[round((emergency_power_window - world.time)/10)]</b> seconds of emergency power remaining."))
 					stat &= ~NOPOWER
 					update_icon()
@@ -94,8 +94,11 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 
 /obj/structure/machinery/computer/ship/attack_hand(mob/user)
 	. = ..()
-	var/piloting_difference =  user.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level - connected.pilot_class
 	var/pilot_level = user.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level
+	if(!isnull(pilot_level))
+		pilot_level = pilot_level - SKILL_LEVEL_UNFAMILIAR
+	// A difference of 0 means the skill level matches the pilot class. Negative means they're underqualified.
+	var/piloting_difference = pilot_level - connected.pilot_class
 	if(stat & (NOPOWER|BROKEN))
 		return FALSE
 	if(emergency_power_window && world.time >= emergency_power_window)
@@ -106,15 +109,17 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 		else
 			visible_message(SPAN_NOTICE("\The [src] hums as it transitions from emergency power to main."), visible_message_flags = LOCAL_MESSAGE)
 		update_icon()
+
 	// Snowflake case for checking player characters for a Pilot Spacecraft Skill.
 	// Only player characters will have the component. Which will both always be present on them, and will only enable its own return logic if it exists.
 	// NPCs, Ghostroles, and Offship Antags that don't generate skills are unaffected by this check by intentional design so that we don't have to account for them.
-	if (!connected.pilot_class && pilot_level && pilot_level <= SKILL_LEVEL_UNFAMILIAR)
-	// No pilot_class means it's probably a station, so only Unfamiliar is checked for
+	if (!connected.pilot_class && !isnull(pilot_level) && pilot_level <= SKILL_LEVEL_UNFAMILIAR)
+		// No pilot_class means it's probably a station, so only Unfamiliar is checked for
 		to_chat(user, SPAN_WARNING("There's just so many buttons... You have no idea where to even begin."))
 		return FALSE
-	// A lack of a difference means skill level (1-4) is less than pilot_class (1-3)
-	if(pilot_level && piloting_difference <= 0)
+
+	// The Sharp Mind quirk is very useful here as it allows you to pilot ships a level higher w/o penalties for no skill points.
+	if(!isnull(pilot_level) && piloting_difference <= -1)
 		if(connected.pilot_class == PILOTING_CLASS_SHUTTLE)
 			user.visible_message("<b>[user]</b> starts indecisively messing with \the [src].", SPAN_WARNING("There's just so many buttons... You have no idea where to even begin, but..."))
 			if(do_after(user, 10 SECONDS) && Adjacent(user))
@@ -128,10 +133,11 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 			else
 				to_chat(user, SPAN_WARNING("You can't keep track of controls while moving."))
 				return
-		else
+		else if(piloting_difference > -2)
 			to_chat(user, SPAN_WARNING("This ship's class is notably more complex than you're used to, but you can still grasp the core controls."))
-	// Conversely, Non-Unfamiliar skill level (2-4) will always be higher than pilot class (1-3)
-	if(pilot_level && pilot_level < connected.pilot_class)
+
+	// Sharp Mind quirk nudges people at Familiar Piloting to be in skill range to pilot the Horizon (still with penalties)
+	if(!isnull(pilot_level) && piloting_difference <= -2)
 		to_chat(user, SPAN_WARNING("There's just so many buttons... You have no idea where to even begin, this is far too complex for you."))
 		return
 	if(use_check_and_message(user))
@@ -207,7 +213,7 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 	if(linked)
 		user.reset_view(linked)
 	if(user.client)
-		user.client.view = world.view + extra_view
+		user.client.change_view(world.view + extra_view)
 	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(unlook))
 	if(user.eyeobj)
 		RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(unlook))
@@ -232,7 +238,7 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 		c = E.owner.client
 
 	if(c)
-		c.view = world.view
+		c.change_view(world.view)
 		c.pixel_x = 0
 		c.pixel_y = 0
 

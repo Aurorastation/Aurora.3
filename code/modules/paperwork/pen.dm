@@ -397,7 +397,7 @@
 			to_chat(user, SPAN_NOTICE("You snap the nib into position to write [cursive ? "normally" : "in cursive"]."))
 			cursive = !cursive
 
-/obj/item/pen/augment/throw_at(atom/target, range, speed, mob/user)
+/obj/item/pen/augment/throw_at(atom/target, range, speed, mob/user, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	user.drop_from_inventory(src)
 
 /obj/item/pen/augment/dropped()

@@ -110,6 +110,9 @@
 
 	face_atom(A) // change direction to face what you clicked on
 
+	if(!LAZYACCESS(modifiers, "catcher") && A.IsObscured())
+		return
+
 	/* START Aurora snowflake */
 	if(LAZYACCESS(modifiers, RIGHT_CLICK))
 		if(!can_fine_manipulate() || (isitem(A) && !can_use_held_item(A)))
@@ -249,6 +252,9 @@
 	return
 
 /mob/living/UnarmedAttack(var/atom/A, var/proximity_flag)
+	if(A?.IsObscured())
+		return FALSE
+
 	if(!(GAME_STATE & RUNLEVELS_PLAYING))
 		to_chat(src, "You cannot attack people before the game has started.")
 		return FALSE
@@ -258,6 +264,9 @@
 
 	if(check_sting(src, A))
 		return FALSE
+
+	if(a_intent != I_HELP)
+		reset_pixel_shift()
 
 	return 1
 
@@ -338,13 +347,24 @@
 
 /atom/proc/AltClick(mob/user)
 	var/turf/T = get_turf(src)
-	if(!T || !user.TurfAdjacent(T))
+	if(!user.TurfAdjacentVisible(T))
 		return FALSE
-	if(T && (isturf(loc) || isturf(src)) && user.TurfAdjacent(T))
+	if(isturf(loc) || isturf(src))
 		user.set_listed_turf(T)
 
 /mob/proc/TurfAdjacent(turf/T)
 	return T.AdjacentQuick(src)
+
+/mob/proc/TurfAdjacentVisible(turf/T)
+	if(!T || !TurfAdjacent(T))
+		return FALSE
+	var/client/view_client = canon_client || client
+	if(!view_client)
+		return FALSE
+	var/atom/view_center = view_client.eye || src
+	if(!view_center)
+		return FALSE
+	return T in view(view_client.view || world.view, view_center)
 
 /**
  * Alt Shift click
@@ -407,6 +427,7 @@
 	return
 
 /mob/living/LaserEyes(atom/A, params)
+	reset_pixel_shift()
 	setClickCooldown(4)
 	var/turf/T = get_turf(src)
 	src.visible_message(SPAN_DANGER("\The [src]'s eyes flare with ruby light!"))
@@ -460,17 +481,29 @@ GLOBAL_LIST(click_catchers)
 	mouse_opacity = MOUSE_OPACITY_OPAQUE
 	screen_loc = "CENTER-7,CENTER-7"
 
+/atom/movable/screen/click_catcher/Initialize()
+	. = ..()
+	RegisterSignal(SSmapping, COMSIG_PLANE_OFFSET_INCREASE, PROC_REF(offset_increased))
+	offset_increased(SSmapping, 0, SSmapping.max_plane_offset)
+
+/atom/movable/screen/click_catcher/proc/offset_increased(datum/source, old_offset, new_offset)
+	SIGNAL_HANDLER
+	SET_PLANE_W_SCALAR(src, initial(plane), new_offset)
+
 /atom/movable/screen/click_catcher/Destroy()
 	SHOULD_CALL_PARENT(FALSE)
 	return QDEL_HINT_LETMELIVE
 
 /proc/create_click_catcher()
-	. = list()
-	for(var/i = 0, i<15, i++)
-		for(var/j = 0, j<15, j++)
-			var/atom/movable/screen/click_catcher/CC = new()
-			CC.screen_loc = "NORTH-[i],EAST-[j]"
-			. += CC
+	// Hit testing covers the same 15 tiles inward from the northeast corner.
+	// Click() obtains the target turf and its icon pixels from screen-loc.
+	var/atom/movable/screen/click_catcher/catcher = new()
+	var/icon/hit_area = icon('icons/effects/lighting_overlay.dmi', "transparent")
+	hit_area.Scale(15 * world.icon_size, 15 * world.icon_size)
+	catcher.icon = hit_area
+	catcher.icon_state = ""
+	catcher.screen_loc = "EAST-14,NORTH-14"
+	return list(catcher)
 
 /atom/movable/screen/click_catcher/Click(location, control, params)
 	var/list/modifiers = params2list(params)

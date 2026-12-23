@@ -6,6 +6,8 @@ ABSTRACT_TYPE(/obj/item/voidsuit_modkit/rig)
 	suit_options = null
 	/// The RIG type and subtypes this kit fits.
 	var/target_rig_type
+	/// Whether to use the kit's description on the finished control module.
+	var/apply_description = FALSE
 	/// Contained sprite sheet and base state for the control module and its pieces.
 	var/appearance_icon
 	var/appearance_state
@@ -32,12 +34,12 @@ ABSTRACT_TYPE(/obj/item/voidsuit_modkit/rig)
 		to_chat(user, SPAN_NOTICE("\The [suit] already has this finish."))
 		return
 
-	suit.set_modkit_appearance(type, user)
+	suit.set_modkit_appearance(type, user, apply_description ? desc : null)
 	to_chat(user, SPAN_NOTICE("You apply \the [src] to \the [suit]."))
 	playsound(suit, 'sound/weapons/blade_open.ogg', 50, TRUE)
 	qdel(src)
 
-/obj/item/rig/proc/set_modkit_appearance(obj/item/voidsuit_modkit/rig/modkit_type, mob/applier)
+/obj/item/rig/proc/set_modkit_appearance(obj/item/voidsuit_modkit/rig/modkit_type, mob/applier, modkit_desc)
 	var/datum/previous_applier = modkit_applier?.resolve()
 	if(previous_applier)
 		UnregisterSignal(previous_applier, COMSIG_ROUND_DEPARTURE)
@@ -47,6 +49,12 @@ ABSTRACT_TYPE(/obj/item/voidsuit_modkit/rig)
 		var/datum/departure_source = applier.mind ? applier.mind : applier
 		modkit_applier = WEAKREF(departure_source)
 		RegisterSignal(departure_source, COMSIG_ROUND_DEPARTURE, PROC_REF(on_modkit_applier_departure))
+
+	if(!appearance_modkit)
+		modkit_original_desc = desc
+	desc = isnull(modkit_desc) ? modkit_original_desc : modkit_desc
+	if(!modkit_type)
+		modkit_original_desc = null
 
 	appearance_modkit = modkit_type
 	icon = modkit_type ? initial(modkit_type.appearance_icon) : initial(icon)

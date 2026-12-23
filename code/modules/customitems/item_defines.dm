@@ -1003,12 +1003,12 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 
 /obj/item/clothing/suit/storage/fluff/nietz_coat/Initialize(mapload)
 	. = ..()
-	AddOverlays(emissive_appearance(icon, "[icon_state]-emissive", alpha = src.alpha))
+	AddOverlays(emissive_appearance(icon, "[icon_state]-emissive", src, alpha = src.alpha))
 
 /obj/item/clothing/suit/storage/fluff/nietz_coat/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
 	var/image/I = ..()
 	if(slot == slot_wear_suit_str)
-		I.AddOverlays(emissive_appearance(mob_icon, "[mob_state]-emissive", alpha = src.alpha))
+		I.AddOverlays(emissive_appearance(mob_icon, "[mob_state]-emissive", H, alpha = src.alpha))
 	return I
 
 /obj/item/organ/external/leg/right/fluff/nines_autakh // Prosthetic Aut'akh Left Leg - Hazel #S-H9.09 - hazelmouse
@@ -1307,6 +1307,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	color = COLOR_HUMAN_BLOOD
 	anchored = TRUE
 	unacidable = TRUE
+	plane = FLOOR_PLANE
 	layer = RUNE_LAYER
 	mouse_opacity = MOUSE_OPACITY_OPAQUE
 
@@ -1761,5 +1762,6 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	This one is made with complex, long interlocking plates, which make it unable to be worn by non-humans and only truly comfortable to offworlders. \
 	It is painted with a unique snow-white pattern and has corporate-workplace-safety-approved neon hazard stripes for visibility."
 	target_rig_type = /obj/item/rig/ce
+	apply_description = TRUE
 	appearance_icon = 'icons/obj/custom_items/squidqueenrig_emissive.dmi'
 	appearance_state = "squidqueen_ce_rig"

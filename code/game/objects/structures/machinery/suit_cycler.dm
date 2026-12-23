@@ -38,6 +38,8 @@
 	req_access = list(/datum/access/horizon/captain::id, /datum/access/horizon/heads::id)
 	/// PLEASE HOLD.
 	var/active = FALSE
+	/// Pending repair/refit timer, canceled if the cycler loses power.
+	var/job_timer
 	/// The cycler won't start with a living thing inside it unless safeties are off.
 	var/safeties = TRUE
 	/// If this is > 0, the cycler is decontaminating whatever is inside it.
@@ -73,6 +75,7 @@
 /obj/structure/machinery/suit_cycler/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "ALT-click the [src] to lock or unlock it (if you have the appropriate ID access)."
+	. += "If power is lost while the cycler is unlocked, use an empty hand on it to manually remove equipment."
 
 /obj/structure/machinery/suit_cycler/Initialize(mapload, d = 0, populate_parts = TRUE)
 	. = ..()
@@ -95,6 +98,8 @@
 		qdel(src)
 
 /obj/structure/machinery/suit_cycler/Destroy()
+	if(job_timer)
+		deltimer(job_timer)
 	if(occupant)
 		occupant.dropInto(loc)
 		occupant.reset_view()
@@ -134,7 +139,7 @@
 		var/image/panel = image(icon, "panel", layer = ABOVE_HUMAN_LAYER)
 		AddOverlays(panel)
 
-	var/mutable_appearance/lights_emissive = emissive_appearance(icon, "light_radiation")
+	var/mutable_appearance/lights_emissive = emissive_appearance(icon, "light_radiation", src)
 	if(irradiating)
 		var/image/irradiating_lights = overlay_image(icon, "light_radiation")
 		AddOverlays(list(
@@ -184,7 +189,7 @@
 	if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
 		if(M.client)
 			M.client.perspective = EYE_PERSPECTIVE
-			M.client.eye = src
+			M.client.set_eye(src)
 		user.visible_message("<b>\The [user]</b> climbs into \the [src].", SPAN_NOTICE("You climb into \the [src]."), vision_distance = 3)
 		M.forceMove(src)
 		occupant = M
@@ -217,7 +222,7 @@
 			return FALSE
 		if(target.client)
 			target.client.perspective = EYE_PERSPECTIVE
-			target.client.eye = src
+			target.client.set_eye(src)
 		target.forceMove(src)
 		occupant = target
 		add_fingerprint(user)
@@ -255,6 +260,8 @@
 	..()
 
 /obj/structure/machinery/suit_cycler/AltClick(mob/user)
+	if(active || (stat & (BROKEN|NOPOWER)) || use_check_and_message(user))
+		return
 	if(Adjacent(user))
 		add_fingerprint(user)
 		if(electrified != 0)
@@ -268,6 +275,8 @@
 			else
 				playsound(src, 'sound/machines/terminal/terminal_button01.ogg', 35, FALSE)
 			balloon_alert(user, locked ? "locked" : "unlocked")
+			update_icon()
+			SStgui.update_uis(src)
 		else
 			to_chat(user, SPAN_WARNING("Access denied."))
 			playsound(src, 'sound/machines/terminal/terminal_error.ogg', 25, FALSE)
@@ -293,6 +302,35 @@
 
 	if(panel_open)
 		wires.interact(user)
+		return
+
+	if((stat & NOPOWER) && !(stat & BROKEN))
+		if(use_check_and_message(user, USE_DISALLOW_SILICONS))
+			return
+		if(active || locked)
+			to_chat(user, SPAN_WARNING("\The [src] is locked."))
+			return
+		var/list/components = list()
+		for(var/obj/item/component in list(suit, helmet, boots, mask))
+			components[component.name] = component
+		var/choice = tgui_input_list(user, "Remove which component?", "Suit Cycler", components)
+		if(QDELETED(src) || !choice || active || locked || use_check_and_message(user, USE_DISALLOW_SILICONS))
+			return
+		var/obj/item/component = components[choice]
+		if(QDELETED(component) || component.loc != src)
+			return
+		if(component == suit)
+			suit = null
+		else if(component == helmet)
+			helmet = null
+		else if(component == boots)
+			boots = null
+		else if(component == mask)
+			mask = null
+		component.forceMove(get_turf(src))
+		user.put_in_hands(component)
+		update_icon()
+		SStgui.update_uis(src)
 		return
 
 	if(..() || stat & (BROKEN|NOPOWER))
@@ -332,6 +370,11 @@
 /obj/structure/machinery/suit_cycler/ui_act(action, params)
 	. = ..()
 	if(.)
+		return
+
+	if(active || (stat & (BROKEN|NOPOWER)))
+		return
+	if(locked && action != "toggle_lock")
 		return
 
 	if(action == "eject_suit")
@@ -399,8 +442,7 @@
 		active = TRUE
 		START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
 		update_icon()
-		addtimer(CALLBACK(src, PROC_REF(repair_suit)), 10 SECONDS)
-		addtimer(CALLBACK(src, PROC_REF(finished_job)), 10 SECONDS)
+		job_timer = addtimer(CALLBACK(src, PROC_REF(complete_job), "repair"), 10 SECONDS, TIMER_STOPPABLE)
 
 	else if(action == "apply_paintjob")
 		if(!suit && !helmet)
@@ -421,8 +463,7 @@
 		active = TRUE
 		START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
 		update_icon()
-		addtimer(CALLBACK(src, PROC_REF(apply_paintjob)), 10 SECONDS)
-		addtimer(CALLBACK(src, PROC_REF(finished_job)), 10 SECONDS)
+		job_timer = addtimer(CALLBACK(src, PROC_REF(complete_job), "refit"), 10 SECONDS, TIMER_STOPPABLE)
 
 	else if(action == "toggle_lock")
 		if(src.allowed(usr))
@@ -446,6 +487,8 @@
 		SStgui.update_uis(src)
 
 		sleep(10)
+		if(!active || !irradiating || (stat & (BROKEN|NOPOWER)))
+			return
 		if(helmet)
 			if(radiation_level > 2)
 				helmet.decontaminate()
@@ -479,16 +522,10 @@
 
 	electrified = max(electrified - seconds_per_tick, 0)
 	if(active && stat & (BROKEN|NOPOWER))
-		active = FALSE
-		irradiating = 0
-		electrified = 0
-		update_icon()
+		cancel_job()
 		return
 
 	if(irradiating <= 0)
-		finished_job()
-		irradiating = 0
-		update_icon()
 		return
 
 	irradiating = max(irradiating - seconds_per_tick, 0)
@@ -501,6 +538,37 @@
 		if(radiation_level > 1)
 			occupant.take_organ_damage(0, radiation_level + rand(1, 3))
 		occupant.apply_damage(radiation_level * 10, DAMAGE_RADIATION, damage_flags = DAMAGE_FLAG_DISPERSED)
+
+	if(!irradiating)
+		finished_job()
+
+/obj/structure/machinery/suit_cycler/power_change()
+	. = ..()
+	if(active && (stat & NOPOWER))
+		cancel_job()
+
+/obj/structure/machinery/suit_cycler/proc/cancel_job()
+	if(job_timer)
+		deltimer(job_timer)
+		job_timer = null
+	active = FALSE
+	irradiating = 0
+	electrified = 0
+	update_icon()
+	SStgui.update_uis(src)
+
+/obj/structure/machinery/suit_cycler/proc/complete_job(operation)
+	job_timer = null
+	if(!active)
+		return
+	if(stat & (BROKEN|NOPOWER))
+		cancel_job()
+		return
+	if(operation == "repair")
+		repair_suit()
+	else if(operation == "refit")
+		apply_paintjob()
+	finished_job()
 
 /obj/structure/machinery/suit_cycler/proc/finished_job()
 	visible_message("[icon2html(src, viewers(get_turf(src)))] <span class='notice'>\The [src] pings loudly.</span>", visible_message_flags = LOCAL_MESSAGE)
@@ -538,7 +606,7 @@
 		return
 
 	if(occupant.client)
-		occupant.client.eye = occupant.client.mob
+		occupant.client.set_eye(occupant.client.mob)
 		occupant.client.perspective = MOB_PERSPECTIVE
 
 	occupant.forceMove(get_turf(src))

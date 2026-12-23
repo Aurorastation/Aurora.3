@@ -96,10 +96,15 @@
 	. = ..()
 
 
+/mob/living/carbon/human/handle_spaceslipping()
+	if(isoffworlder(src))
+		return FALSE
+	return ..()
+
 /mob/living/carbon/human/slip_chance(var/prob_slip = 5)
 	if(!..())
 		return 0
-	if(SEND_SIGNAL(src, COMSIG_GET_SLIP_MODIFIERS) & COMPONENT_PREVENT_SLIP)
+	if(SEND_SIGNAL(src, COMSIG_GET_SLIP_MODIFIERS, &prob_slip) & COMPONENT_PREVENT_SLIP)
 		return 0
 
 	prob_slip -= length(get_empty_hand_slots()) * 2
@@ -196,7 +201,7 @@
 		return
 	var/turf/current = get_turf(src)
 	var/turf/above = current ? GET_TURF_ABOVE(current) : null
-	var/state = above && isopenturf(above) ? "uphint1" : "uphint0"
+	var/state = above?.can_look_through() ? "uphint1" : "uphint0"
 	if(hud_used?.set_vital("up hint", state))
 		SEND_SIGNAL(src, COMSIG_HUMAN_UP_HINT_CHANGED)
 

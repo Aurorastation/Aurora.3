@@ -115,6 +115,7 @@
 	rock_colors = list("#b2abbf")
 	generated_name = FALSE
 	ring_chance = 0
+	tractorable = FALSE
 
 /obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/ice/chandras/update_icon()
 	return
@@ -135,6 +136,7 @@
 	generated_name = FALSE
 	ring_chance = 0
 	place_near_main = null
+	tractorable = FALSE
 
 /obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/dumas/update_icon()
 	return

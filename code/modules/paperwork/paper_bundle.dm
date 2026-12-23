@@ -299,7 +299,8 @@
 		if(istype(O, /obj/item/paper))
 			var/image/img = image('icons/obj/bureaucracy.dmi', O.icon_state)
 			img.pixel_x -= min(1*i, 2)
-			img.pixel_y -= min(1*i, 2)
+			// On SIDE_MAP, pixel_y would sort the lower sheets in front of the clip.
+			img.pixel_z = -min(i, 2)
 			pixel_x = min(0.5*i, 1)
 			pixel_y = min(  1*i, 2)
 			underlays += img

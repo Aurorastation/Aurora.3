@@ -43,6 +43,8 @@
 	var/background_trait
 	/// Origin or culture paths that receive this quirk for 0 points and 0 slots.
 	var/list/free_origins = list()
+	/// Origin paths that always grant this quirk, without spending points or slots.
+	var/list/required_origins = list()
 
 /**
  * Returns whether this quirk may be selected for the supplied character
@@ -63,6 +65,8 @@
 /singleton/quirk/proc/is_free_for_background(datum/preferences/preferences)
 	if(!preferences)
 		return FALSE
+	if(is_required_for_background(preferences))
+		return TRUE
 	var/origin_path = text2path(preferences.origin)
 	var/culture_path = text2path(preferences.culture)
 	if(length(free_origins) && ((origin_path in free_origins) || (culture_path in free_origins)))
@@ -74,6 +78,10 @@
 			return TRUE
 	return FALSE
 
+/// Mandatory background quirks are derived from the current origin, rather than saved as player selections.
+/singleton/quirk/proc/is_required_for_background(datum/preferences/preferences)
+	return preferences && (text2path(preferences.origin) in required_origins)
+
 /// Returns the point cost for this quirk given the character's current preferences.
 /singleton/quirk/proc/get_point_cost(datum/preferences/preferences)
 	return is_free_for_background(preferences) ? 0 : point_cost
@@ -84,6 +92,8 @@
 
 /// Returns the description shown in character setup for this quirk.
 /singleton/quirk/proc/get_description(datum/preferences/preferences)
+	if(is_required_for_background(preferences))
+		return "[description] (Required by your character's origin.)"
 	if(is_free_for_background(preferences))
 		return "[description] (Free from your character's background.)"
 	return description
@@ -250,6 +260,12 @@
 	legacy_names = list("Major Hemophilia")
 	trait_type = TRAIT_DISABILITY_HEMOPHILIA_MAJOR
 
+/singleton/quirk/hemophilia/major/can_select(datum/preferences/preferences)
+	return !(/singleton/quirk/organ_scarring/heart in preferences?.quirks) && !(/singleton/quirk/will_to_die in preferences?.quirks) && !(/singleton/quirk/pathetic in preferences?.quirks)
+
+/singleton/quirk/hemophilia/major/get_unavailable_reason(datum/preferences/preferences)
+	return "Cannot be combined with Scarred Organ: Heart, Will To Die, or Pathetic."
+
 ABSTRACT_TYPE(/singleton/quirk/organ_scarring)
 	name = "Organ Scarring"
 	slot_cost = 0
@@ -281,6 +297,14 @@ ORGAN_QUIRK(heart, "Heart", BP_HEART, "Your Heart is permanently scarred, reduci
 /singleton/quirk/organ_scarring/heart
 	point_cost = -1
 	slot_cost = 1
+
+/singleton/quirk/organ_scarring/heart/can_select(datum/preferences/preferences)
+	return !(/singleton/quirk/will_to_die in preferences?.quirks) && !(/singleton/quirk/pathetic in preferences?.quirks) && !(/singleton/quirk/hemophilia/major in preferences?.quirks)
+
+/singleton/quirk/organ_scarring/heart/get_unavailable_reason(datum/preferences/preferences)
+	if(/singleton/quirk/hemophilia/major in preferences?.quirks)
+		return "Cannot be combined with Major Hemophilia."
+	return "Cannot be combined with Will To Die or Pathetic: combined circulation penalties can cause brain damage without an injury."
 
 /singleton/quirk/organ_scarring/heart/on_post_spawn(mob/living/carbon/human/character, selection)
 	..()
@@ -346,6 +370,11 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	category = /singleton/quirk_category/sensory
 	element_type = /datum/element/light_sensitivity
 	legacy_names = list("Photosensitivity")
+	required_origins = list(
+		/singleton/origin_item/origin/jupiter_eur,
+		/singleton/origin_item/origin/himeo,
+		/singleton/origin_item/origin/caria
+	)
 
 /singleton/quirk/nyctophobia
 	slot_cost = 0
@@ -354,6 +383,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	category = /singleton/quirk_category/mental
 	element_type = /datum/element/dark_afraid
 	legacy_names = list("Nyctophobia")
+	required_origins = list(/singleton/origin_item/origin/assunzione)
 
 /singleton/quirk/frail
 	slot_cost = 0
@@ -478,9 +508,13 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	point_cost = -1
 
 /singleton/quirk/pathetic/can_select(datum/preferences/preferences)
-	return !(/singleton/quirk/peak_physicality in preferences?.quirks)
+	return !(/singleton/quirk/peak_physicality in preferences?.quirks) && !(/singleton/quirk/organ_scarring/heart in preferences?.quirks) && !(/singleton/quirk/hemophilia/major in preferences?.quirks)
 
 /singleton/quirk/pathetic/get_unavailable_reason(datum/preferences/preferences)
+	if(/singleton/quirk/hemophilia/major in preferences?.quirks)
+		return "Cannot be combined with Major Hemophilia."
+	if(/singleton/quirk/organ_scarring/heart in preferences?.quirks)
+		return "Cannot be combined with Scarred Organ: Heart: combined circulation penalties can cause brain damage without an injury."
 	return "Cannot be combined with Peak Physicality."
 
 /singleton/quirk/pathetic/on_post_spawn(mob/living/carbon/human/character, selection)
@@ -501,9 +535,13 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	return tenacity?.get_cost(tenacity_level) || 0
 
 /singleton/quirk/will_to_die/can_select(datum/preferences/preferences)
-	return get_tenacity_points(preferences) > 0
+	return get_tenacity_points(preferences) > 0 && !(/singleton/quirk/organ_scarring/heart in preferences?.quirks) && !(/singleton/quirk/hemophilia/major in preferences?.quirks)
 
 /singleton/quirk/will_to_die/get_unavailable_reason(datum/preferences/preferences)
+	if(/singleton/quirk/hemophilia/major in preferences?.quirks)
+		return "Cannot be combined with Major Hemophilia."
+	if(/singleton/quirk/organ_scarring/heart in preferences?.quirks)
+		return "Cannot be combined with Scarred Organ: Heart: combined circulation penalties can cause brain damage without an injury."
 	return "Requires at least 1 point spent in Tenacity."
 
 /singleton/quirk/will_to_die/get_point_cost(datum/preferences/preferences)
@@ -619,6 +657,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 		/singleton/origin_item/origin/wastelander
 	)
 
-/singleton/quirk/rad_resistance/on_spawn(mob/character, selection)
+/singleton/quirk/rad_resistance/on_spawn(mob/living/carbon/human/character, selection)
 	..()
-	character?.AddComponent(/datum/component/armor, list(RAD = ARMOR_RAD_MINOR))
+	var/datum/component/armor/armor_component = character.LoadComponent(character.species.natural_armor_type, list())
+	armor_component.set_quirk_radiation_resistance(TRUE)

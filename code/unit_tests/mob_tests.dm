@@ -201,6 +201,28 @@
 
 	return 1	// return 1 to show we're done and don't want to recheck the result.
 
+/datum/unit_test/organ_night_vision
+	name = "MOB: Night eyes brighten darkness and restore normal vision when disabled"
+	groups = list("mob")
+
+/datum/unit_test/organ_night_vision/start_test()
+	var/turf/site = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(site, "No test turf is available.")
+	for(var/species_name in list(SPECIES_TAJARA, SPECIES_VAURCA_WORKER))
+		var/mob/living/carbon/human/user = new(site, species_name)
+		var/obj/item/organ/internal/eyes/night/eyes = user.get_eyes()
+		TEST_ASSERT(istype(eyes), "[species_name] spawned without night eyes.")
+		user.update_sight()
+		var/original_cutoff = user.lighting_cutoff
+		eyes.enable_night_vision()
+		user.update_sight()
+		TEST_ASSERT_EQUAL(user.lighting_cutoff, LIGHTING_CUTOFF_VERY_HIGH, "[species_name] lost night vision on sight refresh.")
+		eyes.disable_night_vision()
+		TEST_ASSERT_EQUAL(user.lighting_cutoff, original_cutoff, "[species_name] retained night vision after disabling it.")
+		qdel(user)
+	TEST_PASS("Both species retain night vision across sight updates and can switch it off.")
+	return TRUE
+
 /datum/unit_test/closed_eyes
 	name = "MOB: Closing eyes blinds and protects from flashes"
 	groups = list("mob")
@@ -958,8 +980,9 @@
 	groups = list("mob")
 
 /datum/unit_test/mech_sidebar/start_test()
-	var/mob/living/heavy_vehicle/premade/ripley/mech = new(locate(8, 7, 1))
-	var/mob/living/carbon/human/pilot = new(locate(8, 6, 1))
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	var/mob/living/heavy_vehicle/premade/ripley/mech = new(T)
+	var/mob/living/carbon/human/pilot = new(T)
 	mech.hatch_closed = FALSE
 	TEST_ASSERT(mech.enter(pilot, TRUE), "Could not enter the power loader.")
 	TEST_ASSERT(pilot.piloted_mech() == mech, "The pilot has no cockpit.")
@@ -1000,9 +1023,11 @@
 	TEST_ASSERT(changed != plain && length(layers) == 3, "Overlay changes did not invalidate the cached thumbnail.")
 	TEST_ASSERT(layers[1]["x"] == -2 && layers[3]["y"] == 3, "Thumbnail layer order or offsets changed.")
 	TEST_ASSERT(layers[2]["src"] == plain["layers"][1]["src"], "The underlying frame was not reused.")
-	item.underlays.Cut()
-	item.overlays.Cut()
-	TEST_ASSERT(hud_sprite(item) == plain, "Removed overlays left a stale preview.")
+	item.underlays -= under
+	item.overlays -= over
+	var/list/restored = hud_sprite(item)
+	TEST_ASSERT(json_encode(restored["layers"]) == json_encode(plain["layers"]), "Removed overlays left a stale preview.")
+	TEST_ASSERT(hud_sprite(item) == restored, "The restored appearance was not cached.")
 	qdel(item)
 
 	var/obj/item/modular_computer/handheld/pda/device = new
@@ -1087,6 +1112,25 @@
 	TEST_ASSERT(H.m_intent == M_RUN && !hud.move_intent, "Could not change movement without a button.")
 	H.a_intent_change(I_GRAB)
 	TEST_ASSERT(H.a_intent == I_GRAB && !hud.action_intent, "Could not change intent without a button.")
+
+	var/obj/item/organ/internal/augment/phoronic/ftlcast/implant = new(T)
+	implant.forceMove(H)
+	H.handle_actions()
+	TEST_ASSERT(implant.action && !implant.action.button, "Expected a phoronic action without a native HUD button.")
+	implant.independent_recharge_until = world.time + 15 SECONDS
+	var/list/countdown = implant.action.get_button_status()
+	TEST_ASSERT(countdown?["label"] == "0:15" && countdown["dim"], "Missing augment recharge countdown.")
+	implant.transmitted = TRUE
+	var/list/implant_entry
+	for(var/list/entry in hud.toolbar.item_action_data(H))
+		if(entry["ref"] == REF(implant.action))
+			implant_entry = entry
+			break
+	TEST_ASSERT(implant_entry && implant_entry["status"]?["label"] == "SPENT", "Spent status must override the recharge countdown.")
+	implant.forceMove(T)
+	H.handle_actions()
+	TEST_ASSERT(!(implant.action in H.actions), "Removed augment action stayed on the sidebar.")
+	qdel(implant)
 	qdel(H)
 
 	var/mob/living/silicon/robot/R = new(T)
@@ -2074,6 +2118,16 @@
 			locations += inv_slot.ui_loc
 		TEST_ASSERT_EQUAL(user.get_held_item_slot_side(BP_L_HAND_UPPER), BP_L_HAND, "The upper left grasper is not mapped to left-hand sprites.")
 		TEST_ASSERT_EQUAL(user.get_held_item_slot_side(BP_R_HAND_UPPER), BP_R_HAND, "The upper right grasper is not mapped to right-hand sprites.")
+		var/obj/item/reagent_containers/food/drinks/drinkingglass/glass = new(T)
+		glass.reagents.add_reagent(/singleton/reagent/drink/toothpaste/sedantian_firestorm, 20)
+		TEST_ASSERT(user.equip_to_slot_if_possible(glass, BP_L_HAND_UPPER), "Could not hold a glass in the upper hand.")
+		glass.update_icon()
+		TEST_ASSERT_EQUAL(glass.icon_state, "sedantian_firestorm", "Refreshing a held glass lost its drink sprite.")
+		glass.reagents.clear_reagents()
+		TEST_ASSERT_EQUAL(glass.icon_state, initial(glass.icon_state), "Emptying the glass retained its drink sprite.")
+		user.drop_from_inventory(glass)
+		qdel(glass)
+
 		var/obj/item/reservation_test/first = new(T)
 		var/obj/item/reservation_test/second = new(T)
 		TEST_ASSERT(user.equip_to_slot_if_possible(first, BP_L_HAND) && first.reserve_support_hand(user), "Could not reserve the ordinary pair of hands.")

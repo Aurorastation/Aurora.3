@@ -1,14 +1,92 @@
-# Style Guide
-This is the style you must follow when writing code. It's important to note that large parts of the codebase do not consistently follow these rules, but this does not free you of the requirement to follow them. Exceptions might be granted (primarily for ports) at the discretion of the devs.
+# Coding and Style Standards
+
+This is the authoritative guide for implementation conventions and is required
+reading before making code changes. For contribution policies and the pull
+request process, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+It's important to note that large parts of the codebase do not consistently follow these rules, but this does not free you of the requirement to follow them. Exceptions might be granted (primarily for ports) at the discretion of the devs.
 
 Thank you to /tg/station for the original style guide, from which this was adapted from.
 
-1. [General Guidelines](#general-guidelines)
-2. [Paths and Inheritence](#paths-and-inheritence)
-3. [Variables](#variables)
-4. [Procs](#procs)
-5. [Macros](#macros)
-6. [Documentation](#documentation)
+## Contents
+
+- [Coding and Style Standards](#coding-and-style-standards)
+	- [Contents](#contents)
+	- [General Guidelines](#general-guidelines)
+		- [Tabs, not spaces](#tabs-not-spaces)
+		- [Control statements](#control-statements)
+			- [Iteration over ranges and lists](#iteration-over-ranges-and-lists)
+		- [Operators](#operators)
+			- [Spacing](#spacing)
+			- [Use](#use)
+		- [Use static instead of global](#use-static-instead-of-global)
+		- [Use early returns (also called guard clauses)](#use-early-returns-also-called-guard-clauses)
+		- [No magic numbers or strings](#no-magic-numbers-or-strings)
+		- [Use our time defines](#use-our-time-defines)
+	- [Paths and Inheritance](#paths-and-inheritance)
+		- [All BYOND paths must contain the full path](#all-byond-paths-must-contain-the-full-path)
+		- [Type paths must begin with a `/`](#type-paths-must-begin-with-a-)
+		- [Type paths must be snake case](#type-paths-must-be-snake-case)
+		- [Datum type paths must began with "datum"](#datum-type-paths-must-began-with-datum)
+		- [Abstract types](#abstract-types)
+	- [Variables](#variables)
+		- [Use `var/name` format when declaring variables](#use-varname-format-when-declaring-variables)
+		- [Use descriptive and obvious names](#use-descriptive-and-obvious-names)
+			- [Time units in names](#time-units-in-names)
+		- [Don't use abbreviations](#dont-use-abbreviations)
+		- [Declare types whenever possible](#declare-types-whenever-possible)
+		- [Naming things when typecasting](#naming-things-when-typecasting)
+		- [Name things as directly as possible](#name-things-as-directly-as-possible)
+		- [Avoid negative variable names](#avoid-negative-variable-names)
+		- [Exceptions to variable names](#exceptions-to-variable-names)
+		- [initial() versus ::](#initial-versus-)
+		- [Vars should not be accessed with the runtime operator `:` whenever possible](#vars-should-not-be-accessed-with-the-runtime-operator--whenever-possible)
+		- [Text variables](#text-variables)
+	- [Procs](#procs)
+		- [Getters and setters](#getters-and-setters)
+		- [When passing vars through New() or Initialize()'s arguments, use src.var](#when-passing-vars-through-new-or-initializes-arguments-use-srcvar)
+		- [Prefer named arguments when the meaning is not obvious.](#prefer-named-arguments-when-the-meaning-is-not-obvious)
+		- [Only meaningful returns](#only-meaningful-returns)
+		- [Appropriately mark the procs in the declaration with the applicable markers](#appropriately-mark-the-procs-in-the-declaration-with-the-applicable-markers)
+		- [Respect the proc signature when inheriting from it](#respect-the-proc-signature-when-inheriting-from-it)
+		- [If inherited procs are not meant to call the parent, mark it](#if-inherited-procs-are-not-meant-to-call-the-parent-mark-it)
+		- [Call the parent at the start of the proc](#call-the-parent-at-the-start-of-the-proc)
+		- [If something happens in either cases, do it before the conditional](#if-something-happens-in-either-cases-do-it-before-the-conditional)
+		- [Separate logical blocks with empty lines](#separate-logical-blocks-with-empty-lines)
+		- [Use typed procs where possible](#use-typed-procs-where-possible)
+		- [Multi-lining](#multi-lining)
+		- [No useless variables in procs](#no-useless-variables-in-procs)
+		- [Passthrough arguments to a proc](#passthrough-arguments-to-a-proc)
+		- [Single calls to procs with nullcheck](#single-calls-to-procs-with-nullcheck)
+	- [Lifecycle and Runtime Conventions](#lifecycle-and-runtime-conventions)
+		- [Initialize() over New()](#initialize-over-new)
+		- [qdel() and Destroy() usage](#qdel-and-destroy-usage)
+		- [HTML styling for user output](#html-styling-for-user-output)
+		- [Usage of forceMove](#usage-of-forcemove)
+		- [Regarding the variable usr](#regarding-the-variable-usr)
+		- [Reserved argument names](#reserved-argument-names)
+		- [Avoid `in world` loops](#avoid-in-world-loops)
+		- [Database prefixing](#database-prefixing)
+		- [Globals](#globals)
+	- [Macros](#macros)
+		- [Language - Hygienic](#language---hygienic)
+		- [Language - Side effects/Pure](#language---side-effectspure)
+		- [Naming](#naming)
+		- [Put macro segments inside parentheses where possible.](#put-macro-segments-inside-parentheses-where-possible)
+		- [Be hygienic where reasonably possible](#be-hygienic-where-reasonably-possible)
+		- [Preserve hygiene using double underscores (`__`) and `do...while (FALSE)`](#preserve-hygiene-using-double-underscores-__-and-dowhile-false)
+		- [Keep anything you use more than once in variables](#keep-anything-you-use-more-than-once-in-variables)
+		- [...but if you must be unhygienic, try to restrict the scope.](#but-if-you-must-be-unhygienic-try-to-restrict-the-scope)
+		- [Don't perform work in an unsuspecting macro](#dont-perform-work-in-an-unsuspecting-macro)
+		- [`#undef` any macros you create, unless they are needed elsewhere](#undef-any-macros-you-create-unless-they-are-needed-elsewhere)
+		- [Use `##` to help with ambiguities](#use--to-help-with-ambiguities)
+		- [For impure/unhygienic defines, use procs/normal code when reasonable](#for-impureunhygienic-defines-use-procsnormal-code-when-reasonable)
+	- [Documentation](#documentation)
+		- [What to document](#what-to-document)
+		- [How to document](#how-to-document)
+		- [Documenting a proc](#documenting-a-proc)
+		- [Documenting a variable/define](#documenting-a-variabledefine)
+		- [Use comments where possible and sensible](#use-comments-where-possible-and-sensible)
 
 ## General Guidelines
 
@@ -53,7 +131,7 @@ for(var/obj/item/items_in_mob_backpack in mob.backpack_contents)
 	// do stuff
 
 // Good! This would indicate that we are assured that the list mob.backpack_contents only contains /obj/item instances
-// we know that because we have declared it as var/list/obj/item/backpack_contents, 
+// we know that because we have declared it as var/list/obj/item/backpack_contents,
 // so we espect the content to be of the correct type already
 for(var/obj/item/items_in_mob_backpack as anything in mob.backpack_contents)
 	// do stuff
@@ -181,9 +259,11 @@ This is good:
 		mob.dothing()
 ````
 
-## Paths and Inheritence
+## Paths and Inheritance
 ### All BYOND paths must contain the full path
 (i.e. absolute pathing)
+
+Use absolute paths for type, proc, and verb definitions.
 
 DM will allow you nest almost any type keyword into a block, such as:
 
@@ -250,7 +330,9 @@ While DM allows other ways of declaring variables, this one should be used for c
 Optimize for readability, not writability. While it is certainly easier to write `M` than `victim`, it will cause issues down the line for other developers to figure out what exactly your code is doing, even if you think the variable's purpose is obvious.
 The **only** exception to this rule is for variables used in short loops, or `for` loops with the well known variables `i` (index, used on a flat list) and `k` (key, used on a keyed list).
 
-#### Any variable or argument that holds time and uses a unit of time other than decisecond must include the unit of time in the name.
+#### Time units in names
+
+Any variable or argument that holds time and uses a unit of time other than decisecond must include the unit of time in the name.
 For example, a proc argument named `delta_time` that marks the seconds between fires could confuse somebody who assumes it stores deciseconds. Naming it `delta_time_seconds` makes this clearer, naming it `seconds_per_tick` makes its purpose even clearer.
 
 ### Don't use abbreviations
@@ -525,7 +607,7 @@ The procs should be marked with the appropriate markers, eg:
 /obj/item/mything/proc/add_mythings(obj/item/mything/other_thing)
 	SHOULD_NOT_SLEEP(TRUE)
 	SHOULD_BE_PURE(TRUE)
-	
+
 	return (value + other_thing.value)
 ```
 
@@ -576,7 +658,7 @@ If something has to be done in any case, do it before the conditional checks and
 // GOOD
 /obj/item/mything/do_something()
 	var/mob/living/carbon/human/human = target // This is happening either way, so it's just repeated code
-	
+
 	if(something)
 		code
 	else
@@ -621,7 +703,8 @@ It's generally a good idea to separate logical blocks with empty lines, eg:
 
 This is in large part arbirary, but you should try to keep the code readable and understandable to a quick glance at it when possible. It is ultimately up to devs discretion if the code is readable and understandable.
 
-## Use typed procs where possible
+### Use typed procs where possible
+
 DM uses classes (types) to group variables and procs, and you should do the same when possible.
 ```dm
 // BAD
@@ -633,7 +716,7 @@ DM uses classes (types) to group variables and procs, and you should do the same
 	return (value + thing_to_sum_with.value)
 ```
 
-## Multi-lining
+### Multi-lining
 
 Whether it's a very long proc call, list, or something else entirely, you should split code across multiple lines when it makes it more readable. This is ultimately up to devs discretion.
 When you do, follow this consistent style:
@@ -691,6 +774,7 @@ AddComponent( \
 Backslashes should **only** be used when necessary, and they are only necessary for macros.
 
 ### No useless variables in procs
+
 With few exceptions (mainly for readability), do not declare variables in procs that do not have any use, eg.
 ```dm
 // BAD, some_var is only used once in the proc and is useless
@@ -717,7 +801,7 @@ With few exceptions (mainly for readability), do not declare variables in procs 
 	var/some_var = (some_other_var || another_var)
 	if(some_var)
 		do_something_else()
-	
+
 	more_code
 
 	if(another_var && some_var)
@@ -780,6 +864,153 @@ Notable exception to this, is in guard statements for procs where it wouldn't ma
 		return
 	head.drop_limb()
 ```
+
+## Lifecycle and Runtime Conventions
+
+### Initialize() over New()
+
+Since the implementation of the Stoned Master Controller, overrides of the `New()` proc have effectively become depracted in favour of `Initialize()` and `LateInitialize()`. In most cases, `Initialize()` is a drop-in replacement for `New()`, however, there are a few considerations to be taken into account when using this. Specifically, `Initialize()` must always return a initialization hint and must always call the superior definition via `..()`. Usually these two are done together, either via the `. = ..()` semantics or with explicit `return ..()` statements.
+
+`LateInitialize()` can be used to manage race conditions during map loading. In the middle of the game, when `mapload = FALSE` in `Initialize()`, `LateInitialize()` is called immediately after the specific atom's `Initialize()` call. However, if `mapload = TRUE`, which it does during map atom initialization, the `LateInitialization()` of an atom is called once all atoms have finished their `Initialization()` calls. Note that `Initialize()` needs to return `INITIALIZE_HINT_LATELOAD` in order for `LateInitialization()` to be called in either case.
+
+Refer to the [wiki](https://github.com/Aurorastation/Aurora.3/wiki/Atom-Initialization) article for further information.
+
+### qdel() and Destroy() usage
+
+All objects with an applicable type need to be deleted by `qdel()`, as opposed to the regular `del()` proc. While conducting this action, make sure you remove all possible references to the object you assign for deletion _after_ calling `qdel()`. This will enable the garbage collector to handle the objects assigned to it at its own pace, thus reducing lag in the long run.
+
+An example of how to use `qdel()`:
+
+```DM
+/obj/item/plate
+	var/obj/item/cake/cake
+
+/obj/item/plate/Initialize()
+	. = ..()
+	cake = new()
+
+// Eat the cake and destroy the cake object.
+/obj/item/plate/proc/eat_cake()
+	qdel(cake)	// Call qdel()
+	cake = null	// Set local reference to null to assist the GC.
+```
+
+The `Destroy()` proc for objects should be defined, if there are any special operations that need to be conducted when an object is assigned for destruction with `qdel()`. Normally, it would set all object references that that specific item may contain to null, and destroy them as necessary. It is important to know that the best case scenario for the garbage collector is this: an object passed to it should not reference, or be referenced by any other ingame object.
+
+Note that any modified `Destroy()` proc must always **call its superior definition `..()`** and **must return a deletion hint.** Usually the hint passed down from the superior definition is returned, via `. = ..()` or an explicit `return ..()` statement.
+
+An example of how to define `Destroy()` for an item that needs it:
+
+```DM
+/obj/item/plate
+	var/obj/item/cake/cake
+
+/obj/item/plate/Initialize()
+	. = ..()
+	cake = new()
+
+/obj/item/plate/Destroy()
+	if (src.cake)	// We potentially have a reference.
+		qdel(cake)	// Delete the referenced item -- this doesn't always have to be done.
+		cake = null	// Set the pointer to null. This is the important bit.
+					// All pointers that the plate item contains are now null. This will speed up the GC.
+
+	return ..()		// Return the original definition of the proc.
+```
+
+`qdel()` is **not** capable of handling the following types of objects:
+
+- file
+- savefile
+- SQLLite object
+- list objects.
+- turfs
+- areas (Note that these shouldn't be deleted at all)
+
+You will have to use the regular `del()` proc to delete any object of that type (except for `/turf`, which should use `ChangeTurf()`).
+
+More details on qdel, Garbage, and `Destroy()` are available [on the wiki](https://github.com/Aurorastation/Aurora.3/wiki/Garbage%2C-qdel%2C-and-Destroy).
+
+### HTML styling for user output
+
+All text output to the user, specially if the output operator `<<` is used, should be formatted in proper HTML. DM text macros for styling, such as `\red` and `\blue`, are no longer to be used actively. This will enable the modification of used HTML styling later down the line, via the centralized .css files. It will also enable a switch from an output panel, to other output methods.
+
+For reference, here are the standard span classes for user output, and the correlation between them and the DM text macros:
+
+- `<span class='danger'></span>` corresponds to `\red` and is bold.
+- `<span class='warning'></span>` also corresponds to `\red` and is not bold.
+- `<span class='notice'></span>` corresponds to `\blue` and is not bold.
+
+There exist pre-processor macros for using these spans. `span(class, text)` which is the equivalent of typing a string that looks like this: `"<span class='[class]'>[text]</span>"` and macros such as `SPAN_WARNING(text)`, `SPAN_NOTICE(text)`, `SPAN_DANGER(text)`. Using the SPAN_X() macros is preferred.
+
+The stylesheet available for use within DM can be found in [code/stylesheet.dm](../../code/stylesheet.dm).
+
+### Usage of forceMove
+
+In order to make `Exited()` and `Entered()` procs more reliable, the usage of `forceMove()` when forcibly moving one item to another location, be it another item or turf, is required. Directly changing an item's loc values will skip over calls to the aforementioned procs, thus making them less useful and more unreliable.
+
+An example of improper item moving:
+
+```DM
+/proc/some_proc(var/obj/A, var/obj/B)
+	A.loc = B	// Simply move A inside B.
+```
+
+An example of proper item moving:
+
+```DM
+/proc/some_proc(var/obj/A, var/obj/B)
+	A.forceMove(B)	// This will call A.loc.Exited() and B.Entered().
+					// The first method does not call either of those.
+```
+
+### Regarding the variable usr
+
+If at all possible, procs outside of verbs and `Topic()` should avoid reliance on `usr`, and instead use a custom argument to specify the user and its expected type. This makes it easier to reuse procs in chains where `usr` is not always defined, and combats against potential security flaws that relying on `usr` can bring.
+
+`usr` must also always be validated to be the expected type!
+
+### Reserved argument names
+
+All BYOND procs have a set list of variables which are implicitly defined in each proc. However, the DM compiler will allow you to reuse these names as names for your custom variables. This should be avoided at all costs, to improve the readability and understanding of code.
+
+A list of reserved argument names instantiated with all procs:
+
+- `vars` being an alias of `src.vars` if `src` exists.
+- `args`
+- `usr`
+- `src`
+
+### Avoid `in world` loops
+
+Due to the amount of instances in the world, utilizing an `in world` loop should be avoided in all instances. In large projects, specially when crawling for types that are not optimized internally by BYOND (only core built-in types are), crawling `in world` will surmount to a very large blocking loop and will almost certainly trigger the infinite loop warning. This forces the specific callstack to sleep at least once.
+
+Note that a for-each loop without an explicit container specified will default to an `in world` loop. This is to say, the following two examples are equivalent:
+
+```DM
+for (var/client/C)
+	qdel(C)
+
+for (var/client/C in world)
+	qdel(C)
+```
+
+### Database prefixing
+
+All tables for the database should be prefixed according to the following list:
+
+- `ss13_` for tables in which ingame data is held.
+- `discord_` for tables in which BOREALIS data is held.
+
+It is crucial that new database migration scripts use the correct ordering (V000 prefix).
+Do not modify already merged scripts, re-use an order prefix or leave gaps in the ordering.
+
+### Globals
+
+All globals must use the defines found in [code/__DEFINES/__globals.dm](../../code/__DEFINES/__globals.dm). This is to store globals inside the Global Controller, allowing us to view and edit them at runtime. Here are a few examples.
+`GLOBAL_VAR(thing)` will create a global variable `var/thing` accessed with `GLOB.thing`.
+`GLOBAL_LIST_INIT(list_of_stuff, list("stuff", "thing"))` will create a global list `var/list/list_of_stuff = list("stuff, thing")` accessed with `GLOB.list_of_stuff`.
+`GLOBAL_DATUM_INIT(cake, /datum/cake, new)` will create a global `/datum/cake/cake` and `new` it, accessed with `GLOB.cake`.
 
 ## Macros
 
@@ -851,7 +1082,7 @@ So, defensively wrap macro bodies with parentheses where possible.
 The same goes for arguments passed to a macro...
 
 ```
-// Guarantee 
+// Guarantee
 #define CALCULATE_TEMPERATURE(base) (T20C + (##base))
 ```
 
@@ -1040,7 +1271,7 @@ Multi-line documentation is done with a `/**` comment immediately above what it 
  */
  ```
 
-In multi-line documentation, you can use `*` to make a bullet point, enclose something in `**` to make it bold, enclose something in `__` to make it italic, and prepend something at the start of the block with `#` to make it a header. 
+In multi-line documentation, you can use `*` to make a bullet point, enclose something in `**` to make it bold, enclose something in `__` to make it italic, and prepend something at the start of the block with `#` to make it a header.
 
 A block surrounded by \`\`\` (in multiline) or \` (in single line) will be rendered as code.
 

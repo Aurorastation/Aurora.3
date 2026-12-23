@@ -57,6 +57,8 @@ type ItemAction = {
   name: string;
   item: string;
   sprite?: HudSpriteData;
+  active: boolean | number;
+  status?: { label: string; color: string; dim: boolean | number } | null;
   available: boolean | number;
 };
 type Power = {
@@ -219,12 +221,14 @@ function ItemActionSection({
   return (
     <CollapsibleSection title={title}>
       <ul className="HumanToolbar__powerList HumanToolbar__spriteButtonList">
-        {entries.map(({ ref, name, item, sprite, available }) => (
+        {entries.map(({ ref, name, item, sprite, available, active, status }) => (
           <li key={ref} title={item}>
             <button
               type="button"
               aria-label={`${name} \u00b7 ${item}`}
               disabled={!available}
+              data-active={!!active}
+              data-dim={!!status?.dim}
               onClick={(event) => {
                 act('useItemAction', { ref });
                 if (event.detail) focusMap();
@@ -234,6 +238,11 @@ function ItemActionSection({
                 <HudSprite sprite={sprite} />
               ) : (
                 <Icon name="cube" />
+              )}
+              {status && (
+                <span className="HumanToolbar__actionStatus" style={{ color: status.color }}>
+                  {status.label}
+                </span>
               )}
             </button>
           </li>

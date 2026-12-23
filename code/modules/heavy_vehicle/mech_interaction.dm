@@ -274,7 +274,7 @@
 /mob/living/heavy_vehicle/proc/remove_pilot(mob/user)
 	LAZYREMOVE(user.additional_vision_handlers, src)
 	if(user.client)
-		user.client.eye = user
+		user.client.set_eye(user)
 	if(user in pilots)
 		set_intent(I_HURT)
 		remove_verb(user, /mob/proc/toggle_exosuit_camera)
@@ -383,7 +383,7 @@
 /mob/living/heavy_vehicle/relaymove(mob/living/user, direction, var/turn_only = FALSE)
 	. = ..()
 	if(istype(loc, /obj/structure/supply_pod/personnel))
-		if(user?.loc == src && (user in pilots) && !user.incapacitated() && !user.restrained())
+		if(!turn_only && user?.loc == src && (user in pilots) && !user.incapacitated() && !user.restrained())
 			var/obj/structure/supply_pod/personnel/pod = loc
 			pod.relaymove(src, direction)
 		return

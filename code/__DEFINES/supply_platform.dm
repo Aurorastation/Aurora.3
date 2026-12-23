@@ -8,6 +8,7 @@
 #define SUPPLY_POD_MANUFACTURE_TIME (10 SECONDS)
 #define PERSONNEL_POD_BOARD_TIME (5 SECONDS)
 #define PERSONNEL_POD_LOAD_TIME (10 SECONDS)
+#define PERSONNEL_POD_MECH_EXIT_DELAY (1 SECOND)
 #define SUPPLY_POD_DISMANTLE_TIME (20 SECONDS)
 #define SUPPLY_POD_METAL_COST 25
 /// Fuel in moles; phoron supplies twice as many flights as hydrogen.

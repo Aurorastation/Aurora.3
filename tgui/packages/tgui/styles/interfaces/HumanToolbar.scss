@@ -979,6 +979,15 @@
       padding: 2px;
     }
     :is(img, .HudSprite) { width: 45px; height: 45px; }
+    button[data-active='true'] { box-shadow: inset 0 0 0 2px var(--sidebar-indicator); }
+    button[data-dim='true'] > :is(img, .HudSprite) { opacity: 0.33; }
+    .HumanToolbar__actionStatus {
+      position: absolute;
+      inset: auto 0 0;
+      background: #111d;
+      font-size: 11px;
+      text-align: center;
+    }
   }
   button#{&}__powerAction {
     min-height: 28px;

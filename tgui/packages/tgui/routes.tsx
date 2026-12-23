@@ -124,7 +124,7 @@ export function RoutedComponent() {
   try {
     const Component = getRoutedComponent(name);
 
-    return <Component />;
+    return <Component key={config?.window?.key} />;
   } catch (err) {
     switch (err.message) {
       case 'notFound':

@@ -51,6 +51,11 @@
 	desc = "Contains pills used to treat minor injuries and bleeding."
 	starts_with = list(/obj/item/reagent_containers/pill/bicaridine = 7)
 
+/obj/item/storage/pill_bottle/inacusiate
+	name = "bottle of 5u Inacusiate pills"
+	desc = "Contains pills used to treat acquired hearing loss."
+	starts_with = list(/obj/item/reagent_containers/pill/inacusiate = 7)
+
 /obj/item/storage/pill_bottle/dexalin
 	name = "bottle of 15u Dexalin pills"
 	desc = "Contains pills used to treat minor cases of oxygen deprivation."

@@ -9,6 +9,12 @@ macro "borghotkeymode"
 		name = "TAB"
 		command = ".winset \"mainwindow.macro=borgmacro hotkey_toggle.is-checked=false input.focus=true \""
 	elem
+		name = "`"
+		command = "pixel-shift-down"
+	elem
+		name = "`+UP"
+		command = "pixel-shift-up"
+	elem
 		name = "CENTER+REP"
 		command = ".center"
 	elem
@@ -246,6 +252,12 @@ macro "macro"
 		name = "TAB"
 		command = ".winset \"mainwindow.macro=hotkeymode hotkey_toggle.is-checked=true mapwindow.map.focus=true \""
 	elem
+		name = "`"
+		command = "pixel-shift-down"
+	elem
+		name = "`+UP"
+		command = "pixel-shift-up"
+	elem
 		name = "CENTER+REP"
 		command = ".center"
 	elem
@@ -437,6 +449,12 @@ macro "hotkeymode"
 	elem
 		name = "TAB"
 		command = ".winset \"mainwindow.macro=macro hotkey_toggle.is-checked=false input.focus=true \""
+	elem
+		name = "`"
+		command = "pixel-shift-down"
+	elem
+		name = "`+UP"
+		command = "pixel-shift-up"
 	elem
 		name = "CENTER+REP"
 		command = ".center"
@@ -689,6 +707,12 @@ macro "borgmacro"
 	elem
 		name = "TAB"
 		command = ".winset \"mainwindow.macro=borghotkeymode hotkey_toggle.is-checked=true mapwindow.map.focus=true \""
+	elem
+		name = "`"
+		command = "pixel-shift-down"
+	elem
+		name = "`+UP"
+		command = "pixel-shift-up"
 	elem
 		name = "CENTER+REP"
 		command = ".center"
@@ -1299,6 +1323,18 @@ window "output_browser"
 		anchor2 = -1,-1
 		saved-params = "pos;size;is-minimized;is-maximized"
 		is-pane = true
+
+window "popupwindow"
+	elem "popupwindow"
+		type = MAIN
+		pos = 281,0
+		size = 120x120
+		anchor1 = -1,-1
+		anchor2 = -1,-1
+		is-visible = false
+		saved-params = "pos;size;is-minimized;is-maximized"
+		statusbar = false
+		can-resize = false
 
 window "statwindow"
 	elem "statwindow"

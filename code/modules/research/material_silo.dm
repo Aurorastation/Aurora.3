@@ -16,8 +16,10 @@
 	var/list/materials = list(
 		MATERIAL_STEEL = 0,
 		MATERIAL_GLASS = 0,
+		MATERIAL_PLASTIC = 0,
 		MATERIAL_GOLD = 0,
 		MATERIAL_SILVER = 0,
+		MATERIAL_PLATINUM = 0,
 		MATERIAL_PHORON = 0,
 		MATERIAL_URANIUM = 0,
 		MATERIAL_DIAMOND = 0,
@@ -47,7 +49,7 @@
 	. = ..()
 	ClearOverlays()
 	if(!(stat & (NOPOWER | BROKEN)))
-		AddOverlays(emissive_appearance(icon, "[icon_state]_lights"))
+		AddOverlays(emissive_appearance(icon, "[icon_state]_lights", src))
 		AddOverlays("[icon_state]_lights")
 
 /obj/structure/machinery/r_n_d/material_silo/proc/TotalMaterials()

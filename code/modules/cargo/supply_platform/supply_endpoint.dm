@@ -381,9 +381,9 @@
 
 /obj/structure/machinery/supply_endpoint/proc/warn_pod_arrival(obj/structure/supply_pod/pod)
 	var/remaining = pod.get_remaining_travel_time()
-	visible_message(SPAN_DANGER("[src] sounds a landing alarm! Supply pod arriving in [remaining] seconds. Keep the landing tile clear!"))
+	visible_message(SPAN_DANGER("[src] sounds a landing alarm! Supply pod arriving in [remaining] seconds. Keep the landing zone clear!"))
 	playsound(src, 'sound/machines/warning-buzzer.ogg', 50)
-	GLOB.global_announcer.autosay("Supply pod arriving at [name] ([network_id]) in [remaining] seconds. Keep the landing tile clear.", "Supply Pod Oversight", "Operations")
+	GLOB.global_announcer.autosay("Supply pod arriving at [name] ([network_id]) in [remaining] seconds. Keep the landing zone clear.", "Supply Pod Oversight", "Operations")
 
 /obj/structure/machinery/supply_endpoint/proc/handle_control_action(action, list/params, mob/user)
 	return FALSE

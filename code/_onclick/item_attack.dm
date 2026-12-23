@@ -36,6 +36,10 @@ This calls [atom/proc/tool_act], among others.
 /obj/item/proc/resolve_attackby(atom/A, mob/user, var/click_parameters)
 	if(!user.can_use_held_item(src))
 		return TRUE
+	if(!isturf(A) && A?.IsObscured())
+		return TRUE
+	if(user.a_intent != I_HELP)
+		user.reset_pixel_shift()
 	pre_attack(A, user)
 	add_fingerprint(user)
 	log_attack("[A] at [A?.loc]/[A.x]-[A.y]-[A.z] got ITEM attacked by [usr]/[usr?.ckey] on INTENT [usr?.a_intent] with [src]")
@@ -71,16 +75,20 @@ This calls [atom/proc/tool_act], among others.
 
 	if((user?.a_intent == I_HURT) && !(attacking_item.item_flags & ITEM_FLAG_NO_BLUDGEON))
 		if(attacking_item.force && should_use_health && maxhealth)
+			var/damage = attacking_item.force
+			if(istype(src, /obj/structure))
+				SEND_SIGNAL(user, COMSIG_ATTACK_STRUCTURE, src, &damage)
 			user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 			user.do_attack_animation(src)
 			visible_message(SPAN_DANGER("[user] [pick(attacking_item.attack_verb)] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
-			add_damage(attacking_item.force, attacking_item.damage_flags(), attacking_item.damtype, attacking_item.armor_penetration, attacking_item)
+			add_damage(damage, attacking_item.damage_flags(), attacking_item.damtype, attacking_item.armor_penetration, attacking_item)
 			if(hitsound)
 				playsound(src, hitsound, attacking_item.get_clamped_volume(), 1, falloff_distance = 0)
 			else
 				playsound(src, attacking_item.hitsound, attacking_item.get_clamped_volume(), 1, falloff_distance = 0)
 			return FALSE
 
+	var/list/modifiers = islist(params) ? params : params2list(params)
 	var/item_interact_result = src.base_item_interaction(user, attacking_item, modifiers)
 	if(item_interact_result & ITEM_INTERACT_SUCCESS)
 		return TRUE
@@ -140,6 +148,9 @@ This calls [atom/proc/tool_act], among others.
  * * target_zone - The target zone aimed at, **THIS DIFFERS FROM TG WHERE IT TAKES THE CLICK PARAMS**
  */
 /obj/item/proc/attack(mob/living/target_mob, mob/living/user, target_zone = BP_CHEST)
+	if(target_mob?.IsObscured())
+		return TRUE
+
 	var/signal_return = SEND_SIGNAL(src, COMSIG_ITEM_ATTACK, target_mob, user) || SEND_SIGNAL(user, COMSIG_MOB_ITEM_ATTACK, target_mob, user)
 	if(signal_return & COMPONENT_CANCEL_ATTACK_CHAIN)
 		return TRUE
@@ -159,6 +170,8 @@ This calls [atom/proc/tool_act], among others.
 		to_chat(user, SPAN_WARNING("You don't want to harm other living beings!"))
 		return 0
 
+	if(force)
+		user.reset_pixel_shift()
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	user.do_attack_animation(target_mob, used_item = src)
 	if(!user.aura_check(AURA_TYPE_WEAPON, src, user))

@@ -174,7 +174,7 @@
 	return TRUE
 
 /obj/structure/crate_shelf/proc/put_in(obj/structure/closet/crate/crate, var/next_free)
-	QDEL_LIST(crate.grabbed_by)
+	QDEL_NULL_LIST(crate.grabbed_by)
 	LAZYSET(shelf_contents, next_free, crate)
 	crate.forceMove(src) // Insert the crate into the shelf.
 	crate.pixel_y = vertical_offset * (next_free - 1) // Adjust the vertical offset of the crate to look like it's on the shelf.

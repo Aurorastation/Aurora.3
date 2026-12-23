@@ -50,7 +50,7 @@
 			human_user.client.screen -= I
 			U.contents.Remove(I)
 		else if(I in human_user.get_held_items())
-			human_user.drop_from_hand(I)
+			human_user.drop_from_hand(human_user.get_bp_holding(I))
 		else
 			return
 

@@ -1,4 +1,0 @@
-author: TheGreyWolf
-delete-after: true
-changes:
-  - bugfix: "Hoist hooks can be clicked and dragged onto again. Fixed attaching people and releasing loads from hoists."

@@ -60,7 +60,7 @@
 			new /datum/stack_recipe("dark floor tile", /obj/item/stack/tile/floor_dark, 1, 4, 20, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR)),
 			new /datum/stack_recipe("full dark floor tile", /obj/item/stack/tile/floor_dark/full, 1, 4, 20, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR)),
 			new /datum/stack_recipe("metal rod", /obj/item/stack/rods, 1, 2, 60, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR)),
-			new /datum/stack_recipe("steel barricade", /obj/structure/barricade/metal, BUILD_AMT, time = 10 SECONDS, one_per_turf = 1, on_floor = 1, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
+			new /datum/stack_recipe("steel barricade", /obj/structure/barricade/metal, BUILD_AMT, time = 10 SECONDS, on_floor = TRUE, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
 			new /datum/stack_recipe("barbed wire", /obj/item/stack/barbed_wire, 1, 2, 20, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
 			new /datum/stack_recipe("rolled chainlink fencing", /obj/item/stack/chainlink_fence, 2, 1, 10, time = 2 SECONDS, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR)),
 			new /datum/stack_recipe("wall girders", /obj/structure/girder, BUILD_AMT, time = 50, one_per_turf = 1, on_floor = 1, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
@@ -139,7 +139,7 @@
 	recipes += new /datum/stack_recipe_list("[display_name] recipes",
 		list(
 			new /datum/stack_recipe("AI core", /obj/structure/AIcore, BUILD_AMT, time = 50, one_per_turf = 1, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
-			new /datum/stack_recipe("plateel barricade", /obj/structure/barricade/plasteel, BUILD_AMT, time = 12 SECONDS, one_per_turf = 1, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
+			new /datum/stack_recipe("folding plasteel barricade", /obj/structure/barricade/plasteel, BUILD_AMT, time = 12 SECONDS, on_floor = TRUE, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
 			new /datum/stack_recipe("knife grip", /obj/item/material/butterflyhandle, 4, time = 20, one_per_turf = 0, on_floor = 1, supplied_material = src.type, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 		))
 
@@ -188,7 +188,7 @@
 	..()
 	recipes += new /datum/stack_recipe_list("[display_name] recipes",
 		list(
-			new /datum/stack_recipe("wooden barricade", /obj/structure/barricade/wooden, BUILD_AMT, time = 5 SECONDS, one_per_turf = TRUE, on_floor = TRUE),
+			new /datum/stack_recipe("wooden barricade", /obj/structure/barricade/wooden, BUILD_AMT, time = 5 SECONDS, on_floor = TRUE),
 			new /datum/stack_recipe("bonfire", /obj/structure/bonfire, BUILD_AMT, time = 10 SECONDS, one_per_turf = TRUE, on_floor = TRUE),
 			new /datum/stack_recipe("wooden sandals", /obj/item/clothing/shoes/sandals, 1),
 			new /datum/stack_recipe("wood circlet", /obj/item/woodcirclet, 1),
@@ -240,8 +240,14 @@
 			new /datum/stack_recipe("yellow folder", /obj/item/folder/yellow)
 		))
 
+/singleton/material/snow/generate_recipes()
+	..()
+	recipes += new /datum/stack_recipe("snowball", /obj/item/material/snowball, 1, time = 1 SECOND)
+	recipes += new /datum/stack_recipe("snow berm", /obj/structure/barricade/snow, 5, time = 3 SECONDS, on_floor = TRUE)
+
 /singleton/material/cloth/generate_recipes()
 	..()
+	recipes += new /datum/stack_recipe("empty sandbags (5)", /obj/item/stack/sandbags_empty, 1, 5, 50, time = 2 SECONDS)
 	recipes += new /datum/stack_recipe_list("[display_name] curtains",
 		list(
 			new /datum/stack_recipe("white curtain", /obj/structure/curtain, BUILD_AMT, time = 10),
@@ -308,6 +314,21 @@
 		list(
 			new /datum/stack_recipe("marble floor tile", /obj/item/stack/tile/marble, 1, 4, 20),
 		))
+/*
+/material/glass/generate_recipes()
+	..()
+	recipes += new /datum/stack_recipe_list("[display_name] construction",
+		list(
+			new /datum/stack_recipe("glass floor tile", /obj/item/stack/tile/glass, 1, 4, 20),
+		))
+
+/material/glass/reinforced/generate_recipes()
+	..()
+	recipes += new /datum/stack_recipe_list("[display_name] construction",
+		list(
+			new /datum/stack_recipe("reinforced glass floor tile", /obj/item/stack/tile/glass/reinforced, 1, 4, 20),
+		))
+*/
 
 /singleton/material/leather/generate_recipes()
 	..()

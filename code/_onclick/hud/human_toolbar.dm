@@ -358,6 +358,7 @@
 		if(istype(organ, /obj/item/organ/internal/machine/internal_storage))
 			continue // Already in Quick Storage.
 		var/is_augment = istype(organ) && organ.is_augment
+		var/list/status = item_action.get_button_status()
 		var/action_name = item_action.UpdateName()
 		if(is_augment && findtext(action_name, "Activate ") == 1)
 			action_name = trim(copytext(action_name, length("Activate ") + 1))
@@ -366,6 +367,8 @@
 			"name" = action_name,
 			"item" = item_action.target.name,
 			"sprite" = item_action.item_action_sprite(H),
+			"active" = !!item_action.active,
+			"status" = status ? list("label" = status["label"], "color" = status["color"], "dim" = status["dim"]) : null,
 			"available" = item_action.IsAvailable()
 		))
 	return entries

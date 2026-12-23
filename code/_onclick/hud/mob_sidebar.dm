@@ -254,7 +254,7 @@
 				var/mob/abstract/ghost/observer/observer = user
 				switch(command)
 					if(/mob/abstract/ghost/verb/toggle_darkness)
-						entry["active"] = observer.lighting_alpha != LIGHTING_PLANE_ALPHA_VISIBLE
+						entry["active"] = observer.lighting_cutoff != LIGHTING_CUTOFF_VISIBLE
 					if(/mob/abstract/ghost/verb/toggle_ghostsee)
 						entry["active"] = observer.ghostvision
 					if(/mob/abstract/ghost/observer/verb/toggle_medHUD)

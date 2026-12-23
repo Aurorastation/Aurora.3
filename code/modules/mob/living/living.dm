@@ -650,6 +650,8 @@ default behaviour is:
 	. = ..()
 	if(QDELETED(src) || old_loc == loc)
 		return
+	var/adjacent_step = isturf(old_loc) && isturf(loc) && old_loc.z == z && get_dist(old_loc, loc) == 1
+	update_surface_elevation(adjacent_step)
 	for(var/obj/item/grab/G as anything in get_active_grabs())
 		if(istype(G.current_grab, /singleton/grab/fireman) && G.validate_grab(check_range = FALSE))
 			G.adjust_position(TRUE)
@@ -978,6 +980,11 @@ default behaviour is:
 	)
 
 	register_init_signals()
+	RegisterSignals(src, list(
+		COMSIG_LIVING_SET_BUCKLED,
+		SIGNAL_ADDTRAIT(TRAIT_IGNORE_ELEVATION),
+		SIGNAL_REMOVETRAIT(TRAIT_IGNORE_ELEVATION),
+	), PROC_REF(on_surface_elevation_state_changed))
 
 	AddElement(/datum/element/connect_loc, loc_connections)
 	load_footstep_component()
@@ -1208,10 +1215,10 @@ default behaviour is:
 			if(T.density)
 				continue
 			var/turf/above_turf = GET_TURF_ABOVE(T)
-			if(!isopenturf(above_turf))
+			if(!above_turf?.can_look_through())
 				continue
 			var/image/point_up = image(icon = 'icons/hud/mob/generic.dmi', icon_state = "arrow_up", loc = T)
-			point_up.plane = GAME_PLANE
+			SET_PLANE(point_up, GAME_PLANE, T)
 			point_up.layer = POINTER_LAYER
 			viewer_client?.images += point_up
 			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(remove_image_from_client), point_up, viewer_client), 3 SECONDS)
@@ -1221,7 +1228,7 @@ default behaviour is:
 	var/turf/T = GET_TURF_ABOVE(T1)
 	if (!T)
 		to_chat(src, SPAN_NOTICE("There is nothing above you!"))
-	else if (isopenturf(T))
+	else if(T.can_look_through())
 		src.look_up_open_space(T1)
 	else
 		to_chat(src, SPAN_NOTICE("You see a ceiling staring back at you."))

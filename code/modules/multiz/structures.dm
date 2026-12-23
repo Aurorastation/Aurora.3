@@ -231,6 +231,7 @@
 	desc = "Stairs leading to another floor. Not too useful if the gravity goes out."
 	icon = 'icons/obj/stairs.dmi'
 	icon_state = "stairs_3d"
+	plane = FLOOR_PLANE
 	layer = RUNE_LAYER
 	density = FALSE
 	opacity = FALSE
@@ -248,6 +249,8 @@
 			return INITIALIZE_HINT_QDEL
 		if(!istype(above))
 			above.ChangeToOpenturf()
+	// The anchor is the upper step. The rest of the stair footprint is lower.
+	AddElement(/datum/element/elevation, 6, 2)
 
 /obj/structure/stairs/CheckExit(atom/movable/mover, turf/target)
 	//This means the mob is moving, don't bump
@@ -270,24 +273,32 @@
 
 /obj/structure/stairs/CollidedWith(atom/bumped_atom)
 	. = ..()
+	if(ismovable(bumped_atom))
+		stair_ascend(bumped_atom)
 
-	if(!ismovable(bumped_atom))
-		return
+/// Cross the opening above the top stair to the neighboring upper landing.
+/obj/structure/stairs/proc/stair_ascend(atom/movable/climber)
+	var/turf/start = get_turf(climber)
+	if(!start || !upperStep(start) || climber.dir != dir || climber.buckled_to)
+		return FALSE
 
-	var/atom/movable/AM = bumped_atom
+	var/turf/opening = GET_TURF_ABOVE(start)
+	if(!opening || !start.CanZPass(climber, UP) || !opening.CanZPass(climber, UP))
+		return FALSE
+	for(var/atom/blocker in opening)
+		if(!blocker.CanPass(climber, opening, 1, 0))
+			return FALSE
 
-	// This is hackish but whatever.
-	var/turf/T = get_turf(AM)
-	var/turf/target = get_step(GET_TURF_ABOVE(T), dir)
-	if(!target)
-		return
-	if(target.z > (z + 1)) //Prevents wheelchair fuckery. Basically, you teleport twice because both the wheelchair + your mob collide with the stairs.
-		return
-	if(target.Enter(AM) && AM.dir == dir)
-		AM.forceMove(target)
-		if(ishuman(AM))
-			playsound(src, 'sound/effects/stairs_step.ogg', 50)
-			playsound(target, 'sound/effects/stairs_step.ogg', 50)
+	var/turf/landing = get_step(opening, dir)
+	if(!landing || climber.can_fall(GET_TURF_BELOW(landing), landing) || !landing.Enter(climber))
+		return FALSE
+	if(QDELETED(climber) || get_turf(climber) != start || !climber.forceMove(landing) || get_turf(climber) != landing)
+		return FALSE
+
+	if(ishuman(climber))
+		playsound(src, 'sound/effects/stairs_step.ogg', 50)
+		playsound(landing, 'sound/effects/stairs_step.ogg', 50)
+	return TRUE
 
 /obj/structure/stairs/proc/upperStep(var/turf/T)
 	return (T == loc)
@@ -422,6 +433,8 @@
 	anchored = TRUE
 	atom_flags = ATOM_FLAG_CHECKS_BORDER|ATOM_FLAG_ALWAYS_ALLOW_PICKUP
 	climbable = TRUE
+	climb_action_time = 0.2 SECONDS
+	climb_landing_stun = 0
 	color = COLOR_TILED
 	pass_flags_self = LETPASSTHROW|PASSSTRUCTURE|PASSRAILING
 
@@ -440,6 +453,10 @@
 /obj/structure/platform/CanPass(atom/movable/mover, turf/target, height, air_group)
 	if(mover?.movement_type & PHASING)
 		return TRUE
+	if(climbable && isliving(mover))
+		for(var/obj/structure/surface in get_turf(mover))
+			if(surface.climbable && !(surface.atom_flags & ATOM_FLAG_CHECKS_BORDER))
+				return TRUE
 
 	if(istype(mover, /obj/projectile))
 		return TRUE
@@ -460,42 +477,30 @@
 		return FALSE
 	return TRUE
 
-/obj/structure/platform/do_climb(mob/living/user)
-	if(user.Adjacent(src) && !user.incapacitated())
-		/// Custom climbing code because normal climb code doesn't support the tile-shifting that platforms do.
-		/// If the user is on the same turf as the platform, we're trying to go past it, so we need to use reverse_dir.
-		/// Otherwise, use our own turf.
-		var/same_turf = get_turf(user) == get_turf(src)
-		var/turf/next_turf = get_step(src, same_turf ? REVERSE_DIR(dir) : 0)
-		if(istype(next_turf) && !next_turf.density && can_climb(user))
-			var/climb_text = same_turf ? "over" : "down"
-			LAZYADD(climbers, user)
-			user.visible_message(SPAN_NOTICE("[user] starts climbing [climb_text] \the [src]..."), SPAN_NOTICE("You start climbing [climb_text] \the [src]..."))
+/obj/structure/platform/get_climb_destination(mob/living/user)
+	var/turf/platform_turf = get_turf(src)
+	if(get_turf(user) == platform_turf)
+		return get_step(platform_turf, REVERSE_DIR(dir))
+	return platform_turf
 
-			if(!do_after(user, user.get_conditioning_action_delay(1 SECOND)) || !can_climb(user, TRUE))
-				LAZYREMOVE(climbers, user) // Prevents early-cancellation not clearing the climber off the list
-				return
-
-			user.visible_message(SPAN_NOTICE("[user] climbs [climb_text] \the [src]."), SPAN_NOTICE("You climb [climb_text] \the [src]."))
-			user.forceMove(next_turf)
-			LAZYREMOVE(climbers, user)
+/obj/structure/platform/can_climb(mob/living/user, post_climb_check = FALSE)
+	if(!..())
+		return FALSE
+	var/turf/landing = get_climb_destination(user)
+	var/turf/origin = get_turf(user)
+	if(!landing || !landing.CanPass(user, origin, 1, 0))
+		return FALSE
+	for(var/atom/blocker in landing)
+		if(blocker == src || ismob(blocker) || istype(blocker, /obj/structure/platform/ledge))
+			continue
+		if(!blocker.CanPass(user, origin, 1, 0))
+			return FALSE
+	return TRUE
 
 /obj/structure/platform/CollidedWith(atom/bumped_atom)
 	. = ..()
-	for(var/obj/other_obj in get_turf(src))
-		if(other_obj == src)
-			continue
-
-		if(other_obj.density)
-			return // Whatever other structure is blocking the hop-down effect.
-
-	if(get_dir(src, bumped_atom) == REVERSE_DIR(dir))
-		var/atom/movable/bumped_movable = bumped_atom
-		if(ismob(bumped_movable))
-			visible_message(SPAN_NOTICE("[bumped_movable] hops down the platform."), visible_message_flags = LOCAL_MESSAGE)
-		else
-			visible_message(SPAN_NOTICE("[bumped_movable] goes over the platform."), visible_message_flags = LOCAL_MESSAGE)
-		bumped_movable.forceMove(src.loc)
+	if(isliving(bumped_atom))
+		try_climb(bumped_atom)
 
 /obj/structure/platform/ledge
 	icon_state = "ledge"
