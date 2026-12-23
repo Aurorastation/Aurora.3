@@ -1068,7 +1068,7 @@ ABSTRACT_TYPE(/obj/item/clothing/glasses/aug)
 
 /obj/item/clothing/glasses/thermal
 	name = "optical thermal scanner"
-	desc = "These glasses highlight living creatures and hot machinery in your line of sight."
+	desc = "These glasses show visible heat sources in red through white and cold objects in blue. Room-temperature surfaces stay muted."
 	icon_state = "thermal"
 	item_state = "thermal"
 	sprite_sheets = list(

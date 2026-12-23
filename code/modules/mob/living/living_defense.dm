@@ -420,11 +420,13 @@
 /mob/living/proc/set_on_fire()
 	on_fire = TRUE
 	fire_stacks++
+	update_thermal_signature()
 	to_chat(src, SPAN_DANGER(FONT_LARGE("You are set on fire!")))
 	set_light(3, 2, LIGHT_COLOR_FIRE)
 
 /mob/living/proc/extinguish_fire()
 	on_fire = FALSE
+	update_thermal_signature()
 	to_chat(src, SPAN_GOOD(FONT_LARGE("You are no longer on fire.")))
 	set_light(0)
 

@@ -988,9 +988,16 @@ default behaviour is:
 	if(footstep_sound)
 		SEND_SIGNAL(src, COMSIG_MOB_ADD_FOOTSTEP_SOUND, src, footstep_sound)
 
-/// Unconscious creatures still radiate heat. Corpses, cloaked targets and synthetic bodies do not.
-/mob/living/proc/update_thermal_signature()
-	set_thermal_signature((iscarbon(src) || isanimal(src)) && stat != DEAD && !cloaked && !isSynthetic())
+/// Fire is a separate heat source. Only living organic bodies emit body heat.
+/mob/living/proc/update_thermal_signature(datum/gas_mixture/environment)
+	if(cloaked)
+		set_thermal_signature(null)
+	else if(on_fire && fire_stacks > 0)
+		set_thermal_signature(fire_burn_temperature(environment))
+	else if(stat != DEAD && (iscarbon(src) || isanimal(src)) && !isSynthetic())
+		set_thermal_signature(bodytemperature)
+	else
+		set_thermal_signature(null)
 
 /mob/living/Destroy()
 	for(var/slot in held_item_slots)

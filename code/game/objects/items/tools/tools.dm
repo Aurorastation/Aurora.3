@@ -350,6 +350,7 @@
 		return FALSE
 
 /obj/item/weldingtool/proc/update_torch()
+	set_thermal_signature(welding ? THERMAL_FLAME_TEMPERATURE : null)
 	if(welding)
 		AddOverlays("[initial(icon_state)]-on")
 		item_state = "[initial(item_state)]1"

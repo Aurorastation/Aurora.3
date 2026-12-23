@@ -53,7 +53,9 @@
 	return ..()
 
 /obj/structure/machinery/space_heater/update_icon()
-	set_thermal_signature(on && active > 0)
+	// The unit tracks energy transfer, not coil temperature. Scale the display by actual load.
+	var/load_fraction = clamp(active / max(1, heating_power), -1, 1)
+	set_thermal_signature(on && active ? T20C + load_fraction * 80 : null)
 	ClearOverlays()
 	if(panel_open)
 		AddOverlays("sheater-open")

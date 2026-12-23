@@ -63,6 +63,7 @@
 
 
 /obj/structure/machinery/atmospherics/unary/heater/update_icon()
+	set_gas_thermal_signature(air_contents)
 	ClearOverlays()
 	if(node)
 		if(use_power && heating)

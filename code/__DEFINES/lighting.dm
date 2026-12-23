@@ -138,8 +138,11 @@
 // How many tiles standard fires glow.
 #define LIGHT_RANGE_FIRE 3
 
-/// Minimum temperature in Celsius for generators and flowing gas to register on thermal optics.
-#define THERMAL_MACHINERY_TEMPERATURE 50
+/// Small temperature fluctuations around room temperature should not flicker on thermals.
+#define THERMAL_NEUTRAL_RANGE 2
+
+/// Temperature used by open flames when exposing nearby gas to heat, in kelvin.
+#define THERMAL_FLAME_TEMPERATURE 700
 
 // Lighting cutoff defines.
 // These are a percentage of how much darkness to cut off from the lighting plane.

@@ -29,6 +29,8 @@
 
 	//Check if we're on fire
 	handle_fire(seconds_per_tick, environment)
+	if(on_fire || iscarbon(src) || isanimal(src))
+		update_thermal_signature(environment)
 
 	process_grabs()
 

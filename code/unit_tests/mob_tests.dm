@@ -267,6 +267,24 @@
 	var/turf/site = length(GLOB.tdome1) ? get_turf(pick(GLOB.tdome1)) : locate(/turf/simulated/floor)
 	TEST_ASSERT(site, "No test turf is available.")
 	var/mob/living/carbon/human/user = new(site)
+	var/atom/movable/render_step/thermal/body = locate() in user.vis_contents
+	TEST_ASSERT(body, "Missing initial body temperature.")
+	user.bodytemperature = T0C + 32
+	user.update_thermal_signature()
+	var/list/cold_body = body.color
+	user.bodytemperature = T0C + 37
+	user.update_thermal_signature()
+	var/list/normal_body = body.color
+	user.bodytemperature = T0C + 41
+	user.update_thermal_signature()
+	var/list/fever = body.color
+	TEST_ASSERT(body in user.vis_contents, "Temperature changes replaced the live signature.")
+	TEST_ASSERT(cold_body[18] < normal_body[18] && normal_body[18] < fever[18], "Body heat did not progress from red to amber with temperature.")
+	user.IgniteMob(2)
+	TEST_ASSERT(body.sampled_temperature >= THERMAL_FLAME_TEMPERATURE, "Flames did not override body heat.")
+	user.ExtinguishMobCompletely()
+	TEST_ASSERT_EQUAL(body.sampled_temperature, round(user.bodytemperature, 0.25), "Extinguishing flames did not restore body heat.")
+
 	var/obj/item/cloaking_device/cloak = new(site)
 	user.put_in_hands(cloak)
 	cloak.attack_self(user)
@@ -290,14 +308,72 @@
 	qdel(pet)
 
 	var/obj/structure/machinery/power/portgen/basic/advanced/generator = new(site)
-	generator.temperature = generator.max_temperature
 	generator.process()
-	TEST_ASSERT(locate(/atom/movable/render_step/thermal) in generator.vis_contents, "A hot generator should retain residual heat.")
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in generator.vis_contents), "Idle generator registered as cold.")
+	generator.temperature = 300
+	generator.process()
+	var/atom/movable/render_step/thermal/engine = locate() in generator.vis_contents
+	TEST_ASSERT(engine, "A hot generator should retain residual heat.")
+	var/list/hot_engine = engine.color
+	generator.temperature = 60
+	generator.process()
+	var/list/warm_engine = engine.color
+	TEST_ASSERT(hot_engine[19] > warm_engine[19], "Hot and warm generators were the same color.")
+	TEST_ASSERT(abs(engine.sampled_temperature - (T0C + generator.temperature)) <= 1, "Generator reading did not convert Celsius to kelvin.")
 	generator.temperature = 20
 	generator.process()
 	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in generator.vis_contents), "A cold generator should not glow.")
 	qdel(generator)
 	TEST_PASS("Living bodies and hot generators produce signatures only while eligible.")
+	return TRUE
+
+/datum/unit_test/thermal_sources
+	name = "MOB: Thermal vision distinguishes cold gas, open flames and chemical lights"
+	groups = list("mob")
+
+/datum/unit_test/thermal_sources/start_test()
+	var/turf/site = length(GLOB.tdome1) ? get_turf(pick(GLOB.tdome1)) : locate(/turf/simulated/floor)
+	TEST_ASSERT(site, "No test turf is available.")
+	var/obj/structure/machinery/portable_atmospherics/canister/oxygen/prechilled/tank = new(site)
+	tank.update_icon()
+	var/atom/movable/render_step/thermal/gas = locate() in tank.vis_contents
+	TEST_ASSERT(gas, "A prechilled oxygen canister should be visible on thermals.")
+	var/list/cold_gas = gas.color
+	TEST_ASSERT(cold_gas[19] > cold_gas[17], "Cold gas should be bluer than it is red.")
+	tank.air_contents.temperature = T20C
+	tank.update_icon()
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in tank.vis_contents), "Room temperature gas retained a cold signature.")
+	tank.air_contents.temperature = T0C + 100
+	tank.update_icon()
+	TEST_ASSERT(locate(/atom/movable/render_step/thermal) in tank.vis_contents, "Canister failed to register hot gas.")
+	tank.air_contents.remove(tank.air_contents.total_moles)
+	tank.update_icon()
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in tank.vis_contents), "Empty canister retained heat.")
+	qdel(tank)
+
+	var/mob/living/carbon/human/user = new(site)
+	var/obj/item/flashlight/flare/flare = new(site)
+	user.put_in_hands(flare)
+	flare.attack_self(user)
+	var/atom/movable/render_step/thermal/flame = locate() in flare.vis_contents
+	TEST_ASSERT(flame && (flame.vis_flags & VIS_HIDE), "A lit flare should not project heat from an inventory icon.")
+	user.drop_from_inventory(flare)
+	TEST_ASSERT(!(flame.vis_flags & VIS_HIDE), "Dropped flare did not expose its heat.")
+	user.put_in_hands(flare)
+	TEST_ASSERT(flame.vis_flags & VIS_HIDE, "Picking up a lit flare did not hide the inventory signature.")
+	user.drop_from_inventory(flare)
+	flare.turn_off()
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in flare.vis_contents), "Extinguished flare retained heat.")
+	qdel(flare)
+
+	var/obj/item/flashlight/flare/glowstick/stick = new(site)
+	user.put_in_hands(stick)
+	stick.attack_self(user)
+	user.drop_from_inventory(stick)
+	TEST_ASSERT(stick.on && !(locate(/atom/movable/render_step/thermal) in stick.vis_contents), "Chemical light should not register as fire.")
+	qdel(stick)
+	qdel(user)
+	TEST_PASS("Thermal optics distinguish gas temperatures and exposed flames from chemical lights.")
 	return TRUE
 
 /datum/unit_test/closed_eyes

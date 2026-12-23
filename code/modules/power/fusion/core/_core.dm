@@ -43,6 +43,8 @@
 	. = ..()
 	if(stat & BROKEN || !powernet || !owned_field)
 		Shutdown()
+	else
+		set_thermal_signature(owned_field.plasma_temperature > T20C ? owned_field.plasma_temperature : null)
 
 /**
  * Create a new owned_field of appropriate strength and update power usage.
@@ -61,6 +63,7 @@
  * If we're too hot, there's going to be an explosion, EMP, etc. Bad time.
  */
 /obj/structure/machinery/power/fusion_core/proc/Shutdown(force_rupture)
+	set_thermal_signature(null)
 	if(owned_field)
 		icon_state = "core0"
 		// Blow the whole fucking thing up.

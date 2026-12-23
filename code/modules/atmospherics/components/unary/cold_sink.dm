@@ -65,6 +65,7 @@
 	update_icon()
 
 /obj/structure/machinery/atmospherics/unary/freezer/update_icon()
+	set_gas_thermal_signature(air_contents)
 	ClearOverlays()
 	if(node)
 		if(use_power && cooling)

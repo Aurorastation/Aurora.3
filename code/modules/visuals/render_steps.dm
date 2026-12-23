@@ -73,47 +73,82 @@
 	plane = THERMAL_PLANE
 	appearance_flags = KEEP_APART|KEEP_TOGETHER|RESET_COLOR|RESET_TRANSFORM
 	vis_flags = VIS_INHERIT_LAYER
+	/// Skip rebuilding the color matrix until the temperature changes appreciably.
+	var/sampled_temperature
 
 /atom/movable/render_step/thermal/Initialize(mapload, atom/movable/source)
 	. = ..()
-	// Preserve luminance detail within the two heat bands.
-	if(isliving(source))
-		color = list(
-			0.12, 0.18, 0.04, 0,
-			0.24, 0.36, 0.08, 0,
-			0.04, 0.06, 0.01, 0,
-			0, 0, 0, 1,
-			0.85, 0.16, 0.08, 0,
-		)
-	else
-		color = list(
-			0.15, 0.33, 0.36, 0,
-			0.3, 0.66, 0.72, 0,
-			0.05, 0.11, 0.12, 0,
-			0, 0, 0, 1,
-			0.95, 0.43, 0.04, 0,
-		)
 	RegisterSignal(source, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_deck_changed))
+	if(isitem(source))
+		RegisterSignal(source, COMSIG_MOVABLE_MOVED, PROC_REF(on_item_moved))
+		on_item_moved(source)
+
+/// Inventory icons must never paint heat into the map. The item may still be lit when dropped.
+/atom/movable/render_step/thermal/proc/on_item_moved(obj/item/source)
+	SIGNAL_HANDLER
+	if(isturf(source.loc))
+		vis_flags &= ~VIS_HIDE
+	else
+		vis_flags |= VIS_HIDE
+
+/// Use finer steps around body temperature, coarser ones at furnace and flame temperatures.
+/atom/movable/render_step/thermal/proc/sample_temperature(temperature)
+	var/step_size = 0.25
+	if(temperature >= T0C + 200)
+		step_size = 5
+	else if(temperature >= T0C + 50)
+		step_size = 2
+	temperature = round(clamp(temperature, 0, 1500), step_size)
+	if(!isnull(sampled_temperature) && sampled_temperature == temperature)
+		return
+	sampled_temperature = temperature
+
+	var/list/rgb_channels = rgb2num(rgb_gradient(temperature, \
+		0, "#72FFFF", \
+		T0C, "#209BFF", \
+		T20C, "#65336F", \
+		T0C + 30, "#BD2046", \
+		T0C + 37, "#FF4810", \
+		T0C + 42, "#FF8812", \
+		T0C + 80, "#FFBD31", \
+		T0C + 300, "#FFEEA3", \
+		1500, "#FFFFFF" \
+	))
+	// Retain the source's luminance and fade gently into the scene near room temperature.
+	var/contrast = clamp((abs(temperature - T20C) - THERMAL_NEUTRAL_RANGE) / 6, 0, 1)
+	color = list(
+		0.09, 0.09, 0.09, 0,
+		0.18, 0.18, 0.18, 0,
+		0.03, 0.03, 0.03, 0,
+		0, 0, 0, contrast,
+		rgb_channels[1] / 300, rgb_channels[2] / 300, rgb_channels[3] / 300, 0,
+	)
 
 /atom/movable/render_step/thermal/proc/on_deck_changed(atom/movable/source, turf/old_turf, turf/new_turf, same_z_layer)
 	SIGNAL_HANDLER
 	if(!same_z_layer)
 		SET_PLANE(src, THERMAL_PLANE, new_turf)
 
-/// Attach exactly one live heat signature while the source is warm.
-/atom/movable/proc/set_thermal_signature(enabled)
+/// Use kelvin for every source. Null means there is no exposed heat source, unlike zero kelvin.
+/atom/movable/proc/set_thermal_signature(temperature)
+	if(QDELETED(src))
+		return
 	var/atom/movable/render_step/thermal/signature = locate() in vis_contents
-	if(!enabled)
+	if(isnull(temperature) || abs(temperature - T20C) <= THERMAL_NEUTRAL_RANGE)
 		if(signature)
 			remove_vis_contents(signature)
 			qdel(signature)
 		return
-	if(signature || QDELETED(src))
-		return
-	if(!render_target)
-		render_target = REF(src)
-	signature = new(null, src)
-	add_vis_contents(signature)
+	if(!signature)
+		if(!render_target)
+			render_target = REF(src)
+		signature = new(null, src)
+		add_vis_contents(signature)
+	signature.sample_temperature(temperature)
+
+/// Empty pipe networks and tanks can retain their last temperature after venting.
+/obj/structure/machinery/proc/set_gas_thermal_signature(datum/gas_mixture/gas)
+	set_thermal_signature(gas?.total_moles > 0 ? gas.temperature : null)
 
 /**
  * Render step that makes the passed-in render source glow.

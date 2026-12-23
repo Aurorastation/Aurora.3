@@ -171,7 +171,8 @@
 /obj/structure/machinery/power/portgen/basic/process()
 	. = ..()
 	if(!QDELETED(src))
-		set_thermal_signature(temperature >= THERMAL_MACHINERY_TEMPERATURE)
+		// Generators start at 0 on a Celsius gauge and only model heating above ambient.
+		set_thermal_signature(temperature > 20 ? T0C + temperature : null)
 
 /obj/structure/machinery/power/portgen/basic/Destroy()
 	DropFuel()
