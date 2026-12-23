@@ -142,6 +142,8 @@
 
 	var/damage_msg = SPAN_WARNING("You feel an intense pain!")
 	var/broken_description
+	/// Whether successful surgical sawing caused the fracture, with no subsequent non-saw fracture.
+	var/sawed_bone_fracture = FALSE
 	var/open = 0
 	/// Traumatic cut used in place of the initial incision.
 	var/datum/weakref/retracted_wound
@@ -1440,12 +1442,16 @@ Note that amputating the affected organ does in fact remove the infection from t
 	return rval
 
 /// Fractures the bone, so long as it isn't robotic or already broken. When the silent flag is set, no message or sound will be played, and there will be no pain effects
-/obj/item/organ/external/proc/fracture(var/silent = FALSE)
+/obj/item/organ/external/proc/fracture(var/silent = FALSE, surgical_saw = FALSE)
 	if(status & ORGAN_ROBOT)
 		return	//ORGAN_BROKEN doesn't have the same meaning for robot limbs
-	if((status & ORGAN_BROKEN) || !(limb_flags & ORGAN_CAN_BREAK))
+	if(!(limb_flags & ORGAN_CAN_BREAK))
 		return
 	if(QDELETED(owner))
+		return
+	if(status & ORGAN_BROKEN)
+		if(!surgical_saw)
+			sawed_bone_fracture = FALSE
 		return
 
 	START_PROCESSING(SSprocessing, src)
@@ -1461,6 +1467,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 		playsound(src.loc, SFX_FRACTURE, 100, 1, -2)
 
 	status |= ORGAN_BROKEN
+	sawed_bone_fracture = surgical_saw
 	broken_description = pick("broken", "fracture", "hairline fracture")
 	perma_injury = brute_dam
 

@@ -133,8 +133,7 @@
 
 	return affected \
 		&& !BP_IS_ROBOTIC(affected) \
-		&& affected.open >= ORGAN_OPEN_RETRACTED \
-		&& affected.open < ORGAN_ENCASED_RETRACTED \
+		&& affected.open == ORGAN_OPEN_RETRACTED \
 		&& affected.stage == BONE_PRE_OP \
 		&& (affected.status & ORGAN_BROKEN)
 
@@ -144,7 +143,7 @@
 	return affected \
 		&& affected.name != BP_HEAD \
 		&& !BP_IS_ROBOTIC(affected) \
-		&& affected.open >= ORGAN_OPEN_RETRACTED \
+		&& affected.open == ORGAN_OPEN_RETRACTED \
 		&& affected.stage == BONE_GLUED
 
 /singleton/surgery_step/mend_skull/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
@@ -153,15 +152,14 @@
 	return affected \
 		&& affected.name == BP_HEAD \
 		&& !BP_IS_ROBOTIC(affected) \
-		&& affected.open >= ORGAN_OPEN_RETRACTED \
+		&& affected.open == ORGAN_OPEN_RETRACTED \
 		&& affected.stage == BONE_GLUED
 
 /singleton/surgery_step/finish_bone/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
 	return affected \
-		&& affected.open >= ORGAN_OPEN_RETRACTED \
-		&& affected.open < ORGAN_ENCASED_RETRACTED \
+		&& affected.open == ORGAN_OPEN_RETRACTED \
 		&& !BP_IS_ROBOTIC(affected) \
 		&& affected.stage == BONE_SET
 
