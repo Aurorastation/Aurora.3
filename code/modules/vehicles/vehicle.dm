@@ -111,6 +111,8 @@
 
 		if(on && powered && !organic)
 			cell.use(charge_use)
+		if(on && !organic && (powered || istype(src, /obj/vehicle/bike)))
+			leave_thermal_trace(T0C + 75, 12 SECONDS, idle = T0C + 40)
 
 		//Dummy loads do not have to be moved as they are just an overlay
 		//See load_object() proc in cargo_trains.dm for an example
@@ -230,11 +232,16 @@
 	if(powered && cell?.charge < charge_use && !organic)
 		return FALSE
 	on = TRUE
+	if(!organic && (powered || istype(src, /obj/vehicle/bike)))
+		set_thermal_signature(T0C + 40)
 	set_light_on(on)
 	update_icon()
 	return TRUE
 
 /obj/vehicle/proc/turn_off()
+	var/atom/movable/render_step/thermal/engine = locate() in vis_contents
+	if(on && engine)
+		leave_thermal_trace(engine.sampled_temperature, 45 SECONDS)
 	on = FALSE
 	set_light_on(on)
 	update_icon()

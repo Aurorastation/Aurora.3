@@ -1,5 +1,6 @@
 /mob/Destroy()//This makes sure that mobs with clients/keys are not just deleted from the game.
 	MOB_STOP_THINKING(src)
+	QDEL_NULL(thermal_occlusion)
 	// Delete and null the grab objects that are touching this mob.
 	QDEL_LIST(grabbed_by)
 	GLOB.mob_list -= src
@@ -1445,6 +1446,10 @@
 /// Only the main map uses the wearer's sensors. Camera popups keep their own vision.
 /mob/proc/set_thermal_vision(enabled)
 	enabled = !!enabled
+	if(enabled && client && !thermal_occlusion)
+		thermal_occlusion = new(src)
+	else if(!enabled)
+		QDEL_NULL(thermal_occlusion)
 	if(thermal_vision == enabled)
 		return
 	thermal_vision = enabled

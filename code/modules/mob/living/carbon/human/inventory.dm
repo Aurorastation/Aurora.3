@@ -220,6 +220,8 @@ This saves us from having to call add_fingerprint() any time something is put in
 			. = FALSE
 
 	if (.)
+		if(istype(W, /obj/item/clothing))
+			update_thermal_signature()
 		update_action_buttons()
 
 //This is an UNSAFE proc. Use mob_can_equip() before calling this one! Or rather use equip_to_slot_if_possible() or advanced_equip_to_slot_if_possible()
@@ -393,6 +395,8 @@ This saves us from having to call add_fingerprint() any time something is put in
 
 	if(W.action_button_name)
 		update_action_buttons()
+	if(istype(W, /obj/item/clothing))
+		update_thermal_signature()
 
 	return 1
 

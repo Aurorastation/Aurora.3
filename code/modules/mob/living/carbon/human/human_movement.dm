@@ -200,8 +200,23 @@
 
 /mob/living/carbon/human/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	. = ..()
+	if(!isturf(old_loc) || !isturf(loc) || old_loc.z != z)
+		for(var/obj/item/gun/gun in get_held_items())
+			var/atom/movable/render_step/thermal/barrel = locate() in gun.vis_contents
+			barrel?.sync_held_heat()
+	if(!forced && istype(old_loc, /turf/simulated/floor) && isturf(loc) && old_loc.z == z && get_dist(old_loc, loc) == 1)
+		leave_thermal_footprint(old_loc)
 	if(crawling_under_table && ((forced && old_loc != loc) || !get_crawlable_table()))
 		stop_crawling_under_table()
+
+/mob/living/carbon/human/proc/leave_thermal_footprint(turf/site)
+	if(stat != CONSCIOUS || lying || buckled_to || is_floating || is_ventcrawling || cloaked || thermal_camouflage_active())
+		return
+	if((movement_type & (FLYING|FLOATING|PHASING)) || !mob_has_gravity())
+		return
+	var/datum/gas_mixture/air = site.return_air()
+	if(air?.total_moles > 0 && air.temperature < T0C + 15 && bodytemperature > air.temperature + 15 && !isSynthetic())
+		new /obj/effect/temp_visual/thermal_footprint(site, get_dir(site, loc))
 
 /mob/living/carbon/human/forceMove(atom/destination)
 	if(crawling_under_table && destination != loc)

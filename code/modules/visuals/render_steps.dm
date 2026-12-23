@@ -75,33 +75,39 @@
 	vis_flags = VIS_INHERIT_LAYER
 	/// Skip rebuilding the color matrix until the temperature changes appreciably.
 	var/sampled_temperature
+	/// Contrast also changes when a source moves between rooms or gains insulation.
+	var/sampled_contrast
 
 /atom/movable/render_step/thermal/Initialize(mapload, atom/movable/source)
 	. = ..()
 	RegisterSignal(source, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_deck_changed))
-	if(isitem(source))
-		RegisterSignal(source, COMSIG_MOVABLE_MOVED, PROC_REF(on_item_moved))
-		on_item_moved(source)
+	if(isitem(source) || ismob(source))
+		RegisterSignal(source, COMSIG_MOVABLE_MOVED, PROC_REF(on_source_moved))
+		on_source_moved(source)
 
-/// Inventory icons must never paint heat into the map. The item may still be lit when dropped.
-/atom/movable/render_step/thermal/proc/on_item_moved(obj/item/source)
+/// Never project inventory icons or occupants of containers, vehicles or vents.
+/atom/movable/render_step/thermal/proc/on_source_moved(atom/movable/source)
 	SIGNAL_HANDLER
+	if(held_heat)
+		clear_held_heat()
 	if(isturf(source.loc))
 		vis_flags &= ~VIS_HIDE
 	else
 		vis_flags |= VIS_HIDE
 
 /// Use finer steps around body temperature, coarser ones at furnace and flame temperatures.
-/atom/movable/render_step/thermal/proc/sample_temperature(temperature)
+/atom/movable/render_step/thermal/proc/sample_temperature(temperature, ambient, strength)
 	var/step_size = 0.25
 	if(temperature >= T0C + 200)
 		step_size = 5
 	else if(temperature >= T0C + 50)
 		step_size = 2
 	temperature = round(clamp(temperature, 0, 1500), step_size)
-	if(!isnull(sampled_temperature) && sampled_temperature == temperature)
+	var/contrast = round(clamp((abs(temperature - ambient) - THERMAL_NEUTRAL_RANGE) / 12, 0, 1) * strength, 0.025)
+	if(!isnull(sampled_temperature) && sampled_temperature == temperature && sampled_contrast == contrast)
 		return
 	sampled_temperature = temperature
+	sampled_contrast = contrast
 
 	var/list/rgb_channels = rgb2num(rgb_gradient(temperature, \
 		0, "#72FFFF", \
@@ -114,8 +120,7 @@
 		T0C + 300, "#FFEEA3", \
 		1500, "#FFFFFF" \
 	))
-	// Retain the source's luminance and fade gently into the scene near room temperature.
-	var/contrast = clamp((abs(temperature - T20C) - THERMAL_NEUTRAL_RANGE) / 6, 0, 1)
+	// Hue represents absolute temperature. Contrast measures the difference from local air.
 	color = list(
 		0.09, 0.09, 0.09, 0,
 		0.18, 0.18, 0.18, 0,
@@ -130,11 +135,13 @@
 		SET_PLANE(src, THERMAL_PLANE, new_turf)
 
 /// Use kelvin for every source. Null means there is no exposed heat source, unlike zero kelvin.
-/atom/movable/proc/set_thermal_signature(temperature)
+/atom/movable/proc/set_thermal_signature(temperature, ambient, strength = 1)
 	if(QDELETED(src))
 		return
 	var/atom/movable/render_step/thermal/signature = locate() in vis_contents
-	if(isnull(temperature) || abs(temperature - T20C) <= THERMAL_NEUTRAL_RANGE)
+	if(!isnull(temperature) && isnull(ambient))
+		ambient = thermal_ambient()
+	if(isnull(temperature) || strength <= 0 || abs(temperature - ambient) <= THERMAL_NEUTRAL_RANGE)
 		if(signature)
 			remove_vis_contents(signature)
 			qdel(signature)
@@ -144,7 +151,20 @@
 			render_target = REF(src)
 		signature = new(null, src)
 		add_vis_contents(signature)
-	signature.sample_temperature(temperature)
+	if(signature.cooling_source)
+		STOP_PROCESSING(SSprocessing, signature)
+		signature.cooling_source = null
+	signature.sample_temperature(temperature, ambient, strength)
+	return signature
+
+/// Ignore stale gas temperatures after a compartment has vented.
+/atom/movable/proc/thermal_ambient(datum/gas_mixture/environment)
+	var/turf/site = get_turf(src)
+	if(!environment)
+		environment = site?.return_air()
+	if(environment?.total_moles > 0)
+		return environment.temperature
+	return isspaceturf(site) ? COSMIC_RADIATION_TEMPERATURE : T20C
 
 /// Empty pipe networks and tanks can retain their last temperature after venting.
 /obj/structure/machinery/proc/set_gas_thermal_signature(datum/gas_mixture/gas)

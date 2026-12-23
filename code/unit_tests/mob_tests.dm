@@ -243,9 +243,26 @@
 	user.update_sight()
 	TEST_ASSERT(user.thermal_vision, "Equipped glasses did not activate thermal vision.")
 	TEST_ASSERT_EQUAL(user.sight, original_sight, "Thermal vision must not grant sight through walls.")
+	var/datum/thermal_occlusion/mask = new(user)
+	var/turf/adjacent = get_step(site, EAST) || get_step(site, WEST)
+	var/list/edges = list()
+	edges[site] = get_dir(site, adjacent)
+	var/list/blocked = list()
+	mask.project_shadows(site, 1, 1, edges, blocked)
+	TEST_ASSERT(blocked[adjacent], "A window on the viewer's tile did not block heat.")
+	blocked.Cut()
+	mask.project_shadows(adjacent, 1, 1, edges, blocked)
+	TEST_ASSERT(blocked[site], "Directional glass did not block the reverse approach.")
+	edges[site] = turn(edges[site], 90)
+	blocked.Cut()
+	mask.project_shadows(site, 1, 1, edges, blocked)
+	TEST_ASSERT(!blocked[adjacent], "A window parallel to the sightline blocked heat.")
+	qdel(mask)
 	TEST_ASSERT(plate.get_filter("thermal_scene") && plate.get_filter("thermal_overlay"), "The wearer's game plate did not activate.")
 	TEST_ASSERT(heat.get_filter("thermal_visibility") && heat.get_filter("thermal_foreground"), "Missing thermal visibility masks.")
+	TEST_ASSERT(heat.get_filter("thermal_glass") && heat.get_filter("thermal_glass_clip") && heat.get_filter("thermal_saturation"), "Missing glass or saturation filters.")
 	glasses.attack_self(user)
+	TEST_ASSERT(!heat.get_filter("thermal_glass") && !heat.get_filter("thermal_saturation"), "Glass or saturation filters survived deactivation.")
 	TEST_ASSERT(!user.thermal_vision, "Disabled glasses still show heat.")
 	TEST_ASSERT(!plate.get_filter("thermal_overlay") && !plate.get_filter("thermal_scene") && !heat.get_filter("thermal_visibility"), "Thermal filters survived deactivation.")
 	TEST_ASSERT_EQUAL(user.lighting_cutoff, original_cutoff, "Thermal lighting persisted after deactivation.")
@@ -287,6 +304,7 @@
 
 	var/obj/item/cloaking_device/cloak = new(site)
 	user.put_in_hands(cloak)
+	TEST_ASSERT(!user.cloaked && (body in user.vis_contents), "An inactive cloak hid the wearer when picked up.")
 	cloak.attack_self(user)
 	TEST_ASSERT(user.cloaked && !(locate(/atom/movable/render_step/thermal) in user.vis_contents), "Cloaking did not hide body heat.")
 	cloak.attack_self(user)
@@ -295,7 +313,17 @@
 	qdel(user)
 
 	var/mob/living/carbon/human/synthetic = new(site, SPECIES_IPC)
-	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in synthetic.vis_contents), "Synthetic body emitted organic heat.")
+	synthetic.bodytemperature = T20C
+	synthetic.update_thermal_signature()
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in synthetic.vis_contents), "An ambient-temperature IPC emitted heat.")
+	synthetic.bodytemperature = T0C + 60
+	synthetic.update_thermal_signature()
+	var/atom/movable/render_step/thermal/casing = locate() in synthetic.vis_contents
+	TEST_ASSERT(casing && casing.sampled_temperature < synthetic.bodytemperature, "IPC heat reached the casing without attenuation.")
+	var/warm = casing.sampled_temperature
+	synthetic.bodytemperature += 60
+	synthetic.update_thermal_signature()
+	TEST_ASSERT(casing.sampled_temperature > warm, "An overheating IPC did not get brighter.")
 	synthetic.set_stat(DEAD)
 	TEST_ASSERT_NULL(synthetic.corpse_temperature, "A dead synthetic acquired residual body heat.")
 	qdel(synthetic)
@@ -328,6 +356,88 @@
 	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in generator.vis_contents), "A cold generator should not glow.")
 	qdel(generator)
 	TEST_PASS("Organic bodies and hot generators produce signatures only while eligible.")
+	return TRUE
+
+/datum/unit_test/thermal_contrast
+	name = "MOB: Thermal contrast follows clothing, air and containment"
+	groups = list("mob")
+
+/datum/unit_test/thermal_contrast/start_test()
+	var/turf/site = length(GLOB.tdome1) ? get_turf(pick(GLOB.tdome1)) : locate(/turf/simulated/floor)
+	TEST_ASSERT(site, "No test turf is available.")
+	var/mob/living/carbon/human/user = new(site)
+	var/datum/gas_mixture/air = new(CELL_VOLUME, T20C)
+	air.adjust_gas(GAS_OXYGEN, MOLES_CELLSTANDARD)
+	user.bodytemperature = T0C + 37
+	user.update_thermal_signature(air)
+	var/atom/movable/render_step/thermal/body = locate() in user.vis_contents
+	var/uncovered = body.sampled_contrast
+	var/obj/item/clothing/under/rank/engineer/heph/uniform = new(site)
+	TEST_ASSERT(user.equip_to_slot_if_possible(uniform, slot_w_uniform_str), "Could not equip uniform.")
+	user.update_thermal_signature(air)
+	var/clothed = body.sampled_contrast
+	TEST_ASSERT(clothed < uncovered && clothed > 0.5, "Ordinary clothing should slightly reduce contrast.")
+	var/obj/item/clothing/suit/armor/vest/vest = new(site)
+	TEST_ASSERT(user.equip_to_slot_if_possible(vest, slot_wear_suit_str), "Could not equip armour.")
+	user.update_thermal_signature(air)
+	TEST_ASSERT(body.sampled_contrast < clothed, "Armour over a uniform provided no further masking.")
+	user.drop_from_inventory(vest)
+	user.update_thermal_signature(air)
+	TEST_ASSERT_EQUAL(body.sampled_contrast, clothed, "Removed armour continued to mask heat.")
+	qdel(vest)
+
+	air.temperature = T0C + 33
+	user.update_thermal_signature(air)
+	TEST_ASSERT(body.sampled_contrast < clothed, "Warm surroundings did not reduce contrast.")
+	air.temperature = user.bodytemperature
+	user.update_thermal_signature(air)
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in user.vis_contents), "A body matching its surroundings retained a signature.")
+	air.temperature = T20C
+	user.update_thermal_signature(air)
+	body = locate() in user.vis_contents
+	var/obj/structure/closet/locker = new(site)
+	user.forceMove(locker)
+	TEST_ASSERT(body.vis_flags & VIS_HIDE, "Contained occupant projects a thermal signature.")
+	user.forceMove(site)
+	TEST_ASSERT(!(body.vis_flags & VIS_HIDE), "Exiting a container did not restore the thermal signature.")
+	qdel(locker)
+	qdel(user)
+	TEST_PASS("Insulation, ambient temperature and containment control thermal contrast.")
+	return TRUE
+
+/datum/unit_test/thermal_traces
+	name = "MOB: Heat traces cool, discharge and stay out of inventory slots"
+	groups = list("mob")
+
+/datum/unit_test/thermal_traces/start_test()
+	var/turf/site = length(GLOB.tdome1) ? get_turf(pick(GLOB.tdome1)) : locate(/turf/simulated/floor)
+	TEST_ASSERT(site, "No test turf is available.")
+	var/obj/item/reagent_containers/glass/beaker/vessel = new(site)
+	vessel.reagents.add_reagent(/singleton/reagent/water, 10)
+	vessel.reagents.set_temperature(T0C + 80)
+	var/atom/movable/render_step/thermal/liquid = locate() in vessel.vis_contents
+	TEST_ASSERT(liquid && liquid.sampled_temperature > T0C + 75, "Hot contents did not heat the beaker.")
+	vessel.reagents.clear_reagents()
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in vessel.vis_contents), "An empty beaker retained heat.")
+	qdel(vessel)
+
+	var/mob/living/carbon/human/user = new(site)
+	var/obj/item/gun/projectile/pistol/gun = new(site)
+	user.put_in_hands(gun)
+	gun.leave_thermal_trace(T0C + 60, 20 SECONDS)
+	var/atom/movable/render_step/thermal/barrel = locate() in gun.vis_contents
+	TEST_ASSERT(barrel && (barrel.vis_flags & VIS_HIDE), "Inventory sprite was projected onto the thermal plane.")
+	user.drop_from_inventory(gun)
+	TEST_ASSERT(!(barrel.vis_flags & VIS_HIDE) && !barrel.held_heat, "Dropped gun retained its hand signature.")
+	barrel.cooling_until = world.time + 10 SECONDS
+	barrel.process()
+	TEST_ASSERT(barrel.sampled_temperature < T0C + 60, "A hot gun did not cool.")
+	barrel.cooling_until = world.time
+	barrel.process()
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in gun.vis_contents), "A cold gun still glows.")
+	qdel(gun)
+	qdel(user)
+	TEST_PASS("Residual heat expires, and hidden or empty items do not glow.")
 	return TRUE
 
 /datum/unit_test/thermal_cooling

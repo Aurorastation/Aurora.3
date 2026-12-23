@@ -998,16 +998,20 @@ default behaviour is:
 		corpse_temperature = bodytemperature
 	update_thermal_signature()
 
-/// Fire overrides the surface temperature until extinguished.
+/// Fire overrides both clothing and thermal camouflage until extinguished.
 /mob/living/proc/update_thermal_signature(datum/gas_mixture/environment)
 	if(cloaked)
 		set_thermal_signature(null)
 	else if(on_fire && fire_stacks > 0)
-		set_thermal_signature(fire_burn_temperature(environment))
-	else if(has_body_heat())
-		set_thermal_signature(stat == DEAD ? corpse_temperature : bodytemperature)
+		set_thermal_signature(fire_burn_temperature(environment), thermal_ambient(environment))
 	else
+		update_body_signature(environment)
+
+/mob/living/proc/update_body_signature(datum/gas_mixture/environment)
+	if(!has_body_heat())
 		set_thermal_signature(null)
+		return
+	set_thermal_signature(stat == DEAD ? corpse_temperature : bodytemperature, thermal_ambient(environment))
 
 /mob/living/Destroy()
 	for(var/slot in held_item_slots)

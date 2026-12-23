@@ -33,9 +33,16 @@
 		process_locks()
 		process_queued_alarms()
 		process_level_restrictions()
+	update_thermal_signature()
 	update_canmove()
 
 	return TRUE
+
+/mob/living/silicon/robot/update_body_signature(datum/gas_mixture/environment)
+	if(stat == DEAD || !cell?.charge || used_power_this_tick <= 0)
+		set_thermal_signature(null)
+		return
+	set_thermal_signature(T20C + 5 + min(used_power_this_tick / 8, 55), thermal_ambient(environment))
 
 /mob/living/silicon/robot/proc/clamp_values()
 	SetParalysis(min(paralysis, 30))

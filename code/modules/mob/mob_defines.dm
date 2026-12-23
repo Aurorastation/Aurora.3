@@ -10,6 +10,7 @@
 	var/lighting_cutoff = LIGHTING_CUTOFF_VISIBLE
 	/// Whether the main map should composite heat signatures over the scene.
 	var/thermal_vision = FALSE
+	var/datum/thermal_occlusion/thermal_occlusion
 	var/client/canon_client
 	var/lighting_cutoff_red = 0
 	var/lighting_cutoff_green = 0

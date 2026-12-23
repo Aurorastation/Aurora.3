@@ -74,6 +74,8 @@
 		//Organs
 		handle_organs(seconds_per_tick)
 		stabilize_body_temperature(seconds_per_tick) //Body temperature adjusts itself (self-regulation)
+		if(thermal_camouflage_active())
+			bodytemperature += 0.35 * seconds_per_tick
 
 		//Random events (vomiting etc)
 		handle_random_events()
@@ -553,8 +555,10 @@
  * * temperature - the temperature the living/carbon/human is being exposed to.
  */
 /mob/living/carbon/human/get_heat_protection(temperature)
-	var/thermal_protection_flags = get_heat_protection_flags(temperature)
+	return thermal_coverage(get_heat_protection_flags(temperature))
 
+/// Fraction of the body's surface covered by this combination of clothing flags.
+/mob/living/carbon/human/proc/thermal_coverage(thermal_protection_flags)
 	var/thermal_protection = 0.0
 	if(thermal_protection_flags)
 		if(thermal_protection_flags & HEAD)
@@ -614,34 +618,36 @@
 		return 1 //Fully protected from the cold.
 
 	temperature = max(temperature, 2.7) //There is an occasional bug where the temperature is miscalculated in ares with a small amount of gas on them, so this is necessary to ensure that that bug does not affect this calculation. Space's temperature is 2.7K and most suits that are intended to protect against any cold, protect down to 2.0K.
-	var/thermal_protection_flags = get_cold_protection_flags(temperature)
+	return thermal_coverage(get_cold_protection_flags(temperature))
 
-	var/thermal_protection = 0.0
-	if(thermal_protection_flags)
-		if(thermal_protection_flags & HEAD)
-			thermal_protection += THERMAL_PROTECTION_HEAD
-		if(thermal_protection_flags & UPPER_TORSO)
-			thermal_protection += THERMAL_PROTECTION_UPPER_TORSO
-		if(thermal_protection_flags & LOWER_TORSO)
-			thermal_protection += THERMAL_PROTECTION_LOWER_TORSO
-		if(thermal_protection_flags & LEG_LEFT)
-			thermal_protection += THERMAL_PROTECTION_LEG_LEFT
-		if(thermal_protection_flags & LEG_RIGHT)
-			thermal_protection += THERMAL_PROTECTION_LEG_RIGHT
-		if(thermal_protection_flags & FOOT_LEFT)
-			thermal_protection += THERMAL_PROTECTION_FOOT_LEFT
-		if(thermal_protection_flags & FOOT_RIGHT)
-			thermal_protection += THERMAL_PROTECTION_FOOT_RIGHT
-		if(thermal_protection_flags & ARM_LEFT)
-			thermal_protection += THERMAL_PROTECTION_ARM_LEFT
-		if(thermal_protection_flags & ARM_RIGHT)
-			thermal_protection += THERMAL_PROTECTION_ARM_RIGHT
-		if(thermal_protection_flags & HAND_LEFT)
-			thermal_protection += THERMAL_PROTECTION_HAND_LEFT
-		if(thermal_protection_flags & HAND_RIGHT)
-			thermal_protection += THERMAL_PROTECTION_HAND_RIGHT
+/mob/living/carbon/human/proc/thermal_camouflage_active()
+	var/obj/item/clothing/suit/armor/chameleon/carrier = wear_suit
+	return stat != DEAD && istype(carrier) && carrier.thermal_camouflage
 
-	return min(1,thermal_protection)
+/mob/living/carbon/human/update_body_signature(datum/gas_mixture/environment)
+	var/ambient = thermal_ambient(environment)
+	var/temperature = stat == DEAD ? corpse_temperature : bodytemperature
+	if(isnull(temperature))
+		set_thermal_signature(null)
+		return
+
+	var/strength = 1
+	if(isSynthetic())
+		// The cooling system controls internal temperature. Only some of that heat reaches the casing.
+		if(!istype(species, /datum/species/machine) || stat == DEAD)
+			set_thermal_signature(null)
+			return
+		temperature = ambient + (temperature - ambient) * 0.35
+
+	// Count each covered region once. Armour adds a small benefit even over a uniform.
+	strength -= 0.18 * thermal_coverage(get_covered_body_parts())
+	if(istype(wear_suit, /obj/item/clothing/suit/armor))
+		strength -= 0.12 * thermal_coverage(wear_suit.body_parts_covered)
+	var/insulation = temperature >= ambient ? get_cold_protection_flags(ambient) : get_heat_protection_flags(ambient)
+	strength -= 0.40 * thermal_coverage(insulation)
+	if(thermal_camouflage_active())
+		strength *= 0.12
+	set_thermal_signature(temperature, ambient, strength)
 
 /mob/living/carbon/human/handle_chemicals_in_body()
 	if(InStasis())

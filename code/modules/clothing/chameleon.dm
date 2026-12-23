@@ -188,6 +188,37 @@
 	origin_tech = list(TECH_ILLEGAL = 3)
 	var/global/list/clothing_choices
 
+	/// The carrier traps waste heat while its thermal masking layer is active.
+	var/thermal_camouflage = FALSE
+
+/obj/item/clothing/suit/armor/chameleon/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += "Wear the carrier and use Toggle Thermal Camouflage to mask most of your heat. This traps heat inside the suit. Removing the carrier shuts it down."
+
+/obj/item/clothing/suit/armor/chameleon/verb/toggle_thermal_camouflage()
+	set name = "Toggle Thermal Camouflage"
+	set category = "Chameleon Items"
+	set src in usr
+
+	var/mob/living/carbon/human/wearer = usr
+	if(!istype(wearer) || wearer.wear_suit != src || use_check_and_message(wearer))
+		return
+	thermal_camouflage = !thermal_camouflage
+	wearer.update_thermal_signature()
+	to_chat(wearer, thermal_camouflage ? SPAN_WARNING("Thermal camouflage engaged. Heat starts building up inside the carrier.") : SPAN_NOTICE("Thermal camouflage disengaged."))
+
+/obj/item/clothing/suit/armor/chameleon/proc/disable_thermal_camouflage()
+	if(!thermal_camouflage)
+		return
+	thermal_camouflage = FALSE
+	var/mob/living/wearer = loc
+	if(istype(wearer))
+		wearer.update_thermal_signature()
+
+/obj/item/clothing/suit/armor/chameleon/dropped(mob/user)
+	disable_thermal_camouflage()
+	return ..()
+
 /obj/item/clothing/suit/armor/chameleon/Initialize()
 	. = ..()
 	if(!clothing_choices)
@@ -196,6 +227,7 @@
 
 /obj/item/clothing/suit/armor/chameleon/emp_act(severity) //Because we don't have psych for all slots right now but still want a downside to EMP.  In this case your cover's blown.
 	. = ..()
+	disable_thermal_camouflage()
 
 	name = "plate carrier"
 	desc = "A generic plate carrier."

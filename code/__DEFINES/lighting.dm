@@ -138,7 +138,7 @@
 // How many tiles standard fires glow.
 #define LIGHT_RANGE_FIRE 3
 
-/// Small temperature fluctuations around room temperature should not flicker on thermals.
+/// Small temperature fluctuations around ambient temperature should not flicker on thermals.
 #define THERMAL_NEUTRAL_RANGE 2
 
 /// Temperature used by open flames when exposing nearby gas to heat, in kelvin.
