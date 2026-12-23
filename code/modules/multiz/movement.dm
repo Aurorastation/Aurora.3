@@ -432,11 +432,10 @@
 	return FALSE
 
 /mob/living/heavy_vehicle/can_fall(turf/below, turf/simulated/open/dest = src.loc)
-	// The var/climbers API is implemented here.
-	if (LAZYLEN(dest.climbers) && (src in dest.climbers))
+	if(!istype(dest) || !dest.is_hole)
 		return FALSE
 
-	if (!dest.is_hole)
+	if(LAZYLEN(dest.climbers) && (src in dest.climbers))
 		return FALSE
 
 	// See if something prevents us from falling.

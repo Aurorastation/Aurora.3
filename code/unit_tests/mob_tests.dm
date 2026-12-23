@@ -1450,6 +1450,49 @@
 	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "The stair ascent broke the carry.")
 	return TRUE
 
+/datum/unit_test/mech_stair_ascent
+	name = "MOB: Piloted mechs climb stairs onto clear landings"
+	groups = list("map", "mob")
+	map_path = list("runtime")
+
+/datum/unit_test/mech_stair_ascent/start_test()
+	var/area/hall = locate(/area/runtime/floor_one/main)
+	var/obj/structure/stairs/staircase = locate() in hall
+	TEST_ASSERT(staircase, "No staircase found in the lower hallway.")
+	var/turf/top_step = get_turf(staircase)
+	var/turf/landing = get_step(GET_TURF_ABOVE(top_step), staircase.dir)
+	TEST_ASSERT(istype(landing, /turf/simulated/floor), "The stairs need a solid upper landing.")
+
+	var/mob/living/heavy_vehicle/premade/ripley/loader/mech = new(get_step(top_step, REVERSE_DIR(staircase.dir)))
+	var/mob/living/carbon/human/pilot = new(mech.loc)
+	mech.hatch_closed = FALSE
+	mech.power = MECH_POWER_ON
+	mech.set_dir(staircase.dir)
+	var/boarded = mech.enter(pilot, instant = TRUE)
+
+	// Forward throttle follows the mech's facing, regardless of the stair direction.
+	mech.relaymove(pilot, NORTH)
+	var/reached_top = mech.loc == top_step
+	var/obj/grab_movement_blocker/blocker = new(landing)
+	mech.next_mecha_move = 0
+	mech.relaymove(pilot, NORTH)
+	var/stayed_on_stairs = mech.loc == top_step
+	qdel(blocker)
+
+	mech.next_mecha_move = 0
+	mech.relaymove(pilot, NORTH)
+	var/ascended = mech.loc == landing
+	var/pilot_aboard = pilot.loc == mech && (pilot in mech.pilots)
+	qdel(mech)
+	qdel(pilot)
+
+	TEST_ASSERT(boarded, "The pilot could not enter the loader.")
+	TEST_ASSERT(reached_top, "The loader could not drive onto the top step.")
+	TEST_ASSERT(stayed_on_stairs, "The loader moved through a blocked landing.")
+	TEST_ASSERT(ascended, "The loader could not ascend onto the cleared landing.")
+	TEST_ASSERT(pilot_aboard, "The pilot was lost during the ascent.")
+	return TEST_PASS("The loader and its pilot ascended once the landing was clear.")
+
 /datum/unit_test/grab_ladder_object
 	name = "MOB: Ladder grip checks use the same lift capacity for objects and mobs"
 	groups = list("mob")
