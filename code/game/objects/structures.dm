@@ -75,6 +75,13 @@
 /obj/structure/proc/get_surface_height()
 	return surface_height
 
+/obj/structure/vv_edit_var(var_name, var_value)
+	if(var_name == NAMEOF(src, surface_height) && (!isnum(var_value) || var_value < 0))
+		return FALSE
+	. = ..()
+	if(. && var_name == NAMEOF(src, surface_height))
+		update_surface_height()
+
 /obj/structure/proc/update_surface_height()
 	var/new_height = get_surface_height()
 	if(new_height == active_surface_height)

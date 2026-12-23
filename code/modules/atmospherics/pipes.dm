@@ -11,7 +11,7 @@
 	var/alert_pressure = ATMOS_DEFAULT_ALERT_PRESSURE
 		//minimum pressure before check_pressure(...) should be called
 
-	can_buckle = 1
+	can_buckle = list(/mob/living)
 	buckle_require_restraints = 1
 	buckle_lying = -1
 

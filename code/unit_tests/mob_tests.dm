@@ -1014,17 +1014,130 @@
 	TEST_ASSERT(grip.complete_fireman_carry(), "A valid two-hand carry failed its buckle permission check.")
 	TEST_ASSERT_EQUAL(victim.buckled_to, user, "The passenger did not buckle to the carrier.")
 	TEST_ASSERT_EQUAL(user.buckled, victim, "The carrier did not record the passenger.")
+	TEST_ASSERT(istype(victim.alerts[ALERT_BUCKLED], /atom/movable/screen/alert/buckled), "Carrying did not show the buckle alert.")
+	user.set_surface_elevation(user.surface_elevation + 8)
+	TEST_ASSERT_EQUAL(victim.surface_elevation, user.surface_elevation, "The passenger did not inherit the carrier's height.")
 	TEST_ASSERT_EQUAL(length(user.get_held_items()), 2, "The carry did not occupy both hands.")
 	TEST_ASSERT_EQUAL(length(user.get_active_grabs()), 1, "The supporting hand was counted as a separate grab.")
 	TEST_ASSERT(grip.transfer(/singleton/grab/normal/passive), "Could not relax the carry grip.")
 	TEST_ASSERT_NULL(victim.buckled_to, "Leaving the carry left the passenger buckled.")
 	TEST_ASSERT_NULL(user.buckled, "Leaving the carry left a phantom passenger on the carrier.")
+	TEST_ASSERT_NULL(victim.alerts[ALERT_BUCKLED], "Leaving the carry retained the buckle alert.")
+	TEST_ASSERT_EQUAL(victim.surface_elevation, T.get_surface_elevation(), "Leaving the carry did not restore walking elevation.")
 	TEST_ASSERT_EQUAL(length(user.get_active_grabs()), 1, "Leaving the carry did not release its support hand.")
 	TEST_ASSERT(user.is_holding(grip) && victim.canmove, "Leaving the carry destroyed the main grip or retained movement restrictions.")
 	qdel(grip)
 	qdel(victim)
 	qdel(user)
 	TEST_PASS("A carry requires both hand grips and releases its support grip and buckle when relaxed.")
+	return TRUE
+
+/datum/unit_test/buckle_support_elevation
+	name = "MOB: Buckled patients use their support's elevation"
+	groups = list("mob")
+
+/datum/unit_test/buckle_support_elevation/start_test()
+	var/turf/test_turf = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(test_turf, "No test turf is available.")
+	var/mob/living/carbon/human/patient = new(test_turf)
+	var/obj/structure/machinery/optable/robotics/chair = new(test_turf)
+	TEST_ASSERT_NULL(chair.find_patient(), "The machinery chair recognized an unbuckled passerby as a patient.")
+	var/obj/structure/machinery/optable/table = new(test_turf)
+	var/obj/structure/bed/roller/roller = new(test_turf)
+	var/obj/structure/closet/body_bag/bag = new(test_turf)
+	var/walking_height = test_turf.get_surface_elevation()
+	var/original_table_height = table.surface_height
+
+	patient.resting = TRUE
+	patient.update_canmove()
+	table.suppressing = TRUE
+	table.check_occupant(1)
+	TEST_ASSERT_NULL(table.get_valid_occupant(), "The operating table accepted an unbuckled patient who was lying down.")
+	TEST_ASSERT(!table.suppressing, "The neural suppressor remained active without a buckled patient.")
+
+	patient.resting = FALSE
+	patient.update_canmove()
+	patient.anchored = TRUE
+	TEST_ASSERT(!table.take_occupant(patient, patient), "The operating table accepted a patient it could not buckle.")
+	TEST_ASSERT(!patient.lying, "The operating table laid the patient down before buckling succeeded.")
+	patient.anchored = FALSE
+
+	TEST_ASSERT(table.take_occupant(patient, patient), "The operating table rejected the patient.")
+	TEST_ASSERT_EQUAL(patient.buckled_to, table, "Placing the patient did not buckle them to the operating table.")
+	TEST_ASSERT(patient.lying, "The operating table did not lay the patient down after buckling.")
+	TEST_ASSERT_EQUAL(table.get_valid_occupant(), patient, "The operating table did not register the secured patient.")
+	TEST_ASSERT_EQUAL(patient.surface_elevation, table.surface_height, "The table did not retain its surface height when buckled.")
+	TEST_ASSERT(table.vv_edit_var(NAMEOF(table, surface_height), 16), "View Variables rejected a valid table height.")
+	TEST_ASSERT_EQUAL(patient.surface_elevation, 16, "Editing the table height did not update its buckled patient.")
+	TEST_ASSERT(table.vv_edit_var(NAMEOF(table, surface_height), original_table_height), "View Variables could not restore the table height.")
+	table.suppressing = TRUE
+	table.unbuckle()
+	TEST_ASSERT_NULL(table.get_valid_occupant(), "The operating table kept its released patient registered.")
+	TEST_ASSERT(!table.suppressing, "The neural suppressor stayed on after unbuckling.")
+	TEST_ASSERT(chair.buckle(patient, patient), "The machinery chair rejected the patient.")
+	TEST_ASSERT_EQUAL(chair.get_valid_occupant(), patient, "The machinery chair did not register its buckled patient.")
+	TEST_ASSERT_EQUAL(patient.surface_elevation, 0, "The machinery chair lifted its patient to the neighboring table.")
+	chair.unbuckle()
+	TEST_ASSERT_NULL(chair.get_valid_occupant(), "The machinery chair retained a released patient.")
+
+	TEST_ASSERT(roller.buckle(bag), "The roller bed rejected a body bag.")
+	TEST_ASSERT_EQUAL(bag.surface_elevation, 9, "The roller bed did not lift its occupant.")
+	TEST_ASSERT_EQUAL(patient.surface_elevation, walking_height, "The roller bed's lift changed the walking surface.")
+	roller.unbuckle()
+	TEST_ASSERT_EQUAL(bag.surface_elevation, 0, "The roller bed left its unloaded body bag elevated.")
+
+	qdel(bag)
+	qdel(roller)
+	qdel(table)
+	qdel(chair)
+	qdel(patient)
+	TEST_PASS("Buckled height follows the support and the roller bed lifts only its occupant.")
+	return TRUE
+
+/obj/vehicle/buckle_rollback_test
+	var/reject_rider = TRUE
+
+/obj/vehicle/buckle_rollback_test/buckle(atom/movable/buckling_atom, mob/user)
+	. = ..()
+	if(reject_rider)
+		return FALSE
+
+/datum/unit_test/vehicle_load_buckle_rollback
+	name = "MOB: Failed vehicle buckling restores the rider"
+	groups = list("mob")
+
+/datum/unit_test/vehicle_load_buckle_rollback/start_test()
+	var/turf/vehicle_turf = get_turf(pick(GLOB.tdome1))
+	var/turf/rider_turf = get_step(vehicle_turf, NORTH)
+	TEST_ASSERT(vehicle_turf && rider_turf, "Adjacent test turfs are required.")
+	var/obj/vehicle/buckle_rollback_test/vehicle = new(vehicle_turf)
+	var/mob/living/carbon/human/rider = new(rider_turf)
+	rider.set_dir(WEST)
+	rider.facing_dir = WEST
+	rider.pixel_x = 3
+	rider.pixel_y = -2
+	rider.layer = MOB_LAYER + 0.1
+	var/original_layer = rider.layer
+
+	TEST_ASSERT(!vehicle.load(rider), "The vehicle reported that a rejected rider loaded.")
+	TEST_ASSERT_NULL(vehicle.load, "The vehicle retained the rejected load.")
+	TEST_ASSERT_NULL(vehicle.buckled, "The vehicle retained a buckle after the failed load.")
+	TEST_ASSERT_NULL(rider.buckled_to, "The rejected rider remained buckled.")
+	TEST_ASSERT_NULL(rider.alerts[ALERT_BUCKLED], "The rejected rider retained the buckle alert.")
+	TEST_ASSERT_EQUAL(rider.loc, rider_turf, "The rejected rider was not returned to their starting turf.")
+	TEST_ASSERT(!rider.anchored, "The rejected rider remained anchored.")
+	TEST_ASSERT_EQUAL(rider.dir, WEST, "The rejected rider did not regain their original direction.")
+	TEST_ASSERT_EQUAL(rider.facing_dir, WEST, "The rejected rider lost their facing lock.")
+	TEST_ASSERT_EQUAL(rider.layer, original_layer, "The rejected rider's original layer was lost.")
+	TEST_ASSERT_EQUAL(rider.pixel_x, 3, "The rejected rider's horizontal offset was lost.")
+	TEST_ASSERT_EQUAL(rider.pixel_y, -2, "The rejected rider's vertical offset was lost.")
+
+	vehicle.reject_rider = FALSE
+	TEST_ASSERT(vehicle.load(rider), "The vehicle could not load the rider after rollback.")
+	TEST_ASSERT_EQUAL(rider.buckled_to, vehicle, "The successful retry did not buckle the rider.")
+	qdel(vehicle)
+	qdel(rider)
+	TEST_PASS("A failed rider buckle rolls back the load and allows a successful retry.")
 	return TRUE
 
 // Extra slots exist only in this fixture; playable species keep their current hand counts.
