@@ -1003,7 +1003,8 @@ default behaviour is:
 	if(cloaked)
 		set_thermal_signature(null)
 	else if(on_fire && fire_stacks > 0)
-		set_thermal_signature(fire_burn_temperature(environment), thermal_ambient(environment))
+		var/atom/movable/render_step/thermal/flames = set_thermal_signature(fire_burn_temperature(environment), thermal_ambient(environment))
+		flames?.clear_insulation()
 	else
 		update_body_signature(environment)
 

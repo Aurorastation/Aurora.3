@@ -75,8 +75,12 @@
 	vis_flags = VIS_INHERIT_LAYER
 	/// Skip rebuilding the color matrix until the temperature changes appreciably.
 	var/sampled_temperature
-	/// Contrast also changes when a source moves between rooms or gains insulation.
+	/// Contrast also changes when a source moves between rooms or activates camouflage.
 	var/sampled_contrast
+	/// Private inverse alpha mask, built from the wearer's visible garments.
+	var/atom/movable/render_step/thermal_clothing/clothing_mask
+	var/insulation_ambient
+	var/warmer_than_air
 
 /atom/movable/render_step/thermal/Initialize(mapload, atom/movable/source)
 	. = ..()
@@ -133,6 +137,79 @@
 	SIGNAL_HANDLER
 	if(!same_z_layer)
 		SET_PLANE(src, THERMAL_PLANE, new_turf)
+
+/// Inherit the same pose and facing as the original worn overlays. Only the owner's signature reads this target.
+/atom/movable/render_step/thermal_clothing
+	name = "thermal insulation"
+	appearance_flags = KEEP_APART|KEEP_TOGETHER|RESET_COLOR|RESET_ALPHA
+	vis_flags = VIS_INHERIT_DIR|VIS_INHERIT_PLANE
+
+/atom/movable/render_step/thermal/proc/update_insulation(mob/living/carbon/human/wearer, ambient, warmer)
+	ambient = round(ambient, 0.25)
+	if(!isnull(insulation_ambient) && insulation_ambient == ambient && warmer_than_air == warmer)
+		return
+	insulation_ambient = ambient
+	warmer_than_air = warmer
+	refresh_clothing_mask(wearer)
+
+/atom/movable/render_step/thermal/proc/clear_insulation(reset_sample = TRUE)
+	if(reset_sample)
+		insulation_ambient = null
+	if(clothing_mask)
+		remove_filter("thermal_clothing")
+		QDEL_NULL(clothing_mask)
+
+/// Use the actual worn shapes, including species offsets and alternate layers. Empty pixels leave skin at full contrast.
+/atom/movable/render_step/thermal/proc/refresh_clothing_mask(mob/living/carbon/human/wearer)
+	var/list/worn = wearer.overlays_raw
+	var/list/coverage = list()
+	add_insulation(coverage, wearer.w_uniform, worn[UNIFORM_LAYER])
+	add_insulation(coverage, wearer.pants, worn[UNDER_UNIFORM_LAYER_PA] || worn[ABOVE_UNIFORM_LAYER_PA] || worn[ABOVE_SUIT_LAYER_PA])
+	add_insulation(coverage, wearer.wear_suit, worn[SUIT_LAYER])
+	add_insulation(coverage, wearer.wear_suit, worn[COLLAR_LAYER])
+	add_insulation(coverage, wearer.gloves, worn[GLOVES_LAYER])
+	add_insulation(coverage, wearer.shoes, worn[SHOES_LAYER] || worn[SHOES_LAYER_ALT])
+	add_insulation(coverage, wearer.wear_mask, worn[FACEMASK_LAYER] || worn[FACEMASK_LAYER_ALT])
+	add_insulation(coverage, wearer.head, worn[HEAD_LAYER] || worn[HEAD_LAYER_ALT])
+	if(!length(coverage))
+		clear_insulation(reset_sample = FALSE)
+		return
+
+	if(!clothing_mask)
+		clothing_mask = new(null)
+		clothing_mask.render_target = "*thermal_clothing_[REF(src)]"
+		wearer.add_vis_contents(clothing_mask)
+		add_filter("thermal_clothing", 1, alpha_mask_filter(render_source = clothing_mask.render_target, flags = MASK_INVERSE))
+	clothing_mask.overlays = coverage
+
+#define THERMAL_FABRIC_ABSORPTION 0.24
+#define THERMAL_THICK_BONUS 0.16
+#define THERMAL_INSULATION_BONUS 0.30
+
+/// Alpha compositing multiplies transmission only where layers overlap, e.g. a vest over a shirt.
+/atom/movable/render_step/thermal/proc/add_insulation(list/coverage, obj/item/clothing/garment, image/worn)
+	if(!istype(garment) || !worn?.icon)
+		return
+	var/absorption = THERMAL_FABRIC_ABSORPTION
+	if(garment.item_flags & ITEM_FLAG_THICK_MATERIAL)
+		absorption += THERMAL_THICK_BONUS
+	if(warmer_than_air)
+		if(garment.cold_protection && garment.min_cold_protection_temperature && garment.min_cold_protection_temperature <= insulation_ambient)
+			absorption += THERMAL_INSULATION_BONUS
+	else if(garment.heat_protection && garment.max_heat_protection_temperature >= insulation_ambient)
+		absorption += THERMAL_INSULATION_BONUS
+
+	// Keep the garment's silhouette, excluding attached gear, blood and emissive effects.
+	var/mutable_appearance/outline = new(worn)
+	outline.overlays = null
+	outline.underlays = null
+	outline.plane = FLOAT_PLANE
+	outline.alpha = round(worn.alpha * absorption)
+	coverage += outline
+
+#undef THERMAL_FABRIC_ABSORPTION
+#undef THERMAL_THICK_BONUS
+#undef THERMAL_INSULATION_BONUS
 
 /// Use kelvin for every source. Null means there is no exposed heat source, unlike zero kelvin.
 /atom/movable/proc/set_thermal_signature(temperature, ambient, strength = 1)

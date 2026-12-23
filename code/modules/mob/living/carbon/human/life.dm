@@ -631,7 +631,6 @@
 		set_thermal_signature(null)
 		return
 
-	var/strength = 1
 	if(isSynthetic())
 		// The cooling system controls internal temperature. Only some of that heat reaches the casing.
 		if(!istype(species, /datum/species/machine) || stat == DEAD)
@@ -639,15 +638,9 @@
 			return
 		temperature = ambient + (temperature - ambient) * 0.35
 
-	// Count each covered region once. Armour adds a small benefit even over a uniform.
-	strength -= 0.18 * thermal_coverage(get_covered_body_parts())
-	if(istype(wear_suit, /obj/item/clothing/suit/armor))
-		strength -= 0.12 * thermal_coverage(wear_suit.body_parts_covered)
-	var/insulation = temperature >= ambient ? get_cold_protection_flags(ambient) : get_heat_protection_flags(ambient)
-	strength -= 0.40 * thermal_coverage(insulation)
-	if(thermal_camouflage_active())
-		strength *= 0.12
-	set_thermal_signature(temperature, ambient, strength)
+	// Only active camouflage suppresses the entire silhouette, including exposed skin.
+	var/atom/movable/render_step/thermal/signature = set_thermal_signature(temperature, ambient, thermal_camouflage_active() ? 0.12 : 1)
+	signature?.update_insulation(src, ambient, temperature >= ambient)
 
 /mob/living/carbon/human/handle_chemicals_in_body()
 	if(InStasis())

@@ -372,29 +372,65 @@
 	user.update_thermal_signature(air)
 	var/atom/movable/render_step/thermal/body = locate() in user.vis_contents
 	var/uncovered = body.sampled_contrast
+	TEST_ASSERT_NULL(body.clothing_mask, "An unclothed body has an insulation mask.")
 	var/obj/item/clothing/under/rank/engineer/heph/uniform = new(site)
 	TEST_ASSERT(user.equip_to_slot_if_possible(uniform, slot_w_uniform_str), "Could not equip uniform.")
 	user.update_thermal_signature(air)
-	var/clothed = body.sampled_contrast
-	TEST_ASSERT(clothed < uncovered && clothed > 0.5, "Ordinary clothing should slightly reduce contrast.")
+	TEST_ASSERT_EQUAL(body.sampled_contrast, uncovered, "A uniform dimmed exposed skin.")
+	var/atom/movable/render_step/thermal_clothing/mask = body.clothing_mask
+	TEST_ASSERT(mask && (mask in user.vis_contents) && body.get_filter("thermal_clothing"), "Missing worn clothing mask.")
+	TEST_ASSERT_EQUAL(length(mask.overlays), 1, "Uniform should mask only its own shape.")
+	var/image/fabric = mask.overlays[1]
+	var/image/worn = user.overlays_raw[UNIFORM_LAYER]
+	TEST_ASSERT(fabric.icon == worn.icon && fabric.icon_state == worn.icon_state, "Insulation did not use the worn uniform.")
+	TEST_ASSERT(fabric.alpha > 0 && fabric.alpha < 128 && worn.alpha == 255, "Uniform must partially mask heat without changing the visible garment.")
 	var/obj/item/clothing/suit/armor/vest/vest = new(site)
 	TEST_ASSERT(user.equip_to_slot_if_possible(vest, slot_wear_suit_str), "Could not equip armour.")
 	user.update_thermal_signature(air)
-	TEST_ASSERT(body.sampled_contrast < clothed, "Armour over a uniform provided no further masking.")
+	TEST_ASSERT_EQUAL(body.sampled_contrast, uncovered, "Armour dimmed the exposed head.")
+	TEST_ASSERT_EQUAL(length(mask.overlays), 2, "A vest must add a separate mask over the uniform.")
+	var/image/armour = mask.overlays[2]
+	worn = user.overlays_raw[SUIT_LAYER]
+	TEST_ASSERT(armour.icon_state == worn.icon_state && armour.alpha > fabric.alpha, "Armour must block more heat than fabric where worn.")
+	var/obj/item/clothing/head/helmet/helmet = new(site)
+	TEST_ASSERT(user.equip_to_slot_if_possible(helmet, slot_head_str), "Could not equip helmet.")
+	TEST_ASSERT_EQUAL(length(mask.overlays), 3, "A helmet did not add its own insulation.")
+	var/image/shell = mask.overlays[3]
+	worn = user.overlays_raw[HEAD_LAYER]
+	TEST_ASSERT(shell.icon_state == worn.icon_state && shell.alpha > fabric.alpha, "Helmet did not mask the covered part of the head.")
+	user.drop_from_inventory(helmet)
+	TEST_ASSERT_EQUAL(length(mask.overlays), 2, "Removed helmet continued to mask the head.")
+	qdel(helmet)
 	user.drop_from_inventory(vest)
-	user.update_thermal_signature(air)
-	TEST_ASSERT_EQUAL(body.sampled_contrast, clothed, "Removed armour continued to mask heat.")
+	TEST_ASSERT_EQUAL(length(mask.overlays), 1, "Removed armour continued to mask heat.")
 	qdel(vest)
+	var/obj/item/clothing/suit/space/softsuit = new(site)
+	TEST_ASSERT(user.equip_to_slot_if_possible(softsuit, slot_wear_suit_str), "Could not equip softsuit.")
+	TEST_ASSERT_EQUAL(length(mask.overlays), 1, "A uniform hidden by the softsuit should not mask the suit twice.")
+	var/image/insulated = mask.overlays[1]
+	TEST_ASSERT(insulated.alpha > fabric.alpha, "A softsuit did not replace the uniform's insulation.")
+	TEST_ASSERT_EQUAL(body.sampled_contrast, uncovered, "A softsuit without a helmet dimmed the head.")
+	user.drop_from_inventory(softsuit)
+	qdel(softsuit)
+	user.drop_from_inventory(uniform)
+	TEST_ASSERT(!body.clothing_mask && !body.get_filter("thermal_clothing") && !(mask in user.vis_contents), "Removing the last garment left a mask.")
+	TEST_ASSERT(user.equip_to_slot_if_possible(uniform, slot_w_uniform_str), "Could not put the uniform back on.")
+	user.IgniteMob(2)
+	TEST_ASSERT(!body.clothing_mask && !body.get_filter("thermal_clothing"), "Clothing masked flames.")
+	user.ExtinguishMobCompletely()
+	TEST_ASSERT(body.clothing_mask, "Extinguishing flames failed to restore clothing insulation.")
 
 	air.temperature = T0C + 33
 	user.update_thermal_signature(air)
-	TEST_ASSERT(body.sampled_contrast < clothed, "Warm surroundings did not reduce contrast.")
+	TEST_ASSERT(body.sampled_contrast < uncovered, "Warm surroundings did not reduce contrast.")
 	air.temperature = user.bodytemperature
 	user.update_thermal_signature(air)
 	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in user.vis_contents), "A body matching its surroundings retained a signature.")
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal_clothing) in user.vis_contents), "An ambient body retained its clothing mask.")
 	air.temperature = T20C
 	user.update_thermal_signature(air)
 	body = locate() in user.vis_contents
+	TEST_ASSERT(body?.clothing_mask, "A returning signature did not restore clothing insulation.")
 	var/obj/structure/closet/locker = new(site)
 	user.forceMove(locker)
 	TEST_ASSERT(body.vis_flags & VIS_HIDE, "Contained occupant projects a thermal signature.")

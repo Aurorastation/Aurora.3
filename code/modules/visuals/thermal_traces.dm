@@ -45,6 +45,7 @@
 		STOP_PROCESSING(SSprocessing, src)
 	cooling_source = null
 	clear_held_heat()
+	clear_insulation()
 	return ..()
 
 /atom/movable/render_step/thermal/proc/clear_held_heat()
