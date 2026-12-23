@@ -444,20 +444,13 @@
 // ---------------------------------------------------------------------------
 
 /singleton/surgery_step/limb/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
-	if(target.get_organ(target_zone))
-		return FALSE
-
 	var/list/organ_data = target.species.has_limbs["[target_zone]"]
 	return !isnull(organ_data)
 
+/singleton/surgery_step/limb/attach/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
+	return ..() && !target.get_organ(target_zone)
+
 /singleton/surgery_step/limb/connect/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
-	/*
-	 * Mirror the current live hierarchy exactly. /limb/connect calls its
-	 * parent /limb/can_use(), which requires the target organ to be absent,
-	 * and then requires that same organ to exist and be destroyed. Those
-	 * conditions cannot both be true, so the current implementation
-	 * cannot offer this step.
-	 */
 	if(!..())
 		return FALSE
 
@@ -466,8 +459,8 @@
 
 /singleton/surgery_step/limb/mechanize/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
 	// The exact robot-parts object still decides whether its "part" list
-	// includes this zone. Patient-side requirements are inherited from /limb.
-	return ..()
+	// includes this zone.
+	return ..() && !target.get_organ(target_zone)
 
 
 // ---------------------------------------------------------------------------

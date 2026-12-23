@@ -4,7 +4,6 @@
 //////////////////////////////////////////////////////////////////
 
 /singleton/surgery_step/generic
-	shock_level = 10
 	can_infect = TRUE
 	shock_level = 10
 
