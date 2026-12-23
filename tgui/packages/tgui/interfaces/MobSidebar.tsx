@@ -12,13 +12,14 @@ import { TargetingDoll, type HealthPart } from './HumanToolbar/TargetingDoll';
 import { siliconPresentation, siliconSections, siliconSecondarySections } from './MobSidebar/silicon';
 import { observerPresentation } from './MobSidebarObserver';
 
-type Entry = { name: string; group: string; ref?: string; sprite?: HudSpriteData; value?: string; active?: boolean; zone?: string; intents?: Intent[] };
+type Entry = { name: string; group: string; ref?: string; sprite?: HudSpriteData; value?: string; active?: boolean; targetSelector?: boolean; intents?: Intent[] };
 type Meter = { label: string; percent: number | null };
 type FollowTarget = { ref: string; name: string; sprite: HudSpriteData; following: boolean };
 type Ticket = { id: number; owner: string; excerpt?: string };
 type Data = {
   articles?: { page: string; title: string; summary: string; image: string }[];
   cockpit?: CockpitData | null;
+  zone?: string;
  tickets?: Ticket[]; spectating?: { nearby: FollowTarget[]; recent: FollowTarget[] }; activeIntent?: string; role: string; morph?: boolean; meters: Meter[]; controls: Entry[]; commands: Entry[]; targetParts?: HealthPart[]; zoneMap?: (string | null)[][] };
 type Presented = { entry: Entry; label: string; icon?: string };
 type Key = [section: string, label: string, icon?: string];
@@ -88,8 +89,8 @@ export function MobSidebar() {
   const filter = query.trim().toLowerCase();
   const intentControl = data.controls.find((entry) => entry.intents?.length);
   const showIntents = intentControl?.intents && ('intent ' + intentControl.intents.join(' ')).includes(filter);
-  const aim = data.controls.find((entry) => entry.zone);
-  const hasTarget = !!(aim && data.zoneMap);
+  const aim = data.controls.find((entry) => entry.targetSelector);
+  const hasTarget = !!(aim && data.zone && data.zoneMap);
   const organized = hasTarget && !data.morph && !filter;
   const sections = new Map<string, Presented[]>();
   for (const entry of [...data.controls, ...data.commands]) {
@@ -133,7 +134,7 @@ export function MobSidebar() {
     );
   }
 
-  const quickKeys = (sections.get('Controls') ?? []).filter(({ entry }) => !entry.zone);
+  const quickKeys = (sections.get('Controls') ?? []).filter(({ entry }) => !entry.targetSelector);
   const primary = sections.has('Module slots') ? 'Tools' : 'Abilities';
   function pageFor(group: string) {
     if (['Module slots', 'Field tools', 'Modules', 'Host', 'Abilities', 'Spells', 'Actions'].includes(group)) return primary;
@@ -159,14 +160,14 @@ export function MobSidebar() {
     <Pane>
       <Pane.Content fitted className="HumanToolbar MobSidebar" data-organized={organized}>
         <Cockpit key={data.cockpit?.ref} mech={data.cockpit} active={data.activeIntent} intents={intentControl?.intents} onIntent={(intent) => { act('intent', { intent }); focusMap(); }}>
-        {aim && data.zoneMap && (
+        {aim && data.zone && data.zoneMap && (
           <section className="HumanToolbar__healthRow MobSidebar__target" aria-label="Targeting">
             <div className="HumanToolbar__vitals">
               <h2 className="HumanToolbar__heading">Target</h2>
               <div className="HumanToolbar__condition">
                 <SidebarBackground area="health" light={backgrounds.light} settings={backgrounds.settings.health} />
                 <TargetingDoll target label="Target body part" parts={data.targetParts}
-                  zone={aim.zone!} zoneMap={data.zoneMap} fallbackSprite={aim.sprite}
+                  zone={data.zone} zoneMap={data.zoneMap} fallbackSprite={aim.sprite}
                   selectTarget={(point) => act('press', { ref: aim.ref, ...point })} />
               </div>
             </div>

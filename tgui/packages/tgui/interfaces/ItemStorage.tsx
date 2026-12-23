@@ -197,7 +197,7 @@ export function ItemStorage() {
                     <span className="ItemStorage__well">
                       <span className="ItemStorage__sprite">
                         {item.sprite ? (
-                          <HudSprite sprite={item.sprite} />
+                          <HudSprite sprite={item.sprite} fit />
                         ) : (
                           <Icon name={item.container ? 'box' : 'cube'} />
                         )}

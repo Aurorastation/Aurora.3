@@ -166,7 +166,13 @@
     width: 42px;
     aspect-ratio: 1;
 
-    :is(img, .HudSprite) { width: 100%; height: 100%; }
+    :is(img, .HudSprite) {
+      // Match the capped storage viewport in spriteBounds.ts.
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
   }
 
   &__quantities {

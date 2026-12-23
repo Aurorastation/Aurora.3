@@ -1058,6 +1058,13 @@
 	TEST_PASS("Layered thumbnails follow appearance changes and reuse unchanged frames.")
 	return TRUE
 
+/// Record partial updates without needing a connected DreamSeeker.
+/datum/tgui/target_zone_probe
+	var/list/zones = list()
+
+/datum/tgui/target_zone_probe/send_update(list/custom_data, force)
+	zones += custom_data["zone"]
+
 /datum/unit_test/human_toolbar
 	name = "MOB: TGUI toolbar hands off native HUD slots"
 	groups = list("mob")
@@ -1072,6 +1079,7 @@
 	H.healths.overlays += image('icons/hud/mob/screen1_health.dmi', "fullhealth")
 	H.hud_used.adding = list()
 	H.hud_used.hotkeybuttons = list()
+	H.zone_sel = new
 	H.hud_used.toolbar = new(H.hud_used)
 	. = check_slots(H)
 	qdel(H)
@@ -1083,6 +1091,18 @@
 	TEST_ASSERT(H.put_in_active_hand(pen), "Could not equip the test pen.")
 	H.hud_used.toolbar.set_active(TRUE)
 	TEST_ASSERT(H.healths.invisibility == INVISIBILITY_ABSTRACT, "Vitals still drawn on the map.")
+	var/datum/tgui/target_zone_probe/probe = new(H, H.hud_used.toolbar, "HumanToolbar")
+	H.hud_used.toolbar.open_uis = list(probe)
+	H.zone_sel.set_selected_zone(BP_R_ARM, H)
+	H.zone_sel.set_selected_zone(BP_R_ARM, H)
+	H.zone_sel.set_selected_zone(BP_R_HAND, H)
+	var/atom/movable/screen/zone_sel/mirror = new
+	mirror.set_selected_zone(BP_HEAD, H)
+	qdel(mirror)
+	H.hud_used.toolbar.open_uis = null
+	var/list/zones = probe.zones
+	qdel(probe)
+	TEST_ASSERT(length(zones) == 2 && zones[1] == BP_R_ARM && zones[2] == BP_R_HAND, "The doll should receive each new player target immediately and ignore mirrored selectors.")
 	var/list/baseline = H.hud_used.toolbar.health_doll_data(H.healths)
 	TEST_ASSERT(H.hud_used.toolbar.health_doll_data(H.healths) == baseline, "Unchanged health doll rebuilt its sprite.")
 	H.healths.overlays.Cut()

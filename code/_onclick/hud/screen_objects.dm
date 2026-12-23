@@ -263,6 +263,12 @@
 		SEND_SIGNAL(user, COMSIG_MOB_ZONE_SEL_CHANGE, selecting, choice)
 		selecting = choice
 		update_icon()
+		// A mech can mirror its pilot's aim using a separate selector.
+		// Only the user's own selector drives the sidebar.
+		if(user?.zone_sel == src && user.hud_used)
+			var/datum/sidebar = user.hud_used.toolbar || user.hud_used.mob_sidebar
+			var/datum/tgui/ui = SStgui.get_open_ui(user, sidebar)
+			ui?.send_update(list("zone" = selecting))
 
 /atom/movable/screen/zone_sel/update_icon()
 	ClearOverlays()

@@ -230,7 +230,7 @@
 		if(control == hud.action_intent && intent_choices)
 			row["intents"] = intent_choices
 		else if(control == user.zone_sel)
-			row["zone"] = user.zone_sel.selecting
+			row["targetSelector"] = TRUE
 			row["value"] = capitalize_first_letters(parse_zone(user.zone_sel.selecting))
 		else if(control == hud.move_intent)
 			row["value"] = user.m_intent == M_RUN ? "Running" : "Walking"
@@ -286,6 +286,7 @@
 	if(istype(robot))
 		meters += list(list("label" = "Cell charge", "percent" = robot.cell ? round(robot.cell.percent()) : null))
 	var/list/data = list("activeIntent" = user.a_intent, "role" = role, "morph" = istype(user, /mob/living/simple_animal/hostile/morph), "meters" = meters, "controls" = rows, "commands" = commands)
+	data["zone"] = user.zone_sel?.selecting
 	data["cockpit"] = user.piloted_mech()?.cockpit_data(user)
 
 	if(isobserver(user))

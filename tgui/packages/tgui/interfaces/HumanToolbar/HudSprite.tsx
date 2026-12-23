@@ -1,7 +1,8 @@
+import { fitFrame, fittedViewBox } from './spriteBounds';
 import { memo, type SyntheticEvent, useId } from 'react';
 
 type Tint = string | number[];
-type Layer = {
+export type Layer = {
   src: string;
   x: number;
   y: number;
@@ -68,14 +69,14 @@ function showFrame(event: SyntheticEvent<HTMLImageElement | SVGImageElement>) {
 // TGUI deserializes fresh objects on every update. The server's appearance
 // id stays stable across updates, including when the player changes hands.
 export const HudSprite = memo(
-  function HudSprite({ sprite }: { sprite: HudSpriteData }) {
+  function HudSprite({ sprite, fit }: { sprite: HudSpriteData; fit?: boolean }) {
     const prefix = useId();
     if (typeof sprite === 'string')
       return <img src={sprite} alt="" draggable={false} />;
     const { layers } = sprite;
     if (!layers.length) return null;
     const [base] = layers;
-    if (layers.length === 1 && !base.tints && !base.x && !base.y) {
+    if (!fit && layers.length === 1 && !base.tints && !base.x && !base.y) {
       return (
         <img
           key={base.src}
@@ -89,6 +90,7 @@ export const HudSprite = memo(
       );
     }
 
+    const fitted = fit ? fittedViewBox(layers) : undefined;
     // BYOND positions from the bottom left. Include parts outside the tile.
     let left = 0,
       bottom = 0,
@@ -102,10 +104,11 @@ export const HudSprite = memo(
     }
     return (
       <svg
+        key={fit ? sprite.id : undefined}
         className="HudSprite"
         aria-hidden="true"
         pointerEvents="none"
-        viewBox={[left, -top, right - left, top - bottom].join(' ')}
+        viewBox={fitted ?? [left, -top, right - left, top - bottom].join(' ')}
       >
         {layers.map(({ src, w, h, x, y, opacity, tints }, index) => {
           const filter = prefix + '-' + index;
@@ -125,7 +128,12 @@ export const HudSprite = memo(
               <image
                 key={src}
                 onError={retryFrame}
-                onLoad={showFrame}
+                onLoad={(event) => {
+                  showFrame(event);
+                  if (fit && !fitted) {
+                    fitFrame(event.currentTarget, layers[index], layers);
+                  }
+                }}
                 href={src}
                 width={w}
                 height={h}
@@ -140,8 +148,9 @@ export const HudSprite = memo(
     );
   },
   (prev, next) =>
-    prev.sprite === next.sprite ||
-    (typeof prev.sprite !== 'string' &&
-      typeof next.sprite !== 'string' &&
-      prev.sprite.id === next.sprite.id),
+    prev.fit === next.fit &&
+    (prev.sprite === next.sprite ||
+      (typeof prev.sprite !== 'string' &&
+        typeof next.sprite !== 'string' &&
+        prev.sprite.id === next.sprite.id)),
 );
