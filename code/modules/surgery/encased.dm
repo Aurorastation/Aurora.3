@@ -18,6 +18,8 @@
 
 
 /singleton/surgery_step/open_encased/saw
+	shock_level = 60
+	surgery_candidate_flags = SURGERY_NEEDS_RETRACTED
 	allowed_tools = list(
 	TOOL_SAW = 100,
 	/obj/item/melee/energy = 100,
@@ -50,6 +52,7 @@
 	user.visible_message("<b>[user]</b> has cut [target]'s [affected.encased] open with \the [tool].",		\
 		SPAN_NOTICE("You have cut [target]'s [affected.encased] open with \the [tool]."))
 	affected.open = ORGAN_ENCASED_OPEN
+	affected.fracture(surgical_saw = TRUE)
 
 /singleton/surgery_step/open_encased/saw/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!ishuman(target))
@@ -210,4 +213,9 @@
 	target.custom_pain("Something hurts horribly in your [affected.name]!", 75)
 	..()
 
+	if(affected.sawed_bone_fracture && (affected.status & ORGAN_BROKEN))
+		affected.status &= ~(ORGAN_BROKEN | ORGAN_SPLINTED)
+		affected.stage = BONE_PRE_OP
+		affected.perma_injury = 0
+	affected.sawed_bone_fracture = FALSE
 	affected.open = ORGAN_OPEN_RETRACTED

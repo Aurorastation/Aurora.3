@@ -142,7 +142,11 @@
 
 	var/damage_msg = SPAN_WARNING("You feel an intense pain!")
 	var/broken_description
+	/// Whether successful surgical sawing caused the fracture, with no subsequent non-saw fracture.
+	var/sawed_bone_fracture = FALSE
 	var/open = 0
+	/// Traumatic cut used in place of the initial incision.
+	var/datum/weakref/retracted_wound
 	var/stage = 0
 	var/cavity = 0
 
@@ -346,20 +350,27 @@
 
 	switch(stage)
 		if(0)
-			if(istype(attacking_item, /obj/item/surgery/scalpel))
+			if(attacking_item.sharp)
 				user.visible_message(SPAN_DANGER("<b>[user]</b> cuts [src] open with [attacking_item]!"))
 				stage++
 				return
 		if(1)
-			if(istype(attacking_item, /obj/item/surgery/retractor))
+			if(istype(attacking_item, /obj/item/surgery/retractor) || attacking_item.tool_behaviour == TOOL_CROWBAR)
 				user.visible_message(SPAN_DANGER("<b>[user]</b> cracks [src] open like an egg with [attacking_item]!"))
 				stage++
 				return
 		if(2)
-			if(istype(attacking_item, /obj/item/surgery/hemostat))
+			if(istype(attacking_item, /obj/item/surgery/hemostat) || attacking_item.sharp || attacking_item.tool_behaviour == TOOL_WIRECUTTER)
 				var/list/organs = get_contents_recursive()
 				if(length(organs))
-					var/obj/item/removing = pick(organs)
+					var/list/choices = list()
+					for(var/obj/item/organ_item as anything in organs)
+						var/image/choice = image(icon = organ_item.icon, icon_state = organ_item.icon_state)
+						choice.name = organ_item.name
+						choices[organ_item] = choice
+					var/obj/item/removing = show_radial_menu(user, src, choices, radius = 42, require_near = TRUE, use_labels = TRUE, tooltips = TRUE)
+					if(QDELETED(removing) || owner || !(removing in get_contents_recursive()))
+						return TRUE
 					var/obj/item/organ/external/current_child = removing.loc
 
 					current_child.implants.Remove(removing)
@@ -1431,12 +1442,16 @@ Note that amputating the affected organ does in fact remove the infection from t
 	return rval
 
 /// Fractures the bone, so long as it isn't robotic or already broken. When the silent flag is set, no message or sound will be played, and there will be no pain effects
-/obj/item/organ/external/proc/fracture(var/silent = FALSE)
+/obj/item/organ/external/proc/fracture(var/silent = FALSE, surgical_saw = FALSE)
 	if(status & ORGAN_ROBOT)
 		return	//ORGAN_BROKEN doesn't have the same meaning for robot limbs
-	if((status & ORGAN_BROKEN) || !(limb_flags & ORGAN_CAN_BREAK))
+	if(!(limb_flags & ORGAN_CAN_BREAK))
 		return
 	if(QDELETED(owner))
+		return
+	if(status & ORGAN_BROKEN)
+		if(!surgical_saw)
+			sawed_bone_fracture = FALSE
 		return
 
 	START_PROCESSING(SSprocessing, src)
@@ -1452,6 +1467,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 		playsound(src.loc, SFX_FRACTURE, 100, 1, -2)
 
 	status |= ORGAN_BROKEN
+	sawed_bone_fracture = surgical_saw
 	broken_description = pick("broken", "fracture", "hairline fracture")
 	perma_injury = brute_dam
 

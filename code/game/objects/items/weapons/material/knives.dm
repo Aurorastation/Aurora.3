@@ -22,6 +22,7 @@
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	surgerysound = 'sound/items/surgery/scalpel.ogg'
 	use_material_sound = FALSE
+	tool_behaviour = TOOL_KNIFE
 
 /obj/item/material/knife/bloody/Initialize()
 	. = ..()

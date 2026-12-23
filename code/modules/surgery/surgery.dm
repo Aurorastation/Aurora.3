@@ -2,6 +2,9 @@
 
 /singleton/surgery_step
 	var/name
+	var/surgery_candidate_flags = 0
+	var/strict_access_requirement = TRUE
+	var/shock_level = 0
 	var/priority = 0	//steps with higher priority would be attempted first
 
 	/// type path referencing tools that can be used for this step, and how well are they suited for it
@@ -141,7 +144,130 @@
 	if(canceled)
 		return FALSE
 
+	if(affected)
+		if(BP_IS_ROBOTIC(affected))
+			if((surgery_candidate_flags & (SURGERY_NEEDS_INCISION | SURGERY_NEEDS_RETRACTED | SURGERY_NEEDS_ENCASEMENT)) && affected.open != ORGAN_ENCASED_RETRACTED)
+				return FALSE
+		else
+			var/open_threshold = ORGAN_CLOSED
+			if(surgery_candidate_flags & SURGERY_NEEDS_INCISION)
+				open_threshold = ORGAN_OPEN_INCISION
+			else if(surgery_candidate_flags & SURGERY_NEEDS_RETRACTED)
+				open_threshold = ORGAN_OPEN_RETRACTED
+			else if(surgery_candidate_flags & SURGERY_NEEDS_ENCASEMENT)
+				open_threshold = affected.encased ? ORGAN_ENCASED_RETRACTED : ORGAN_OPEN_RETRACTED
+			if(open_threshold)
+				var/access = affected.get_surgical_access()
+				if(!(possible_with_keyhole && access == ORGAN_OPEN_KEYHOLE) && (access < open_threshold || (strict_access_requirement && access != open_threshold)))
+					return FALSE
+
+		for(var/obj/item/covering_item in target.get_covering_equipped_items(affected.body_part))
+			if(covering_item.item_flags & ITEM_FLAG_THICK_MATERIAL)
+				FEEDBACK_FAILURE(user, "The [covering_item.name] covering [target]'s [parse_zone(target_zone)] is too thick for you to do surgery through!")
+				return FALSE
+
+	var/list/choices = get_organ_choices(target, target_zone)
+	return isnull(choices) || length(choices)
+
+/// Returns the deepest unbandaged cut large enough to substitute for an incision.
+/obj/item/organ/external/proc/get_traumatic_incision()
+	// A flesh wound starts at 25 damage per cut. Merged cuts are measured individually.
+	var/deepest_cut = 25
+	for(var/datum/wound/cut/wound in wounds)
+		if(wound.bandaged || wound.current_stage > wound.max_bleeding_stage)
+			continue
+		var/depth = wound.wound_damage()
+		if(depth >= deepest_cut)
+			. = wound
+			deepest_cut = depth
+
+/// Traumatic cuts can provide an initial opening. Deeper access requires explicit surgery stages.
+/obj/item/organ/external/proc/get_surgical_access()
+	if(open == ORGAN_CLOSED && !BP_IS_ROBOTIC(src) && get_traumatic_incision())
+		return ORGAN_OPEN_INCISION
+	return open
+
+/// Returns eligible internal organs keyed by organ tag, or null for steps without organ selection.
+/singleton/surgery_step/proc/get_organ_choices(mob/living/carbon/human/target, target_zone)
+	return null
+
+/singleton/surgery_step/proc/prepare_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/list/choices = get_organ_choices(target, target_zone)
+	if(isnull(choices))
+		return TRUE
+	if(!length(choices))
+		return FALSE
+
+	var/obj/item/organ/selected_organ = choices[choices[1]]
+	if(user.client && length(choices) > 1)
+		var/list/radial_choices = list()
+		for(var/organ_tag in choices)
+			var/obj/item/organ/organ = choices[organ_tag]
+			radial_choices[organ] = image(icon = organ.icon, icon_state = organ.icon_state)
+		selected_organ = show_radial_menu(user, tool, radial_choices, radius = 42, require_near = TRUE, tooltips = TRUE)
+	if(QDELETED(target) || QDELETED(selected_organ))
+		return FALSE
+
+	target.op_stage.selected_organs[target_zone] = selected_organ
 	return TRUE
+
+/singleton/surgery_step/proc/can_finish(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool, standing_self_surgery_only = FALSE)
+	if(QDELETED(user) || QDELETED(target) || QDELETED(tool) || user.a_intent == I_HURT)
+		return FALSE
+	if(!can_reach_surgery_patient(user, target))
+		return FALSE
+	if((standing_self_surgery_only && !standing_self_surgery) || !tool_quality(tool) || !is_valid_target(target))
+		return FALSE
+	var/eligibility = can_use(user, target, target_zone, tool)
+	if(!eligibility || eligibility == SURGERY_FAILURE)
+		return FALSE
+	if(!can_reach_surgery_patient(user, target))
+		return FALSE
+	var/list/choices = get_organ_choices(target, target_zone)
+	if(isnull(choices))
+		return TRUE
+	var/obj/item/organ/selected_organ = target.op_stage.selected_organs[target_zone]
+	return !QDELETED(selected_organ) && choices[selected_organ.organ_tag] == selected_organ
+
+/// Recheck proximity when a surgery or organ selection menu returns control.
+/singleton/surgery_step/proc/can_reach_surgery_patient(mob/living/user, mob/living/carbon/patient)
+	return !QDELETED(user) && !QDELETED(patient) && (user == patient || user.Adjacent(patient))
+
+/// Keeps the patient within reach and the original active item, including grippers, in use.
+/singleton/surgery_step/proc/can_continue_surgery(mob/living/user, mob/living/carbon/patient, obj/item/held_item)
+	return can_reach_surgery_patient(user, patient) && user.get_active_hand() == held_item
+
+/singleton/surgery_step/proc/wait_for_surgery(mob/living/user, mob/living/carbon/patient, duration)
+	var/obj/item/held_item = user.get_active_hand()
+	var/interruption = do_after_detailed(user, duration, patient, DO_SURGERY, INCAPACITATION_DISABLED, extra_checks = CALLBACK(src, PROC_REF(can_continue_surgery), user, patient, held_item))
+	if(QDELETED(user))
+		return FALSE
+
+	switch(interruption)
+		if(FALSE)
+			return TRUE
+		if(DO_MISSING_TARGET)
+			FEEDBACK_FAILURE(user, "Your patient is no longer available for surgery.")
+		if(DO_INCAPACITATED)
+			FEEDBACK_FAILURE(user, "You became incapacitated and could not continue the surgery.")
+		if(DO_USER_CAN_MOVE)
+			FEEDBACK_FAILURE(user, "You moved and interrupted the surgery.")
+		if(DO_TARGET_CAN_MOVE)
+			FEEDBACK_FAILURE(user, "Your patient moved and interrupted the surgery.")
+		if(DO_USER_SAME_HAND)
+			FEEDBACK_FAILURE(user, "You switched hands and interrupted the surgery.")
+		if(DO_USER_SAME_ZONE)
+			FEEDBACK_FAILURE(user, "You changed your target zone and interrupted the surgery.")
+		if(DO_USER_UNIQUE_ACT)
+			FEEDBACK_FAILURE(user, "You started doing something else and interrupted the surgery.")
+		if(DO_EXTRA_CHECKS)
+			if(!can_reach_surgery_patient(user, patient))
+				FEEDBACK_FAILURE(user, "You can no longer reach your patient.")
+			else
+				FEEDBACK_FAILURE(user, "You changed your active item and interrupted the surgery.")
+		else
+			FEEDBACK_FAILURE(user, "The surgery was interrupted.")
+	return FALSE
 
 /// Does stuff to begin the step, usually just printing messages. Moved germs transfering and bloodying here too
 /singleton/surgery_step/proc/begin_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -154,6 +280,8 @@
 			H.bloody_hands(target,0)
 		if(blood_level > 1)
 			H.bloody_body(target,0)
+	if(shock_level && ishuman(target))
+		target.shock_stage = max(target.shock_stage, shock_level)
 	playsound(target.loc, tool.surgerysound, 50, TRUE)
 	return TRUE
 
@@ -215,15 +343,18 @@
 		var/can_use = S.can_use(user, M, zone, tool)
 		// SURGERY_FAILURE is negative and must not be treated as permission to operate.
 		if(can_use && can_use != SURGERY_FAILURE)
-			LAZYSET(possible_surgeries, S, TRUE)
+			var/image/radial_button = image(icon = tool.icon, icon_state = tool.icon_state)
+			radial_button.name = S.name
+			LAZYSET(possible_surgeries, S, radial_button)
 
 	// Which surgery, if any, do we actually want to do?
 	var/singleton/surgery_step/S
-	if(LAZYLEN(possible_surgeries) == 1)
+	if(LAZYLEN(possible_surgeries))
 		S = possible_surgeries[1]
-	else if(LAZYLEN(possible_surgeries) >= 1)
-		if(user.client) // In case of future autodocs.
-			S = tgui_input_list(user, "Which surgery would you like to perform?", "Surgery", possible_surgeries)
+		if(user.client && length(possible_surgeries) > 1)
+			S = show_radial_menu(user, M, possible_surgeries, radius = 42, tooltips = TRUE, require_near = TRUE, use_labels = TRUE)
+			if(!S)
+				return TRUE
 
 	// We didn't find a surgery, or decided not to perform one.
 	if(!istype(S))
@@ -240,12 +371,24 @@
 			return TRUE
 		return FALSE //Just do the normal use for the tool instead
 	// Otherwise we can make a start on surgery!
+	if(!S.can_reach_surgery_patient(user, M))
+		FEEDBACK_FAILURE(user, "You must be next to your patient to conduct surgery.")
+		return TRUE
 	if(istype(M) && !QDELETED(M) && tool)
 		// Double-check this in case it changed between initial check and now.
 		if(zone in M.op_stage.in_progress)
 			to_chat(user, SPAN_WARNING("You can't operate on this area while surgery is already in progress."))
 		else if(S.is_valid_target(M))
-			M.op_stage.in_progress += list(zone = user)
+			var/mob/living/carbon/human/patient = M
+			var/obj/item/organ/external/operated_limb = ishuman(patient) ? patient.get_organ(zone) : null
+			M.op_stage.in_progress[zone] = user
+			if(!S.prepare_step(user, M, zone, tool) || !S.can_finish(user, M, zone, tool, standing_self_surgery_only) || (ishuman(patient) && patient.get_organ(zone) != operated_limb))
+				if(!S.can_reach_surgery_patient(user, M))
+					FEEDBACK_FAILURE(user, "You can no longer reach your patient.")
+				if(!QDELETED(M))
+					M.op_stage.selected_organs -= zone
+					M.op_stage.in_progress -= zone
+				return TRUE
 			S.begin_step(user, M, zone, tool)
 
 			// Get the base surgery time before modifiers.
@@ -254,6 +397,13 @@
 			// Get the base surgery success rate based on tools.
 			// This should eventually be reworked to use ToolQualityComponents when we add that.
 			var/success_rate = S.tool_quality(tool)
+			if(ishuman(user))
+				var/mob/living/carbon/human/human_surgeon = user
+				success_rate -= round(human_surgeon.shock_stage * 0.5)
+				if(human_surgeon.eye_blurry)
+					success_rate -= 20
+				if(human_surgeon.eye_blind)
+					success_rate -= 60
 
 			// Apply any modifier from the surgical surface being used.
 			if(!standing_self_surgery_only)
@@ -286,14 +436,20 @@
 					success_rate += (skill_level - required_level) * S.skill_diff_fail_modifier
 			// End of skill modifier checks
 
-			if(prob(success_rate) && do_mob(user, M, duration))
-				S.end_step(user, M, zone, tool)
-			else if ((tool in user.contents) && user.Adjacent(M))
+			var/passed_success_roll = prob(success_rate)
+			var/interrupted = passed_success_roll && !S.wait_for_surgery(user, M, duration)
+			if(passed_success_roll && !interrupted)
+				if((!ishuman(patient) || patient.get_organ(zone) == operated_limb) && S.can_finish(user, M, zone, tool, standing_self_surgery_only))
+					S.end_step(user, M, zone, tool)
+				else
+					FEEDBACK_FAILURE(user, "You can no longer perform that surgical step.")
+			else if(!QDELETED(user) && !QDELETED(M) && (tool in user.contents) && user.Adjacent(M))
 				S.fail_step(user, M, zone, tool)
-			else
-				to_chat(user, SPAN_WARNING("You must remain close to your patient to conduct surgery."))
+			else if(!interrupted)
+				FEEDBACK_FAILURE(user, "You must remain close to your patient to conduct surgery.")
 			if(!QDELETED(M))
-				M.op_stage.in_progress -= list(zone = user)
+				M.op_stage.selected_organs -= zone
+				M.op_stage.in_progress -= zone
 				if(ishuman(M))
 					var/mob/living/carbon/human/H = M
 					H.update_surgery()
@@ -304,9 +460,11 @@
 	var/eyes = 0
 	var/face = 0
 	var/head_reattach = 0
-	var/current_organ = "organ"
+	/// Internal organ chosen for each occupied surgery zone.
+	var/list/selected_organs = list()
 	var/list/in_progress = list()
 
 /datum/surgery_status/Destroy(force)
 	in_progress?.Cut()
+	selected_organs?.Cut()
 	return ..()

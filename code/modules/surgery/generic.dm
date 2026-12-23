@@ -5,6 +5,7 @@
 
 /singleton/surgery_step/generic
 	can_infect = TRUE
+	shock_level = 10
 
 /singleton/surgery_step/generic/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(isslime(target))
@@ -25,7 +26,7 @@
 /singleton/surgery_step/generic/keyhole
 	name = "Make Keyhole Incision"
 	allowed_tools = list(
-	/obj/item/surgery/scalpel = 100
+	TOOL_SCALPEL = 100
 	)
 	priority = 2
 	base_surgery_time = 8 SECONDS
@@ -82,7 +83,8 @@
 /singleton/surgery_step/generic/cut_with_laser
 	name = "Make Laser Incision"
 	allowed_tools = list(
-	/obj/item/surgery/scalpel/laser = 100
+	/obj/item/surgery/scalpel/laser = 100,
+	/obj/item/melee/energy/sword = 5
 	)
 	priority = 2
 	base_surgery_time = 7 SECONDS
@@ -170,8 +172,9 @@
 	name = "Make Incision"
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
-	/obj/item/material/knife = 75,
-	/obj/item/material/shard = 50
+	TOOL_KNIFE = 75,
+	/obj/item/material/shard = 50,
+	TOOL_WIRECUTTER = 25
 	)
 	base_surgery_time = 8 SECONDS
 	// Basic surgery any novice surgeon can do
@@ -215,7 +218,7 @@
 	name = "Cut Open Vaurca"
 	allowed_tools = list(
 	TOOL_DRILL = 100,
-	/obj/item/pickaxe/ = 15
+	TOOL_MINING = 15
 	)
 	base_surgery_time = 10 SECONDS
 	// Basic surgery any novice surgeon can do
@@ -255,6 +258,8 @@
 	target.apply_damage(15, DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
 
 /singleton/surgery_step/generic/clamp_bleeders
+	surgery_candidate_flags = SURGERY_NEEDS_INCISION
+	strict_access_requirement = FALSE
 	name = "Clamp Bleeders"
 	allowed_tools = list(
 	TOOL_HEMOSTAT = 100,	\
@@ -270,7 +275,7 @@
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && affected.open > ORGAN_CLOSED && (affected.status & ORGAN_BLEEDING)
+	return affected && affected.get_surgical_access() > ORGAN_CLOSED && (affected.status & ORGAN_BLEEDING)
 
 /singleton/surgery_step/generic/clamp_bleeders/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
@@ -294,6 +299,8 @@
 	affected.sever_artery()
 
 /singleton/surgery_step/generic/retract_skin
+	surgery_candidate_flags = SURGERY_NEEDS_INCISION
+	strict_access_requirement = FALSE
 	name = "Widen Incision"
 	allowed_tools = list(
 	TOOL_RETRACTOR = 100, 	\
@@ -309,33 +316,26 @@
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && (affected.open == ORGAN_OPEN_INCISION || affected.open == ORGAN_OPEN_KEYHOLE)
+	var/access = affected?.get_surgical_access()
+	return access == ORGAN_OPEN_INCISION || access == ORGAN_OPEN_KEYHOLE
 
 /singleton/surgery_step/generic/retract_skin/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	var/msg = "<b>[user]</b> starts to pry open the incision on [target]'s [affected.name] with \the [tool]."
-	var/self_msg = "You start to pry open the incision on [target]'s [affected.name] with \the [tool]."
-	if(target_zone == BP_CHEST)
-		msg = "<b>[user]</b> starts to separate the ribcage and rearrange the organs in [target]'s torso with \the [tool]."
-		self_msg = "You start to separate the ribcage and rearrange the organs in [target]'s torso with \the [tool]."
-	if(target_zone == BP_GROIN)
-		msg = "<b>[user]</b> starts to pry open the incision and rearrange the organs in [target]'s lower abdomen with \the [tool]."
-		self_msg = "You start to pry open the incision and rearrange the organs in [target]'s lower abdomen with \the [tool]."
-	user.visible_message(msg, SPAN_NOTICE(self_msg))
+	var/opening = affected.open == ORGAN_CLOSED ? "wound" : "incision"
+	user.visible_message("<b>[user]</b> starts widening the [opening] on [target]'s [affected.name] with \the [tool].", \
+		SPAN_NOTICE("You start widening the [opening] on [target]'s [affected.name] with \the [tool]."))
 	target.custom_pain("It feels like the skin on your [affected.name] is on fire!", 175)
 	..()
 
 /singleton/surgery_step/generic/retract_skin/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	var/msg = "<b>[user]</b> keeps the incision open on [target]'s [affected.name] with \the [tool]."
-	var/self_msg = SPAN_NOTICE("You keep the incision open on [target]'s [affected.name] with \the [tool].")
-	if(target_zone == BP_CHEST)
-		msg = "<b>[user]</b> keeps the ribcage open on [target]'s torso with \the [tool]."
-		self_msg = SPAN_NOTICE("You keep the ribcage open on [target]'s torso with \the [tool].")
-	if(target_zone == BP_GROIN)
-		msg = "<b>[user]</b> keeps the incision open on [target]'s lower abdomen with \the [tool]."
-		self_msg = SPAN_NOTICE("You keep the incision open on [target]'s lower abdomen with \the [tool].")
-	user.visible_message(msg, self_msg)
+	var/opening = affected.open == ORGAN_CLOSED ? "wound" : "incision"
+	affected.retracted_wound = null
+	if(affected.open == ORGAN_CLOSED)
+		var/datum/wound/cut/wound = affected.get_traumatic_incision()
+		affected.retracted_wound = WEAKREF(wound)
+	user.visible_message("<b>[user]</b> retracts the [opening] on [target]'s [affected.name] with \the [tool].", \
+		SPAN_NOTICE("You retract the [opening] on [target]'s [affected.name] with \the [tool]."))
 	affected.open = ORGAN_OPEN_RETRACTED
 
 	if(!affected.encased)
@@ -359,9 +359,9 @@
 	name = "Cauterize Incision"
 	allowed_tools = list(
 	TOOL_CAUTERY = 100,
-	/obj/item/clothing/mask/smokable/cigarette = 25,
+	TOOL_WELDER = 75,
 	/obj/item/flame/lighter = 50,
-	/obj/item/weldingtool = 75
+	/obj/item/clothing/mask/smokable/cigarette = 25
 	)
 	base_surgery_time = 7 SECONDS
 	// Basic surgery any novice surgeon can do
@@ -372,7 +372,7 @@
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && affected.open > ORGAN_CLOSED && target_zone != BP_MOUTH
+	return affected && affected.open > ORGAN_CLOSED && affected.open < ORGAN_ENCASED_OPEN && target_zone != BP_MOUTH
 
 /singleton/surgery_step/generic/cauterize/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
@@ -385,6 +385,10 @@
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	user.visible_message("<b>[user]</b> cauterizes the incision on [target]'s [affected.name] with \the [tool].", \
 		SPAN_NOTICE("You cauterize the incision on [target]'s [affected.name] with \the [tool]."))
+	var/datum/wound/cut/wound = affected.retracted_wound?.resolve()
+	if(affected.open == ORGAN_OPEN_RETRACTED && wound && (wound in affected.wounds))
+		wound.close()
+	affected.retracted_wound = null
 	affected.open = ORGAN_CLOSED
 	affected.germ_level = 0
 	affected.status &= ~ORGAN_BLEEDING

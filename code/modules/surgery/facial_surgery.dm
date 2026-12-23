@@ -6,7 +6,6 @@
 
 /singleton/surgery_step/face
 	name = "Retract Facial Incisions"
-	priority = 2
 	can_infect = FALSE
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 
@@ -19,6 +18,7 @@
 	return target_zone == BP_MOUTH
 
 /singleton/surgery_step/generic/prepare_face
+	shock_level = 20
 	allowed_tools = list(
 	TOOL_RETRACTOR = 100,
 	/obj/item/material/knife/tacknife = 75
@@ -49,10 +49,11 @@
 
 
 /singleton/surgery_step/generic/alter_face
+	shock_level = 20
 	name = "Alter Face"
 	allowed_tools = list(
-	TOOL_HEMOSTAT = 100, 	\
-	TOOL_CABLECOIL = 75, 	\
+	TOOL_HEMOSTAT = 100,
+	TOOL_CABLECOIL = 75,
 	/obj/item/assembly/mousetrap = 10	//I don't know. Don't ask me. But I'm leaving it because hilarity.
 	)
 	base_surgery_time = 7 SECONDS
@@ -97,10 +98,10 @@
 /singleton/surgery_step/face/cauterize
 	name = "Cauterize Face"
 	allowed_tools = list(
-	TOOL_CAUTERY = 100,			\
-	/obj/item/clothing/mask/smokable/cigarette = 75,	\
-	/obj/item/flame/lighter = 50,			\
-	/obj/item/weldingtool = 25
+	TOOL_CAUTERY = 100,
+	TOOL_WLDER = 25,
+	/obj/item/clothing/mask/smokable/cigarette = 75,
+	/obj/item/flame/lighter = 50
 	)
 	base_surgery_time = 8 SECONDS
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
@@ -132,7 +133,6 @@
 	target.apply_damage(5, DAMAGE_BURN, affected)
 
 /singleton/surgery_step/robotics/face
-	priority = 2
 	can_infect = FALSE
 
 /singleton/surgery_step/robotics/face/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -189,7 +189,7 @@
 	name = "Retract facial incisions"
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
-	/obj/item/material/knife = 75,
+	TOOL_KNIFE = 75,
 	/obj/item/material/shard = 50
 	)
 	base_surgery_time = 9 SECONDS

@@ -1716,7 +1716,7 @@
 
 /mob/living/carbon/human/proc/get_bp_coverage(var/bp)
 	. = BASE_INJECTION_MOD
-	for(var/obj/item/C in list(wear_suit, head, wear_mask, w_uniform, gloves, shoes))
+	for(var/obj/item/C in list(wear_suit, head, wear_mask, w_uniform, pants, gloves, shoes))
 		var/injection_modifier = BASE_INJECTION_MOD
 		if(C.item_flags & ITEM_FLAG_INJECTION_PORT)
 			injection_modifier = SUIT_INJECTION_MOD

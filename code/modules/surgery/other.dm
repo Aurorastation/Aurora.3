@@ -5,6 +5,9 @@
 
 
 /singleton/surgery_step/fix_vein
+	shock_level = 40
+	surgery_candidate_flags = SURGERY_NEEDS_RETRACTED
+	strict_access_requirement = FALSE
 	name = "Repair Arterial Bleeding"
 	priority = 3
 	allowed_tools = list(
@@ -51,139 +54,150 @@
 		SPAN_WARNING("Your hand slips, smearing [tool] in the incision in [target]'s [affected.name]!"))
 	affected.take_damage(5, 0)
 
-/singleton/surgery_step/internal/fix_dead_tissue //Debridement
-	name = "Debride Damaged Tissue"
-	priority = 4
+/singleton/surgery_step/sterilize
+	name = "Sterilize Wound"
 	allowed_tools = list(
-		TOOL_SCALPEL = 100,
-		/obj/item/material/knife = 75,
-		/obj/item/material/shard = 50
-	)
-
-	can_infect = TRUE
-	blood_level = 1
-	base_surgery_time = 13 SECONDS
-	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_PROFESSIONAL)
-	skill_diff_fail_modifier = SURGERY_DIFFICULTY_EXTREME
-
-/singleton/surgery_step/internal/fix_dead_tissue/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!..())
-		return FALSE
-
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	var/obj/item/organ/internal/organ
-	for(var/obj/item/organ/internal/I in affected.internal_organs)
-		if((I.status & ORGAN_DEAD) && !BP_IS_ROBOTIC(I))
-			organ = I
-			break
-	if(!organ)
-		return
-	if(organ.get_damage() > organ.max_damage)
-		to_chat(user, SPAN_WARNING("\The [organ] is too damaged. Repair it first."))
-		return 0
-
-	return organ.status & ORGAN_DEAD
-
-/singleton/surgery_step/internal/fix_dead_tissue/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	var/obj/item/organ/internal/organ
-	for(var/obj/item/organ/internal/I in affected.internal_organs)
-		if((I.status & ORGAN_DEAD) && !BP_IS_ROBOTIC(I))
-			organ = I
-			break
-	user.visible_message("[user] starts cutting away necrotic tissue from [target]'s [organ.name] with \the [tool]." , \
-	"You start cutting away necrotic tissue from [target]'s [organ.name] with \the [tool].[organ.max_damage > 15 ? " Some of it has to be cut away permanently." : ""]")
-	target.custom_pain("The pain in your [affected.name] is unbearable!", 75)
-	..()
-
-/singleton/surgery_step/internal/fix_dead_tissue/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/list/obj/item/organ/internal/dead_organs = list()
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	for(var/obj/item/organ/internal/I in affected.internal_organs)
-		if(I && !(I.status & ORGAN_CUT_AWAY) && (I.status & ORGAN_DEAD) && !BP_IS_ROBOTIC(I))
-			dead_organs |= I
-	var/obj/item/organ/internal/organ_to_fix = dead_organs[1]
-	user.visible_message(SPAN_NOTICE("[user] has cut away necrotic tissue from [target]'s [organ_to_fix.name] with \the [tool]."), \
-		SPAN_NOTICE("You have cut away necrotic tissue in [target]'s [organ_to_fix.name] with \the [tool]."))
-	organ_to_fix.status &= ~ORGAN_DEAD
-	organ_to_fix.heal_damage(10) //so that they don't insta-die again
-
-/singleton/surgery_step/internal/fix_dead_tissue/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, slicing an artery inside [target]'s [affected.name] with \the [tool]!"), \
-		SPAN_WARNING("Your hand slips, slicing an artery inside [target]'s [affected.name] with \the [tool]!"))
-	affected.sever_artery()
-
-/singleton/surgery_step/treat_necrosis
-	name = "Treat Necrosis"
-	priority = 4
-	allowed_tools = list(
+		/obj/item/reagent_containers/spray = 100,
 		/obj/item/reagent_containers/dropper = 100,
-		/obj/item/reagent_containers/glass/bottle = 75,
+		/obj/item/reagent_containers/glass/bottle = 90,
+		/obj/item/reagent_containers/food/drinks/flask = 90,
 		/obj/item/reagent_containers/glass/beaker = 75,
-		/obj/item/reagent_containers/spray = 50,
 		/obj/item/reagent_containers/glass/bucket = 50
 	)
-	can_infect = FALSE
-	blood_level = 0
-	base_surgery_time = 9 SECONDS
+	base_surgery_time = 5.5 SECONDS
+	skill_requirements = alist(MEDICINE_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR)
+
+/singleton/surgery_step/sterilize/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	if(!..())
+		return FALSE
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
+	return affected && !BP_IS_ROBOTIC(affected) && !affected.is_disinfected() && get_antiseptic(tool)
+
+/singleton/surgery_step/sterilize/proc/get_antiseptic(obj/item/reagent_containers/container)
+	if(!istype(container) || (!istype(container, /obj/item/reagent_containers/dropper) && !container.is_open_container() && !container.is_pour_container()))
+		return null
+	if(container.reagents?.has_reagent(/singleton/reagent/sterilizine, 1))
+		return /singleton/reagent/sterilizine
+	if(container.reagents?.has_reagent(/singleton/reagent/alcohol/ethanol, 1))
+		return /singleton/reagent/alcohol/ethanol
+	return null
+
+/singleton/surgery_step/sterilize/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
+	user.visible_message(SPAN_NOTICE("[user] starts cleaning the wounds on [target]'s [affected.name]."), \
+		SPAN_NOTICE("You start cleaning the wounds on [target]'s [affected.name]."))
+	..()
+
+/singleton/surgery_step/sterilize/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/antiseptic = get_antiseptic(tool)
+	if(!antiseptic || !tool.reagents.remove_reagent(antiseptic, 1))
+		return
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
+	affected.disinfect()
+	user.visible_message(SPAN_NOTICE("[user] sterilizes the wounds on [target]'s [affected.name]."), \
+		SPAN_NOTICE("You sterilize the wounds on [target]'s [affected.name]."))
+
+/singleton/surgery_step/sterilize/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/antiseptic = get_antiseptic(tool)
+	if(antiseptic && tool.reagents.remove_reagent(antiseptic, 1))
+		FEEDBACK_FAILURE(user, "Your hand slips and you spill the antiseptic.")
+
+ABSTRACT_TYPE(/singleton/surgery_step/necrotic)
+	surgery_candidate_flags = SURGERY_NEEDS_ENCASEMENT
+	blood_level = 1
+	shock_level = 30
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_PROFESSIONAL)
 	skill_diff_fail_modifier = SURGERY_DIFFICULTY_EXTREME
 
-/singleton/surgery_step/treat_necrosis/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!..())
-		return FALSE
+/singleton/surgery_step/necrotic/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	return target_zone != BP_MOUTH && ..()
 
-	if(!istype(tool, /obj/item/reagent_containers))
-		return FALSE
-
-	var/obj/item/reagent_containers/container = tool
-	if(!container.reagents.has_reagent(/singleton/reagent/peridaxon))
-		return FALSE
-
-	if (target_zone == BP_MOUTH)
-		return FALSE
-
+/singleton/surgery_step/necrotic/get_organ_choices(mob/living/carbon/human/target, target_zone)
+	. = list()
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && IS_ORGAN_FULLY_OPEN && (affected.status & ORGAN_DEAD)
+	if(!affected || BP_IS_ROBOTIC(affected) || affected.is_stump())
+		return
+	if(can_treat_organ(affected))
+		.[affected.organ_tag] = affected
+	for(var/obj/item/organ/internal/organ in affected.internal_organs)
+		if(organ.parent_organ == target_zone && can_treat_organ(organ))
+			.[organ.organ_tag] = organ
 
-/singleton/surgery_step/treat_necrosis/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	user.visible_message("[user] starts applying medication to the affected tissue in [target]'s [affected.name] with \the [tool]." , \
-	"You start applying medication to the affected tissue in [target]'s [affected.name] with \the [tool].")
-	target.custom_pain("Something in your [affected.name] is causing you a lot of pain!", 75)
+/singleton/surgery_step/necrotic/proc/can_treat_organ(obj/item/organ/organ)
+	return !QDELETED(organ) && !BP_IS_ROBOTIC(organ) && (organ.status & ORGAN_DEAD) && !(organ.status & ORGAN_CUT_AWAY)
+
+/singleton/surgery_step/necrotic/debride
+	name = "Remove Necrotic Tissue"
+	allowed_tools = list(
+		TOOL_SCALPEL = 90,
+		TOOL_KNIFE = 75,
+		/obj/item/material/shard = 50
+	)
+	base_surgery_time = 16 SECONDS
+
+/singleton/surgery_step/necrotic/debride/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/obj/item/organ/organ = target.op_stage.selected_organs[target_zone]
+	user.visible_message(SPAN_NOTICE("[user] starts removing necrotic tissue from [target]'s [organ.name]."), \
+		SPAN_NOTICE("You start removing necrotic tissue from [target]'s [organ.name]."))
 	..()
 
-/singleton/surgery_step/treat_necrosis/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	if (!istype(tool, /obj/item/reagent_containers))
+/singleton/surgery_step/necrotic/debride/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/obj/item/organ/organ = target.op_stage.selected_organs[target_zone]
+	organ.germ_level = min(INFECTION_LEVEL_ONE, organ.germ_level * 0.4)
+	var/obj/item/organ/external/limb = astype(organ)
+	limb?.disinfect()
+	user.visible_message(SPAN_NOTICE("[user] removes necrotic tissue from [target]'s [organ.name]."), \
+		SPAN_NOTICE("You remove necrotic tissue from [target]'s [organ.name]."))
+
+/singleton/surgery_step/necrotic/debride/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	FEEDBACK_FAILURE(user, "Your hand slips and cuts healthy tissue.")
+	target.apply_damage(10, DAMAGE_BRUTE, target_zone, damage_flags = DAMAGE_FLAG_EDGE | DAMAGE_FLAG_SHARP)
+
+/singleton/surgery_step/necrotic/regenerate
+	name = "Regenerate Tissue"
+	allowed_tools = list(
+		/obj/item/reagent_containers/spray = 100,
+		/obj/item/reagent_containers/dropper = 100,
+		/obj/item/reagent_containers/glass/bottle = 90,
+		/obj/item/reagent_containers/glass/beaker = 75,
+		/obj/item/reagent_containers/glass/bucket = 50
+	)
+	base_surgery_time = 9.5 SECONDS
+
+/singleton/surgery_step/necrotic/regenerate/can_treat_organ(obj/item/organ/organ)
+	return ..() && (istype(organ, /obj/item/organ/external) || organ.can_recover())
+
+/singleton/surgery_step/necrotic/regenerate/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/obj/item/reagent_containers/container = astype(tool)
+	return container && (istype(container, /obj/item/reagent_containers/dropper) || container.is_open_container() || container.is_pour_container()) \
+		&& container.reagents?.has_reagent(/singleton/reagent/peridaxon, 5) && ..()
+
+/singleton/surgery_step/necrotic/regenerate/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	var/obj/item/organ/organ = target.op_stage.selected_organs[target_zone]
+	user.visible_message(SPAN_NOTICE("[user] starts applying peridaxon to [target]'s [organ.name]."), \
+		SPAN_NOTICE("You start applying peridaxon to [target]'s [organ.name]."))
+	..()
+
+/singleton/surgery_step/necrotic/regenerate/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	if(!tool.reagents.remove_reagent(/singleton/reagent/peridaxon, 5))
 		return
+	var/obj/item/organ/organ = target.op_stage.selected_organs[target_zone]
+	organ.status &= ~ORGAN_DEAD
+	organ.heal_damage(organ.max_damage * 0.75)
+	target.update_body()
+	target.updatehealth()
+	target.UpdateDamageIcon()
+	user.visible_message(SPAN_NOTICE("[user] finishes treating [target]'s [organ.name] with peridaxon."), \
+		SPAN_NOTICE("You finish treating [target]'s [organ.name] with peridaxon."))
 
-	var/obj/item/reagent_containers/container = tool
-
-	var/trans = container.reagents.trans_to_mob(target, container.amount_per_transfer_from_this, CHEM_BLOOD) //technically it's contact, but the reagents are being applied to internal tissue
-	if (trans > 0)
-		if(container.reagents.has_reagent(/singleton/reagent/peridaxon))
-			affected.status &= ~ORGAN_DEAD
-			affected.owner.update_body(1)
-
-		user.visible_message(SPAN_NOTICE("[user] applies [trans] units of the solution to affected tissue in [target]'s [affected.name]"), \
-			SPAN_NOTICE("You apply [trans] units of the solution to affected tissue in [target]'s [affected.name] with \the [tool]."))
-
-/singleton/surgery_step/treat_necrosis/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	if (!istype(tool, /obj/item/reagent_containers))
-		return
-
-	var/obj/item/reagent_containers/container = tool
-	var/trans = container.reagents.trans_to_mob(target, container.amount_per_transfer_from_this, CHEM_BLOOD)
-
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, applying [trans] units of the solution to the wrong place in [target]'s [affected.name] with the [tool]!") , \
-		SPAN_WARNING("Your hand slips, applying [trans] units of the solution to the wrong place in [target]'s [affected.name] with the [tool]!"))
-
-	//no damage or anything, just wastes medicine
+/singleton/surgery_step/necrotic/regenerate/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	if(tool.reagents?.has_reagent(/singleton/reagent/peridaxon, 5))
+		tool.reagents.remove_reagent(/singleton/reagent/peridaxon, 5)
+		FEEDBACK_FAILURE(user, "Your hand slips and you spill the peridaxon.")
 
 /singleton/surgery_step/fix_tendon
+	shock_level = 40
+	surgery_candidate_flags = SURGERY_NEEDS_RETRACTED
 	name = "Repair Tendons"
 	priority = 2
 	allowed_tools = list(
@@ -297,9 +311,13 @@
 			to_chat(user, SPAN_WARNING("The blades aren't spinning, you can't cut anything!"))
 			return FALSE
 
-	if(affected.limb_flags & ORGAN_CAN_AMPUTATE)
-		var/confirmation = tgui_alert(usr, "You are about to amputate [target]'s [affected.name]! Are you sure you want to do that?", "Amputation confirmation", list("Yes", "No"))
-		return confirmation == "Yes"
+	return (affected.limb_flags & ORGAN_CAN_AMPUTATE) != 0
+
+/singleton/surgery_step/amputate/prepare_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
+	if(!..() || !can_use(user, target, target_zone, tool))
+		return FALSE
+	var/obj/item/organ/external/affected = target.get_organ(target_zone)
+	return tgui_alert(user, "You are about to amputate [target]'s [affected.name]! Are you sure you want to do that?", "Amputation confirmation", list("Yes", "No")) == "Yes"
 
 /singleton/surgery_step/amputate/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
