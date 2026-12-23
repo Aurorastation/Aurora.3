@@ -5,13 +5,12 @@
 
 @use 'sass:color';
 @use 'sass:meta';
+@use '~tgui/styles/chat-palette';
 
 .theme-light:root {
-  --chat-text-color: var(--color-black);
+  @include chat-palette.light;
 
   // Base
-  --color-base: hsl(0, 0%, 93%);
-  --color-section: var(--color-white);
   --color-text: var(--color-black);
   --color-label: hsl(0, 0%, 33%);
   --color-action: hsl(0, 0%, 90%);

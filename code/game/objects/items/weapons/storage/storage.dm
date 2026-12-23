@@ -9,9 +9,6 @@
 // for the server to handle without dying.
 #define STORAGE_SPACE_CAP 200
 
-/obj/storage_bullshit
-	layer = HUD_BASE_LAYER
-
 /obj/item/storage
 	name = "storage"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -25,9 +22,6 @@
 	///List of objects which this item can't store (in effect only if can_hold isn't set)
 	var/list/cant_hold
 
-	///List of mobs which are currently seeing the contents of this item's storage
-	var/list/is_seeing
-
 	///Max size of objects that this object can store (in effect only if can_hold isn't set)
 	var/max_w_class = WEIGHT_CLASS_NORMAL
 
@@ -37,18 +31,6 @@
 	///The number of storage slots in this container
 	var/storage_slots
 
-	///The number of columns the storage item will appear to have
-	var/force_column_number
-
-	var/atom/movable/screen/storage/boxes
-
-	///storage UI
-	var/atom/movable/screen/storage/storage_start
-
-	var/atom/movable/screen/storage/storage_continue
-	var/atom/movable/screen/storage/storage_end
-	var/list/storage_screens = list()
-	var/atom/movable/screen/close/closer
 	var/care_about_storage_depth = TRUE
 
 	///Set this to make it possible to use this item in an inverse way, so you can have the item in your hand and click items on the floor to pick them up.
@@ -60,8 +42,12 @@
 	///Set this to make the storage item group contents of the same type and display them as a number.
 	var/display_contents_with_number
 
-	/// Set if you want the item's initials to be displayed on the bottom left of the item. only works when display_contents_with_number is true
-	var/display_contents_initials
+	/// Server-owned zero-based grid positions by storage group, retained across opens.
+	var/list/storage_ui_positions
+	/// Zero-based gaps in the prefilled layout. These never count as free cells.
+	var/list/storage_ui_padding
+	/// Only a newly inserted item may claim a vacant cell during its normal click.
+	var/list/storage_ui_requests
 
 	///Set this variable to allow the object to have the 'empty' verb, which dumps all the contents on the floor.
 	var/allow_quick_empty
@@ -96,16 +82,6 @@
 
 /obj/item/storage/Destroy()
 	close_all()
-	for(var/mob/M in is_seeing)
-		if(M.s_active == src)
-			M.s_active = null
-			M.update_held_item_screen_locs()
-	QDEL_NULL(boxes)
-	QDEL_NULL(storage_start)
-	QDEL_NULL(storage_continue)
-	QDEL_NULL(storage_end)
-	QDEL_LIST(storage_screens)
-	QDEL_NULL(closer)
 	return ..()
 
 /obj/item/storage/blocks_contained_overlay_light(atom/movable/contained_light_source)
@@ -258,257 +234,410 @@
 			var/obj/item/storage/gift_storage = G.gift
 			. += gift_storage.return_inv()
 
-/obj/item/storage/proc/show_to(mob/user as mob)
-	if(user.s_active != src)
-		for(var/obj/item/I in src)
-			if(I.on_found(user))
+/obj/item/storage/proc/show_to(mob/user)
+	if(!user?.client || !storage_ui_accessible(user))
+		return
+	if(!is_open_for(user))
+		for(var/obj/item/item in contents)
+			if(item.on_found(user))
 				return
-	if(user.s_active)
-		user.s_active.hide_from(user)
-	user.client.screen -= boxes
-	user.client.screen -= storage_start
-	user.client.screen -= storage_continue
-	user.client.screen -= storage_end
-	user.client.screen -= closer
-	user.client.screen -= contents
-	user.client.screen += closer
-	user.client.screen += contents
-	if(storage_slots)
-		user.client.screen += boxes
-	else
-		user.client.screen += storage_start
-		user.client.screen += storage_continue
-		user.client.screen += storage_end
-	user.s_active = src
-	user.update_held_item_screen_locs()
-	LAZYADD(is_seeing, user)
-	return
+	ui_interact(user)
 
-/obj/item/storage/proc/hide_from(mob/user as mob)
+/obj/item/storage/proc/hide_from(mob/user)
+	var/datum/tgui/ui = SStgui.get_open_ui(user, src)
+	ui?.close()
 
-	if(user.client)
-		user.client.screen -= boxes
-		user.client.screen -= storage_start
-		user.client.screen -= storage_continue
-		user.client.screen -= storage_end
-		user.client.screen -= closer
-		user.client.screen -= contents
-	if(user.s_active == src)
-		user.s_active = null
-		user.update_held_item_screen_locs()
+/obj/item/storage/proc/is_open_for(mob/user)
+	return !!SStgui.get_open_ui(user, src)
 
-	LAZYREMOVE(is_seeing, user)
-
-/obj/item/storage/proc/open(mob/user as mob)
-	if (use_sound)
+/obj/item/storage/proc/open(mob/user)
+	if(use_sound)
 		playsound(src.loc, src.use_sound, 50, 0, -5)
 	if(animated)
 		animate_parent()
-
-	orient2hud(user)
-	if (user.s_active)
-		user.s_active.close(user)
 	show_to(user)
 
-/obj/item/storage/proc/close(mob/user as mob)
+/obj/item/storage/proc/close(mob/user)
 	hide_from(user)
-	if(!length(can_see_contents()))
-		if(storage_start)
-			storage_start.vis_contents = list()
-		QDEL_LIST(storage_screens)
-		storage_screens = list()
 
 /obj/item/storage/proc/close_all()
-	for(var/mob/M in can_see_contents())
-		close(M)
-		. = 1
-
-/obj/item/storage/proc/can_see_contents()
-	var/list/cansee = list()
-	for(var/mob/M in is_seeing)
-		if(M.s_active == src && M.client)
-			cansee |= M
-		else
-			LAZYREMOVE(is_seeing, M)
-	return cansee
-
+	return SStgui.close_uis(src)
 
 /obj/item/storage/proc/update_storage_ui()
-	for(var/mob/seer as anything in is_seeing)
-		orient2hud(seer)
-		if(seer.s_active)
-			seer.s_active.show_to(seer)
+	if(length(open_uis))
+		SStgui.update_uis(src)
 
-//This proc draws out the inventory and places the items on it. tx and ty are the upper left tile and mx, my are the bottm right.
-//The numbers are calculated from the bottom-left The bottom-left slot being 1,1.
-/obj/item/storage/proc/orient_objs(tx, ty, mx, my)
-	var/cx = tx
-	var/cy = ty
-	src.boxes.screen_loc = "[tx]:,[ty] to [mx],[my]"
-	for(var/obj/O in src.contents)
-		O.screen_loc = "[cx],[cy]"
-		O.hud_layerise()
-		cx++
-		if (cx > mx)
-			cx = tx
-			cy--
-	src.closer.screen_loc = "[mx+1],[my]"
-	return
+/obj/item/storage/proc/storage_ui_unlocked()
+	return TRUE
 
-//This proc draws out the inventory and places the items on it. It uses the standard position.
-/obj/item/storage/proc/slot_orient_objs(var/rows, var/cols, var/list/obj/item/display_contents)
-	var/cx = 4
-	var/cy = 2+rows
-	src.boxes.screen_loc = "4:12,2:16 to [4+cols]:16,[2+rows]:16"
+/obj/item/storage/proc/storage_ui_accessible(mob/user)
+	if(!Adjacent(user) || !storage_ui_unlocked())
+		return FALSE
+	var/obj/item/outer = loc
+	while(istype(outer))
+		var/obj/item/storage/container = outer
+		if(istype(container) && !container.storage_ui_unlocked())
+			return FALSE
+		outer = outer.loc
+	return TRUE
 
-	if(display_contents_with_number)
-		for(var/datum/numbered_display/ND in display_contents)
-			ND.sample_object.screen_loc = "[cx]:12,[cy]:16"
-			ND.sample_object.maptext = MAPTEXT_TINY_UNICODE("[(ND.number > 1)? "[ND.number]" : ""]")
-			ND.sample_object.hud_layerise()
-			if(display_contents_initials)
-				ND.sample_object.ClearOverlays() // a limitation of this code is that overlays get blasted off the item, since we need to add one to add the second maptext. woe is me
-				var/object_initials = handle_name_initials(ND.sample_object.name)
-				var/image/name_overlay = image(null)
-				name_overlay.maptext = MAPTEXT_SPESSFONT(object_initials)
-				name_overlay.maptext_x = 22 - ((length(object_initials) - 1) * 6)
-				ND.sample_object.AddOverlays(name_overlay)
-			cx++
-			if (cx > (4+cols))
-				cx = 4
-				cy--
-	else
-		for(var/obj/O in contents)
-			O.screen_loc = "[cx]:12,[cy]:16"
-			O.maptext = ""
-			O.hud_layerise()
-			cx++
-			if (cx > (4+cols))
-				cx = 4
-				cy--
-	closer.screen_loc = "[4+cols+1]:12,2:16"
+/obj/item/storage/ui_status(mob/user, datum/ui_state/state)
+	if(!user?.client || !storage_ui_accessible(user))
+		return UI_CLOSE
+	return user.shared_ui_interaction(src)
 
-/obj/item/storage/proc/handle_name_initials(var/sample_name)
-	var/name_initials = ""
-	var/list/split_name = splittext(sample_name, " ")
-	for(var/name_section in split_name)
-		name_initials += uppertext(name_section[1])
-	return name_initials
+/obj/item/storage/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(ui)
+		return
+	ui = new(user, src, "ItemStorage", capitalize(name))
+	if(!ui.open())
+		qdel(ui)
 
-/obj/item/storage/proc/space_orient_objs(list/obj/item/display_contents, defer_overlays = FALSE)
+/obj/item/storage/ui_static_data(mob/user)
+	var/obj/item/storage/internal/pocket = src
+	return storage_window_data(user, istype(pocket) ? pocket.master_item : src)
 
-	// Don't touch these numbers. This works on literal pixel measurements. Unless you want to fix this shit or change the sprites.
-	var/storage_cap_width = 2 //length of sprite for start and end of the box representing total storage space
-	var/stored_cap_width = 4 //length of sprite for start and end of the box representing the stored item
-	var/storage_width = min(((1+stored_cap_width*2)*max_storage_space - 1),((1+stored_cap_width*2)*DEFAULT_DUFFELBAG_STORAGE - 1)) //length of sprite for the box representing total storage space, -1px. because no spacing on left for first item.
+/// Supply earlier windows in opening order so a new inventory can avoid them.
+/obj/item/proc/storage_window_data(mob/user, obj/item/display)
+	var/list/windows = list()
+	for(var/datum/tgui/ui as anything in user.tgui_open_uis)
+		if(ui.src_object == src)
+			break
+		if(ui.interface == "ItemStorage" && !ui.closing && ui.window)
+			windows += ui.window.id
+	return list(
+		"faction" = user.mind?.selected_faction?.title_suffix,
+		"storageWindows" = windows,
+		"dockRight" = user.client?.toolbar_right,
+		"containerSprite" = hud_sprite(display, user)
+	)
 
-	storage_start.ClearOverlays()
+/obj/item/storage/proc/storage_ui_group_key(obj/item/item)
+	if(!display_contents_with_number)
+		return REF(item)
+	if(item.storage_slot_sort_by_name)
+		return "name:[item.name]"
+	return "type:[item.type]"
 
-	var/matrix/M = matrix()
-	M.Scale(storage_width / 32,1)
-	storage_continue.transform = M
+/obj/item/storage/proc/storage_ui_groups()
+	var/list/groups = list()
+	for(var/obj/item/item in contents)
+		var/group_key = storage_ui_group_key(item)
+		var/list/group = groups[group_key]
+		if(group)
+			group += item
+		else
+			groups[group_key] = list(item)
+	return groups
 
-	storage_start.screen_loc = "4:12,2:16"
-	storage_continue.screen_loc = "4:[12 - 16 + round((storage_width + storage_cap_width*2) / 2, 1)],2:16" // -16 to center the sprite, since we're 32x32
-	storage_end.screen_loc = "4:[12 + storage_cap_width + storage_width],2:16"
+/// Merging into an existing stack consumes no extra cells in ordinary storage.
+/obj/item/storage/proc/storage_stack_amount(obj/item/stack/source, obj/item/stack/target)
+	if(!istype(source) || !istype(target) || target.loc != src || source == target)
+		return 0
+	if(source.uses_charge || target.uses_charge || !source.can_transfer_to(target))
+		return 0
+	if(storage_ui_usage_unit() == "sheet")
+		return 0
+	return max(0, min(source.get_amount(), target.get_max_amount() - target.get_amount()))
 
-	var/startpoint = 0
-	var/stored_width = 0
-	var/endpoint = 0 - storage_cap_width - 1
+/obj/item/storage/proc/storage_ui_item_detail(obj/item/item)
+	var/obj/item/stack/stack = item
+	if(istype(stack) && stack.amount > 1)
+		return "[stack.amount]"
 
-	storage_start.vis_contents = list()
-	QDEL_LIST(storage_screens)
-	storage_screens = list()
+/obj/item/storage/proc/storage_ui_capacity(used)
+	if(isnull(storage_slots))
+		return list("used" = used, "limit" = max_storage_space)
+	return list("used" = length(contents), "limit" = storage_slots)
 
-	for(var/obj/item/O in contents)
-		startpoint = endpoint + stored_cap_width + 1
-		stored_width = (9*O.get_storage_cost()-9)
-		endpoint = startpoint + stored_width + stored_cap_width
+/obj/item/storage/proc/storage_ui_item_usage(obj/item/item)
+	return isnull(storage_slots) ? item.get_storage_cost() : 1
 
-		var/atom/movable/screen/storage/background/stored_start = new /atom/movable/screen/storage/background(null, O, "stored_start")
-		var/matrix/M_start = matrix()
-		M_start.Translate(startpoint, 0)
-		stored_start.transform = M_start
+/obj/item/storage/proc/storage_ui_usage_unit()
+	return isnull(storage_slots) ? "space" : "slot"
 
-		var/atom/movable/screen/storage/background/stored_continue = new /atom/movable/screen/storage/background(null, O, "stored_continue")
-		var/matrix/M_continue = matrix()
-		M_continue.Scale(stored_width / 32, 1)
-		M_continue.Translate(startpoint - 16 + ((stored_width + stored_cap_width*2) / 2), 0) // -16 to center the sprite, since we're 32x32
-		stored_continue.transform = M_continue
+/obj/item/storage/proc/item_exceeds_size_limit(obj/item/item)
+	return !isnull(max_w_class) && item.w_class > max_w_class
 
-		var/atom/movable/screen/storage/background/stored_end = new /atom/movable/screen/storage/background(null, O, "stored_end")
-		var/matrix/M_end = matrix()
-		M_end.Translate(endpoint, 0)
-		stored_end.transform = M_end
+/// Both quick storage and the open inventory use the normal item-on-container click.
+/obj/item/storage/proc/store_from_hand(mob/user, obj/item/held)
+	var/obj/item/item = storage_candidate(held)
+	if(!item || item == src || held != user.get_active_hand())
+		return
+	if(item != held)
+		if(!can_be_inserted(item) || !user.prepare_storage_item(held))
+			return
+		// Pickup checks may sleep.
+		if(QDELETED(src) || ui_status(user) != UI_INTERACTIVE)
+			return
+	user.ClickOn(src, "left=1")
 
-		storage_screens += list(stored_start, stored_continue, stored_end)
-		storage_start.add_vis_contents(list(stored_start, stored_continue, stored_end))
+/obj/item/storage/proc/storage_ui_fits(list/occupied, start, cell_count, columns, stride = 1)
+	if(stride == 1 && start % columns + cell_count > columns)
+		return FALSE
+	for(var/index in start + 1 to min(start + 1 + (cell_count - 1) * stride, length(occupied)) step stride)
+		if(occupied[index])
+			return FALSE
+	return TRUE
 
-		O.screen_loc = "4:[round(startpoint + round(stored_width/2))],2:16"
-		O.maptext = ""
-		O.hud_layerise()
+/// Prefer horizontal runs, then try vertical runs. Never search beyond the grid.
+/obj/item/storage/proc/storage_ui_find_run(list/occupied, cell_count, columns, last)
+	for(var/stride in list(1, columns))
+		var/end = last - 1 - (cell_count - 1) * stride
+		for(var/start in 0 to end)
+			if(storage_ui_fits(occupied, start, cell_count, columns, stride))
+				return list(start, cell_count, stride > 1)
+	return null
 
-	if (!defer_overlays)
-		storage_start.UpdateOverlays()
+/// Reserve unchanged groups first. Resized groups and new items can never move them.
+/obj/item/storage/proc/storage_ui_layout(list/groups, list/spans, list/capacity, list/occupied = list())
+	var/columns = clamp(CEILING(capacity["limit"], 1), 5, 7)
+	var/extent = capacity["limit"] + length(storage_ui_padding)
+	for(var/gap in storage_ui_padding)
+		occupied.len = max(length(occupied), gap + 1)
+		occupied[gap + 1] = TRUE
+	var/list/positions = list()
+	var/list/cells = list()
+	var/list/stable = list()
+	var/list/unplaced = list()
+	for(var/key in groups)
+		var/list/old = storage_ui_positions?[key]
+		var/cell_count = clamp(CEILING(spans[key], 1), 1, columns)
+		spans[key] = cell_count
+		if(old && old[2] >= cell_count && old[1] < extent)
+			stable += key
+		else
+			unplaced += key
 
-	closer.screen_loc = "4:[12+storage_width+storage_cap_width*2],2:16"
-	return
-
-/datum/numbered_display
-	var/obj/item/sample_object
-	var/number
-
-/datum/numbered_display/New(obj/item/sample as obj)
-	if(!istype(sample))
-		qdel(src)
-	sample_object = sample
-	number = 1
-
-//This proc determins the size of the inventory to be displayed. Please touch it only if you know what you're doing.
-/obj/item/storage/proc/orient2hud(mob/user as mob, defer_overlays = FALSE)
-
-	var/adjusted_contents = contents.len
-
-	//Numbered contents display
-	var/list/datum/numbered_display/numbered_contents
-	if(display_contents_with_number)
-		numbered_contents = list()
-		adjusted_contents = 0
-		for(var/obj/item/I in contents)
-			var/found = FALSE
-			for(var/datum/numbered_display/ND in numbered_contents)
-				if(ND.sample_object.storage_slot_sort_by_name)
-					if(ND.sample_object.name == I.name)
-						ND.number++
-						found = TRUE
-						break
-				else if(ND.sample_object.type == I.type)
-					ND.number++
-					found = TRUE
+	var/first_empty = 0
+	for(var/key in (stable + unplaced))
+		var/list/group = groups[key]
+		var/obj/item/item = group[1]
+		var/cell_count = spans[key]
+		var/list/old = storage_ui_positions?[key]
+		var/start = old?[1]
+		var/stride = (length(old) >= 3 && old[3] && cell_count > 1) ? columns : 1
+		if(isnull(start) || start >= extent || !storage_ui_fits(occupied, start, cell_count, columns, stride))
+			// Pre-filled containers and legacy contents can bypass player insertion.
+			var/list/run = storage_ui_find_run(occupied, cell_count, columns, extent)
+			if(run)
+				start = run[1]
+				stride = run[3] ? columns : 1
+			else
+				// Keep otherwise unrepresentable pre-existing items accessible.
+				stride = 1
+				while(first_empty < length(occupied) && occupied[first_empty + 1])
+					first_empty++
+				start = first_empty
+				while(!storage_ui_fits(occupied, start, cell_count, columns))
+					start++
+		positions[key] = list(start, cell_count, stride > 1)
+		cells[REF(item)] = stride > 1 ? list("start" = start, "vertical" = TRUE) : start
+		var/last = start + 1 + (cell_count - 1) * stride
+		occupied.len = max(length(occupied), last)
+		for(var/index in start + 1 to last step stride)
+			occupied[index] = TRUE
+	// Preserve holes needed to wrap prefilled items. A partially emptied box
+	// may first be opened with just one matching item missing.
+	var/end = length(occupied)
+	var/free = capacity["limit"] - capacity["used"]
+	if(!storage_ui_padding && free > 1 && length(spans) && end <= extent)
+		var/uniform = TRUE
+		for(var/key in spans)
+			if(spans[key] != free)
+				uniform = FALSE
+				break
+		if(uniform && !storage_ui_find_run(occupied, free, columns, extent))
+			var/row_end = CEILING(extent, columns)
+			var/list/extra = storage_ui_find_run(occupied, free, columns, row_end)
+			if(extra)
+				end = extra[1] + (free - 1) * (extra[3] ? columns : 1) + 1
+	if(end > extent)
+		for(var/index in 1 to length(occupied))
+			if(!occupied[index])
+				LAZYADD(storage_ui_padding, index - 1)
+				occupied[index] = TRUE
+				extent++
+				if(extent >= end)
 					break
-			if(!found)
-				adjusted_contents++
-				numbered_contents.Add( new/datum/numbered_display(I) )
+	storage_ui_positions = positions
+	return cells
 
-	if(storage_slots == null)
-		space_orient_objs(numbered_contents, defer_overlays)
-	else
-		var/row_num = 0
-		var/col_count = force_column_number ? force_column_number : min(7, storage_slots) - 1
-		if (adjusted_contents > 7)
-			row_num = round((adjusted_contents-1) / 7) // 7 is the maximum allowed width.
-		src.slot_orient_objs(row_num, col_count, numbered_contents)
-	return
+/// Resolve both explicit grid clicks and automatic insertions before moving anything.
+/obj/item/storage/proc/storage_ui_placement(obj/item/candidate, list/request, transfer_amount)
+	if(!candidate || candidate == src || candidate.loc == src)
+		return null
+	var/start = request?[1]
+	if(request && (!isnum(start) || start < 0 || start != round(start)))
+		return null
 
+	var/list/groups = storage_ui_groups()
+	var/list/spans = list()
+	var/used = 0
+	for(var/key in groups)
+		var/group_usage = 0
+		for(var/obj/item/entry as anything in groups[key])
+			group_usage += storage_ui_item_usage(entry)
+		spans[key] = group_usage
+		used += group_usage
+
+	var/list/capacity = storage_ui_capacity(used)
+	var/free = capacity["limit"] - capacity["used"]
+	var/cost = isnull(transfer_amount) ? storage_ui_item_usage(candidate) : transfer_amount
+	var/columns = clamp(CEILING(capacity["limit"], 1), 5, 7)
+	if(cost <= 0 || cost > free || start >= capacity["limit"] * columns)
+		return null
+
+	var/list/occupied = list()
+	var/group_key = storage_ui_group_key(candidate)
+	var/cell_count = clamp(CEILING(cost + (spans[group_key] || 0), 1), 1, columns)
+	storage_ui_layout(groups, spans, capacity, occupied)
+	// Only the first free cells up to the remaining capacity exist in the grid.
+	var/last = 0
+	while(free >= 1)
+		last++
+		if(last > length(occupied) || !occupied[last])
+			free--
+	// A scattered group may extend beyond the final vacant cell.
+	for(var/index in (last + 1) to length(occupied))
+		occupied[index] = TRUE
+	var/list/group_position = storage_ui_positions[group_key]
+	if(group_position)
+		var/group_stride = group_position[3] ? columns : 1
+		for(var/i in 0 to (group_position[2] - 1))
+			var/index = group_position[1] + i * group_stride + 1
+			occupied[index] = FALSE
+			last = max(last, index)
+
+	if(request)
+		var/stride = request[2] ? columns : 1
+		if(start + (cell_count - 1) * stride < last && storage_ui_fits(occupied, start, cell_count, columns, stride))
+			return list(start, cell_count, stride > 1)
+		return null
+	if(group_position)
+		var/stride = group_position[3] ? columns : 1
+		if(group_position[1] + (cell_count - 1) * stride < last && storage_ui_fits(occupied, group_position[1], cell_count, columns, stride))
+			return list(group_position[1], cell_count, stride > 1)
+	return storage_ui_find_run(occupied, cell_count, columns, last)
+
+/// Commit the orientation even for closed bags and deferred pickups.
+/obj/item/storage/proc/reserve_storage_cells(obj/item/item, transfer_amount)
+	var/list/placement = storage_ui_placement(item, storage_ui_requests?[REF(item)], transfer_amount)
+	if(!placement)
+		return FALSE
+	storage_ui_positions[storage_ui_group_key(item)] = placement
+	return TRUE
+
+/obj/item/storage/ui_data(mob/user)
+	var/obj/item/held = user.get_active_hand()
+	var/obj/item/candidate = storage_candidate(held)
+	var/obj/item/storage/internal/pocket = src
+	var/obj/item/display = istype(pocket) ? pocket.master_item : src
+	var/list/groups = storage_ui_groups()
+	var/list/spans = list()
+	var/list/items = list()
+	var/used = 0
+	for(var/group_key in groups)
+		var/list/group = groups[group_key]
+		var/obj/item/item = group[1]
+		var/group_usage = 0
+		for(var/obj/item/entry as anything in group)
+			group_usage += storage_ui_item_usage(entry)
+		spans[group_key] = group_usage
+		used += group_usage
+		var/obj/item/storage/container = astype(item)
+		var/can_insert = FALSE
+		if(container && candidate && candidate != container && candidate != src && container.storage_ui_accessible(user))
+			if(isnull(container.storage_slots) || length(container.contents) < container.storage_slots)
+				can_insert = container.can_be_inserted(candidate, TRUE)
+		items += list(list(
+			"ref" = REF(item),
+			"name" = item.name,
+			"sprite" = hud_sprite(item, user),
+			"count" = length(group),
+			"detail" = storage_ui_item_detail(item),
+			"usage" = group_usage,
+			"container" = !!container,
+			"stackAmount" = storage_stack_amount(held, item),
+			"canInsert" = can_insert
+		))
+	var/too_large = candidate && candidate != src && item_exceeds_size_limit(candidate)
+	var/list/held_group = candidate ? groups[storage_ui_group_key(candidate)] : null
+	var/list/capacity = storage_ui_capacity(used)
+	var/held_usage = candidate ? storage_ui_item_usage(candidate) : 0
+	// Don't offer a geometric fit when the container rejects the actual item.
+	var/blocked = FALSE
+	if(candidate && candidate != src && !too_large && held_usage <= capacity["limit"] - capacity["used"])
+		blocked = !can_be_inserted(candidate, TRUE, FALSE)
+	var/obj/item/target = length(held_group) ? held_group[1] : candidate
+	return list(
+		"items" = items,
+		"containerCommands" = display?.inventory_commands(user),
+		"capacity" = capacity,
+		"cells" = storage_ui_layout(groups, spans, capacity),
+		"paddingCells" = storage_ui_padding,
+		"usageUnit" = storage_ui_usage_unit(),
+		"held" = candidate != src ? candidate?.name : null,
+		"heldUsage" = held_usage,
+		"blocked" = blocked,
+		"targetRef" = target ? REF(target) : null,
+		"storeWarning" = too_large ? "Too large for \the [src]" : null,
+		"heldRef" = held ? REF(held) : null
+	)
+
+/obj/item/storage/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(..() || usr != ui.user || ui_status(usr, state) != UI_INTERACTIVE)
+		return
+	var/obj/item/held = usr.get_active_hand()
+	if(params["heldRef"] != (held ? REF(held) : null))
+		return TRUE
+	switch(action)
+		if("containerCommand")
+			var/obj/item/storage/internal/pocket = src
+			var/obj/item/display = istype(pocket) ? pocket.master_item : src
+			display?.run_inventory_command(usr, params["command"])
+		if("store")
+			var/obj/item/candidate = storage_candidate(held)
+			var/cell = params["cell"]
+			var/vertical = !!params["vertical"]
+			if(!storage_ui_placement(candidate, list(cell, vertical)))
+				return TRUE
+			var/key = REF(candidate)
+			LAZYSET(storage_ui_requests, key, list(cell, vertical))
+			store_from_hand(usr, held)
+			if(!QDELETED(src))
+				LAZYREMOVE(storage_ui_requests, key)
+		if("item")
+			var/obj/item/item = locate(params["item"]) in contents
+			if(!istype(item) || item.loc != src)
+				return TRUE
+			var/list/modifiers = list()
+			var/button = params["middle"] ? "middle" : (params["right"] ? "right" : "left")
+			modifiers[button] = 1
+			for(var/key in list("shift", "alt", "ctrl"))
+				if(params[key])
+					modifiers[key] = 1
+			var/obj/item/storage/container = astype(item)
+			if(container && istype(held, /obj/item/grab) && button == "left" && length(modifiers) == 1 && container.storage_ui_accessible(usr))
+				container.store_from_hand(usr, held)
+			else
+				usr.ClickOn(item, list2params(modifiers))
+		else
+			return
+	if(usr.get_active_hand() != held)
+		usr.update_hand_uis()
+	return TRUE
 /**
  * Checks if an item can be inserted in the storage
  *
  * Returns `TRUE` if it can be inserted, `FALSE` otherwise
  *
  * * item_to_check - The `/obj` to check if it can be inserted
+ * * check_grid - The open grid computes its own red collision previews. Actual insertions always recheck.
  * * stop_messages - Boolean, if `TRUE`, prevents this proc from giving feedback messages
  */
-/obj/item/storage/proc/can_be_inserted(obj/item/item_to_check, stop_messages = FALSE)
+/obj/item/storage/proc/can_be_inserted(obj/item/item_to_check, stop_messages = FALSE, check_grid = TRUE)
 	SHOULD_NOT_SLEEP(TRUE)
 
 	if(!istype(item_to_check))
@@ -553,8 +682,7 @@
 			to_chat(usr, SPAN_NOTICE("\The [src] cannot hold [item_to_check]."))
 		return FALSE
 
-	//Size (lenght) check for item holding
-	if (max_w_class != null && item_to_check.w_class > max_w_class)
+	if(item_exceeds_size_limit(item_to_check))
 		if(!stop_messages)
 			to_chat(usr, SPAN_NOTICE("\The [item_to_check] is too long for this [src]."))
 		return FALSE
@@ -574,13 +702,18 @@
 			to_chat(usr, SPAN_NOTICE("\The [src] cannot hold [item_to_check] as it's a storage item of the same size."))
 		return FALSE
 
+	if(check_grid && !storage_ui_placement(item_to_check, storage_ui_requests?[REF(item_to_check)]))
+		if(!stop_messages)
+			to_chat(usr, SPAN_NOTICE("There isn't enough connected space in \the [src]."))
+		return FALSE
 	return TRUE
 
-//This proc handles items being inserted. It does not perform any checks of whether an item can or can't be inserted. That's done by can_be_inserted()
+// Recheck the footprint even for callers that skip can_be_inserted().
 //The stop_warning parameter will stop the insertion message from being displayed. It is intended for cases where you are inserting multiple items at once,
 //such as when picking up all the items on a tile with one click.
 /obj/item/storage/proc/handle_item_insertion(obj/item/W as obj, prevent_warning = 0, mob/user = usr)
-	if(!istype(W)) return 0
+	if(!istype(W) || !reserve_storage_cells(W))
+		return FALSE
 	if(user)
 		user.prepare_for_slotmove(W)
 	W.forceMove(src)
@@ -600,9 +733,7 @@
 			else
 				user.visible_message(SPAN_NOTICE("\The [user] puts [W] into [src]."), SPAN_NOTICE("You slip [W] into [src]."), null, 2)
 
-		orient2hud(user)
-		if(user.s_active)
-			user.s_active.show_to(user)
+	update_storage_ui()
 	queue_icon_update()
 	return 1
 
@@ -613,7 +744,7 @@
 /obj/item/storage/proc/handle_item_insertion_deferred(obj/item/W, mob/user)
 	SHOULD_NOT_SLEEP(TRUE)
 
-	if (!istype(W))
+	if (!istype(W) || !reserve_storage_cells(W))
 		return FALSE
 
 	if (user)
@@ -627,9 +758,7 @@
 /obj/item/storage/proc/handle_storage_deferred(mob/user)
 	add_fingerprint(user)
 	user.update_icon()
-	orient2hud(user)
-	if (user.s_active)
-		user.s_active.show_to(user)
+	update_storage_ui()
 	queue_icon_update()
 
 //Call this proc to handle the removal of an item from the storage item. The item will be moved to the atom sent as new_target
@@ -644,11 +773,6 @@
 		var/obj/item/storage/box/fancy/F = src
 		F.update_icon(TRUE)
 
-	for(var/mob/M in range(1, get_turf(src)))
-		if(M.s_active == src)
-			if(M.client)
-				M.client.screen -= W
-
 	if(new_location)
 		if(ismob(loc))
 			W.dropped(usr)
@@ -660,27 +784,16 @@
 	else
 		W.forceMove(get_turf(src))
 
-	if(usr)
-		src.orient2hud(usr)
-		if(usr.s_active)
-			usr.s_active.show_to(usr)
 	if(W.maptext)
 		W.maptext = ""
-	if(display_contents_initials)
-		W.ClearOverlays()
 	W.on_exit_storage(src)
+	update_storage_ui()
 	update_icon()
 	return TRUE
 
 /obj/item/storage/proc/remove_from_storage_deferred(obj/item/W, atom/new_location, mob/user)
 	if(!istype(W))
 		return FALSE
-
-	// fuck if I know.
-	for(var/mob/M in range(1, get_turf(src)))
-		if(M.s_active == src)
-			if(M.client)
-				M.client.screen -= W
 
 	if(new_location)
 		if(ismob(loc))
@@ -701,9 +814,7 @@
 	return TRUE
 
 /obj/item/storage/proc/post_remove_from_storage_deferred(atom/oldloc, mob/user)
-	orient2hud(user)
-	if (user.s_active)
-		user.s_active.show_to(user)
+	update_storage_ui()
 
 	if (istype(src, /obj/item/storage/box/fancy))
 		update_icon(1)
@@ -759,14 +870,14 @@
 
 	if (src.loc == user)
 		//If the storage is already open, close it, otherwise open it
-		if(user.s_active == src)
+		if(is_open_for(user))
 			src.close(user)
 		else
 			src.open(user)
 	else
 		..()
 		for(var/mob/M in range(1, get_turf(src)) - user)
-			if (M.s_active == src)
+			if(is_open_for(M))
 				src.close(M)
 	src.add_fingerprint(user)
 	return
@@ -845,28 +956,6 @@
 
 	if(!allow_quick_gather)
 		verbs -= /obj/item/storage/verb/toggle_gathering_mode
-
-	boxes = new /atom/movable/screen/storage{icon_state = "block"}
-	boxes.master = src
-
-	storage_start = new /atom/movable/screen/storage{icon_state = "storage_start"}
-	storage_start.master = src
-	storage_start.layer = HUD_BASE_LAYER
-
-	storage_continue = new /atom/movable/screen/storage{icon_state = "storage_continue"}
-	storage_continue.master = src
-	storage_continue.layer = HUD_BASE_LAYER
-
-	storage_end = new /atom/movable/screen/storage{icon_state = "storage_end"}
-	storage_end.master = src
-	storage_end.layer = HUD_BASE_LAYER
-
-	closer = new /atom/movable/screen/close{
-		icon_state = "x";
-	}
-	closer.master = src
-	closer.layer = HUD_BASE_LAYER
-	orient2hud(null, mapload)
 
 	if (defer_shrinkwrap)	// Caller wants to defer shrinkwrapping until after the current callstack; probably putting something in.
 		INVOKE_ASYNC(src, PROC_REF(shrinkwrap))
@@ -981,14 +1070,3 @@
 	return BASE_STORAGE_COST(w_class)
 
 #undef STORAGE_SPACE_CAP
-
-/// Top edge of the visible storage panel, using the HUD coordinate helpers' pixel offsets.
-/obj/item/storage/proc/get_hud_top(view)
-	. = 0
-	var/list/panel_objects = storage_slots ? list(boxes, closer) : list(storage_start, storage_continue, storage_end, closer)
-	for(var/atom/movable/element in panel_objects)
-		if(!element?.screen_loc)
-			continue
-		for(var/location in splittext(element.screen_loc, " to "))
-			var/list/offsets = screen_loc_to_offset(location, view)
-			. = max(., offsets[2] + ICON_SIZE_Y)

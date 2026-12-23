@@ -30,32 +30,19 @@
 	var/stat = 0 //Whether a mob is alive or dead. TODO: Move this to living - Nodrak
 	can_be_buckled = TRUE
 
-	var/atom/movable/screen/cells = null
 	var/atom/movable/screen/flash = null
 	var/atom/movable/screen/blind = null
-	var/atom/movable/screen/hands = null
 	var/atom/movable/screen/purged = null
-	var/atom/movable/screen/internals/internals = null
-	var/atom/movable/screen/oxygen = null
-	var/atom/movable/screen/paralysis_indicator = null
 	var/atom/movable/screen/i_select = null
 	var/atom/movable/screen/m_select = null
-	var/atom/movable/screen/toxin = null
-	var/atom/movable/screen/bodytemp = null
 	var/atom/movable/screen/healths = null
 	var/atom/movable/screen/throw_icon = null
-	var/atom/movable/screen/nutrition_icon = null
-	var/atom/movable/screen/hydration_icon = null
-	var/atom/movable/screen/pressure = null
 	var/atom/movable/screen/damageoverlay = null
 	var/atom/movable/screen/pain = null
 	var/atom/movable/screen/gun/item/item_use_icon = null
 	var/atom/movable/screen/gun/radio/radio_use_icon = null
 	var/atom/movable/screen/gun/move/gun_move_icon = null
 	var/atom/movable/screen/gun/mode/gun_setting_icon = null
-	var/atom/movable/screen/energy/energy_display = null
-	var/atom/movable/screen/instability/instability_display = null
-	var/atom/movable/screen/up_hint = null
 	/// The IPC version of the fullscreen pain texture.
 	var/atom/movable/screen/fullscreen/robot_pain
 
@@ -163,8 +150,6 @@
 	var/lastKnownIP = null
 	var/obj/item/back = null//Human/Monkey
 	var/obj/item/tank/internal = null//Human/Monkey
-	/// Active storage HUD
-	var/obj/item/storage/s_active = null//Carbon
 	var/obj/item/clothing/mask/wear_mask = null//Carbon
 
 	/// contains [/atom/movable/screen/alert only] // On /mob so clientless mobs will throw alerts properly

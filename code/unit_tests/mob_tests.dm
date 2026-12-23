@@ -774,6 +774,445 @@
 #undef SUCCESS
 #undef FAILURE
 
+/datum/unit_test/equipment_menu
+	name = "MOB: Equipment menu respects worn layers"
+	groups = list("mob")
+	var/mob/living/carbon/human/wearer
+	var/datum/tgui/menu
+
+/datum/unit_test/equipment_menu/start_test()
+	wearer = new(locate(1, 1, 1))
+	wearer.hud_used = new(wearer)
+	menu = new(wearer, wearer.hud_used, "EquipmentMenu")
+	menu.status = UI_INTERACTIVE
+
+	check_inventory_updates()
+	check_storage_shortcuts()
+	. = check_layers()
+	QDEL_NULL(menu)
+	QDEL_NULL(wearer)
+
+/datum/unit_test/equipment_menu/proc/check_inventory_updates()
+	var/list/packet = list("config" = list("status" = UI_INTERACTIVE), "data" = menu.src_object.ui_data(wearer))
+	var/first = menu.inventory_update_message(packet)
+	TEST_ASSERT(first == TGUI_CREATE_MESSAGE("update", packet), "Inventory updates must use normal TGUI encoding.")
+	TEST_ASSERT(!menu.inventory_update_message(packet), "Unchanged equipment was sent twice.")
+	TEST_ASSERT(menu.inventory_update_message(packet, TRUE) == first, "Forced updates must not be suppressed.")
+	TEST_ASSERT(menu.inventory_update_message(packet) == first, "A partial update suppressed the next regular poll.")
+	packet["config"]["status"] = UI_DISABLED
+	TEST_ASSERT(menu.inventory_update_message(packet), "A permission change was suppressed.")
+	packet["data"] = list("items" = list(list("sprite" = hud_sprite(wearer))))
+	TEST_ASSERT(menu.inventory_update_message(packet), "Changed item data was suppressed.")
+	TEST_ASSERT(!menu.inventory_update_message(packet), "Unchanged layers were sent twice.")
+
+/datum/unit_test/equipment_menu/proc/check_storage_shortcuts()
+	var/obj/item/storage/backpack/backpack = new(wearer)
+	var/obj/item/clothing/under/color/grey/uniform = new(wearer)
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(backpack, slot_back_str), "Could not equip the storage backpack.")
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(uniform, slot_w_uniform_str), "Could not equip the plain uniform.")
+	var/obj/item/price_scanner/scanner = new(get_turf(wearer))
+	var/obj/item/grab/grip = new(wearer, scanner, /singleton/grab/simple)
+	TEST_ASSERT(wearer.get_active_hand() == grip, "Could not grab the price scanner.")
+	var/list/pockets = wearer.pocket_slot_data()
+	var/list/pocket = pockets[1]
+	var/list/inventory = backpack.ui_data(wearer)
+	TEST_ASSERT(pocket["canStow"] && !pocket["tooLarge"], "A grabbed scanner must fit in an empty pocket.")
+	TEST_ASSERT(inventory["held"] == scanner.name && !inventory["blocked"] && !inventory["storeWarning"], "The backpack must measure the scanner.")
+	TEST_ASSERT(pocket["heldRef"] == REF(grip) && inventory["heldRef"] == REF(grip), "Stale actions must still check the grip.")
+	var/obj/item/storage/box/survival/survival_box = new(wearer)
+	var/list/survival_data = survival_box.ui_data(wearer)
+	TEST_ASSERT(survival_data["blocked"], "A survival box must not preview a scanner outside its allowlist.")
+	var/obj/item/stack/medical/bruise_pack/gauze = new(get_turf(wearer))
+	var/obj/item/third_supply = survival_box.contents[3]
+	var/supply_key = survival_box.storage_ui_group_key(third_supply)
+	survival_box.storage_ui_positions[supply_key] = list(5, 2, FALSE)
+	TEST_ASSERT(!survival_box.can_be_inserted(gauze, TRUE), "Separated gaps must not advertise nested insertion.")
+	TEST_ASSERT(!survival_box.handle_item_insertion(gauze, TRUE, null), "Direct insertion must not create a third row.")
+	survival_box.handle_item_insertion_deferred(gauze, null)
+	TEST_ASSERT(gauze.loc != survival_box, "Deferred pickup must respect fragmented cells.")
+	survival_box.storage_ui_positions[supply_key] = list(4, 2, FALSE)
+	TEST_ASSERT(survival_box.handle_item_insertion(gauze, TRUE, null), "Automatic insertion should use the last column.")
+	survival_data = survival_box.ui_data(wearer)
+	var/list/gauze_position = survival_data["cells"][REF(gauze)]
+	TEST_ASSERT(islist(gauze_position) && gauze_position["start"] == 6 && gauze_position["vertical"], "The gauze must occupy cells 6 and 13.")
+	gauze.use(1)
+	var/obj/item/stack/medical/bruise_pack/spare_gauze = new(get_turf(wearer), 2)
+	TEST_ASSERT_EQUAL(survival_box.storage_stack_amount(spare_gauze, gauze), 1, "Only one length should fit in a four-roll stack.")
+	TEST_ASSERT_EQUAL(survival_box.storage_stack_amount(scanner, gauze), 0, "Non-stacks must not offer a merge.")
+	TEST_ASSERT_EQUAL(spare_gauze.transfer_to(gauze), 1, "Stacking in a full box must consume no extra cells.")
+	TEST_ASSERT_EQUAL(spare_gauze.amount, 1, "Excess gauze must stay in the source.")
+	TEST_ASSERT_EQUAL(survival_box.storage_stack_amount(spare_gauze, gauze), 0, "Full stacks must not offer a merge.")
+	qdel(spare_gauze)
+	qdel(survival_box)
+
+	var/obj/item/storage/box/packed_box = new(wearer)
+	packed_box.max_storage_space = 10
+	for(var/k in 1 to 5)
+		new /obj/item/stack/medical/bruise_pack(packed_box)
+	var/list/packed_data = packed_box.ui_data(wearer)
+	TEST_ASSERT_EQUAL(packed_data["paddingCells"][1], 6, "The first row should end with padding.")
+	var/obj/item/last_pack = packed_box.contents[5]
+	packed_box.remove_from_storage(last_pack, get_turf(wearer))
+	packed_box.ui_data(wearer)
+	var/list/returned_run = packed_box.storage_ui_placement(last_pack, null)
+	TEST_ASSERT_EQUAL(returned_run[1], 9, "Removing the last pack should reopen adjacent cells 9 and 10.")
+	TEST_ASSERT(packed_box.handle_item_insertion(last_pack, TRUE, null), "The removed pack must fit back in the box.")
+	packed_data = packed_box.ui_data(wearer)
+	TEST_ASSERT_EQUAL(packed_data["cells"][REF(last_pack)], 9, "Reinsertion must restore the original position.")
+	qdel(packed_box)
+
+	var/list/stow = list("slot" = pocket["key"], "heldRef" = REF(grip), "pocketOwnerRef" = REF(uniform))
+	scanner.w_class = WEIGHT_CLASS_HUGE
+	pockets = wearer.pocket_slot_data()
+	inventory = backpack.ui_data(wearer)
+	TEST_ASSERT(pockets[1]["tooLarge"] && inventory["storeWarning"], "Oversized grabbed items must still be rejected.")
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "pocket", stow, menu))
+	TEST_ASSERT(wearer.get_active_hand() == grip, "A failed stow must preserve the grip.")
+	scanner.w_class = initial(scanner.w_class)
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "pocket", stow, menu))
+	TEST_ASSERT((wearer.l_store == scanner || wearer.r_store == scanner) && !wearer.get_active_hand(), "Pocketing must move the scanner and release the grip.")
+	qdel(scanner)
+
+	var/list/targets = wearer.sidebar_storage_targets()
+	TEST_ASSERT(length(targets) == 1 && targets[backpack] == "Back", "A plain uniform should not appear among the storage shortcuts.")
+
+	var/obj/item/storage/belt/medical/paramedic/belt = new(wearer)
+	TEST_ASSERT(wearer.put_in_active_hand(belt), "Could not hold the paramedic belt.")
+	var/list/data = wearer.hud_used.ui_data(wearer)
+	var/list/back_slot
+	var/list/belt_slot
+	for(var/list/entry in data["slots"])
+		if(entry["key"] == "back")
+			back_slot = entry
+	TEST_ASSERT(back_slot && back_slot["storage"], "The body map must open a worn backpack.")
+	for(var/list/row in data["slots"])
+		if(row["key"] == "belt")
+			belt_slot = row
+			break
+	TEST_ASSERT(belt_slot && belt_slot["equipLabel"] && !belt_slot["blocker"], "The belt slot must offer Equip.")
+	var/list/params = list("slot" = "belt", "heldRef" = REF(belt))
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "equip", params, menu))
+	TEST_ASSERT(wearer.belt == belt && !wearer.get_active_hand(), "Clicking the belt slot must equip the held belt.")
+	params = list("slot" = "belt", "itemRef" = REF(belt))
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "remove", params, menu))
+	TEST_ASSERT(!wearer.belt && wearer.get_active_hand() == belt, "The belt must return to the active hand.")
+	qdel(belt)
+
+	var/obj/item/auto_cpr/harness = new(wearer)
+	var/list/commands = harness.inventory_commands(wearer)
+	TEST_ASSERT(("Toggle CPR" in commands) && ("Toggle EPP" in commands), "The harness must expose both inventory actions.")
+	TEST_ASSERT(!("Pick Up" in commands), "Ground-only commands should not appear on held items.")
+	qdel(harness)
+
+	var/obj/item/storage/pill_bottle/bicaridine/bottle = new(wearer)
+	var/list/groups = bottle.storage_ui_groups()
+	TEST_ASSERT(length(groups) == 1 && length(groups[groups[1]]) == 7, "The seven stock pills should share one inventory row.")
+	var/obj/item/paper/note = new(bottle)
+	TEST_ASSERT(length(bottle.storage_ui_groups()) == 2, "A note in the bottle must remain separately accessible.")
+	TEST_ASSERT(!length(note.inventory_commands(wearer)), "An item inside a bottle must not expose direct inventory verbs.")
+	var/list/bottle_data = bottle.ui_data(wearer)
+	TEST_ASSERT(("Switch Gathering Method" in bottle_data["containerCommands"]), "Storage must offer the carried bottle's own verbs.")
+	var/list/bottle_cells = bottle_data["cells"]
+	var/note_cell = bottle_cells[REF(note)]
+	TEST_ASSERT(!isnull(note_cell), "The note must have a storage cell.")
+	bottle.tgui_shared_states = list("storageCells" = "{}")
+	bottle_data = bottle.ui_data(wearer)
+	TEST_ASSERT(bottle_data["cells"][REF(note)] == note_cell, "Client shared state must not rearrange storage.")
+	qdel(note)
+	qdel(bottle)
+
+	var/obj/item/clothing/accessory/storage/webbing/webbing = new()
+	TEST_ASSERT(uniform.can_attach_accessory(webbing), "The uniform must accept webbing.")
+	uniform.attach_accessory(null, webbing)
+	targets = wearer.sidebar_storage_targets()
+	TEST_ASSERT(targets[webbing.hold] == "Uniform", "Attached webbing must open its internal storage from the uniform slot.")
+	TEST_ASSERT(webbing.hold in uniform.equipment_storage_targets(), "Equipment must open attached webbing.")
+	var/obj/item/storage/internal/garment_pockets = new(uniform)
+	var/list/combined = uniform.equipment_storage_targets()
+	TEST_ASSERT(length(combined) == 2 && combined[1] == garment_pockets && combined[2] == webbing.hold, "Garment pockets and webbing must both be available, garment first.")
+	uniform.remove_accessory(null, webbing)
+	combined = uniform.equipment_storage_targets()
+	TEST_ASSERT(length(combined) == 1 && combined[1] == garment_pockets, "Removing webbing must leave garment storage intact.")
+	qdel(garment_pockets)
+	TEST_ASSERT(!length(uniform.equipment_storage_targets()), "An ordinary uniform must return to click-to-remove.")
+	targets = wearer.sidebar_storage_targets()
+	TEST_ASSERT(!targets[webbing.hold], "Detached webbing must no longer be a valid shortcut.")
+	qdel(webbing)
+
+	var/obj/item/clothing/accessory/holster/hip/holster = new()
+	TEST_ASSERT(uniform.can_attach_accessory(holster), "The uniform must accept a hip holster.")
+	uniform.attach_accessory(null, holster)
+	targets = wearer.sidebar_storage_targets()
+	TEST_ASSERT(targets[holster] == "Uniform", "An attached hip holster should be a uniform storage shortcut.")
+	uniform.remove_accessory(null, holster)
+	qdel(holster)
+	qdel(uniform)
+	qdel(backpack)
+
+/datum/unit_test/equipment_menu/proc/check_layers()
+	var/obj/item/clothing/shoes/sneakers/black/shoes = new(wearer)
+	var/obj/item/clothing/shoes/magboots/boots = new(wearer)
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(shoes, slot_shoes_str), "Could not set up the inner footwear.")
+	TEST_ASSERT(wearer.put_in_active_hand(boots), "Could not hold the outer footwear.")
+	var/list/data = wearer.hud_used.ui_data(wearer)
+	var/list/footwear
+	for(var/list/row in data["slots"])
+		if(row["key"] == "shoes")
+			footwear = row
+			break
+	TEST_ASSERT(footwear && footwear["equipLabel"] == "Equip", "The menu should offer to wear magboots over shoes.")
+	TEST_ASSERT(wearer.shoes == shoes && !boots.shoes, "Reading the menu must not move the inner footwear.")
+
+	var/list/params = list("slot" = "shoes", "itemRef" = footwear["itemRef"], "heldRef" = data["heldRef"])
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "equip", params, menu))
+	TEST_ASSERT(wearer.shoes == boots && boots.shoes == shoes && !wearer.get_active_hand(), "Equipping the outer footwear must preserve the inner pair.")
+	TEST_ASSERT(!boots.screen_loc, "Worn boots must not reappear on the HUD.")
+
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "remove", params, menu))
+	TEST_ASSERT(wearer.shoes == boots, "A stale request for the inner footwear must not remove the outer pair.")
+	params = list("slot" = "shoes", "itemRef" = REF(boots))
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "remove", params, menu))
+	TEST_ASSERT(wearer.get_active_hand() == boots, "Removing the outer footwear must put it in the active hand.")
+	TEST_ASSERT(wearer.shoes == shoes, "Removing the outer footwear must restore the inner pair.")
+	wearer.drop_item()
+	qdel(boots)
+
+	var/obj/item/clothing/ring/material/silver/ring = new(wearer)
+	var/obj/item/clothing/gloves/black/gloves = new(wearer)
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(ring, slot_gloves_str), "Could not set up the ring.")
+	TEST_ASSERT(wearer.put_in_active_hand(gloves), "Could not hold the gloves.")
+	params = list("slot" = "gloves", "itemRef" = REF(ring), "heldRef" = REF(gloves))
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "equip", params, menu))
+	TEST_ASSERT(wearer.gloves == gloves && gloves.ring == ring, "Equipping gloves must preserve the ring underneath.")
+	params = list("slot" = "gloves", "itemRef" = REF(gloves))
+	world.push_usr(wearer, CALLBACK(wearer.hud_used, TYPE_PROC_REF(/datum/hud, ui_act), "remove", params, menu))
+	TEST_ASSERT(wearer.gloves == ring && wearer.get_active_hand() == gloves, "Removing gloves must leave the ring equipped.")
+	return TEST_PASS("Worn layers survive previews and changes in the equipment menu.")
+
+/datum/unit_test/mech_sidebar
+	name = "MOB: Cockpit follows its pilot and rejects stale module actions"
+	groups = list("mob")
+
+/datum/unit_test/mech_sidebar/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	var/mob/living/heavy_vehicle/premade/ripley/mech = new(T)
+	var/mob/living/carbon/human/pilot = new(T)
+	mech.hatch_closed = FALSE
+	TEST_ASSERT(mech.enter(pilot, TRUE), "Could not enter the power loader.")
+	TEST_ASSERT(pilot.piloted_mech() == mech, "The pilot has no cockpit.")
+	var/list/data = mech.cockpit_data()
+	TEST_ASSERT(!data["sealed"] && length(data["mounts"]) == length(mech.hardpoints), "Incorrect loader controls.")
+	var/list/health_sprites = data["healthSprites"]
+	for(var/part in list("base", "error", "Head", "Chassis", "Arms", "Legs"))
+		TEST_ASSERT(health_sprites[part], "Missing cockpit health sprite for [part].")
+	var/obj/item/tool = mech.hardpoints[HARDPOINT_RIGHT_HAND]
+	TEST_ASSERT(tool && !tool.screen_loc, "The clamp should be installed without a map HUD slot.")
+	var/list/params = list("command" = "mount", "mech" = REF(mech), "tag" = HARDPOINT_RIGHT_HAND, "module" = "stale")
+	TEST_ASSERT(!mech.cockpit_action(pilot, params), "A stale module reference was accepted.")
+	params["module"] = REF(tool)
+	mech.cockpit_action(pilot, params)
+	TEST_ASSERT(mech.selected_system == tool, "The clamp was not selected.")
+	mech.cockpit_action(pilot, list("command" = "eject", "mech" = REF(mech)))
+	TEST_ASSERT(!pilot.piloted_mech() && !(pilot in mech.pilots), "The cockpit remained after ejection.")
+	TEST_ASSERT(!mech.cockpit_action(pilot, params), "A former pilot retained control.")
+	qdel(pilot)
+	qdel(mech)
+	return TEST_PASS("Cockpit controls follow the current pilot.")
+
+/datum/unit_test/sidebar_sprite
+	name = "MOB: Sidebar caches and invalidates layered thumbnails"
+	groups = list("mob")
+
+/datum/unit_test/sidebar_sprite/start_test()
+	var/obj/item/pen/item = new
+	var/list/plain = hud_sprite(item)
+	TEST_ASSERT(length(plain["layers"]) == 1, "Missing base item frame.")
+	TEST_ASSERT(hud_sprite(item) == plain, "An unchanged appearance rebuilt its thumbnail.")
+	var/image/under = image('icons/hud/mob/screen1_health.dmi', "hardcrit", pixel_x = -2)
+	var/image/over = image('icons/hud/mob/screen1_health.dmi', "softcrit", pixel_y = 3)
+	item.underlays += under
+	item.overlays += over
+	var/list/changed = hud_sprite(item)
+	var/list/layers = changed["layers"]
+	TEST_ASSERT(changed != plain && length(layers) == 3, "Overlay changes did not invalidate the cached thumbnail.")
+	TEST_ASSERT(layers[1]["x"] == -2 && layers[3]["y"] == 3, "Thumbnail layer order or offsets changed.")
+	TEST_ASSERT(layers[2]["src"] == plain["layers"][1]["src"], "The underlying frame was not reused.")
+	item.underlays -= under
+	item.overlays -= over
+	var/list/restored = hud_sprite(item)
+	TEST_ASSERT(json_encode(restored["layers"]) == json_encode(plain["layers"]), "Removed overlays left a stale preview.")
+	TEST_ASSERT(hud_sprite(item) == restored, "The restored appearance was not cached.")
+	qdel(item)
+
+	var/obj/item/modular_computer/handheld/pda/device = new
+	device.enabled = FALSE
+	device.update_icon()
+	var/list/off = hud_sprite(device)
+	TEST_ASSERT(length(off["layers"]) > 1, "The first PDA thumbnail must include its queued screen.")
+	device.enabled = TRUE
+	device.update_icon()
+	var/list/on = hud_sprite(device)
+	TEST_ASSERT(on != off && length(on["layers"]) > 1, "Switching the PDA on must replace the cached screen immediately.")
+	TEST_ASSERT(hud_sprite(device) == on, "An unchanged PDA must reuse its layered thumbnail.")
+	qdel(device)
+	TEST_PASS("Layered thumbnails follow appearance changes and reuse unchanged frames.")
+	return TRUE
+
+/// Record partial updates without needing a connected DreamSeeker.
+/datum/tgui/target_zone_probe
+	var/list/zones = list()
+
+/datum/tgui/target_zone_probe/send_update(list/custom_data, force)
+	zones += custom_data["zone"]
+
+/datum/unit_test/human_toolbar
+	name = "MOB: TGUI toolbar hands off native HUD slots"
+	groups = list("mob")
+
+/datum/unit_test/human_toolbar/start_test()
+	var/mob/living/carbon/human/H = new(locate(1, 1, 1))
+	H.hud_used = new(H)
+	H.healths = new
+	H.healths.name = "health"
+	H.healths.icon = 'icons/hud/mob/screen1_health.dmi'
+	H.healths.icon_state = "blank"
+	H.healths.overlays += image('icons/hud/mob/screen1_health.dmi', "fullhealth")
+	H.hud_used.adding = list()
+	H.hud_used.hotkeybuttons = list()
+	H.zone_sel = new
+	H.hud_used.toolbar = new(H.hud_used)
+	. = check_slots(H)
+	qdel(H)
+
+/datum/unit_test/human_toolbar/proc/check_slots(mob/living/carbon/human/H)
+	var/obj/item/storage/backpack/bag = new(H)
+	var/obj/item/pen/pen = new(H)
+	TEST_ASSERT(H.equip_to_slot_if_possible(bag, slot_back_str), "Could not equip the test backpack.")
+	TEST_ASSERT(H.put_in_active_hand(pen), "Could not equip the test pen.")
+	H.hud_used.toolbar.set_active(TRUE)
+	TEST_ASSERT(H.healths.invisibility == INVISIBILITY_ABSTRACT, "Vitals still drawn on the map.")
+	var/datum/tgui/target_zone_probe/probe = new(H, H.hud_used.toolbar, "HumanToolbar")
+	H.hud_used.toolbar.open_uis = list(probe)
+	H.zone_sel.set_selected_zone(BP_R_ARM, H)
+	H.zone_sel.set_selected_zone(BP_R_ARM, H)
+	H.zone_sel.set_selected_zone(BP_R_HAND, H)
+	var/atom/movable/screen/zone_sel/mirror = new
+	mirror.set_selected_zone(BP_HEAD, H)
+	qdel(mirror)
+	H.hud_used.toolbar.open_uis = null
+	var/list/zones = probe.zones
+	qdel(probe)
+	TEST_ASSERT(length(zones) == 2 && zones[1] == BP_R_ARM && zones[2] == BP_R_HAND, "The doll should receive each new player target immediately and ignore mirrored selectors.")
+	var/list/baseline = H.hud_used.toolbar.health_doll_data(H.healths)
+	TEST_ASSERT(H.hud_used.toolbar.health_doll_data(H.healths) == baseline, "Unchanged health doll rebuilt its sprite.")
+	H.healths.overlays.Cut()
+	H.healths.overlays += image('icons/hud/mob/screen1_health.dmi', "hardcrit")
+	var/list/critical = H.hud_used.toolbar.health_doll_data(H.healths)
+	TEST_ASSERT(baseline["sprite"] && isnull(baseline["indicator"]) && critical["indicator"] == "hardcrit", "The sidebar should omit the full-health badge and retain the critical indicator.")
+	H.healths.icon = 'icons/ss13_32.png'
+	H.healths.overlays += image('icons/ss13_32.png')
+	var/list/with_window_icon = H.hud_used.toolbar.health_doll_data(H.healths)
+	TEST_ASSERT(with_window_icon["sprite"] == critical["sprite"], "The native control's base icon and unrelated overlays must stay out of the sidebar doll.")
+	TEST_ASSERT(isnull(pen.screen_loc) && isnull(bag.screen_loc), "Migrated items still drawn on the map HUD.")
+	TEST_ASSERT(H.get_active_hand() == pen && H.back == bag, "Switching renderers changed inventory.")
+	H.hud_used.toolbar.set_active(FALSE)
+	TEST_ASSERT(isnull(pen.screen_loc) && isnull(bag.screen_loc), "Closing the toolbar restored native inventory controls.")
+	TEST_ASSERT(H.get_active_hand() == pen && H.back == bag, "Closing the toolbar changed inventory.")
+	return TEST_PASS("Toolbar preserves inventory without native slots.")
+
+/datum/unit_test/sidebar_without_buttons
+	name = "MOB: Sidebar state and actions work without native buttons"
+	groups = list("mob")
+
+/datum/unit_test/sidebar_without_buttons/start_test()
+	var/turf/T = locate(1, 1, 1)
+	var/mob/living/carbon/human/H = new(T)
+	H.hud_used = new(H)
+	var/datum/hud/hud = H.hud_used
+	hud.vital_states = list("oxygen" = "oxy0")
+	hud.adding = list()
+	hud.hotkeybuttons = list()
+	hud.toolbar = new(hud)
+	hud.rebuild_hands()
+	TEST_ASSERT(!length(hud.hand_hud_objects), "Sidebar allocated native hand slots.")
+	TEST_ASSERT(hud.set_vital("oxygen", "oxy1") && hud.vital_states["oxygen"] == "oxy1", "Oxygen updates require a native indicator.")
+	TEST_ASSERT(!hud.set_vital("oxygen", "oxy1") && !hud.set_vital("unknown", "oxy0"), "Unchanged or unsupported indicators triggered an update.")
+	H.set_hud_status("bleeding", TRUE, "Test message")
+	var/list/statuses = hud.toolbar.status_data(H)
+	TEST_ASSERT(length(statuses) && statuses[1]["description"] == "Test message", "Status missing without an overlay.")
+	H.set_hud_status("bleeding", FALSE)
+	TEST_ASSERT(!length(H.hud_status_messages), "Cleared status still present.")
+	H.m_intent = M_WALK
+	H.change_movement_intent()
+	TEST_ASSERT(H.m_intent == M_RUN && !hud.move_intent, "Could not change movement without a button.")
+	H.a_intent_change(I_GRAB)
+	TEST_ASSERT(H.a_intent == I_GRAB && !hud.action_intent, "Could not change intent without a button.")
+
+	var/obj/item/organ/internal/augment/phoronic/ftlcast/implant = new(T)
+	implant.forceMove(H)
+	H.handle_actions()
+	TEST_ASSERT(implant.action && !implant.action.button, "Expected a phoronic action without a native HUD button.")
+	implant.independent_recharge_until = world.time + 15 SECONDS
+	var/list/countdown = implant.action.get_button_status()
+	TEST_ASSERT(countdown?["label"] == "0:15" && countdown["dim"], "Missing augment recharge countdown.")
+	implant.transmitted = TRUE
+	var/list/implant_entry
+	for(var/list/entry in hud.toolbar.item_action_data(H))
+		if(entry["ref"] == REF(implant.action))
+			implant_entry = entry
+			break
+	TEST_ASSERT(implant_entry && implant_entry["status"]?["label"] == "SPENT", "Spent status must override the recharge countdown.")
+	implant.forceMove(T)
+	H.handle_actions()
+	TEST_ASSERT(!(implant.action in H.actions), "Removed augment action stayed on the sidebar.")
+	qdel(implant)
+	qdel(H)
+
+	var/mob/living/silicon/robot/R = new(T)
+	R.hud_used = new(R)
+	var/datum/mob_sidebar/sidebar = new(R.hud_used)
+	var/obj/item/gripper/tool = new(R)
+	R.module_state_1 = tool
+	R.select_module(1)
+	TEST_ASSERT(R.module_active == tool, "Robot selection depended on native slots.")
+	var/slot_count = 0
+	for(var/list/row in sidebar.sidebar_buttons(R))
+		if(row["group"] == "Module slots")
+			slot_count++
+			if(row["name"] == "Slot 1")
+				TEST_ASSERT(row["active"] && row["value"] == tool.name, "Sidebar lost the selected module.")
+	TEST_ASSERT_EQUAL(slot_count, 3, "Sidebar did not include all module slots.")
+	R.deselect_module(1)
+	TEST_ASSERT(!R.module_active, "Could not deselect the active module.")
+	qdel(sidebar)
+	qdel(R)
+	return TEST_PASS("Sidebar gameplay works independently of the native buttons.")
+
+/datum/unit_test/sidebar_species_inventory
+	name = "MOB: Sidebar shows species grips and chassis storage"
+	groups = list("mob")
+
+/datum/unit_test/sidebar_species_inventory/start_test()
+	var/turf/T = get_turf(pick(GLOB.tdome1))
+	for(var/species_name in list(SPECIES_TAJARA, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_BREEDER, SPECIES_IPC_G1))
+		var/mob/living/carbon/human/user = new(T, species_name)
+		var/expected = species_name == SPECIES_IPC_G1 ? 2 : (species_name == SPECIES_TAJARA ? 3 : 4)
+		TEST_ASSERT_EQUAL(length(user.sidebar_hands()), expected, "Wrong sidebar hand count for [species_name].")
+		for(var/slot in user.held_item_slots)
+			TEST_ASSERT(user.select_held_item_slot(slot), "Could not select [slot] on [species_name].")
+			var/list/active = list()
+			for(var/list/row in user.sidebar_hands())
+				if(row["state"] == "hand_active")
+					active += row["key"]
+				TEST_ASSERT_EQUAL(row["restricted"], !user.can_fine_manipulate(row["key"]), "Wrong grip restrictions on [species_name].")
+			TEST_ASSERT(length(active) == 1 && active[1] == slot, "Wrong selected grip on [species_name].")
+		if(species_name == SPECIES_IPC_G1)
+			var/obj/item/hatch = user.internal_organs_by_name[BP_INTERNAL_STORAGE]
+			TEST_ASSERT(hatch && (hatch in user.sidebar_storage_targets()), "Missing G1 chassis shortcut.")
+		qdel(user)
+	TEST_PASS("Species inventory appears in the sidebar.")
+	return TRUE
+
 /datum/unit_test/hand_slot_lifecycle
 	name = "MOB: Hand slots preserve equipment and survive removal"
 	groups = list("mob")
@@ -1508,33 +1947,25 @@
 	var/datum/hud/HUD = new(user)
 	user.hud_used = HUD
 	HUD.rebuild_hands()
-	TEST_ASSERT_EQUAL(length(HUD.hand_hud_objects), 4, "The HUD did not create one button for each hand.")
-	HUD.rebuild_hands(list("test_hand_3"), list())
-	TEST_ASSERT_EQUAL(length(HUD.hand_hud_objects), 4, "Rebuilding a registered hand duplicated its button.")
-	var/atom/movable/screen/inventory/hand/extra_button
-	for(var/atom/movable/screen/inventory/hand/button in HUD.hand_hud_objects)
-		var/is_left = button.slot_id == BP_L_HAND || button.slot_id == "test_hand_3"
-		TEST_ASSERT_EQUAL(button.disabled_hand_overlay.icon_state, is_left ? "l_hand_disabled" : "r_hand_disabled", "A HUD button used the wrong hand's status overlay.")
-		if(button.slot_id == "test_hand_3")
-			extra_button = button
+	TEST_ASSERT(!length(HUD.hand_hud_objects), "Human inventory created map HUD slots.")
+	TEST_ASSERT_EQUAL(length(user.sidebar_hands()), 4, "The sidebar did not include all registered hands.")
+	for(var/list/row in user.sidebar_hands())
+		var/is_left = row["key"] == BP_L_HAND || row["key"] == "test_hand_3"
+		TEST_ASSERT_EQUAL(row["side"], is_left ? "left" : "right", "A sidebar hand used the wrong side.")
 	TEST_ASSERT(user.select_held_item_slot("test_hand_3"), "Could not select the extra hand.")
 	TEST_ASSERT(!user.select_held_item_slot("missing_hand"), "An unregistered hand could be selected.")
 	TEST_ASSERT_EQUAL(user.get_active_held_item_slot(), "test_hand_3", "An invalid selection changed the active hand.")
 	user.remove_held_item_slot("test_hand_3")
-	TEST_ASSERT(QDELETED(extra_button), "Removing a hand left its HUD button alive.")
-	TEST_ASSERT_EQUAL(length(HUD.hand_hud_objects), 3, "Removing a hand left a duplicate or missing HUD button.")
 	TEST_ASSERT_EQUAL(length(user.overlays_raw[L_HAND_LAYER]), 1, "Removing the extra hand erased another hand's sprite.")
-	var/list/buttons = HUD.hand_hud_objects.Copy()
+	TEST_ASSERT_EQUAL(length(user.sidebar_hands()), 3, "The sidebar retained a removed hand.")
 	user.hud_used = null
 	qdel(HUD)
-	for(var/atom/movable/screen/inventory/hand/button as anything in buttons)
-		TEST_ASSERT(QDELETED(button), "Deleting the HUD left an orphaned hand button.")
 	user.remove_held_item_slot(BP_L_HAND)
 	TEST_ASSERT_EQUAL(length(user.overlays_raw[L_HAND_LAYER]), 0, "Removing the last left hand left a stale sprite.")
 	qdel(first)
 	qdel(second)
 	qdel(user)
-	TEST_PASS("Extra hand slots preserve held sprites and selection, use correct status overlays, and clean up HUD buttons.")
+	TEST_PASS("Extra hand slots preserve held sprites and selection, and update the sidebar.")
 	return TRUE
 
 /datum/unit_test/grab_visual_ownership

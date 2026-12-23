@@ -24,7 +24,7 @@
 	var/initial_inline_html
 	var/initial_inline_js
 	var/initial_inline_css
-	/// This skin-defined window is already loading off-screen and must not be browsed a second time when acquired.
+	/// This window is already loading off-screen and must not be browsed a second time when acquired.
 	var/preloaded_hidden = FALSE
 
 	var/list/oversized_payloads = list()
@@ -77,6 +77,10 @@
 	fatally_errored = FALSE
 	// Build window options
 	var/options = "file=[id].html;can_minimize=0;auto_format=0;titlebar=0;can_resize=0;"
+	var/inventory_window = locked_by?.interface == "ItemStorage" || locked_by?.interface == "EquipmentMenu"
+	if(inventory_window || (preloaded_hidden && pool_index != TGUI_CHARACTER_SETUP_WINDOW_INDEX))
+		// Minimize the first native paint before TGUI can hide and place the window.
+		options += "size=1x1;"
 	// Generate page html
 	var/html = SStgui.basehtml
 	html = replacetextEx(html, "\[tgui:windowId]", id)
@@ -106,12 +110,21 @@
 	if (inline_js)
 		inline_js = "<script>\n'use strict';\n[isfile(inline_js) ? file2text(inline_js) : inline_js]\n</script>"
 		html = replacetextEx(html, "<!-- tgui:inline-js -->", inline_js)
-	// Inject inline CSS
+	// Keep the dock neutral before the bundle loads and between bodies.
+	if(inventory_window)
+		inline_css += "html { background-color: var(--color-base, #151515); }"
+	if(id == "mapwindow.hud_toolbar")
+		inline_css += "html { background-color: #151515; } html\[data-sidebar-theme='light'\] { background-color: #eee; }"
 	if (inline_css)
 		inline_css = "<style>\n[isfile(inline_css) ? file2text(inline_css) : inline_css]\n</style>"
 		html = replacetextEx(html, "<!-- tgui:inline-css -->", inline_css)
 	// Open the window
 	client << browse(html, "window=[id];[options]")
+	if(inventory_window || (preloaded_hidden && !locked))
+		winset(client, id, "is-visible=false")
+	if(inventory_window)
+		// A new browser can take focus before the TGUI bundle is ready.
+		winset(client, "mapwindow.map", "focus=true")
 	if(open_before_assets)
 		for(var/datum/asset/deferred_asset in assets)
 			deferred_asset.send(client)
@@ -136,6 +149,37 @@
 	// Resend assets
 	for(var/datum/asset/asset in sent_assets)
 		send_asset(asset)
+
+/// Warm the reusable pool on spawn. No UI is opened, locked or given item data
+/// until the player requests it. Leave Character Setup and active windows alone.
+/client/proc/preload_inventory_windows(mob/owner)
+	set waitfor = FALSE
+	var/list/started = list()
+	for(var/index in 1 to TGUI_WINDOW_SOFT_LIMIT)
+		if(!src || mob != owner)
+			break
+		if(index == TGUI_CHARACTER_SETUP_WINDOW_INDEX)
+			continue
+		var/window_id = TGUI_WINDOW_ID(index)
+		var/datum/tgui_window/window = tgui_windows[window_id]
+		if(!window)
+			window = new(src, window_id, pooled = TRUE)
+		if(window.locked || window.status != TGUI_WINDOW_CLOSED)
+			continue
+		started += window
+		window.preloaded_hidden = TRUE
+		window.initialize(
+			strict_mode = TRUE,
+			assets = list(get_asset_datum(/datum/asset/simple/tgui))
+		)
+
+	// A preload has no UI to run the usual initialization timeout.
+	if(!length(started))
+		return
+	sleep(TGUI_PING_TIMEOUT)
+	for(var/datum/tgui_window/pending as anything in started)
+		if(src && tgui_windows[pending.id] == pending && pending.preloaded_hidden && !pending.locked && !pending.is_ready())
+			pending.close(FALSE)
 
 /// Loads Character Setup into its hidden, skin-defined browser before it is requested.
 /client/proc/preload_character_setup_tgui()
@@ -176,9 +220,7 @@
  */
 /datum/tgui_window/proc/can_be_suspended()
 	return !fatally_errored \
-		&& pooled \
-		&& pool_index > 0 \
-		&& pool_index <= TGUI_WINDOW_SOFT_LIMIT \
+		&& (id == "mapwindow.hud_toolbar" || (pooled && pool_index > 0 && pool_index <= TGUI_WINDOW_SOFT_LIMIT)) \
 		&& status == TGUI_WINDOW_READY
 
 /**
@@ -204,6 +246,9 @@
 /datum/tgui_window/proc/release_lock()
 	// Clean up assets sent by tgui datum which requested the lock
 	if(locked)
+		// A hard close can skip React cleanup, leaving the native window translucent.
+		if(pooled && client)
+			winset(client, id, "alpha=255")
 		sent_assets = list()
 	locked = FALSE
 	locked_by = null
@@ -254,6 +299,7 @@
 	release_lock()
 	visible = FALSE
 	status = TGUI_WINDOW_CLOSED
+	preloaded_hidden = FALSE
 	message_queue = null
 	// Do not close the window to give user some time
 	// to read the error message.
@@ -362,7 +408,7 @@
 	if(type == "log" && href_list["fatal"])
 		fatally_errored = TRUE
 	// browse() may ask Dream Seeker to show an existing skin window. Keep a
-	// background Character Setup preload hidden until its TGUI datum acquires it.
+	// background preload hidden until its TGUI datum acquires it.
 	if(type == "ready" && preloaded_hidden && !locked)
 		winset(client, id, "is-visible=false")
 	// Mark window as ready since we received this message from somewhere

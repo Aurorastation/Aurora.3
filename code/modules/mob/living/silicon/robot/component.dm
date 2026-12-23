@@ -108,7 +108,6 @@
 /datum/robot_component/jetpack/install()
 	..()
 	tank = new/obj/item/tank/jetpack/carbondioxide/synthetic
-	owner.internals = tank
 	tank.forceMove(owner)
 	owner.jetpack = tank
 

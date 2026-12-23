@@ -8,32 +8,19 @@
 	GLOB.player_list -= src
 	QDEL_NULL(hud_used)
 
-	QDEL_NULL(cells)
 	QDEL_NULL(flash)
 	QDEL_NULL(blind)
-	QDEL_NULL(hands)
 	QDEL_NULL(purged)
-	QDEL_NULL(internals)
-	QDEL_NULL(oxygen)
-	QDEL_NULL(paralysis_indicator)
 	QDEL_NULL(i_select)
 	QDEL_NULL(m_select)
-	QDEL_NULL(toxin)
-	QDEL_NULL(bodytemp)
 	QDEL_NULL(healths)
 	QDEL_NULL(throw_icon)
-	QDEL_NULL(nutrition_icon)
-	QDEL_NULL(hydration_icon)
-	QDEL_NULL(pressure)
 	QDEL_NULL(damageoverlay)
 	QDEL_NULL(pain)
 	QDEL_NULL(item_use_icon)
 	QDEL_NULL(radio_use_icon)
 	QDEL_NULL(gun_move_icon)
 	QDEL_NULL(gun_setting_icon)
-	QDEL_NULL(energy_display)
-	QDEL_NULL(instability_display)
-	QDEL_NULL(up_hint)
 	QDEL_NULL(robot_pain)
 	QDEL_LIST(spell_masters)
 	if(client)
@@ -60,7 +47,6 @@
 	holo = null
 	back = null
 	internal = null
-	s_active = null
 	wear_mask = null
 	QDEL_NULL(dna)
 	LAssailant = null
@@ -1315,7 +1301,7 @@
 	if(!check_has_body_select())
 		return
 	var/atom/movable/screen/zone_sel/selector = mob.zone_sel
-	selector.set_selected_zone(next_in_list(mob.zone_sel.selecting,zones), usr)
+	selector.set_selected_zone(next_in_list(selector.selecting, zones), mob)
 
 /mob/proc/get_speech_bubble_state_modifier()
 	return "default"

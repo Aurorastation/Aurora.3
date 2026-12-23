@@ -875,7 +875,7 @@
 
 	if (M.intoxication && P > 0)
 		var/amount = min(M.intoxication * ETHYL_INTOX_COST, P)
-		M.intoxication = max(0, (M.intoxication - (amount / ETHYL_INTOX_COST)))
+		M.set_intoxication(max(0, (M.intoxication - (amount / ETHYL_INTOX_COST))))
 		P -= amount
 
 /singleton/reagent/ethylredoxrazine/affect_chem_effect(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)

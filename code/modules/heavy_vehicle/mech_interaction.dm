@@ -182,18 +182,9 @@
 /mob/living/heavy_vehicle/setClickCooldown(var/timeout)
 	var/old_next_move = next_move
 	next_move = max(world.time + timeout, next_move)
-	for(var/hardpoint in hardpoint_hud_elements)
-		var/atom/movable/screen/mecha/hardpoint/H = hardpoint_hud_elements[hardpoint]
-		if(H)
-			H.color = "#FF0000"
+	refresh_hud()
 	if(next_move > old_next_move) // TIMER_OVERRIDE would not work here, because the smaller delays tend to be called after the longer ones
-		addtimer(CALLBACK(src, PROC_REF(reset_hardpoint_color)), timeout)
-
-/mob/living/heavy_vehicle/proc/reset_hardpoint_color()
-	for(var/hardpoint in hardpoint_hud_elements)
-		var/atom/movable/screen/mecha/hardpoint/H = hardpoint_hud_elements[hardpoint]
-		if(H)
-			H.color = null
+		addtimer(CALLBACK(src, PROC_REF(refresh_hud)), timeout)
 
 /mob/living/heavy_vehicle/proc/set_hardpoint(var/hardpoint_tag)
 	clear_selected_hardpoint()
@@ -201,20 +192,12 @@
 		// Set the new system.
 		selected_system = hardpoints[hardpoint_tag]
 		selected_hardpoint = hardpoint_tag
-		return 1 // The element calling this proc will set its own icon.
+		return 1
 	return 0
 
 /mob/living/heavy_vehicle/proc/clear_selected_hardpoint()
 
-	if(selected_hardpoint)
-		for(var/hardpoint in hardpoints)
-			if(hardpoint != selected_hardpoint)
-				continue
-			var/atom/movable/screen/mecha/hardpoint/H = hardpoint_hud_elements[hardpoint]
-			if(istype(H))
-				H.icon_state = "hardpoint"
-				break
-		selected_system = null
+	selected_system = null
 	selected_hardpoint = null
 
 /mob/living/heavy_vehicle/proc/enter(var/mob/user, var/instant = FALSE)
@@ -255,7 +238,7 @@
 	RegisterSignal(user, COMSIG_INPUT_KEY_QUICK_EQUIP, PROC_REF(strafe_left))
 	RegisterSignal(user, COMSIG_INPUT_KEY_DROP, PROC_REF(strafe_right))
 	playsound(src, 'sound/machines/windowdoor.ogg', 50, 1)
-	if(user.client) user.client.screen |= hud_elements
+	user.refresh_cockpit()
 	LAZYDISTINCTADD(user.additional_vision_handlers, src)
 	update_icon()
 	GLOB.move_manager.stop_looping(src) // stop it from auto moving when the pilot gets in
@@ -274,7 +257,7 @@
 		if(hatch_locked)
 			if(!silent) to_chat(user, SPAN_WARNING("The [body.hatch_descriptor] is locked."))
 			return
-		if(!hud_open.toggled(FALSE))
+		if(!toggle_hatch(FALSE))
 			return
 		if(!silent)
 			to_chat(user, SPAN_NOTICE("You open the hatch and climb out of \the [src]."))
@@ -291,13 +274,13 @@
 /mob/living/heavy_vehicle/proc/remove_pilot(mob/user)
 	LAZYREMOVE(user.additional_vision_handlers, src)
 	if(user.client)
-		user.client.screen -= hud_elements
 		user.client.set_eye(user)
 	if(user in pilots)
 		set_intent(I_HURT)
 		remove_verb(user, /mob/proc/toggle_exosuit_camera)
 		remove_verb(user, /mob/proc/change_exosuit_camera_network)
 		LAZYREMOVE(pilots, user)
+		user.refresh_cockpit()
 		UnregisterSignal(user, COMSIG_MOB_FACEDIR)
 		UnregisterSignal(user, COMSIG_INPUT_KEY_QUICK_EQUIP)
 		UnregisterSignal(user, COMSIG_INPUT_KEY_DROP)
@@ -723,9 +706,9 @@
 				attacking_item.play_tool_sound(get_turf(src), 50)
 				visible_message(SPAN_NOTICE("\The [user] pries out \the [body.cell] using the \the [attacking_item]."))
 				power = MECH_POWER_OFF
-				hud_power_control.update_icon()
 				UnregisterSignal(body.cell, COMSIG_CELL_CHARGE)
 				body.cell = null
+				refresh_hud()
 				return
 			else if(istype(attacking_item, /obj/item/cell))
 				if(!istype(attacking_item, /obj/item/cell/mecha))
@@ -796,7 +779,7 @@
 	hatch_closed = !hatch_closed
 	playsound(loc, hatch_closed ? 'sound/effects/metal_close.ogg' : 'sound/effects/air_seal.ogg', 75, 1)
 	to_chat(user, SPAN_NOTICE("You [hatch_closed ? "close" : "open"] the [body.hatch_descriptor]."))
-	hud_open.update_icon()
+	refresh_hud()
 	update_icon()
 	return
 
@@ -1063,4 +1046,4 @@ GLOBAL_DATUM_INIT(mech_state, /datum/ui_state/default, new())
 /mob/living/heavy_vehicle/proc/handle_cell_charge(var/obj/item/cell/cell, var/new_charge)
 	SIGNAL_HANDLER
 
-	handle_power_hud()
+	refresh_hud()

@@ -55,7 +55,6 @@
 	if(H?.wear_mask && H.species.has_organ[BP_PHORON_RESERVE])
 		var/obj/item/organ/internal/vaurca/preserve/preserve = H.internal_organs_by_name[BP_PHORON_RESERVE]
 		H.internal = preserve
-		H.internals.icon_state = "internal1"
 
 	var/uniform_colour = "[pick("#42330f", "#DBC684")]"
 	if(H?.w_uniform)

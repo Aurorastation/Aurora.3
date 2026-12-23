@@ -1,5 +1,5 @@
 import { useSetAtom } from 'jotai';
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactNode } from 'react';
 import { Button, Icon } from 'tgui-core/components';
 import { UI_DISABLED, UI_INTERACTIVE, UI_UPDATE } from 'tgui-core/constants';
 import { type BooleanLike, classes } from 'tgui-core/react';
@@ -9,6 +9,7 @@ import { kitchenSinkAtom } from '../events/store';
 type TitleBarProps = Partial<{
   className: string;
   title: string;
+  titleIcon: ReactNode;
   status: number;
   canClose: BooleanLike;
   onClose: (e) => void;
@@ -45,7 +46,7 @@ export function TitleBar(props: TitleBarProps) {
         className="TitleBar__dragZone"
         onMouseDown={(e) => onDragStart?.(e)}
       />
-      {status === undefined ? (
+      {props.titleIcon ?? (status === undefined ? (
         <Icon className="TitleBar__statusIcon" name="tools" opacity={0.5} />
       ) : (
         <Icon
@@ -53,7 +54,7 @@ export function TitleBar(props: TitleBarProps) {
           color={statusToColor(status)}
           name={status === UI_DISABLED ? 'eye-slash' : 'eye'}
         />
-      )}
+      ))}
       <div className="TitleBar__title">{finalTitle}</div>
       {!!children && <div className="TitleBar__buttons">{children}</div>}
       {process.env.NODE_ENV !== 'production' && (

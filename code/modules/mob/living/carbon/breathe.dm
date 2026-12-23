@@ -41,12 +41,7 @@
 		if (!(wear_mask && (wear_mask.item_flags & ITEM_FLAG_AIRTIGHT)))
 			internal = null
 		if(internal)
-			if (internals)
-				internals.icon_state = "internal1"
 			return internal.remove_air_volume(volume_needed)
-		else
-			if (internals)
-				internals.icon_state = "internal0"
 	return null
 
 /mob/living/carbon/proc/get_breath_from_environment(var/volume_needed=BREATH_VOLUME)
@@ -89,7 +84,7 @@
 		if(wear_mask && wear_mask.item_flags & ITEM_FLAG_BLOCK_GAS_SMOKE_EFFECT) //Check if the gasmask blocks an effect
 			return 0
 
-		if (internals && internals.icon_state == "internal1") //Check for internals
+		if(internal) //Check for internals
 			return 0
 
 	return from.trans_to_holder(target,amount,multiplier,copy) //complete transfer

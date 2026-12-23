@@ -175,8 +175,6 @@
 	if(internal)
 		internal.add_fingerprint(user)
 		internal = null
-		if(internals)
-			internals.icon_state = "internal0"
 	else
 		// Find an internal source.
 		if(istype(back, /obj/item/tank))
@@ -189,7 +187,5 @@
 	if(internal)
 		visible_message(SPAN_WARNING("\The [src] is now running on internals!"))
 		internal.add_fingerprint(user)
-		if (internals)
-			internals.icon_state = "internal1"
 	else
 		visible_message(SPAN_DANGER("\The [user] disables \the [src]'s internals!"))

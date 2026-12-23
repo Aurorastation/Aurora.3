@@ -227,7 +227,7 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 			H.m_intent = M_WALK
 
 	if(!pre_move)
-		H.hud_used.move_intent.update_move_icon(H)
+		H.hud_used?.toolbar?.queue_update()
 	return 1
 
 

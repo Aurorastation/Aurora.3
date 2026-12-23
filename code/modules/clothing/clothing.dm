@@ -826,15 +826,16 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 					M.flash_act(ignore_inherent = TRUE)
 
 /obj/item/clothing/gloves/mob_can_equip(mob/user, slot, disable_warning = FALSE, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
+	if(slot != slot_gloves_str)
+		return ..()
 	var/mob/living/carbon/human/H = user
-	if(slot && slot == slot_gloves_str)
-		if(istype(H.gloves, /obj/item/clothing/ring))
-			ring = H.gloves
-			if(!ring.undergloves)
-				to_chat(user, "You are unable to wear \the [src] as \the [H.gloves] are in the way.")
-				ring = null
-				return 0
-			H.drop_from_inventory(ring,src)
+	if(istype(H.gloves, /obj/item/clothing/ring))
+		ring = H.gloves
+		if(!ring.undergloves)
+			to_chat(user, "You are unable to wear \the [src] as \the [H.gloves] are in the way.")
+			ring = null
+			return 0
+		H.drop_from_inventory(ring,src)
 
 	if(!..())
 		if(ring) //Put the ring back on if the check fails.
@@ -861,10 +862,10 @@ ABSTRACT_TYPE(/obj/item/clothing/ears)
 	..()
 	INVOKE_ASYNC(src, PROC_REF(update_wearer))
 
-/obj/item/clothing/gloves/mob_can_unequip(mob/M, slot, disable_warning = FALSE, dropping = FALSE)
-	. = ..()
-	if (.)
-		INVOKE_ASYNC(src, PROC_REF(update_wearer))
+/obj/item/clothing/gloves/on_slotmove(mob/user, slot)
+	..()
+	if(!slot) // prepare_for_slotmove has now vacated the worn slot.
+		update_wearer()
 
 /obj/item/clothing/gloves/clothing_class()
 	return "gloves"

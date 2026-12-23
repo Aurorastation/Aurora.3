@@ -10,40 +10,27 @@
  */
 #define UPDATE_MORALE \
 	morale_ratio = ftanh(beta_value * (morale_points + phi_value)); \
-	morale_ui.icon_state = ((morale_ratio > -0.01 && morale_ratio < 0.01) ? "morale_hidden" : "morale" + "[round(morale_ratio * 4) + 5]"); \
-	morale_ui.update_icon();
+	notify_sidebar();
 
-/// Screen space movable object for the morale component.
-/atom/movable/screen/morale
-	name = "morale"
-	icon = 'icons/mob/screen/morale_ui.dmi'
-	icon_state = "morale_hidden"
-	screen_loc = UI_MORALE_LOCATION
+/datum/component/morale/proc/notify_sidebar()
+	var/mob/living/carbon/human/H = parent
+	if(istype(H))
+		H.hud_used?.toolbar?.queue_update()
 
-/atom/movable/screen/morale/Click(location, control, params)
-	if (!istype(usr))
-		return
-
-	var/datum/component/morale/morale_comp = usr.GetComponent(MORALE_COMPONENT)
-	if (!morale_comp)
-		qdel(src) // whoops the attached mob doesn't have a morale component.
-		return
-
-	// This section is Unlinted since we need to access a same-file PRIVATE var
-	// and for whatever ungodly reason strongdmm doesn't allow same-file to touch VAR_PRIVATE
-	var/morale_percent = UNLINT(morale_comp.morale_ratio * 100)
+/datum/component/morale/proc/describe_morale(mob/user)
+	var/morale_percent = morale_ratio * 100
 	if (!morale_percent)
-		to_chat(usr, SPAN_NOTICE("You currently have no morale modifiers."))
+		to_chat(user, SPAN_NOTICE("You currently have no morale modifiers."))
 		return
 
-	to_chat(usr, SPAN_NOTICE("Your current morale bonus is [morale_percent]%"))
+	to_chat(user, SPAN_NOTICE("Your current morale bonus is [morale_percent]%"))
 
-	if (!length(morale_comp.moodlets))
+	if (!length(moodlets))
 		return
 
-	to_chat(usr, SPAN_NOTICE("You have the following morale modifiers: "))
-	for (var/datum/moodlet/moodlet as anything in morale_comp.moodlets)
-		to_chat(usr, moodlet.get_moodlet_descriptor())
+	to_chat(user, SPAN_NOTICE("You have the following morale modifiers: "))
+	for (var/datum/moodlet/moodlet as anything in moodlets)
+		to_chat(user, moodlet.get_moodlet_descriptor())
 
 /**
  * Having a Morale Component allows a character to receive and benefit from Moodlets, providing a variety of buffs(or debuffs) depending on the total morale points.
@@ -92,15 +79,6 @@
 	 * But making a habit of bypassing the morale system like this can easily trivialize it.
 	 */
 	VAR_PRIVATE/phi_value = 0.0
-
-	/**
-	 * UI element stored for the morale component,
-	 * which is attached to the screen of a client controlling a character with this component.
-	 * Its lifecycle is strictly controlled by this component, do not under any circumstances touch it from outside this file.
-	 *
-	 * You have been warned.
-	 */
-	VAR_PRIVATE/atom/movable/screen/morale/morale_ui
 
 	// By default, all of these values are roughly equivalent to "up to half" a skill rank.
 	/// How much this morale component contributes to signal based unarmed values.
@@ -249,11 +227,6 @@
 	if (!parent)
 		return
 
-	// Generate the morale UI in advance.
-	morale_ui = new /atom/movable/screen/morale()
-	// Separate from the general morale interactions, this one is special for generating the morale HUD elements.
-	RegisterSignal(parent, COMSIG_MOB_UPDATE_VISION, PROC_REF(get_morale_hud), override = TRUE)
-
 	// Behold my wall of RegisterSignal()
 	RegisterSignal(parent, COMSIG_APPLY_HIT_EFFECT, PROC_REF(modify_hit_effect), override = TRUE)
 	RegisterSignal(parent, COMSIG_BEFORE_GUN_FIRE, PROC_REF(handle_accuracy), override = TRUE)
@@ -283,10 +256,6 @@
 	QDEL_LIST_FORCE(moodlets)
 	if (!parent)
 		return ..()
-
-	// Cleanup morale HUD elements.
-	UnregisterSignal(parent, COMSIG_MOB_UPDATE_VISION)
-	QDEL_NULL(morale_ui)
 
 	// Behold my wall of UnregisterSignal()
 	UnregisterSignal(parent, COMSIG_APPLY_HIT_EFFECT)
@@ -344,13 +313,6 @@
 			Otherwise, morale effects are generally equivalent to "up to half a skill rank"
 					for a large variety of numerical effects related to skills.
 																											*/
-/datum/component/morale/proc/get_morale_hud(mob/living/carbon/human/user)
-	SIGNAL_HANDLER
-	if (QDELING(src))
-		return // draw nothing.
-
-	user.client?.screen |= morale_ui
-
 /// Slightly increases melee damage with positive morale, Psi-panic from negative morale reduces it.
 /datum/component/morale/proc/modify_hit_effect(owner, mob/living/target, obj/item/weapon, power, hit_zone)
 	SIGNAL_HANDLER

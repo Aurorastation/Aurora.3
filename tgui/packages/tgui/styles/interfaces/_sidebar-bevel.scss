@@ -1,0 +1,43 @@
+@mixin palette {
+  --sidebar-bevel-face: #2c2935;
+  --sidebar-bevel-edge: #101014;
+  --sidebar-bevel-highlight: #494553;
+  --sidebar-bevel-shadow: #211e2a;
+  --sidebar-bevel-hover: #393543;
+  --sidebar-bevel-active-top: #375154;
+  --sidebar-bevel-active-face: #2d4146;
+  --sidebar-bevel-active-edge: #243536;
+  --sidebar-bevel-active-highlight: #557375;
+  --sidebar-bevel-active-shadow: #283a3d;
+  --sidebar-bevel-active-icon: #dcf4f2;
+}
+
+@mixin button {
+  --bevel-fill: var(--sidebar-bevel-face);
+  border: 1px solid var(--sidebar-bevel-edge);
+  border-radius: 3px;
+  &, &:hover {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bevel-fill), var(--sidebar-bevel-highlight) 20%),
+      var(--bevel-fill) 65%
+    );
+  }
+  box-shadow: inset 0 1px var(--sidebar-bevel-highlight),
+    inset 0 -1px var(--sidebar-bevel-shadow), 0 1px var(--sidebar-bevel-edge);
+
+  &:hover {
+    --bevel-fill: var(--sidebar-bevel-hover);
+  }
+
+  &:active, &.Button--selected {
+    color: var(--sidebar-bevel-active-icon);
+    border-color: var(--sidebar-bevel-active-edge);
+    background-image: linear-gradient(
+      var(--sidebar-bevel-active-top),
+      var(--sidebar-bevel-active-face) 72%
+    );
+    box-shadow: inset 0 1px var(--sidebar-bevel-active-highlight),
+      inset 0 -1px var(--sidebar-bevel-active-shadow), 0 1px var(--sidebar-bevel-edge);
+  }
+}

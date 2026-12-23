@@ -38,17 +38,14 @@
 		store_module(module_state_1)
 		set_module_active(null)
 		module_state_1 = null
-		inv1.icon_state = "inv1"
 	else if(module_state_2 == module_active)
 		store_module(module_state_2)
 		set_module_active(null)
 		module_state_2 = null
-		inv2.icon_state = "inv2"
 	else if(module_state_3 == module_active)
 		store_module(module_state_3)
 		set_module_active(null)
 		module_state_3 = null
-		inv3.icon_state = "inv3"
 
 	hud_used.update_robot_modules_display()
 
@@ -58,15 +55,12 @@
 	if(module_state_1)
 		store_module(module_state_1)
 		module_state_1 = null
-		inv1.icon_state = "inv1"
 	if(module_state_2)
 		store_module(module_state_2)
 		module_state_2 = null
-		inv2.icon_state = "inv2"
 	if(module_state_3)
 		store_module(module_state_3)
 		module_state_3 = null
-		inv3.icon_state = "inv3"
 	update_icon()
 	if(hud_used)
 		hud_used.update_robot_modules_display()
@@ -126,23 +120,14 @@
 	switch(module)
 		if(1)
 			if(module_active != module_state_1)
-				inv1.icon_state = "inv1 +a"
-				inv2.icon_state = "inv2"
-				inv3.icon_state = "inv3"
 				set_module_active(module_state_1)
 				return
 		if(2)
 			if(module_active != module_state_2)
-				inv1.icon_state = "inv1"
-				inv2.icon_state = "inv2 +a"
-				inv3.icon_state = "inv3"
 				set_module_active(module_state_2)
 				return
 		if(3)
 			if(module_active != module_state_3)
-				inv1.icon_state = "inv1"
-				inv2.icon_state = "inv2"
-				inv3.icon_state = "inv3 +a"
 				set_module_active(module_state_3)
 				return
 	return
@@ -154,17 +139,14 @@
 	switch(module)
 		if(1)
 			if(module_active == module_state_1)
-				inv1.icon_state = "inv1"
 				set_module_active(null)
 				return
 		if(2)
 			if(module_active == module_state_2)
-				inv2.icon_state = "inv2"
 				set_module_active(null)
 				return
 		if(3)
 			if(module_active == module_state_3)
-				inv3.icon_state = "inv3"
 				set_module_active(null)
 				return
 	return
@@ -212,19 +194,19 @@
 	if(!module_state_1)
 		module_state_1 = O
 		O.hud_layerise()
-		O.screen_loc = inv1.screen_loc
+		O.screen_loc = ui_inv1
 		contents += O
 		O.on_module_hotbar(src)
 	else if(!module_state_2)
 		module_state_2 = O
 		O.hud_layerise()
-		O.screen_loc = inv2.screen_loc
+		O.screen_loc = ui_inv2
 		contents += O
 		O.on_module_hotbar(src)
 	else if(!module_state_3)
 		module_state_3 = O
 		O.hud_layerise()
-		O.screen_loc = inv3.screen_loc
+		O.screen_loc = ui_inv3
 		contents += O
 		O.on_module_hotbar(src)
 	else

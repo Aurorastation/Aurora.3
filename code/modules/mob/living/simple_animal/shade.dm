@@ -173,7 +173,7 @@
 		heard_dying_message = 0
 		if(isunathi(L))
 			var/mob/living/carbon/human/H = L
-			H.stamina = min(H.max_stamina, H.stamina+(6 * H.stamina_recovery))
+			H.set_stamina(min(H.max_stamina, H.stamina + (6 * H.stamina_recovery)))
 			H.adjustBruteLoss(-1)
 			H.adjustFireLoss(-1)
 			H.adjustToxLoss(-1)

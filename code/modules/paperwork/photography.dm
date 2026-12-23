@@ -145,8 +145,6 @@ GLOBAL_VAR_INIT(photo_count, 1)
 		H.equip_to_slot_if_possible(src, hand.slot_id)
 		add_fingerprint(user)
 	else if(over == user && in_range(src, user) || user.contents.Find(src))
-		if(user.s_active)
-			user.s_active.close(user)
 		show_to(user)
 
 /*********

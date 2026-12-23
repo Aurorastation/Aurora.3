@@ -71,7 +71,7 @@ SUBSYSTEM_DEF(tgui)
  * required user mob
  * return datum/tgui_window
  */
-/datum/controller/subsystem/tgui/proc/request_pooled_window(mob/user, preferred_index)
+/datum/controller/subsystem/tgui/proc/request_pooled_window(mob/user, preferred_index, prefer_preloaded = FALSE)
 	if(!user.client)
 		return null
 	var/list/windows = user.client.tgui_windows
@@ -90,6 +90,22 @@ SUBSYSTEM_DEF(tgui)
 		if(window.status == TGUI_WINDOW_CLOSED)
 			window.status = TGUI_WINDOW_LOADING
 		return window
+	// Inventory can queue its first update on an in-flight preload. Prefer an
+	// already initialized browser if the earlier pool slots are still loading.
+	if(prefer_preloaded)
+		var/datum/tgui_window/loading
+		for(var/index in 1 to TGUI_WINDOW_SOFT_LIMIT)
+			if(index == TGUI_CHARACTER_SETUP_WINDOW_INDEX)
+				continue
+			window = windows[TGUI_WINDOW_ID(index)]
+			if(!window || window.locked || window.fatally_errored)
+				continue
+			if(window.is_ready())
+				return window
+			if(!loading && window.preloaded_hidden && window.status == TGUI_WINDOW_LOADING)
+				loading = window
+		if(loading)
+			return loading
 	// Find a usable window
 	for(var/i in 1 to TGUI_WINDOW_HARD_LIMIT)
 		if(i == TGUI_CHARACTER_SETUP_WINDOW_INDEX)

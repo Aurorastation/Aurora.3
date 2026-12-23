@@ -616,8 +616,6 @@
 			tank = null
 			tank_type = null
 			if(breather)
-				if(breather.internals)
-					breather.internals.icon_state = "internal0"
 				breather.internal = null
 				valve_open = FALSE
 				tank_active = FALSE
@@ -657,8 +655,6 @@
 	playsound(src, 'sound/effects/internals.ogg', 100, extrarange = SILENCED_SOUND_EXTRARANGE)
 	tank.forceMove(breather)
 	breather.internal = tank
-	if(breather.internals)
-		breather.internals.icon_state = "internal1"
 	valve_open = TRUE
 	update_icon()
 	return
@@ -666,8 +662,6 @@
 /obj/structure/machinery/iv_drip/proc/tank_off()
 	playsound(src, 'sound/effects/internals.ogg', 100, extrarange = SILENCED_SOUND_EXTRARANGE)
 	tank.forceMove(src)
-	if(breather.internals)
-		breather.internals.icon_state = "internal0"
 	breather.internal = null
 	tank_active = FALSE
 	valve_open = FALSE

@@ -130,7 +130,7 @@
 		return FALSE
 	open_storages[user] = storage
 	storage.open(user)
-	if(user.s_active != storage)
+	if(!storage.is_open_for(user))
 		open_storages -= user
 		return FALSE
 	return TRUE
@@ -140,7 +140,7 @@
 	for(var/mob/living/user in open_storages)
 		if(open_storages[user] != storage)
 			continue
-		if(user.s_active == storage)
+		if(storage.is_open_for(user))
 			storage.close(user)
 		open_storages -= user
 
@@ -315,7 +315,7 @@
 	// Use open(), not show_to(), to preserve subtype restrictions, sounds and access delays.
 	target.strip_menu.open_storage(user, storage)
 	// Some storage types yield while opening. Do not leave their HUD open after losing access.
-	if(!QDELETED(storage) && user.s_active == storage && !storage.Adjacent(user))
+	if(!QDELETED(storage) && storage.is_open_for(user) && !storage.Adjacent(user))
 		storage.close(user)
 	return TRUE
 

@@ -1550,10 +1550,10 @@
 	burn_mod = species.burn_mod
 	brute_mod = species.brute_mod
 
-	max_stamina = species.stamina
+	var/stamina_limit = species.stamina
 	if(HAS_TRAIT(src, TRAIT_ORIGIN_STAMINA_BONUS))
-		max_stamina *= 1.1
-	stamina = max_stamina
+		stamina_limit *= 1.1
+	set_stamina(stamina_limit, stamina_limit)
 	sprint_speed_factor = species.sprint_speed_factor
 	sprint_cost_factor = species.sprint_cost_factor
 	stamina_recovery = species.stamina_recovery
@@ -1945,10 +1945,15 @@
 	set desc = "Try not to hurt them."
 	set category = "IC"
 
-	if(stat) return
+	toggle_pulling_punches()
+
+/mob/living/carbon/human/proc/toggle_pulling_punches()
+	if(stat)
+		return FALSE
 	pulling_punches = !pulling_punches
 	to_chat(src, SPAN_NOTICE("You are now [pulling_punches ? "pulling your punches" : "not pulling your punches"]."))
-	return
+	SEND_SIGNAL(src, COMSIG_HUMAN_HUD_STATUS_CHANGED)
+	return TRUE
 
 /mob/living/carbon/human/get_metabolism(metabolism)
 	return ..() * (species ? species.metabolism_mod : 1)
@@ -2304,33 +2309,45 @@
 
 	look_down_open_space(get_turf(src))
 
+/mob/living/proc/look_down_target(turf/origin)
+	if(!origin)
+		return null
+	if(origin.can_look_through() && GET_TURF_BELOW(origin))
+		return origin
+	var/turf/ahead = get_step(origin, dir)
+	if(ahead?.can_look_through() && GET_TURF_BELOW(ahead))
+		return ahead
+	return null
+
+/mob/living/proc/can_look_down()
+	if(!client || MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
+		return FALSE
+	var/turf/current = get_turf(src)
+	var/turf/target = look_down_target(current)
+	// The z observer also requires an unobstructed path to the facing tile.
+	return target && (target == current || Adjacent(target))
+
 /mob/living/proc/look_down_open_space(var/turf/T)
 	if(client && !MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
 		var/was_looking_down = istype(z_eye, /atom/movable/z_observer/z_down) && is_viewing_z_eye()
 		clear_z_eye()
 		if(was_looking_down)
 			return
-		if(T?.can_look_through() && GET_TURF_BELOW(T))
-			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
-			if(QDELETED(observer))
-				return
-			unset_machine()
-			z_eye = observer
-			visible_message(SPAN_NOTICE("[src] looks below."), SPAN_NOTICE("You look below."))
-			reset_view(z_eye)
+		var/turf/target = look_down_target(T)
+		if(!target)
+			var/turf/ahead = get_step(T, dir)
+			to_chat(src, SPAN_NOTICE("You can see \the [ahead ? ahead : "floor"]."))
 			return
+		var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(target, src, target)
+		if(QDELETED(observer))
+			return
+		unset_machine()
+		z_eye = observer
+		if(target == T)
+			visible_message(SPAN_NOTICE("[src] looks below."), SPAN_NOTICE("You look below."))
 		else
-			T = get_step(T, dir)
-			if(T?.can_look_through() && GET_TURF_BELOW(T))
-				var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
-				if(QDELETED(observer))
-					return
-				unset_machine()
-				z_eye = observer
-				visible_message(SPAN_NOTICE("[src] leans over to look below."), SPAN_NOTICE("You lean over to look below."))
-				reset_view(z_eye)
-				return
-		to_chat(src, SPAN_NOTICE("You can see \the [T ? T : "floor"]."))
+			visible_message(SPAN_NOTICE("[src] leans over to look below."), SPAN_NOTICE("You lean over to look below."))
+		reset_view(z_eye)
 	else
 		to_chat(src, SPAN_NOTICE("You can't look below right now."))
 

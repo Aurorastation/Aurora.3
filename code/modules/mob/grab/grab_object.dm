@@ -251,6 +251,32 @@
 	user.setClickCooldown(DEFAULT_QUICK_COOLDOWN)
 	return TRUE
 
+/// Preview the item without releasing the grip. Keep the grip ref for stale UI checks.
+/proc/storage_candidate(obj/item/held)
+	if(!istype(held, /obj/item/grab))
+		return held
+	var/obj/item/grab/grip = held
+	if(isitem(grip.grabbed) && !QDELETED(grip.grabbed))
+		return grip.grabbed
+
+/// Only after the destination accepts the item, convert a loose grip to a normal pickup.
+/mob/proc/prepare_storage_item(obj/item/held)
+	if(!held || held != get_active_hand())
+		return
+	var/obj/item/item = storage_candidate(held)
+	if(item == held)
+		return held
+	var/obj/item/grab/grip = held
+	if(!item || grip.grabber != src || !grip.validate_grab() || !canClick() || incapacitated() || restrained())
+		return
+	if(item.anchored || item.buckled || item.buckled_to || (item.item_flags & ITEM_FLAG_NO_MOVE) || !item.Adjacent(src))
+		return
+	if(!drop_item())
+		return
+	item.try_pickup(src)
+	if(!QDELETED(item) && get_active_hand() == item)
+		return item
+
 /obj/item/grab/dropped()
 	. = ..()
 	if(!QDELETED(src))

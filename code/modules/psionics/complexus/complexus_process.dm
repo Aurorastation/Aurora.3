@@ -55,8 +55,8 @@
 		announced = TRUE
 		to_chat(owner, "<hr>")
 		to_chat(owner, SPAN_NOTICE("<font size = 3>You are <b>psionic</b>, touched by powers beyond understanding.</font>"))
-		to_chat(owner, SPAN_NOTICE("<b>Left-click</b> your psionic icon to open your Psionic Point Shop, which contains information about your powers. \
-									You can also <b>shift-click</b> your ability icons on the top right to know more about them. \
+		to_chat(owner, SPAN_NOTICE("Open the <b>Psionic Point Shop</b> to learn about your powers. \
+				You can also <b>shift-click</b> a power to learn more about it. \
 									Beware: overusing your gifts can have <b>deadly consequences</b>."))
 		to_chat(owner, "<hr>")
 

@@ -379,13 +379,13 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 			del(src)
 			return 0
 	// Instantiate stat panel
-	stat_panel = new(src, "statbrowser")
+	stat_panel = new(src, "hud_stats")
 	stat_panel.subscribe(src, PROC_REF(on_stat_panel_message))
 	GLOB.clients += src
 	GLOB.round_connected_ckeys |= ckey
 	SScursor.register_client(src)
 	// Instantiate tgui panel
-	tgui_panel = new(src, "browseroutput")
+	tgui_panel = new(src, "hud_chat")
 	tgui_say = new(src, "tgui_say")
 
 	// Forcibly enable hardware-accelerated graphics, as we need them for the lighting overlays.
@@ -440,8 +440,19 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	if(prefs.toggles_secondary & CLIENT_PREFERENCE_HIDE_MENU)
 		addtimer(CALLBACK(src, VERB_REF(toggle_menu), 1 SECONDS))
 
+/client/proc/create_sidebar_browser(id, pane)
+	if(winexists(src, "[pane].[id]"))
+		return
+	var/pane_size = winget(src, pane, "size")
+	winset(src, id, "parent=[pane];type=browser;pos=0,0;size=[pane_size];anchor1=0,0;anchor2=100,100;is-visible=true;border=none")
+
 /client/proc/InitUI()
 	INVOKE_ASYNC(src, PROC_REF(acquire_dpi))
+
+	// Create browser controls after the map and split panes exist. DreamSeeker can leave
+	// skin-created WebViews permanently blank even after browse() reloads their document.
+	create_sidebar_browser(stat_panel.id, "statwindow")
+	create_sidebar_browser(tgui_panel.window.id, "output_browser")
 
 	// Initialize tgui panel
 	tgui_panel.initialize()

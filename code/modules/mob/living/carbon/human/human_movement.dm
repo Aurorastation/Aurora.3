@@ -184,14 +184,6 @@
 	if(.) //We moved
 		handle_leg_damage()
 
-	var/turf/T = get_turf(loc)
-
-
-	if (client && T)
-		var/turf/T1 = GET_TURF_ABOVE(T)
-		if(up_hint)
-			up_hint.icon_state = "uphint[(T1 ? !!isopenturf(T1) : 0)]"
-
 	if (!stat && !lying)
 		if ((x == last_x && y == last_y) || !footsound)
 			return
@@ -200,8 +192,18 @@
 
 /mob/living/carbon/human/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	. = ..()
+	update_up_hint()
 	if(crawling_under_table && ((forced && old_loc != loc) || !get_crawlable_table()))
 		stop_crawling_under_table()
+
+/mob/living/carbon/human/proc/update_up_hint()
+	if(!client || !species?.hud?.has_up_hint)
+		return
+	var/turf/current = get_turf(src)
+	var/turf/above = current ? GET_TURF_ABOVE(current) : null
+	var/state = above?.can_look_through() ? "uphint1" : "uphint0"
+	if(hud_used?.set_vital("up hint", state))
+		SEND_SIGNAL(src, COMSIG_HUMAN_UP_HINT_CHANGED)
 
 /mob/living/carbon/human/forceMove(atom/destination)
 	if(crawling_under_table && destination != loc)

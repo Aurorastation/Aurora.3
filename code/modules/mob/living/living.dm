@@ -287,6 +287,13 @@ default behaviour is:
 		to_chat(src, SPAN_WARNING("You are not injured enough to succumb to death!"))
 
 
+/mob/living/proc/set_stamina(amount, maximum = max_stamina)
+	if(stamina == amount && max_stamina == maximum)
+		return
+	stamina = amount
+	max_stamina = maximum
+	SEND_SIGNAL(src, COMSIG_MOB_STAMINA_CHANGED)
+
 /mob/living/proc/updatehealth()
 	if(status_flags & GODMODE)
 		health = maxhealth
@@ -547,7 +554,7 @@ default behaviour is:
 	SetWeakened(0)
 
 	// shut down ongoing problems
-	stamina = max_stamina
+	set_stamina(max_stamina)
 	total_radiation = 0
 	nutrition = 400
 	hydration = 400
@@ -752,9 +759,6 @@ default behaviour is:
 
 	. = ..()
 	if(.)
-		if (s_active && !s_active.Adjacent(src))	//check !( s_active in contents ) first so we hopefully don't have to call get_turf() so much.
-			s_active.close(src)
-
 		if(update_slimes)
 			for(var/mob/living/carbon/slime/M in view(1,src))
 				M.UpdateFeed(src)
@@ -1093,17 +1097,37 @@ default behaviour is:
 /mob/living/proc/needs_wheelchair()
 	return FALSE
 
+/mob/living/proc/change_movement_intent(adjust_speed = FALSE, lie_down = FALSE)
+	if(iscarbon(src))
+		var/mob/living/carbon/C = src
+		if(adjust_speed)
+			C.set_walk_speed()
+			return
+		if(C.legcuffed)
+			to_chat(C, SPAN_NOTICE("You are legcuffed! You cannot run until you get [C.legcuffed] removed!"))
+			m_intent = M_WALK
+		else
+			m_intent = m_intent == M_RUN ? M_WALK : M_RUN
+			if(lie_down)
+				C.lay_down()
+			C.update_canmove()
+			C.update_icon()
+	else if(istype(src, /mob/living/simple_animal/hostile/morph))
+		var/mob/living/simple_animal/hostile/morph/M = src
+		m_intent = m_intent == M_RUN ? M_WALK : M_RUN
+		M.update_speed()
+	hud_used?.move_intent?.update_move_icon(src)
+	hud_used?.toolbar?.queue_update()
+
 /mob/living/verb/toggle_run_intent()
 	set hidden = 1
 	set name = "mov_intent"
-	if(hud_used?.move_intent)
-		hud_used.move_intent.Click()
+	change_movement_intent()
 
 /mob/living/verb/toggle_intentionally_lying()
 	set hidden = 1
 	set name = "lie_down"
-	if(hud_used?.move_intent)
-		hud_used.move_intent.Click(params="button=middle")
+	change_movement_intent(FALSE, TRUE)
 
 /**
  * Used by a macro in skin.dmf to toggle the throw
@@ -1171,3 +1195,40 @@ default behaviour is:
 
 	var/turf/current_turf = get_turf(src)
 	return !isspaceturf(current_turf) && check_solid_ground() && !CanAvoidGravity()
+
+/mob/living/proc/check_above(list/modifiers)
+	var/client/viewer_client = client
+	if(!viewer_client)
+		return
+	if(modifiers["alt"])
+		look_down_open_space(get_turf(src))
+		return
+	if(modifiers["shift"])
+		if(ishuman(src))
+			var/mob/living/carbon/human/H = src
+			if(H.last_special + 50 > world.time)
+				to_chat(src, "You cannot do that again so quickly.")
+				return
+			H.last_special = world.time
+		to_chat(src, SPAN_NOTICE("You look around for openings in the ceiling."))
+		for(var/turf/T in view(viewer_client.view, src))
+			if(T.density)
+				continue
+			var/turf/above_turf = GET_TURF_ABOVE(T)
+			if(!above_turf?.can_look_through())
+				continue
+			var/image/point_up = image(icon = 'icons/hud/mob/generic.dmi', icon_state = "arrow_up", loc = T)
+			SET_PLANE(point_up, GAME_PLANE, T)
+			point_up.layer = POINTER_LAYER
+			viewer_client?.images += point_up
+			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(remove_image_from_client), point_up, viewer_client), 3 SECONDS)
+		return
+
+	var/turf/T1 = get_turf(src)
+	var/turf/T = GET_TURF_ABOVE(T1)
+	if (!T)
+		to_chat(src, SPAN_NOTICE("There is nothing above you!"))
+	else if(T.can_look_through())
+		src.look_up_open_space(T1)
+	else
+		to_chat(src, SPAN_NOTICE("You see a ceiling staring back at you."))

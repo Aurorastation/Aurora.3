@@ -114,6 +114,8 @@ GLOBAL_LIST(global_huds)
 	var/atom/movable/screen/disarm_intent
 	var/atom/movable/screen/help_intent
 
+	var/datum/human_toolbar/toolbar
+	var/datum/mob_sidebar/mob_sidebar
 	var/list/adding
 	var/list/other
 	var/list/atom/movable/screen/hotkeybuttons
@@ -152,6 +154,8 @@ GLOBAL_LIST(global_huds)
 	..()
 
 /datum/hud/Destroy()
+	QDEL_NULL(mob_sidebar)
+	QDEL_NULL(toolbar)
 	clear_client()
 	UnregisterSignal(SSmapping, COMSIG_PLANE_OFFSET_INCREASE)
 	if(mymob)
@@ -189,135 +193,15 @@ GLOBAL_LIST(global_huds)
 	mymob = null
 	return ..()
 
-/datum/hud/proc/hidden_inventory_update()
-	if(!mymob)
+/datum/hud/proc/update_equipment_shortcuts()
+	var/mob/living/carbon/human/H = mymob
+	if(!istype(H))
 		return
-
-	if(ishuman(mymob))
-		var/mob/living/carbon/human/H = mymob
-		for(var/gear_slot in H.species.hud.gear)
-			var/list/hud_data = H.species.hud.gear[gear_slot]
-			if(inventory_shown && hud_shown)
-				switch(hud_data["slot"])
-					if(slot_head_str)
-						if(H.head)
-							H.head.screen_loc =	hud_data["loc"]
-					if(slot_shoes_str)
-						if(H.shoes)
-							H.shoes.screen_loc = hud_data["loc"]
-					if(slot_l_ear_str)
-						if(H.l_ear)
-							H.l_ear.screen_loc = hud_data["loc"]
-					if(slot_r_ear_str)
-						if(H.r_ear)
-							H.r_ear.screen_loc = hud_data["loc"]
-					if(slot_gloves_str)
-						if(H.gloves)
-							H.gloves.screen_loc = hud_data["loc"]
-					if(slot_glasses_str)
-						if(H.glasses)
-							H.glasses.screen_loc = hud_data["loc"]
-					if(slot_w_uniform_str)
-						if(H.w_uniform)
-							H.w_uniform.screen_loc = hud_data["loc"]
-					if(slot_wear_suit_str)
-						if(H.wear_suit)
-							H.wear_suit.screen_loc = hud_data["loc"]
-					if(slot_wear_mask_str)
-						if(H.wear_mask)
-							H.wear_mask.screen_loc = hud_data["loc"]
-					if(slot_wrists_str)
-						if(H.wrists)
-							H.wrists.screen_loc = hud_data["loc"]
-					if(slot_pants_str)
-						if(H.pants)
-							H.pants.screen_loc = hud_data["loc"]
-			else
-				switch(hud_data["slot"])
-					if(slot_head_str)
-						if(H.head)
-							H.head.screen_loc =	null
-					if(slot_shoes_str)
-						if(H.shoes)
-							H.shoes.screen_loc = null
-					if(slot_l_ear_str)
-						if(H.l_ear)
-							H.l_ear.screen_loc = null
-					if(slot_r_ear_str)
-						if(H.r_ear)
-							H.r_ear.screen_loc = null
-					if(slot_gloves_str)
-						if(H.gloves)
-							H.gloves.screen_loc = null
-					if(slot_glasses_str)
-						if(H.glasses)
-							H.glasses.screen_loc = null
-					if(slot_w_uniform_str)
-						if(H.w_uniform)
-							H.w_uniform.screen_loc = null
-					if(slot_wear_suit_str)
-						if(H.wear_suit)
-							H.wear_suit.screen_loc = null
-					if(slot_wear_mask_str)
-						if(H.wear_mask)
-							H.wear_mask.screen_loc = null
-					if(slot_wrists_str)
-						if(H.wrists)
-							H.wrists.screen_loc = null
-					if(slot_pants_str)
-						if(H.pants)
-							H.pants.screen_loc = null
-
-
-/datum/hud/proc/persistant_inventory_update()
-	if(!mymob)
-		return
-
-	if(ishuman(mymob))
-		var/mob/living/carbon/human/H = mymob
-		for(var/gear_slot in H.species.hud.gear)
-			var/list/hud_data = H.species.hud.gear[gear_slot]
-			if(hud_shown)
-				switch(hud_data["slot"])
-					if(slot_s_store_str)
-						if(H.s_store)
-							H.s_store.screen_loc = hud_data["loc"]
-					if(slot_wear_id_str)
-						if(H.wear_id)
-							H.wear_id.screen_loc = hud_data["loc"]
-					if(slot_belt_str)
-						if(H.belt)
-							H.belt.screen_loc = hud_data["loc"]
-					if(slot_back_str)
-						if(H.back)
-							H.back.screen_loc = hud_data["loc"]
-					if(slot_l_store_str)
-						if(H.l_store)
-							H.l_store.screen_loc = hud_data["loc"]
-					if(slot_r_store_str)
-						if(H.r_store)
-							H.r_store.screen_loc = hud_data["loc"]
-			else
-				switch(hud_data["slot"])
-					if(slot_s_store_str)
-						if(H.s_store)
-							H.s_store.screen_loc = null
-					if(slot_wear_id_str)
-						if(H.wear_id)
-							H.wear_id.screen_loc = null
-					if(slot_belt_str)
-						if(H.belt)
-							H.belt.screen_loc =    null
-					if(slot_back_str)
-						if(H.back)
-							H.back.screen_loc =    null
-					if(slot_l_store_str)
-						if(H.l_store)
-							H.l_store.screen_loc = null
-					if(slot_r_store_str)
-						if(H.r_store)
-							H.r_store.screen_loc = null
-
+	for(var/key in H.species.hud.gear)
+		var/list/slot = H.species.hud.gear[key]
+		var/obj/item/item = H.get_equipped_item(slot["slot"])
+		if(item)
+			item.screen_loc = null
 
 /**
  * Instantiate an HUD to the current mob that own is
@@ -338,6 +222,9 @@ GLOBAL_LIST(global_huds)
 	var/ui_alpha = mymob.client.prefs.UI_style_alpha
 
 	mymob.instantiate_hud(src, ui_style, ui_color, ui_alpha)
+	if(isnewplayer(mymob) || istype(mymob, /mob/living/carbon/alien) || isobserver(mymob) || isanimal(mymob) || issilicon(mymob) || istype(mymob, /mob/living/heavy_vehicle))
+		mob_sidebar = new(src)
+		addtimer(CALLBACK(mob_sidebar, TYPE_PROC_REF(/datum/mob_sidebar, ui_interact), mymob), 0)
 
 	// Some HUDs replace client.screen. Restore the skybox before showing its planes.
 	check_parallax()
@@ -452,7 +339,13 @@ GLOBAL_LIST(global_huds)
 /datum/hud/proc/get_multiz_performance_boundary()
 	return MULTIZ_PERFORMANCE_DISABLE
 
+/datum/hud/proc/uses_human_sidebar()
+	return ishuman(mymob)
+
 /datum/hud/proc/rebuild_hands(list/adding, list/removing, skip_client_update = FALSE)
+	if(uses_human_sidebar())
+		toolbar?.queue_update()
+		return
 	if(isnull(removing))
 		if(!skip_client_update)
 			mymob?.client?.screen -= hand_hud_objects
@@ -531,87 +424,18 @@ GLOBAL_LIST(global_huds)
 	if(client.view != world.view)
 		return
 
-	if(hud_used.hud_shown)
-		hud_used.hud_shown = 0
-		if(src.hud_used.adding)
-			src.client.screen -= src.hud_used.adding
-		if(src.hud_used.other)
-			src.client.screen -= src.hud_used.other
-		if(src.hud_used.hotkeybuttons)
-			src.client.screen -= src.hud_used.hotkeybuttons
-
-		//Due to some poor coding some things need special treatment:
-		//These ones are a part of 'adding', 'other' or 'hotkeybuttons' but we want them to stay
-		if(!full)
-			src.client.screen += src.hud_used.hand_hud_objects	//we want the hands to be visible
-			src.client.screen += src.hud_used.action_intent		//we want the intent swticher visible
-			src.hud_used.action_intent.screen_loc = ui_acti_alt	//move this to the alternative position, where zone_select usually is.
-		else
-			src.client.screen -= src.healths
-			src.client.screen -= src.internals
-			src.client.screen -= src.gun_setting_icon
-
-		//These ones are not a part of 'adding', 'other' or 'hotkeybuttons' but we want them gone.
-		src.client.screen -= src.zone_sel	//zone_sel is a mob variable for some reason.
-
-	else
-		hud_used.hud_shown = 1
-		if(src.hud_used.adding)
-			src.client.screen += src.hud_used.adding
-		if(src.hud_used.other && src.hud_used.inventory_shown)
-			src.client.screen += src.hud_used.other
-		if(src.hud_used.hotkeybuttons && !src.hud_used.hotkey_ui_hidden)
-			src.client.screen += src.hud_used.hotkeybuttons
-		if(src.healths)
-			src.client.screen |= src.healths
-		if(src.internals)
-			src.client.screen |= src.internals
-		if(src.gun_setting_icon)
-			src.client.screen |= src.gun_setting_icon
-
-		src.hud_used.action_intent.screen_loc = ui_acti //Restore intent selection to the original position
-		src.client.screen += src.zone_sel				//This one is a special snowflake
-
-	hud_used.hidden_inventory_update()
-	hud_used.persistant_inventory_update()
+	hud_used.hud_shown = !hud_used.hud_shown
+	if(hud_used.toolbar)
+		SStgui.update_uis(hud_used.toolbar)
 	hud_used.reorganize_alerts()
 	update_action_buttons()
 
-//Similar to button_pressed_F12() but keeps zone_sel, gun_setting_icon, and healths.
 /mob/proc/toggle_zoom_hud()
-	if(!hud_used)
+	if(!hud_used || !ishuman(src) || !client || client.view != world.view)
 		return
-	if(!ishuman(src))
-		return
-	if(!client)
-		return
-	if(client.view != world.view)
-		return
-
-	if(hud_used.hud_shown)
-		hud_used.hud_shown = 0
-		if(src.hud_used.adding)
-			src.client.screen -= src.hud_used.adding
-		if(src.hud_used.other)
-			src.client.screen -= src.hud_used.other
-		if(src.hud_used.hotkeybuttons)
-			src.client.screen -= src.hud_used.hotkeybuttons
-		src.client.screen -= src.internals
-		src.client.screen += src.hud_used.action_intent		//we want the intent swticher visible
-	else
-		hud_used.hud_shown = 1
-		if(src.hud_used.adding)
-			src.client.screen += src.hud_used.adding
-		if(src.hud_used.other && src.hud_used.inventory_shown)
-			src.client.screen += src.hud_used.other
-		if(src.hud_used.hotkeybuttons && !src.hud_used.hotkey_ui_hidden)
-			src.client.screen += src.hud_used.hotkeybuttons
-		if(src.internals)
-			src.client.screen |= src.internals
-		src.hud_used.action_intent.screen_loc = ui_acti //Restore intent selection to the original position
-
-	hud_used.hidden_inventory_update()
-	hud_used.persistant_inventory_update()
+	hud_used.hud_shown = !hud_used.hud_shown
+	if(hud_used.toolbar)
+		SStgui.update_uis(hud_used.toolbar)
 	update_action_buttons()
 
 /mob/proc/add_click_catcher()

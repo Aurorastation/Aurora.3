@@ -55,6 +55,24 @@
 /// Raised on a human before stamina is drained: (&stamina_cost)
 #define COMSIG_STAMINA_DRAIN_MODIFIERS "stamina_drain_modifiers"
 
+/// After /mob/living/set_stamina() changes current or maximum stamina.
+#define COMSIG_MOB_STAMINA_CHANGED "mob_stamina_changed"
+
+/// After /mob/living/carbon/swap_hand() updates the active hand.
+#define COMSIG_MOB_ACTIVE_HAND_CHANGED "mob_active_hand_changed"
+
+/// When a human starts recalculating health, including changes to limb damage.
+#define COMSIG_HUMAN_HEALTH_UPDATED "human_health_updated"
+
+/// After a human's HUD indicator for open air above changes.
+#define COMSIG_HUMAN_UP_HINT_CHANGED "human_up_hint_changed"
+
+/// After the human's hunger or thirst HUD icon changes state.
+#define COMSIG_HUMAN_SUSTENANCE_HUD_CHANGED "human_sustenance_hud_changed"
+
+/// After a human's air warnings, voluntary eye closure, or pull punches state change.
+#define COMSIG_HUMAN_HUD_STATUS_CHANGED "human_hud_status_changed"
+
 /// Raised on the owner of Tesla augments when their Tesla spine changes power state: (powered)
 #define COMSIG_TESLA_POWER_CHANGED "tesla_power_changed"
 

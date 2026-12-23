@@ -368,7 +368,6 @@ Ccomp's first proc.
 
 	R.uneq_all()
 	R.mod_type = initial(R.mod_type)
-	R.hands.icon_state = "nomod"
 
 	R.module.Reset(R)
 	QDEL_NULL(R.module)

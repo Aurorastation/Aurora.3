@@ -1,125 +1,144 @@
-#define BAR_CAP 12
+/mob/living/heavy_vehicle/instantiate_hud()
+	if(!zone_sel)
+		zone_sel = new
+
+/// Resolve on every action so a stale sidebar cannot operate a previous vehicle.
+/mob/proc/piloted_mech()
+	RETURN_TYPE(/mob/living/heavy_vehicle)
+	if(istype(src, /mob/living/heavy_vehicle))
+		return src
+	var/mob/living/heavy_vehicle/mech = loc
+	if(istype(mech) && (src in mech.pilots))
+		return mech
+
+/mob/proc/refresh_cockpit()
+	if(!client || !hud_used)
+		return
+	if(hud_used.toolbar)
+		hud_used.toolbar.queue_update()
+	else if(hud_used.mob_sidebar)
+		SStgui.update_uis(hud_used.mob_sidebar)
 
 /mob/living/heavy_vehicle/proc/refresh_hud()
-	if(LAZYLEN(pilots))
-		for(var/thing in pilots)
-			var/mob/pilot = thing
-			if(pilot.client)
-				pilot.client.screen |= hud_elements
-	if(client)
-		client.screen |= hud_elements
-
-/mob/living/heavy_vehicle/instantiate_hud()
-	zone_sel = new
-	if(!LAZYLEN(hud_elements))
-		var/i = 1
-		for(var/hardpoint in hardpoints)
-			var/atom/movable/screen/mecha/hardpoint/H = new(src, hardpoint)
-			H.screen_loc = "1:6,[15-i]" //temp
-			hud_elements |= H
-			hardpoint_hud_elements[hardpoint] = H
-			i++
-
-		var/list/additional_hud_elements = list(
-			/atom/movable/screen/mecha/toggle/power_control,
-			/atom/movable/screen/mecha/toggle/maint,
-			/atom/movable/screen/mecha/eject,
-			/atom/movable/screen/mecha/toggle/hardpoint,
-			/atom/movable/screen/mecha/toggle/hatch,
-			/atom/movable/screen/mecha/toggle/hatch_open,
-			/atom/movable/screen/mecha/radio,
-			/atom/movable/screen/mecha/toggle/sensor,
-			/atom/movable/screen/mecha/toggle/megaspeakers,
-			/atom/movable/screen/mecha/rename
-			)
-
-		if(body && body.pilot_coverage >= 100)
-			additional_hud_elements += /atom/movable/screen/mecha/toggle/air
-
-		i = 0
-		var/pos = 7
-		for(var/additional_hud in additional_hud_elements)
-			var/atom/movable/screen/mecha/M = new additional_hud(src)
-			var/y_position = i * -12
-			if(M.icon_state == "large_base")
-				y_position += 2
-			if(!i)
-				y_position += 2
-			M.screen_loc = "1:6,[pos]:[y_position]"
-			hud_elements |= M
-			i++
-
-		hud_health = new /atom/movable/screen/mecha/health(src)
-		hud_health.screen_loc = "EAST-1:28,CENTER-3:11"
-		hud_elements |= hud_health
-		hud_open = locate(/atom/movable/screen/mecha/toggle/hatch_open) in hud_elements
-		hud_power = new /atom/movable/screen/mecha/power(src)
-		hud_power.screen_loc = "EAST-1:12,CENTER-4:25"
-		hud_elements |= hud_power
-		hud_power_control = locate(/atom/movable/screen/mecha/toggle/power_control) in hud_elements
-
-	refresh_hud()
+	refresh_cockpit()
+	for(var/mob/pilot in pilots)
+		pilot.refresh_cockpit()
 
 /mob/living/heavy_vehicle/handle_hud_icons()
-	for(var/hardpoint in hardpoint_hud_elements)
-		var/atom/movable/screen/mecha/hardpoint/H = hardpoint_hud_elements[hardpoint]
-		if(H) H.update_system_info()
-	handle_hud_icons_health()
-	handle_power_hud()
 	refresh_hud()
 
+/mob/living/heavy_vehicle/proc/cockpit_data(mob/viewer)
+	// All chassis use the same native HUD layers. Encode each only once.
+	var/static/list/health_sprites
+	if(!health_sprites)
+		health_sprites = list()
+		var/list/states = list("base" = "health", "error" = "dam_error", "Head" = "dam_head", "Chassis" = "dam_body", "Arms" = "dam_arms", "Legs" = "dam_legs")
+		for(var/key in states)
+			health_sprites[key] = icon2base64html(icon('icons/hud/mecha/mecha_hud.dmi', states[key], SOUTH, 1), TRUE)
 
-/mob/living/heavy_vehicle/handle_hud_icons_health()
-
-	hud_health?.overlays.Cut()
-
-	if(!body || !get_cell() || (get_cell().charge <= 0))
-		return
-
-
-	if(!body.diagnostics || !body.diagnostics.is_functional() || ((emp_damage>EMP_GUI_DISRUPT) && prob(emp_damage*2)))
-		if(!GLOB.mecha_damage_overlay_cache["critfail"])
-			GLOB.mecha_damage_overlay_cache["critfail"] = image(icon='icons/hud/mecha/mecha_hud.dmi',icon_state="dam_error")
-		hud_health?.overlays |= GLOB.mecha_damage_overlay_cache["critfail"]
-		return
-
-	var/list/part_to_state = list("legs" = legs,"body" = body,"head" = head,"arms" = arms)
-	for(var/part in part_to_state)
-		var/state = 0
-		var/obj/item/mech_component/MC = part_to_state[part]
-		if(MC)
-			if((emp_damage>EMP_GUI_DISRUPT) && prob(emp_damage*3))
-				state = rand(0,4)
-			else
-				state = MC.damage_state
-		if(!GLOB.mecha_damage_overlay_cache["[part]-[state]"])
-			var/image/I = image(icon='icons/hud/mecha/mecha_hud.dmi',icon_state="dam_[part]")
-			switch(state)
-				if(1)
-					I.color = "#00ff00"
-				if(2)
-					I.color = "#f2c50d"
-				if(3)
-					I.color = "#ea8515"
-				if(4)
-					I.color = "#ff0000"
-				else
-					I.color = "#f5f5f0"
-			GLOB.mecha_damage_overlay_cache["[part]-[state]"] = I
-
-		hud_health?.overlays |= GLOB.mecha_damage_overlay_cache["[part]-[state]"]
-
-/mob/living/heavy_vehicle/proc/handle_power_hud()
-	var/obj/item/cell/C = get_cell()
-	if(istype(C))
-		var/power_percentage = round((get_cell()?.charge / get_cell()?.maxcharge) * 100)
-		if(power_percentage >= 100)
-			hud_power?.maptext_x = 21
-		else if(power_percentage < 10)
-			hud_power?.maptext_x = 25
+	var/obj/item/cell/cell = get_cell(TRUE)
+	var/powered = power == MECH_POWER_ON && cell?.charge > 0
+	var/disrupted = emp_damage > EMP_GUI_DISRUPT
+	var/online = powered && body?.diagnostics?.is_functional() && !(disrupted && prob(emp_damage * 2))
+	var/list/parts = list("Head" = head, "Chassis" = body, "Arms" = arms, "Legs" = legs)
+	var/list/damage = list()
+	for(var/label in parts)
+		var/obj/item/mech_component/part = parts[label]
+		if(online && part)
+			damage[label] = disrupted && prob(emp_damage * 3) ? rand(0, 4) : part.damage_state
 		else
-			hud_power?.maptext_x = 22
-		hud_power?.maptext = MAPTEXT_TINY_UNICODE("[power_percentage]%")
-	else
-		hud_power?.maptext_x = 13
-		hud_power?.maptext = MAPTEXT_TINY_UNICODE("NO CELL")
+			damage[label] = null
+
+	var/list/mounts = list()
+	for(var/tag in hardpoints)
+		var/obj/item/module = hardpoints[tag]
+		var/list/row = list("tag" = tag, "selected" = tag == selected_hardpoint)
+		if(module)
+			row["name"] = module.name
+			row["ref"] = REF(module)
+			row["sprite"] = hud_sprite(module, viewer)
+			if(powered)
+				var/info = module.get_hardpoint_maptext()
+				if(info)
+					row["info"] = strip_html_properly("[info]")
+				var/value = module.get_hardpoint_status_value()
+				if(!isnull(value))
+					if(!online || (disrupted && prob(emp_damage)))
+						row["error"] = TRUE
+					else
+						row["percent"] = disrupted && prob(emp_damage * 2) ? rand(1, 100) : clamp(round(value * 100), 0, 100)
+		mounts += list(row)
+
+	return list(
+		"ref" = REF(src),
+		"name" = name,
+		"charge" = cell ? round(cell.percent()) : null,
+		"power" = power == MECH_POWER_ON ? "On" : (power == MECH_POWER_TRANSITION ? "Starting" : "Off"),
+		"diagnostics" = online ? null : (powered ? "Sensor fault" : "Offline"),
+		"damage" = damage,
+		"healthSprites" = health_sprites,
+		"mounts" = mounts,
+		"busy" = next_move > world.time,
+		"locked" = !!hardpoints_locked,
+		"hatchLocked" = !!hatch_locked,
+		"closed" = !!hatch_closed,
+		"sealed" = body?.pilot_coverage >= 100,
+		"air" = !!use_air,
+		"sensors" = !!head?.active_sensors,
+		"speakers" = !!loudening,
+		"maintenance" = !!maintenance_protocols,
+		"remote" = !!remote
+	)
+
+/mob/living/heavy_vehicle/proc/cockpit_action(mob/user, list/params)
+	if(user.piloted_mech() != src || user.incapacitated() || params["mech"] != REF(src))
+		return FALSE
+	switch(params["command"])
+		if("mount")
+			var/tag = params["tag"]
+			if(!istext(tag) || !hardpoints[tag] || REF(hardpoints[tag]) != params["module"])
+				return FALSE
+			var/modifier = params["modifier"]
+			if(modifier in list("shift", "alt", "ctrl"))
+				ClickOn(hardpoints[tag], "[modifier]=1", user)
+			else if(params["detach"])
+				if(hardpoints_locked)
+					to_chat(user, SPAN_WARNING("The hardpoint ejection system is locked."))
+				else if(remove_system(tag))
+					to_chat(user, SPAN_NOTICE("You disengage and discard the system mounted to your [tag] hardpoint."))
+				else
+					to_chat(user, SPAN_WARNING("You fail to remove the system mounted to your [tag] hardpoint."))
+			else
+				if(selected_hardpoint == tag)
+					clear_selected_hardpoint()
+				else
+					set_hardpoint(tag)
+				playsound(src, 'sound/weapons/laser_safetyon.ogg', 50, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
+		if("power")
+			toggle_power(user)
+		if("maintenance")
+			toggle_maintenance_protocols()
+		if("eject")
+			eject(user)
+		if("lock")
+			toggle_hardpoint_lock()
+		if("hatchLock")
+			toggle_lock()
+		if("hatch")
+			toggle_hatch()
+		if("radio")
+			radio?.attack_self(user)
+		if("sensors")
+			toggle_sensor_matrix()
+		if("speakers")
+			toggle_megaspeakers()
+		if("rename")
+			rename(user)
+		if("air")
+			if(body?.pilot_coverage >= 100)
+				toggle_auxiliary_air()
+		else
+			return FALSE
+	if(!QDELETED(src))
+		refresh_hud()
+	return TRUE

@@ -20,35 +20,8 @@
 	. = ..()
 	set_light(2, 0.75, LIGHT_COLOR_FIRE)
 
-/obj/item/storage/backpack/cell/slot_orient_objs(var/rows, var/cols, var/list/obj/item/display_contents)
-	var/cx = 4
-	var/cy = 2+rows
-	src.boxes.screen_loc = "4:16,2:16 to [4+cols]:16,[2+rows]:16"
-
-	for(var/obj/item/cell/C in contents)
-		C.screen_loc = "[cx]:16,[cy]:16"
-		var/current_charge = round((C.charge / C.maxcharge) * 100)
-		var/maptext_color = COLOR_BRIGHT_GREEN
-		switch(current_charge)
-			if(99 to INFINITY)
-				maptext_color = COLOR_BRIGHT_GREEN
-			if(80 to 99)
-				maptext_color = COLOR_OLIVE
-			if(60 to 80)
-				maptext_color = COLOR_CIVIE_GREEN
-			if(40 to 60)
-				maptext_color = COLOR_YELLOW
-			if(20 to 40)
-				maptext_color = COLOR_ORANGE
-			if(1 to 20)
-				maptext_color = COLOR_RED_LIGHT
-			if(-INFINITY to 1)
-				maptext_color = COLOR_RED
-		C.maptext = MAPTEXT_TINY_UNICODE("<font color='[maptext_color]'>[current_charge]%</font>")
-		C.hud_layerise()
-		cx++
-		if (cx > (4+cols))
-			cx = 4
-			cy--
-	closer.screen_loc = "[4+cols+1]:16,2:16"
-	return
+/obj/item/storage/backpack/cell/storage_ui_item_detail(obj/item/item)
+	var/obj/item/cell/cell = item
+	if(istype(cell) && cell.maxcharge)
+		return "[round(cell.charge / cell.maxcharge * 100)]%"
+	return ..()

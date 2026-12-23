@@ -221,6 +221,8 @@
 		var/height = text2num(map_size[2])
 		desired_width = round(height * aspect_ratio)
 
+	var/fitted_toolbar_width = toolbar_width
+	desired_width += fitted_toolbar_width
 	if (text2num(map_size[1]) == desired_width)
 		// Nothing to do
 		return
@@ -240,6 +242,8 @@
 	var/delta
 	for(var/safety in 1 to 10)
 		var/after_size = winget(src, "mapwindow", "size")
+		if(toolbar_width != fitted_toolbar_width)
+			return
 		map_size = splittext(after_size, "x")
 		var/got_width = text2num(map_size[1])
 

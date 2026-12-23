@@ -56,7 +56,7 @@
 		if(cooldown)
 			user.last_special = world.time + cooldown
 		if(stamina_cost)
-			user.stamina -= round(user.get_conditioning_action_delay(stamina_cost))
+			user.set_stamina(user.stamina - round(user.get_conditioning_action_delay(stamina_cost)))
 		if(isipc(user))
 			var/mob/living/carbon/human/H = user
 			var/obj/item/cell/C = H.internal_organs_by_name[BP_CELL]

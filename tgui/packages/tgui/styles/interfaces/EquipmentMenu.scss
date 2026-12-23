@@ -1,0 +1,117 @@
+.EquipmentMenu {
+  button#{&}__handle {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: none;
+    padding: 5px 4px;
+    border-bottom: 2px solid var(--inventory-edge);
+    strong {
+      flex: 1;
+    }
+    i { color: var(--color-text-translucent-light); }
+    &:hover { background: var(--inventory-hover); }
+  }
+
+  &__slots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(36px, 44px);
+    align-content: start;
+    gap: 2px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 3px;
+    user-select: none;
+  }
+
+  button#{&}__slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    justify-content: center;
+    padding: 0;
+    border-radius: 0;
+    touch-action: none;
+
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - 1px);
+    }
+    > * { pointer-events: none; }
+    > :is(img, .HudSprite) {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    > i:last-child {
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      color: var(--color-text);
+      text-shadow: 0 1px 2px var(--color-black);
+      font-size: 0.833rem;
+    }
+    > i.fa-lock { color: var(--color-gold); }
+    &[data-filled='true'] { background: var(--inventory-tint); }
+    &:hover:enabled, &:focus-visible {
+      outline: none;
+      z-index: 1;
+      > .EquipmentMenu__symbol {
+        filter: drop-shadow(0 0 1px var(--inventory-edge))
+          drop-shadow(0 0 3px var(--inventory-accent));
+      }
+    }
+    &[data-dragging] { cursor: grabbing; }
+  }
+}
+
+.InventoryActions {
+  position: fixed;
+  z-index: 100;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: min(125px, 100vw);
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: hidden auto;
+  padding: 2px;
+  background: Menu;
+  color: MenuText;
+  border: 1px solid ButtonShadow;
+  box-shadow: 2px 3px 5px rgb(0 0 0 / 35%);
+  font: 12px/16px 'Segoe UI', sans-serif;
+  user-select: none;
+
+  button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 3px 14px 3px 22px;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: default;
+
+    &[data-divider='true'] {
+      margin-top: 2px;
+      border-top: 1px solid ButtonShadow;
+    }
+    &:hover, &:focus-visible {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+  @media (max-width: 140px) {
+    button { padding-inline: 5px; }
+  }
+}

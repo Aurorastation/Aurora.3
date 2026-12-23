@@ -16,6 +16,8 @@
 	if(!owner.psi)
 		return
 
+	if(owner.hud_used?.uses_human_sidebar())
+		set_invisibility(INVISIBILITY_ABSTRACT)
 	icon_state = owner.psi.suppressed ? "psi_suppressed" : "psi_active"
 
 /atom/movable/screen/psi/hub/Destroy()

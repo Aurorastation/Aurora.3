@@ -344,7 +344,7 @@
 		to_chat(owner, SPAN_DANGER("Your temperature safeties engage and stop you from running further!"))
 		owner.balloon_alert(owner, "safeties engaged")
 		owner.m_intent = M_WALK
-		owner.hud_used.move_intent.update_move_icon(owner)
+		owner.hud_used?.toolbar?.queue_update()
 
 /obj/item/organ/internal/machine/cooling_unit/xion
 	spaceproof = TRUE

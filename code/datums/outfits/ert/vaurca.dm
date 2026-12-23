@@ -30,7 +30,6 @@
 /obj/outfit/admin/ert/zora/post_equip(mob/living/carbon/human/H, visualsOnly)
 	var/obj/item/organ/internal/vaurca/preserve/preserve = H.internal_organs_by_name[BP_PHORON_RESERVE]
 	H.internal = preserve
-	H.internals.icon_state = "internal1"
 	var/obj/item/organ/A = new /obj/item/organ/internal/augment/hiveshield/warfare(H)
 	var/obj/item/organ/external/affected = H.get_organ(A.parent_organ)
 	A.replaced(H, affected)
@@ -82,7 +81,6 @@
 /obj/outfit/admin/ert/zora/medic/post_equip(mob/living/carbon/human/H, visualsOnly)
 	var/obj/item/organ/internal/vaurca/preserve/preserve = H.internal_organs_by_name[BP_PHORON_RESERVE]
 	H.internal = preserve
-	H.internals.icon_state = "internal1"
 	var/obj/item/organ/A = new /obj/item/organ/internal/augment/hiveshield(H)
 	var/obj/item/organ/external/affected = H.get_organ(A.parent_organ)
 	A.replaced(H, affected)
@@ -174,7 +172,6 @@
 /obj/outfit/admin/ert/klax/post_equip(mob/living/carbon/human/H, visualsOnly)
 	var/obj/item/organ/internal/vaurca/preserve/preserve = H.internal_organs_by_name[BP_PHORON_RESERVE]
 	H.internal = preserve
-	H.internals.icon_state = "internal1"
 	var/obj/item/organ/A = new /obj/item/organ/internal/augment/hiveshield/warfare(H)
 	var/obj/item/organ/external/affected = H.get_organ(A.parent_organ)
 	A.replaced(H, affected)
