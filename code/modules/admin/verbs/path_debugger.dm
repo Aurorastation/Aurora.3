@@ -90,11 +90,6 @@ GLOBAL_DATUM_INIT(pathfind_dude, /obj/pathfind_guy, new())
 		var/turf/excluded = locate(turf_type)
 		return excluded
 
-/// Layer for pathfinding arrows
-#define PATH_ARROW_DEBUG_LAYER 7
-/// Layer for pathfinding overlays
-#define PATH_DEBUG_LAYER 8
-
 /datum/path_debug_action
 	parent_type = /datum/action
 	background_icon = 'icons/hud/action_buttons/actions.dmi'
@@ -385,6 +380,3 @@ GLOBAL_DATUM_INIT(pathfind_dude, /obj/pathfind_guy, new())
 		pending_source = null
 		shown_map = result
 		update_visuals()
-
-#undef PATH_DEBUG_LAYER
-#undef PATH_ARROW_DEBUG_LAYER
