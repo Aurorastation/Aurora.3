@@ -239,7 +239,7 @@
 
 /singleton/surgery_step/proc/wait_for_surgery(mob/living/user, mob/living/carbon/patient, duration)
 	var/obj/item/held_item = user.get_active_hand()
-	var/interruption = do_after_detailed(user, duration, patient, DO_SHOW_PROGRESS | DO_USER_UNIQUE_ACT | DO_USER_SAME_ZONE | DO_USER_SAME_HAND, INCAPACITATION_DISABLED, extra_checks = CALLBACK(src, PROC_REF(can_continue_surgery), user, patient, held_item))
+	var/interruption = do_after_detailed(user, duration, patient, DO_SURGERY, INCAPACITATION_DISABLED, extra_checks = CALLBACK(src, PROC_REF(can_continue_surgery), user, patient, held_item))
 	if(QDELETED(user))
 		return FALSE
 

@@ -726,6 +726,8 @@
 #define DO_EXERCISE (DO_USER_UNIQUE_ACT | DO_USER_SAME_HAND)
 /// Flags for repair and construction steps.
 #define DO_REPAIR_CONSTRUCT (DO_DEFAULT | DO_TARGET_UNIQUE_ACT)
+/// Flags for surgery steps. Show progress, but we have our own system for showing failure messages. Require using the same zone and hand.
+#define DO_SURGERY (DO_SHOW_PROGRESS | DO_USER_UNIQUE_ACT | DO_USER_SAME_ZONE | DO_USER_SAME_HAND)
 /// Flags for held items that can be deployed.
 #define DO_DEPLOY (DO_DEFAULT | DO_TARGET_UNIQUE_ACT | DO_PLACE_PROGRESSBAR_ON_USER)
 /// Flags for equipping/unequipping mobs. Set to allow a mob to be targeted by multiple sources, but for a source to only be able to perform one action at a time.
