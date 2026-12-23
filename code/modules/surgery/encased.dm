@@ -18,6 +18,8 @@
 
 
 /singleton/surgery_step/open_encased/saw
+	shock_level = 60
+	surgery_candidate_flags = SURGERY_NEEDS_RETRACTED
 	allowed_tools = list(
 	TOOL_SAW = 100,
 	/obj/item/melee/energy = 100,

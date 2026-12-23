@@ -4,6 +4,7 @@
 //////////////////////////////////////////////////////////////////
 
 /singleton/surgery_step/generic
+	shock_level = 10
 	can_infect = TRUE
 	shock_level = 10
 
@@ -257,6 +258,8 @@
 	target.apply_damage(15, DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
 
 /singleton/surgery_step/generic/clamp_bleeders
+	surgery_candidate_flags = SURGERY_NEEDS_INCISION
+	strict_access_requirement = FALSE
 	name = "Clamp Bleeders"
 	allowed_tools = list(
 	TOOL_HEMOSTAT = 100,	\
@@ -296,6 +299,8 @@
 	affected.sever_artery()
 
 /singleton/surgery_step/generic/retract_skin
+	surgery_candidate_flags = SURGERY_NEEDS_INCISION
+	strict_access_requirement = FALSE
 	name = "Widen Incision"
 	allowed_tools = list(
 	TOOL_RETRACTOR = 100, 	\
@@ -374,7 +379,7 @@
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && affected.open > ORGAN_CLOSED && target_zone != BP_MOUTH
+	return affected && affected.open > ORGAN_CLOSED && affected.open < ORGAN_ENCASED_OPEN && target_zone != BP_MOUTH
 
 /singleton/surgery_step/generic/cauterize/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)

@@ -547,6 +547,8 @@
 	target.apply_damage(rand(5,10), DAMAGE_BURN, affected)
 
 /singleton/surgery_step/robotics/detach_organ_robotic
+	organ_selection_prompt = "Which organ do you want to prepare for removal?"
+	surgery_candidate_flags = SURGERY_NEEDS_ENCASEMENT
 	name = "Detach Robotic Organ"
 	allowed_tools = list(
 	TOOL_MULTITOOL = 100
@@ -554,40 +556,23 @@
 	base_surgery_time = 9 SECONDS
 	skill_requirements = alist(ROBOTICS_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 
-/singleton/surgery_step/robotics/detach_organ_robotic/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!..())
-		return FALSE
-
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	if(affected.open != ORGAN_ENCASED_RETRACTED)
-		return FALSE
-
-	target.op_stage.current_organ = null
-
-	var/list/attached_organs = list()
-	for(var/organ in target.internal_organs_by_name)
-		var/obj/item/organ/I = target.internal_organs_by_name[organ]
-		if(I && !(I.status & ORGAN_CUT_AWAY) && I.parent_organ == target_zone)
-			attached_organs |= organ
-
-	var/organ_to_remove = tgui_input_list(user, "Which organ do you want to prepare for removal?", "Surgery", attached_organs)
-	if(!organ_to_remove)
-		return FALSE
-
-	target.op_stage.current_organ = organ_to_remove
-
-	return organ_to_remove
+/singleton/surgery_step/robotics/detach_organ_robotic/get_organ_choices(mob/living/carbon/human/target, target_zone)
+	. = list()
+	for(var/organ_tag in target.internal_organs_by_name)
+		var/obj/item/organ/organ = target.internal_organs_by_name[organ_tag]
+		if(!QDELETED(organ) && organ.parent_organ == target_zone && !(organ.status & ORGAN_CUT_AWAY))
+			.[organ_tag] = organ
 
 /singleton/surgery_step/robotics/detach_organ_robotic/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> starts to decouple [target]'s [target.op_stage.current_organ] with \the [tool].", \
-		SPAN_NOTICE("You start to decouple [target]'s [target.op_stage.current_organ] with \the [tool]." ))
+	user.visible_message("<b>[user]</b> starts to decouple [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool].", \
+		SPAN_NOTICE("You start to decouple [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool]." ))
 	..()
 
 /singleton/surgery_step/robotics/detach_organ_robotic/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> has decoupled [target]'s [target.op_stage.current_organ] with \the [tool]." , \
-		SPAN_NOTICE("You have decoupled [target]'s [target.op_stage.current_organ] with \the [tool]."))
+	user.visible_message("<b>[user]</b> has decoupled [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool]." , \
+		SPAN_NOTICE("You have decoupled [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool]."))
 
-	var/obj/item/organ/I = target.internal_organs_by_name[target.op_stage.current_organ]
+	var/obj/item/organ/I = target.op_stage.selected_organs[target_zone]
 	if(I && istype(I))
 		I.status |= ORGAN_CUT_AWAY
 
@@ -596,6 +581,8 @@
 	SPAN_WARNING("Your hand slips, disconnecting \the [tool]."))
 
 /singleton/surgery_step/robotics/attach_organ_robotic
+	organ_selection_prompt = "Which organ do you want to reattach?"
+	surgery_candidate_flags = SURGERY_NEEDS_ENCASEMENT
 	name = "Attach Robotic Organ"
 	allowed_tools = list(
 		TOOL_SCREWDRIVER = 100
@@ -605,39 +592,23 @@
 	skill_requirements = alist(ROBOTICS_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 	requires_robotic_bodypart = FALSE
 
-/singleton/surgery_step/robotics/attach_organ_robotic/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!..())
-		return FALSE
-
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	if(!(IS_ORGAN_FULLY_OPEN))
-		return FALSE
-
-	target.op_stage.current_organ = null
-
-	var/list/removable_organs = list()
-	for(var/organ in target.internal_organs_by_name)
-		var/obj/item/organ/I = target.internal_organs_by_name[organ]
-		if(I && (I.status & ORGAN_CUT_AWAY) && (I.status & ORGAN_ROBOT) && I.parent_organ == target_zone)
-			removable_organs |= organ
-
-	var/organ_to_replace = tgui_input_list(user, "Which organ do you want to reattach?", "Surgery", removable_organs)
-	if(!organ_to_replace)
-		return FALSE
-
-	target.op_stage.current_organ = organ_to_replace
-	return TRUE
+/singleton/surgery_step/robotics/attach_organ_robotic/get_organ_choices(mob/living/carbon/human/target, target_zone)
+	. = list()
+	for(var/organ_tag in target.internal_organs_by_name)
+		var/obj/item/organ/organ = target.internal_organs_by_name[organ_tag]
+		if(!QDELETED(organ) && organ.parent_organ == target_zone && (organ.status & ORGAN_CUT_AWAY) && BP_IS_ROBOTIC(organ))
+			.[organ_tag] = organ
 
 /singleton/surgery_step/robotics/attach_organ_robotic/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> begins reattaching [target]'s [target.op_stage.current_organ] with \the [tool].", \
-		SPAN_NOTICE("You start reattaching [target]'s [target.op_stage.current_organ] with \the [tool]."))
+	user.visible_message("<b>[user]</b> begins reattaching [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool].", \
+		SPAN_NOTICE("You start reattaching [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool]."))
 	..()
 
 /singleton/surgery_step/robotics/attach_organ_robotic/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> has reattached [target]'s [target.op_stage.current_organ] with \the [tool]." , \
-		SPAN_NOTICE("You have reattached [target]'s [target.op_stage.current_organ] with \the [tool]."))
+	user.visible_message("<b>[user]</b> has reattached [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool]." , \
+		SPAN_NOTICE("You have reattached [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool]."))
 
-	var/obj/item/organ/I = target.internal_organs_by_name[target.op_stage.current_organ]
+	var/obj/item/organ/I = target.op_stage.selected_organs[target_zone]
 	if(I && istype(I))
 		I.status &= ~ORGAN_CUT_AWAY
 

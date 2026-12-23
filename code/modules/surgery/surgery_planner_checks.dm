@@ -90,7 +90,7 @@
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && affected.open > ORGAN_CLOSED && target_zone != BP_MOUTH
+	return affected && affected.open > ORGAN_CLOSED && affected.open < ORGAN_ENCASED_OPEN && target_zone != BP_MOUTH
 
 
 // ---------------------------------------------------------------------------

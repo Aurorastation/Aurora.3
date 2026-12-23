@@ -5,6 +5,8 @@
 //////////////////////////////////////////////////////////////////
 
 /singleton/surgery_step/cavity
+	shock_level = 40
+	surgery_candidate_flags = SURGERY_NEEDS_ENCASEMENT
 	priority = 1
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 

@@ -4,6 +4,7 @@
 //////////////////////////////////////////////////////////////////
 
 /singleton/surgery_step/glue_bone
+	shock_level = 20
 	name = "Repair Broken Bone"
 	allowed_tools = list(
 	/obj/item/surgery/bone_gel = 100,	\
@@ -41,6 +42,7 @@
 	target.apply_damage(15, DAMAGE_PAIN)
 
 /singleton/surgery_step/set_bone
+	shock_level = 40
 	name = "Set Broken Bone"
 	allowed_tools = list(
 	TOOL_BONESET = 100,	\
@@ -114,6 +116,7 @@
 	h.disfigured = 1
 
 /singleton/surgery_step/finish_bone
+	shock_level = 20
 	name = "Finish Repairing Broken Bone"
 	allowed_tools = list(
 	/obj/item/surgery/bone_gel = 100,	\
