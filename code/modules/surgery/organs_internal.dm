@@ -181,7 +181,6 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 			I.take_damage(rand(3,5),0)
 
 /singleton/surgery_step/internal/detach_organ
-	organ_selection_prompt = "Which organ do you want to detach?"
 	name = "Separate Organ"
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
@@ -206,18 +205,6 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 		var/obj/item/organ/organ = target.internal_organs_by_name[organ_tag]
 		if(!QDELETED(organ) && organ.parent_organ == target_zone && !(organ.status & (ORGAN_ZOMBIFIED | ORGAN_CUT_AWAY)))
 			.[organ_tag] = organ
-
-/singleton/surgery_step/internal/detach_organ/choose_organ(mob/living/user, obj/item/tool, list/choices)
-	if(!user.client)
-		return ..()
-	var/list/radial_choices = list()
-	for(var/organ_tag in choices)
-		var/obj/item/organ/organ = choices[organ_tag]
-		var/datum/radial_menu_choice/organ_choice = new
-		organ_choice.image = image(icon = organ.icon, icon_state = organ.icon_state)
-		organ_choice.name = "Detach \the [organ.name]"
-		radial_choices[organ_tag] = organ_choice
-	return show_radial_menu(user, tool, radial_choices, radius = 42, require_near = TRUE, tooltips = TRUE)
 
 /singleton/surgery_step/internal/detach_organ/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
@@ -247,7 +234,6 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 	target.apply_damage(rand(30, 50), DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
 
 /singleton/surgery_step/internal/remove_organ
-	organ_selection_prompt = "Which organ do you want to remove?"
 	name = "Remove Organ"
 	allowed_tools = list(
 	TOOL_HEMOSTAT = 100,	\
@@ -430,7 +416,6 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 		I.take_damage(rand(3,5),0)
 
 /singleton/surgery_step/internal/attach_organ
-	organ_selection_prompt = "Which organ do you want to reattach?"
 	name = "Attach Organ"
 	allowed_tools = list(
 	/obj/item/surgery/fix_o_vein = 100, \

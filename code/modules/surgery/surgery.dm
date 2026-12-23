@@ -5,7 +5,6 @@
 	var/surgery_candidate_flags = 0
 	var/strict_access_requirement = TRUE
 	var/shock_level = 0
-	var/organ_selection_prompt
 	var/priority = 0	//steps with higher priority would be attempted first
 
 	/// type path referencing tools that can be used for this step, and how well are they suited for it
@@ -167,7 +166,8 @@
 				FEEDBACK_FAILURE(user, "The [covering_item.name] covering [target]'s [parse_zone(target_zone)] is too thick for you to do surgery through!")
 				return FALSE
 
-	return !organ_selection_prompt || length(get_organ_choices(target, target_zone))
+	var/list/choices = get_organ_choices(target, target_zone)
+	return isnull(choices) || length(choices)
 
 /// Returns the deepest unbandaged cut large enough to substitute for an incision.
 /obj/item/organ/external/proc/get_traumatic_incision()
@@ -187,26 +187,24 @@
 		return ORGAN_OPEN_INCISION
 	return open
 
-/// Returns a list of eligible internal organs keyed by organ tag.
+/// Returns eligible internal organs keyed by organ tag, or null for steps without organ selection.
 /singleton/surgery_step/proc/get_organ_choices(mob/living/carbon/human/target, target_zone)
 	return null
 
-/singleton/surgery_step/proc/choose_organ(mob/living/user, obj/item/tool, list/choices)
-	if(!user.client)
-		return choices[1]
-	return tgui_input_list(user, organ_selection_prompt, "Surgery", choices)
-
 /singleton/surgery_step/proc/prepare_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!organ_selection_prompt)
-		return TRUE
-
 	var/list/choices = get_organ_choices(target, target_zone)
+	if(isnull(choices))
+		return TRUE
 	if(!length(choices))
 		return FALSE
-	var/organ_tag = choose_organ(user, tool, choices)
-	if(isnull(organ_tag))
-		return FALSE
-	var/obj/item/organ/selected_organ = choices[organ_tag]
+
+	var/obj/item/organ/selected_organ = choices[choices[1]]
+	if(user.client && length(choices) > 1)
+		var/list/radial_choices = list()
+		for(var/organ_tag in choices)
+			var/obj/item/organ/organ = choices[organ_tag]
+			radial_choices[organ] = image(icon = organ.icon, icon_state = organ.icon_state)
+		selected_organ = show_radial_menu(user, tool, radial_choices, radius = 42, require_near = TRUE, tooltips = TRUE)
 	if(QDELETED(target) || QDELETED(selected_organ))
 		return FALSE
 
@@ -225,23 +223,23 @@
 		return FALSE
 	if(!can_reach_surgery_patient(user, target))
 		return FALSE
-	if(!organ_selection_prompt)
+	var/list/choices = get_organ_choices(target, target_zone)
+	if(isnull(choices))
 		return TRUE
 	var/obj/item/organ/selected_organ = target.op_stage.selected_organs[target_zone]
-	var/list/choices = get_organ_choices(target, target_zone)
 	return !QDELETED(selected_organ) && choices[selected_organ.organ_tag] == selected_organ
 
 /// Recheck proximity when a surgery or organ selection menu returns control.
 /singleton/surgery_step/proc/can_reach_surgery_patient(mob/living/user, mob/living/carbon/patient)
 	return !QDELETED(user) && !QDELETED(patient) && (user == patient || user.Adjacent(patient))
 
-/// Checks the original active item, including grippers, and the same incapacitation states as do_mob.
+/// Keeps the patient within reach and the original active item, including grippers, in use.
 /singleton/surgery_step/proc/can_continue_surgery(mob/living/user, mob/living/carbon/patient, obj/item/held_item)
-	return can_reach_surgery_patient(user, patient) && user.get_active_hand() == held_item && !user.stat && !user.weakened && !user.stunned
+	return can_reach_surgery_patient(user, patient) && user.get_active_hand() == held_item
 
 /singleton/surgery_step/proc/wait_for_surgery(mob/living/user, mob/living/carbon/patient, duration)
 	var/obj/item/held_item = user.get_active_hand()
-	var/interruption = do_after_detailed(user, duration, patient, DO_SHOW_PROGRESS | DO_BOTH_CAN_TURN, INCAPACITATION_NONE, extra_checks = CALLBACK(src, PROC_REF(can_continue_surgery), user, patient, held_item))
+	var/interruption = do_after_detailed(user, duration, patient, DO_SHOW_PROGRESS | DO_USER_UNIQUE_ACT | DO_USER_SAME_ZONE | DO_USER_SAME_HAND, INCAPACITATION_DISABLED, extra_checks = CALLBACK(src, PROC_REF(can_continue_surgery), user, patient, held_item))
 	if(QDELETED(user))
 		return FALSE
 
@@ -250,15 +248,21 @@
 			return TRUE
 		if(DO_MISSING_TARGET)
 			FEEDBACK_FAILURE(user, "Your patient is no longer available for surgery.")
+		if(DO_INCAPACITATED)
+			FEEDBACK_FAILURE(user, "You became incapacitated and could not continue the surgery.")
 		if(DO_USER_CAN_MOVE)
 			FEEDBACK_FAILURE(user, "You moved and interrupted the surgery.")
 		if(DO_TARGET_CAN_MOVE)
 			FEEDBACK_FAILURE(user, "Your patient moved and interrupted the surgery.")
+		if(DO_USER_SAME_HAND)
+			FEEDBACK_FAILURE(user, "You switched hands and interrupted the surgery.")
+		if(DO_USER_SAME_ZONE)
+			FEEDBACK_FAILURE(user, "You changed your target zone and interrupted the surgery.")
+		if(DO_USER_UNIQUE_ACT)
+			FEEDBACK_FAILURE(user, "You started doing something else and interrupted the surgery.")
 		if(DO_EXTRA_CHECKS)
 			if(!can_reach_surgery_patient(user, patient))
 				FEEDBACK_FAILURE(user, "You can no longer reach your patient.")
-			else if(user.stat || user.weakened || user.stunned)
-				FEEDBACK_FAILURE(user, "You became incapacitated and could not continue the surgery.")
 			else
 				FEEDBACK_FAILURE(user, "You changed your active item and interrupted the surgery.")
 		else
