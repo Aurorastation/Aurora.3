@@ -123,6 +123,6 @@ ABSTRACT_TYPE(/obj/item/clothing/wrists)
 
 /obj/item/clothing/wrists/newgibson_uraniumglass_bracelet/get_mob_overlay(var/mob/living/carbon/human/H)
 	var/image/I = ..()
-	I.plane = ABOVE_LIGHTING_PLANE
+	SET_PLANE_EXPLICIT(I, ABOVE_LIGHTING_PLANE, H)
 	I.appearance_flags |= KEEP_APART
 	return I

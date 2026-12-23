@@ -89,6 +89,7 @@
 		list("label" = "Item Outlines", "value" = (pref.toggles_secondary & SEE_ITEM_OUTLINES) ? "Visible" : "Hidden", "action" = "paratoggle", "action_value" = SEE_ITEM_OUTLINES),
 		list("label" = "Hide Item Tooltips", "value" = (pref.toggles_secondary & HIDE_ITEM_TOOLTIPS) ? "Yes" : "No", "action" = "paratoggle", "action_value" = HIDE_ITEM_TOOLTIPS),
 		list("label" = "Progress Bars", "value" = (pref.toggles_secondary & PROGRESS_BARS) ? "Yes" : "No", "action" = "paratoggle", "action_value" = PROGRESS_BARS),
+		list("label" = "Space Parallax", "value" = parallax_display_name(), "action" = "cycle_parallax"),
 		list("label" = "Floating Messages", "value" = (pref.toggles_secondary & FLOATING_MESSAGES) ? "Yes" : "No", "action" = "paratoggle", "action_value" = FLOATING_MESSAGES),
 		list("label" = "Hotkey Mode Default", "value" = (pref.toggles_secondary & HOTKEY_DEFAULT) ? "On" : "Off", "action" = "paratoggle", "action_value" = HOTKEY_DEFAULT)
 	)
@@ -117,7 +118,20 @@
 		pref.toggles_secondary ^= flag
 		return TOPIC_REFRESH
 
+	if(href_list["cycle_parallax"])
+		if(pref.toggles_secondary & PARALLAX_IS_STATIC)
+			pref.toggles_secondary &= ~PARALLAX_IS_STATIC
+		else
+			pref.toggles_secondary |= PARALLAX_IS_STATIC
+		preference_mob()?.hud_used?.update_parallax_pref()
+		return TOPIC_REFRESH
+
 	return ..()
+
+/datum/category_item/player_setup_item/player_global/settings/proc/parallax_display_name()
+	if(pref.toggles_secondary & PARALLAX_IS_STATIC)
+		return "Static"
+	return "Animated"
 
 /datum/category_item/player_setup_item/player_global/settings/proc/validate_current_character()
 	if (!establish_db_connection(GLOB.dbcon))

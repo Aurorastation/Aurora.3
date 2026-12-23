@@ -37,7 +37,6 @@
 	area_name_effect.screen_loc = "LEFT+1,BOTTOM+2"
 
 	last_selected_image = image('icons/effects/blueprints.dmi', "selected")
-	last_selected_image.plane = ABOVE_LIGHTING_PLANE
 	last_selected_image.appearance_flags = NO_CLIENT_COLOR|RESET_COLOR
 
 /mob/abstract/eye/blueprints/Destroy()
@@ -146,6 +145,7 @@
 	if(!last_selected_turf) //The player has only placed one corner of the block
 		last_selected_turf = next_selected_turf
 		last_selected_image.loc = last_selected_turf
+		SET_PLANE_EXPLICIT(last_selected_image, ABOVE_LIGHTING_PLANE, last_selected_turf)
 		update_images()
 		return
 	if(last_selected_turf.z != next_selected_turf.z) // No multi-Z areas. Contiguity checks this as well, but this is cheaper.
@@ -252,7 +252,7 @@
 		for(var/turf/T in selected_turfs)
 			var/selection_icon_state = selected_turfs[T] ? "valid" : "invalid"
 			var/image/I = image('icons/effects/blueprints.dmi', T, selection_icon_state)
-			I.plane = ABOVE_LIGHTING_PLANE
+			SET_PLANE_EXPLICIT(I, ABOVE_LIGHTING_PLANE, T)
 			I.appearance_flags = NO_CLIENT_COLOR|RESET_COLOR
 			selection_images += I
 

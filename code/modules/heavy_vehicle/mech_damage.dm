@@ -71,7 +71,7 @@
 			return pilot.bullet_act(hitting_projectile, def_zone, piercing_hit)
 	return ..()
 
-/mob/living/heavy_vehicle/get_armors_by_zone(def_zone, damage_type, damage_flags)
+/mob/living/heavy_vehicle/get_armors_by_zone(def_zone, damage_type, damage_flags, check_armor)
 	. = ..()
 	if(body)
 		if(body.mech_armor)
@@ -130,7 +130,7 @@
 	if(!damage)
 		return 0
 
-	var/list/after_armor = modify_damage_by_armor(def_zone, damage, damagetype, damage_flags, src, armor_pen, TRUE)
+	var/list/after_armor = modify_damage_by_armor(def_zone, damage, damagetype, damage_flags, src, armor_pen, TRUE, check_armor)
 	damage = after_armor[1]
 	damagetype = after_armor[2]
 
@@ -144,7 +144,7 @@
 			var/mob/living/pilot = pick(pilots)
 			if(prob(body.cockpit_hatch_size))
 				visible_message(SPAN_DANGER("\The [used_weapon] pierces the mangled cockpit of \the [src], striking the pilot inside!"))
-				pilot.apply_damage(damage * body.cockpit_pilot_damage_multiplier, damagetype, def_zone, used_weapon, damage_flags, armor_pen * body.cockpit_pilot_armour_piercing_multiplier, silent = FALSE)
+				pilot.apply_damage(damage * body.cockpit_pilot_damage_multiplier, damagetype, def_zone, used_weapon, damage_flags, armor_pen * body.cockpit_pilot_armour_piercing_multiplier, silent = FALSE, check_armor = check_armor)
 
 	//Only 2 types of damage concern mechs and vehicles
 	switch(damagetype)

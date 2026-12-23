@@ -65,6 +65,14 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 			l_modified_max_shots *= l_component.shots
 	return max(P.max_shots, round(l_modified_max_shots))
 
+/datum/research_bounty/firearm/proc/get_gun_fire_delay(obj/item/gun/energy/laser/prototype/P)
+	if(!P.capacitor)
+		return P.fire_delay
+	var/calc_fire_delay = P.capacitor.fire_delay
+	for(var/obj/item/laser_components/modifier/M in P.gun_mods)
+		calc_fire_delay *= M.fire_delay
+	return min(P.fire_delay, calc_fire_delay)
+
 /datum/research_bounty/firearm/burst_carbine
 	title = "High-Burst Prototype Carbine"
 	reward_points = 1500
@@ -94,7 +102,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	var/obj/item/gun/energy/laser/prototype/P = I
 	if(!istype(P))
 		return FALSE
-	return P.fire_delay <= 4 && get_gun_max_shots(P) >= 15
+	return get_gun_fire_delay(P) <= 4 && get_gun_max_shots(P) >= 15
 
 /datum/research_bounty/firearm/heavy_ordnance
 	title = "High-Output Energy Cannon"
@@ -172,7 +180,7 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	if(!istype(P) || !P.projectile_type)
 		return FALSE
 	var/obj/projectile/proj = P.projectile_type
-	return initial(proj.stun) > 0 && get_gun_max_shots(P) >= 12
+	return (initial(proj.stun) > 0 || initial(proj.agony) > 0) && get_gun_max_shots(P) >= 12
 
 /datum/research_bounty/firearm/high_capacity
 	title = "Extended-Capacitor Carbine"
@@ -1471,17 +1479,6 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 	..()
 	desc = "[corporation] requests an intact adamantine slime extract for crystalline lattice reinforcement research."
 
-/datum/research_bounty/xenobiology/bluespace
-	title = "Bluespace Slime Core"
-	reward_points = 5800
-	required_extract_type = /obj/item/slime_extract/bluespace
-	allowed_corporations = list("NanoTrasen")
-	criteria = list("Bluespace Slime Extract", "Active (Uses > 0)")
-
-/datum/research_bounty/xenobiology/bluespace/New()
-	..()
-	desc = "[corporation] is prioritizing an active bluespace slime extract for organic spatial-folding telemetry."
-
 /datum/research_bounty/xenobiology/sepia
 	title = "Sepia Slime Core"
 	reward_points = 5200
@@ -1492,14 +1489,3 @@ GLOBAL_LIST_INIT(research_bounty_corporations, list(
 /datum/research_bounty/xenobiology/sepia/New()
 	..()
 	desc = "[corporation] seeks an unspent sepia slime extract for temporal-stasis field calibration."
-
-/datum/research_bounty/xenobiology/rainbow
-	title = "Rainbow Slime Core"
-	reward_points = 7000
-	required_extract_type = /obj/item/slime_extract/rainbow
-	allowed_corporations = list("NanoTrasen", "Zeng-Hu Pharmaceuticals", "Idris Incorporated")
-	criteria = list("Rainbow Slime Extract", "Active (Uses > 0)")
-
-/datum/research_bounty/xenobiology/rainbow/New()
-	..()
-	desc = "[corporation] is offering top-tier funding for a rare, active rainbow slime extract."

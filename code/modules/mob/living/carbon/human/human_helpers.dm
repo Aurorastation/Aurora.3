@@ -48,13 +48,13 @@
 	..()
 
 /mob/living/carbon/human/proc/update_equipment_vision(var/machine_grants_equipment_vision = FALSE)
-	lighting_alpha = default_lighting_alpha
 	flash_protection = 0
 	equipment_tint_total = 0
 	equipment_see_invis	= 0
 	equipment_vision_flags = 0
 	equipment_prescription = 0
-	equipment_darkness_modifier = 0
+	equipment_lighting_cutoff = null
+	equipment_color_cutoffs = null
 	equipment_overlays.Cut()
 
 	var/binoc_check
@@ -77,14 +77,19 @@
 
 /mob/living/carbon/human/proc/process_glasses(var/obj/item/clothing/glasses/G)
 	if(G && G.active)
-		equipment_darkness_modifier += G.darkness_view
 		equipment_vision_flags |= G.vision_flags
 		equipment_prescription = equipment_prescription || G.prescription
 		if(G.overlay)
 			equipment_overlays |= G.overlay
-		if(lighting_alpha > G.lighting_alpha) //only change the lighting alpha if what we have is worse
-			lighting_alpha = G.lighting_alpha
-		if(G.see_invisible)
+		if(!isnull(G.lighting_cutoff))
+			var/current_lighting_cutoff = isnull(equipment_lighting_cutoff) ? 0 : equipment_lighting_cutoff
+			equipment_lighting_cutoff = max(current_lighting_cutoff, G.lighting_cutoff)
+		if(length(G.color_cutoffs))
+			if(length(equipment_color_cutoffs))
+				equipment_color_cutoffs = blend_cutoff_colors(equipment_color_cutoffs, G.color_cutoffs)
+			else
+				equipment_color_cutoffs = G.color_cutoffs.Copy()
+		if(G.see_invisible >= 0)
 			if(equipment_see_invis)
 				equipment_see_invis = min(equipment_see_invis, G.see_invisible)
 			else
@@ -406,6 +411,23 @@
 
 /mob/living/carbon/human/get_hearing_sensitivity()
 	return species.hearing_sensitivity
+
+/// Distinguishes acquired hearing loss from the permanent deafness disability.
+/mob/living/carbon/human/proc/get_hearing_scan_result()
+	if(sdisabilities & DEAF)
+		return "Permanent, untreatable hearing loss."
+	if(ear_damage >= HEARING_DAMAGE_LIMIT)
+		return "Persistent hearing loss."
+	if(ear_deaf > 0)
+		return "Temporary hearing loss."
+	return "No issues"
+
+/mob/living/carbon/human/proc/get_hearing_scan_color()
+	if((sdisabilities & DEAF) || ear_damage >= HEARING_DAMAGE_LIMIT)
+		return "red"
+	if(ear_deaf > 0)
+		return "orange"
+	return "green"
 
 /mob/living/carbon/human/proc/is_listening()
 	if(src in GLOB.intent_listener)

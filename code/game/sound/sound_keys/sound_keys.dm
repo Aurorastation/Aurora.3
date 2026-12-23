@@ -1016,3 +1016,10 @@
 		'sound/items/movement/rattle_cloth_heavy_light_4.ogg',
 		'sound/items/movement/rattle_cloth_heavy_light_5.ogg'
 	)
+
+/datum/sound_effect/paper_wrapper
+	key = SFX_PAPER_WRAPPER
+	file_paths = list(
+		'sound/items/pickup/wrapper.ogg',
+		'sound/items/drop/wrapper.ogg'
+	)

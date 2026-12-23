@@ -110,7 +110,9 @@
 	name = "YouTool"
 	desc = "Tools for tools."
 	icon_state = "tool"
+	icon_deny = "tool-deny"
 	icon_vend = "tool-vend"
+	light_mask = "tool-lightmask"
 	vend_id = "tools"
 	products = list(
 		/obj/item/stack/cable_coil/random = 10,
@@ -160,7 +162,9 @@
 	name = "Robco Tool Maker"
 	desc = "Everything you need for do-it-yourself station repair."
 	icon_state = "engi"
+	icon_deny = "engi-deny"
 	icon_vend = "engi-vend"
+	light_mask = "engi-lightmask"
 	req_access = list(/datum/access/horizon/engine_equip::id)
 	vend_id = "tools"
 	products = list(
@@ -245,6 +249,7 @@
 /obj/structure/machinery/vending/assist
 	vend_id = "tools"
 	icon_state = "generic"
+	icon_vend = "generic-deny"
 	icon_vend = "generic-vend"
 	light_mask = "generic-lightmask"
 	products = list(
@@ -270,6 +275,7 @@
 	name = "\improper Parts vendor"
 	desc = "Just a normal vending machine - nothing to see here."
 	icon_state = "generic"
+	icon_deny = "generic-deny"
 	icon_vend = "generic-vend"
 	light_mask = "generic-lightmask"
 	contraband = null

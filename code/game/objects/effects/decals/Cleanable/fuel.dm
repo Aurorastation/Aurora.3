@@ -4,7 +4,7 @@
 	desc = "Some kind of sticky, flammable liquid."
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "fuel"
-	layer = BLOOD_LAYER
+	layer = CLEANABLE_FLOOR_OBJECT_LAYER
 	anchored = 1
 	cleanable_by_basic_cleaners = FALSE
 	var/amount = 1
@@ -64,6 +64,8 @@
 	if(flags_1 & INITIALIZED_1)
 		stack_trace("Warning: [src]([type]) initialized multiple times!")
 	flags_1 |= INITIALIZED_1
+	// Foam skips cleanable initialization to manage its own lifetime and merging.
+	update_plane_from_z()
 
 	src.amount = amt
 

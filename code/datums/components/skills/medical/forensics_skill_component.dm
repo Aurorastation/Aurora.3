@@ -213,7 +213,7 @@
 
 /datum/component/skill/forensics/proc/add_bmark_noir_highlights(obj/effect/overlay/bmark/B)
 	var/image/base_image = image(icon = B.icon, loc = B, icon_state = B.icon_state, layer = B.layer, dir = B.dir)
-	base_image.plane = ABOVE_GAME_PLANE
+	SET_PLANE_EXPLICIT(base_image, ABOVE_GAME_PLANE, B)
 	base_image.appearance_flags = DEFAULT_APPEARANCE_FLAGS | NO_CLIENT_COLOR | RESET_COLOR
 	base_image.filters += filter(type = "outline", size = 0.5, color = "#ffcc00ee")
 	noir_images += base_image
@@ -221,7 +221,7 @@
 	var/list/extra_marks = length(B.atom_overlay_cache) ? B.atom_overlay_cache : B.overlays
 	for (var/image/O as anything in extra_marks)
 		var/image/extra_image = image(icon = O.icon ? O.icon : B.icon, loc = B, icon_state = O.icon_state, layer = B.layer, dir = O.dir)
-		extra_image.plane = ABOVE_GAME_PLANE
+		SET_PLANE_EXPLICIT(extra_image, ABOVE_GAME_PLANE, B)
 		extra_image.appearance_flags = DEFAULT_APPEARANCE_FLAGS | NO_CLIENT_COLOR | RESET_COLOR
 		extra_image.pixel_x = O.pixel_x
 		extra_image.pixel_y = O.pixel_y
@@ -230,7 +230,7 @@
 
 /datum/component/skill/forensics/proc/create_noir_highlight_image(atom/movable/A, outline_color)
 	var/image/I = image(icon = A.icon, loc = A, icon_state = A.icon_state, layer = A.layer, dir = A.dir)
-	I.plane = ABOVE_GAME_PLANE
+	SET_PLANE_EXPLICIT(I, ABOVE_GAME_PLANE, A)
 	I.appearance_flags = DEFAULT_APPEARANCE_FLAGS | NO_CLIENT_COLOR | RESET_COLOR
 	I.color = A.color
 	I.CopyOverlays(A)
@@ -244,7 +244,7 @@
 
 /datum/component/skill/forensics/proc/create_noir_blood_mask_image(mob/living/L, icon_file, state_name, stain_color)
 	var/image/I = image(icon = icon_file, loc = L, icon_state = state_name, layer = L.layer + 0.01)
-	I.plane = ABOVE_GAME_PLANE
+	SET_PLANE_EXPLICIT(I, ABOVE_GAME_PLANE, L)
 	I.appearance_flags = DEFAULT_APPEARANCE_FLAGS | NO_CLIENT_COLOR | RESET_COLOR
 	I.color = stain_color ? stain_color : COLOR_HUMAN_BLOOD
 	I.filters += filter(type = "outline", size = 1, color = "#ff1111cc")
@@ -307,7 +307,7 @@
 		if (LAZYLEN(damage_overlays))
 			for (var/icon/DI as anything in damage_overlays)
 				var/image/I = image(icon = DI, loc = H, layer = H.layer + 0.01)
-				I.plane = ABOVE_GAME_PLANE
+				SET_PLANE_EXPLICIT(I, ABOVE_GAME_PLANE, H)
 				I.appearance_flags = DEFAULT_APPEARANCE_FLAGS | NO_CLIENT_COLOR | RESET_COLOR
 				noir_images += I
 		return
@@ -316,7 +316,7 @@
 		var/mob/living/simple_animal/SA = L
 		if (SA.blood_overlay)
 			var/image/I = image(icon = SA.blood_overlay.icon, loc = SA, icon_state = SA.blood_overlay.icon_state, layer = SA.layer + 0.01)
-			I.plane = ABOVE_GAME_PLANE
+			SET_PLANE_EXPLICIT(I, ABOVE_GAME_PLANE, SA)
 			I.appearance_flags = DEFAULT_APPEARANCE_FLAGS | NO_CLIENT_COLOR | RESET_COLOR
 			I.color = SA.blood_overlay.color
 			I.filters += filter(type = "outline", size = 1, color = "#ff1111cc")
@@ -329,7 +329,7 @@
 /// Creates a Noir Vision client image of a numbered evidence marker offset beside the target atom.
 /datum/component/skill/forensics/proc/create_mind_palace_marker_image(atom/A, marker_number)
 	var/image/I = image(icon = 'icons/obj/forensics.dmi', loc = A, icon_state = "card[clamp(marker_number, 1, 7)]", layer = A.layer + 0.02)
-	I.plane = ABOVE_GAME_PLANE
+	SET_PLANE_EXPLICIT(I, ABOVE_GAME_PLANE, A)
 	I.appearance_flags = DEFAULT_APPEARANCE_FLAGS | NO_CLIENT_COLOR | RESET_COLOR
 	I.pixel_x = 10
 	I.pixel_y = -4

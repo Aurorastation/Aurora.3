@@ -87,15 +87,33 @@ There are several things that need to be remembered:
 #define GET_TAIL_LAYER (dir == NORTH ? TAIL_NORTH_LAYER : TAIL_SOUTH_LAYER)
 #define GET_TAIL_ACC_LAYER (dir == NORTH ? TAIL_NORTH_ACC_LAYER : TAIL_SOUTH_ACC_LAYER)
 
-/proc/overlay_image(icon, icon_state,color, flags, plane, layer)
+/proc/overlay_image(icon, icon_state,color, flags, plane, layer, atom/plane_context = null)
 	var/image/ret = image(icon,icon_state)
 	ret.color = color
 	ret.appearance_flags = PIXEL_SCALE | flags
 	if(plane)
-		ret.plane = plane
+		SET_PLANE_EXPLICIT(ret, plane, plane_context)
 	if(layer)
 		ret.layer = layer
 	return ret
+
+/proc/append_overlay_with_plane_siblings(list/target, overlay, list/plane_sibling_order = null, var/mob/living/carbon/human/H = null)
+	if(!target || !overlay)
+		return
+	if(islist(overlay))
+		for(var/entry in overlay)
+			append_overlay_with_plane_siblings(target, entry, plane_sibling_order, H)
+		return
+	if(!istype(overlay, /image))
+		target += overlay
+		return
+	var/image/I = overlay
+	if(I.generate_mob_emissive_blocker && H)
+		I.ReplacePlaneOverlayBlocker(H)
+	target += order_worn_overlay(I, plane_sibling_order)
+	if(LAZYLEN(I.plane_overlay_siblings))
+		for(var/sibling in I.plane_overlay_siblings)
+			append_overlay_with_plane_siblings(target, sibling, plane_sibling_order, H)
 
 // Updates overlays from overlays_raw.
 /mob/living/carbon/human/update_icon()
@@ -113,27 +131,21 @@ There are several things that need to be remembered:
 	if(cloaked)
 		icon = 'icons/mob/human.dmi'
 		icon_state = "body_cloaked"
-		var/list/hand_overlays = list()
-		hand_overlays += overlays_raw[L_HAND_LAYER] || list()
-		hand_overlays += overlays_raw[R_HAND_LAYER] || list()
-		SetOverlays(hand_overlays)
+		var/list/cloaked_overlays = list()
+		var/list/plane_sibling_order = list("order" = 0)
+		append_overlay_with_plane_siblings(cloaked_overlays, overlays_raw[L_HAND_LAYER], plane_sibling_order, src)
+		append_overlay_with_plane_siblings(cloaked_overlays, overlays_raw[R_HAND_LAYER], plane_sibling_order, src)
+		SetOverlays(cloaked_overlays)
 	else
 		var/list/ovr = list()
+		var/list/plane_sibling_order = list("order" = 0)
 		if (icon != stand_icon)
 			icon = stand_icon
 
 		// We manually add each element instead of just using Copy() so that lists are appended instead of inserted.
-		for(var/overlay_index in 1 to length(overlays_raw))
-			var/item = overlays_raw[overlay_index]
+		for (var/item in overlays_raw)
 			if (item)
-				// Emissives use a separate plane, so give their blockers and glow
-				// the same clothing order as the visible sprites.
-				var/emissive_layer = MOB_SHADOW_UPPER_LAYER + overlay_index * 0.001
-				if(islist(item))
-					for(var/part in item)
-						ovr += layer_worn_emissives(part, emissive_layer)
-				else
-					ovr += layer_worn_emissives(item, emissive_layer)
+				append_overlay_with_plane_siblings(ovr, item, plane_sibling_order, src)
 
 		if(species.has_floating_eyes)
 			ovr += species.get_eyes(src)
@@ -376,14 +388,7 @@ There are several things that need to be remembered:
 
 		SSicon_cache.human_icon_cache[icon_key] = base_icon
 
-	for(var/obj/item/organ/external/part in organs)
-		part.cut_additional_images(src)
-		var/list/add_images = part.get_additional_images(src)
-		if(add_images)
-			part.additional_images = add_images.Copy()
-			AddOverlays(add_images, ATOM_ICON_CACHE_PROTECTED)
-	UpdateOverlays()
-
+	update_body_additional_images()
 	//END CACHED ICON GENERATION.
 	stand_icon.Blend(base_icon,ICON_OVERLAY)
 
@@ -392,6 +397,28 @@ There are several things that need to be remembered:
 
 	if(update_icons)
 		update_icon()
+
+/mob/living/carbon/human/proc/update_body_additional_images()
+	for(var/obj/item/organ/external/part in organs)
+		if(isnull(part))
+			continue
+		part.cut_additional_images(src)
+		var/list/add_images = part.get_additional_images(src)
+		if(add_images)
+			part.additional_images = add_images.Copy()
+			AddOverlays(add_images, ATOM_ICON_CACHE_PROTECTED)
+	UpdateOverlays()
+
+/mob/living/carbon/human/proc/reoffset_mob_overlays_for_z()
+	reoffset_mob_overlay_for_z(overlays_raw, src)
+
+/mob/living/carbon/human/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents = TRUE)
+	if(!same_z_layer && !QDELETED(src))
+		reoffset_mob_overlays_for_z()
+	. = ..()
+	if(!same_z_layer && !QDELETED(src))
+		// Limb/internal-organ emissives live in the protected overlay cache, outside the normal update_icon() rebuild.
+		update_body_additional_images()
 
 /mob/living/carbon/human/proc/update_underwear(update_icons = TRUE)
 	overlays_raw[UNDERWEAR_LAYER] = list()
@@ -499,7 +526,10 @@ There are several things that need to be remembered:
 		var/datum/sprite_accessory/hair_style = GLOB.hair_styles_list[h_style]
 		if(hair_style)
 			var/hair_emissive_layer = species.use_alt_hair_layer ? HAIR_LAYER_ALT_EMISSIVE : HAIR_LAYER_EMISSIVE
-			overlays_raw[hair_emissive_layer] = emissive_blocker(hair_icon, hair_style.icon_state, MOB_SHADOW_UPPER_LAYER)
+			var/datum/mob_overlay_bundle/bundle = new
+			bundle.SetSource(src)
+			bundle.AddBlocker(emissive_blocker(hair_icon, hair_style.icon_state, src, MOB_SHADOW_UPPER_LAYER))
+			overlays_raw[hair_emissive_layer] = finalize_mob_overlay_bundle(bundle, src)
 
 	if(update_icons)
 		update_icon()

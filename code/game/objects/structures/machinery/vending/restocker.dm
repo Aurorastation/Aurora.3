@@ -29,7 +29,6 @@
 		/obj/item/vending_refill/battlemonsters = 2,
 		/obj/item/vending_refill/encryption = 2,
 		/obj/item/vending_refill/games = 2,
-		/obj/item/vending_refill/fitness = 2,
 		/obj/item/vending_refill/idris_delights = 2,
 		/obj/item/vending_refill/lavatory = 2,
 		/obj/item/vending_refill/mre = 2,

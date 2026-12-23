@@ -1,0 +1,35 @@
+[SPEAKER=Huginn][VERB=states]ICV [VESSELNAME]; Tau Ceti Control: burn anti-normal for plane change, delta-V one-zero metres per second, start in T-plus-*kssh*-zero seconds. Target inclination: Tau Ceti, positive sixty-*vvvsht* degrees. Confirm.
+[SPEAKER=Huginn][VERB=demands]ICV [VESSELNAME]; Tau Ceti Control: burn ant-*vssht*-mal for plane change now, delta-V one-two metres per second, start in T-plus-six-zero seconds. Target inclination: Tau Ceti, positive sixty-eight degrees. Readback.
+[SPEAKER=Huginn][VERB=states]NTV [VESSELNAME]; Tau Ceti Control: burn anti-radial, delta-V five-*kssh*-per second, start in T-plus-three-zero-zero seconds- *ksssssssh*
+[SPEAKER=Huginn][VERB=states]NTV [VESSELNAME]; Tau Ceti Control: Telemetry out-of-date. Send telemetry immediately, use commslaser if available.
+[SPEAKER=Huginn][VERB=states]IFV [VESSELNAME]; Tau Ceti Control: Telemetry out-of-date. Send telemetry immediately, use commslaser if available.
+Tau Ceti Control; NTV [VESSELNAME]: Starting Ceti injection burn, retro, delta-V ten-thousand meters-per-second.
+Tau Ceti Control; IFR [VESSELNAME]: Requesting er, retro burn, delta-V eight-thousand meters-per-second in... standby... one-eight-zero minutes. Gets us into Reade's gravwell nicely.
+Upsilon Docking; NTV [VESSELNAME]: Reduced to twenty meters-per-second relative, uhh... distance five kilometers. Request available dock.
+Upsilon Docking; NTV [VESSELNAME]: Requesting to dock. Relative velocity, seventeen meters-per-second; distance, four-point-two kilometers. Over.
+NTV [VESSELNAME]; Upsilon Docking: cleared for dock Yellow.
+NTV [VESSELNAME]; Upsilon Docking: cleared for dock Blue.
+NTV [VESSELNAME]; Upsilon Docking: cleared for dock Red.
+NTV [VESSELNAME]; Upsilon Docking: contact Huginn on one-four-six-three to arrange homeward burn. Safe travels.
+NTV [VESSELNAME]; Upsilon Docking: contact Huginn on one-four-six-three. It'll get you home.
+[VERB=yodels][RANDOMNOTE]Oohhh. Hmmm, mmhmmhmmmHHHmmMMM!Da-dieee-da... di-daa-di-daa...[RANDOMNOTE]
+[VERB=mumbles a song][RANDOMNOTE]Was a cold night... pulled m'coat tight...[RANDOMNOTE]
+[VERB=mumbles a song][RANDOMNOTE]Was it you're voice I've known, that carried me 'cross the Spur's bones.[RANDOMNOTE]
+So, who else's out here today?
+[VERB=mumbles]Lot quieter out here lately...
+[VERB=sighs]Hey, I got an asteroid with uh, some lithium deposits, at least.
+[VERB=frustratedly asks]Anyone actually uh, scanned any fuckin' phoron that isn't in an N-T zone?
+Wonder if the Horizon'll find anything out here...
+NTV [VESSELNAME]; [VESSELNAME]: You're fucking vampires. We were here first; it isn't even a lot!
+[VESSELNAME]: be advised, Nexus patrol two gigameters from ya. They're eyeing yous.
+Huginn; [VESSELNAME]: You picking me up out this far? [...] Okay, good, received. Gemmie a return trajectory, yeah?
+Tau Ceti Control; [VESSELNAME]: Is asteroid [EXONAME_RANDOM] unclaimed? Repeating: is asteroid [EXONAME_RANDOM] unclaimed?
+[LANGUAGE=Sol Common]You're all wasting your fucking time out here.
+/Meow./
+[FREQUENCY=Entertainment][SPEAKER=Huginn][LANGUAGE=Encoded Audio Language][VERB=appears, only to transmit]Ping...
+[FREQUENCY=AI Private][SPEAKER=Huginn][LANGUAGE=Encoded Audio Language][VERB=muses]If I could relocate to a vessel, just for one day...
+[FREQUENCY=Command][SPEAKER=Huginn][VERB=ominously transmits]/Any new phoron deposits today?/
+[FREQUENCY=Command][SPEAKER=Huginn][VERB=ominously transmits]/How interesting to see the Cloud with such quality sensor equipment. I hope you do not mind./
+ICV [VESSELNAME]; Marksman: You are in a NanoTrasen space. Burn prograde, five-hundred meters-per-second d-V, now. Fail to comply and you will be shot.
+ICV [VESSELNAME]; Marksman: The asteroid your are intercepting is the property of NanoTrasen. Burn prograde, minimum three-hundred meters-per-second d-V, now. If you continue your intercept, you will be fired at.
+NTV [VESSELNAME]; RAFV Unchained: Busy today, hm?

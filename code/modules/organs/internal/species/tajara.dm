@@ -118,8 +118,7 @@
 		owner.visible_message("[SPAN_BOLD("\The [owner]")][eye_emote]")
 
 	night_vision = TRUE
-	if(can_change_invisible())
-		owner.lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 	if(status & ORGAN_ROBOT)
 		if(vision_mechanical_color)
 			owner.add_client_color(vision_mechanical_color)
@@ -134,8 +133,7 @@
 	if(!night_vision)
 		return
 	night_vision = FALSE
-	if(can_change_invisible())
-		owner.lighting_alpha = LIGHTING_PLANE_ALPHA_VISIBLE
+	lighting_cutoff = initial(lighting_cutoff)
 	if(status & ORGAN_ROBOT)
 		if(vision_mechanical_color)
 			owner.remove_client_color(vision_mechanical_color)

@@ -175,13 +175,42 @@
 	travelling_in_vent = FALSE
 	vent_travel_generation++
 
+/// Reserve one trip while waiting at the vent. A jar can cancel it at any point.
+/obj/effect/spider/spiderling/proc/travel_through_vent(obj/structure/machinery/atmospherics/unary/vent_pump/exit_vent)
+	set waitfor = FALSE
+
+	travelling_in_vent = TRUE
+	var/generation = vent_travel_generation
+	sleep(rand(2 SECONDS, 6 SECONDS))
+	if(QDELETED(src) || generation != vent_travel_generation)
+		return
+	if(QDELETED(entry_vent) || entry_vent.welded || !isturf(loc) || !Adjacent(entry_vent) || QDELETED(exit_vent) || exit_vent.welded)
+		stop_automated_movement()
+		return
+
+	var/turf/origin = get_turf(entry_vent)
+	var/travel_time = max(0, round(get_dist(loc, exit_vent.loc) / 2))
+	// Moving through the normal path updates the larva's plane across decks.
+	forceMove(exit_vent)
+	sleep(travel_time)
+	if(QDELETED(src) || generation != vent_travel_generation)
+		return
+	if(!QDELETED(exit_vent) && !exit_vent.welded)
+		if(prob(50))
+			visible_message(SPAN_NOTICE("You hear something squeezing through the ventilation ducts."), vision_distance = 2, visible_message_flags = LOCAL_MESSAGE)
+		sleep(travel_time)
+		if(QDELETED(src) || generation != vent_travel_generation)
+			return
+
+	var/turf/destination = (QDELETED(exit_vent) || exit_vent.welded) ? origin : get_turf(exit_vent)
+	stop_automated_movement()
+	forceMove(destination)
+	var/area/new_area = get_area(src)
+	new_area?.Entered(src)
+
 /obj/effect/spider/spiderling/process()
-	if(travelling_in_vent)
-		if(istype(src.loc, /turf))
-			travelling_in_vent = FALSE
-			entry_vent = null
-	else if(entry_vent)
-		if(get_dist(src, entry_vent) <= 1)
+	if(entry_vent || travelling_in_vent)
+		if(!travelling_in_vent && Adjacent(entry_vent))
 			if(entry_vent.network && entry_vent.network.normal_members.len)
 				var/list/vents = list()
 				for(var/obj/structure/machinery/atmospherics/unary/vent_pump/temp_vent in entry_vent.network.normal_members)
@@ -189,37 +218,7 @@
 				if(!vents.len)
 					entry_vent = null
 					return
-				var/obj/structure/machinery/atmospherics/unary/vent_pump/exit_vent = pick(vents)
-				var/current_vent_travel_generation = vent_travel_generation
-
-				spawn(rand(20,60))
-					if(!QDELETED(src) && current_vent_travel_generation == vent_travel_generation)
-						var/travel_time = round(get_dist(loc, exit_vent.loc) / 2)
-						travelling_in_vent = TRUE
-						loc = exit_vent
-						spawn(travel_time)
-							if(!QDELETED(src) && current_vent_travel_generation == vent_travel_generation)
-								if(!exit_vent || exit_vent.welded)
-									loc = entry_vent
-									entry_vent = null
-									return
-
-								if(prob(50))
-									visible_message(SPAN_NOTICE("You hear something squeezing through the ventilation ducts."), vision_distance = 2, visible_message_flags = LOCAL_MESSAGE)
-								sleep(travel_time)
-								// It's possible for the grem to get qdel'd during the sleep above this line.
-								if(QDELETED(src))
-									return
-
-								if(!exit_vent || exit_vent.welded)
-									loc = entry_vent
-									entry_vent = null
-									return
-								loc = exit_vent.loc
-								entry_vent = null
-								var/area/new_area = get_area(loc)
-								if(new_area)
-									new_area.Entered(src)
+				travel_through_vent(pick(vents))
 			else
 				entry_vent = null
 	else if(prob(25) && isturf(loc))

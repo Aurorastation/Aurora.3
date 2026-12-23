@@ -164540,11 +164540,11 @@
 /obj/effect/floor_decal/spline/plain{
 	dir = 6
 	},
+/obj/random/pottedplant,
 /obj/structure/window/reinforced/holowindow{
 	dir = 4
 	},
 /obj/structure/window/reinforced/holowindow,
-/obj/structure/machinery/vending/fitness,
 /turf/simulated/floor/holofloor/tiled,
 /area/horizon/holodeck/source_gym)
 "uUg" = (

@@ -14,7 +14,9 @@
 	name = "NanoMed Plus"
 	desc = "Medical drug dispenser."
 	icon_state = "med"
+	icon_deny = "med-deny"
 	icon_vend = "med-vend"
+	light_mask = "med-lightmask"
 	product_ads = "Go save some lives!;The best stuff for your medbay.;Only the finest tools.;Natural chemicals!;This stuff saves lives.;Don't you want some?;Ping!"
 	req_access = list(/datum/access/horizon/medical_equip::id)
 	vend_id = "meds"
@@ -40,6 +42,7 @@
 		/obj/item/reagent_containers/pill/perconol = 6,
 		/obj/item/reagent_containers/glass/beaker/medcup = 4,
 		/obj/item/storage/pill_bottle = 4,
+		/obj/item/storage/pill_bottle/inacusiate = 1,
 		/obj/item/reagent_containers/spray/sterilizine = 2
 	)
 	contraband = list(

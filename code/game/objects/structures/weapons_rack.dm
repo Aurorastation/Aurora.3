@@ -31,7 +31,8 @@
 /obj/structure/weapons_rack/Initialize(mapload)
 	..()
 	visual_holder = new()
-	visual_holder.vis_flags |= VIS_INHERIT_ID
+	// Keep the mask and its weapon previews together on the rack's current deck.
+	visual_holder.vis_flags |= VIS_INHERIT_ID | VIS_INHERIT_PLANE
 	visual_holder.appearance_flags |= KEEP_TOGETHER|RESET_TRANSFORM
 
 	//This is used to hide any stray pixels that the rifles could have, eg. for overboarding the rack sprite
@@ -163,7 +164,7 @@
 		transform_matrix.Translate((((world.icon_size/2)+BASE_OFFSET_RIFLE_SLOT) - world.icon_size) + (i*INTER_OFFSET_RIFLE_SLOT), 0)
 
 		//Why not the rifle itself you might ask? Because there's the safety icon on it
-		var/mutable_appearance/weapon_appearance = mutable_appearance(G.icon, G.icon_state, plane = src.plane, layer = G.layer)
+		var/mutable_appearance/weapon_appearance = mutable_appearance(G.icon, G.icon_state)
 		weapon_appearance.transform = transform_matrix
 
 		visual_holder.AddOverlays(weapon_appearance)

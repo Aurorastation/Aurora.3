@@ -1,4 +1,4 @@
-// Shared starting stock for the physical rack and the fitness dispenser.
+// Starting stock for the physical weight rack.
 #define GYM_WEIGHT_STOCK list( \
 	/obj/item/gym_dumbbell = 2, \
 	/obj/item/gym_dumbbell/twenty = 2, \
@@ -118,7 +118,6 @@
 
 /obj/structure/weight_rack/Initialize(mapload)
 	. = ..()
-	// Keep the rack's starting selection in sync with the fitness dispenser.
 	var/list/starting_weights = GYM_WEIGHT_STOCK
 	for(var/weight_type in starting_weights)
 		for(var/_ in 1 to starting_weights[weight_type])
@@ -551,23 +550,5 @@
 /obj/structure/weightlifter/stacklifter/Destroy()
 	stop_lift_animation()
 	return ..()
-
-/obj/structure/machinery/vending/fitness
-	name = "fitness equipment dispenser"
-	desc = "A dispenser for dumbbells and barbells. Return weights after use."
-	icon_state = /obj/structure/machinery/vending/actor::icon_state
-	icon_vend = /obj/structure/machinery/vending/actor::icon_vend
-	light_mask = /obj/structure/machinery/vending/actor::light_mask
-	light_color = /obj/structure/machinery/vending/actor::light_color
-	vend_id = "fitness"
-	vend_to_hands = FALSE
-	restock_items = TRUE
-	random_itemcount = FALSE
-	products = GYM_WEIGHT_STOCK
-
-/obj/item/vending_refill/fitness
-	name = "fitness equipment resupply canister"
-	vend_id = "fitness"
-	charges = 26
 
 #undef GYM_WEIGHT_STOCK

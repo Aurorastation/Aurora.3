@@ -36,7 +36,7 @@ GLOBAL_LIST_EMPTY(whiteboard_overlay_cache)
 		var/list/singleton_instances = GET_SINGLETON_SUBTYPE_MAP(overlay_choices_singleton)
 		for(var/i in singleton_instances)
 			var/singleton/whiteboard/S = GET_SINGLETON(i)
-			var/overlay_image = image(icon = icon, icon_state = S.icon_state)
+			var/overlay_image = image(icon = /obj/structure/whiteboard::icon, icon_state = S.icon_state)
 
 			GLOB.whiteboard_overlay_cache.Add(list(list(
 			"display_name" = S.name,
@@ -46,7 +46,7 @@ GLOBAL_LIST_EMPTY(whiteboard_overlay_cache)
 		)))
 
 	if(preset_overlay)
-		AddOverlays(preset_overlay)
+		update_icon(preset_overlay)
 
 /obj/structure/whiteboard/Move()
 	. = ..()
@@ -224,10 +224,10 @@ GLOBAL_LIST_EMPTY(whiteboard_overlay_cache)
 
 /obj/structure/whiteboard/portable/update_icon(choice)
 	ClearOverlays()
-	var/image/overlay_image = image(icon = 'icons/obj/whiteboard.dmi', icon_state = choice)
+	var/image/overlay_image = image(icon = /obj/structure/whiteboard::icon, icon_state = choice)
 	overlay_image.transform *= 0.5
-	overlay_image.pixel_x = -16
-	overlay_image.pixel_y = 2
+	overlay_image.pixel_w = -16
+	overlay_image.pixel_z = 2
 	AddOverlays(overlay_image)
 
 // ---- Whiteboard overlay singletons

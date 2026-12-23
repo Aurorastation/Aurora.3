@@ -63,6 +63,8 @@
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "lift"
 	icon_screen = null
+	light_range_on = MINIMUM_USEFUL_LIGHT_RANGE
+	light_power_on = 0.25
 	density = FALSE
 
 /obj/structure/machinery/computer/shuttle_control/lift/wall

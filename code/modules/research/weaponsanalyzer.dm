@@ -139,8 +139,9 @@
 		// Making gun sprite smaller and centering it where we want, cause dang they are thicc
 		Icon_used.Scale(round(Icon_used.Width() * 0.75), round(Icon_used.Height() * 0.75))
 		var/image/gun_overlay = image(Icon_used)
-		gun_overlay.pixel_x += 4
-		gun_overlay.pixel_y += 12
+		// Keep the preview on the analyzer's tile for SIDE_MAP draw ordering.
+		gun_overlay.pixel_w = 4
+		gun_overlay.pixel_z = 12
 		AddOverlays(gun_overlay)
 
 /obj/structure/machinery/r_n_d/weapons_analyzer/ui_data(mob/user)

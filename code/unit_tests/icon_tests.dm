@@ -2,6 +2,57 @@
 	name = "ICON STATE template"
 	groups = list("graphic")
 
+/datum/unit_test/icon_test/skybox
+	name = "Skybox: Oversized imagery stays out of map overlays"
+
+/datum/unit_test/icon_test/skybox/start_test()
+	var/atom/movable/screen/parallax_layer/skybox/events/effects = new
+	var/list/data = list()
+	data[effects.type] = list(image('icons/skybox/ionbox.dmi', "ions"), image('icons/skybox/radbox.dmi', "beam"))
+	effects.apply_skybox_layer_data(TRUE, data)
+	TEST_ASSERT(!length(effects.overlays), "An oversized storm was placed directly on the map.")
+	TEST_ASSERT(length(effects.vis_contents) == 5, "Expected all four ion frames and one radiation frame.")
+	effects.update_for_view(7)
+	effects.position_effect(48, 54)
+	TEST_ASSERT(effects.base_pixel_w + effects.offset_x == -48 && effects.base_pixel_z + effects.offset_y == -54, "Storms must track the eye independently of the planet offset.")
+	effects.position_effect(1, 512)
+	TEST_ASSERT(effects.base_pixel_w + effects.offset_x == -1 && effects.base_pixel_z + effects.offset_y == -256, "The storm must cover both map edges.")
+	effects.update_for_view("19x17")
+	effects.position_effect(512, 1)
+	TEST_ASSERT(effects.base_pixel_w + effects.offset_x == -192 && effects.base_pixel_z + effects.offset_y == -32, "A wider view must reserve texture on each side.")
+	for(var/atom/movable/screen/skybox_frame/frame in effects.vis_contents)
+		TEST_ASSERT(!frame.icon && length(frame.filters) == 1, "Skybox frame should sample the original texture through a layer filter.")
+
+	data[effects.type] = list(image('icons/skybox/electrobox.dmi', "lightning"))
+	effects.apply_skybox_layer_data(TRUE, data)
+	effects.position_effect(48, 54)
+	TEST_ASSERT(!effects.base_pixel_w && !effects.base_pixel_z && !effects.offset_x && !effects.offset_y, "View-sized effects must remain centred.")
+	TEST_ASSERT(!length(effects.vis_contents) && length(effects.overlays) == 1, "A normal-sized effect should replace every previous frame.")
+	effects.apply_skybox_layer_data(TRUE, list())
+	TEST_ASSERT(!length(effects.overlays) && effects.invisibility == INVISIBILITY_ABSTRACT, "Expired effects must clear and hide the layer.")
+	qdel(effects)
+	TEST_PASS("Storm layers switch between large, regular and empty content.")
+	return TRUE
+
+/datum/unit_test/icon_test/tradeshelves
+	name = "ICON STATES: Trade shelves have base, unpowered and stock sprites"
+
+/datum/unit_test/icon_test/tradeshelves/start_test()
+	for(var/obj/structure/machinery/smartfridge/tradeshelf/shelf as anything in typesof(/obj/structure/machinery/smartfridge/tradeshelf))
+		var/list/states = icon_states(initial(shelf.icon))
+		var/base_state = initial(shelf.icon_state)
+		var/list/required_states = list(base_state, "[base_state]-off")
+		if(initial(shelf.has_emissive))
+			required_states += "[base_state]-light-mask"
+		if(initial(shelf.contents_path))
+			for(var/tier in 1 to initial(shelf.display_tiers))
+				required_states += "[base_state][initial(shelf.contents_path)]-[tier]"
+		for(var/state in required_states)
+			TEST_ASSERT(state in states, "[shelf] is missing [state] in [initial(shelf.icon)]")
+
+	TEST_PASS("All trade shelf sprites are present.")
+	return TRUE
+
 /datum/unit_test/icon_test/closets
 	name = "CLOSET template"
 	// Matches logic in /obj/structure/closet/update_icons()

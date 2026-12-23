@@ -1,0 +1,8 @@
+author: Batrachophrenoboocosmomachia, geeves
+delete-after: True
+changes:
+  - refactor: "Ported the multilevel renderer from tgstation/tgstation#69115. Open shafts show the deck below with its lighting and shadows."
+  - qol: "Reduced the blur when looking through open shafts to half its previous strength at each depth, making lower decks easier to see."
+  - code_imp: "Reduced rendering work in multilevel views by sharing gas particle textures and skipping unused rendering layers."
+  - refactor: "Ported tgstation's appearance update system and consolidated how vision updates when changing glasses, night vision equipment, or organs."
+  - rscadd: "Updated glow effects on machinery and other objects, and refreshed the appearance of holopad holograms."

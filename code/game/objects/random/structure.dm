@@ -137,3 +137,24 @@ ABSTRACT_TYPE(/obj/random/table)
 		/obj/structure/table/wood/yew,
 		/obj/structure/table/reinforced/wood,
 	)
+
+/obj/random/reagentdispenser
+	name = "random reagent dispenser"
+	desc = "This is a random reagent dispenser."
+	icon_state = "reagent_tank"
+	spawnlist = list(
+		/obj/structure/reagent_dispensers/extinguisher,
+		/obj/structure/reagent_dispensers/watertank,
+		/obj/structure/reagent_dispensers/lube,
+		/obj/structure/reagent_dispensers/fueltank,
+	)
+
+/obj/random/reagentdispenser/junk
+	name = "random junk reagent dispenser"
+	desc = "This is a random reagent dispenser. They have a random (low) amount of reagents available."
+	spawnlist = list(
+		/obj/structure/reagent_dispensers/extinguisher/junk,
+		/obj/structure/reagent_dispensers/watertank/junk,
+		/obj/structure/reagent_dispensers/lube/junk,
+		/obj/structure/reagent_dispensers/fueltank/junk,
+	)

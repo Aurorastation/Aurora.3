@@ -69,3 +69,8 @@
 
 /// Sectors that block canon odysseys for reasons. Usually an ongoing remote/exclusive event arc area that shouldn't have canon odysseys muddling up (EG. the Horizon finds itself isolated and on its own). Very narrow use case. Not to be applied liberally.
 #define ALL_EVENT_ONLY_SECTORS list(SECTOR_CRESCENT_EXPANSE_FAR) //SECTOR_CRESCENT_EXPANSE_FAR for duration of horizon's first visit there. feel free to remove if still here after that
+
+/// Broadcast stuff (lore radios, random radio transmissions)
+#define RADIO_BROADCASTS "broadcasts"
+#define RADIO_NEXT_BROADCAST "next_broadcast"
+#define RADIO_BROADCAST_INDEX "broadcast_index"

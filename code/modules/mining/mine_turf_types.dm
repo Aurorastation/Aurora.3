@@ -2,6 +2,8 @@
 /turf/simulated/lava
 	name = "lava"
 	desc = "Liquid rock; it can melt flesh from bone in seconds."
+	plane = FLOOR_PLANE
+	layer = LOW_FLOOR_LAYER
 	icon = 'icons/turf/smooth/lava.dmi'
 	icon_state = "smooth"
 	gender = PLURAL

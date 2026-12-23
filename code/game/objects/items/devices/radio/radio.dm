@@ -9,19 +9,18 @@ var/global/list/default_internal_channels = list(
 	num2text(COMM_FREQ)= list(/datum/access/horizon/heads::id),
 	num2text(ENG_FREQ) = list(/datum/access/horizon/engine_equip::id, /datum/access/horizon/atmospherics::id),
 	num2text(MED_FREQ) = list(/datum/access/horizon/medical_equip::id),
-	num2text(MED_I_FREQ)=list(/datum/access/horizon/medical_equip::id),
 	num2text(SEC_FREQ) = list(/datum/access/horizon/security::id),
-	num2text(SEC_I_FREQ)=list(/datum/access/horizon/security::id),
+	num2text(INT_FREQ) = list(/datum/access/horizon/security::id),
 	num2text(PEN_FREQ) = list(/datum/access/horizon/armory::id),
-	num2text(SCI_FREQ) = list(/datum/access/horizon/tox::id,/datum/access/horizon/robotics::id,/datum/access/horizon/xenobiology::id,/datum/access/horizon/xenobotany::id),
-	num2text(SUP_FREQ) = list(/datum/access/horizon/cargo::id),
+	num2text(SCI_FREQ) = list(/datum/access/horizon/tox::id,/datum/access/horizon/xenobiology::id,/datum/access/horizon/xenobotany::id),
+	num2text(SUP_FREQ) = list(/datum/access/horizon/cargo::id, /datum/access/horizon/robotics::id, /datum/access/horizon/mining::id),
+	num2text(HAIL_FREQ) = list(/datum/access/horizon/cargo::id, /datum/access/horizon/robotics::id, /datum/access/horizon/mining::id),
 	num2text(SRV_FREQ) = list(/datum/access/horizon/janitor::id, /datum/access/horizon/hydroponics::id)
 )
 
 var/global/list/default_medbay_channels = list(
 	num2text(PUB_FREQ) = list(),
-	num2text(MED_FREQ) = list(/datum/access/horizon/medical_equip::id),
-	num2text(MED_I_FREQ) = list(/datum/access/horizon/medical_equip::id)
+	num2text(MED_FREQ) = list(/datum/access/horizon/medical_equip::id)
 )
 
 var/global/list/default_expedition_channels = list(
@@ -199,7 +198,7 @@ var/global/list/default_interrogation_channels = list(
 			AddOverlays(powered_overlay)
 		var/mutable_appearance/emissive_overlay = mutable_appearance(icon, overlay_power_emissive);
 		if(emissive_overlay)
-			AddOverlays(emissive_appearance(emissive_overlay.icon, emissive_overlay.icon_state))
+			AddOverlays(emissive_appearance(emissive_overlay.icon, emissive_overlay.icon_state, src))
 
 /obj/item/radio/proc/is_on()
 	return on
@@ -566,7 +565,7 @@ var/global/list/default_interrogation_channels = list(
 		return user.shared_ui_interaction(src)
 	return ..()
 
-/obj/item/radio/proc/autosay(var/message, var/from, var/channel) //BS12 EDIT
+/obj/item/radio/proc/autosay(var/message, var/from, var/channel, var/language = get_default_language(), var/say_verb = "states") //BS12 EDIT
 	var/datum/radio_frequency/connection = null
 	if(channel && channels && channels.len > 0)
 		if(channel == "department")
@@ -585,7 +584,7 @@ var/global/list/default_interrogation_channels = list(
 	if (!istype(connection))
 		return
 
-	var/datum/signal/subspace/vocal/signal = new(src, connection.frequency, WEAKREF(src), get_default_language(), message, "states")
+	var/datum/signal/subspace/vocal/signal = new(src, connection.frequency, WEAKREF(src), language, message, say_verb)
 	signal.data["name"] = from
 	signal.send_to_receivers()
 
@@ -1055,7 +1054,7 @@ var/global/list/default_interrogation_channels = list(
 // Medical Phone
 /obj/item/radio/phone/medbay/Initialize()
 	. = ..()
-	set_frequency(MED_I_FREQ)
+	set_frequency(MED_FREQ)
 	internal_channels = default_medbay_channels.Copy()
 
 // All-channel Radio

@@ -4,7 +4,7 @@
 	icon_state = "ore"
 	randpixel = 8
 	w_class = WEIGHT_CLASS_SMALL
-	throwforce = 10
+	throwforce = 8
 	var/datum/geosample/geologic_data
 	var/material
 
