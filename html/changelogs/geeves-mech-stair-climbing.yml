@@ -1,3 +1,4 @@
 author: geeves
 changes:
   - bugfix: "Mechs can now go up stairs again."
+  - bugfix: "Fixed some misc issues related to mechs, like hover thruster runtimes, power cell runtimes, burn and brute damage, etc"

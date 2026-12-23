@@ -550,13 +550,7 @@
 	return TRUE
 
 /obj/vehicle/can_fall(turf/below, turf/simulated/open/dest = src.loc)
-	if (flying)
-		return FALSE
-
-	if (LAZYLEN(dest.climbers) && (src in dest.climbers))
-		return FALSE
-
-	if (!dest.is_hole)
+	if(flying || !istype(dest) || !dest.is_hole)
 		return FALSE
 
 	// See if something prevents us from falling.
