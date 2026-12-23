@@ -1,0 +1,63 @@
+################################
+# Example Changelog File
+#
+# Note: This file, and files beginning with ".", and files that don't end in ".yml" will not be read. If you change this file, you will look really dumb.
+#
+# Your changelog will be merged with a master changelog. (New stuff added only, and only on the date entry for the day it was merged.)
+# After it is successfully merged, your changelog file will be removed.
+#
+# Valid Prefixes:
+#   bugfix
+#     - (fixes bugs)
+#   wip
+#     - (work in progress)
+#   qol
+#     - (quality of life)
+#   soundadd
+#     - (adds a sound)
+#   sounddel
+#     - (removes a sound)
+#   rscadd
+#     - (adds a feature)
+#   rscdel
+#     - (removes a feature)
+#   imageadd
+#     - (adds an image or sprite)
+#   imagedel
+#     - (removes an image or sprite)
+#   spellcheck
+#     - (fixes spelling or grammar)
+#   experiment
+#     - (experimental change)
+#   balance
+#     - (balance changes)
+#   code_imp
+#     - (misc internal code change)
+#   refactor
+#     - (refactors code)
+#   config
+#     - (makes a change to the config files)
+#   admin
+#     - (makes changes to administrator tools)
+#   server
+#     - (miscellaneous changes to server)
+#################################
+
+# Your name.
+author: GeneralCamo
+
+# Any changes you've made.  See valid prefix list above.
+# INDENT WITH TWO SPACES.  NOT TABS.  SPACES.
+# SCREW THIS UP AND IT WON'T WORK.
+# Please surround your changes in  double quotes ("). It works without them, but if you use certain characters it screws up compiling. The quotes will not show up in the changelog.
+changes:
+  - rscadd: "Added the ability to append labels, information buttons, and single-choice automatic selection to radial menus."
+  - rscadd: "Certain surgery steps that have multiple options now give a radial display of their options, rather than an input list."
+  - balance: "Thick material clothing now blocks surgery in addition to blocking syringes."
+  - bugfix: "Accessories and pants are now checked for thick material flags."
+  - balance: "Boxing gloves, SWAT gloves, firesuits, insulated gloves, arm guards, leg guards, and firesuits are now marked as thick material."
+  - refactor: "Refactored surgery steps to use shared checks, common procs, and common variables."
+  - balance: "Impaired vision now provides a penalty to surgery."
+  - bugfix: "All surgery steps now correctly define shock floors."
+  - rscadd: "Laser swords are an acceptable alternative surgery tool for laser incisions, at 5% efficiency."
+  - rscadd: "Extreme cut wounds allow bypassing incisions."
