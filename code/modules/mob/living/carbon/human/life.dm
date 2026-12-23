@@ -1589,7 +1589,13 @@
 
 	var/datum/changeling/changeling = get_antag_datum(MODE_CHANGELING)
 	var/local_view = !client || client.eye == src || client.eye == loc || client.eye == z_eye
-	set_thermal_vision(local_view && (equipment_thermal_vision || changeling?.using_thermals))
+	// The pits sense heat at the snout, so cameras and magnifying optics cannot extend their reach.
+	var/using_pits = FALSE
+	if(heat_pits_active && local_view && stat == CONSCIOUS && (!client || client.view == world.view))
+		using_pits = has_organ(BP_HEAD) && !get_covering_equipped_item(FACE)
+		if(using_pits)
+			lighting_cutoff = max(lighting_cutoff, LIGHTING_CUTOFF_MEDIUM)
+	set_thermal_vision(local_view && (equipment_thermal_vision || changeling?.using_thermals || using_pits))
 
 	var/list/vision = get_accumulated_vision_handlers()
 	var/new_sight = sight | vision[1]

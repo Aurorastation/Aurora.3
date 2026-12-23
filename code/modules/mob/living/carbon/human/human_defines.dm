@@ -110,6 +110,9 @@
 	var/equipment_prescription				// Eye prescription granted by equipped items
 	var/list/equipment_overlays = list()	// Extra overlays from equipped items
 
+	/// An Unathi's choice persists while clothing temporarily covers their snout.
+	var/heat_pits_active = FALSE
+
 	var/is_noisy = FALSE		// if TRUE, movement should make sound.
 	var/bodyfall_sound = SFX_BODYFALL
 	var/footsound = SFX_FOOTSTEP_BLANK
