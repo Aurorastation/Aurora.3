@@ -19,7 +19,6 @@
 
 /singleton/surgery_step/generic/prepare_face
 	shock_level = 20
-	shock_level = 20
 	allowed_tools = list(
 	TOOL_RETRACTOR = 100,
 	/obj/item/material/knife/tacknife = 75
@@ -50,7 +49,6 @@
 
 
 /singleton/surgery_step/generic/alter_face
-	shock_level = 20
 	shock_level = 20
 	name = "Alter Face"
 	allowed_tools = list(
