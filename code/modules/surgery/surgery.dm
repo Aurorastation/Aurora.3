@@ -336,6 +336,10 @@
 			if(ishuman(user))
 				var/mob/living/carbon/human/human_surgeon = user
 				success_rate -= round(human_surgeon.shock_stage * 0.5)
+				if(human_surgeon.eye_blurry)
+					success_rate -= 20
+				if(human_surgeon.eye_blind)
+					success_rate -= 60
 
 			// Apply any modifier from the surgical surface being used.
 			if(!standing_self_surgery_only)
