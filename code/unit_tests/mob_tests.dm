@@ -380,7 +380,28 @@
 	TEST_ASSERT(site, "No test turf is available.")
 	var/mob/living/carbon/human/user = new(site)
 	var/datum/gas_mixture/air = new(CELL_VOLUME, T20C)
+	TEST_ASSERT(!air.thermal_air_tint(), "Empty air retained a thermal tint.")
 	air.adjust_gas(GAS_OXYGEN, MOLES_CELLSTANDARD)
+	TEST_ASSERT(!air.thermal_air_tint(), "Room temperature air obscured the view.")
+	air.temperature = T20C - THERMAL_NEUTRAL_RANGE
+	TEST_ASSERT(!air.thermal_air_tint(), "Small temperature changes should stay invisible.")
+	air.temperature = T0C
+	var/list/cold = rgb2num(air.thermal_air_tint())
+	air.temperature = T0C + 40
+	var/list/warm = rgb2num(air.thermal_air_tint())
+	air.temperature = THERMAL_FLAME_TEMPERATURE
+	var/list/hot = rgb2num(air.thermal_air_tint())
+	var/list/threshold = rgb2num(THERMAL_BLOOM_THRESHOLD)
+	TEST_ASSERT(cold[3] > cold[1] && warm[1] > warm[3], "Hot and cold air should have distinct colours.")
+	TEST_ASSERT(hot[4] > warm[4] && warm[4] > 0 && hot[4] < 128, "Air temperature should control a translucent tint.")
+	TEST_ASSERT(hot[1] < threshold[1], "Hot air triggered wide bloom.")
+	air.adjust_gas(GAS_OXYGEN, -MOLES_CELLSTANDARD / 2)
+	var/list/thin = rgb2num(air.thermal_air_tint())
+	TEST_ASSERT(thin[4] < hot[4], "Venting the room did not dim its heat.")
+	air.adjust_gas(GAS_OXYGEN, -MOLES_CELLSTANDARD / 2)
+	TEST_ASSERT(!air.thermal_air_tint(), "Vacuum retained a hot gas reading.")
+	air.adjust_gas(GAS_OXYGEN, MOLES_CELLSTANDARD)
+	air.temperature = T20C
 	user.bodytemperature = T0C + 37
 	user.update_thermal_signature(air)
 	var/atom/movable/render_step/thermal/body = locate() in user.vis_contents

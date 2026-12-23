@@ -4,6 +4,10 @@
 	var/client/observer
 	/// Turf to image. Reuse tiles where successive shadows overlap.
 	var/list/shadows = list()
+	/// Private thermal readings beneath the wearer's visible heat sources.
+	var/list/air_overlays = list()
+	/// Last displayed tint by turf, so an unchanged room needs no filter updates.
+	var/list/air_tints
 
 /datum/thermal_occlusion/New(mob/wearer)
 	..()
@@ -19,7 +23,11 @@
 	if(observer)
 		for(var/turf/tile as anything in shadows)
 			observer.images -= shadows[tile]
+		for(var/turf/tile as anything in air_overlays)
+			observer.images -= air_overlays[tile]
 	shadows.Cut()
+	air_overlays.Cut()
+	air_tints = null
 	observer = null
 	viewer = null
 	return ..()
@@ -44,8 +52,6 @@
 	for(var/turf/tile as anything in shadows - blocked)
 		removed += shadows[tile]
 		shadows -= tile
-	if(length(removed))
-		observer.images -= removed
 
 	var/list/added = list()
 	for(var/turf/tile as anything in blocked - shadows)
@@ -54,8 +60,59 @@
 		mask.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 		shadows[tile] = mask
 		added += mask
+	refresh_air(blocked, added, removed)
+	if(length(removed))
+		observer.images -= removed
 	if(length(added))
 		observer.images += added
+
+/// Only sample visible columns. Reading zone air directly avoids waking ZAS on every step.
+/datum/thermal_occlusion/proc/refresh_air(list/blocked, list/added, list/removed)
+	var/list/readings = list()
+	var/list/visible = list()
+	if(observer.eye)
+		for(var/turf/top in view(observer.view, observer.eye))
+			var/turf/tile = top
+			while(tile && !blocked[tile])
+				var/turf/simulated/site = tile
+				if(istype(site) && !site.density && !(site.blocks_air & AIR_BLOCKED) && site.zone?.air && !site.zone.invalid)
+					var/datum/gas_mixture/air = site.zone.air
+					if(isnull(readings[air]))
+						readings[air] = air.thermal_air_tint()
+					if(readings[air])
+						visible[site] = readings[air]
+				if(!tile.is_hole)
+					break
+				tile = GET_TURF_BELOW(tile)
+
+	for(var/turf/tile as anything in air_overlays - visible)
+		removed += air_overlays[tile]
+		air_overlays -= tile
+	for(var/turf/tile as anything in visible)
+		if(air_tints && air_tints[tile] == visible[tile])
+			continue
+		var/image/overlay = air_overlays[tile]
+		if(!overlay)
+			overlay = image('icons/effects/effects.dmi', tile, "white", TURF_LAYER)
+			SET_PLANE(overlay, THERMAL_PLANE, tile)
+			overlay.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+			air_overlays[tile] = overlay
+			added += overlay
+		overlay.filters = filter(type = "color", color = visible[tile])
+	air_tints = visible
+
+/// Compare air against room temperature. Thin gas fades out and even very hot air
+/// stays translucent and below the wide bloom threshold reserved for hot objects.
+/datum/gas_mixture/proc/thermal_air_tint()
+	var/delta = temperature - T20C
+	var/contrast = max(0, abs(delta) - THERMAL_NEUTRAL_RANGE)
+	var/density = min(1, total_moles / MOLES_CELLSTANDARD)
+	var/opacity = round(120 * density * contrast / (contrast + 20), 4)
+	if(opacity <= 0)
+		return FALSE
+	if(delta > 0)
+		return rgb(240, 92, 24, opacity)
+	return rgb(36, 170, 248, opacity)
 
 /// Index barriers once per visible deck. A directional pane blocks the edge on either approach.
 /datum/thermal_occlusion/proc/collect_shadows(turf/origin, radius_x, radius_y, list/blocked)
