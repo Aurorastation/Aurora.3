@@ -296,14 +296,17 @@
 
 	var/mob/living/carbon/human/synthetic = new(site, SPECIES_IPC)
 	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in synthetic.vis_contents), "Synthetic body emitted organic heat.")
+	synthetic.set_stat(DEAD)
+	TEST_ASSERT_NULL(synthetic.corpse_temperature, "A dead synthetic acquired residual body heat.")
 	qdel(synthetic)
 
 	var/mob/living/simple_animal/corgi/pet = new(site)
 	pet.set_stat(UNCONSCIOUS)
 	TEST_ASSERT(locate(/atom/movable/render_step/thermal) in pet.vis_contents, "Unconscious animal lost its heat signature.")
 	pet.set_stat(DEAD)
-	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in pet.vis_contents), "Dead animal retained its heat signature.")
+	TEST_ASSERT(locate(/atom/movable/render_step/thermal) in pet.vis_contents, "A freshly dead animal lost its heat signature.")
 	pet.set_stat(CONSCIOUS)
+	TEST_ASSERT_NULL(pet.corpse_temperature, "A revived animal retained its corpse temperature.")
 	TEST_ASSERT(locate(/atom/movable/render_step/thermal) in pet.vis_contents, "Revived animal lost its heat signature.")
 	qdel(pet)
 
@@ -324,7 +327,62 @@
 	generator.process()
 	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in generator.vis_contents), "A cold generator should not glow.")
 	qdel(generator)
-	TEST_PASS("Living bodies and hot generators produce signatures only while eligible.")
+	TEST_PASS("Organic bodies and hot generators produce signatures only while eligible.")
+	return TRUE
+
+/datum/unit_test/thermal_cooling
+	name = "MOB: Residual body heat follows clothing and local atmospheric conditions"
+	groups = list("mob")
+
+/datum/unit_test/thermal_cooling/start_test()
+	var/turf/site = length(GLOB.tdome1) ? get_turf(pick(GLOB.tdome1)) : locate(/turf/simulated/floor)
+	TEST_ASSERT(site, "No test turf is available.")
+	var/datum/gas_mixture/air = new(CELL_VOLUME, T20C)
+	air.adjust_gas(GAS_OXYGEN, MOLES_CELLSTANDARD)
+
+	var/mob/living/carbon/human/user = new(site)
+	user.bodytemperature = T0C + 37
+	user.set_stat(DEAD)
+	var/atom/movable/render_step/thermal/body = locate() in user.vis_contents
+	TEST_ASSERT(body && body.sampled_temperature == round(user.bodytemperature, 0.25), "Death did not preserve the body's temperature.")
+	user.adjust_corpse_temperature(air, 120)
+	user.update_thermal_signature()
+	var/uncovered = user.corpse_temperature
+	TEST_ASSERT(uncovered > T20C && uncovered < user.bodytemperature, "Exposed body did not cool gradually.")
+	TEST_ASSERT_EQUAL(body.sampled_temperature, round(uncovered, 0.25), "Thermal signature did not track cooling.")
+	TEST_ASSERT_EQUAL(user.bodytemperature, T0C + 37, "Thermal vision changed medical body temperature.")
+	user.adjust_corpse_temperature(air, 600)
+	user.update_thermal_signature()
+	TEST_ASSERT(!(locate(/atom/movable/render_step/thermal) in user.vis_contents), "A room-temperature corpse retained a signature.")
+
+	user.set_stat(CONSCIOUS)
+	TEST_ASSERT(locate(/atom/movable/render_step/thermal) in user.vis_contents, "Revival did not restore living body heat.")
+	var/obj/item/clothing/suit/storage/hooded/wintercoat/coat = new(site)
+	TEST_ASSERT(user.equip_to_slot_if_possible(coat, slot_wear_suit_str), "Could not equip a winter coat.")
+	user.set_stat(DEAD)
+	user.adjust_corpse_temperature(air, 120)
+	TEST_ASSERT(user.corpse_temperature > uncovered && user.corpse_temperature < user.bodytemperature, "A winter coat should slow cooling.")
+	qdel(coat)
+
+	user.reset_corpse_temperature()
+	air.adjust_gas(GAS_OXYGEN, -MOLES_CELLSTANDARD / 2)
+	user.adjust_corpse_temperature(air, 120)
+	var/thin_air = user.corpse_temperature
+	TEST_ASSERT(thin_air > uncovered && thin_air < user.bodytemperature, "Lower pressure should reduce heat loss.")
+	user.reset_corpse_temperature()
+	air.remove(air.total_moles)
+	air.temperature = 0
+	user.adjust_corpse_temperature(air, 120)
+	TEST_ASSERT(user.corpse_temperature > thin_air && user.corpse_temperature < user.bodytemperature, "A vacuum should allow slow radiative heat loss.")
+
+	air.temperature = T0C - 20
+	air.adjust_gas(GAS_OXYGEN, MOLES_CELLSTANDARD)
+	user.adjust_corpse_temperature(air, 600)
+	user.update_thermal_signature()
+	body = locate() in user.vis_contents
+	TEST_ASSERT(body && body.sampled_temperature < T0C, "A frozen body should register as cold.")
+	qdel(user)
+	TEST_PASS("Residual heat fades with exposure, without changing medical temperature.")
 	return TRUE
 
 /datum/unit_test/thermal_sources

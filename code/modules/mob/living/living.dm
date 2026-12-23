@@ -988,14 +988,24 @@ default behaviour is:
 	if(footstep_sound)
 		SEND_SIGNAL(src, COMSIG_MOB_ADD_FOOTSTEP_SOUND, src, footstep_sound)
 
-/// Fire is a separate heat source. Only living organic bodies emit body heat.
+/mob/living/proc/has_body_heat()
+	return (iscarbon(src) || isanimal(src)) && !isSynthetic()
+
+/// Capture the body itself, even when flames or a cloak mask it. Map-load corpses are already cold.
+/mob/living/proc/reset_corpse_temperature()
+	corpse_temperature = null
+	if(stat == DEAD && SSATOMS_IS_PROBABLY_DONE && has_body_heat())
+		corpse_temperature = bodytemperature
+	update_thermal_signature()
+
+/// Fire overrides the surface temperature until extinguished.
 /mob/living/proc/update_thermal_signature(datum/gas_mixture/environment)
 	if(cloaked)
 		set_thermal_signature(null)
 	else if(on_fire && fire_stacks > 0)
 		set_thermal_signature(fire_burn_temperature(environment))
-	else if(stat != DEAD && (iscarbon(src) || isanimal(src)) && !isSynthetic())
-		set_thermal_signature(bodytemperature)
+	else if(has_body_heat())
+		set_thermal_signature(stat == DEAD ? corpse_temperature : bodytemperature)
 	else
 		set_thermal_signature(null)
 
