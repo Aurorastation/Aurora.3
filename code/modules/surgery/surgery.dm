@@ -227,6 +227,34 @@
 	var/list/choices = get_organ_choices(target, target_zone)
 	return !QDELETED(selected_organ) && choices[selected_organ.organ_tag] == selected_organ
 
+/// Checks the original active item, including grippers, and the same incapacitation states as do_mob.
+/singleton/surgery_step/proc/can_continue_surgery(mob/living/user, obj/item/held_item)
+	return user.get_active_hand() == held_item && !user.stat && !user.weakened && !user.stunned
+
+/singleton/surgery_step/proc/wait_for_surgery(mob/living/user, mob/living/carbon/patient, duration)
+	var/obj/item/held_item = user.get_active_hand()
+	var/interruption = do_after_detailed(user, duration, patient, DO_SHOW_PROGRESS | DO_BOTH_CAN_TURN, INCAPACITATION_NONE, extra_checks = CALLBACK(src, PROC_REF(can_continue_surgery), user, held_item))
+	if(QDELETED(user))
+		return FALSE
+
+	switch(interruption)
+		if(FALSE)
+			return TRUE
+		if(DO_MISSING_TARGET)
+			FEEDBACK_FAILURE(user, "Your patient is no longer available for surgery.")
+		if(DO_USER_CAN_MOVE)
+			FEEDBACK_FAILURE(user, "You moved and interrupted the surgery.")
+		if(DO_TARGET_CAN_MOVE)
+			FEEDBACK_FAILURE(user, "Your patient moved and interrupted the surgery.")
+		if(DO_EXTRA_CHECKS)
+			if(user.stat || user.weakened || user.stunned)
+				FEEDBACK_FAILURE(user, "You became incapacitated and could not continue the surgery.")
+			else
+				FEEDBACK_FAILURE(user, "You changed your active item and interrupted the surgery.")
+		else
+			FEEDBACK_FAILURE(user, "The surgery was interrupted.")
+	return FALSE
+
 /// Does stuff to begin the step, usually just printing messages. Moved germs transfering and bloodying here too
 /singleton/surgery_step/proc/begin_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
@@ -392,15 +420,17 @@
 					success_rate += (skill_level - required_level) * S.skill_diff_fail_modifier
 			// End of skill modifier checks
 
-			if(prob(success_rate) && do_mob(user, M, duration))
+			var/passed_success_roll = prob(success_rate)
+			var/interrupted = passed_success_roll && !S.wait_for_surgery(user, M, duration)
+			if(passed_success_roll && !interrupted)
 				if((!ishuman(patient) || patient.get_organ(zone) == operated_limb) && S.can_finish(user, M, zone, tool, standing_self_surgery_only))
 					S.end_step(user, M, zone, tool)
 				else
 					FEEDBACK_FAILURE(user, "You can no longer perform that surgical step.")
-			else if ((tool in user.contents) && user.Adjacent(M))
+			else if(!QDELETED(user) && !QDELETED(M) && (tool in user.contents) && user.Adjacent(M))
 				S.fail_step(user, M, zone, tool)
-			else
-				to_chat(user, SPAN_WARNING("You must remain close to your patient to conduct surgery."))
+			else if(!interrupted)
+				FEEDBACK_FAILURE(user, "You must remain close to your patient to conduct surgery.")
 			if(!QDELETED(M))
 				M.op_stage.selected_organs -= zone
 				M.op_stage.in_progress -= zone
