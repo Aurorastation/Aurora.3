@@ -222,7 +222,8 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 /// Sample the same flame temperature for visible light and thermal vision.
 /obj/hotspot/proc/update_fire_color(env_temperature)
 	var/temperature = max(4000*sqrt(firelevel/GLOB.vsc.fire_firelevel_multiplier), env_temperature)
-	set_thermal_signature(temperature)
+	// Use the air overlay's reference point so active flames stay visible when the gas reaches their temperature.
+	set_thermal_signature(temperature, T20C)
 	return heat2color(temperature)
 
 /obj/hotspot/Destroy()
