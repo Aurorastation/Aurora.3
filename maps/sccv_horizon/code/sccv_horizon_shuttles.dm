@@ -75,7 +75,7 @@
 	name = "ICV Raskolnikov"
 	current_location = "nav_merc_start"
 	landmark_transition = "nav_merc_interim"
-	dock_target = "merc_shuttle"
+	dock_target = "airlock_shuttle_mercenary"
 	warmup_time = 10
 	move_time = 75
 	shuttle_area = /area/shuttle/mercenary
@@ -89,6 +89,13 @@
 	announcer = "SCCV Horizon Sensor Array"
 	arrival_message = "Attention, the radar systems have detected a spacecraft approaching the ship's perimeter."
 	departure_message = "Attention, the radar systems have detected a spacecraft leaving the ship's perimeter. "
+
+/obj/effect/map_effect/marker/airlock/shuttle/mercenary
+	name = "ICV Raskolnikov"
+	shuttle_tag = "ICV Raskolnikov"
+	master_tag = "airlock_shuttle_mercenary"
+	req_access = list(/datum/access/antag/syndicate::id)
+	req_one_access = null
 
 /obj/effect/shuttle_landmark/merc_ship/base
 	name = "Mercenary Base"
