@@ -2,7 +2,6 @@
 
 /datum/ai_holder/simple_animal/hostile/psiren
 	use_pathfinding = TRUE
-	combat_use_pathfinding = TRUE
 	/// Whether this psiren actively seeks out psionically sensitive players while idle.
 	var/hunt_psionics = FALSE
 	/// Weakref to the current psionically sensitive player this psiren is hunting while idle.

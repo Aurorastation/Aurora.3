@@ -14,7 +14,7 @@
 	sample_data = null
 
 /mob/living/simple_animal/illusion/technomancer
-	ai_holder_type = /datum/ai_holder
+	ai_holder_type = /datum/ai_holder/simple_animal/inert/pathfinding
 
 /mob/living/simple_animal/illusion/update_icon() // We don't want the appearance changing AT ALL unless by copy_appearance().
 	return

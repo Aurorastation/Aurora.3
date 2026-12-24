@@ -117,8 +117,8 @@
 	var/base_wander_delay = 2
 	/// Earliest world time for the next movement that checks the holder's movement cooldown.
 	var/next_movement = 0
-	/// Allows pathfinding in combat stances even when [use_pathfinding] is off.
-	var/combat_use_pathfinding = TRUE
+	/// Opts into pathfinding in combat stances even when [use_pathfinding] is off.
+	var/combat_use_pathfinding = FALSE
 	/// Allows pathfinding for directed movement in any stance, including ordinary destinations and following.
 	var/use_pathfinding = FALSE
 	/// Remaining path. The first entry is the next turf to enter.

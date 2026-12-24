@@ -203,6 +203,9 @@
 	var/turf/current_turf = original_turf
 	var/turf/lag_turf = original_turf
 	var/datum/can_pass_info/pass_info = src.pass_info
+	var/static/list/east_west = list(EAST, WEST)
+	var/static/list/north_south = list(NORTH, SOUTH)
+	var/list/side_directions = (heading & (NORTH|SOUTH)) ? east_west : north_south
 
 	while(TRUE)
 		if(path)
@@ -227,27 +230,14 @@
 		if(parent_node && parent_node.number_tiles + steps_taken > max_distance)
 			return
 
-		var/interesting = FALSE // have we found a forced neighbor that would make us add this turf to the open list?
-
-		switch(heading)
-			if(NORTH)
-				if(STEP_NOT_HERE_BUT_THERE(current_turf, WEST, NORTHWEST) || STEP_NOT_HERE_BUT_THERE(current_turf, EAST, NORTHEAST) \
-					|| TURF_CANT_WE_CAN(get_step(current_turf, EAST), NORTH, current_turf, NORTHEAST) || TURF_CANT_WE_CAN(get_step(current_turf, WEST), NORTH, current_turf, NORTHWEST))
-					interesting = TRUE
-			if(SOUTH)
-				if(STEP_NOT_HERE_BUT_THERE(current_turf, WEST, SOUTHWEST) || STEP_NOT_HERE_BUT_THERE(current_turf, EAST, SOUTHEAST) \
-					|| TURF_CANT_WE_CAN(get_step(current_turf, EAST), SOUTH, current_turf, SOUTHEAST) || TURF_CANT_WE_CAN(get_step(current_turf, WEST), SOUTH, current_turf, SOUTHWEST))
-					interesting = TRUE
-			if(EAST)
-				if(STEP_NOT_HERE_BUT_THERE(current_turf, NORTH, NORTHEAST) || STEP_NOT_HERE_BUT_THERE(current_turf, SOUTH, SOUTHEAST) \
-					|| TURF_CANT_WE_CAN(get_step(current_turf, SOUTH), EAST, current_turf, SOUTHEAST) || TURF_CANT_WE_CAN(get_step(current_turf, NORTH), EAST, current_turf, NORTHEAST))
-					interesting = TRUE
-			if(WEST)
-				if(STEP_NOT_HERE_BUT_THERE(current_turf, NORTH, NORTHWEST) || STEP_NOT_HERE_BUT_THERE(current_turf, SOUTH, SOUTHWEST) \
-					|| TURF_CANT_WE_CAN(get_step(current_turf, SOUTH), WEST, current_turf, SOUTHWEST) || TURF_CANT_WE_CAN(get_step(current_turf, NORTH), WEST, current_turf, NORTHWEST))
-					interesting = TRUE
-
-		if(interesting)
+		for(var/side_direction in side_directions)
+			var/turf/side_turf = get_step(current_turf, side_direction)
+			var/turf/diagonal_turf = get_step(current_turf, heading | side_direction)
+			// A blocked side step or a border blocking the side tile's forward step can force the same diagonal.
+			if(CAN_STEP(current_turf, side_turf, simulated_only, pass_info, avoid) && CAN_STEP(side_turf, diagonal_turf, simulated_only, pass_info, avoid))
+				continue
+			if(!CAN_STEP(current_turf, diagonal_turf, simulated_only, pass_info, avoid))
+				continue
 			var/datum/jps_node/newnode = new(current_turf, parent_node, steps_taken)
 			if(parent_node) // if we're a diagonal subscan, we'll handle adding ourselves to the heap in the diag
 				open.insert(newnode)

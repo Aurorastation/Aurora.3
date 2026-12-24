@@ -169,6 +169,8 @@
 		var/turf/supply_turf = supply.loc
 		var/list/route
 		if(!holder.Adjacent(supply))
+			if(!uses_pathfinding())
+				continue
 			route = get_path(supply_turf, 1, 7)
 			if(QDELETED(src) || QDELETED(holder) || get_turf(holder) != origin || target != search_target || destination != previous_destination || commanding_spell || cover_fire_order || combat_cover || weapon_supply || !holder.AINeedsWeaponSupplies() || should_flee())
 				return
