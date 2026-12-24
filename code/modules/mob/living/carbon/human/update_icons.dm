@@ -110,7 +110,7 @@ There are several things that need to be remembered:
 	var/image/I = overlay
 	if(I.generate_mob_emissive_blocker && H)
 		I.ReplacePlaneOverlayBlocker(H)
-	target += order_worn_overlay(I, plane_sibling_order)
+	target += order_worn_overlay(I, plane_sibling_order, H)
 	if(LAZYLEN(I.plane_overlay_siblings))
 		for(var/sibling in I.plane_overlay_siblings)
 			append_overlay_with_plane_siblings(target, sibling, plane_sibling_order, H)
@@ -490,8 +490,6 @@ There are several things that need to be remembered:
 	//Reset our hair
 	overlays_raw[HAIR_LAYER] = null
 	overlays_raw[HAIR_LAYER_ALT] = null
-	overlays_raw[HAIR_LAYER_EMISSIVE] = null
-	overlays_raw[HAIR_LAYER_ALT_EMISSIVE] = null
 
 	var/obj/item/organ/external/head/head_organ = get_organ(BP_HEAD)
 	if(!head_organ || head_organ.is_stump() )
@@ -520,16 +518,9 @@ There are several things that need to be remembered:
 	var/hair_layer = species.use_alt_hair_layer ? HAIR_LAYER_ALT : HAIR_LAYER
 	var/image/hair_overlay = image(hair_icon)
 	hair_overlay.appearance_flags = PIXEL_SCALE
+	// The finished icon includes facial hair even when head hair is hidden.
+	hair_overlay.ReplacePlaneOverlayBlocker(src)
 	overlays_raw[hair_layer] = hair_overlay
-
-	if(has_visible_hair)
-		var/datum/sprite_accessory/hair_style = GLOB.hair_styles_list[h_style]
-		if(hair_style)
-			var/hair_emissive_layer = species.use_alt_hair_layer ? HAIR_LAYER_ALT_EMISSIVE : HAIR_LAYER_EMISSIVE
-			var/datum/mob_overlay_bundle/bundle = new
-			bundle.SetSource(src)
-			bundle.AddBlocker(emissive_blocker(hair_icon, hair_style.icon_state, src, MOB_SHADOW_UPPER_LAYER))
-			overlays_raw[hair_emissive_layer] = finalize_mob_overlay_bundle(bundle, src)
 
 	if(update_icons)
 		update_icon()

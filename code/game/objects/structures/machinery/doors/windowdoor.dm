@@ -30,6 +30,7 @@
 	if (LAZYLEN(req_access))
 		icon_state = "[icon_state]"
 		base_state = icon_state
+	update_icon()
 
 /obj/structure/machinery/door/window/update_icon()
 	// Match pane layering so people north of the glass appear behind it.
@@ -38,6 +39,7 @@
 		icon_state = base_state
 	else
 		icon_state = "[base_state]open"
+	update_emissive_block()
 
 /obj/structure/machinery/door/window/Destroy()
 	density = FALSE

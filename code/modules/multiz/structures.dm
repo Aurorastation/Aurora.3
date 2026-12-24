@@ -443,8 +443,8 @@
 	update_icon()
 
 /obj/structure/platform/update_icon()
-	if(dir == NORTH)
-		layer = ABOVE_HUMAN_LAYER
+	layer = dir == NORTH ? ABOVE_HUMAN_LAYER : initial(layer)
+	update_emissive_block()
 
 /obj/structure/platform/dark
 	icon_state = "platform_dark"
@@ -579,8 +579,8 @@
 	update_icon()
 
 /obj/structure/platform_deco/update_icon()
-	if(dir & (NORTH|SOUTH))
-		layer = ABOVE_HUMAN_LAYER
+	layer = (dir & (NORTH|SOUTH)) ? ABOVE_HUMAN_LAYER : initial(layer)
+	update_emissive_block()
 
 /obj/structure/platform_deco/dark
 	icon_state = "platform_deco_dark"

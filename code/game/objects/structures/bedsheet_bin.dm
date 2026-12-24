@@ -103,6 +103,7 @@ LINEN BINS
 		icon_state = "sheet-roll"
 	else
 		icon_state = initial(icon_state)
+	update_emissive_block()
 
 /obj/item/bedsheet/proc/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	SIGNAL_HANDLER
@@ -111,8 +112,9 @@ LINEN BINS
 		var/mob/living/M = arrived
 		if(M.loc == src.loc)
 			return
-	else
+	else if(layer != initial(layer))
 		layer = initial(layer)
+		update_emissive_block()
 
 /obj/item/bedsheet/verb/fold_verb()
 	set name = "Fold Bedsheet"

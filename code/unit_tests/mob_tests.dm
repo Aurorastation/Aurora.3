@@ -312,6 +312,139 @@
 	qdel(H)
 	return TRUE
 
+/datum/unit_test/eye_emissive_blockers
+	name = "MOB: Hair, worn items and tables block eye glow in visible layer order"
+	groups = list("mob")
+
+/datum/unit_test/eye_emissive_blockers/start_test()
+	var/turf/site = get_turf(pick(GLOB.tdome1))
+	var/mob/living/carbon/human/wearer = new(site)
+	// This fringe covers one eye and has partially transparent pixels in profile.
+	wearer.h_style = "80's Ponytail"
+	wearer.f_style = "Full Beard"
+	wearer.update_hair()
+	var/image/hair = wearer.overlays_raw[HAIR_LAYER]
+	TEST_ASSERT_EQUAL(length(hair.plane_overlay_siblings), 1, "The composed hairstyle needs one blocker.")
+	var/mutable_appearance/hair_blocker = hair.plane_overlay_siblings[1]
+	TEST_ASSERT(hair_blocker.icon == hair.icon && hair_blocker.icon_state == hair.icon_state, "The blocker must use the finished hair sprite.")
+
+	var/obj/item/clothing/glasses/sunglasses/glasses = new(site)
+	glasses.alpha = 128
+	var/obj/item/clothing/head/hardhat/atmos/helmet = new(site)
+	helmet.flags_inv = BLOCKHEADHAIR
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(glasses, slot_glasses_str), "Could not equip glasses.")
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(helmet, slot_head_str), "Could not equip helmet.")
+	wearer.update_icon()
+
+	hair = wearer.overlays_raw[HAIR_LAYER]
+	TEST_ASSERT_EQUAL(length(hair.plane_overlay_siblings), 1, "Facial hair alone must still block glow.")
+	hair_blocker = hair.plane_overlay_siblings[1]
+	var/image/lenses = wearer.overlays_raw[GLASSES_LAYER]
+	TEST_ASSERT_EQUAL(length(lenses.plane_overlay_siblings), 1, "Glasses need one blocker after rebuilding.")
+	var/mutable_appearance/lens_blocker = lenses.plane_overlay_siblings[1]
+	// BYOND folds the blocker matrix into the overlay's alpha when it is attached.
+	var/image/worn_blocker
+	for(var/image/overlay as anything in wearer.overlays)
+		if(overlay.plane == lens_blocker.plane && overlay.layer == lens_blocker.layer && overlay.icon == lens_blocker.icon && overlay.icon_state == lens_blocker.icon_state)
+			worn_blocker = overlay
+			break
+	TEST_ASSERT_NOTNULL(worn_blocker, "The glasses' blocker must be on the wearer.")
+	TEST_ASSERT_EQUAL(worn_blocker.alpha, glasses.alpha, "The blocker must retain the glasses' opacity.")
+	TEST_ASSERT(color_to_full_rgba_matrix(worn_blocker.color) ~= GLOB.em_block_color, "The attached blocker must not scale alpha twice.")
+	TEST_ASSERT(lens_blocker.layer > MOB_EMISSIVE_LAYER && hair_blocker.layer > lens_blocker.layer, "Glasses and facial hair must cover the eyes in draw order.")
+
+	var/image/headgear = wearer.overlays_raw[HEAD_LAYER]
+	TEST_ASSERT_EQUAL(length(headgear.plane_overlay_siblings), 2, "Rebuilding must preserve one helmet blocker and one light.")
+	var/mutable_appearance/helmet_blocker
+	var/mutable_appearance/helmet_light
+	for(var/mutable_appearance/part in headgear.plane_overlay_siblings)
+		TEST_ASSERT_EQUAL(part.plane, MUTATE_PLANE(EMISSIVE_PLANE, wearer), "Helmet and eyes must use the same plane.")
+		if(part.icon_state == helmet.emissive_state)
+			helmet_light = part
+		else if(part.icon_state == headgear.icon_state)
+			helmet_blocker = part
+	TEST_ASSERT(helmet_blocker && helmet_light, "Missing helmet silhouette or light.")
+	TEST_ASSERT(helmet_blocker.layer > hair_blocker.layer && helmet_light.layer > helmet_blocker.layer, "The helmet must cover facial hair and leave its own light visible.")
+
+	wearer.drop_from_inventory(glasses)
+	qdel(glasses)
+	var/obj/item/clothing/glasses/eyepatch/hud/patch = new(site)
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(patch, slot_glasses_str), "Could not equip the HUD patch.")
+	wearer.update_icon()
+	var/image/patch_image = wearer.overlays_raw[GLASSES_LAYER]
+	var/mutable_appearance/patch_glow
+	var/mutable_appearance/patch_blocker
+	for(var/mutable_appearance/part in patch_image.plane_overlay_siblings)
+		if(patch_image.plane_overlay_siblings[part] == "emissive")
+			patch_glow = part
+		else if(patch_image.plane_overlay_siblings[part] == "blocker")
+			patch_blocker = part
+	TEST_ASSERT(patch_blocker && patch_glow, "The HUD patch needs both a light and a blocker.")
+	TEST_ASSERT(patch_blocker.layer < patch_glow.layer && patch_glow.layer < helmet_blocker.layer, "The patch must light up under the helmet without blocking itself.")
+
+	wearer.mob_size = TABLE_CRAWL_MAX_MOB_SIZE - 1
+	wearer.start_crawling_under_table()
+	TEST_ASSERT(patch_glow.layer < TABLE_LAYER && helmet_light.layer < TABLE_LAYER, "The table must cover both worn lights.")
+	wearer.stop_crawling_under_table()
+	TEST_ASSERT(patch_glow.layer > MOB_EMISSIVE_LAYER && helmet_light.layer > patch_glow.layer, "Leaving the table must restore the worn layers.")
+	patch.attack_self(wearer)
+	patch_image = wearer.overlays_raw[GLASSES_LAYER]
+	TEST_ASSERT_EQUAL(length(patch_image.plane_overlay_siblings), 1, "Switching off the patch must leave only its blocker.")
+	qdel(wearer)
+	return TEST_PASS("Eye glow and worn lights follow hair, clothing and table layers.")
+
+/datum/unit_test/emissive_blocker_transitions
+	name = "OBJECTS: Blockers follow initialization and door transitions"
+	groups = list("mob", "machinery")
+
+/datum/unit_test/emissive_blocker_transitions/start_test()
+	var/turf/site = get_turf(pick(GLOB.tdome1))
+	// Other test mobs on the spawn tiles can trigger the airlock's safety sensor.
+	var/turf/door_site
+	for(var/turf/simulated/floor/candidate in range(5, site))
+		if((candidate in GLOB.tdome1) || candidate.contains_dense_objects() || (locate(/mob/living) in candidate))
+			continue
+		door_site = candidate
+		break
+	TEST_ASSERT_NOTNULL(door_site, "No clear floor for the airlock test.")
+	var/obj/structure/machinery/door/airlock/glass/airlock = new(door_site)
+	airlock.autoclose = FALSE
+	// Force the motor so the test does not depend on area power. Let both animations finish.
+	airlock.open(forced = TRUE)
+	var/timeout = world.time + 2 SECONDS
+	UNTIL(!airlock.operating || world.time >= timeout)
+	var/mutable_appearance/open_blocker = airlock.generic_emissive_blocker
+	var/open_ok = !airlock.operating && !airlock.density && open_blocker && open_blocker.icon_state == airlock.icon_state && open_blocker.layer < MOB_EMISSIVE_LAYER
+
+	airlock.close(forced = TRUE)
+	timeout = world.time + 2 SECONDS
+	UNTIL(!airlock.operating || world.time >= timeout)
+	var/mutable_appearance/closed_blocker = airlock.generic_emissive_blocker
+	var/closed_ok = !airlock.operating && airlock.density && closed_blocker && closed_blocker.icon_state == airlock.icon_state && closed_blocker.layer > MOB_EMISSIVE_LAYER
+	qdel(airlock)
+
+	TEST_ASSERT(open_ok, "An open airlock must leave eye glow visible.")
+	TEST_ASSERT(closed_ok, "Closing the airlock must restore the closed blocker above the eyes.")
+
+	var/obj/structure/machinery/door/blast/shutters/open/shutter = new(door_site)
+	TEST_ASSERT_EQUAL(shutter.generic_emissive_blocker?.layer, OPEN_DOOR_LAYER, "An initially open shutter must not block eyes.")
+	shutter.force_close()
+	TEST_ASSERT_EQUAL(shutter.generic_emissive_blocker?.icon_state, shutter.icon_state_closed, "A closed shutter needs its closed silhouette.")
+	TEST_ASSERT_EQUAL(shutter.generic_emissive_blocker?.layer, shutter.closed_layer, "The shutter must use its own closed layer.")
+	shutter.force_open()
+	TEST_ASSERT_EQUAL(shutter.generic_emissive_blocker?.layer, OPEN_DOOR_LAYER, "Reopening the shutter must lower its blocker.")
+	qdel(shutter)
+
+	var/obj/structure/machinery/light/floor/fixture = new(door_site)
+	fixture.UpdateOverlays()
+	TEST_ASSERT_EQUAL(fixture.blocks_emissive, EMISSIVE_BLOCK_NONE, "The floor fixture should disable blocking.")
+	TEST_ASSERT(!fixture.generic_emissive_blocker, "The fixture must not retain a map-preview blocker after initialization.")
+	for(var/image/overlay as anything in fixture.overlays)
+		if(overlay.plane == MUTATE_PLANE(EMISSIVE_PLANE, fixture))
+			TEST_ASSERT(overlay.icon_state != "floortube_example", "The map-preview blocker must also be absent from the attached overlays.")
+	qdel(fixture)
+	return TEST_PASS("Door blockers follow their owners and floor lights do not block themselves.")
+
 // ============================================================================
 
 /proc/create_test_mob_with_mind(var/turf/mobloc = null, var/mobtype = /mob/living/carbon/human, var/add_to_playerlist = FALSE)

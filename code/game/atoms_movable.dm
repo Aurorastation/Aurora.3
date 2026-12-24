@@ -95,7 +95,7 @@
 	///Highest-intensity light affecting us, which determines our visibility.
 	var/affecting_dynamic_lumi = 0
 
-	/// Holds a reference to the emissive blocker overlay
+	/// Optional light overlay owned by the subtype, independent of the blocker.
 	var/emissive_overlay
 	/// Generic blocker kept separate from machinery's emissive light overlays.
 	var/mutable_appearance/generic_emissive_blocker
@@ -160,7 +160,9 @@
 /atom/movable/Initialize(mapload, ...)
 	. = ..()
 	ENFORCE_POSITIVE_MASS(mass)
-	update_emissive_block()
+	// Generic blockers are created by InitAtom once the entire Initialize chain has run.
+	if(blocks_emissive == EMISSIVE_BLOCK_UNIQUE)
+		update_emissive_block()
 	update_plane_from_z()
 
 	if(opacity)
@@ -198,8 +200,7 @@
 
 /atom/movable/Destroy(force)
 	orbiting?.end_orbit(src)
-	if(emissive_overlay != em_block)
-		QDEL_NULL(emissive_overlay)
+	QDEL_NULL(emissive_overlay)
 	generic_emissive_blocker = null
 	particles = null
 
@@ -647,10 +648,9 @@
 /atom/movable/proc/update_emissive_block()
 	if(generic_emissive_blocker)
 		CutOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
-	if(emissive_overlay && emissive_overlay != generic_emissive_blocker)
-		CutOverlays(emissive_overlay)
-	generic_emissive_blocker = null
-	emissive_overlay = null
+		generic_emissive_blocker = null
+	if(em_block)
+		CutOverlays(em_block)
 
 	switch(blocks_emissive)
 		if(EMISSIVE_BLOCK_NONE)
@@ -662,16 +662,13 @@
 				if(!render_target)
 					render_target = REF(src)
 				em_block = new(null, src)
-			emissive_overlay = em_block
+			if(em_block)
+				AddOverlays(em_block)
+			return em_block
 		if(EMISSIVE_BLOCK_GENERIC)
 			generic_emissive_blocker = fast_emissive_blocker(src)
-			emissive_overlay = generic_emissive_blocker
 			AddOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
-			return emissive_overlay
-
-	if(emissive_overlay)
-		AddOverlays(emissive_overlay)
-	return emissive_overlay
+			return generic_emissive_blocker
 
 /atom/movable/update_icon()
 	..()

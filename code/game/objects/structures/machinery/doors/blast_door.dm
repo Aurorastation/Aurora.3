@@ -99,6 +99,7 @@
 	src.set_opacity(0)
 	sleep(15)
 	src.layer = open_layer
+	update_emissive_block()
 	src.operating = 0
 
 /**
@@ -114,6 +115,7 @@
 	src.density = 1
 	update_nearby_tiles()
 	src.update_icon()
+	update_emissive_block()
 	src.set_opacity(1)
 	sleep(15)
 	src.operating = 0

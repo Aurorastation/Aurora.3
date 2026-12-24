@@ -57,6 +57,8 @@
 	// Dynamic way to ensure that /structures that live on the ground don't block the emissives of objects that (logically) are overtop them.
 	if(PLANE_TO_TRUE(plane) == FLOOR_PLANE && layer <= PLANT_LAYER)
 		blocks_emissive = EMISSIVE_BLOCK_NONE
+		if(generic_emissive_blocker)
+			update_emissive_block()
 
 /obj/structure/Destroy()
 	if(parts)

@@ -27,12 +27,13 @@
 	update_icon()
 
 /obj/structure/plasticflaps/update_icon()
-	. = ..()
 	icon_state = "plasticflaps"
+	. = ..()
+	ClearOverlays()
 	var/image/plasticflaps_overlay = overlay_image(icon, "plasticflaps_overlay", null, RESET_COLOR)
 	if(dir == WEST || dir == EAST)
 		plasticflaps_overlay.pixel_y = -13
-	AddOverlays(plasticflaps_overlay)
+	AddOverlaysWithEmissiveBlocker(plasticflaps_overlay)
 
 /obj/structure/plasticflaps/Destroy()
 	ClearOverlays()
