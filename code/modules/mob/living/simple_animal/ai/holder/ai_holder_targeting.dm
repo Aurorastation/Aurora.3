@@ -53,6 +53,8 @@
 		return FALSE
 	if(!ismob(order_target) && !isobj(order_target) && !isturf(order_target))
 		return FALSE
+	if(order_target.IsObscured())
+		return FALSE
 	forget_everything()
 	if(!give_target(order_target) || target != order_target)
 		return FALSE
@@ -151,7 +153,7 @@
 			return AI_TARGET_INVISIBLE
 		return AI_TARGET_NO_SIGHT
 	if(forced_target)
-		if(the_target.z != holder.z)
+		if(the_target.z != holder.z || the_target.IsObscured())
 			return AI_TARGET_NO_SIGHT
 		if(!ismob(the_target) && !istype(the_target, /obj/structure/machinery/porta_turret) && !istype(the_target, /obj/structure/machinery/bot))
 			if(the_target.should_use_health && the_target.maxhealth > 0 && the_target.health <= 0)

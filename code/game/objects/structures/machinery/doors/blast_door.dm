@@ -11,7 +11,7 @@
 
 /obj/structure/machinery/door/blast
 	name = "blast door"
-	atom_flags = ATOM_FLAG_ADJACENT_EXCEPTION
+	atom_flags = ATOM_FLAG_OBSCURES_BELOW | ATOM_FLAG_ADJACENT_EXCEPTION
 	desc = "That looks like it doesn't open easily."
 	icon = 'icons/obj/doors/rapid_pdoor.dmi'
 	icon_state = null

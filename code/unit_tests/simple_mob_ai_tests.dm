@@ -137,6 +137,18 @@
 	hostile_ai.engage_target()
 	var/damaged_table = QDELETED(test_table) || test_table.health < old_table_health
 	qdel(test_table)
+	var/respects_door_cover = TRUE
+	for(var/door_type in list(/obj/structure/machinery/door/blast, /obj/structure/machinery/door/blast/shutters))
+		var/obj/structure/table/covered_table = new(target_turf)
+		var/obj/structure/machinery/door/blast/cover = new door_type(target_turf)
+		cover.set_density(FALSE)
+		var/accepted_open = hostile_ai.force_attack(covered_table)
+		cover.set_density(TRUE)
+		var/blocked_strike = hostile_mob.AIMeleeAttack(covered_table) == AI_ATTACK_FAILED
+		var/rejected_closed = !hostile_ai.force_attack(covered_table) && !hostile_ai.can_attack(covered_table, FALSE)
+		respects_door_cover = respects_door_cover && accepted_open && blocked_strike && rejected_closed
+		qdel(cover)
+		qdel(covered_table)
 	var/turf/opaque_target = get_step(hostile_turf, EAST)
 	var/turf_order_accepted = FALSE
 	if(opaque_target)
@@ -172,6 +184,8 @@
 	qdel(hostile_mob)
 	if(!damaged_table)
 		return TEST_FAIL("The staff-ordered AI failed to damage a structure in melee range.")
+	if(!respects_door_cover)
+		return TEST_FAIL("Force attack must respect shutters and blast doors that cover its target.")
 	if(!turf_order_accepted)
 		return TEST_FAIL("The AI rejected a staff-issued attack order against an opaque turf.")
 	if(!deduplicated || !canceled || !cancellation_skipped_backoff || !retry_delayed)

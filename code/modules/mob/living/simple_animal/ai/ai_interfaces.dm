@@ -386,8 +386,10 @@
 	return melee_reach
 
 /mob/living/simple_animal/hostile/AIMeleeAttack(atom/target)
+	if(ai_holder?.forced_attack_order && ai_holder.target == target && (QDELETED(target) || target.IsObscured()))
+		return AI_ATTACK_FAILED
 	if(ai_holder?.forced_attack_order && ai_holder.target == target && !isliving(target))
-		if(QDELETED(target) || target.IsObscured() || get_dist(src, target) > melee_reach || !Adjacent(target))
+		if(get_dist(src, target) > melee_reach || !Adjacent(target))
 			return AI_ATTACK_FAILED
 		return AIAttackObstacle(target)
 	if(ON_ATTACK_COOLDOWN(src))
@@ -471,14 +473,7 @@
 	if(!problem_turf)
 		return AI_ATTACK_FAILED
 
-	// A closed shutter protects the rest of the tile. Regular blast doors
-	// also block the approach, even without ATOM_FLAG_OBSCURES_BELOW.
-	var/obj/structure/machinery/door/outer_door
-	for(var/obj/structure/machinery/door/door in problem_turf)
-		if(!door.density || (!istype(door, /obj/structure/machinery/door/blast) && !istype(door, /obj/structure/machinery/door/firedoor)))
-			continue
-		if(!outer_door || door.layer > outer_door.layer)
-			outer_door = door
+	var/obj/structure/machinery/door/outer_door = problem_turf.AIGetOuterDoor()
 	if(!violent)
 		if(outer_door)
 			return AI_ATTACK_FAILED
@@ -543,6 +538,16 @@
 	if(demolish && (istype(problem_turf, /turf/simulated/wall) || istype(problem_turf, /turf/simulated/mineral)))
 		return AIAttackObstacle(problem_turf)
 	return AI_ATTACK_FAILED
+
+/// Finds the outermost closed door that protects other objects on this tile.
+/turf/proc/AIGetOuterDoor()
+	var/obj/structure/machinery/door/outer_door
+	for(var/obj/structure/machinery/door/door in src)
+		if(!door.density || (!istype(door, /obj/structure/machinery/door/blast) && !istype(door, /obj/structure/machinery/door/firedoor)))
+			continue
+		if(!outer_door || door.layer > outer_door.layer)
+			outer_door = door
+	return outer_door
 
 /mob/living/simple_animal/hostile/proc/AIAttackObstacle(atom/obstacle)
 	if(QDELETED(obstacle))
