@@ -107,6 +107,14 @@
 /datum/ai_holder/simple_animal/event
 	base_wander_delay = 8
 
+/datum/ai_holder/simple_animal/hostile/toy_mech
+	cooperative = FALSE
+
+/datum/ai_holder/simple_animal/hostile/toy_mech/give_target(atom/new_target, urgent = FALSE)
+	if(!holder?.AICanAttack(new_target))
+		return FALSE
+	return ..()
+
 /datum/ai_holder/simple_animal/bear
 	hostile = TRUE
 	retaliate = TRUE
