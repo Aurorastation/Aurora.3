@@ -606,19 +606,6 @@
   - bugfix: Fixed evidence bag item transfer from hands.
   - bugfix: Saved character quirks now load correctly when joining during server initialization.
   - bugfix: Fix moving grabbed crates into shelves.
-  GeneralCamo:
-  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
-      fortification types.
-  - bugfix: Fixed several interactions between barricades and the object health system.
-  - rscadd: Added sandbags, a primitive alternative to liquid bags.
-  - rscadd: Added portable folding barricades that can be easily deployed and packed
-      up in the field.
-  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
-  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
-      be ordered from Operations.
-  - refactor: Separated barricade sprites into individual icon files.
-  - rscadd: You can now make and throw snowballs, and compact them into compacted
-      snowballs.
   diggiez:
   - bugfix: Medicine skill description now actually describes the skill's interactions
   - bugfix: 'Corrects skill descriptions about what affects emitter use: Mechanical
@@ -645,19 +632,6 @@
   - bugfix: Fixes harmbatons stunning in one hit. Now any clothes are enough to prevent
       harmbatons instantly stunning you.
   - bugfix: Fixes bullet casings getting contaminated by phoron and chlorine.
-  GeneralCamo:
-  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
-      fortification types.
-  - bugfix: Fixed several interactions between barricades and the object health system.
-  - rscadd: Added sandbags, a primitive alternative to liquid bags.
-  - rscadd: Added portable folding barricades that can be easily deployed and packed
-      up in the field.
-  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
-  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
-      be ordered from Operations.
-  - refactor: Separated barricade sprites into individual icon files.
-  - rscadd: You can now make and throw snowballs, and compact them into compacted
-      snowballs.
   - bugfix: Closed firedoors, shutters, and blast doors now block interactions with
       windows and other objects under them.
   Hellfirejag:
@@ -709,19 +683,6 @@
   ASmallCuteCat:
   - bugfix: Removes a stray light that spawns inside a wall in Investigations Maintenance,
       shoves a fire alarm aside on D1 so that there's no light on it.
-  GeneralCamo:
-  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
-      fortification types.
-  - bugfix: Fixed several interactions between barricades and the object health system.
-  - rscadd: Added sandbags, a primitive alternative to liquid bags.
-  - rscadd: Added portable folding barricades that can be easily deployed and packed
-      up in the field.
-  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
-  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
-      be ordered from Operations.
-  - refactor: Separated barricade sprites into individual icon files.
-  - rscadd: You can now make and throw snowballs, and compact them into compacted
-      snowballs.
   Greenjoe:
   - rscadd: Adds a Sun Sister version of the Tajara surgical garb.
   - rscadd: Adds a non-torn Raskara banner, currently found in random flag spawns.
@@ -783,19 +744,6 @@
   - balance: Reduced the throwforce of ore from 10 to 8.
   - bugfix: Fixes damage against mechs and mech pilots not passing on the instruction
       to check a specific armor type.
-  GeneralCamo:
-  - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
-      fortification types.
-  - bugfix: Fixed several interactions between barricades and the object health system.
-  - rscadd: Added sandbags, a primitive alternative to liquid bags.
-  - rscadd: Added portable folding barricades that can be easily deployed and packed
-      up in the field.
-  - rscadd: Added snow berms, allowing you to fortify your position in snowy turfs.
-  - rscadd: Barricade kits, folding barricades, liquid bags, and sandbags can now
-      be ordered from Operations.
-  - refactor: Separated barricade sprites into individual icon files.
-  - rscadd: You can now make and throw snowballs, and compact them into compacted
-      snowballs.
   Hellfirejag:
   - rscadd: Cached psi-sensitivity checks for better server performance.
   - bugfix: Fixed Psirens not being able to window-jump from the SCCV Horizon's Exteriors.
@@ -839,7 +787,22 @@
       capable of spacewalking without a cooler, and all other industrials remain capable
       of spacewalking with a cooler.
 2026-12-21:
+  Hellfirejag:
+  - bugfix: Fixed the tech processors to update the displays of synced research consoles
+      with the research point trickle.
+  kermit:
+  - rscadd: Adds random/scripted radio transmissions, primarily for use on the Hailing
+      frequency and with lore representation in mind, using a similar system as analogue
+      lore radios.
+2026-12-22:
+  FabianK3:
+  - config: Removed the obsolete delete-after property from the changelog generation.
+  Fenodyree:
+  - bugfix: Spreads out the capacitors across tech tiers, instead of all of them being
+      tier 4.
+  - bugfix: Fixes the list sorter circuit sorting numerical lists alphabetically.
   GeneralCamo:
+  - rscadd: Added near-empty non-persistent reagent tanks that randomly spawn in maintenance.
   - refactor: Abstracted panel and bag barricade behavior, allowing for more flexible
       fortification types.
   - bugfix: Fixed several interactions between barricades and the object health system.
@@ -852,3 +815,33 @@
   - refactor: Separated barricade sprites into individual icon files.
   - rscadd: You can now make and throw snowballs, and compact them into compacted
       snowballs.
+  - bugfix: Fixes the weapon mount blocking bullets and immediately breaking.
+  TheGreyWolf:
+  - rscadd: NanoMed Plus vendors now stock one bottle containing seven 5u Inacusiate
+      pills for acquired hearing loss.
+  - rscadd: Medical scanners now diagnose temporary and persistent hearing loss, and
+      identify the deafness disability as permanent, untreatable hearing loss.
+  - bugfix: Fixes the cargo elevator throwing an error during testing.
+  Wowzewow (Wezzy):
+  - rscadd: Allows all non-shell IPCs to take all head variants.
+  - rscadd: Scarab helmet hides hair now. Fixes transparency.
+  geeves:
+  - balance: Geras and Coeus Diona now withstand ambient heat and extreme pressure
+      while still receiving temperature and pressure warnings.
+  kermit:
+  - bugfix: Storytellers now have proper permissions for the Damage-Menu and Send-Radio-Transmission
+      verbs.
+  rattydew:
+  - rscadd: Added a little more feedback to certain persistence-related vendor interactions.
+2026-12-23:
+  Batrachophrenoboocosmomachia, geeves:
+  - refactor: Ported the multilevel renderer from tgstation/tgstation#69115. Open
+      shafts show the deck below with its lighting and shadows.
+  - qol: Reduced the blur when looking through open shafts to half its previous strength
+      at each depth, making lower decks easier to see.
+  - code_imp: Reduced rendering work in multilevel views by sharing gas particle textures
+      and skipping unused rendering layers.
+  - refactor: Ported tgstation's appearance update system and consolidated how vision
+      updates when changing glasses, night vision equipment, or organs.
+  - rscadd: Updated glow effects on machinery and other objects, and refreshed the
+      appearance of holopad holograms.

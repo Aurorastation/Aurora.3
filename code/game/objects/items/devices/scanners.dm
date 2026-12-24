@@ -680,6 +680,8 @@ BREATH ANALYZER
 		"species" = H.get_species(),
 
 		"brain_activity" = H.get_brain_status(),
+		"hearing" = H.get_hearing_scan_result(),
+		"hearing_color" = H.get_hearing_scan_color(),
 		"pulse" = text2num(pulse_result),
 		"blood_volume" = H.get_blood_volume(),
 		"blood_oxygenation" = H.get_blood_oxygenation(),
