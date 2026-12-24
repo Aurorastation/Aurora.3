@@ -192,3 +192,26 @@
 	reagents_to_add = list(/singleton/reagent/nutriment = 7, /singleton/reagent/drink/tomatojuice = 2)
 	reagent_data = list(/singleton/reagent/nutriment = list("lettuce" = 3, "tomato" = 3, "cucumber" = 2, "vinigrette" = 2))
 	bitesize = 2
+
+/obj/item/reagent_containers/food/snacks/salad/caprese_salad
+	name = "caprese salad"
+	desc = "Slices of tomato and Mozzarella overlayed on one another with basil leaves, olive oil, salt & pepper. Top that off with balsamic sauce, vinigrette, or whatever else you like on your salad. Simple, but lovely!"
+	icon = 'icons/obj/item/reagent_containers/food/mix.dmi'
+	icon_state = "tossedsalad"
+	trash = /obj/item/trash/plate
+	filling_color = "#cc867a"
+	center_of_mass = list("x"=17, "y"=11)
+	reagents_to_add = list(/singleton/reagent/nutriment = 8)
+	reagent_data = list(/singleton/reagent/nutriment = list("tomato" = 3, "mozzarella" = 5, "vinigrette" = 2))
+	bitesize = 2
+
+/obj/item/reagent_containers/food/snacks/salad/caprese_salad/update_icon()
+	var/expected_initial_reagent_volume
+	for(var/k in src.reagents_to_add)
+		expected_initial_reagent_volume += reagents_to_add[k]
+	var/percent_caprese = round((reagents.total_volume / expected_initial_reagent_volume) * 100)
+	switch(percent_caprese)
+		if(0 to 50)
+			icon_state = "caprese_half"
+		if(51 to INFINITY)
+			icon_state = "caprese"

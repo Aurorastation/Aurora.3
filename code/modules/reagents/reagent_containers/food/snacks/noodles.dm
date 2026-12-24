@@ -198,3 +198,38 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/ravioli)
 			icon_state = "alfredo_half"
 		if(50 to INFINITY)
 			icon_state = "alfredo"
+
+/obj/item/reagent_containers/food/snacks/spicy_garlic_noodles
+	name = "spicy garlic noodles"
+	desc = "Not sure what you're looking at the description for, it's all in the name, dude."
+	icon = 'icons/obj/item/reagent_containers/food/noodles.dmi'
+	icon_state = "spicynoodles"
+	trash = /obj/item/trash/snack_bowl
+	filling_color = "#c7432b"
+	center_of_mass = list("x"=16, "y"=10)
+	reagents_to_add = list(/singleton/reagent/nutriment = 8, /singleton/reagent/capsaicin = 2)
+	reagent_data = list(/singleton/reagent/nutriment = list("spicy" = 3, "garlic" = 3, "noodles" = 3))
+	bitesize = 2
+
+/obj/item/reagent_containers/food/snacks/spicy_garlic_noodles/update_icon()
+	var/expected_initial_reagent_volume
+	for(var/k in src.reagents_to_add)
+		expected_initial_reagent_volume += reagents_to_add[k]
+	var/percent_spicy_garlic_noodles = round((reagents.total_volume / expected_initial_reagent_volume) * 100)
+	switch(percent_spicy_garlic_noodles)
+		if(0 to 49)
+			icon_state = "spicynoodles_half"
+		if(50 to INFINITY)
+			icon_state = "spicynoodles"
+
+/obj/item/reagent_containers/food/snacks/spaghetti_puttanesca
+	name = "spaghetti puttanesca"
+	desc = "An Italian pasta dish made with tomato sauce, chili, capers, olives, garlic and sometimes anchovies. It gets it's name by being a quick dish that can be easily made between meeting clients in a profession where time is money. Corporate regulations won't let us specify which proffession." //Hey, don't look at me, I didn't name it.
+	icon = 'icons/obj/item/reagent_containers/food/noodles.dmi'
+	icon_state = "puttanesca"
+	trash = /obj/item/trash/plate
+	filling_color = "#bd4527"
+	center_of_mass = list("x"=16, "y"=10)
+	reagents_to_add = list(/singleton/reagent/nutriment = 8, /singleton/reagent/capsaicin = 1)
+	reagent_data = list(/singleton/reagent/nutriment = list("salty tomatoes" = 5, "spaghetti" = 5, "capers" = 3))
+	bitesize = 2

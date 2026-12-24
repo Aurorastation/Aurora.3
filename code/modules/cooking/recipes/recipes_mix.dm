@@ -132,3 +132,12 @@
 	reagents = list(/singleton/reagent/sodiumchloride = 1)
 	result = /obj/item/reagent_containers/food/snacks/salad/tossed_salad
 	reagent_mix = RECIPE_REAGENT_REPLACE //Simplify end product
+
+/singleton/recipe/caprese_salad
+	fruit = list("tomato" = 1)
+	reagents = list(/singleton/reagent/sodiumchloride = 1, /singleton/reagent/blackpepper = 1)
+	items = list(
+		/obj/item/reagent_containers/food/snacks/cheesewedge
+	)
+	reagent_mix = RECIPE_REAGENT_REPLACE //Simplify end product
+	result = /obj/item/reagent_containers/food/snacks/salad/caprese_salad

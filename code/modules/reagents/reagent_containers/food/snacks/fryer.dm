@@ -489,3 +489,14 @@
 	reagents_to_add = list(/singleton/reagent/nutriment = 3, /singleton/reagent/nutriment/protein/cheese = 3, /singleton/reagent/condiment/gravy = 3)
 	reagent_data = list(/singleton/reagent/nutriment = list("fresh fries" = 3))
 	bitesize = 2
+
+/obj/item/reagent_containers/food/snacks/fried_butter
+	name = "fried butter"
+	desc = "If you're an IPC, this is a nutritious meal! If you aren't, this is a cry for help! Sometimes served in Biesel carnivals for those who want to speedrun heart failure, this hot popsicle from hell offers maximum deep fried calories for your buck."
+	icon = 'icons/obj/item/reagent_containers/food/fryer.dmi'
+	icon_state = "fried_butter"
+	trash = /obj/item/trash/stick
+	reagents_to_add = list(/singleton/reagent/nutriment = 4)
+	reagent_data = list(/singleton/reagent/nutriment = list("crunchy coating" = 4))
+	bitesize = 4
+	filling_color = "#b38915"

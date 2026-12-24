@@ -209,7 +209,6 @@
 //================================
 /singleton/recipe/toast // Needs to be here otherwise it fucking kills itself
 	appliance = SKILLET
-	reagents = list(/singleton/reagent/nutriment/triglyceride = 1)
 	items = list(
 		/obj/item/reagent_containers/food/snacks/breadslice
 	)

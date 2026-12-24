@@ -234,3 +234,10 @@
 	)
 	result = /obj/item/reagent_containers/food/snacks/bowl/pop_shrimp_bowl
 	reagent_mix = RECIPE_REAGENT_REPLACE //Simplify end product
+
+/singleton/recipe/fried_butter
+	appliance = FRYER
+	items = list(
+		/obj/item/reagent_containers/food/snacks/spreads/butter
+	)
+	result = /obj/item/reagent_containers/food/snacks/fried_butter
