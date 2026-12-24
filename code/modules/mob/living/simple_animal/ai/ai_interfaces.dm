@@ -471,12 +471,19 @@
 	if(!problem_turf)
 		return AI_ATTACK_FAILED
 
+	// A closed shutter protects the rest of the tile. Regular blast doors
+	// also block the approach, even without ATOM_FLAG_OBSCURES_BELOW.
+	var/obj/structure/machinery/door/outer_door
+	for(var/obj/structure/machinery/door/door in problem_turf)
+		if(!door.density || (!istype(door, /obj/structure/machinery/door/blast) && !istype(door, /obj/structure/machinery/door/firedoor)))
+			continue
+		if(!outer_door || door.layer > outer_door.layer)
+			outer_door = door
 	if(!violent)
+		if(outer_door)
+			return AI_ATTACK_FAILED
 		for(var/obj/structure/machinery/door/door in problem_turf)
-			if(!door.density)
-				continue
-			// Blast doors, firedoors, and shutters require their own controls or forced entry.
-			if(istype(door, /obj/structure/machinery/door/blast) || istype(door, /obj/structure/machinery/door/firedoor))
+			if(!door.density || door.IsObscured())
 				continue
 			if(door.operating)
 				return AI_ATTACK_ON_COOLDOWN
@@ -488,29 +495,50 @@
 		return AI_ATTACK_FAILED
 
 	for(var/obj/effect/energy_field/field in problem_turf)
-		if(field.density && !field.invisibility)
-			if(ON_ATTACK_COOLDOWN(src))
-				return AI_ATTACK_ON_COOLDOWN
-			field.damage_field(rand(0.5, 1.5))
-			do_attack_animation(field)
-			visible_message(SPAN_DANGER("\The [src] [attacktext] \the [field]!"))
-			hostile_last_attack = world.time
-			return AI_ATTACK_SUCCESS
-
-	var/obj/obstacle
-	for(var/obj/candidate in problem_turf)
-		var/obj/structure/machinery/door/door = candidate
-		if(istype(door) && (door.operating || melee_damage_upper < 10))
+		if(!field.density || field.invisibility || field.IsObscured() || (outer_door && field.layer <= outer_door.layer))
 			continue
-		if(istype(candidate, /obj/structure/window) || istype(candidate, /obj/structure/window_frame) || istype(candidate, /obj/structure/closet) || istype(candidate, /obj/structure/table) || istype(candidate, /obj/structure/grille) || istype(candidate, /obj/structure/machinery/door))
-			if(candidate.density)
-				obstacle = candidate
-				break
-		if(demolish && (istype(candidate, /obj/structure/girder) || istype(candidate, /obj/structure/barricade) || istype(candidate, /obj/structure/flora/tree)))
-			obstacle = candidate
-			break
-	if(obstacle)
-		return AIAttackObstacle(obstacle)
+		if(ON_ATTACK_COOLDOWN(src))
+			return AI_ATTACK_ON_COOLDOWN
+		field.damage_field(rand(0.5, 1.5))
+		do_attack_animation(field)
+		visible_message(SPAN_DANGER("\The [src] [attacktext] \the [field]!"))
+		hostile_last_attack = world.time
+		return AI_ATTACK_SUCCESS
+
+	if(outer_door)
+		if(melee_damage_upper < 10 || outer_door.IsObscured())
+			return AI_ATTACK_FAILED
+		if(outer_door.operating)
+			return AI_ATTACK_ON_COOLDOWN
+		return AIAttackObstacle(outer_door)
+
+	if(melee_damage_upper >= 10)
+		for(var/obj/structure/machinery/door/door in problem_turf)
+			if(door.density && !door.operating && !door.IsObscured())
+				return AIAttackObstacle(door)
+
+	var/entry_direction = REVERSE_DIR(direction)
+	for(var/obj/structure/window/window in problem_turf)
+		if(window.density && !window.IsObscured() && (window.full || window.is_full_window() || (window.dir & entry_direction)))
+			return AIAttackObstacle(window)
+
+	var/static/list/obstacle_priority = list(
+		/obj/structure/closet,
+		/obj/structure/table,
+		/obj/structure/grille,
+		/obj/structure/window_frame,
+	)
+	for(var/obstacle_type in obstacle_priority)
+		for(var/obj/obstacle in problem_turf)
+			if(istype(obstacle, obstacle_type) && obstacle.density && !obstacle.IsObscured())
+				return AIAttackObstacle(obstacle)
+
+	if(demolish)
+		var/static/list/demolition_priority = list(/obj/structure/barricade, /obj/structure/girder, /obj/structure/flora/tree)
+		for(var/obstacle_type in demolition_priority)
+			for(var/obj/obstacle in problem_turf)
+				if(istype(obstacle, obstacle_type) && !obstacle.IsObscured())
+					return AIAttackObstacle(obstacle)
 
 	if(demolish && (istype(problem_turf, /turf/simulated/wall) || istype(problem_turf, /turf/simulated/mineral)))
 		return AIAttackObstacle(problem_turf)
