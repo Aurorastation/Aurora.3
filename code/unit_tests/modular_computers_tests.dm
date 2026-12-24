@@ -79,6 +79,22 @@ ABSTRACT_TYPE(/datum/unit_test/modular_computers)
 	return test_result
 
 
+/// The generic test map has no overmap sector for the test devices.
+/obj/structure/machinery/ntnet_relay/communicator_test
+	use_power = POWER_USE_OFF
+
+/obj/structure/machinery/ntnet_relay/communicator_test/powered(chan = -1, area/check_area = null)
+	SHOULD_CALL_PARENT(FALSE)
+	return TRUE
+
+/obj/structure/machinery/ntnet_relay/communicator_test/is_valid_core_location()
+	SHOULD_CALL_PARENT(FALSE)
+	return TRUE
+
+/obj/structure/machinery/ntnet_relay/communicator_test/get_covered_z_levels()
+	SHOULD_CALL_PARENT(FALSE)
+	return list(z)
+
 /datum/unit_test/modular_computers/communicator_end_to_end
 	name = "MOD COMP: Communicator calls, texts, tiers, and sealed software"
 	groups = list("generic", "communicator")
@@ -89,6 +105,10 @@ ABSTRACT_TYPE(/datum/unit_test/modular_computers)
 	var/turf/test_turf = locate(5, 5, 1)
 	TEST_ASSERT_NOTNULL(test_turf, "Unable to locate a turf for communicator tests.")
 
+	var/obj/structure/machinery/ntnet_relay/communicator_test/test_relay = new(test_turf)
+	test_relay.power_change()
+	TEST_ASSERT(test_relay.provides_core_service(), "The test relay was not operational.")
+	TEST_ASSERT(GLOB.ntnet_global.get_signal_for_endpoint(test_turf, NTNET_COMMUNICATION), "The test relay did not cover the test turf.")
 	var/obj/item/modular_computer/handheld/communicator/first_device = new(test_turf)
 	var/obj/item/modular_computer/handheld/communicator/second_device = new(test_turf)
 	var/obj/item/card/id/first_id = new(test_turf)
@@ -102,6 +122,7 @@ ABSTRACT_TYPE(/datum/unit_test/modular_computers)
 	var/datum/computer_file/program/communicator/second_app = second_device.get_communicator_program()
 	TEST_ASSERT_NOTNULL(first_app, "The first communicator did not install its application.")
 	TEST_ASSERT_NOTNULL(second_app, "The second communicator did not install its application.")
+	TEST_ASSERT(first_device.get_ntnet_status(NTNET_COMMUNICATION), "The test relay did not provide NTNet communication.")
 	TEST_ASSERT(istype(first_device.hard_drive, /obj/item/computer_hardware/hard_drive/micro/communicator), "The communicator did not install its proprietary drive.")
 	TEST_ASSERT_EQUAL(first_app.usage_flags, PROGRAM_COMMUNICATOR, "The communicator app must not run on general modular computers.")
 	first_device.active_program = null
@@ -177,6 +198,25 @@ ABSTRACT_TYPE(/datum/unit_test/modular_computers)
 	TEST_ASSERT_EQUAL(second_app.active_chats[first_address], first_chat, "Clearing one communicator erased the other participant's conversation history.")
 	TEST_ASSERT_EQUAL(first_app.get_or_create_chat(second_app), first_chat, "A communicator could not reattach to history retained by the other endpoint.")
 	TEST_ASSERT_EQUAL(length(first_chat.messages), 1, "Reattaching to a retained conversation erased its messages.")
+
+	first_device.network_card.disable()
+	first_device.process()
+	TEST_ASSERT_NULL(first_device.active_program, "A communicator stayed active after losing NTNet communication.")
+	TEST_ASSERT_NULL(GLOB.active_communicator_apps[first_address], "An offline communicator remained in the directory.")
+	first_device.update_icon()
+	TEST_ASSERT(!first_device.ensure_communicator_program(null), "A recovery request bypassed the network requirement.")
+	first_device.process()
+	TEST_ASSERT_NULL(first_device.active_program, "The communicator restarted during the outage.")
+	first_device.network_card.enable()
+	first_device.process()
+	TEST_ASSERT_EQUAL(first_device.active_program, first_app, "The communicator did not reconnect without an open window.")
+	TEST_ASSERT_EQUAL(GLOB.active_communicator_apps[first_address], first_app, "The reconnected communicator was missing from the directory.")
+	TEST_ASSERT_EQUAL(first_app.active_chats[second_address], first_chat, "Reconnecting lost the conversation history.")
+	TEST_ASSERT(first_app.send_text_message(second_address, "Back online."), "The reconnected communicator could not send a message.")
+	first_device.shutdown_computer(FALSE)
+	first_device.process()
+	TEST_ASSERT_NULL(first_device.active_program, "A powered-off communicator restarted itself.")
+	TEST_ASSERT_NULL(GLOB.active_communicator_apps[first_address], "A powered-off communicator returned to the directory.")
 
 	var/obj/item/modular_computer/handheld/communicator/video/video_device = new(test_turf)
 	var/obj/item/modular_computer/handheld/communicator/holographic/holographic_device = new(test_turf)
@@ -325,6 +365,7 @@ ABSTRACT_TYPE(/datum/unit_test/modular_computers)
 	qdel(video_camera_carrier)
 	qdel(landline_user)
 	qdel(hologram_caller)
+	qdel(test_relay)
 	return TEST_PASS("Communicator calls, shared texting, software restrictions, and bonus tiers work end-to-end.")
 
 /datum/unit_test/modular_computers/departmental_ringers

@@ -54,7 +54,13 @@
 	// Hides NTOS's close/minimize buttons and leaves the normal power button available.
 	.["PC_showexitprogram"] = FALSE
 
-/// Recovers communicators that were left at the NTOS menu by an older close action.
+/// Retry after power and hardware checks, even when nobody has the window open.
+/obj/item/modular_computer/handheld/communicator/process()
+	. = ..()
+	if(enabled && working && network_card && !active_program && ensure_communicator_program(null))
+		SStgui.update_uis(src)
+
+/// Restore the app without opening a window or restarting it from a UI update.
 /obj/item/modular_computer/handheld/communicator/proc/ensure_communicator_program(mob/user)
 	if(active_program || !enabled)
 		return !!active_program
@@ -92,10 +98,10 @@
 	update_icon()
 
 /obj/item/modular_computer/handheld/communicator/ui_interact(mob/user, datum/tgui/ui)
-	ensure_communicator_program(user)
 	. = ..()
-	unread_notification = FALSE
-	update_icon()
+	if(unread_notification)
+		unread_notification = FALSE
+		update_icon()
 
 /// Release the native map while retaining the approved video session.
 /obj/item/modular_computer/handheld/communicator/ui_close(mob/user)

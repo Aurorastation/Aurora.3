@@ -66,11 +66,14 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	return ..()
 
 /datum/computer_file/program/communicator/run_program(mob/user)
-	. = ..()
-	if(!.)
-		return FALSE
 	if(!get_computer_address())
 		computer.output_error("ERROR: Unable to locate network card.")
+		return FALSE
+	// Forced autorun and recovery bypass the normal NTOS network check.
+	if(!get_signal(requires_ntnet_feature))
+		return FALSE
+	. = ..()
+	if(!.)
 		return FALSE
 	add_to_active()
 	refresh_icon_state()
@@ -104,11 +107,6 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	clean_variables()
 	update_static_data_for_all_viewers()
 
-/datum/computer_file/program/communicator/event_networkfailure(background)
-	. = ..()
-	remove_from_active()
-	clean_variables()
-
 /datum/computer_file/program/communicator/proc/on_hw_installed(obj/item/modular_computer/source, mob/living/user, obj/item/computer_hardware/hardware)
 	SIGNAL_HANDLER
 	if(computer.registered_id && istype(hardware, /obj/item/computer_hardware/network_card))
@@ -126,7 +124,7 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 /// Registers the application without ever replacing a device already using the same number.
 /datum/computer_file/program/communicator/proc/add_to_active(address)
 	address ||= get_computer_address()
-	if(!address || !computer?.registered_id || !validate_ntnet_address(address))
+	if(program_state != PROGRAM_STATE_ACTIVE || !address || !computer?.registered_id || !validate_ntnet_address(address))
 		return FALSE
 	address = lowertext(address)
 	var/datum/computer_file/program/communicator/existing = GLOB.active_communicator_apps[address]
@@ -445,6 +443,5 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	else
 		var/obj/item/modular_computer/handheld/communicator/communicator = computer
 		program_icon_state = communicator?.unread_notification ? "called" : "comm"
-	computer?.update_uis()
 	if(update_computer)
 		computer?.update_icon()
