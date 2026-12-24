@@ -4,7 +4,7 @@
 
 	if(victim)
 		step_away(src, victim)
-		Feedstop()
+		stop_consumption()
 
 	if(!gibbed && is_adult)
 		var/mob/living/carbon/slime/M = new /mob/living/carbon/slime(loc, colour)

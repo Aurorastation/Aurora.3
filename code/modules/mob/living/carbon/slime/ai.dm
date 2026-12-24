@@ -25,11 +25,11 @@
 		return FALSE
 	if(is_friend(living_target))
 		return FALSE
-	if(isskrell(living_target))
+	if(isskrell(living_target) && !living_target.isMonkey())
 		return FALSE
 	if(ishuman(living_target))
 		var/mob/living/carbon/human/human_target = living_target
-		if(human_target.species?.name == SPECIES_SLIMEPERSON || content)
+		if(human_target.species?.name == SPECIES_SLIMEPERSON || (content && !human_target.isMonkey()))
 			return FALSE
 	if(issilicon(living_target) && !rabid && !attacked)
 		return FALSE
@@ -52,7 +52,7 @@
 	var/list/nonhuman_targets = list()
 	var/list/human_targets = list()
 	for(var/mob/living/candidate as anything in candidates)
-		if(ishuman(candidate))
+		if(ishuman(candidate) && !candidate.isMonkey())
 			human_targets += candidate
 		else
 			nonhuman_targets += candidate
@@ -122,12 +122,25 @@
 		return FALSE
 	return !invalidFeedTarget(possible_food, FALSE)
 
-/mob/living/carbon/slime/AISlimeIsConsuming()
-	return !!victim
+/mob/living/carbon/slime/proc/is_justified_to_discipline()
+	if(victim)
+		return !victim.isMonkey()
+	var/datum/ai_holder/simple_animal/xenobio_slime/slime_ai = astype(ai_holder)
+	return slime_ai?.is_justified_to_discipline()
 
-/mob/living/carbon/slime/AISlimeStopConsumption()
-	Feedstop()
-	return TRUE
+/// Offspring remember their parent's treatment, but each learned value fades by one point.
+/mob/living/carbon/slime/proc/inherit_information(mob/living/carbon/slime/predecessor)
+	var/datum/ai_holder/simple_animal/xenobio_slime/slime_ai = astype(ai_holder)
+	var/datum/ai_holder/simple_animal/xenobio_slime/previous_ai = astype(predecessor?.ai_holder)
+	if(!slime_ai || !previous_ai)
+		return
+	slime_ai.discipline = max(previous_ai.discipline - 1, 0)
+	slime_ai.obedience = max(previous_ai.obedience - 1, 0)
+	slime_ai.resentment = max(previous_ai.resentment - 1, 0)
+	slime_ai.rabid = previous_ai.rabid
+	AISlimeSetDiscipline(slime_ai.discipline)
+	AISlimeSetRabid(slime_ai.rabid)
+	AIUpdateSlimeMood()
 
 /mob/living/carbon/slime/AISlimeSquish()
 	emote("jiggle")

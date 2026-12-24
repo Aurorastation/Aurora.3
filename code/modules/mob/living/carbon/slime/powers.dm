@@ -1,6 +1,6 @@
 /mob/living/carbon/slime/proc/Wrap(var/mob/living/M) // This is a proc for the clicks
 	if(victim == M || src == M)
-		Feedstop()
+		stop_consumption()
 		return
 
 	if(victim)
@@ -21,7 +21,7 @@
 		return "I cannot feed on other slimes..."
 	if(require_adjacent && !Adjacent(M))
 		return "This subject is too far away..."
-	if(ishuman(M) && !istype(M, /mob/living/carbon/human/monkey) && content) // don't eat humans while content
+	if(ishuman(M) && !M.isMonkey() && content) // don't eat humans while content
 		return "I'm already content..."
 	if((istype(M, /mob/living/carbon) && M.getCloneLoss() >= M.maxhealth * 2) || (istype(M, /mob/living/simple_animal) && M.stat == DEAD))
 		return "This subject does not have any edible life energy..."
@@ -51,7 +51,7 @@
 	feeding_timer = null
 	var/mob/living/food = victim
 	if(!food || stat == DEAD || invalidFeedTarget(food) || nutrition >= get_max_nutrition())
-		Feedstop()
+		stop_consumption()
 		return
 
 	canmove = FALSE
@@ -70,7 +70,7 @@
 		food.adjustBruteLoss(is_adult ? rand(9, 17) : rand(6, 14))
 	else
 		to_chat(src, SPAN_WARNING("[pick("This subject is incompatible", "This subject does not have a life energy", "This subject is empty", "I am not satisfied", "I can not feed from this subject", "I do not feel nourished", "This subject is not food")]..."))
-		Feedstop()
+		stop_consumption()
 		return
 
 	if(prob(15) && food.client && istype(food, /mob/living/carbon))
@@ -94,12 +94,12 @@
 	if(nutrition >= get_max_nutrition())
 		visible_message(SPAN_WARNING("\The [src] releases [food], content and full."), SPAN_WARNING("You are full."))
 		check_friendship_increase()
-		Feedstop()
+		stop_consumption()
 		return
 
 	feeding_timer = addtimer(CALLBACK(src, PROC_REF(process_feed)), 3 SECONDS, TIMER_STOPPABLE)
 
-/mob/living/carbon/slime/proc/Feedstop()
+/mob/living/carbon/slime/proc/stop_consumption()
 	if(feeding_timer)
 		deltimer(feeding_timer)
 		feeding_timer = null
@@ -174,6 +174,7 @@
 				M.mutation_chance = clamp(mutation_chance + rand(-3, 3), 0, 100)
 				babies += M
 				M.set_content(TRUE)
+				M.inherit_information(src)
 				addtimer(CALLBACK(M, TYPE_PROC_REF(/mob/living/carbon/slime, set_content), FALSE), 1200, TIMER_DELETE_ME) // You get two minutes of safety
 				feedback_add_details("slime_babies_born", "slimebirth_[replacetext(M.colour," ","_")]")
 

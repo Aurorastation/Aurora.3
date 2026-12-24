@@ -241,12 +241,6 @@
 /mob/living/proc/AISlimeCanCommand(mob/living/commander)
 	return FALSE
 
-/mob/living/proc/AISlimeIsConsuming()
-	return FALSE
-
-/mob/living/proc/AISlimeStopConsumption()
-	return FALSE
-
 /mob/living/proc/AISlimeSquish()
 	return FALSE
 

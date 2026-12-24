@@ -571,7 +571,14 @@
 		qdel(food)
 		return TEST_FAIL("Xenobiology slime failed to begin timer-driven feeding through its AI combat interface.")
 
-	slime.Feedstop()
+	var/datum/ai_holder/simple_animal/xenobio_slime/parent_ai = slime.ai_holder
+	parent_ai.clear_target()
+	if(!slime.is_justified_to_discipline())
+		qdel(slime)
+		qdel(food)
+		return TEST_FAIL("Feeding on non-monkey prey must justify discipline even without an AI target.")
+	slime.friends[food] = 3
+	parent_ai.handle_stop_order(food)
 	if(slime.victim || slime.feeding_timer || slime.anchored || !slime.canmove)
 		qdel(slime)
 		qdel(food)
@@ -590,14 +597,40 @@
 		qdel(light_pink_slime)
 		return TEST_FAIL("Light pink slime did not receive its obedient colour-specific AI profile.")
 
-	slime.friends[food] = 3
 	if(!slime.AISlimeCanCommand(food))
 		qdel(slime)
 		qdel(food)
 		qdel(light_pink_slime)
 		return TEST_FAIL("Xenobiology slime friendship was not exposed to the holder command interface.")
 
+	var/datum/ai_holder/simple_animal/xenobio_slime/slime_ai = light_pink_slime.ai_holder
+	light_pink_slime.set_content(TRUE)
+	light_pink_slime.nutrition = light_pink_slime.get_max_nutrition()
+	for(var/monkey_species in list(SPECIES_MONKEY, SPECIES_MONKEY_SKRELL))
+		var/mob/living/carbon/human/monkey_prey = new(target_turf, monkey_species)
+		var/is_listed = monkey_prey in slime_ai.list_targets()
+		var/can_target = slime_ai.can_attack(monkey_prey, FALSE)
+		var/can_feed = light_pink_slime.AISlimeCanConsume(monkey_prey)
+		var/selected = slime_ai.pick_target(list(monkey_prey)) == monkey_prey
+		slime_ai.give_target(monkey_prey, TRUE)
+		var/justifies_discipline = slime_ai.is_justified_to_discipline()
+		slime_ai.clear_target()
+		qdel(monkey_prey)
+		if(!is_listed || !can_target || !can_feed || !selected || justifies_discipline)
+			qdel(slime)
+			qdel(food)
+			qdel(light_pink_slime)
+			return TEST_FAIL("A content, disciplined slime must accept [monkey_species] prey without justifying discipline.")
+
+	parent_ai.discipline = 5
+	parent_ai.obedience = 4
+	parent_ai.resentment = 0
+	parent_ai.rabid = TRUE
+	light_pink_slime.inherit_information(slime)
+	var/inherited = slime_ai.discipline == 4 && slime_ai.obedience == 3 && slime_ai.resentment == 0 && slime_ai.rabid && light_pink_slime.discipline == 4 && light_pink_slime.rabid
 	qdel(slime)
 	qdel(food)
 	qdel(light_pink_slime)
-	return TEST_PASS("Xenobiology slimes target, feed, grow, and select colour profiles through Polaris AI.")
+	if(!inherited)
+		return TEST_FAIL("Slime offspring must inherit rabidity and each learned value minus one, floored at zero.")
+	return TEST_PASS("Xenobiology slimes target, obey stop orders, and inherit learned behavior through Polaris AI.")

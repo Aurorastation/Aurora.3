@@ -367,6 +367,10 @@
 		return rabid
 	if(!target || !can_attack(target, FALSE))
 		return FALSE
+	if(ismob(target))
+		var/mob/prey = target
+		if(prey.isMonkey())
+			return FALSE // Attacking monkeys is okay.
 	return TRUE
 
 /datum/ai_holder/simple_animal/xenobio_slime/proc/can_command(mob/living/commander)
@@ -382,7 +386,8 @@
 	if(amount > 0)
 		if(rabid)
 			return
-		var/justified = is_justified_to_discipline()
+		var/mob/living/carbon/slime/my_slime = holder
+		var/justified = my_slime.is_justified_to_discipline()
 		remove_target(FALSE)
 		if(justified)
 			obedience++
@@ -410,9 +415,13 @@
 	nom()
 
 /datum/ai_holder/simple_animal/xenobio_slime/list_targets()
-	. = list()
-	if(holder.AISlimeShouldHunt())
-		. = ..()
+	. = ..()
+	if(!holder.AISlimeShouldHunt())
+		var/list/monkey_targets = list()
+		for(var/mob/living/candidate in .)
+			if(candidate.isMonkey())
+				monkey_targets += candidate
+		. = monkey_targets
 	if(!leader && !rabid)
 		for(var/atom/movable/possible_food in view(vision_range, holder))
 			if(holder.AIIsSlimeFood(possible_food))
@@ -446,6 +455,10 @@
 /datum/ai_holder/simple_animal/xenobio_slime/can_attack(atom/the_target, vision_required = TRUE)
 	if(holder.AIIsSlimeFood(the_target))
 		return !vision_required || can_see_target(the_target)
+	if(ismob(the_target))
+		var/mob/prey = the_target
+		if(prey.isMonkey())
+			return ..()
 	if(discipline && !rabid)
 		return FALSE
 	if(the_target in grudges)
@@ -508,15 +521,34 @@
 			addtimer(CALLBACK(holder, TYPE_PROC_REF(/mob/living, AISlimeSquish)), rand(1 SECOND, 2 SECONDS), TIMER_DELETE_ME)
 		else
 			delayed_say("No...", speaker)
-	if(findtext(lower_message, "stop") || findtext(lower_message, "halt"))
-		if(can_command(speaker))
-			delayed_say("Fine...", speaker)
-			if(holder.AISlimeIsConsuming())
-				holder.AISlimeStopConsumption()
-			lose_follow()
-			remove_target(FALSE)
-		else
+	if(findtext(lower_message, "stop") || findtext(lower_message, "halt") || findtext(lower_message, "cease"))
+		handle_stop_order(speaker)
+
+/datum/ai_holder/simple_animal/xenobio_slime/proc/handle_stop_order(mob/living/speaker)
+	var/mob/living/carbon/slime/my_slime = holder
+	if(my_slime.victim)
+		if(!can_command(speaker) || !my_slime.is_justified_to_discipline())
 			delayed_say("No...", speaker)
+			return
+		delayed_say("Fine...", speaker)
+		adjust_discipline(1, TRUE)
+		my_slime.stop_consumption()
+
+	if(target)
+		if(!can_command(speaker) || !my_slime.is_justified_to_discipline())
+			delayed_say("No...", speaker)
+			return
+		delayed_say("Fine...", speaker)
+		// Discipline must be assessed before dropping the target.
+		adjust_discipline(1, TRUE)
+		remove_target(FALSE)
+
+	if(leader)
+		if(leader == speaker)
+			delayed_say("Yes... I'll stop...", speaker)
+			lose_follow()
+		else
+			delayed_say("No... I'll keep following \the [leader]...", speaker)
 
 /datum/ai_holder/simple_animal/xenobio_slime/can_violently_breakthrough()
 	if(discipline && !rabid)

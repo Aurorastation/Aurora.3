@@ -331,7 +331,7 @@
 				spawn(rand(45,60))
 					SStun = FALSE
 
-				Feedstop()
+				stop_consumption()
 				step_away(src,M)
 
 			return TRUE
@@ -355,7 +355,7 @@
 				spawn(rand(55,65))
 					SStun = FALSE
 
-				Feedstop()
+				stop_consumption()
 				step_away(src,M)
 
 			return TRUE
@@ -395,7 +395,7 @@
 		if((user.mutations & HULK))
 			damage += 5
 			if(victim || target)
-				Feedstop()
+				stop_consumption()
 				ai_holder?.remove_target(FALSE)
 				if(prob(80) && !client)
 					adjust_slime_discipline(1)
@@ -429,7 +429,7 @@
 					if(prob(80) && !client)
 						adjust_slime_discipline(1)
 
-					Feedstop()
+					stop_consumption()
 					ai_holder?.remove_target(FALSE)
 
 					SStun = TRUE
@@ -457,7 +457,7 @@
 					spawn(rand(5,20))
 						SStun = FALSE
 
-					Feedstop()
+					stop_consumption()
 					ai_holder?.remove_target(FALSE)
 
 					spawn(0)
