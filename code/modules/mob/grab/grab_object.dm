@@ -230,7 +230,7 @@
 /obj/item/grab/resolve_attackby(atom/A, mob/user, click_parameters)
 	if(!user.can_use_held_item(src))
 		return TRUE
-	if(!validate_grab())
+	if(user != grabber || !validate_grab())
 		return TRUE
 	if(isturf(A) && shift_grabbed_item(A, user, click_parameters))
 		return TRUE
@@ -240,11 +240,8 @@
 	// Target-specific interactions can yield and release or retarget this grip.
 	if(!validate_grab() || state_version != version || QDELETED(A))
 		return TRUE
-	if(current_grab.hit_with_grab(src, A, get_dist(user, A) <= 1))
-		return TRUE
-	if(!validate_grab() || state_version != version || QDELETED(A))
-		return TRUE
-	. = ..()
+	current_grab.hit_with_grab(src, A, get_dist(user, A) <= 1)
+	return TRUE
 
 /// After grab validation, clicking a loose item's own turf aligns it to the table grid.
 /obj/item/grab/proc/shift_grabbed_item(turf/target, mob/user, click_parameters)
@@ -268,6 +265,11 @@
 	. = ..()
 	if(!QDELETED(src) && grabbed)
 		validate_grab()
+
+/obj/item/grab/forceMove(atom/destination)
+	if(QDELETED(src))
+		return FALSE
+	return ..()
 
 /obj/item/grab/Destroy()
 	var/atom/movable/old_grabbed = grabbed

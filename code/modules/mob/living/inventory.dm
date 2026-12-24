@@ -227,6 +227,8 @@
 			var/obj/item/item = W
 			if(istype(item))
 				item.hand_reservation?.release()
+				var/obj/item/offhand/support = astype(item)
+				support?.reservation?.release()
 			update_inv_hands()
 
 /// Ownership of a primary hand and its supporting hand. Stored on the primary item.
@@ -242,7 +244,7 @@
 	if(QDELETED(holder) || QDELETED(primary) || QDELETED(support))
 		release()
 		return FALSE
-	if(holder.get_equipped_item(primary_slot) != primary || holder.get_equipped_item(support_slot) != support)
+	if(primary.loc != holder || support.loc != holder || holder.get_equipped_item(primary_slot) != primary || holder.get_equipped_item(support_slot) != support)
 		release()
 		return FALSE
 	pending_pickup = FALSE
