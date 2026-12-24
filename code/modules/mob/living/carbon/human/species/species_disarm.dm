@@ -10,12 +10,13 @@
 		disarm_cost = user.max_stamina / 6
 		if(user.is_drowsy())
 			disarm_cost *= 1.25
-		if(user.stamina <= disarm_cost)
+		if(user.stamina <= user.get_stamina_cost(disarm_cost))
 			to_chat(user, SPAN_DANGER("You're too tired to disarm [target]!"))
 			return FALSE
 		// Skill difference will be negative if the opponent is stronger than us.
 		if(skill_difference < 0)
 			disarm_cost = max(0, disarm_cost - (skill_difference * 5))
+		disarm_cost = user.get_stamina_cost(disarm_cost)
 		user.stamina = clamp(user.stamina - disarm_cost, 0, user.max_stamina)
 	else
 		disarm_cost = user.max_nutrition / 6

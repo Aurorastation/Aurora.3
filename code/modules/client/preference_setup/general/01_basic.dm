@@ -163,7 +163,6 @@
 	if(!is_in_playable_species)
 		pref.species = SPECIES_HUMAN
 
-	pref.height		= sanitize_integer(text2num(pref.height), pref.getMinHeight(), pref.getMaxHeight(), 170)
 	pref.age                = sanitize_integer(text2num(pref.age), pref.getMinAge(), pref.getMaxAge(), initial(pref.age))
 
 	var/calculated_age = birthdate_to_age(pref.birthdate)
@@ -389,9 +388,10 @@
 
 	else if(href_list["height"])
 		var/datum/species/char_spec = GLOB.all_species[pref.species]
-		var/new_height = input(user, "Choose your character's height: (Values in Centimetres. [char_spec.name] height range [pref.getMinHeight()] - [pref.getMaxHeight()])", "Character Preference", pref.height) as num|null
-		if(new_height && CanUseTopic(user))
-			pref.height = max(min(round(text2num(new_height)),  pref.getMaxHeight()),pref.getMinHeight())
+		var/new_height = tgui_input_number(user, "Choose your character's height in centimetres. [char_spec.name] height range: [pref.getMinHeight()] - [pref.getMaxHeight()].", "Character Height", pref.height, max_value = pref.getMaxHeight(), min_value = pref.getMinHeight())
+		if(!isnull(new_height) && CanUseTopic(user))
+			pref.height = new_height
+			pref.sanitize_height()
 			return TOPIC_REFRESH
 
 	else if(href_list["spawnpoint"])

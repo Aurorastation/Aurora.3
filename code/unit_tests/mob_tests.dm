@@ -1617,6 +1617,15 @@
 	victim.confused = 0
 	victim.mob_strength = 100
 	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 100, "High strength did not clamp to the final chance entry.")
+	victim.AddElement(/datum/element/dwarfism)
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 97, "Dwarfism did not reduce the final escape chance by 3%.")
+	victim.mob_strength = 1.8
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), equal_size - 3, "Dwarfism did not modify the ordinary resistance chance.")
+	victim.mob_strength = 0
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 0, "Dwarfism allowed escape from an otherwise inescapable grab.")
+	victim.RemoveElement(/datum/element/dwarfism)
+	victim.mob_strength = 1.8
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), equal_size, "Removing Dwarfism left its resistance penalty behind.")
 	qdel(user)
 	qdel(victim)
 	TEST_PASS("Resistance produces bounded probabilities for fractional strength and signed size differences.")

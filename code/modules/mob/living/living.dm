@@ -533,6 +533,10 @@ default behaviour is:
 	BITSET(hud_updateflag, LIFE_HUD)
 	ExtinguishMobCompletely()
 
+/// Apply personal action-cost modifiers for both stamina checks and expenditure.
+/mob/living/proc/get_stamina_cost(base_cost)
+	return HAS_TRAIT(src, TRAIT_GIGANTISM) ? base_cost * 1.05 : base_cost
+
 /mob/living/proc/rejuvenate()
 	if(!isnull(reagents))
 		reagents.clear_reagents()

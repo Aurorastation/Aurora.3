@@ -3,10 +3,12 @@
 	var/desc = DESC_PARENT
 	/// Big red text. Should only be used if not following it would incur a bwoink.
 	var/important_information
-	/// A list of the origin traits given by this culture item.
-	var/list/origin_traits = list()
+	/// Quirk type paths available for zero points and slots, but still optional.
+	var/list/free_quirks = list()
+	/// Quirk type paths always granted by this origin or culture, at no cost.
+	var/list/mandatory_quirks = list()
 	/// Format for the following list: "Characters from this origin: [list entry], [list entry]."
-	/// One list item per trait.
+	/// One list item per effect not already represented by a quirk.
 	var/list/origin_traits_descriptions = list()
 	/// A list of skills given by this origin. Assoc list of skill singleton type to level.
 	var/list/given_skills = list()
@@ -21,25 +23,34 @@
 	var/list/datum/citizenship/possible_citizenships = list()
 	var/list/datum/religion/possible_religions = list()
 
+/// Builds character setup text from the lore description, remaining origin effects, and current quirk grants.
+/singleton/origin_item/proc/get_description()
+	. = desc
+	if(length(origin_traits_descriptions))
+		var/background_kind = istype(src, /singleton/origin_item/culture) ? "culture" : "origin"
+		. += " Characters from this [background_kind] [english_list(origin_traits_descriptions)]."
+
+	var/list/mandatory_names = list()
+	for(var/quirk_type in mandatory_quirks)
+		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+		mandatory_names += html_encode(quirk.name)
+	if(length(mandatory_names))
+		. += " <div class='preference-form__quirks'>Mandatory quirks (automatically applied at no cost): [english_list(mandatory_names)].</div>"
+
+	var/list/free_names = list()
+	for(var/quirk_type in free_quirks - mandatory_quirks)
+		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+		free_names += html_encode(quirk.name)
+	if(length(free_names))
+		. += " <div class='preference-form__quirks'>Optional quirks available to select for free (no points or slots): [english_list(free_names)].</div>"
+
 /singleton/origin_item/proc/on_apply(var/mob/living/carbon/human/H)
-	var/static/list/quirk_migrated_traits = list(
-		TRAIT_ORIGIN_COLD_RESISTANCE,
-		TRAIT_ORIGIN_HOT_RESISTANCE,
-		TRAIT_ORIGIN_ALCOHOL_RESISTANCE,
-		TRAIT_ORIGIN_DRUG_RESISTANCE,
-		TRAIT_ORIGIN_TOX_RESISTANCE,
-		TRAIT_ORIGIN_PAIN_RESISTANCE,
-		TRAIT_ORIGIN_STAMINA_BONUS,
-		TRAIT_ORIGIN_IGNORE_CAPSAICIN
-	)
-	for(var/trait in origin_traits)
-		if(trait in quirk_migrated_traits)
-			continue
-		ADD_TRAIT(H, trait, CULTURE_TRAIT)
+	for(var/quirk_type in mandatory_quirks)
+		H.add_background_quirk(quirk_type, REF(src))
 
 /singleton/origin_item/proc/on_remove(var/mob/living/carbon/human/H)
-	for(var/trait in origin_traits)
-		REMOVE_TRAIT(H, trait, CULTURE_TRAIT)
+	for(var/quirk_type in mandatory_quirks)
+		H.remove_background_quirk(quirk_type, REF(src))
 
 /mob/living/carbon/human/proc/set_culture(var/singleton/origin_item/OI)
 	var/singleton/origin_item/culture/old_culture = culture

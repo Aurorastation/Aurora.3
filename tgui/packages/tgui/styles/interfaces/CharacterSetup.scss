@@ -241,6 +241,10 @@
     }
 
     .preference-form {
+      &__quirks {
+        margin-top: var(--space-xs);
+      }
+
       &__heading {
         margin-bottom: var(--space-s);
         padding-bottom: var(--space-xs);

@@ -663,6 +663,8 @@
 #define HEIGHT_CLASS_TALL 190
 #define HEIGHT_CLASS_HUGE 240
 #define HEIGHT_CLASS_GIGANTIC 300
+/// Additional centimetres beyond a species height limit allowed by a stature quirk.
+#define HEIGHT_QUIRK_EXTENSION 15
 
 #define UNBUCKLED 0
 #define PARTIALLY_BUCKLED 1

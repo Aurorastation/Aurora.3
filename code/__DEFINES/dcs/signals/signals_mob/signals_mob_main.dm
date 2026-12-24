@@ -64,6 +64,9 @@
 /// From /mob/living/verb/execute_resist(). Resisting.
 #define COMSIG_MOB_RESISTED "mob_resist"
 
+/// Raised on the grabbed mob after calculating its escape chance: (&break_chance)
+#define COMSIG_GRAB_RESIST_CHANCE "grab_resist_chance"
+
 /// Sent when a mob rests.
 #define COMSIG_MOB_RESTED "mob_rested"
 

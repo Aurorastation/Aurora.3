@@ -82,12 +82,16 @@
 /datum/category_collection/player_setup_collection/proc/sanitize_setup(sql_load = FALSE)
 	for(var/datum/category_group/player_setup_category/PS in categories)
 		PS.sanitize_setup(sql_load)
+	preferences.sanitize_height()
 
 /datum/category_collection/player_setup_collection/proc/load_character(var/savefile/S)
 	for(var/datum/category_group/player_setup_category/PS in categories)
 		PS.load_character(S)
+	preferences.sanitize_height()
 
 /datum/category_collection/player_setup_collection/proc/save_character(var/savefile/S)
+	// Validate cross-category values before any category is written.
+	sanitize_setup()
 	for(var/datum/category_group/player_setup_category/PS in categories)
 		PS.save_character(S)
 

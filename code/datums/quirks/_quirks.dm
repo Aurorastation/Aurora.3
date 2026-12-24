@@ -35,16 +35,16 @@
 	var/slot_cost = 1
 	/// Optional list of values presented as a selector when this quirk is chosen.
 	var/list/selections
+	/// Quirk type paths that cannot coexist with this quirk, including mandatory background grants.
+	var/list/conflicting_quirks = list()
 	/// Names used by the retired disability preference, for automatic migration.
 	var/list/legacy_names = list()
 	/// Optional convenience hooks. Quirks are not required to use any of these.
 	var/component_type
 	var/element_type
 	var/background_trait
-	/// Origin or culture paths that receive this quirk for 0 points and 0 slots.
-	var/list/free_origins = list()
-	/// Origin paths that always grant this quirk, without spending points or slots.
-	var/list/required_origins = list()
+	/// Track granting sources for reversible effects that are not backed by a trait.
+	var/track_sources = FALSE
 
 /**
  * Returns whether this quirk may be selected for the supplied character
@@ -55,10 +55,28 @@
  * the string form of /singleton/origin_item/culture/dominia.
  */
 /singleton/quirk/proc/can_select(datum/preferences/preferences)
+	if(!is_eligible(preferences))
+		return FALSE
+	if(is_required_for_background(preferences))
+		return TRUE
+	for(var/quirk_type in conflicting_quirks)
+		var/singleton/quirk/conflicting_quirk = GET_SINGLETON(quirk_type)
+		if((quirk_type in preferences?.quirks) || conflicting_quirk.is_required_for_background(preferences))
+			return FALSE
+	return TRUE
+
+/// Origin and species restrictions. Ineligible quirks are hidden; conflicts with other quirks remain visible.
+/singleton/quirk/proc/is_eligible(datum/preferences/preferences)
 	return TRUE
 
 /// Message shown when can_select() rejects this quirk.
 /singleton/quirk/proc/get_unavailable_reason(datum/preferences/preferences)
+	if(length(conflicting_quirks))
+		var/list/conflicting_names = list()
+		for(var/quirk_type in conflicting_quirks)
+			var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+			conflicting_names += quirk.name
+		return "Cannot be combined with [english_list(conflicting_names)]."
 	return "This quirk is unavailable with your current character preferences."
 
 /// Returns TRUE if the character's origin or culture grants this quirk for free.
@@ -67,20 +85,17 @@
 		return FALSE
 	if(is_required_for_background(preferences))
 		return TRUE
-	var/origin_path = text2path(preferences.origin)
-	var/culture_path = text2path(preferences.culture)
-	if(length(free_origins) && ((origin_path in free_origins) || (culture_path in free_origins)))
-		return TRUE
-	if(background_trait)
-		var/singleton/origin_item/origin = GET_SINGLETON(origin_path)
-		var/singleton/origin_item/culture = GET_SINGLETON(culture_path)
-		if((background_trait in origin?.origin_traits) || (background_trait in culture?.origin_traits))
-			return TRUE
-	return FALSE
+	var/singleton/origin_item/origin = GET_SINGLETON(text2path(preferences.origin))
+	var/singleton/origin_item/culture = GET_SINGLETON(text2path(preferences.culture))
+	return (type in origin?.free_quirks) || (type in culture?.free_quirks)
 
-/// Mandatory background quirks are derived from the current origin, rather than saved as player selections.
+/// Mandatory quirks are derived from the current origin and culture, rather than saved as player selections.
 /singleton/quirk/proc/is_required_for_background(datum/preferences/preferences)
-	return preferences && (text2path(preferences.origin) in required_origins)
+	if(!preferences)
+		return FALSE
+	var/singleton/origin_item/origin = GET_SINGLETON(text2path(preferences.origin))
+	var/singleton/origin_item/culture = GET_SINGLETON(text2path(preferences.culture))
+	return (type in origin?.mandatory_quirks) || (type in culture?.mandatory_quirks)
 
 /// Returns the point cost for this quirk given the character's current preferences.
 /singleton/quirk/proc/get_point_cost(datum/preferences/preferences)
@@ -93,7 +108,7 @@
 /// Returns the description shown in character setup for this quirk.
 /singleton/quirk/proc/get_description(datum/preferences/preferences)
 	if(is_required_for_background(preferences))
-		return "[description] (Required by your character's origin.)"
+		return "[description] (Required by your character's background.)"
 	if(is_free_for_background(preferences))
 		return "[description] (Free from your character's background.)"
 	return description
@@ -138,6 +153,9 @@
 		var/datum/component/skill/skill_comp = character.LoadComponent(component_type, SKILL_LEVEL_UNFAMILIAR)
 		if(istype(skill_comp))
 			skill_comp.skill_level += delta
+			if(istype(skill_comp, /datum/component/skill/tenacity))
+				var/datum/component/skill/tenacity/tenacity = skill_comp
+				tenacity.quirk_skill_modifier += delta
 
 /singleton/quirk/nearsighted
 	slot_cost = 0
@@ -314,7 +332,7 @@ ORGAN_QUIRK(heart, "Heart", BP_HEART, "Your Heart is permanently scarred, reduci
 	heart.fibrillation_stop_risk *= 1.5
 	heart.shock_stage_for_fibrillation *= 0.8
 	heart.blood_regen_modifier *= 0.9
-	heart.base_pump_rate *= 0.9
+	heart.quirk_pump_multiplier *= 0.9
 	heart.thready_pump_modifier *= 1.5
 ORGAN_QUIRK(lungs, "Lungs", BP_LUNGS, "Your Lungs are permanently scarred and have reduced health.")
 ORGAN_QUIRK(liver, "Liver", BP_LIVER, "Your Liver is permanently scarred, reducing its health and impairing its ability to filter toxins and reagents.")
@@ -364,33 +382,28 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 		character.AddComponent(LOW_PSI_SENSITIVITY_COMPONENT)
 
 /singleton/quirk/photosensitivity
+	track_sources = TRUE
 	slot_cost = 0
 	name = "Photosensitivity"
 	description = "Bright light causes pain and degraded vision without eye protection."
 	category = /singleton/quirk_category/sensory
 	element_type = /datum/element/light_sensitivity
 	legacy_names = list("Photosensitivity")
-	required_origins = list(
-		/singleton/origin_item/origin/jupiter_eur,
-		/singleton/origin_item/origin/himeo,
-		/singleton/origin_item/origin/caria
-	)
 
 /singleton/quirk/nyctophobia
+	track_sources = TRUE
 	slot_cost = 0
 	name = "Nyctophobia"
 	description = "You have a fear of the dark."
 	category = /singleton/quirk_category/mental
 	element_type = /datum/element/dark_afraid
 	legacy_names = list("Nyctophobia")
-	required_origins = list(/singleton/origin_item/origin/assunzione)
 
 /singleton/quirk/frail
-	slot_cost = 0
 	name = "Frail"
 	description = "You have a weaker physical build, reducing your carrying capacity, melee impact, and resistance to being overpowered."
 	category = /singleton/quirk_category/physical
-	point_cost = 0
+	point_cost = -1
 	element_type = /datum/element/frail
 
 /singleton/quirk/hand_tremors
@@ -436,6 +449,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	element_type = /datum/element/frail/athletic
 
 /singleton/quirk/strong_heart
+	conflicting_quirks = list(/singleton/quirk/gigantism)
 	name = "Strong Heart"
 	description = "Your heart is exceptionally resilient, improving blood regeneration, pumping efficiency, and resistance to fibrillation."
 	category = /singleton/quirk_category/physical
@@ -449,7 +463,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	heart.fibrillation_stop_risk *= 0.7
 	heart.shock_stage_for_fibrillation *= 1.15
 	heart.blood_regen_modifier *= 1.1
-	heart.base_pump_rate *= 1.1
+	heart.quirk_pump_multiplier *= 1.1
 
 /singleton/quirk/quick_clotting
 	name = "Quick Clotting"
@@ -550,11 +564,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 /singleton/quirk/will_to_die/on_post_spawn(mob/living/carbon/human/character, selection)
 	var/datum/component/skill/tenacity/tenacity = character?.GetComponent(TENACITY_SKILL_COMPONENT)
 	if(istype(tenacity))
-		tenacity.bonus_min_efficiency_per_rank *= -1
-		tenacity.bonus_effective_bv_per_rank *= -1
-		tenacity.bonus_pulse_mod_per_rank *= -1
-		tenacity.bonus_bleed_resist_per_rank *= -1
-		tenacity.bonus_arterial_resist_per_rank *= -1
+		tenacity.inverted = TRUE
 
 /singleton/quirk/sanguine
 	name = "Sanguine"
@@ -604,6 +614,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	background_trait = TRAIT_ORIGIN_HOT_RESISTANCE
 
 /singleton/quirk/alcohol_resistance
+	conflicting_quirks = list(/singleton/quirk/alcohol_weakness)
 	name = "Alcohol Tolerance"
 	description = "You have a high tolerance to alcoholic drinks."
 	category = /singleton/quirk_category/physical
@@ -611,6 +622,7 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	background_trait = TRAIT_ORIGIN_ALCOHOL_RESISTANCE
 
 /singleton/quirk/drug_resistance
+	conflicting_quirks = list(/singleton/quirk/drug_weakness)
 	name = "Drug Tolerance"
 	description = "You have a higher tolerance to recreational drugs."
 	category = /singleton/quirk_category/physical
@@ -625,11 +637,83 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	background_trait = TRAIT_ORIGIN_TOX_RESISTANCE
 
 /singleton/quirk/pain_resistance
+	conflicting_quirks = list(/singleton/quirk/pain_weakness)
 	name = "Pain Tolerance"
 	description = "You are more resistant to pain than the average person."
 	category = /singleton/quirk_category/physical
 	point_cost = 2
 	background_trait = TRAIT_ORIGIN_PAIN_RESISTANCE
+
+/singleton/quirk/alcohol_weakness
+	name = "Alcohol Weakness"
+	description = "You experience intoxication effects at two-thirds of your species' usual blood alcohol thresholds."
+	category = /singleton/quirk_category/physical
+	background_trait = TRAIT_ALCOHOL_WEAKNESS
+	conflicting_quirks = list(/singleton/quirk/alcohol_resistance)
+
+/singleton/quirk/alcohol_weakness/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	return character_species && character_species.ethanol_resistance != -1
+
+/singleton/quirk/drug_weakness
+	name = "Drug Weakness"
+	description = "Recreational drugs affect you more strongly, increasing their effective potency."
+	category = /singleton/quirk_category/physical
+	background_trait = TRAIT_DRUG_WEAKNESS
+	conflicting_quirks = list(/singleton/quirk/drug_resistance)
+
+/singleton/quirk/drug_weakness/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	return character_species && !(character_species.flags & NO_BLOOD)
+
+/singleton/quirk/pain_weakness
+	name = "Pain Weakness"
+	description = "Your organic limbs gain an extra point of pain whenever they receive pain, before painkillers take effect."
+	category = /singleton/quirk_category/physical
+	point_cost = -1
+	background_trait = TRAIT_PAIN_WEAKNESS
+	conflicting_quirks = list(/singleton/quirk/pain_resistance)
+
+/singleton/quirk/pain_weakness/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	return character_species && !(character_species.flags & NO_PAIN) && character_species.pain_mod > 0
+
+/singleton/quirk/brittle_bones
+	name = "Brittle Bones"
+	description = "Your organic bones can fracture at half the usual limb damage threshold."
+	category = /singleton/quirk_category/physical
+	point_cost = -1
+	background_trait = TRAIT_BRITTLE_BONES
+
+/singleton/quirk/brittle_bones/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	return character_species && !(character_species.flags & (IS_MECHANICAL | IS_PLANT)) && length(character_species.has_limbs)
+
+/singleton/quirk/dwarfism
+	name = "Dwarfism"
+	description = "Your height must be 1 to 15 cm below your species' usual minimum. Your effective mass for lifting and hauling is reduced by 5%. It is 3% easier to disarm/push you. Your chance to escape grabs is reduced by 3%."
+	category = /singleton/quirk_category/physical
+	element_type = /datum/element/dwarfism
+	conflicting_quirks = list(/singleton/quirk/gigantism)
+
+/singleton/quirk/dwarfism/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	if(!character_species || istype(character_species, /datum/species/bug) || character_species.species_height == HEIGHT_NOT_USED || (character_species.flags & (IS_MECHANICAL | IS_PLANT)))
+		return FALSE
+	return character_species.height_min > HEIGHT_QUIRK_EXTENSION
+
+/singleton/quirk/gigantism
+	name = "Gigantism"
+	description = "Your height must be 1 to 15 cm above your species' usual maximum. Your organic heart pumps blood 10% less efficiently, and actions cost 5% more stamina."
+	category = /singleton/quirk_category/physical
+	background_trait = TRAIT_GIGANTISM
+	conflicting_quirks = list(/singleton/quirk/dwarfism, /singleton/quirk/strong_heart)
+
+/singleton/quirk/gigantism/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	if(!character_species || istype(character_species, /datum/species/bug) || character_species.species_height == HEIGHT_NOT_USED || (character_species.flags & (IS_MECHANICAL | IS_PLANT | NO_BLOOD)))
+		return FALSE
+	return ispath(character_species.has_organ[BP_HEART], /obj/item/organ/internal/heart)
 
 /singleton/quirk/stamina_bonus
 	name = "Endurance"
@@ -639,25 +723,88 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	background_trait = TRAIT_ORIGIN_STAMINA_BONUS
 
 /singleton/quirk/ignore_capsaicin
+	conflicting_quirks = list(/singleton/quirk/spice_weakness)
 	name = "Spice Tolerance"
 	description = "You are unaffected by spicy foods and capsaicin."
 	category = /singleton/quirk_category/sensory
 	point_cost = 1
 	background_trait = TRAIT_ORIGIN_IGNORE_CAPSAICIN
 
+/singleton/quirk/spice_weakness
+	name = "Spice Weakness"
+	description = "Ingested capsaicin causes discomfort at half the usual dose and twice the usual pain per reaction."
+	category = /singleton/quirk_category/sensory
+	background_trait = TRAIT_SPICE_WEAKNESS
+	conflicting_quirks = list(/singleton/quirk/ignore_capsaicin)
+
+/singleton/quirk/spice_weakness/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	return character_species && !(character_species.flags & NO_PAIN)
+
 /singleton/quirk/rad_resistance
+	track_sources = TRUE
 	name = "Radiation Resistance"
 	description = "You have a minor innate resistance to radiation."
 	category = /singleton/quirk_category/physical
 	point_cost = 2
-	free_origins = list(
-		/singleton/origin_item/origin/gadpathur,
-		/singleton/origin_item/origin/gadpathur_exile,
-		/singleton/origin_item/origin/queendom,
-		/singleton/origin_item/origin/wastelander
-	)
 
 /singleton/quirk/rad_resistance/on_spawn(mob/living/carbon/human/character, selection)
 	..()
 	var/datum/component/armor/armor_component = character.LoadComponent(character.species.natural_armor_type, list())
 	armor_component.set_quirk_radiation_resistance(TRUE)
+
+/singleton/quirk/no_animal_protein
+	name = "Animal Protein Intolerance"
+	description = "Eating animal protein other than seafood makes you sick."
+	category = /singleton/quirk_category/physical
+	background_trait = TRAIT_ORIGIN_NO_ANIMAL_PROTEIN
+
+/singleton/quirk/no_animal_protein/is_eligible(datum/preferences/preferences)
+	var/datum/species/character_species = GLOB.all_species[preferences?.species]
+	return character_species && !istype(character_species, /datum/species/unathi)
+
+/singleton/quirk/electronic_warfare
+	name = "Hivenet Electronic Warfare"
+	description = "You are more capable in Hivenet electronic warfare."
+	category = /singleton/quirk_category/mental
+	background_trait = TRAIT_ORIGIN_ELECTRONIC_WARFARE
+
+/singleton/quirk/electronic_warfare/is_eligible(datum/preferences/preferences)
+	return istype(GLOB.all_species[preferences?.species], /datum/species/bug) && is_required_for_background(preferences)
+
+/// Removes the reversible effects used by background quirks.
+/singleton/quirk/proc/on_remove(mob/character)
+	if(background_trait)
+		REMOVE_TRAIT(character, background_trait, TRAIT_SOURCE_QUIRK)
+	if(element_type)
+		character.RemoveElement(element_type)
+
+/singleton/quirk/rad_resistance/on_remove(mob/living/carbon/human/character)
+	..()
+	var/datum/component/armor/armor_component = character.GetComponent(character.species.natural_armor_type)
+	armor_component?.set_quirk_radiation_resistance(FALSE)
+
+/mob
+	/// Quirk type paths mapped to lists of granting source strings, for reversible background effects.
+	var/list/background_quirk_sources = list()
+
+/// Apply a background effect once, even when both character selections and origins grant it.
+/mob/proc/add_background_quirk(quirk_type, source)
+	var/list/sources = background_quirk_sources[quirk_type]
+	if(!length(sources))
+		sources = list()
+		background_quirk_sources[quirk_type] = sources
+		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+		quirk.on_spawn(src)
+	sources |= source
+
+/// Remove an effect only when its final granting source is removed.
+/mob/proc/remove_background_quirk(quirk_type, source)
+	var/list/sources = background_quirk_sources[quirk_type]
+	if(!(source in sources))
+		return
+	sources -= source
+	if(!length(sources))
+		background_quirk_sources -= quirk_type
+		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+		quirk.on_remove(src)

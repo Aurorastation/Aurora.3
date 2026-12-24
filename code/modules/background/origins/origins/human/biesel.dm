@@ -21,8 +21,7 @@
 	possible_accents = list(ACCENT_GIBSON)
 	possible_citizenships = list(CITIZENSHIP_BIESEL, CITIZENSHIP_SOL)
 	possible_religions = RELIGIONS_BIESEL
-	origin_traits = list(TRAIT_ORIGIN_COLD_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the cold.")
+	mandatory_quirks = list(/singleton/quirk/cold_resistance)
 
 /singleton/origin_item/origin/reade
 	name = "Reade"
