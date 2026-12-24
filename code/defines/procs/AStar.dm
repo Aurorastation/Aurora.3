@@ -126,8 +126,9 @@ length to avoid portals or something i guess?? Not that they're counted right no
 /**
  * This is used *ONLY* for things that have to be checked *RIGHT NOW* and cannot wait and play nicely with everything else,
  * movements and whatever else you don't have an *extremely compelling* reason for, have to use `get_path_to`
+ * Cross-deck callers can require arrival on the goal's deck and cap the number of expanded nodes.
  */
-/proc/AStar(var/start, var/end, adjacent, dist, var/max_nodes, var/max_node_depth = 30, var/min_target_dist = 0, var/min_node_dist, var/id, var/datum/exclude)
+/proc/AStar(var/start, var/end, adjacent, dist, var/max_nodes, var/max_node_depth = 30, var/min_target_dist = 0, var/min_node_dist, var/id, var/datum/exclude, require_goal_z = FALSE, max_expansions = 0)
 	var/PriorityQueue/open = new /PriorityQueue(/proc/PathWeightCompare)
 	var/list/closed = list()
 	var/list/path
@@ -138,11 +139,16 @@ length to avoid portals or something i guess?? Not that they're counted right no
 
 	open.Enqueue(new /PathNode(start, null, 0, call(start, dist)(end), 0))
 
+	var/expansions = 0
+	var/turf/goal_turf = require_goal_z ? get_turf(end) : null
 	while(!open.IsEmpty() && !path)
+		if(max_expansions && expansions++ >= max_expansions)
+			break
 		var/PathNode/current = open.Dequeue()
 		closed.Add(current.position)
 
-		if(current.position == end || call(current.position, dist)(end) <= min_target_dist)
+		var/turf/current_turf = current.position
+		if(current.position == end || ((!require_goal_z || current_turf.z == goal_turf?.z) && call(current.position, dist)(end) <= min_target_dist))
 			path = new /list(current.nodes_traversed + 1)
 			path[path.len] = current.position
 			var/index = path.len - 1

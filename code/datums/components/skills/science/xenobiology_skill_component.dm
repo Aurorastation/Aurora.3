@@ -123,7 +123,11 @@
 		var/mob/living/simple_animal/hostile/H = astype(pet)
 		if(H && master)
 			H.friends -= master
-			H.LoseTarget()
+			if(!QDELETED(H))
+				if(H.has_AI())
+					H.ai_holder.clear_target()
+				else
+					INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/simple_animal/hostile, LoseTarget))
 	return ..()
 
 /datum/component/tamed_xenofauna/proc/set_following(should_follow)
@@ -144,7 +148,8 @@
 		var/mob/living/simple_animal/hostile/H = astype(pet)
 		if(H && !(L in H.friends))
 			H.set_last_found_target(L)
-			H.change_stance(HOSTILE_STANCE_ATTACK)
+			// Acquiring a target can trigger AI dialogue.
+			INVOKE_ASYNC(H, TYPE_PROC_REF(/mob/living/simple_animal/hostile, change_stance), HOSTILE_STANCE_ATTACK)
 			pet.visible_message(SPAN_WARNING("\The [pet] turns defensively toward [L]!"))
 
 /datum/component/tamed_xenofauna/process()

@@ -11,7 +11,7 @@
 
 /obj/structure/machinery/door/blast
 	name = "blast door"
-	atom_flags = ATOM_FLAG_ADJACENT_EXCEPTION
+	atom_flags = ATOM_FLAG_OBSCURES_BELOW | ATOM_FLAG_ADJACENT_EXCEPTION
 	desc = "That looks like it doesn't open easily."
 	icon = 'icons/obj/doors/rapid_pdoor.dmi'
 	icon_state = null
@@ -218,6 +218,9 @@
 /obj/structure/machinery/door/blast/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
 	if(air_group) return 1
 	return ..()
+
+/obj/structure/machinery/door/blast/CanAStarPass(to_dir, datum/can_pass_info/pass_info, turf/entered_turf)
+	return !density || (pass_info.movement_type & PHASING) || (!opacity && (pass_info.pass_flags & PASSGLASS))
 
 /**
  * Controls how blast doors and shutters should act when power is lost or restored.

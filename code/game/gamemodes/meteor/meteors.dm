@@ -11,8 +11,7 @@
 	var/Me = pickweight(meteortypes)
 	var/obj/effect/meteor/M = new Me(pickedstart)
 	M.dest = pickedgoal
-	spawn(0)
-		walk_towards(M, M.dest, 3)
+	GLOB.move_manager.move_towards_legacy(M, M.dest, 3 * world.tick_lag)
 	return
 
 /proc/spaceDebrisStartLoc(startSide, Z)
@@ -81,10 +80,6 @@
 
 	/// If TRUE, this meteor will not be destroyed by shield collisions
 	var/ignore_shield_destruction = FALSE
-
-/obj/effect/meteor/Destroy()
-	walk(src,0) //this cancels the walk_towards() proc
-	return ..()
 
 /obj/effect/meteor/Collide(atom/A)
 	..()

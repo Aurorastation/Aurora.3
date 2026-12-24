@@ -277,6 +277,13 @@
 	else
 		usr.PushClickHandler(/datum/click_handler/build_mode)
 
+/mob/abstract/ghost/storyteller/verb/open_mob_ai_panel()
+	set name = "Open Mob AI panel"
+	set category = "Storyteller"
+
+	if(usr == src)
+		client?.open_mob_ai_panel()
+
 /mob/abstract/ghost/storyteller/verb/command_report()
 	set name = "Create Command Report"
 	set category = "Storyteller"

@@ -49,7 +49,7 @@
 /datum/ghostspawner/hivebotoverseer
 	short_name = "hivebotoverseer"
 	name = "Hivebot Overseer"
-	desc = "Protect your fellow hivebots from any potential threats. Assemble new hivebots as necessary."
+	desc = "Rally nearby hivebots and boost their movement and attack speed. Protect your fellow hivebots and assemble new units as needed."
 	tags = list("Antagonist")
 
 	observers_only = TRUE

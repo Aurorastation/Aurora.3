@@ -204,7 +204,7 @@
 		. |= get_hearers_in_LOS(radio.canhear_range, radio, FALSE)
 
 ///Calculate if two atoms are in sight, returns TRUE or FALSE
-/proc/inLineOfSight(X1,Y1,X2,Y2,Z=1,PX1=16.5,PY1=16.5,PX2=16.5,PY2=16.5)
+/proc/inLineOfSight(X1,Y1,X2,Y2,Z=1,PX1=16.5,PY1=16.5,PX2=16.5,PY2=16.5, ignore_target_opacity = FALSE)
 	var/turf/T
 	if(X1==X2)
 		if(Y1==Y2)
@@ -229,19 +229,21 @@
 				Y1+=signY //Line exits tile vertically
 			else
 				X1+=signX //Line exits tile horizontally
+			if(ignore_target_opacity && X1 == X2 && Y1 == Y2)
+				return TRUE
 			T=locate(X1,Y1,Z)
 			if(T.opacity)
 				return 0
 	return TRUE
 
-/proc/is_in_sight(atom/first_atom, atom/second_atom)
+/proc/is_in_sight(atom/first_atom, atom/second_atom, ignore_target_opacity = FALSE)
 	var/turf/first_turf = get_turf(first_atom)
 	var/turf/second_turf = get_turf(second_atom)
 
 	if(!first_turf || !second_turf)
 		return FALSE
 
-	return inLineOfSight(first_turf.x, first_turf.y, second_turf.x, second_turf.y, first_turf.z)
+	return inLineOfSight(first_turf.x, first_turf.y, second_turf.x, second_turf.y, first_turf.z, ignore_target_opacity = ignore_target_opacity)
 
 ///Returns all atoms present in a circle around the center
 /proc/circle_range(center = usr,radius = 3)

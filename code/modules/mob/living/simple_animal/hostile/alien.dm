@@ -22,6 +22,7 @@
 	mob_size = 10
 
 /mob/living/simple_animal/hostile/retaliate/diyaab
+	ai_holder_type = /datum/ai_holder/simple_animal/passive/hunter/diyaab
 	name = "diyaab"
 	desc = "A small pack animal. Although omnivorous, it will hunt meat on occasion."
 	faction = "diyaab"
@@ -45,6 +46,9 @@
 	density = 0
 	mob_size = 3
 	destroy_surroundings = FALSE
+
+/mob/living/simple_animal/hostile/retaliate/diyaab/AIThreaten(atom/target)
+	audible_emote("growls a warning at \the [target].", 0)
 
 
 /mob/living/simple_animal/hostile/retaliate/shantak
