@@ -15,8 +15,8 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/riot)
 	body_parts_covered = UPPER_TORSO
 	slowdown = 0
 	armor = list( // still somewhat sturdy, but ultimately not very
-		MELEE = ARMOR_MELEE_MINOR,
-		LASER = ARMOR_LASER_MINOR,
+		MELEE = ARMOR_MELEE_STEEL,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR
 	)
 	siemens_coefficient = 1.0
@@ -81,8 +81,8 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/riot)
 	item_state = "helmet"
 	contained_sprite = TRUE
 	armor = list( // still somewhat sturdy, but ultimately not very
-		MELEE = ARMOR_MELEE_MINOR,
-		LASER = ARMOR_LASER_MINOR,
+		MELEE = ARMOR_MELEE_STEEL,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR
 	)
 	siemens_coefficient = 1.0

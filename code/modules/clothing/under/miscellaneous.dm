@@ -128,9 +128,9 @@ ABSTRACT_TYPE(/obj/item/clothing/under/pj)
 	permeability_coefficient = 0.01
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|FEET|ARMS|HANDS
 	armor = list(
-			MELEE = ARMOR_MELEE_VERY_HIGH,
-			BULLET = ARMOR_BALLISTIC_AP,
-			LASER = ARMOR_LASER_HEAVY,
+			MELEE = ARMOR_MELEE_PLASTITANIUM,
+			BULLET = ARMOR_BALLISTIC_HEAVY_CALIBER,
+			LASER = ARMOR_LASER_EXTREME_HEAT,
 			ENERGY = ARMOR_ENERGY_SHIELDED,
 			BOMB = ARMOR_BOMB_SHIELDED,
 			BIO = ARMOR_BIO_SHIELDED,
@@ -471,7 +471,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 	//item_state = "swatunder"
 	worn_state = "swatunder"
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR
+		MELEE = ARMOR_MELEE_STEEL
 		)
 	siemens_coefficient = 0.7
 
@@ -495,9 +495,9 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 	icon_state = "elyran_fatigues"
 	item_state = "elyran_fatigues"
 	armor = list(
-		MELEE = ARMOR_MELEE_SMALL,
-		BULLET = ARMOR_BALLISTIC_MINOR,
-		LASER = ARMOR_LASER_MINOR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT
 		)
 
 /obj/item/clothing/under/rank/elyran_fatigues/commander
@@ -514,9 +514,9 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 	item_state = "konyang_army"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_SMALL,
-		BULLET = ARMOR_BALLISTIC_MINOR,
-		LASER = ARMOR_LASER_MINOR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT
 		)
 
 /obj/item/clothing/under/rank/konyang/officer
@@ -628,9 +628,9 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 	max_heat_protection_temperature = 1000
 	fire_armor = 10
 	armor = list(
-		MELEE = ARMOR_MELEE_KNIVES,
-		BULLET = ARMOR_BALLISTIC_MINOR,
-		LASER = ARMOR_LASER_MINOR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT
 		)
 
 /obj/item/clothing/under/xanu/med
@@ -706,7 +706,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 	item_state = "heph_military_utility"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR
+		MELEE = ARMOR_MELEE_STEEL
 		)
 
 //Ceres Lance
@@ -719,7 +719,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 	worn_state = "lance_fatigues"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR
+		MELEE = ARMOR_MELEE_STEEL
 		)
 	siemens_coefficient = 0.7
 
@@ -746,7 +746,7 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 	item_state = "lancer_uniform"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
 	armor = list(
-		MELEE = ARMOR_MELEE_SMALL
+		MELEE = ARMOR_MELEE_STEEL
 		)
 	siemens_coefficient = 0.7
 	contained_sprite = TRUE
@@ -762,9 +762,9 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 	contained_sprite = TRUE
 	siemens_coefficient = 0.5
 	armor = list(
-		MELEE = ARMOR_MELEE_KNIVES,
-		BULLET = ARMOR_BALLISTIC_MINOR,
-		LASER = ARMOR_LASER_MINOR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT
 		)
 
 /obj/item/clothing/under/himeo/officer
@@ -801,9 +801,9 @@ ABSTRACT_TYPE(/obj/item/clothing/under/swimsuit)
 	contained_sprite = TRUE
 	siemens_coefficient = 0.5
 	armor = list(
-		MELEE = ARMOR_MELEE_KNIVES,
-		BULLET = ARMOR_BALLISTIC_MINOR,
-		LASER = ARMOR_LASER_MINOR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT
 		)
 
 /obj/item/clothing/under/himeo/navy/officer

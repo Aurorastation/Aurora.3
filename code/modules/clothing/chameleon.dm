@@ -178,10 +178,10 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|ARMS|LEGS
 	armor = list(
-		MELEE = ARMOR_MELEE_KEVLAR,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_KEVLAR,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
 	desc = "A standard plate carrier that upon closer inspection reveal a holographic cloaker that allows it to change its appearance. It seems to have a small dial inside."
@@ -230,10 +230,10 @@
 	contained_sprite = TRUE
 	origin_tech = list(TECH_ILLEGAL = 3)
 	armor = list(
-		MELEE = ARMOR_MELEE_KEVLAR,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_KEVLAR,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
 	var/global/list/clothing_choices

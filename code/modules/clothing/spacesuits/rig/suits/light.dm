@@ -8,10 +8,10 @@
 	suit_type = "light suit"
 	allowed = list(/obj/item/gun,/obj/item/ammo_magazine,/obj/item/ammo_casing,/obj/item/melee/baton,/obj/item/handcuffs,/obj/item/tank,/obj/item/suit_cooling_unit,/obj/item/cell,/obj/item/material/twohanded/fireaxe)
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_SMALL,
-		LASER = ARMOR_LASER_RIFLE,
-		ENERGY = ARMOR_MELEE_MINOR,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
 	emp_protection = 100
@@ -119,10 +119,10 @@
 	icon_state = "ninja_rig"
 	icon_supported_species_tags = list("ipc", "skr", "taj", "una", "vau", "vaw")
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_PISTOL,
-		LASER = ARMOR_LASER_PISTOL,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
 		RAD = ARMOR_RAD_SHIELDED
@@ -195,13 +195,13 @@
 	icon_state = "stealth_rig"
 	icon_supported_species_tags = list("ipc", "skr", "taj", "una")
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_SMALL,
-		LASER = ARMOR_LASER_RIFLE,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
-		BIO = ARMOR_BIO_SMALL,
-		RAD = ARMOR_RAD_SMALL
+		BIO = ARMOR_BIO_MINOR,
+		RAD = ARMOR_RAD_MINOR
 	)
 
 	req_access = list(/datum/access/antag/syndicate::id)
@@ -266,9 +266,9 @@
 	icon_state = "frontier_rig"
 	suit_type = "advanced mobility hardsuit"
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_SMALL,
-		LASER = ARMOR_LASER_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
@@ -381,10 +381,10 @@
 	suit_type = "falcata combat exoskeleton"
 	body_parts_covered = UPPER_TORSO | LOWER_TORSO | LEGS | ARMS
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MAJOR,
-		LASER = ARMOR_LASER_RIFLE,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 	species_restricted = list(BODYTYPE_HUMAN, BODYTYPE_UNATHI, BODYTYPE_SKRELL, BODYTYPE_VAURCA, BODYTYPE_IPC, BODYTYPE_TAJARA)
@@ -433,10 +433,10 @@
 	// The helmet's unusually thick, with the fun caveat that it fully blacks out your screen when unpowered.
 	flash_protection = FLASH_PROTECTION_MAJOR
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_RIFLE,
-		LASER = ARMOR_LASER_RIFLE,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_FULL_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_RESISTANT,
 		BIO = ARMOR_BIO_SHIELDED,
 	)

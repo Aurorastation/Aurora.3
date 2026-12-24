@@ -7,9 +7,9 @@
 	center_of_mass = list("x"=24, "y"=20)
 
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_PISTOL,
-		LASER = ARMOR_LASER_PISTOL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_RESISTANT,
@@ -49,7 +49,7 @@
 
 /obj/item/mech_component/chassis/Initialize()
 	. = ..()
-	AddComponent(/datum/component/armor, armor, ARMOR_TYPE_STANDARD|ARMOR_TYPE_EXOSUIT)
+	set_armor(src, armor, ARMOR_TYPE_STANDARD|ARMOR_TYPE_EXOSUIT)
 	if(isnull(pilot_positions))
 		pilot_positions = list(
 			list(

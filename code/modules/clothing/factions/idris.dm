@@ -19,9 +19,9 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/toggle/armor)
 	max_heat_protection_temperature = 0
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_KNIVES,
-		BULLET = ARMOR_BALLISTIC_PISTOL,
-		LASER = ARMOR_LASER_SMALL,
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_RESISTANT,
 		BOMB = ARMOR_BOMB_PADDED
 	)

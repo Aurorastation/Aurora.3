@@ -172,27 +172,25 @@
 
 /obj/projectile/bullet/pistol
 	damage = 20
-	armor_penetration = 15
+	armor_penetration = 0
 
 /obj/projectile/bullet/pistol/polymer
-	damage = 12
-	armor_penetration = 30
+	damage = 15
 
 /obj/projectile/bullet/pistol/medium
 	damage = 30
-	armor_penetration = 0
 
 /obj/projectile/bullet/pistol/medium/ap
-	armor_penetration = 15
+	armor_penetration = ARMOR_BALLISTIC_PISTOL_CALIBER
 	penetrating = FALSE
 
 /obj/projectile/bullet/pistol/strong
 	damage = 45
-	armor_penetration = 20
+	armor_penetration = ARMOR_BALLISTIC_PISTOL_CALIBER
 
 /obj/projectile/bullet/pistol/revolver
 	damage = 40
-	armor_penetration = 15
+	armor_penetration = ARMOR_BALLISTIC_PISTOL_CALIBER
 
 /obj/projectile/bullet/pistol/rubber //"rubber" bullets
 	name = "rubber bullet"
@@ -203,7 +201,7 @@
 
 /obj/projectile/bullet/pistol/assassin
 	damage = 20
-	armor_penetration = 5
+	armor_penetration = 0
 
 /* shotgun projectiles */
 
@@ -265,46 +263,40 @@
 /* "Rifle" rounds */
 
 /obj/projectile/bullet/rifle
-	damage = 40
-	armor_penetration = 15
+	damage = 30
+	armor_penetration = ARMOR_BALLISTIC_INTERMED_CALIBER
 	penetrating = FALSE
 	projectile_piercing = PASSMOB|PASSFLAPS|PASSGRILLE|PASSDOORS|PASSDOORHATCH|PASSCLOSEDTURF|PASSWINDOW|PASSGLASS|PASSMACHINE
 
 /obj/projectile/bullet/rifle/a762
 	damage = 35
-	armor_penetration = 22
 	penetrating = 1
 
 /obj/projectile/bullet/rifle/a556
 	damage = 30
-	armor_penetration = 28
-	penetrating = FALSE
 
 /obj/projectile/bullet/rifle/a556/ap
 	damage = 25
-	armor_penetration = 45
+	armor_penetration = ARMOR_BALLISTIC_FULL_CALIBER
 	penetrating = 1
 
 /obj/projectile/bullet/rifle/a556/polymer
-	damage = 25
-	armor_penetration = 34
+	damage = 28
 	penetrating = FALSE
 
 /obj/projectile/bullet/rifle/a65
 	damage = 30
-	armor_penetration = 30
+	armor_penetration = ARMOR_BALLISTIC_FULL_CALIBER
 	penetrating = FALSE
 
 /obj/projectile/bullet/rifle/a68
-	name = "Z33 Tamparii bullet"
-	damage = 40
-	armor_penetration = 12
+	damage = 35
+	armor_penetration = ARMOR_BALLISTIC_INTERMED_CALIBER
 	penetrating = FALSE
 
 /obj/projectile/bullet/rifle/a68/ap
-	name = "Z33s Tamparii bullet"
 	damage = 30
-	armor_penetration = 30
+	armor_penetration = ARMOR_BALLISTIC_FULL_CALIBER
 	penetrating = 1
 
 /obj/projectile/bullet/rifle/a125
@@ -325,7 +317,7 @@
 	stun = 3
 	weaken = 3
 	penetrating = 5
-	armor_penetration = 70
+	armor_penetration = ARMOR_BALLISTIC_HEAVY_CALIBER
 	hitscan = 1 //so the PTR isn't useless as a sniper weapon
 	maim_rate = 3
 	anti_materiel_potential = 2
@@ -333,7 +325,7 @@
 
 /obj/projectile/bullet/rifle/kumar_super
 	damage = 40
-	armor_penetration = 30
+	armor_penetration = ARMOR_BALLISTIC_FULL_CALIBER
 	penetrating = 1
 
 /obj/projectile/bullet/rifle/vintage
@@ -351,7 +343,7 @@
 	damage = 60
 	weaken = 3
 	penetrating = 5
-	armor_penetration = 10
+	armor_penetration = ARMOR_BALLISTIC_HEAVY_CALIBER
 	maim_rate = 3
 	anti_materiel_potential = 2
 
@@ -478,7 +470,7 @@
 	icon = 'icons/obj/terminator.dmi'
 	icon_state = "flechette_bullet"
 	damage = 40
-	armor_penetration = 15
+	armor_penetration = ARMOR_BALLISTIC_INTERMED_CALIBER
 	damage_type = DAMAGE_BRUTE
 	check_armor = BULLET
 	embed = 1
@@ -493,13 +485,13 @@
 	shrapnel_type = /obj/item/material/shard/shrapnel/flechette
 	penetrating = 0
 	damage = 10
-	armor_penetration = 60
+	armor_penetration = ARMOR_BALLISTIC_FULL_CALIBER
 
 /obj/projectile/bullet/gauss
 	name = "slug"
 	icon_state = "heavygauss"
 	damage = 40
-	armor_penetration = 20
+	armor_penetration = ARMOR_BALLISTIC_FULL_CALIBER
 	muzzle_type = /obj/effect/projectile/muzzle/gauss
 	embed = 0
 
@@ -510,7 +502,7 @@
 /obj/projectile/bullet/gauss/highex
 	name = "high-ex shell"
 	damage = 11
-	armor_penetration = 30
+	armor_penetration = ARMOR_BALLISTIC_PISTOL_CALIBER
 	anti_materiel_potential = 9 //Just enough to be able to destroy doors with repeated hits.
 
 /obj/projectile/bullet/gauss/highex/on_hit(atom/target, blocked, def_zone)
@@ -544,13 +536,13 @@
 	damage = 60
 	embed = 0
 	penetrating = 1
-	armor_penetration = 25
+	armor_penetration = ARMOR_BALLISTIC_HEAVY_CALIBER
 	anti_materiel_potential = 2
 
 /obj/projectile/bullet/cannonball/explosive
 	damage = 50
 	penetrating = 0
-	armor_penetration = 5
+	armor_penetration = ARMOR_BALLISTIC_PISTOL_CALIBER
 
 /obj/projectile/bullet/cannonball/explosive/on_hit(atom/target, blocked, def_zone)
 	explosion(get_turf(target), -1, 1, 2, spreading = TRUE)
@@ -580,13 +572,13 @@
 
 /obj/projectile/bullet/shard/heavy
 	damage = 30
-	armor_penetration = 15
+	armor_penetration = ARMOR_BALLISTIC_INTERMED_CALIBER
 
 /obj/projectile/bullet/recoilless_rifle
 	name = "anti-tank warhead"
 	icon_state = "missile"
 	damage = 30
-	armor_penetration = 30
+	armor_penetration = ARMOR_BALLISTIC_HEAVY_CALIBER
 	anti_materiel_potential = 4
 	embed = FALSE
 	penetrating = FALSE
@@ -600,7 +592,7 @@
 	name = "anti-tank missile"
 	icon_state = "peac"
 	damage = 25
-	armor_penetration = 35
+	armor_penetration = ARMOR_BALLISTIC_HEAVY_CALIBER
 	anti_materiel_potential = 6
 	embed = FALSE
 	penetrating = 1

@@ -620,7 +620,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 
 	var/armor_limit = 30
 	var/melee_armor = 0
-	for(var/datum/component/armor/protection in victim.get_armors_by_zone(hit_zone, DAMAGE_BRUTE, DAMAGE_FLAG_SHARP))
+	for(var/datum/armor/protection in victim.get_armors_by_zone(hit_zone, DAMAGE_BRUTE, DAMAGE_FLAG_SHARP))
 		melee_armor += protection.get_value(MELEE)
 	if(melee_armor > armor_limit)
 		to_chat(user, SPAN_WARNING("You can't bite through the armor covering that body part!"))

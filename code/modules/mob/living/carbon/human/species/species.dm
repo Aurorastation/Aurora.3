@@ -398,7 +398,7 @@
 		BP_R_FOOT = list("path" = /obj/item/organ/external/foot/right)
 		)
 
-	var/natural_armor_type = /datum/component/armor/natural
+	var/natural_armor_type = /datum/armor/natural
 	/// An associative list of target zones (ex. BP_CHEST, BP_MOUTH) mapped to all possible keys associated. Used for non-standard organs like extra arms.
 	var/list/limb_mapping = list(
 		BP_L_ARM = list(BP_L_ARM),
@@ -415,7 +415,7 @@
 	/// The tail grip is supported by the existing lower-body organ.
 	var/has_tail_grip = FALSE
 
-	var/list/natural_armor
+	var/list/armor
 
 	// Bump vars
 	/// What are we considered to be when bumped?
@@ -614,9 +614,9 @@
 	if(H.bad_external_organs)     H.bad_external_organs.Cut()
 	if(H.bad_internal_organs)     H.bad_internal_organs.Cut()
 
-	var/datum/component/armor/armor_component = H.GetComponent(natural_armor_type)
-	if(armor_component)
-		qdel(armor_component)
+	var/datum/armor/armor_datum = H.GetComponent(natural_armor_type)
+	if(armor_datum)
+		qdel(armor_datum)
 
 	H.organs = list()
 	H.internal_organs = list()
@@ -662,8 +662,8 @@
 		for(var/obj/item/organ/I in H.internal_organs)
 			I.status |= ORGAN_ADV_ROBOT
 
-	if(natural_armor)
-		H.AddComponent(natural_armor_type, natural_armor)
+	if(armor)
+		H.set_armor(natural_armor_type, armor)
 
 	if(has_morale)
 		H.LoadComponent(MORALE_COMPONENT)

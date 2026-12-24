@@ -9,7 +9,7 @@
 	active_power_usage = 200
 	power_channel = AREA_USAGE_EQUIP
 	maxhealth = OBJECT_HEALTH_VERY_LOW
-	armor = list(MELEE = ARMOR_MELEE_SMALL, BULLET = ARMOR_BALLISTIC_MINOR)
+	armor = list(MELEE = ARMOR_MELEE_STEEL, BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER)
 
 	/// Item to copy.
 	var/obj/item/copy_item

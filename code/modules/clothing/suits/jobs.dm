@@ -292,7 +292,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/lawyer)
 	)
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|ARMS
 	armor = list(
-			bio = ARMOR_BIO_STRONG,
+			BIO = ARMOR_BIO_STRONG,
 		)
 
 /obj/item/clothing/suit/storage/surgical_gown/accent

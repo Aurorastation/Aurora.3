@@ -4,7 +4,7 @@
 	ping_effect = "ping_s"
 	pass_flags = PASSTABLE | PASSGLASS | PASSGRILLE | PASSRAILING
 	damage = 30
-	armor_penetration = 10
+	armor_penetration = ARMOR_LASER_LOW_HEAT
 	damage_type = DAMAGE_BURN
 	impact_sounds = list(BULLET_IMPACT_MEAT = SOUNDS_LASER_MEAT, BULLET_IMPACT_METAL = SOUNDS_LASER_METAL)
 	check_armor = LASER
@@ -28,10 +28,8 @@
 
 /obj/projectile/beam/pistol
 	damage = 25
-	armor_penetration = 5
 
 /obj/projectile/beam/pistol/scc
-	armor_penetration = 15
 
 	muzzle_type = /obj/effect/projectile/muzzle/laser/scc
 	tracer_type = /obj/effect/projectile/tracer/laser/scc
@@ -39,7 +37,6 @@
 
 /obj/projectile/beam/pistol/scc/weak
 	damage = 20
-	armor_penetration = 10
 
 	muzzle_type = /obj/effect/projectile/muzzle/laser/scc
 	tracer_type = /obj/effect/projectile/tracer/laser/scc
@@ -56,14 +53,14 @@
 
 /obj/projectile/beam/midlaser
 	damage = 30
-	armor_penetration = 20
+	armor_penetration = ARMOR_LASER_MEDIUM_HEAT
 
 /obj/projectile/beam/midlaser/skrell
 	armor_penetration = 0
 
 /obj/projectile/beam/midlaser/skrell/heavy
 	damage = 40
-	armor_penetration = 20
+	armor_penetration = ARMOR_LASER_HIGH_HEAT
 
 /obj/projectile/beam/midlaser/hegemony
 	armor_penetration = 30
@@ -74,12 +71,12 @@
 
 /obj/projectile/beam/noctiluca
 	damage = 20
-	armor_penetration = 40
+	armor_penetration = ARMOR_LASER_MEDIUM_HEAT
 
 /obj/projectile/beam/noctiluca/armor_piercing
 	name = "concentrated laser"
-	damage = 20
-	armor_penetration = 50
+	damage = 15
+	armor_penetration = ARMOR_LASER_HIGH_HEAT
 
 	muzzle_type = /obj/effect/projectile/muzzle/laser/scc
 	tracer_type = /obj/effect/projectile/tracer/laser/scc
@@ -87,13 +84,13 @@
 
 /obj/projectile/beam/midlaser/ice
 	damage = 25
-	armor_penetration = 10
+	armor_penetration = ARMOR_LASER_LOW_HEAT
 
 /obj/projectile/beam/heavylaser
 	name = "heavy laser"
 	icon_state = "heavylaser"
 	damage = 45
-	armor_penetration = 25
+	armor_penetration = ARMOR_LASER_HIGH_HEAT
 
 	muzzle_type = /obj/effect/projectile/muzzle/heavy_laser
 	tracer_type = /obj/effect/projectile/tracer/heavy_laser
@@ -101,13 +98,13 @@
 
 /obj/projectile/beam/heavylaser/mech
 	damage = 35
-	armor_penetration = 35
+	armor_penetration = ARMOR_LASER_MEDIUM_HEAT
 
 /obj/projectile/beam/xray
 	name = "xray beam"
 	icon_state = "xray"
 	damage = 15
-	armor_penetration = 50
+	armor_penetration = ARMOR_LASER_HIGH_HEAT
 
 	muzzle_type = /obj/effect/projectile/muzzle/xray
 	tracer_type = /obj/effect/projectile/tracer/xray
@@ -121,7 +118,7 @@
 	name = "pulse"
 	icon_state = "u_laser"
 	damage = 50
-	armor_penetration = 50
+	armor_penetration = ARMOR_LASER_EXTREME_HEAT
 
 	muzzle_type = /obj/effect/projectile/muzzle/pulse
 	tracer_type = /obj/effect/projectile/tracer/pulse
@@ -129,7 +126,6 @@
 
 /obj/projectile/beam/pulse/mech
 	damage = 45
-	armor_penetration = 40
 
 /obj/projectile/beam/pulse/on_hit(atom/target, blocked, def_zone)
 	if(isturf(target))
@@ -202,7 +198,7 @@
 	name = "sniper beam"
 	icon_state = "xray"
 	damage = 50
-	armor_penetration = 20
+	armor_penetration = ARMOR_LASER_HIGH_HEAT
 	eyeblur = 16
 	stutter = 16
 	weaken = 1
@@ -261,7 +257,7 @@
 	name = "diffused laser"
 	icon_state = "heavylaser"
 	damage = 20
-	armor_penetration = 35
+	armor_penetration = ARMOR_LASER_MEDIUM_HEAT
 
 	muzzle_type = /obj/effect/projectile/muzzle/disabler
 	tracer_type = /obj/effect/projectile/tracer/disabler
@@ -386,7 +382,7 @@
 	icon_state = "gauss"
 	damage = 10
 	incinerate = 2
-	armor_penetration = 10
+	armor_penetration = ARMOR_LASER_LOW_HEAT
 
 	muzzle_type = /obj/effect/projectile/muzzle/solar
 	tracer_type = /obj/effect/projectile/tracer/solar
@@ -451,7 +447,7 @@
 /obj/projectile/beam/cult/heavy
 	name = "glowing energy bolt"
 	damage = 10 //Stronger and better armor penetration, though still much weaker than a typical laser
-	armor_penetration = 10
+	armor_penetration = ARMOR_LASER_LOW_HEAT
 
 	muzzle_type = /obj/effect/projectile/muzzle/cult/heavy
 	tracer_type = /obj/effect/projectile/tracer/cult/heavy
@@ -479,7 +475,7 @@
 	name = "particle beam"
 	icon_state = "xray"
 	damage = 25
-	armor_penetration = 65
+	armor_penetration = ARMOR_LASER_HIGH_HEAT
 	penetrating = 1
 	maim_rate = 5
 

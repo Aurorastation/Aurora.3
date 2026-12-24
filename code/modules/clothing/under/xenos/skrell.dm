@@ -372,7 +372,7 @@
 	item_state = "cthur_uniform"
 	contained_sprite = TRUE
 	armor = list(
-		LASER = ARMOR_LASER_SMALL
+		LASER = ARMOR_LASER_LOW_HEAT
 	)
 	species_restricted = list(BODYTYPE_VAURCA)
 
@@ -384,8 +384,8 @@
 	item_state = "qukala_uniform"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_SMALL,
-		BULLET = ARMOR_BALLISTIC_MINOR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER
 	)
 
 /obj/item/clothing/under/skrell/nlomkala
@@ -396,8 +396,8 @@
 	item_state = "nlom_uniform"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_SMALL,
-		BULLET = ARMOR_BALLISTIC_MINOR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER
 	)
 
 /obj/item/clothing/under/skrell/ruupkala
@@ -408,8 +408,8 @@
 	item_state = "ruup_uniform"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_SMALL,
-		BULLET = ARMOR_BALLISTIC_MINOR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER
 	)
 
 /obj/item/clothing/under/skrell/sromkala
@@ -427,8 +427,8 @@
 	icon_state = "tup_uniform"
 	item_state = "tup_uniform"
 	armor = list(
-		MELEE = ARMOR_MELEE_SMALL,
-		BULLET = ARMOR_BALLISTIC_MINOR,
-		LASER = ARMOR_LASER_MINOR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT
 	)
 	contained_sprite = TRUE

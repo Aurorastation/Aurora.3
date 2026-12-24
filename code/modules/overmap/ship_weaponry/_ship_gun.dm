@@ -33,7 +33,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/ship_weapon)
 
 /obj/structure/machinery/ship_weapon/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/armor, list(MELEE = ARMOR_MELEE_MAJOR, BULLET = ARMOR_BALLISTIC_RIFLE, LASER = ARMOR_LASER_MAJOR))
+	set_armor(src, list(MELEE = ARMOR_MELEE_PLASTEEL, BULLET = ARMOR_BALLISTIC_FULL_CALIBER, LASER = ARMOR_LASER_HIGH_HEAT))
 
 /obj/structure/machinery/ship_weapon/get_damage_condition_hints(mob/user, distance, is_adjacent)
 	var/ratio = (health / maxhealth) * 100

@@ -45,7 +45,7 @@
 	health_material_multiplier = 1
 	force = 11
 	armor = list(
-			MELEE = ARMOR_MELEE_KNIVES
+			MELEE = ARMOR_MELEE_STEEL
 			)
 	siemens_coefficient = 0.75
 	body_parts_covered = FEET|LEGS

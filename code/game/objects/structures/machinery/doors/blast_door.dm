@@ -20,9 +20,9 @@
 	explosion_resistance = 25
 	destroy_hits = 40
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_RIFLE
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT
 	)
 	pass_flags_self = PASSDOORS
 	rad_resistance_modifier = 6
@@ -272,9 +272,9 @@
 	damage = SHUTTER_CRUSH_DAMAGE
 	destroy_hits = 20
 	armor = list(
-		MELEE = ARMOR_MELEE_RESISTANT,
-		BULLET = ARMOR_BALLISTIC_PISTOL,
-		LASER = ARMOR_LASER_MEDIUM
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT
 	)
 
 /obj/structure/machinery/door/blast/shutters/open

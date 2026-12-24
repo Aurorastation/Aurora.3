@@ -7,7 +7,7 @@
 	contained_sprite = TRUE
 	species_restricted = list(BODYTYPE_SKELETON)
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
-	armor = list(MELEE = ARMOR_MELEE_MAJOR, bullet = 40, laser = 50, energy = 25, bomb = 30, bio = 0, rad = 0)
+	armor = list(MELEE = ARMOR_MELEE_PLASTEEL, BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER, LASER = ARMOR_LASER_MEDIUM_HEAT, ENERGY = ARMOR_ENERGY_MINOR, BOMB = ARMOR_BOMB_PADDED, BIO = 0, RAD = 0)
 
 /obj/item/clothing/head/helmet/bone
 	name = "bone helmet"
@@ -17,4 +17,4 @@
 	item_state = "skull"
 	contained_sprite = TRUE
 	species_restricted = list(BODYTYPE_SKELETON)
-	armor = list(MELEE = ARMOR_MELEE_MAJOR, bullet = 40, laser = 50, energy = 25, bomb = 30, bio = 0, rad = 0)
+	armor = list(MELEE = ARMOR_MELEE_PLASTEEL, BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER, LASER = ARMOR_LASER_MEDIUM_HEAT, ENERGY = ARMOR_ENERGY_MINOR, BOMB = ARMOR_BOMB_PADDED, BIO = 0, RAD = 0)

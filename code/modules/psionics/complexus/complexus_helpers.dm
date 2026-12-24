@@ -5,14 +5,6 @@
 		to_chat(owner, SPAN_DANGER("Your concentration has been shattered! You cannot focus your psi power!"))
 		ui.update_icon()
 
-/datum/psi_complexus/proc/get_armor(var/armortype)
-	if(can_use_passive())
-		last_armor_check = world.time
-		return round(clamp(clamp(4 * get_rank(), 0, 20) * get_rank() / 2, 0, 100) * (stamina/max_stamina))
-	else
-		last_armor_check = 0
-		return 0
-
 /datum/psi_complexus/proc/set_rank(var/rank, var/defer_update)
 	if(get_rank() != rank)
 		last_psionic_rank = psionic_rank
@@ -31,9 +23,6 @@
 /datum/psi_complexus/proc/set_cooldown(var/value)
 	next_power_use = world.time + value
 	ui.update_icon()
-
-/datum/psi_complexus/proc/can_use_passive()
-	return (owner.stat == CONSCIOUS && !suppressed && !stun)
 
 /datum/psi_complexus/proc/can_use(var/incapacitation_flags)
 	return (owner.stat == CONSCIOUS && (!incapacitation_flags || !owner.incapacitated(incapacitation_flags)) && !suppressed && !stun && world.time >= next_power_use)

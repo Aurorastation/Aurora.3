@@ -1569,3 +1569,8 @@
 		return 1.0
 	return effective_mass
 
+/**
+ * Checks if a given movable has a condition. Mainly used for mobs and organs.
+ */
+/atom/movable/proc/has_condition(condition)
+	return FALSE

@@ -8,7 +8,7 @@
 	build_from_parts = TRUE
 
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR
+		MELEE = ARMOR_MELEE_STEEL
 		)
 
 	sprite_sheets = list(

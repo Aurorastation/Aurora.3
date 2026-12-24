@@ -37,11 +37,11 @@
 	fall_mod = 1.2				// They are heavy and ungraceful.
 	grab_mod = 1.5				// Huge, usually have horns
 
-	natural_armor = list(
-		ballistic = ARMOR_BALLISTIC_SMALL,
-		melee = ARMOR_MELEE_MEDIUM,
-		laser = ARMOR_LASER_MINOR,
-		rad =  ARMOR_RAD_SMALL
+	armor = list(
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		MELEE = ARMOR_MELEE_STEEL,
+		LASER = ARMOR_LASER_LOW_HEAT,
+		RAD =  ARMOR_RAD_MINOR
 	)							// Crocodilian integumentary system
 
 	ethanol_resistance = 0.8

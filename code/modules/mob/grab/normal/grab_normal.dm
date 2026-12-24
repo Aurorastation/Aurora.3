@@ -239,9 +239,9 @@ ABSTRACT_TYPE(/singleton/grab/normal)
 	//presumably, if they are wearing a helmet that stops pressure effects, then it probably covers the throat as well
 	var/obj/item/clothing/head/helmet = grabbed.get_equipped_item(slot_head_str)
 	if(istype(helmet) && (helmet.body_parts_covered & HEAD) && (helmet.min_pressure_protection == 0))
-		var/datum/component/armor/armor_component = helmet.GetComponent(/datum/component/armor)
-		if(armor_component)
-			damage_mod -= armor_component.get_blocked(DAMAGE_BRUTE, damage_flags, W.armor_penetration, W.force*1.5)
+		var/datum/armor/armor_datum = helmet.get_armor()
+		if(armor_datum)
+			damage_mod -= armor_datum.get_blocked(DAMAGE_BRUTE, damage_flags, W.armor_penetration, W.force*1.5)
 
 	var/total_damage = 0
 	for(var/i in 1 to 3)

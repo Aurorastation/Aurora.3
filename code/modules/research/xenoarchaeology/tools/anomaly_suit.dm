@@ -13,8 +13,8 @@
 		LASER = 0,
 		ENERGY = 0,
 		BOMB = 0,
-		BIO = 100,
-		RAD = 100,
+		BIO = ARMOR_BIO_SHIELDED,
+		RAD = ARMOR_RAD_SHIELDED,
 	)
 	anomaly_protection = 0.6
 
@@ -31,8 +31,8 @@
 		LASER = 0,
 		ENERGY = 0,
 		BOMB = 0,
-		BIO = 100,
-		RAD = 100,
+		BIO = ARMOR_BIO_SHIELDED,
+		RAD = ARMOR_RAD_SHIELDED,
 	)
 	anomaly_protection = 0.3
 
@@ -47,8 +47,8 @@
 		LASER = 0,
 		ENERGY = 0,
 		BOMB = 0,
-		BIO = 100,
-		RAD = 100,
+		BIO = ARMOR_BIO_SHIELDED,
+		RAD = ARMOR_RAD_SHIELDED,
 	)
 	allowed = list(/obj/item/flashlight,/obj/item/tank,/obj/item/suit_cooling_unit)
 	contained_sprite = FALSE
@@ -66,8 +66,8 @@
 		LASER = 0,
 		ENERGY = 0,
 		BOMB = 0,
-		BIO = 100,
-		RAD = 100,
+		BIO = ARMOR_BIO_SHIELDED,
+		RAD = ARMOR_RAD_SHIELDED,
 	)
 	icon = 'icons/obj/item/clothing/hats.dmi'
 	contained_sprite = FALSE

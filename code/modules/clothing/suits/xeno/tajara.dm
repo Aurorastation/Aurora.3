@@ -195,7 +195,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	species_restricted = list(BODYTYPE_TAJARA)
 	desc_extended = null
 	armor = list(
-			bio = ARMOR_BIO_STRONG,
+			BIO = ARMOR_BIO_STRONG,
 		)
 
 /obj/item/clothing/head/winterhood/hoodie/taj_scrubs
@@ -327,9 +327,9 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	flags_inv = HIDEJUMPSUIT|HIDETAIL
 	species_restricted = list(BODYTYPE_TAJARA)
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_PISTOL,
-		LASER = ARMOR_LASER_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_MINOR
 	)
@@ -348,9 +348,9 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	item_state = "cuirass"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_PISTOL,
-		LASER = ARMOR_LASER_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_MINOR
 	)
@@ -374,9 +374,9 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	flags_inv = HIDEJUMPSUIT|HIDETAIL
 	var/hoodtype = /obj/item/clothing/head/winterhood/tajaran_snowsuit
 	armor = list(
-		MELEE = ARMOR_MELEE_KEVLAR,
-		BULLET = ARMOR_BALLISTIC_CARBINE,
-		LASER = ARMOR_LASER_SMALL,
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
@@ -407,9 +407,9 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	contained_sprite = TRUE
 	species_restricted = list(BODYTYPE_TAJARA)
 	armor = list(
-		MELEE = ARMOR_MELEE_KEVLAR,
-		BULLET = ARMOR_BALLISTIC_CARBINE,
-		LASER = ARMOR_LASER_SMALL,
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
@@ -427,9 +427,9 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	name = "hadiist service jacket"
 	desc = "An olive military jacket worn by the forces of the Grand People's Army."
 	armor = list(
-		MELEE = ARMOR_MELEE_KNIVES,
-		BULLET = ARMOR_BALLISTIC_MINOR,
-		LASER = ARMOR_LASER_MINOR,
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_MINOR
 	)

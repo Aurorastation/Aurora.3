@@ -30,8 +30,8 @@
 	organic = TRUE
 	on = TRUE
 	var/list/armor_values = list( //some default values that seem about right for an average animal
-		MELEE = ARMOR_MELEE_MEDIUM,
-		BULLET = ARMOR_BALLISTIC_MINOR,
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
 		BOMB = ARMOR_BOMB_MINOR
 	)
 
@@ -52,7 +52,7 @@
 	if(storage_type)
 		storage_compartment = new storage_type(src)
 	if(LAZYLEN(armor_values))
-		AddComponent(/datum/component/armor, armor_values)
+		set_armor(src, armor_values)
 
 /obj/vehicle/animal/load(var/atom/movable/C)
 	var/mob/living/M = C
@@ -92,8 +92,8 @@
 			to_chat(load, "You were unbuckled from \the [src] by [user]")
 
 /obj/vehicle/animal/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
-	var/datum/component/armor/armor_component = GetComponent(/datum/component/armor)
-	if(buckled && prob((1 - armor_component.get_blocked(hitting_projectile.damage_type, hitting_projectile.damage_flags, hitting_projectile.armor_penetration))*100))
+	var/datum/armor/armor_datum = get_armor()
+	if(buckled && prob((1 - armor_datum.get_blocked(hitting_projectile.damage_type, hitting_projectile.damage_flags, hitting_projectile.armor_penetration))*100))
 		return buckled.bullet_act(arglist(args))
 	..()
 
@@ -245,9 +245,9 @@
 	storage_type = /obj/item/storage/toolbox/bike_storage/saddle
 	corpse = /mob/living/simple_animal/hostile/retaliate/hegeranzi/saddle
 	armor_values = list( //big tough war beast, has some more armor particularly against bullets and melee
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_MINOR,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
 		BOMB = ARMOR_BOMB_MINOR
 	)
 

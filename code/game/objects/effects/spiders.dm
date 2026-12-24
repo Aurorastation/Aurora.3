@@ -9,8 +9,8 @@
 	should_use_health = TRUE
 	maxhealth = OBJECT_HEALTH_VERY_LOW
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR,
-		BULLET = ARMOR_BALLISTIC_MINOR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER
 	)
 
 //similar to weeds, but only barfed out by nurses manually

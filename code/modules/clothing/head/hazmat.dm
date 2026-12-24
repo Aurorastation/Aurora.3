@@ -16,7 +16,7 @@
 	siemens_coefficient = 0.75
 	armor = list(
 		BIO = ARMOR_BIO_SHIELDED,
-		RAD = ARMOR_RAD_SMALL
+		RAD = ARMOR_RAD_MINOR
 	)
 	body_parts_covered = HEAD | FACE | EYES
 	flags_inv = HIDEMASK | HIDEEARS | HIDEEYES | BLOCKHAIR

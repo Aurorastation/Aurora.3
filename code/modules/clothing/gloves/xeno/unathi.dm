@@ -19,9 +19,9 @@
 	species_restricted = list(BODYTYPE_UNATHI)
 	contained_sprite = TRUE
 	armor = list( //not designed to hold up to bullets or lasers, but still better than nothing.
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MINOR,
-		LASER = ARMOR_LASER_SMALL
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT
 	)
 	force = 5
 	punch_force = 5

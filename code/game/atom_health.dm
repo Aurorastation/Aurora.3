@@ -16,7 +16,7 @@
 	if(!damage || !maxhealth || (damage < 1) || !should_use_health)
 		return FALSE
 
-	var/datum/component/armor/armor = GetComponent(/datum/component/armor)
+	var/datum/armor/armor = get_armor()
 	if(armor)
 		var/blocked = armor.get_blocked(damage_type, damage_flags, armor_penetration, damage)
 		damage *= 1 - blocked
@@ -27,6 +27,22 @@
 		if(destroy_sound)
 			playsound(src, destroy_sound, 75)
 		on_death(damage, damage_flags, damage_type, armor_penetration, weapon)
+	return TRUE
+
+/**
+ * As add_damage(), but bypasses armour completely.
+ * Use very carefully.
+ */
+/atom/proc/add_true_damage(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
+	if(!damage || !maxhealth || (damage < 1) || !should_use_health)
+		return FALSE
+
+	health = max(health - damage, 0)
+	update_health()
+	if(!health)
+		if(destroy_sound)
+			playsound(src, destroy_sound, 75)
+		on_death()
 	return TRUE
 
 /**

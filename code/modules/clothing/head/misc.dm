@@ -464,7 +464,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/pin/ribbon)
 	item_state = "navy_utility"
 	contained_sprite = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR
+		MELEE = ARMOR_MELEE_STEEL
 		)
 
 /obj/item/clothing/head/sol/dress
@@ -520,10 +520,10 @@ ABSTRACT_TYPE(/obj/item/clothing/head/pin/ribbon)
 	icon_state = "helmet_tac_sol"
 	item_state = "helmet_tac_sol"
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_RIFLE,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
 	contained_sprite = TRUE
@@ -643,10 +643,10 @@ ABSTRACT_TYPE(/obj/item/clothing/head/pin/ribbon)
 	icon_state = "helmet_konyang_army"
 	item_state = "helmet_konyang_army"
 	armor = list(
-		MELEE = ARMOR_MELEE_MAJOR,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_RIFLE,
-		ENERGY = ARMOR_ENERGY_SMALL,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
 	contained_sprite = TRUE
