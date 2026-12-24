@@ -312,6 +312,55 @@
 	qdel(H)
 	return TRUE
 
+/datum/unit_test/eye_emissive_blockers
+	name = "MOB: Hair and worn items block eye glow in visible layer order"
+	groups = list("mob")
+
+/datum/unit_test/eye_emissive_blockers/start_test()
+	var/turf/site = get_turf(pick(GLOB.tdome1))
+	var/mob/living/carbon/human/wearer = new(site)
+	// This fringe covers one eye and has partially transparent pixels in profile.
+	wearer.h_style = "80's Ponytail"
+	wearer.f_style = "Full Beard"
+	wearer.update_hair()
+	var/image/hair = wearer.overlays_raw[HAIR_LAYER]
+	TEST_ASSERT_EQUAL(length(hair.plane_overlay_siblings), 1, "The composed hairstyle needs one blocker.")
+	var/mutable_appearance/hair_blocker = hair.plane_overlay_siblings[1]
+	TEST_ASSERT(hair_blocker.icon == hair.icon && hair_blocker.icon_state == hair.icon_state, "The blocker must use the finished hair sprite.")
+
+	var/obj/item/clothing/glasses/sunglasses/glasses = new(site)
+	glasses.alpha = 128
+	var/obj/item/clothing/head/hardhat/atmos/helmet = new(site)
+	helmet.flags_inv = BLOCKHEADHAIR
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(glasses, slot_glasses_str), "Could not equip glasses.")
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(helmet, slot_head_str), "Could not equip helmet.")
+	wearer.update_icon()
+
+	hair = wearer.overlays_raw[HAIR_LAYER]
+	TEST_ASSERT_EQUAL(length(hair.plane_overlay_siblings), 1, "Facial hair alone must still block glow.")
+	hair_blocker = hair.plane_overlay_siblings[1]
+	var/image/lenses = wearer.overlays_raw[GLASSES_LAYER]
+	TEST_ASSERT_EQUAL(length(lenses.plane_overlay_siblings), 1, "Glasses need one blocker after rebuilding.")
+	var/mutable_appearance/lens_blocker = lenses.plane_overlay_siblings[1]
+	TEST_ASSERT(lens_blocker.alpha == glasses.alpha && lens_blocker.color[16] == 1, "Glasses must apply opacity exactly once.")
+	TEST_ASSERT(lens_blocker.layer > MOB_EMISSIVE_LAYER && hair_blocker.layer > lens_blocker.layer, "Glasses and facial hair must cover the eyes in draw order.")
+
+	var/image/headgear = wearer.overlays_raw[HEAD_LAYER]
+	TEST_ASSERT_EQUAL(length(headgear.plane_overlay_siblings), 2, "Rebuilding must preserve one helmet blocker and one light.")
+	var/mutable_appearance/helmet_blocker
+	var/mutable_appearance/helmet_light
+	for(var/mutable_appearance/part in headgear.plane_overlay_siblings)
+		TEST_ASSERT_EQUAL(part.plane, MUTATE_PLANE(EMISSIVE_PLANE, wearer), "Helmet and eyes must use the same plane.")
+		if(part.icon_state == helmet.emissive_state)
+			helmet_light = part
+		else if(part.icon_state == headgear.icon_state)
+			helmet_blocker = part
+	TEST_ASSERT(helmet_blocker && helmet_light, "Missing helmet silhouette or light.")
+	TEST_ASSERT(helmet_blocker.layer > hair_blocker.layer && helmet_light.layer > helmet_blocker.layer, "The helmet must cover facial hair and leave its own light visible.")
+
+	qdel(wearer)
+	return TEST_PASS("Hair, lenses and helmet lights follow visible layer order.")
+
 // ============================================================================
 
 /proc/create_test_mob_with_mind(var/turf/mobloc = null, var/mobtype = /mob/living/carbon/human, var/add_to_playerlist = FALSE)
