@@ -224,7 +224,7 @@ ABSTRACT_TYPE(/obj/item/reagent_containers/food/snacks/ravioli)
 
 /obj/item/reagent_containers/food/snacks/spaghetti_puttanesca
 	name = "spaghetti puttanesca"
-	desc = "An Italian pasta dish made with tomato sauce, chili, capers, olives, garlic and sometimes anchovies. It gets it's name by being a quick dish that can be easily made between meeting clients in a proffession where time is money. Corporate regulations won't let us specify which proffession." //Hey, don't look at me, I didn't name it.
+	desc = "An Italian pasta dish made with tomato sauce, chili, capers, olives, garlic and sometimes anchovies. It gets it's name by being a quick dish that can be easily made between meeting clients in a profession where time is money. Corporate regulations won't let us specify which proffession." //Hey, don't look at me, I didn't name it.
 	icon = 'icons/obj/item/reagent_containers/food/noodles.dmi'
 	icon_state = "puttanesca"
 	trash = /obj/item/trash/plate
