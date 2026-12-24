@@ -608,7 +608,7 @@
 	light_pink_slime.nutrition = light_pink_slime.get_max_nutrition()
 	for(var/monkey_species in list(SPECIES_MONKEY, SPECIES_MONKEY_SKRELL))
 		var/mob/living/carbon/human/monkey_prey = new(target_turf, monkey_species)
-		var/is_listed = monkey_prey in slime_ai.list_targets()
+		var/is_listed = (monkey_prey in slime_ai.list_targets())
 		var/can_target = slime_ai.can_attack(monkey_prey, FALSE)
 		var/can_feed = light_pink_slime.AISlimeCanConsume(monkey_prey)
 		var/selected = slime_ai.pick_target(list(monkey_prey)) == monkey_prey
