@@ -54,6 +54,12 @@ Class Procs:
 	var/list/connection_edge/edges
 
 	var/datum/gas_mixture/air = new
+	/// Outdoor member turfs mapped to their away site's immutable atmospheric preset.
+	var/list/outdoor_tiles
+	/// Atmospheric presets mapped to the number of outdoor tiles using each one.
+	var/list/outdoor_atmospheres
+	/// Scratch mixture used for exchange without modifying the site's preset.
+	var/datum/gas_mixture/outdoor_reservoir
 
 	var/list/graphic_add = list()
 	var/list/graphic_remove = list()
@@ -74,6 +80,7 @@ Class Procs:
 	add_tile_air(turf_air)
 	T.zone = src
 	contents += T
+	update_outdoor_atmosphere(T)
 	if(T.hotspot)
 		LAZYADD(fire_tiles, T)
 		SSair.active_fire_zones |= src
@@ -86,6 +93,7 @@ Class Procs:
 	ASSERT(T.zone == src)
 	soft_assert(T in contents, "Lists are weird broseph")
 #endif
+	set_outdoor_atmosphere(T, null)
 	contents -= T
 	LAZYREMOVE(fire_tiles, T)
 	T.zone = null
@@ -120,6 +128,10 @@ Class Procs:
 
 /zone/proc/c_invalidate()
 	invalid = 1
+	STOP_PROCESSING(SSprocessing, src)
+	outdoor_tiles = null
+	outdoor_atmospheres = null
+	QDEL_NULL(outdoor_reservoir)
 	SSair.remove_zone(src)
 	#ifdef ZASDBG
 	for(var/turf/simulated/T in contents)
@@ -145,6 +157,53 @@ Class Procs:
 	air.merge(tile_air)
 	air.divide(contents.len+1)
 	air.group_multiplier = contents.len+1
+
+/// Refresh one tile's contribution when zone geometry or outdoor exposure changes.
+/zone/proc/update_outdoor_atmosphere(turf/simulated/T)
+	var/datum/map_template/ruin/away_site/site = get_map_template(T.z)
+	var/datum/gas_mixture/atmosphere
+	if(istype(site) && site.exoplanet_atmosphere && T.is_outside())
+		atmosphere = site.exoplanet_atmosphere
+	set_outdoor_atmosphere(T, atmosphere)
+
+/zone/proc/set_outdoor_atmosphere(turf/simulated/T, datum/gas_mixture/atmosphere)
+	var/datum/gas_mixture/previous = outdoor_tiles?[T]
+	if(previous == atmosphere)
+		return
+	if(previous)
+		outdoor_atmospheres[previous]--
+		if(!outdoor_atmospheres[previous])
+			outdoor_atmospheres -= previous
+		outdoor_tiles -= T
+	if(atmosphere)
+		LAZYSET(outdoor_tiles, T, atmosphere)
+		LAZYINITLIST(outdoor_atmospheres)
+		outdoor_atmospheres[atmosphere]++
+	if(length(outdoor_atmospheres))
+		START_PROCESSING(SSprocessing, src)
+	else
+		STOP_PROCESSING(SSprocessing, src)
+		QDEL_NULL(outdoor_reservoir)
+
+/// Exchange outdoor air with the surrounding planet, including while fires are active.
+/zone/process(seconds_per_tick)
+	if(invalid || !length(outdoor_atmospheres))
+		return PROCESS_KILL
+	if(seconds_per_tick <= 0)
+		return
+	for(var/datum/gas_mixture/atmosphere as anything in outdoor_atmospheres)
+		if(air.compare(atmosphere) && abs(air.temperature - atmosphere.temperature) <= 0.1)
+			continue
+		if(!outdoor_reservoir)
+			outdoor_reservoir = new
+		outdoor_reservoir.copy_from(atmosphere)
+		// At one second this exchanges with an equally sized reservoir. Scale for other processing intervals.
+		var/reservoir_size = (2 ** seconds_per_tick) - 1
+		outdoor_reservoir.volume = air.volume * reservoir_size
+		outdoor_reservoir.group_multiplier = air.group_multiplier
+		outdoor_reservoir.multiply(reservoir_size)
+		air.equalize(outdoor_reservoir)
+		SSair.mark_zone_update(src)
 
 /zone/proc/tick()
 	// Update fires.
