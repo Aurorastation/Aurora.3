@@ -69,8 +69,11 @@
 			layer = FLOAT_LAYER
 
 	var/mutable_appearance/appearance = mutable_appearance(icon, icon_state, layer, spokesman, EMISSIVE_PLANE, alpha, appearance_flags | EMISSIVE_APPEARANCE_FLAGS, offset_const)
-	// The appearance already scales the sprite's pixel alpha by its own alpha.
-	appearance.color = GLOB.em_block_color
+	if(alpha == 255)
+		appearance.color = GLOB.em_block_color
+	else
+		var/alpha_ratio = alpha / 255
+		appearance.color = _EM_BLOCK_COLOR(alpha_ratio)
 	return appearance
 
 /// Produces an emissive blocker from an existing appearance, preserving its icon shape, offsets, etc.
@@ -90,8 +93,11 @@
 	blocker.appearance_flags |= EMISSIVE_APPEARANCE_FLAGS
 	blocker.blend_mode = BLEND_DEFAULT
 	blocker.filters = null
-	// Preserve the copied alpha without applying it again in the color matrix.
-	blocker.color = GLOB.em_block_color
+	if(blocker.alpha == 255)
+		blocker.color = GLOB.em_block_color
+	else
+		var/alpha_ratio = blocker.alpha / 255
+		blocker.color = _EM_BLOCK_COLOR(alpha_ratio)
 
 	SET_PLANE_EXPLICIT(blocker, EMISSIVE_PLANE, offset_spokesman)
 	return blocker

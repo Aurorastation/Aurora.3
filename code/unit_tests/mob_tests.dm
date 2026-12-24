@@ -342,7 +342,15 @@
 	var/image/lenses = wearer.overlays_raw[GLASSES_LAYER]
 	TEST_ASSERT_EQUAL(length(lenses.plane_overlay_siblings), 1, "Glasses need one blocker after rebuilding.")
 	var/mutable_appearance/lens_blocker = lenses.plane_overlay_siblings[1]
-	TEST_ASSERT(lens_blocker.alpha == glasses.alpha && lens_blocker.color[16] == 1, "Glasses must apply opacity exactly once.")
+	// BYOND folds the blocker matrix into the overlay's alpha when it is attached.
+	var/image/worn_blocker
+	for(var/image/overlay as anything in wearer.overlays)
+		if(overlay.plane == lens_blocker.plane && overlay.layer == lens_blocker.layer && overlay.icon == lens_blocker.icon && overlay.icon_state == lens_blocker.icon_state)
+			worn_blocker = overlay
+			break
+	TEST_ASSERT_NOTNULL(worn_blocker, "The glasses' blocker must be on the wearer.")
+	TEST_ASSERT_EQUAL(worn_blocker.alpha, glasses.alpha, "The blocker must retain the glasses' opacity.")
+	TEST_ASSERT(color_to_full_rgba_matrix(worn_blocker.color) ~= GLOB.em_block_color, "The attached blocker must not scale alpha twice.")
 	TEST_ASSERT(lens_blocker.layer > MOB_EMISSIVE_LAYER && hair_blocker.layer > lens_blocker.layer, "Glasses and facial hair must cover the eyes in draw order.")
 
 	var/image/headgear = wearer.overlays_raw[HEAD_LAYER]
