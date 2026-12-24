@@ -254,7 +254,9 @@
 		/obj/item/reagent_containers/food/drinks/bottle/sugartree_liquor       = TRADER_THIS_TYPE,
 		/obj/item/reagent_containers/food/drinks/bottle/shyyrkirrtyr_wine    = TRADER_THIS_TYPE,
 		/obj/item/reagent_containers/food/drinks/bottle/small/khlibnyz       = TRADER_THIS_TYPE,
-		/obj/item/reagent_containers/food/drinks/bottle/hrozamal_soda        = TRADER_THIS_TYPE
+		/obj/item/reagent_containers/food/drinks/bottle/hrozamal_soda        = TRADER_THIS_TYPE,
+		/obj/item/reagent_containers/food/drinks/cans/arclight = TRADER_THIS_TYPE,
+		/obj/item/reagent_containers/food/drinks/nirmel_tincture = TRADER_THIS_TYPE
 	)
 
 	speech = list(

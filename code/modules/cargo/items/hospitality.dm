@@ -996,6 +996,18 @@
 	container_type = "crate"
 	groupable = TRUE
 
+/singleton/cargo_item/arclight
+	category = "hospitality"
+	name = "Arclight Energy (x6)"
+	supplier = "zharkov"
+	description = "A 6-pack yoke of Arclight Energy, a potent caffeinated alcoholic drink from the People's Republic of Adhomai."
+	price = 16
+	items = list(
+		/obj/item/storage/box/fancy/yoke/arclight
+	)
+	container_type = "crate"
+	groupable = TRUE
+
 /singleton/cargo_item/dr_gibb
 	category = "hospitality"
 	name = "Getmore Root-Cola (x6)"
@@ -1280,6 +1292,18 @@
 	price = 12
 	items = list(
 		/obj/item/storage/box/hrozamal_soda
+	)
+	container_type = "crate"
+	groupable = TRUE
+
+/singleton/cargo_item/nirmel_tincture
+	category = "hospitality"
+	name = "Nirmel's Energy Tincture (x3)"
+	supplier = "zharkov"
+	description = "A three-pack of metal-reinforced flasks containing Nirmel's Energy Tincture."
+	price = 6
+	items = list(
+		/obj/item/storage/box/nirmel_tincture
 	)
 	container_type = "crate"
 	groupable = TRUE

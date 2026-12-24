@@ -51,6 +51,91 @@
 	glass_name = "glass of Hro'zamal Soda"
 	glass_desc = "A carbonated version of the herbal tea made with Hro'zamal Ras'Nifs powder."
 
+/singleton/reagent/alcohol/arclight
+	name = "Arclight Energy"
+	description = "A potent energy drink created from San'rhimy Shaan in the People's Republic of Adhomai. Infamous for its high caffeine content, alcohol content, and divisive taste."
+	color = "#687D84"
+	strength = 10
+	nutriment_factor = 1
+	caffeine = 0.4
+	taste_description = "intensely sour fruit and alcohol"
+	carbonated = TRUE
+
+	value = 0.15
+
+	// Temporary until ArcLight receives its own glass sprite.
+	glass_icon_state = "hrozamal_soda_glass"
+	glass_name = "glass of Arclight Energy"
+	glass_desc = "A cloudy blue-grey energy drink from the People's Republic of Adhomai, infamous for its caffeine, alcohol, and divisive taste."
+
+/singleton/reagent/alcohol/arclight/initial_effect(mob/living/carbon/M, alien, datum/reagents/holder)
+	. = ..()
+	if(alien != IS_DIONA)
+		M.add_movespeed_modifier(/datum/movespeed_modifier/reagent/caffeine)
+		M.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/reagent/caffeine, TRUE, -caffeine)
+
+/singleton/reagent/alcohol/arclight/final_effect(mob/living/carbon/M, alien, removed, datum/reagents/holder)
+	if(alien != IS_DIONA)
+		M.remove_movespeed_modifier(/datum/movespeed_modifier/reagent/caffeine)
+	. = ..()
+
+/singleton/reagent/alcohol/arclight/affect_ingest(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
+	..()
+	if(alien == IS_DIONA)
+		return
+	M.drowsiness = max(0, M.drowsiness - 2)
+	M.sleeping = max(0, M.sleeping - 1)
+	M.make_jittery(2)
+
+/singleton/reagent/drink/nirmel_tincture
+	name = "Nirmel's Energy Tincture"
+	description = "A potent caffeinated concentrate brewed and distilled from San'rhimy Shaan fruit by the Nirmel Alchemical Company."
+	color = "#238F91"
+	metabolism = REM * 0.5 // 0.1u per tick, before species modifiers.
+	adj_drowsy = -3
+	adj_sleepy = -2
+	caffeine = 0.4
+	overdose = 5
+	od_minimum_dose = 0
+	taste_description = "intensely sour fruit"
+	taste_mult = 2
+	value = 0.3
+
+	glass_name = "glass of Nirmel's Energy Tincture"
+	glass_desc = "A potent blue-green drink distilled from caffeinated San'rhimy Shaan fruit."
+
+/singleton/reagent/drink/nirmel_tincture/get_overdose(mob/living/carbon/M, location, datum/reagents/holder)
+	if(ishuman(M))
+		var/mob/living/carbon/human/H = M
+		if(H.species.reagent_tag == IS_TAJARA)
+			return overdose
+	return 1
+
+/singleton/reagent/drink/nirmel_tincture/is_overdosing(mob/living/carbon/M, location, datum/reagents/holder)
+	if(location == CHEM_TOUCH)
+		return FALSE
+	// Effects begin at the threshold, without waiting for a minimum metabolized dose.
+	return REAGENT_VOLUME(holder, type) >= get_overdose(M, location, holder)
+
+/singleton/reagent/drink/nirmel_tincture/affect_ingest(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
+	..()
+	if(alien == IS_DIONA)
+		return
+	M.add_chemical_effect(CE_PULSE, 1.6) // Keep the pulse effect independent of the movement boost.
+	M.make_jittery(4)
+
+/singleton/reagent/drink/nirmel_tincture/overdose(var/mob/living/carbon/M, var/alien, var/removed = 0, var/scale = 1, var/datum/reagents/holder)
+	if(alien == IS_DIONA)
+		return
+	M.add_chemical_effect(CE_PULSE, 3)
+	M.make_jittery(8)
+	if(prob(10))
+		to_chat(M, SPAN_WARNING(pick("Your heart is racing!", "Your hands won't stop shaking!", "You feel overstimulated and can't focus!")))
+	var/cardiac_threshold = alien == IS_TAJARA ? 10 : 5
+	if(ishuman(M) && REAGENT_VOLUME(holder, type) >= cardiac_threshold && prob(2))
+		var/mob/living/carbon/human/H = M
+		H.trigger_heart_attack()
+
 /singleton/reagent/drink/midynhr_water
 	name = "Midynhr Water"
 	description = "A soft drink made from honey and tree syrup."
