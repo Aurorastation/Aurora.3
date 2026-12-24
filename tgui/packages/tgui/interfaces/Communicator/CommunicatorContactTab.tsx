@@ -26,7 +26,7 @@ export const CommunicatorContactTab = () => {
       </Flex.Item>
       <Divider />
       <Flex.Item basis="50%">
-        <Section title="Public Devices" fill>
+        <Section title="Public Devices" fill scrollable>
           {(publicUsers.length && (
             <LabeledList>
               {publicUsers.map((user) => (
@@ -58,6 +58,7 @@ export const FriendsList = () => {
     <Section
       title="Contacts"
       fill
+      scrollable
       buttons={
         <Button
           icon="address-card"
