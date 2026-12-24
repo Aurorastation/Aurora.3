@@ -117,6 +117,7 @@
 	var/base_wander_delay = 2
 	/// Earliest world time for the next movement that checks the holder's movement cooldown.
 	var/next_movement = 0
+	var/datum/move_loop/has_target/jps/ai_order/order_move_loop
 	/// Opts into pathfinding in combat stances even when [use_pathfinding] is off.
 	var/combat_use_pathfinding = FALSE
 	/// Allows pathfinding for directed movement in any stance, including ordinary destinations and following.
@@ -125,6 +126,7 @@
 	var/list/path = list()
 	/// Invalidates queued same-deck routes when movement orders change.
 	var/path_request_revision = 0
+	var/datum/pathfind/jps/path_request
 	var/turf/path_request_goal
 	var/path_request_range
 	var/path_retry_at = 0
@@ -214,6 +216,7 @@
 	return ..()
 
 /datum/ai_holder/Destroy()
+	QDEL_NULL(order_move_loop)
 	target = null
 	lose_target_position()
 	forget_path()
@@ -259,6 +262,7 @@
 	if(!holder || (holder.client && !autopilot) || stance == new_stance || (admin_paused && new_stance != AI_STANCE_SLEEP))
 		return FALSE
 
+	QDEL_NULL(order_move_loop)
 	stance = new_stance
 	ai_log_output("stance -> [new_stance]", AI_LOG_INFO)
 	holder.AISetLegacyStance(new_stance)
@@ -362,8 +366,6 @@
 		if(AI_STANCE_FOLLOW)
 			if(hostile && find_target())
 				return
-			if(leader && leader.z == holder.z && use_pathfinding)
-				calculate_path(leader, follow_distance)
 
 /// Extension points retained from Polaris for profiles with extra decisions.
 /datum/ai_holder/proc/handle_special_tactic()

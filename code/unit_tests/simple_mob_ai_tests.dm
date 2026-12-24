@@ -144,11 +144,40 @@
 		opaque_target.opacity = TRUE
 		turf_order_accepted = !is_in_sight(hostile_mob, opaque_target) && hostile_ai.force_attack(opaque_target) && hostile_ai.can_attack(opaque_target)
 		opaque_target.opacity = original_opacity
+
+	hostile_ai.use_pathfinding = TRUE
+	hostile_ai.calculate_path(target_turf, 0)
+	var/datum/pathfind/jps/first_request = hostile_ai.path_request
+	hostile_ai.calculate_path(target_turf, 0)
+	var/deduplicated = first_request && hostile_ai.path_request == first_request
+	hostile_ai.calculate_path(opaque_target, 0)
+	var/datum/pathfind/jps/replacement = hostile_ai.path_request
+	var/canceled = first_request && QDELETED(first_request) && !(first_request in SSpathfinder.active_pathing) && replacement && replacement != first_request
+	var/cancellation_skipped_backoff = !hostile_ai.path_retry_at
+	replacement?.early_exit()
+	hostile_ai.calculate_path(opaque_target, 0)
+	var/retry_delayed = !hostile_ai.path_request && hostile_ai.path_retry_at > world.time
+
+	hostile_ai.give_destination(target_turf, 0)
+	hostile_ai.walk_to_destination()
+	var/datum/move_loop/has_target/jps/ai_order/order_loop = hostile_ai.order_move_loop
+	order_loop?.recalculate_path()
+	var/datum/pathfind/jps/order_request = order_loop?.path_request
+	hostile_ai.give_destination(opaque_target, 0)
+	hostile_ai.walk_to_destination()
+	order_loop?.move()
+	var/coalesced = order_request && !QDELETED(order_request) && hostile_ai.order_move_loop == order_loop && order_loop.path_request == order_request && order_loop.target == opaque_target
+	hostile_ai.give_up_movement()
+	var/order_canceled = order_loop && QDELETED(order_loop) && order_request && QDELETED(order_request)
 	qdel(hostile_mob)
 	if(!damaged_table)
 		return TEST_FAIL("The staff-ordered AI failed to damage a structure in melee range.")
 	if(!turf_order_accepted)
 		return TEST_FAIL("The AI rejected a staff-issued attack order against an opaque turf.")
+	if(!deduplicated || !canceled || !cancellation_skipped_backoff || !retry_delayed)
+		return TEST_FAIL("AI path requests must deduplicate, cancel superseded searches, and defer retries after a failed search.")
+	if(!coalesced || !order_canceled)
+		return TEST_FAIL("An AI movement order must keep its active search on retargeting and cancel it when the order ends.")
 	return TEST_PASS("Polaris AI holders acquire, attack, and flee through Aurora simple mob interfaces.")
 
 /datum/unit_test/simple_mob_ai_obstacle_pathing

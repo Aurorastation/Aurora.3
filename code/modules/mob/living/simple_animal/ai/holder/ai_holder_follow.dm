@@ -38,4 +38,5 @@
 		give_up_movement()
 		set_stance(AI_STANCE_IDLE)
 		return
-	walk_path(leader, follow_distance)
+	if(!walk_order_path(leader, follow_distance))
+		walk_path(leader, follow_distance)

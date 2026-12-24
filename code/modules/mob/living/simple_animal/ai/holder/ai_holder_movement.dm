@@ -19,10 +19,31 @@
 		forget_path()
 		set_stance(stance == AI_STANCE_REPOSITION ? AI_STANCE_APPROACH : AI_STANCE_IDLE)
 		return
+	if(walk_order_path(destination, min_distance_to_destination))
+		return
 	if(walk_path(destination, min_distance_to_destination) == AI_MOVEMENT_FAILED && !QDELETED(holder) && holder.z != destination?.z && !length(path))
 		give_up_movement()
 
-/datum/ai_holder/proc/walk_path(atom/goal, get_to = 1)
+/// Gives the JPS loop exclusive ownership of pathfinding movement for this order.
+/datum/ai_holder/proc/walk_order_path(atom/goal, get_to)
+	var/turf/goal_turf = get_turf(goal)
+	if(!uses_pathfinding() || !goal_turf || goal_turf.z != holder.z)
+		QDEL_NULL(order_move_loop)
+		return FALSE
+	if(!QDELETED(order_move_loop))
+		return TRUE
+	if(!holder.AICanMove())
+		return TRUE
+
+	var/obj/item/card/id/id_card = holder.AIGetID()
+	var/list/initial_path = path?.Copy()
+	forget_path()
+	order_move_loop = GLOB.move_manager.add_to_loop(holder, SSmovement, /datum/move_loop/has_target/jps/ai_order, MOVEMENT_DEFAULT_PRIORITY, NONE, src,
+		holder.AIMovementDelay(), INFINITY, goal_turf, strategic_interval, vision_range * 6, get_to,
+		id_card?.access, !holder.Allow_Spacemove(), null, TRUE, DIAGONAL_REMOVE_CLUNKY, initial_path)
+	return TRUE
+
+/datum/ai_holder/proc/walk_path(atom/goal, get_to = 1, direct_only = FALSE)
 	if(QDELETED(holder))
 		return AI_MOVEMENT_FAILED
 	if(!holder.AICanMove() || world.time < next_movement)
@@ -32,7 +53,7 @@
 	if(!goal_turf || goal_turf.z != holder.z)
 		return AI_MOVEMENT_FAILED
 	var/turf/next_step
-	if(uses_pathfinding())
+	if(!direct_only && uses_pathfinding())
 		if(!length(path))
 			calculate_path(goal, get_to)
 		if(length(path))
@@ -52,6 +73,9 @@
 		if(!next_step)
 			return AI_MOVEMENT_FAILED
 
+	return attempt_path_step(next_step)
+
+/datum/ai_holder/proc/attempt_path_step(turf/next_step)
 	var/result = holder.AIMove(next_step)
 	if(QDELETED(holder))
 		return AI_MOVEMENT_FAILED
@@ -83,6 +107,89 @@
 			forget_path()
 			failed_steps = 0
 	return result
+
+/datum/move_loop/has_target/jps/ai_order
+	var/datum/pathfind/jps/path_request
+	var/turf/path_origin
+	var/turf/path_goal
+	var/path_minimum_distance
+
+/datum/move_loop/has_target/jps/ai_order/loop_stopped()
+	cancel_pathfinding()
+	return ..()
+
+/datum/move_loop/has_target/jps/ai_order/Destroy()
+	cancel_pathfinding()
+	return ..()
+
+/datum/move_loop/has_target/jps/ai_order/proc/cancel_pathfinding()
+	if(path_request)
+		path_request.on_finish = null
+		QDEL_NULL(path_request)
+	is_pathing = FALSE
+
+/datum/move_loop/has_target/jps/ai_order/recalculate_path()
+	if(is_pathing || !COOLDOWN_FINISHED(src, repath_cooldown))
+		return
+	path_origin = get_turf(moving)
+	path_goal = get_turf(target)
+	path_minimum_distance = minimum_distance
+	if(!path_origin || !path_goal || path_origin.z != path_goal.z)
+		return
+	COOLDOWN_START(src, repath_cooldown, repath_delay)
+	path_request = SSpathfinder.queue_jps_pathfind(moving, target, max_path_length, minimum_distance, access, simulated_only, avoid, skip_first, diagonal_handling, on_finish_callbacks)
+	is_pathing = !!path_request
+	if(is_pathing)
+		SEND_SIGNAL(src, COMSIG_MOVELOOP_JPS_REPATH)
+
+/datum/move_loop/has_target/jps/ai_order/on_finish_pathing(list/path)
+	path_request = null
+	return ..(get_turf(moving) == path_origin ? path : null)
+
+/datum/move_loop/has_target/jps/ai_order/move()
+	var/datum/ai_holder/ai = extra_info
+	if(QDELETED(ai))
+		qdel(src)
+		return MOVELOOP_NOT_READY
+	if(ai.admin_paused || ai.busy || !ai.holder?.thinking_enabled || (ai.holder.client && !ai.autopilot) || !ai.can_act() || !ai.holder.AICanThink() || !ai.holder.AICanMove() || !ai.uses_pathfinding())
+		return MOVELOOP_NOT_READY
+	if(ai.combat_cover || ai.cover_fire_order || ai.weapon_supply)
+		return MOVELOOP_NOT_READY
+	var/is_following = ai.stance == AI_STANCE_FOLLOW
+	var/turf/goal = get_turf(is_following ? ai.leader : ai.destination)
+	minimum_distance = is_following ? ai.follow_distance : ai.min_distance_to_destination
+	if(!goal || goal.z != moving.z || get_dist(moving, goal) <= minimum_distance)
+		return MOVELOOP_NOT_READY
+	// Use the latest goal when the current search and cooldown finish.
+	target = goal
+	if(is_pathing)
+		return MOVELOOP_NOT_READY
+	if(!length(movement_path) || goal != path_goal || minimum_distance != path_minimum_distance)
+		recalculate_path()
+		if(is_pathing)
+			return MOVELOOP_NOT_READY
+	if(world.time < ai.next_movement)
+		return MOVELOOP_NOT_READY
+	if(!length(movement_path))
+		return ai.walk_path(goal, minimum_distance, direct_only = TRUE) == AI_MOVEMENT_SUCCESS ? MOVELOOP_SUCCESS : MOVELOOP_NOT_READY
+	var/turf/next_step = movement_path[1]
+	if(!next_step.AIPathSafe(ai.holder))
+		movement_path = null
+		return MOVELOOP_FAILURE
+	var/result = ai.attempt_path_step(next_step)
+	if(QDELETED(src))
+		return MOVELOOP_NOT_READY
+	if(result == AI_MOVEMENT_SUCCESS)
+		if(get_turf(moving) == next_step)
+			movement_path.Cut(1, 2)
+		else
+			movement_path = null
+		set_delay(ai.holder.AIMovementDelay())
+		return MOVELOOP_SUCCESS
+	if(result == AI_MOVEMENT_ON_COOLDOWN)
+		return MOVELOOP_NOT_READY
+	movement_path = null
+	return MOVELOOP_FAILURE
 
 /datum/ai_holder/proc/should_go_home()
 	if(commanding_spell || !returns_home || !home_turf || stance != AI_STANCE_IDLE)
