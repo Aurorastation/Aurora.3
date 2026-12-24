@@ -38417,7 +38417,7 @@
 "eQq" = (
 /obj/structure/lattice/catwalk,
 /obj/item/hullbeacon/red,
-/turf/simulated/floor/plating,
+/turf/simulated/floor/airless,
 /area/shuttle/merchant)
 "eQv" = (
 /obj/effect/floor_decal/industrial/warning{
@@ -178294,7 +178294,7 @@
 "wzJ" = (
 /obj/structure/lattice/catwalk,
 /obj/item/hullbeacon/green,
-/turf/simulated/floor/plating,
+/turf/simulated/floor/airless,
 /area/shuttle/merchant)
 "wzM" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -440886,7 +440886,7 @@ fSU
 fSU
 fSU
 fSU
-eSV
+fSU
 eSV
 fSU
 fSU
@@ -441142,8 +441142,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -441399,8 +441399,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -441656,8 +441656,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -441913,8 +441913,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -442170,8 +442170,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -442427,8 +442427,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -442684,8 +442684,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -442941,8 +442941,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -443198,8 +443198,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -443455,8 +443455,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -443712,8 +443712,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -443969,8 +443969,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -444226,8 +444226,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -444483,8 +444483,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -444740,8 +444740,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -444997,8 +444997,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -445254,8 +445254,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -445511,8 +445511,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -445768,8 +445768,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -446025,8 +446025,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -446282,8 +446282,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -446539,8 +446539,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -446796,8 +446796,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -447053,8 +447053,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -447310,8 +447310,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -447567,8 +447567,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -447824,8 +447824,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -448081,8 +448081,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -448338,8 +448338,8 @@ bqx
 rbk
 jdi
 wzJ
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -448595,8 +448595,8 @@ xpB
 okT
 jdi
 jdi
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -448852,8 +448852,8 @@ gVl
 uHB
 uLO
 jdi
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -449109,8 +449109,8 @@ qsO
 omm
 otI
 jdi
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -449366,8 +449366,8 @@ dGj
 rZs
 xYb
 jdi
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -449623,8 +449623,8 @@ pUO
 jEA
 jdi
 jdi
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -449880,8 +449880,8 @@ bqx
 rbk
 jdi
 eQq
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -450137,8 +450137,8 @@ eoo
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -450394,8 +450394,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -450651,8 +450651,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -450908,8 +450908,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -451165,8 +451165,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -451422,8 +451422,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -451679,8 +451679,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -451936,8 +451936,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -452193,8 +452193,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -452450,8 +452450,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -452707,8 +452707,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -452964,8 +452964,8 @@ eSV
 eSV
 eSV
 eSV
-fSU
 eSV
+fSU
 eSV
 fSU
 fSU
@@ -453222,7 +453222,7 @@ fSU
 fSU
 fSU
 fSU
-eSV
+fSU
 eSV
 fSU
 fSU
