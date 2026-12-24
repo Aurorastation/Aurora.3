@@ -257,6 +257,9 @@
 
 /datum/hand_reservation/proc/on_support_moved()
 	SIGNAL_HANDLER
+	if(support.loc != holder || holder.get_equipped_item(support_slot) != support)
+		release()
+		return
 	addtimer(CALLBACK(src, PROC_REF(validate)), 1)
 
 /datum/hand_reservation/proc/on_participant_deleted()
@@ -284,6 +287,11 @@
 	if(old_support)
 		UnregisterSignal(old_support, COMSIG_MOVABLE_MOVED)
 		old_support.reservation = null
+		if(holder)
+			holder.u_equip(old_support)
+			if(holder.client)
+				holder.client.screen -= old_support
+		old_support.screen_loc = null
 		if(!QDELETED(old_support))
 			qdel(old_support)
 	primary = null

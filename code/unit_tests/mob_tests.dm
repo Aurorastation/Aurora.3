@@ -1817,13 +1817,13 @@
 	return ..()
 
 /datum/unit_test/offhand_deletion_lifecycle
-	name = "MOB: Offhand destruction does not re-enter deletion or support-loss callbacks"
+	name = "MOB: Offhand cleanup handles deletion, bulk dropping, and movement safely"
 	groups = list("mob")
 
 /datum/unit_test/offhand_deletion_lifecycle/start_test()
 	var/turf/T = get_turf(pick(GLOB.tdome1))
 	TEST_ASSERT(T, "No test turf is available.")
-	for(var/release_mode in list("delete_support", "release_reservation", "delete_primary", "delete_holder"))
+	for(var/release_mode in list("delete_support", "release_reservation", "delete_primary", "delete_holder", "drop_held_items", "drop_support_first", "move_to_floor", "move_to_container", "move_without_slot"))
 		var/mob/living/carbon/human/user = new(T)
 		var/obj/item/reservation_test/item = new(T)
 		TEST_ASSERT(user.put_in_active_hand(item), "Could not equip the [release_mode] fixture.")
@@ -1839,6 +1839,21 @@
 				qdel(item)
 			if("delete_holder")
 				qdel(user)
+			if("drop_held_items")
+				user.drop_held_items()
+			if("drop_support_first")
+				user.held_item_slots = reverseList(user.held_item_slots)
+				user.drop_held_items()
+			if("move_to_floor")
+				support.forceMove(T)
+			if("move_to_container")
+				var/obj/item/storage/backpack/container = new(T)
+				support.forceMove(container)
+				TEST_ASSERT_NULL(support.loc, "Moving support into a container did not delete it immediately.")
+				qdel(container)
+			if("move_without_slot")
+				user.u_equip(support)
+				support.forceMove(user)
 		TEST_ASSERT(QDELETED(R) && QDELETED(support), "[release_mode] left a reservation or support alive.")
 		TEST_ASSERT_EQUAL(support.destroy_calls, 1, "[release_mode] entered the offhand destructor more than once.")
 		TEST_ASSERT_NULL(support.reservation, "[release_mode] left ownership on the deleted support.")
@@ -1846,13 +1861,19 @@
 		TEST_ASSERT_NULL(support.loc, "[release_mode] returned the deleted support to the world.")
 		if(!QDELETED(item))
 			TEST_ASSERT_NULL(item.hand_reservation, "[release_mode] retained the primary's reservation.")
-			var/expected_notifications = (release_mode == "delete_support" || release_mode == "release_reservation") ? 1 : 0
+			var/expected_notifications = (release_mode == "delete_primary" || release_mode == "delete_holder") ? 0 : 1
 			TEST_ASSERT_EQUAL(item.support_losses, expected_notifications, "[release_mode] notified support loss an unexpected number of times.")
 		if(!QDELETED(user))
 			TEST_ASSERT(!user.is_holding(support), "[release_mode] left a phantom held support.")
+			user.drop_from_inventory(support, T)
+			TEST_ASSERT_NULL(support.loc, "Dropping a stale support reference returned it to the world.")
 		qdel(item)
 		qdel(user)
-	TEST_PASS("Deleting either item or its owner releases support exactly once without recursive qdel.")
+	var/obj/item/offhand/orphan = new(T)
+	orphan.forceMove(T)
+	TEST_ASSERT(QDELETED(orphan), "An unowned offhand survived movement.")
+	TEST_ASSERT_NULL(orphan.loc, "An unowned offhand remained in the world after movement.")
+	TEST_PASS("Deletion, bulk dropping, and invalid movement release support exactly once without returning it to the world.")
 	return TRUE
 
 /datum/unit_test/wielded_axe_hand_swap

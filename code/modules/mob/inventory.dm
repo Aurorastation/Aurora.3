@@ -324,7 +324,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 /mob/proc/drop_from_inventory(var/obj/item/W, var/atom/target, update_icons = TRUE, force = FALSE)
 	if(W)
 		remove_from_mob(W)
-		if(!(W && W.loc))
+		if(QDELETED(W) || !W.loc)
 			return TRUE
 		if(target)
 			W.forceMove(target)
@@ -465,14 +465,21 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 		src.client.screen -= O
 	O.reset_plane_and_layer()
 	O.screen_loc = null
+	// Unequipping can delete a supporting grip; destruction also calls this proc.
+	if(QDELETED(O))
+		return 1
 	if(istype(O, /obj/item))
 		var/obj/item/I = O
 		I.forceMove(src.loc)
-		I.dropped(src)
+		if(!QDELETED(I))
+			I.dropped(src)
 	return 1
 
 /mob/proc/drop_held_items()
-	for(var/thing in get_held_items())
+	for(var/obj/item/thing in get_held_items())
+		// Dropping the primary item can delete another entry in this snapshot.
+		if(QDELETED(thing) || !is_holding(thing))
+			continue
 		unEquip(thing)
 
 //Returns the item equipped to the specified slot, if any.

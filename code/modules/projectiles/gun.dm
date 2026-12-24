@@ -1031,6 +1031,11 @@ ABSTRACT_TYPE(/obj/item/gun)
 	. = ..()
 	unwield()
 
+/obj/item/offhand/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(!QDELETED(src) && !reservation)
+		unwield()
+
 /obj/item/offhand/Destroy()
 	if(reservation)
 		reservation.release()
