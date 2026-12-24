@@ -729,7 +729,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 			"self_recharge" = !!P.self_recharge,
 			"mods_count" = length(P.gun_mods),
 			"armor_penetration" = proj ? initial(proj.armor_penetration) : 0,
-			"stun" = proj ? (initial(proj.stun) > 0) : FALSE
+			"stun" = proj ? (initial(proj.stun) > 0 || initial(proj.agony) > 0) : FALSE
 		)
 
 		var/datum/research_bounty/matched = files.get_matching_bounty(P)

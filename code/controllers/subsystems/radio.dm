@@ -189,7 +189,7 @@ SUBSYSTEM_DEF(radio)
 			return "comradio"
 		if (AI_FREQ)	// AI Private
 			return "airadio"
-		if (SEC_FREQ,SEC_I_FREQ,INT_FREQ)
+		if (SEC_FREQ,INT_FREQ)
 			return "secradio"
 		if (PEN_FREQ)
 			return "penradio"
@@ -197,7 +197,7 @@ SUBSYSTEM_DEF(radio)
 			return "engradio"
 		if (SCI_FREQ)
 			return "sciradio"
-		if (MED_FREQ,MED_I_FREQ)
+		if (MED_FREQ)
 			return"medradio"
 		if (SUP_FREQ)	// operations
 			return "opsradio"

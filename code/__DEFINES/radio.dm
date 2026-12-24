@@ -12,8 +12,6 @@
 #define PUB_FREQ	1459
 #define ENT_FREQ	1461
 #define HAIL_FREQ	1463
-#define SEC_I_FREQ	1475
-#define MED_I_FREQ	1485
 #define EXP_FREQ	1487
 
 // Department / private frequencies
@@ -62,8 +60,6 @@ var/list/radiochannels = list(
 	"Service" 		= SRV_FREQ,
 	"AI Private"	= AI_FREQ,
 	"Entertainment" = ENT_FREQ,
-	"Medical (I)"	= MED_I_FREQ,
-	"Security (I)"	= SEC_I_FREQ,
 	"Interrogation" = INT_FREQ,
 	"Expeditionary" = EXP_FREQ
 )
@@ -90,8 +86,7 @@ var/list/reverseradiochannels = list(
 	"[SRV_FREQ]"	= "Service",
 	"[AI_FREQ]"		= "AI Private",
 	"[ENT_FREQ]"	= "Entertainment",
-	"[MED_I_FREQ]"	= "Medical (I)",
-	"[SEC_I_FREQ]"	= "Security (I)",
+	"[INT_FREQ]"	= "Interrogation",
 	"[EXP_FREQ]"	= "Expeditionary",
 )
 
