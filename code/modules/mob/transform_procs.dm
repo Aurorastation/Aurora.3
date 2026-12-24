@@ -116,7 +116,10 @@
 		for(var/obj/effect/landmark/start/sloc in GLOB.landmarks_list)
 			if (sloc.name != "AI")
 				continue
-			if ((locate(/mob/living) in sloc.loc) || (locate(/obj/structure/AIcore) in sloc.loc))
+			if(locate(/mob/living) in sloc.loc)
+				continue
+			var/obj/structure/AIcore/core = locate() in sloc.loc
+			if(core && !(core in GLOB.empty_playable_ai_cores))
 				continue
 			loc_landmark = sloc
 		if (!loc_landmark)
@@ -130,8 +133,15 @@
 				if (sloc.name == "AI")
 					loc_landmark = sloc
 
-		if(loc_landmark.loc)
+		if(loc_landmark?.loc)
 			final_destination = loc_landmark.loc
+
+		// Roundstart cores are created during pregame. Consume the selected core
+		// before spawning so it cannot remain available to a second, latejoining AI.
+		for(var/obj/structure/AIcore/deactivated/core in final_destination)
+			if(core in GLOB.empty_playable_ai_cores)
+				GLOB.empty_playable_ai_cores -= core
+				qdel(core)
 
 
 	var/mob/living/silicon/ai/O = new (final_destination, GLOB.base_law_type,,1)//No MMI but safety is in effect.

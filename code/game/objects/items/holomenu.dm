@@ -8,6 +8,7 @@
 
 	light_color = LIGHT_COLOR_CYAN
 	light_range = 1.4
+	light_on = FALSE
 
 	req_one_access = list(/datum/access/horizon/bar::id, /datum/access/horizon/galley::id, /datum/access/horizon/hydroponics::id)
 
@@ -43,6 +44,7 @@
 	ClearOverlays()
 	if(anchored)
 		set_light(2)
+		set_light_on(TRUE)
 		if(rave_mode)
 			var/color_rotate = color_rotation(rand(-80, 80))
 			holo_lights.color = color_rotate
@@ -59,6 +61,7 @@
 			AddOverlays(holo_border)
 	else
 		set_light(0)
+		set_light_on(FALSE)
 
 /obj/item/holomenu/attackby(obj/item/attacking_item, mob/user)
 	var/obj/item/card/id/ID = attacking_item.GetID()
@@ -89,7 +92,7 @@
 /obj/item/holomenu/attack_hand(mob/user)
 	if(anchored)
 		if(allowed(user))
-			var/new_text = sanitize(input(user, "Enter new text for the holo-menu to display.", "Holo-Menu Display", html2pencode(menu_text, TRUE)) as null|message)
+			var/new_text = sanitize(tgui_input_text(user, "Enter new text for the holo-menu to display.", "Holo-Menu Display", html2pencode(menu_text, TRUE), multiline = TRUE, encode = FALSE, preview_context = get_pencode_preview_context(FALSE, TRUE, TRUE, FALSE, MAX_MESSAGE_LEN)))
 			if(!isnull(new_text))
 				menu_text = pencode2html(new_text)
 				update_icon()
@@ -146,7 +149,7 @@
 
 /obj/item/holomenu/holodeck/attack_hand(mob/user)
 	SHOULD_CALL_PARENT(FALSE) // The parent already opens a text prompt; this subtype supplies its own.
-	var/new_text = sanitize(input(user, "Enter new text for the hologram to display.", "Hologram Display", html2pencode(menu_text, TRUE)) as null|message)
+	var/new_text = sanitize(tgui_input_text(user, "Enter new text for the hologram to display.", "Hologram Display", html2pencode(menu_text, TRUE), multiline = TRUE, encode = FALSE, preview_context = get_pencode_preview_context(FALSE, TRUE, TRUE, FALSE, MAX_MESSAGE_LEN)))
 	if(!isnull(new_text))
 		menu_text = pencode2html(new_text)
 		update_icon()

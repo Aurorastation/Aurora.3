@@ -28,6 +28,12 @@
 
 	blacklisted_species = list(SPECIES_TAJARA_ZHAN, SPECIES_DIONA, SPECIES_DIONA_COEUS, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_XION, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
 
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
 /obj/outfit/job/hos
 	name = "Head of Security"
 	jobtype = /datum/job/hos
@@ -88,10 +94,17 @@
 	)
 
 	job_access = list(/datum/access/horizon/security::id, /datum/access/horizon/eva::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/holding::id, /datum/access/horizon/armory::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/weapons::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id, /datum/access/horizon/morgue::id)
 	minimal_player_age = 7
 	outfit = /obj/outfit/job/warden
 
 	blacklisted_species = list(SPECIES_IPC_XION_REMOTE, SPECIES_VAURCA_BULWARK, SPECIES_DIONA_COEUS, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/warden
 	name = "Warden"
@@ -150,9 +163,17 @@
 	job_access = list(
 		/datum/access/horizon/security::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/forensics_lockers::id, /datum/access/horizon/morgue::id, /datum/access/horizon/weapons::id
 	)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	minimal_player_age = 3
 	outfit = /obj/outfit/job/forensics
 	blacklisted_species = list(SPECIES_IPC_XION_REMOTE, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_PERFECT
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
 	skill_requirements = alist(
 		/singleton/skill/surgery = SKILL_LEVEL_TRAINED
 	)
@@ -208,10 +229,17 @@
 	job_access = list(
 		/datum/access/horizon/security::id, /datum/access/horizon/eva::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/holding::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/weapons::id
 	)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id, /datum/access/horizon/morgue::id)
 	minimal_player_age = 7
 	outfit = /obj/outfit/job/officer
 
 	blacklisted_species = list(SPECIES_IPC_XION_REMOTE, SPECIES_VAURCA_BULWARK, SPECIES_DIONA_COEUS, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/officer
 	name = "Security Officer"
@@ -254,6 +282,11 @@
 	department_flag = ENGSEC
 	faction = "Station"
 	alt_titles = list("Investigator Intern", "Warden Cadet")
+	skeleton_parent_job = /datum/job/officer
+	skeleton_parent_jobs_by_title = list(
+		"Investigator Intern" = /datum/job/investigator,
+		"Warden Cadet" = /datum/job/warden,
+	)
 	alt_outfits = list("Investigator Intern" = /obj/outfit/job/intern_sec/forensics)
 	alt_ages = list("Investigator Intern" = list(
 		SPECIES_HUMAN = 24,
@@ -271,6 +304,7 @@
 	selection_color = "#991818"
 
 	job_access = list(/datum/access/horizon/security::id, /datum/access/horizon/sec_doors::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/intern_sec/officer
 	minimum_character_age = list(
 		SPECIES_HUMAN = 18,
@@ -279,6 +313,12 @@
 	)
 
 	blacklisted_species = list(SPECIES_IPC_XION_REMOTE, SPECIES_VAURCA_BULWARK, SPECIES_DIONA_COEUS, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/intern_sec
 	name = "Security Cadet"

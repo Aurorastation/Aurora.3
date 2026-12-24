@@ -707,6 +707,7 @@ SUBSYSTEM_DEF(ticker)
 	Master.SetRunLevel(RUNLEVEL_GAME)
 	real_round_start_time = REALTIMEOFDAY
 	round_start_time = world.time
+	SSjobs.check_skeleton_crew()
 
 	callHook("roundstart")
 	INVOKE_ASYNC(src, PROC_REF(roundstart))
@@ -885,6 +886,7 @@ SUBSYSTEM_DEF(ticker)
 				SSjobs.EquipAugments(player, player.client.prefs)
 				SSjobs.EquipRank(player, player.mind.assigned_role, 0)
 				equip_custom_items(player, body_only = FALSE) // Equips all other custom items.
+			player.client.prefs.apply_quirks(player)
 
 		CHECK_TICK
 

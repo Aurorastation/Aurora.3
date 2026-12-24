@@ -23,6 +23,7 @@
 	data["have_printer"] = !!computer.nano_printer
 	data["authenticated"] = can_run(user)
 	data["centcom_access"] = is_centcom
+	data["skeleton_access_active"] = SSjobs.skeleton_crew
 
 	var/obj/item/card/id/id_card = computer.card_slot.stored_card
 	data["has_id"] = !!id_card
@@ -49,7 +50,8 @@
 						accesses.Add(list(list(
 							"desc" = get_access_desc(access),
 							"ref" = access,
-							"allowed" = (access in id_card.access) ? TRUE : FALSE)))
+							"allowed" = (access in id_card.access) ? TRUE : FALSE,
+							"skeleton" = (access in id_card.skeleton_access) ? TRUE : FALSE)))
 
 				regions.Add(list(list(
 					"name" = get_region_accesses_name(i),
@@ -113,6 +115,12 @@
 					if(A in known_access_rights)
 						contents += "  [get_access_desc(A)]"
 
+				if(LAZYLEN(id_card.skeleton_access))
+					contents += "<br><br><u>Skeleton Crew Access ([SSjobs.skeleton_crew ? "Active" : "Inactive"]):</u><br>"
+					for(var/access_id in id_card.skeleton_access)
+						if(access_id in known_access_rights)
+							contents += "  [get_access_desc(access_id)]"
+
 				if(!computer.nano_printer.print_text(contents,"access report"))
 					to_chat(usr, SPAN_WARNING("Hardware error: Printer was unable to print the file. It may be out of paper."))
 					return
@@ -168,6 +176,7 @@
 						id_card.assignment = temp_t
 				else
 					var/list/access = list()
+					var/list/skeleton_access
 					if(is_centcom)
 						access = get_centcom_access(t1)
 					else
@@ -182,9 +191,11 @@
 							return
 
 						access = jobdatum.get_access(t1)
+						skeleton_access = jobdatum.get_skeleton_access(access)
 
 					remove_nt_access(id_card)
 					apply_access(id_card, access)
+					id_card.skeleton_access = skeleton_access
 					id_card.assignment = t1
 					id_card.rank = t1
 
@@ -201,12 +212,25 @@
 					if(!access_allowed)
 						id_card.access += access_type
 						. = TRUE
+
+		if("skeleton_access")
+			if(!id_card || is_centcom || !can_run(user, 1))
+				return
+			var/access_id = text2num(params["access_target"])
+			if(!(access_id in get_access_ids(ACCESS_TYPE_STATION)))
+				return
+			if(access_id in id_card.skeleton_access)
+				LAZYREMOVE(id_card.skeleton_access, access_id)
+			else
+				LAZYDISTINCTADD(id_card.skeleton_access, access_id)
+			return TRUE
 	if(id_card)
 		id_card.name = "[id_card.registered_name]'s ID Card ([id_card.assignment])"
 		. = TRUE
 
 /datum/computer_file/program/card_mod/proc/remove_nt_access(var/obj/item/card/id/id_card)
 	id_card.access -= get_access_ids(ACCESS_TYPE_STATION|ACCESS_TYPE_CENTCOM)
+	id_card.skeleton_access = null
 
 /datum/computer_file/program/card_mod/proc/apply_access(var/obj/item/card/id/id_card, var/list/accesses)
 	id_card.access |= accesses

@@ -97,7 +97,7 @@
 		. += "It is a [tag_string] [examine_descriptor(user)]."
 
 	// Returns a SPAN_* based on health, if configured.
-	var/list/condition_hints = src.condition_hints()
+	var/list/condition_hints = src.condition_hints(user, distance, is_adjacent)
 	if(length(condition_hints))
 		. += condition_hints
 
@@ -144,13 +144,17 @@
 		if(H.glasses)
 			H.glasses.glasses_examine_atom(src, H)
 
+	SEND_SIGNAL(src, COMSIG_ATOM_GET_EXAMINE_TEXT, user, distance, is_adjacent, ., infix, suffix, show_extended)
+
 /// Preview displayed next to the name in the examine box.
 /atom/proc/get_examine_icon_html(mob/user)
 	return icon2html(src, user)
 
 /// What this atom should be called in examine tags
 /atom/proc/examine_descriptor(mob/user)
-	return "object"
+	var/descriptor = "object"
+	SEND_SIGNAL(src, COMSIG_ATOM_EXAMINE_DESCRIPTOR, user, &descriptor)
+	return descriptor
 
 /**
  * A list of "tags" displayed after atom's description in examine.
@@ -181,6 +185,8 @@
 	. = ..()
 	if (.)
 		return
+	if(SEND_SIGNAL(src, COMSIG_ATOM_EXAMINE_TOPIC, href, href_list) & COMPONENT_HANDLED_EXAMINE_TOPIC)
+		return TRUE
 
 	var/client/usr_client = usr.client
 	var/list/paramslist = list()
@@ -207,7 +213,6 @@
 		return TRUE
 
 /**
- * Builds the text block variables for get_examine_text
  * Builds the text block variables for get_examine_text.
  * Objects themselves are responsible for handling their own logic to build these hints.
  * See mecha.dm for an example of a system that relays hints from contained items to a parent.
@@ -277,6 +282,8 @@
 			first_line = FALSE
 			desc_feedback += "[feedback_hint]"
 
+	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_DESC_BLOCKS, user, distance, is_adjacent)
+
 /**
  * Should return a list() of SPAN_* strings in whatever format you like.
  * Accepted style is SPAN_NOTICE for minor damage and SPAN_ALERT for anything worse. If the object's destruction
@@ -284,12 +291,14 @@
  */
 /atom/proc/condition_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_CONDITION_HINTS, user, distance, is_adjacent, .)
 
 /**
  * Should return a list() of regular strings.
  */
 /atom/proc/mechanics_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_MECHANICS_HINTS, user, distance, is_adjacent, .)
 
 /*
  * Children of assembly_hints() and disassembly_hints() should check the current state of the object, whether it
@@ -309,6 +318,7 @@
  */
 /atom/proc/assembly_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_ASSEMBLY_HINTS, user, distance, is_adjacent, .)
 
 /**
  * Should return a list() of regular strings.
@@ -316,18 +326,21 @@
  */
 /atom/proc/disassembly_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_DISASSEMBLY_HINTS, user, distance, is_adjacent, .)
 
 /**
  * Should return a list() of regular strings.
  */
 /atom/proc/upgrade_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_UPGRADE_HINTS, user, distance, is_adjacent, .)
 
 /**
  * Should return a list() of regular strings.
  */
 /atom/proc/antagonist_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_ANTAGONIST_HINTS, user, distance, is_adjacent, .)
 
 /**
  * Should return a list() of regular strings. It will accept SPAN_* strings, though for consistency's sake please
@@ -338,6 +351,7 @@
  */
 /atom/proc/feedback_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_FEEDBACK_HINTS, user, distance, is_adjacent, .)
 
 /**
  * Used by mobs to determine the name for someone wearing a mask, or with a disfigured or missing face.
@@ -347,4 +361,6 @@
  * * force_real_name - If TRUE, will always return real_name and add (as face_name/id_name) if it doesn't match their appearance
  */
 /atom/proc/get_visible_name(add_id_name = TRUE, force_real_name = FALSE)
-	return name
+	var/visible_name = name
+	SEND_SIGNAL(src, COMSIG_ATOM_GET_VISIBLE_NAME, add_id_name, force_real_name, &visible_name)
+	return visible_name

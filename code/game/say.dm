@@ -152,9 +152,28 @@
 /atom/movable/proc/Hear(datum/say_message/msg)
 	if(!istype(msg) || (QDELETED(msg.speaker) && msg.say_mode != SAYMODE_RADIO) || msg.delivered_to[src])
 		return FALSE
+	if(msg.say_mode != SAYMODE_RADIO && !can_receive_local_speech(msg.speaker))
+		return FALSE
 	msg.delivered_to[src] = TRUE
 	SEND_SIGNAL(src, COMSIG_MOVABLE_HEAR, msg)
 	return TRUE
+
+/// Containers may seal ordinary speech while leaving radio transmissions available.
+/atom/proc/blocks_local_speech()
+	return FALSE
+
+/atom/movable/proc/get_local_speech_container()
+	var/atom/container = loc
+	while(container && !isturf(container))
+		if(container.blocks_local_speech())
+			return container
+		container = container.loc
+	return null
+
+/atom/movable/proc/can_receive_local_speech(atom/movable/speaker)
+	if(!speaker || isghost(src))
+		return TRUE
+	return get_local_speech_container() == speaker.get_local_speech_container()
 
 /mob/Hear(datum/say_message/msg)
 	if(!..())

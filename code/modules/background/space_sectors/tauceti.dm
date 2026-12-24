@@ -32,6 +32,8 @@
 		"52.4 Raging Tides" = 'texts/lore_radio/tauceti/52.4_Raging_Tides.txt'
 	)
 
+	random_radio_transmissions = 'texts/random_radio_transmissions/megacorp/tau_ceti.txt'
+
 /datum/space_sector/romanovich
 	name = SECTOR_ROMANOVICH
 	description = "The Romanovich Cloud is a shell of icy, rocky and metallic bodies that orbit very distant Tau Ceti, past even the Dust Belt. Rich in deposits of precious and \
@@ -124,6 +126,8 @@
 		/obj/effect/meteor/flaming=10,\
 		/obj/effect/meteor/supermatter=1\
 		)
+
+	random_radio_transmissions = 'texts/random_radio_transmissions/megacorp/romanovich_cloud.txt'
 
 /datum/space_sector/corp_zone
 	name = SECTOR_CORP_ZONE

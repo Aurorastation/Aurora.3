@@ -72,6 +72,7 @@
  * Traumatic shock (the effect that causes a mob to collapse from pain) is reduced by this value in /mob/living/carbon/human/get_shock()
  */
 #define CE_PAINKILLER   "painkiller"
+#define CE_PAINGIVER    "paingiver"		// Adds traumatic shock while the chemical effect is active.
 #define CE_PULSE        "xcardic"		// increases or decreases heartrate
 #define CE_UNDEXTROUS   "undextrous"    // arms no work right
 #define CE_HALLUCINATE  "hallucinogen"	// Makes hallucinations stronger or weaker

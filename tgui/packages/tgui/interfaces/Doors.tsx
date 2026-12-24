@@ -1,4 +1,4 @@
-import { Box, Button, ProgressBar, Section } from 'tgui-core/components';
+import { Box, Button, LabeledList, ProgressBar, Section } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -133,10 +133,8 @@ export const Doors = (props) => {
           </ProgressBar>
         </Section>
         <Section title="Commands">
-          <Box>
-            <Box as="span" bold>
-              Bolts:{' '}
-            </Box>
+          <LabeledList>
+          <LabeledList.Item label="Bolts">
             <Button
               content="Raised"
               disabled={data.isAi && !data.isAdmin && data.aiCanBolt}
@@ -159,11 +157,8 @@ export const Doors = (props) => {
                 act('bolts_override', { activate: data.bolts ? 1 : 0 })
               }
             />
-          </Box>
-          <Box>
-            <Box as="span" bold>
-              IDScan:{' '}
-            </Box>
+          </LabeledList.Item>
+          <LabeledList.Item label="ID Scan">
             <Button
               content="On"
               color={data.idscan && 'good'}
@@ -174,11 +169,8 @@ export const Doors = (props) => {
               color={!data.idscan && 'good'}
               onClick={() => act('idscan', { activate: 0 })}
             />
-          </Box>
-          <Box>
-            <Box as="span" bold>
-              Bolt Lights:{' '}
-            </Box>
+          </LabeledList.Item>
+          <LabeledList.Item label="Bolt Lights">
             <Button
               content="On"
               color={data.lights && 'good'}
@@ -189,11 +181,8 @@ export const Doors = (props) => {
               color={!data.lights && 'good'}
               onClick={() => act('lights', { activate: 0 })}
             />
-          </Box>
-          <Box>
-            <Box as="span" bold>
-              Safeties:{' '}
-            </Box>
+          </LabeledList.Item>
+          <LabeledList.Item label="Safeties">
             <Button
               content="Nominal"
               color={data.safeties && 'good'}
@@ -204,11 +193,8 @@ export const Doors = (props) => {
               color={!data.safeties && 'danger'}
               onClick={() => act('safeties', { activate: 1 })}
             />
-          </Box>
-          <Box>
-            <Box as="span" bold>
-              Timing:{' '}
-            </Box>
+          </LabeledList.Item>
+          <LabeledList.Item label="Timing">
             <Button
               content="Nominal"
               color={data.timing && 'good'}
@@ -219,11 +205,8 @@ export const Doors = (props) => {
               color={!data.timing && 'danger'}
               onClick={() => act('timing', { activate: 1 })}
             />
-          </Box>
-          <Box>
-            <Box as="span" bold>
-              Door State:{' '}
-            </Box>
+          </LabeledList.Item>
+          <LabeledList.Item label="Door State">
             <Button
               content="Open"
               color={data.open && 'good'}
@@ -234,7 +217,8 @@ export const Doors = (props) => {
               color={!data.open && 'good'}
               onClick={() => act('open', { activate: 0 })}
             />
-          </Box>
+          </LabeledList.Item>
+          </LabeledList>
         </Section>
       </Window.Content>
     </Window>

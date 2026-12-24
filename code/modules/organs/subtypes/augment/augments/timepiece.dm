@@ -1,4 +1,6 @@
 /obj/item/organ/internal/augment/timepiece
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "integrated timepiece"
 	icon_state = "augment-clock"
 	parent_organ = BP_HEAD

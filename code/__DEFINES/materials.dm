@@ -25,6 +25,7 @@
 #define MATERIAL_CULT_REINFORCED            /singleton/material/cult/reinf
 #define MATERIAL_TITANIUM                   /singleton/material/plasteel/titanium
 #define MATERIAL_SAND                       /singleton/material/sand
+#define MATERIAL_SNOW                       /singleton/material/snow
 #define MATERIAL_DIONA                      /singleton/material/diona
 #define MATERIAL_VAURCA                     /singleton/material/vaurca
 #define MATERIAL_TRITIUM                    /singleton/material/tritium

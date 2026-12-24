@@ -22,6 +22,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/ooccolor = "#010000"			//Whatever this is set to acts as 'reset' color and is thus unusable as an actual custom color
 	var/list/be_special_role = list()		//Special role selection
 	var/UI_style = "Midnight"
+	var/cursor_theme = "byond"
 	var/toggles = TOGGLES_DEFAULT
 	var/sfx_toggles = ASFX_DEFAULT
 	var/UI_style_color = "#ffffff"
@@ -44,6 +45,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/gender = MALE					//gender of character (well duh)
 	var/pronouns = NEUTER				//what the character will appear as to others when examined
 	var/age = 30						//age of character
+	var/birthdate = null				//the character's birthdate in YYYY-MM-DD format. Used to set character age. Allows for negative numbers to account for extremely long-lived species (Currently only Vaurca Gynes).
 	var/height						//character's height
 	var/spawnpoint = "Arrivals Shuttle" //where this character will spawn (0-2).
 	var/b_type = "A+"					//blood type (not-chooseable)
@@ -118,6 +120,8 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/list/skills = list()
 	/// The character's current spent skill points. Assoc list of SKILL_CATEGORY define to number of remaining skill points.
 	var/list/skill_points_remaining
+	/// Selected quirks, keyed by quirk type. Values are TRUE or a selector value.
+	var/list/quirks = list()
 
 	/// The character's psionics. JSON.
 	var/list/psionics = list()
@@ -179,8 +183,6 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/exploit_record = ""
 	var/ccia_record = ""
 	var/list/ccia_actions = list()
-	var/list/disabilities = list()
-
 	var/economic_status = ECONOMICALLY_AVERAGE
 	var/starting_funds_location = STARTING_FUNDS_BANK_ACCOUNT
 
@@ -398,6 +400,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 
 		if("reload")
 			load_preferences()
+			SScursor.apply_theme(user.client)
 			load_character()
 			update_preview_icon()
 			show_character_previews()
@@ -630,8 +633,6 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	// Destroy/cyborgize organs & setup body markings
 	character.sync_organ_prefs_to_mob(src)
 
-	character.sync_trait_prefs_to_mob(src)
-
 	character.all_underwear.Cut()
 	character.all_underwear_metadata.Cut()
 	for(var/underwear_category_name in all_underwear)
@@ -680,6 +681,8 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	for(var/singleton/skill/required_skill as anything in SSskills.required_skills)
 		character.LoadComponent(required_skill.component_type, SKILL_LEVEL_UNFAMILIAR)
 
+	apply_spawn_quirks(character)
+
 	if(icon_updates)
 		character.force_update_limbs()
 		character.update_mutations(0)
@@ -687,6 +690,51 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		character.update_hair(0)
 		character.update_underwear(0)
 		character.update_icon()
+
+/// Combines player selections with mandatory quirks from the current background.
+/// Keep origin grants out of the saved selections so changing origins removes them automatically.
+/datum/preferences/proc/get_effective_quirks()
+	var/list/effective_quirks = quirks.Copy()
+	for(var/singleton/quirk/quirk as anything in SSquirks.all_quirks)
+		if(quirk.is_required_for_background(src) && !(quirk.type in effective_quirks))
+			effective_quirks[quirk.type] = length(quirk.selections) ? quirk.selections[1] : TRUE
+	return effective_quirks
+
+/// Applies early-stage quirk hooks (elements, components, traits) during character creation.
+/datum/preferences/proc/apply_spawn_quirks(mob/character)
+	if(!ishuman(character))
+		return
+	// Preview mobs are reused across origin and quirk changes. Clear the old
+	// background quirk effects before applying the current selections and grants.
+	character.RemoveElement(/datum/element/light_sensitivity)
+	character.RemoveElement(/datum/element/dark_afraid)
+	for(var/singleton/quirk/quirk as anything in SSquirks.all_quirks)
+		if(quirk.background_trait)
+			REMOVE_TRAIT(character, quirk.background_trait, TRAIT_SOURCE_QUIRK)
+	var/mob/living/carbon/human/human = character
+	var/datum/component/armor/armor_component = human.GetComponent(human.species.natural_armor_type)
+	armor_component?.set_quirk_radiation_resistance(FALSE)
+	apply_quirk_stage(character, post_spawn = FALSE)
+
+/**
+ * Applies late-stage quirk hooks after skills, equipment, loadout items, custom items,
+ * augments, and other organ replacements have finished spawning.
+ */
+/datum/preferences/proc/apply_quirks(mob/character)
+	apply_quirk_stage(character, post_spawn = TRUE)
+
+/datum/preferences/proc/apply_quirk_stage(mob/character, post_spawn = FALSE)
+	if(!ishuman(character))
+		return
+	var/list/effective_quirks = get_effective_quirks()
+	for(var/quirk_type in effective_quirks)
+		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+		if(!istype(quirk) || !quirk.can_select(src))
+			continue
+		if(post_spawn)
+			quirk.on_post_spawn(character, effective_quirks[quirk_type])
+		else
+			quirk.on_spawn(character, effective_quirks[quirk_type])
 
 /datum/preferences/proc/get_character_slot_data(mob/user)
 	var/list/slots = list()
@@ -829,7 +877,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		flavour_texts_robot = list()
 
 		ccia_actions = list()
-		disabilities = list()
+		quirks = list()
 		psionics = list()
 
 		economic_status = ECONOMICALLY_AVERAGE

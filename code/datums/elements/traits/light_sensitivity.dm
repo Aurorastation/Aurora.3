@@ -1,5 +1,7 @@
 /// Moodlet spawned by the Photosensitivity trait.
 /datum/moodlet/light_sensitivity
+	moodlet_descriptor = SPAN_BAD("Bright light is straining your eyes.")
+	initial_descriptor = SPAN_BAD("The bright light makes your eyes ache.")
 	duration = 2 MINUTES
 
 /// Element used by the Photosensitivity trait.
@@ -32,8 +34,8 @@
 	if (!prob(0.5) || astype(get_turf(human), /turf)?.get_lumcount() <= 0.95)
 		return
 
-	// Then check if they've got protection from bright lights
-	if (human.get_flash_protection() <= 0 || !istype(human.glasses, /obj/item/clothing/glasses/fakesunglasses))
+	// Worn eye protection blocks ambient glare even when photosensitivity reduces its flash protection.
+	if (human.get_equipment_flash_protection() > FLASH_PROTECTION_NONE || human.get_flash_protection() > FLASH_PROTECTION_NONE)
 		return
 
 	// And check if someone cut their eyes out.
@@ -50,7 +52,7 @@
 	if(!prob(20))
 		return
 
-	// If your eyes are covered, people can see you squinting.
+	// Covered eyes hide squinting from other people.
 	var/list/protection = list(human.head, human.glasses, human.wear_mask)
 	for(var/obj/item/I in protection)
 		if(I?.body_parts_covered & EYES)
