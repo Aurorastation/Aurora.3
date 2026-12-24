@@ -68,6 +68,8 @@
 
 	/// A liver that is "broken" will heal itself by this amount per second. By default, this is no regeneration.
 	var/liver_regeneration_broken = 0
+	/// World time before this liver can resume natural regeneration.
+	var/regeneration_blocked_until = 0
 
 /obj/item/organ/internal/liver/process(seconds_per_tick)
 
@@ -149,6 +151,8 @@
 		owner.handle_intoxication()
 
 /obj/item/organ/internal/liver/handle_regeneration(seconds_per_tick)
+	if(world.time < regeneration_blocked_until)
+		return FALSE
 	if(!..() || owner.total_radiation || damage <= 0 || (owner.get_blood_alcohol() > INTOX_BLACKOUT))
 		return FALSE
 	// This can't be a switch statement because these aren't constants. I tried.

@@ -15,7 +15,8 @@
 		return
 	..()
 
-	current_underlay = mutable_appearance(LIGHTING_ICON, "transparent", FLOAT_LAYER, LIGHTING_PLANE, 255, RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM)
+	current_underlay = mutable_appearance(LIGHTING_ICON, "lighting_dark", LIGHTING_PRIMARY_LAYER, source, LIGHTING_PLANE, appearance_flags = RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM)
+	current_underlay.blend_mode = BLEND_ADD
 
 	affected_turf = source
 	if (affected_turf.static_lighting_object)
@@ -39,7 +40,19 @@
 	affected_turf = null
 	return ..()
 
+/datum/static_lighting_object/proc/rebind(turf/new_turf)
+	if(affected_turf)
+		affected_turf.underlays -= current_underlay
+	affected_turf = new_turf
+	new_turf.static_lighting_object = src
+	SET_PLANE_EXPLICIT(current_underlay, LIGHTING_PLANE, new_turf)
+	update()
+
 /datum/static_lighting_object/proc/update()
+	if(!affected_turf)
+		return
+	affected_turf.underlays -= current_underlay
+	SET_PLANE_EXPLICIT(current_underlay, LIGHTING_PLANE, affected_turf)
 
 	// To the future coder who sees this and thinks
 	// "Why didn't he just use a loop?"
@@ -106,10 +119,4 @@
 
 		affected_turf.underlays += current_underlay
 
-	var/area/A = affected_turf.loc
-	//We are luminous
-	if(set_luminosity)
-		affected_turf.luminosity = set_luminosity
-	//We are not lit by static light OR dynamic light.
-	else if(!LAZYLEN(affected_turf.hybrid_lights_affecting) && !A.base_lighting_alpha)
-		affected_turf.luminosity = 0
+	affected_turf.refresh_lighting_luminosity()

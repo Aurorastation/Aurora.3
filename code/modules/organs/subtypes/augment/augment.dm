@@ -31,6 +31,9 @@
 	robotic_sprite = FALSE
 
 	var/cooldown = 150
+	/// Set for augments whose recharge should not block the wearer's other special actions.
+	var/independent_cooldown = FALSE
+	var/independent_recharge_until = 0
 	var/action_button_icon = "augment"
 	var/activable = FALSE
 	var/bypass_implant = FALSE
@@ -55,37 +58,38 @@
 			if(action.button)
 				action.button.update_icon()
 
-/obj/item/organ/internal/augment/attack_self(var/mob/user)
-	. = ..()
+/obj/item/organ/internal/augment/attack_self(mob/user)
+	if(!..() || !can_activate_augment(user))
+		return FALSE
+	start_recharge()
+	return TRUE
 
-	if(.)
-
-		if(owner.last_special > world.time)
-			to_chat(owner, SPAN_WARNING("\The [src] is still recharging!"))
-			return FALSE
-
-		if(use_check_and_message(owner, USE_ALLOW_INCAPACITATED))
-			return FALSE
-
-		if(owner.incapacitated(activation_incapacitation_flags))
-			to_chat(owner, SPAN_NOTICE("You cannot do that in your current state."))
-			return FALSE
-
-		if(is_bruised())
-			if(do_bruised_act())
+/obj/item/organ/internal/augment/proc/can_activate_augment(mob/user)
+	if(!owner || loc != owner || owner != user)
+		return FALSE
+	if((independent_cooldown ? independent_recharge_until : owner.last_special) > world.time)
+		to_chat(owner, SPAN_WARNING("\The [src] is still recharging!"))
+		return FALSE
+	if(use_check_and_message(owner, USE_ALLOW_INCAPACITATED))
+		return FALSE
+	if(owner.incapacitated(activation_incapacitation_flags))
+		to_chat(owner, SPAN_NOTICE("You cannot do that in your current state."))
+		return FALSE
+	if(is_bruised() && do_bruised_act())
+		return FALSE
+	if(is_broken() && do_broken_act())
+		return FALSE
+	if(!bypass_implant)
+		for(var/obj/item/implant/anti_augment/implant in owner)
+			if(implant.implanted)
 				return FALSE
+	return TRUE
 
-		if(is_broken())
-			if(do_broken_act())
-				return FALSE
-
-		if(!bypass_implant)
-			for (var/obj/item/implant/anti_augment/I in owner)
-				if (I.implanted)
-					return FALSE
-
+/obj/item/organ/internal/augment/proc/start_recharge()
+	if(independent_cooldown)
+		independent_recharge_until = world.time + cooldown
+	else
 		owner.last_special = world.time + cooldown
-		return TRUE
 
 /obj/item/organ/internal/augment/proc/do_broken_act()
 	spark(get_turf(owner), 3)

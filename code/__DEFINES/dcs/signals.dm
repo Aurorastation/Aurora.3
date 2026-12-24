@@ -90,6 +90,28 @@
 /// Raised on a mob to check it's psi-sensitivity rating. This is not the same thing as checking if someone is psionic, but psionic people have an innate bonus to the check.
 #define COMSIG_PSI_CHECK_SENSITIVITY "psi_check_sensitivity"
 
+/// Registers a listener for COMSIG_PSI_CHECK_SENSITIVITY on target and invalidates its cached psi sensitivity.
+#define REGISTER_PSI_CHECK(target, proctype) \
+	do { \
+		var/datum/__psi_target = target; \
+		RegisterSignal(__psi_target, COMSIG_PSI_CHECK_SENSITIVITY, proctype, override = TRUE); \
+		if(ismovable(__psi_target)) { \
+			var/atom/movable/__psi_movable = __psi_target; \
+			__psi_movable.cached_psi_sensitivity = null; \
+		} \
+	} while(FALSE)
+
+/// Unregisters a listener for COMSIG_PSI_CHECK_SENSITIVITY on target and invalidates its cached psi sensitivity.
+#define UNREGISTER_PSI_CHECK(target) \
+	do { \
+		var/datum/__psi_target = target; \
+		UnregisterSignal(__psi_target, COMSIG_PSI_CHECK_SENSITIVITY); \
+		if(ismovable(__psi_target)) { \
+			var/atom/movable/__psi_movable = __psi_target; \
+			__psi_movable.cached_psi_sensitivity = null; \
+		} \
+	} while(FALSE)
+
 // directional input signals.
 // TODO: Please rework these if you are porting actual keybindings.
 /// Raised on a mob when receiving a "Northeast" input key, typically the 'e' key.
@@ -254,6 +276,16 @@
 #define COMSIG_FORENSICS_COLLECT_SAMPLE "forensics_collect_sample"
 /// Signal raised on a mob attempting to examine a sample in a microscope: (obj/structure/machinery/microscope/microscope, &cancelled, &delay)
 #define COMSIG_FORENSICS_USE_MICROSCOPE "forensics_use_microscope"
+
+// Xenobiology Skill Signals
+/// Signal raised on a mob interacting with or feeding a slime: (mob/living/carbon/slime/slime, &friendship_bonus, &wrestle_bonus, &calm_bonus)
+#define COMSIG_XENOBIO_SLIME_HANDLING "xenobio_slime_handling"
+/// Signal raised on a mob extracting or enhancing slime cores: (atom/source, &speed_mult, &bonus_core_chance, &extra_enhancer_uses)
+#define COMSIG_XENOBIO_SLIME_EXTRACT "xenobio_slime_extract"
+/// Signal raised on a mob operating xenofauna containment or dociler gear: (atom/target, &delay_mult, &recharge_mult)
+#define COMSIG_XENOBIO_FAUNA_CONTAINMENT "xenobio_fauna_containment"
+/// Signal raised on a mob milking or sampling xenofauna: (atom/target, &yield_bonus, &sample_bonus)
+#define COMSIG_XENOBIO_FAUNA_HARVEST "xenobio_fauna_harvest"
 /// Signal raised on a mob initiating a DNA analyzer scan: (obj/structure/machinery/dnaforensics/scanner, &rate_multiplier)
 #define COMSIG_FORENSICS_USE_DNASCANNER "forensics_use_dnascanner"
 /// Signal raised on a mob attempting to scan a body part with an autopsy scanner: (mob/living/carbon/human/target, obj/item/organ/external/limb, &cancelled, &require_open_limb)

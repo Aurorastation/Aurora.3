@@ -102,6 +102,10 @@
 	/// Weakrefs of players who have already received the one-time psionic hunt warning.
 	var/static/list/psi_hunt_warned = list()
 
+/mob/living/simple_animal/hostile/psiren/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /**
  * Psirens have a unique ability to telepathically retaliate against anyone who tries to examine them.
  * It only works if the psiren is alive, and the target isn't mindshielded.
@@ -176,9 +180,19 @@
 	destroy_surroundings = TRUE
 	environment_smash = max(environment_smash, 1)
 
+/// Checks whether a turf is an exterior space or hull turf from which a psiren can window-jump.
+/mob/living/simple_animal/hostile/psiren/proc/is_exterior_jump_turf(turf/candidate)
+	if(!candidate)
+		return FALSE
+	return istype(candidate, /turf/space) \
+		|| istype(candidate, /turf/simulated/floor/reinforced/airless) \
+		|| istype(candidate, /turf/simulated/floor/reinforced/large/airless) \
+		|| istype(candidate.loc, /area/space) \
+		|| istype(candidate.loc, /area/horizon/exterior)
+
 /// Checks whether a turf is a suitable interior destination for a psionic window jump.
 /mob/living/simple_animal/hostile/psiren/proc/is_valid_jump_turf(turf/candidate)
-	if(!candidate || candidate.density || istype(candidate, /turf/space) || istype(candidate.loc, /area/space))
+	if(!candidate || candidate.density || is_exterior_jump_turf(candidate))
 		return FALSE
 	for(var/obj/blocking in candidate)
 		if(!blocking.density)
@@ -201,9 +215,9 @@
 			return nearby
 	return null
 
-/// Attempts a one-time psionic jump from space through an exterior window into an interior room.
+/// Attempts a one-time psionic jump from an exterior turf through an exterior window into an interior room.
 /mob/living/simple_animal/hostile/psiren/proc/try_window_jump(turf/window_turf, dir_from_self)
-	if(!can_window_jump || !istype(get_turf(src), /turf/space))
+	if(!can_window_jump || !is_exterior_jump_turf(get_turf(src)))
 		return FALSE
 	var/obj/structure/window/window_obj = locate() in window_turf
 	if(!window_obj)

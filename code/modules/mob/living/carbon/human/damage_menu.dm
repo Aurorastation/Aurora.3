@@ -11,7 +11,7 @@
 	ui_interact(user)
 
 /datum/tgui_module/damage_menu/ui_interact(mob/user, var/datum/tgui/ui)
-	if(!user.client.holder)
+	if(!user.client.holder && !isstoryteller(user))
 		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -27,7 +27,7 @@
 
 /datum/tgui_module/damage_menu/ui_data(mob/user)
 	var/list/data = list()
-	if(!user.client.holder)
+	if(!user.client.holder && !isstoryteller(user))
 		return
 
 	var/mob/living/carbon/human/H = target_human.resolve()
@@ -53,7 +53,7 @@
 	. = ..()
 	if(.)
 		return
-	if(!check_rights(R_ADMIN))
+	if(!check_rights(R_ADMIN) && !isstoryteller(usr))
 		return
 
 	var/mob/living/carbon/human/H = target_human.resolve()

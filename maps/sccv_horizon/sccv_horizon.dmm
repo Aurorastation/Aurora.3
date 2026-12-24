@@ -30397,6 +30397,18 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/security/evidence_storage)
+"dOW" = (
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/floor_decal/corner/dark_green{
+	dir = 9
+	},
+/obj/structure/machinery/firealarm/west,
+/turf/simulated/floor/tiled,
+/area/horizon/hangar/intrepid)
 "dPc" = (
 /obj/structure/machinery/door/airlock/multi_tile/glass{
 	dir = 2;
@@ -142612,7 +142624,6 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/firealarm/west,
 /obj/effect/floor_decal/corner/dark_green{
 	dir = 9
 	},
@@ -188773,12 +188784,6 @@
 /obj/effect/map_effect/marker/access/req_all/ai_upload,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/ai/upload)
-"xWA" = (
-/obj/structure/machinery/light{
-	dir = 1
-	},
-/turf/simulated/wall,
-/area/horizon/maintenance/deck_3/auxatmos)
 "xWE" = (
 /obj/structure/disposalpipe/trunk{
 	dir = 1
@@ -221276,7 +221281,7 @@ rAO
 tCR
 lYv
 kVo
-kVo
+dOW
 kVo
 rcM
 pOX
@@ -363109,7 +363114,7 @@ jCj
 jCj
 jCj
 jCj
-xWA
+jCj
 jCj
 dlo
 pmE
