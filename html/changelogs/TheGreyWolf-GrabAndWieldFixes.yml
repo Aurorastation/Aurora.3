@@ -53,3 +53,4 @@ author: TheGreyWolf
 changes:
   - bugfix: "Fixed the off-hand from wielding sometimes being dropped on the floor."
   - bugfix: "Fixed grabs sometimes dropping on the floor or into disposal improperly."
+  - bugfix: "Fixed dragging people in space."

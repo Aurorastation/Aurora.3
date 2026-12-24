@@ -127,8 +127,11 @@
 	playsound(grabbed.loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
 
 	RegisterSignal(grabbed, COMSIG_MOVABLE_MOVED, PROC_REF(on_grabbed_move))
+	RegisterSignal(grabbed, COMSIG_MOVABLE_SPACEMOVE, PROC_REF(on_grabbed_spacemove))
 	RegisterSignal(grabbed, COMSIG_QDELETING, PROC_REF(on_participant_deleted))
 	if(grabber != grabbed)
+		// Catching a drifting target must stop its loop before it can pull away.
+		qdel(grabbed.GetComponent(/datum/component/drift))
 		RegisterSignal(grabber, COMSIG_QDELETING, PROC_REF(on_participant_deleted))
 	var/atom/movable/screen/zone_sel/zone_sel = grabber.zone_sel
 	if(istype(zone_sel))
@@ -286,6 +289,7 @@
 	if(grabbed)
 		UnregisterSignal(grabbed, COMSIG_QDELETING)
 		UnregisterSignal(grabbed, COMSIG_MOVABLE_MOVED)
+		UnregisterSignal(grabbed, COMSIG_MOVABLE_SPACEMOVE)
 		LAZYREMOVE(grabbed.grabbed_by, src)
 		if(!QDELETED(grabbed) && grabber && grabbed.buckled_to == grabber)
 			grabber.unbuckle()
@@ -351,6 +355,17 @@
 		if(!QDELETED(reciprocal) && reciprocal.current_grab && reciprocal.grabber == grabbed && reciprocal.grabbed == grabber && reciprocal.loc == grabbed)
 			return TRUE
 	return FALSE
+
+/obj/item/grab/proc/on_grabbed_spacemove(datum/source, movement_dir, continuous_move)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || QDELETED(grabber) || QDELETED(grabbed) || grabbed == grabber || loc != grabber || !isturf(grabber.loc) || !isturf(grabbed.loc))
+		return
+	var/mob/living/holder = astype(grabber)
+	if(holder?.has_had_gripper && !holder.is_holding(src))
+		return
+	// Following and swaps can temporarily separate the participants mid-step.
+	// Their movement hooks check range once both have arrived.
+	return COMSIG_MOVABLE_STOP_SPACEMOVE
 
 /obj/item/grab/proc/on_grabbed_move()
 	if(QDELETED(grabbed) || !isturf(grabbed.loc))

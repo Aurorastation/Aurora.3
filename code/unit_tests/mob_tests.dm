@@ -899,8 +899,12 @@
 	TEST_ASSERT(T, "No test turf is available.")
 	var/mob/living/carbon/human/user = new(T)
 	var/mob/living/carbon/human/victim = new(T)
+	var/datum/component/drift/old_drift = victim.AddComponent(/datum/component/drift, EAST)
+	TEST_ASSERT(!QDELETED(old_drift), "Could not establish an existing drift loop.")
 	var/obj/item/grab/grip = user.make_grab(victim, /singleton/grab/normal/passive)
 	TEST_ASSERT(!QDELETED(grip), "Could not establish the passive grip.")
+	TEST_ASSERT(QDELETED(old_drift) && !victim.GetComponent(/datum/component/drift), "Catching a drifting victim did not stop its loop.")
+	TEST_ASSERT(SEND_SIGNAL(victim, COMSIG_MOVABLE_SPACEMOVE, NORTHEAST, TRUE) & COMSIG_MOVABLE_STOP_SPACEMOVE, "A held victim was allowed to drift independently.")
 	victim.weakened = 2
 	victim.update_canmove()
 	TEST_ASSERT(!victim.canmove && victim.lying, "A passive grip bypassed knockdown and movement restrictions.")
@@ -917,6 +921,14 @@
 	qdel(grip)
 	TEST_ASSERT(victim.canmove && !victim.restrained(), "Releasing the grip did not immediately restore movement.")
 	TEST_ASSERT(!length(victim.grabbed_by), "The released grip remained in the victim's incoming grips.")
+	TEST_ASSERT(!(SEND_SIGNAL(victim, COMSIG_MOVABLE_SPACEMOVE, EAST, TRUE) & COMSIG_MOVABLE_STOP_SPACEMOVE), "Releasing the grab left its drift blocker registered.")
+	var/datum/component/drift/self_drift = user.AddComponent(/datum/component/drift, EAST)
+	grip = user.make_grab(user, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the self-grab fixture.")
+	TEST_ASSERT(!QDELETED(self_drift), "A self-grab stopped its owner's drift loop.")
+	TEST_ASSERT(!(SEND_SIGNAL(user, COMSIG_MOVABLE_SPACEMOVE, EAST, TRUE) & COMSIG_MOVABLE_STOP_SPACEMOVE), "A self-grab could be used to brake in space.")
+	qdel(grip)
+	qdel(self_drift)
 	qdel(victim)
 	qdel(user)
 	TEST_PASS("Passive grips preserve natural posture and restrictive grips update immediately on entry and exit.")
@@ -1334,7 +1346,7 @@
 	anchored = TRUE
 
 /datum/unit_test/grab_vertical_movement
-	name = "MOB: Vertical grabs follow once, respect obstacles, and handle chains"
+	name = "MOB: Grab movement follows across decks and preserves space swaps"
 	groups = list("mob")
 	map_path = list("runtime")
 	var/list/movement_test_atoms
@@ -1349,18 +1361,22 @@
 			break
 	TEST_ASSERT(upper, "No connected decks are available.")
 	var/turf/side_lower = get_step(lower, EAST)
+	var/turf/north_lower = get_step(lower, NORTH)
+	var/turf/diagonal_lower = get_step(side_lower, NORTH)
 	var/turf/side_upper = GET_TURF_ABOVE(side_lower)
 	TEST_ASSERT(side_upper, "No neighboring vertical crossing is available.")
 	// East-facing stairs also open the tile above their western bound.
 	var/turf/west_upper = GET_TURF_ABOVE(get_step(lower, WEST))
-	var/list/original_types = list(lower.type, upper.type, side_lower.type, side_upper.type, west_upper.type)
+	var/list/original_types = list(lower.type, upper.type, side_lower.type, side_upper.type, west_upper.type, north_lower.type, diagonal_lower.type)
 	lower = lower.ChangeTurf(/turf/space)
 	upper = upper.ChangeTurf(/turf/space)
 	side_lower = side_lower.ChangeTurf(/turf/space)
 	side_upper = side_upper.ChangeTurf(/turf/space)
+	north_lower = north_lower.ChangeTurf(/turf/space)
+	diagonal_lower = diagonal_lower.ChangeTurf(/turf/space)
 	movement_test_atoms = list()
 	// Always clean up and restore the test turfs, even when an assertion fails.
-	var/result = check_movement(lower, upper, side_lower, side_upper)
+	var/result = check_space_swap(lower, side_lower, diagonal_lower) && check_movement(lower, upper, side_lower, side_upper)
 	for(var/atom/movable/AM as anything in movement_test_atoms)
 		if(!QDELETED(AM))
 			qdel(AM)
@@ -1370,9 +1386,53 @@
 	side_lower.ChangeTurf(original_types[3])
 	side_upper.ChangeTurf(original_types[4])
 	west_upper.ChangeTurf(original_types[5])
+	north_lower.ChangeTurf(original_types[6])
+	diagonal_lower.ChangeTurf(original_types[7])
 	if(result)
-		TEST_PASS("Vertical following runs once per target, respects both turfs and obstacles, and terminates at cycles.")
+		TEST_PASS("Grabbed targets follow across decks and stay held without drifting during space swaps.")
 	return result
+
+/datum/unit_test/grab_vertical_movement/proc/check_space_swap(turf/start, turf/destination, turf/diagonal)
+	for(var/prone in list(FALSE, TRUE))
+		var/mob/living/carbon/human/holder = new(start)
+		var/mob/living/carbon/human/passer = new(destination)
+		var/mob/living/carbon/human/victim = new(diagonal)
+		movement_test_atoms += list(holder, passer, victim)
+		holder.a_intent = I_HELP
+		passer.a_intent = I_HELP
+		victim.handcuffed = new /obj/item/handcuffs(victim)
+		if(prone)
+			victim.Weaken(10)
+		victim.density = !prone
+		var/obj/item/grab/grip = holder.make_grab(victim, /singleton/grab/normal/passive)
+		TEST_ASSERT(!QDELETED(grip), "Could not establish the diagonal space grip.")
+		TEST_ASSERT(!victim.has_gravity(), "The swap fixture requires zero gravity.")
+		TEST_ASSERT(!victim.newtonian_move(NORTHEAST), "A held victim started drifting before the swap.")
+		TEST_ASSERT(holder.can_swap_with(passer) && holder.swap_with_grabs(passer), "Could not swap past another person while holding a diagonal victim.")
+		holder.handle_grabs_after_move(start, EAST, holder.glide_size)
+		TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "The space swap broke the victim's grab.")
+		if(prone)
+			TEST_ASSERT(step(victim, NORTHEAST), "The prone victim's diagonal follow step failed.")
+			TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "The diagonal follow step broke the grab.")
+		TEST_ASSERT_NULL(victim.GetComponent(/datum/component/drift), "The space swap or diagonal follow started an independent drift loop.")
+		qdel(holder)
+		qdel(passer)
+		qdel(victim)
+	var/obj/item/grab_movement_test/free_target = new(start)
+	movement_test_atoms += free_target
+	for(var/list/route in list(
+		list(start, NORTHEAST),
+		list(diagonal, SOUTHWEST),
+		list(destination, NORTHWEST),
+		list(get_step(start, NORTH), SOUTHEAST),
+	))
+		free_target.forceMove(route[1])
+		TEST_ASSERT(step(free_target, route[2]), "An unheld target's diagonal step failed.")
+		var/datum/component/drift/free_drift = free_target.GetComponent(/datum/component/drift)
+		TEST_ASSERT(free_drift?.drifting_loop?.direction == route[2], "A diagonal step passed an angle instead of a direction to space drift.")
+		qdel(free_drift)
+	qdel(free_target)
+	return TRUE
 
 /datum/unit_test/grab_vertical_movement/proc/check_movement(turf/lower, turf/upper, turf/side_lower, turf/side_upper)
 	var/mob/living/carbon/human/user = new(lower)

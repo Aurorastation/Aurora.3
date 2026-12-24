@@ -1497,7 +1497,7 @@
 				if(!. && set_dir_on_move && update_dir)
 					set_dir(first_step_dir)
 				else if(!inertia_moving)
-					newtonian_move(dir2angle(direct))
+					newtonian_move(direct)
 
 			moving_diagonally = 0
 			return
