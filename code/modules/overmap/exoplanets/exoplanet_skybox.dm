@@ -1,4 +1,12 @@
+/obj/effect/overmap/visitable/sector/exoplanet
+	/// Keep the rings in the planet layer so they share its motion and can use the large texture renderer.
+	var/image/skybox_rings
+
 /obj/effect/overmap/visitable/sector/exoplanet/get_skybox_representation()
+	if(!skybox_image)
+		generate_planet_image()
+	if(skybox_rings)
+		return list(skybox_image, skybox_rings)
 	return skybox_image
 
 /obj/effect/overmap/visitable/sector/exoplanet/proc/get_base_image()
@@ -36,16 +44,14 @@
 	shadow.blend_mode = BLEND_MULTIPLY
 	skybox_image.overlays += shadow
 
-
-	if (prob(ring_chance))
-		var/image/rings = image('icons/skybox/planet_rings.dmi')
-		rings.icon_state = pick("sparse", "dense")
-		rings.color = pick("#f0fcff", "#dcc4ad", "#d1dcad", "#adb8dc")
-		rings.pixel_x = -128
-		rings.pixel_y = -128
-		skybox_image.overlays += rings
-
 	skybox_image.pixel_x = rand(0,64)
 	skybox_image.pixel_y = rand(128,256)
 	skybox_image.appearance_flags = DEFAULT_APPEARANCE_FLAGS | RESET_COLOR
 	skybox_image.blend_mode = BLEND_OVERLAY
+
+	skybox_rings = null
+	if(prob(ring_chance))
+		skybox_rings = image('icons/skybox/planet_rings.dmi', pick("sparse", "dense"))
+		skybox_rings.color = pick("#f0fcff", "#dcc4ad", "#d1dcad", "#adb8dc")
+		skybox_rings.pixel_x = skybox_image.pixel_x - 128
+		skybox_rings.pixel_y = skybox_image.pixel_y - 128

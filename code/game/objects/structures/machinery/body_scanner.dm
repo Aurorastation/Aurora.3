@@ -78,6 +78,7 @@
 			icon_state = "[initial(icon_state)]-closed"
 		else
 			icon_state = "[initial(icon_state)]-working"
+			AddOverlays(emissive_appearance(icon, "[icon_state]-e", src))
 		return
 	else
 		name = initial(name)
@@ -120,7 +121,7 @@
 		to_chat(usr, SPAN_WARNING("The scanner is already occupied!"))
 		return
 	usr.client.perspective = EYE_PERSPECTIVE
-	usr.client.eye = src
+	usr.client.set_eye(src)
 	usr.forceMove(src)
 	occupant = usr
 	update_use_power(POWER_USE_ACTIVE)
@@ -137,7 +138,7 @@
 
 	last_occupant_name = occupant.name
 	if (occupant.client)
-		occupant.client.eye = occupant.client.mob
+		occupant.client.set_eye(occupant.client.mob)
 		occupant.client.perspective = MOB_PERSPECTIVE
 	occupant.forceMove(loc)
 	occupant = null
@@ -157,7 +158,7 @@
 		if (do_mob(user, victim, 3 SECONDS, needhand = FALSE))
 			if (victim.client)
 				victim.client.perspective = EYE_PERSPECTIVE
-				victim.client.eye = src
+				victim.client.set_eye(src)
 			victim.forceMove(src)
 			occupant = victim
 			update_use_power(POWER_USE_ACTIVE)
@@ -194,7 +195,7 @@
 			LB.user_unbuckle(user)
 		if (L.client)
 			L.client.perspective = EYE_PERSPECTIVE
-			L.client.eye = src
+			L.client.set_eye(src)
 		L.forceMove(src)
 		occupant = L
 		update_use_power(POWER_USE_ACTIVE)
@@ -289,7 +290,7 @@
 	if(connected)
 		if(connected.stat & BROKEN || connected.stat & NOPOWER)
 			return
-		AddOverlays(emissive_appearance(icon, "[icon_state]_lights"))
+		AddOverlays(emissive_appearance(icon, "[icon_state]_lights", src))
 		AddOverlays("[icon_state]_lights")
 
 /obj/structure/machinery/body_scanconsole/Initialize()
