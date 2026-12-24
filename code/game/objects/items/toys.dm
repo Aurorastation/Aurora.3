@@ -1368,6 +1368,13 @@
 	icon_state = "norinori"
 	phrase = "Buy. Up!Burger!"
 
+//hakhma beetle plushie
+/obj/item/toy/plushie/hakhma
+	name = "hakhma plushie"
+	desc = "This is an adorable plushie of a hakhma, a species of arthropod livestock originating from Arusha! It is a familiar sight throughout the spacer communities of the known universe, having been bred from their wild stock by the geneticists of the Sansryn Khölög, a major vessel in the Scarab Fleet. They aren't actually purple, mind - but it suits them, doesn't it?"
+	icon_state = "hakhma"
+	phrase = "Click click click!"
+
 //Toy cult sword
 /obj/item/toy/cultsword
 	name = "foam sword"
