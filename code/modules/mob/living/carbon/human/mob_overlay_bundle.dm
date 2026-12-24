@@ -172,12 +172,19 @@
 				return found
 	return null
 
+/// Keep body, eyes and worn lights in the same order when a table covers the wearer.
+/mob/living/carbon/human/proc/mob_emissive_layer(normal_layer)
+	if(crawling_under_table)
+		return HIDING_MOB_LAYER + (normal_layer - MOB_SHADOW_LAYER)
+	return normal_layer
+
 /// Order nested accessory glow and Plane Cube siblings together, leaving cached images intact.
-/proc/order_worn_overlay(image/parent, list/layer_state)
+/proc/order_worn_overlay(image/parent, list/layer_state, mob/living/carbon/human/wearer)
 	if(!layer_state || (!length(parent.overlays) && !LAZYLEN(parent.plane_overlay_siblings)))
 		return parent
 
-	var/base_layer = MOB_SHADOW_UPPER_LAYER + layer_state["order"] * 0.00002
+	var/base_layer = wearer ? wearer.mob_emissive_layer(MOB_SHADOW_UPPER_LAYER) : MOB_SHADOW_UPPER_LAYER
+	base_layer += layer_state["order"] * 0.00002
 	var/ordered = parent
 	if(length(parent.overlays) && PLANE_TO_TRUE(parent.plane) != EMISSIVE_PLANE)
 		ordered = layer_worn_emissives(parent, base_layer)

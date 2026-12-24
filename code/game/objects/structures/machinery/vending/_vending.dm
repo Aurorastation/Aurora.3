@@ -392,8 +392,8 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 	if(src.light_mask)
 		// Plane Cube's additional masks live on the original emissive sheet.
 		var/mask_icon = icon == 'icons/obj/vending.dmi' ? 'icons/obj/machinery/vending_emissive.dmi' : icon
-		var/image/E = emissive_appearance(mask_icon, light_mask, src)
-		AddOverlays(E)
+		if(icon_exists(mask_icon, light_mask))
+			AddOverlays(emissive_appearance(mask_icon, light_mask, src))
 	if(src.icon_screen)
 		var/image/I = overlay_image(icon, icon_screen, null, RESET_COLOR) // Paint only tints the casing, not the screen.
 		AddOverlays(I)

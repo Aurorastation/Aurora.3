@@ -313,7 +313,7 @@
 	return TRUE
 
 /datum/unit_test/eye_emissive_blockers
-	name = "MOB: Hair and worn items block eye glow in visible layer order"
+	name = "MOB: Hair, worn items and tables block eye glow in visible layer order"
 	groups = list("mob")
 
 /datum/unit_test/eye_emissive_blockers/start_test()
@@ -366,8 +366,84 @@
 	TEST_ASSERT(helmet_blocker && helmet_light, "Missing helmet silhouette or light.")
 	TEST_ASSERT(helmet_blocker.layer > hair_blocker.layer && helmet_light.layer > helmet_blocker.layer, "The helmet must cover facial hair and leave its own light visible.")
 
+	wearer.drop_from_inventory(glasses)
+	qdel(glasses)
+	var/obj/item/clothing/glasses/eyepatch/hud/patch = new(site)
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(patch, slot_glasses_str), "Could not equip the HUD patch.")
+	wearer.update_icon()
+	var/image/patch_image = wearer.overlays_raw[GLASSES_LAYER]
+	var/mutable_appearance/patch_glow
+	var/mutable_appearance/patch_blocker
+	for(var/mutable_appearance/part in patch_image.plane_overlay_siblings)
+		if(patch_image.plane_overlay_siblings[part] == "emissive")
+			patch_glow = part
+		else if(patch_image.plane_overlay_siblings[part] == "blocker")
+			patch_blocker = part
+	TEST_ASSERT(patch_blocker && patch_glow, "The HUD patch needs both a light and a blocker.")
+	TEST_ASSERT(patch_blocker.layer < patch_glow.layer && patch_glow.layer < helmet_blocker.layer, "The patch must light up under the helmet without blocking itself.")
+
+	wearer.mob_size = TABLE_CRAWL_MAX_MOB_SIZE - 1
+	wearer.start_crawling_under_table()
+	TEST_ASSERT(patch_glow.layer < TABLE_LAYER && helmet_light.layer < TABLE_LAYER, "The table must cover both worn lights.")
+	wearer.stop_crawling_under_table()
+	TEST_ASSERT(patch_glow.layer > MOB_EMISSIVE_LAYER && helmet_light.layer > patch_glow.layer, "Leaving the table must restore the worn layers.")
+	patch.attack_self(wearer)
+	patch_image = wearer.overlays_raw[GLASSES_LAYER]
+	TEST_ASSERT_EQUAL(length(patch_image.plane_overlay_siblings), 1, "Switching off the patch must leave only its blocker.")
 	qdel(wearer)
-	return TEST_PASS("Hair, lenses and helmet lights follow visible layer order.")
+	return TEST_PASS("Eye glow and worn lights follow hair, clothing and table layers.")
+
+/datum/unit_test/emissive_blocker_transitions
+	name = "OBJECTS: Blockers follow initialization and door transitions"
+	groups = list("mob", "machinery")
+
+/datum/unit_test/emissive_blocker_transitions/start_test()
+	var/turf/site = get_turf(pick(GLOB.tdome1))
+	// Other test mobs on the spawn tiles can trigger the airlock's safety sensor.
+	var/turf/door_site
+	for(var/turf/simulated/floor/candidate in range(5, site))
+		if((candidate in GLOB.tdome1) || candidate.contains_dense_objects() || (locate(/mob/living) in candidate))
+			continue
+		door_site = candidate
+		break
+	TEST_ASSERT_NOTNULL(door_site, "No clear floor for the airlock test.")
+	var/obj/structure/machinery/door/airlock/glass/airlock = new(door_site)
+	airlock.autoclose = FALSE
+	// Force the motor so the test does not depend on area power. Let both animations finish.
+	airlock.open(forced = TRUE)
+	var/timeout = world.time + 2 SECONDS
+	UNTIL(!airlock.operating || world.time >= timeout)
+	var/mutable_appearance/open_blocker = airlock.generic_emissive_blocker
+	var/open_ok = !airlock.operating && !airlock.density && open_blocker && open_blocker.icon_state == airlock.icon_state && open_blocker.layer < MOB_EMISSIVE_LAYER
+
+	airlock.close(forced = TRUE)
+	timeout = world.time + 2 SECONDS
+	UNTIL(!airlock.operating || world.time >= timeout)
+	var/mutable_appearance/closed_blocker = airlock.generic_emissive_blocker
+	var/closed_ok = !airlock.operating && airlock.density && closed_blocker && closed_blocker.icon_state == airlock.icon_state && closed_blocker.layer > MOB_EMISSIVE_LAYER
+	qdel(airlock)
+
+	TEST_ASSERT(open_ok, "An open airlock must leave eye glow visible.")
+	TEST_ASSERT(closed_ok, "Closing the airlock must restore the closed blocker above the eyes.")
+
+	var/obj/structure/machinery/door/blast/shutters/open/shutter = new(door_site)
+	TEST_ASSERT_EQUAL(shutter.generic_emissive_blocker?.layer, OPEN_DOOR_LAYER, "An initially open shutter must not block eyes.")
+	shutter.force_close()
+	TEST_ASSERT_EQUAL(shutter.generic_emissive_blocker?.icon_state, shutter.icon_state_closed, "A closed shutter needs its closed silhouette.")
+	TEST_ASSERT_EQUAL(shutter.generic_emissive_blocker?.layer, shutter.closed_layer, "The shutter must use its own closed layer.")
+	shutter.force_open()
+	TEST_ASSERT_EQUAL(shutter.generic_emissive_blocker?.layer, OPEN_DOOR_LAYER, "Reopening the shutter must lower its blocker.")
+	qdel(shutter)
+
+	var/obj/structure/machinery/light/floor/fixture = new(door_site)
+	fixture.UpdateOverlays()
+	TEST_ASSERT_EQUAL(fixture.blocks_emissive, EMISSIVE_BLOCK_NONE, "The floor fixture should disable blocking.")
+	TEST_ASSERT(!fixture.generic_emissive_blocker, "The fixture must not retain a map-preview blocker after initialization.")
+	for(var/image/overlay as anything in fixture.overlays)
+		if(overlay.plane == MUTATE_PLANE(EMISSIVE_PLANE, fixture))
+			TEST_ASSERT(overlay.icon_state != "floortube_example", "The map-preview blocker must also be absent from the attached overlays.")
+	qdel(fixture)
+	return TEST_PASS("Door blockers follow their owners and floor lights do not block themselves.")
 
 // ============================================================================
 

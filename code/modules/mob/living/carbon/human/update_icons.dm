@@ -110,7 +110,7 @@ There are several things that need to be remembered:
 	var/image/I = overlay
 	if(I.generate_mob_emissive_blocker && H)
 		I.ReplacePlaneOverlayBlocker(H)
-	target += order_worn_overlay(I, plane_sibling_order)
+	target += order_worn_overlay(I, plane_sibling_order, H)
 	if(LAZYLEN(I.plane_overlay_siblings))
 		for(var/sibling in I.plane_overlay_siblings)
 			append_overlay_with_plane_siblings(target, sibling, plane_sibling_order, H)

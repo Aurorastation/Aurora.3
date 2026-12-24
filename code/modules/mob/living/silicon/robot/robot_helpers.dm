@@ -29,6 +29,21 @@
 			panel_overlay = cached_panel_overlays[ROBOT_PANEL_NO_CELL]
 		AddOverlays(panel_overlay)
 
+/mob/living/silicon/robot/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents = TRUE)
+	. = ..()
+	if(same_z_layer || QDELETED(src))
+		return
+	// Move cached lights even when powered down, without reactivating a hidden eye or inactive shield.
+	for(var/mutable_appearance/emission as anything in list(eye_emissive, shield_emissive))
+		if(!emission)
+			continue
+		var/was_visible = LAZYISIN(atom_overlay_cache, emission)
+		if(was_visible)
+			CutOverlays(emission)
+		SET_PLANE(emission, EMISSIVE_PLANE, new_turf)
+		if(was_visible)
+			AddOverlays(emission)
+
 /mob/living/silicon/robot/proc/setup_icon_cache()
 	if(!module_sprites[icontype])
 		return

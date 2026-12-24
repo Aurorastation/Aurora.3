@@ -164,16 +164,20 @@
 		tablestatus = target
 
 	spawn(3)//Short spawn prevents things popping up where they shouldnt
-		switch (target)
-			if (ABOVE_TABLE)
-				layer = ABOVE_TABLE_LAYER
+		if(QDELETED(src) || tablestatus != target || istype(loc, /obj/structure/crate_shelf))
+			return
+		var/new_layer = initial(layer)
+		switch(target)
+			if(ABOVE_TABLE)
+				new_layer = ABOVE_TABLE_LAYER
 				pixel_y = 8
-			if (FALSE)
-				layer = initial(layer)
+			if(FALSE)
 				pixel_y = 0
-			if (UNDER_TABLE)
-				layer = BELOW_TABLE_LAYER
+			if(UNDER_TABLE)
+				new_layer = BELOW_TABLE_LAYER
 				pixel_y = -4
+		if(layer != new_layer)
+			update_closet_appearance(new_layer)
 
 //For putting on tables
 /obj/structure/closet/crate/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)

@@ -182,13 +182,13 @@
 	else
 		icon_state = "railing1-[icon_density]"
 		if(neighbor_status & 32)
-			AddOverlays(image(icon, "corneroverlay[icon_density]"))
+			AddOverlaysWithEmissiveBlocker(image(icon, "corneroverlay[icon_density]"))
 
 		if((neighbor_status & 16) || !(neighbor_status & 32) || (neighbor_status & 64))
-			AddOverlays(image(icon, "frontoverlay_l[icon_density]"))
+			AddOverlaysWithEmissiveBlocker(image(icon, "frontoverlay_l[icon_density]"))
 
 		if(!(neighbor_status & 2) || (neighbor_status & 1) || (neighbor_status & 4))
-			AddOverlays(image(icon, "frontoverlay_r[icon_density]"))
+			AddOverlaysWithEmissiveBlocker(image(icon, "frontoverlay_r[icon_density]"))
 			if(neighbor_status & 4)
 				var/pix_offset_x = 0
 				var/pix_offset_y = 0
@@ -201,13 +201,14 @@
 						pix_offset_y = -32
 					if(WEST)
 						pix_offset_y = 32
-				AddOverlays(image(icon, "mcorneroverlay[icon_density]", pixel_x = pix_offset_x, pixel_y = pix_offset_y))
+				AddOverlaysWithEmissiveBlocker(image(icon, "mcorneroverlay[icon_density]", pixel_x = pix_offset_x, pixel_y = pix_offset_y))
 
 		if(!(neighbor_status & 16) && !(neighbor_status & 64) && !(neighbor_status & 32)) // Left endcap, we have no connections in left
-			AddOverlays(image(icon, "frontend_l[icon_density]"))
+			AddOverlaysWithEmissiveBlocker(image(icon, "frontend_l[icon_density]"))
 
 		if(!(neighbor_status & 1) && !(neighbor_status & 4) && !(neighbor_status & 2)) // Right endcap, we have no connections in right
-			AddOverlays(image(icon, "frontend_r[icon_density]"))
+			AddOverlaysWithEmissiveBlocker(image(icon, "frontend_r[icon_density]"))
+	update_emissive_block()
 
 /obj/structure/railing/verb/flip() // This will help push railing to remote places, such as open space turfs
 	set name = "Flip Railing"
@@ -396,8 +397,7 @@
 	. = ..()
 	if(dir == SOUTH)
 		closed_layer = ABOVE_HUMAN_LAYER
-	if(density)//Allows preset-open to work
-		layer = closed_layer
+	layer = density ? closed_layer : open_layer
 
 	set_opacity(initial(opacity))
 
@@ -420,6 +420,7 @@
 	else
 		icon_state = icon_state_closed
 		layer = closed_layer
+	update_emissive_block()
 
 	addtimer(CALLBACK(src, PROC_REF(finish_toggling)), 1.2 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)
 	return TRUE

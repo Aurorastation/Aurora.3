@@ -86,10 +86,10 @@
 
 /obj/structure/machinery/computer/update_icon()
 
-	if(dir == SOUTH)
-		layer = ABOVE_HUMAN_LAYER
+	layer = dir == SOUTH ? ABOVE_HUMAN_LAYER : initial(layer)
 	ClearOverlays()
 	if(!interact_offline && (stat & NOPOWER)) // we only stop here if we care about power
+		update_emissive_block()
 		set_light(0)
 		return
 	else
@@ -142,18 +142,20 @@
 			AddOverlays(screen_overlay_emis)
 		if (icon_scanline)
 			AddOverlays(computer_overlay(icon_scanline))
-		if (icon_keyboard)
+		if(icon_keyboard)
 			if((stat & NOPOWER) && has_off_keyboards)
 				AddOverlays(computer_overlay("[icon_keyboard]_off"))
-			else
+			else if(icon_exists(icon, icon_keyboard))
 				AddOverlays(computer_overlay(icon_keyboard))
 				if(icon_keyboard_emis)
-					var/mutable_appearance/emis = emissive_appearance(icon, icon_keyboard_emis, src)
-					AddOverlays(emis)
+					// Some keyboard colors have only the visible key sprite. Screen-only consoles have neither.
+					var/key_mask = icon_exists(icon, icon_keyboard_emis) ? icon_keyboard_emis : icon_keyboard
+					AddOverlays(emissive_appearance(icon, key_mask, src))
 		else if (overlay_layer != layer)
 			AddOverlays(computer_overlay(icon_screen, overlay_layer))
 		else
 			AddOverlays(computer_overlay(icon_screen))
+	update_emissive_block()
 
 /// Builds an overlay that ignores the computer's paint colour, so only the frame gets tinted.
 /obj/structure/machinery/computer/proc/computer_overlay(state, overlay_layer_override)

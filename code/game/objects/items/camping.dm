@@ -226,7 +226,7 @@
 			add_canvas_visual(canvas_turf, canvas_visuals, ROOF_PLANE, entrance_state, entrance_dir, TRUE)
 
 		roof.update_emissive_block()
-		var/mutable_appearance/roof_emissive_blocker = roof.emissive_overlay
+		var/mutable_appearance/roof_emissive_blocker = roof.generic_emissive_blocker
 		if(entrance_filter && roof_emissive_blocker)
 			roof_emissive_blocker.filters += filter(arglist(entrance_filter))
 
