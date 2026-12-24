@@ -300,6 +300,9 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 		switch(AM.mag_type)
 			if(MAGAZINE)
 				if(ammo_magazine)
+					var/turf/drop_turf = get_turf(src)
+					if(AM == ammo_magazine || !drop_turf)
+						return
 					var/tactical_reload = FALSE
 					var/retention_mode = MAG_RETENTION_HOLD
 					if(user)
@@ -311,7 +314,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 					user.remove_from_mob(AM)
 					AM.forceMove(src)
 					ammo_magazine = AM
-					dispose_ejected_magazine(old_mag, user, retention_mode)
+					dispose_ejected_magazine(old_mag, user, retention_mode, drop_turf)
 					old_mag.update_icon()
 					playsound(src.loc, old_mag.eject_sound, 50, extrarange = SHORT_RANGE_SOUND_EXTRARANGE, falloff_exponent = (SOUND_FALLOFF_EXPONENT+2))
 					playsound(src.loc, AM.insert_sound, 50, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
@@ -362,21 +365,22 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	if(user)
 		SEND_SIGNAL(user, COMSIG_GUN_LOAD, src, A)
 
-/obj/item/gun/projectile/proc/dispose_ejected_magazine(obj/item/ammo_magazine/mag, mob/user, retention_mode)
+/obj/item/gun/projectile/proc/dispose_ejected_magazine(obj/item/ammo_magazine/mag, mob/user, retention_mode, turf/drop_turf)
 	switch(retention_mode)
 		if(MAG_RETENTION_DROP)
-			mag.forceMove(get_turf(src))
+			mag.forceMove(drop_turf)
 		if(MAG_RETENTION_TOSS)
-			var/turf/T = get_turf(src)
-			mag.forceMove(T)
-			if(T)
-				var/turf/target_turf = get_edge_target_turf(T, pick(GLOB.alldirs))
+			mag.forceMove(drop_turf)
+			var/turf/target_turf = get_edge_target_turf(drop_turf, pick(GLOB.alldirs))
+			if(target_turf)
 				mag.throw_at(target_turf, rand(2, 4), 1, user)
 		if(MAG_RETENTION_RETAIN)
 			if(!user?.equip_to_storage(mag))
 				user?.put_in_hands(mag)
 		else
 			user?.put_in_hands(mag)
+	if(mag.loc == src)
+		mag.forceMove(drop_turf)
 
 //attempts to unload src. If allow_dump is set to 0, the speedloader unloading method will be disabled
 /obj/item/gun/projectile/proc/unload_ammo(mob/user, allow_dump = TRUE, drop_mag = FALSE)
@@ -386,11 +390,15 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 	if(drop_mag)
 		retention_mode = MAG_RETENTION_DROP
 	if(ammo_magazine)
-		dispose_ejected_magazine(ammo_magazine, user, retention_mode)
-		balloon_alert_to_viewers("magazine ejected!")
-		playsound(src.loc, ammo_magazine.eject_sound, 50, extrarange = SHORT_RANGE_SOUND_EXTRARANGE, falloff_exponent = (SOUND_FALLOFF_EXPONENT+2))
-		ammo_magazine.update_icon()
+		var/turf/drop_turf = get_turf(src)
+		if(!drop_turf)
+			return
+		var/obj/item/ammo_magazine/ejected_magazine = ammo_magazine
 		ammo_magazine = null
+		dispose_ejected_magazine(ejected_magazine, user, retention_mode, drop_turf)
+		balloon_alert_to_viewers("magazine ejected!")
+		playsound(src.loc, ejected_magazine.eject_sound, 50, extrarange = SHORT_RANGE_SOUND_EXTRARANGE, falloff_exponent = (SOUND_FALLOFF_EXPONENT+2))
+		ejected_magazine.update_icon()
 	else if(loaded.len)
 		//presumably, if it can be speed-loaded, it can be speed-unloaded.
 		if(allow_dump && (load_method & SPEEDLOADER))
@@ -542,9 +550,12 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 		eject_empty_magazine(user)
 
 /obj/item/gun/projectile/proc/eject_empty_magazine(mob/user)
+	var/turf/drop_turf = get_turf(src)
+	if(!drop_turf)
+		return
 	var/obj/item/ammo_magazine/ejected_magazine = ammo_magazine
 	ammo_magazine = null
-	ejected_magazine.forceMove(get_turf(src))
+	ejected_magazine.forceMove(drop_turf)
 	if(user)
 		user.visible_message(
 			"[ejected_magazine] falls out and clatters on the floor!",
