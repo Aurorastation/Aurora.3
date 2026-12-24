@@ -114,7 +114,6 @@
 	else
 		if(check_delay <= 0)
 			create_shields()
-
 			var/new_power_usage = 0
 			for(var/obj/structure/machinery/shield/shield_tile in deployed_shields)
 				new_power_usage += shield_tile.shield_sustain_power

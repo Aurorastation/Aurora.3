@@ -43,16 +43,25 @@
 		to_chat(user, SPAN_WARNING("\The [H] already has a [augment_type]."))
 		return
 
+	var/obj/item/organ/implant = augment_type
+	var/obj/item/organ/external/affected = H.get_organ(implant.parent_organ)
+	if(!affected || affected.is_stump())
+		to_chat(user, SPAN_WARNING("\The [H] is missing the body part needed to install \the [implant]."))
+		return
+
 	if(!do_mob(user, H, 4 SECONDS))
 		return
 
-	var/obj/item/organ/external/affected = H.get_organ(augment_type.parent_organ)
+	if(QDELETED(src) || QDELETED(implant) || augment_type != implant || QDELETED(affected) || H.get_organ(implant.parent_organ) != affected || affected.is_stump() || H.internal_organs_by_name[implant.organ_tag] || !(H.species.name in implant.species_restricted))
+		to_chat(user, SPAN_WARNING("The augmentation could not be installed."))
+		return
 
-	augment_type.replaced(H, affected)
+	implant.replaced(H, affected)
+	augment_type = null
 	H.update_body()
 	H.updatehealth()
 	H.UpdateDamageIcon()
-	augment_type = null
+	H.update_action_buttons()
 
 	user.visible_message(SPAN_WARNING("\The [user] thrusts \the [src] deep into \the [H], injecting something!"))
 
@@ -94,3 +103,18 @@
 
 /obj/item/augment_implanter/subdermal_carapace
 	new_augment =	/obj/item/organ/internal/augment/bioaug/subdermal_carapace
+
+/obj/item/augment_implanter/phoronic_induction
+	new_augment = /obj/item/organ/internal/augment/phoronic/induction/military
+
+/obj/item/augment_implanter/phoronic_magattract
+	new_augment = /obj/item/organ/internal/augment/phoronic/magattract/military
+
+/obj/item/augment_implanter/phoronic_neural_wiring
+	new_augment = /obj/item/organ/internal/augment/phoronic/neural_wiring/military
+
+/obj/item/augment_implanter/phoronic_fangs
+	new_augment = /obj/item/organ/internal/augment/phoronic/fangs
+
+/obj/item/augment_implanter/phoronic_ecm
+	new_augment = /obj/item/organ/internal/augment/phoronic/ecm
