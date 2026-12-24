@@ -234,7 +234,15 @@
 		return TRUE
 	if(isturf(A) && shift_grabbed_item(A, user, click_parameters))
 		return TRUE
-	if(A.grab_attack(src, user) || current_grab.hit_with_grab(src, A, get_dist(user, A) <= 1))
+	var/version = state_version
+	if(A.grab_attack(src, user))
+		return TRUE
+	// Target-specific interactions can yield and release or retarget this grip.
+	if(!validate_grab() || state_version != version || QDELETED(A))
+		return TRUE
+	if(current_grab.hit_with_grab(src, A, get_dist(user, A) <= 1))
+		return TRUE
+	if(!validate_grab() || state_version != version || QDELETED(A))
 		return TRUE
 	. = ..()
 
@@ -255,6 +263,11 @@
 	. = ..()
 	if(!QDELETED(src))
 		qdel(src)
+
+/obj/item/grab/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(!QDELETED(src) && grabbed)
+		validate_grab()
 
 /obj/item/grab/Destroy()
 	var/atom/movable/old_grabbed = grabbed
@@ -281,6 +294,11 @@
 		UnregisterSignal(grabber, COMSIG_MOB_ZONE_SEL_CHANGE)
 		grabber = null
 	current_grab = null
+	if(old_grabber)
+		old_grabber.u_equip(src)
+		if(old_grabber.client)
+			old_grabber.client.screen -= src
+	screen_loc = null
 	. = ..()
 	if(!QDELETED(old_grabbed))
 		if(ismob(old_grabbed))
@@ -517,6 +535,8 @@
 		grab_effect.do_animate()
 
 /obj/item/grab/proc/throw_held()
+	if(!validate_grab())
+		return
 	return current_grab.throw_held(src)
 
 /obj/item/grab/proc/handle_resist(expected_version = null)
