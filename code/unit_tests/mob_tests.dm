@@ -201,6 +201,28 @@
 
 	return 1	// return 1 to show we're done and don't want to recheck the result.
 
+/datum/unit_test/organ_night_vision
+	name = "MOB: Night eyes brighten darkness and restore normal vision when disabled"
+	groups = list("mob")
+
+/datum/unit_test/organ_night_vision/start_test()
+	var/turf/site = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(site, "No test turf is available.")
+	for(var/species_name in list(SPECIES_TAJARA, SPECIES_VAURCA_WORKER))
+		var/mob/living/carbon/human/user = new(site, species_name)
+		var/obj/item/organ/internal/eyes/night/eyes = user.get_eyes()
+		TEST_ASSERT(istype(eyes), "[species_name] spawned without night eyes.")
+		user.update_sight()
+		var/original_cutoff = user.lighting_cutoff
+		eyes.enable_night_vision()
+		user.update_sight()
+		TEST_ASSERT_EQUAL(user.lighting_cutoff, LIGHTING_CUTOFF_VERY_HIGH, "[species_name] lost night vision on sight refresh.")
+		eyes.disable_night_vision()
+		TEST_ASSERT_EQUAL(user.lighting_cutoff, original_cutoff, "[species_name] retained night vision after disabling it.")
+		qdel(user)
+	TEST_PASS("Both species retain night vision across sight updates and can switch it off.")
+	return TRUE
+
 /datum/unit_test/closed_eyes
 	name = "MOB: Closing eyes blinds and protects from flashes"
 	groups = list("mob")
@@ -1709,6 +1731,16 @@
 			locations += inv_slot.ui_loc
 		TEST_ASSERT_EQUAL(user.get_held_item_slot_side(BP_L_HAND_UPPER), BP_L_HAND, "The upper left grasper is not mapped to left-hand sprites.")
 		TEST_ASSERT_EQUAL(user.get_held_item_slot_side(BP_R_HAND_UPPER), BP_R_HAND, "The upper right grasper is not mapped to right-hand sprites.")
+		var/obj/item/reagent_containers/food/drinks/drinkingglass/glass = new(T)
+		glass.reagents.add_reagent(/singleton/reagent/drink/toothpaste/sedantian_firestorm, 20)
+		TEST_ASSERT(user.equip_to_slot_if_possible(glass, BP_L_HAND_UPPER), "Could not hold a glass in the upper hand.")
+		glass.update_icon()
+		TEST_ASSERT_EQUAL(glass.icon_state, "sedantian_firestorm", "Refreshing a held glass lost its drink sprite.")
+		glass.reagents.clear_reagents()
+		TEST_ASSERT_EQUAL(glass.icon_state, initial(glass.icon_state), "Emptying the glass retained its drink sprite.")
+		user.drop_from_inventory(glass)
+		qdel(glass)
+
 		var/obj/item/reservation_test/first = new(T)
 		var/obj/item/reservation_test/second = new(T)
 		TEST_ASSERT(user.equip_to_slot_if_possible(first, BP_L_HAND) && first.reserve_support_hand(user), "Could not reserve the ordinary pair of hands.")

@@ -325,6 +325,52 @@
 		/obj/item/rig_module/mounted/xray
 		)
 
+/obj/item/rig/light/offworlder/advanced
+	name = "advanced exo-stellar skeleton module"
+	desc = "Patterned off of the standard Exo-Stellar Skeleton, the advanced version is the pinnacle of all biomedical advancement. This is filled with suites of advanced life support machinery that allow even the most decrepit offworlder the chance of a more normal life. The price of these are so exorbitant that most offworlders choose to rent it from their employer, leading to getting it repossessed if they get fired. These suits are not graded for vacuum exposure."
+	icon = 'icons/obj/item/clothing/rig/offworlder_advanced.dmi'
+	glove_type = /obj/item/clothing/gloves/lightrig
+	boot_type = /obj/item/clothing/shoes/lightrig
+
+/obj/item/rig/light/offworlder/advanced/colorable
+	icon_state = "offworlder_rig_colorable"
+
+/obj/item/rig/light/offworlder/advanced/heph
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-heph.dmi'
+
+/obj/item/rig/light/offworlder/advanced/idris
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-idris.dmi'
+
+/obj/item/rig/light/offworlder/advanced/nt
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-nt.dmi'
+
+/obj/item/rig/light/offworlder/advanced/orion
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-orion.dmi'
+
+/obj/item/rig/light/offworlder/advanced/pmcg
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-pmcg.dmi'
+
+/obj/item/rig/light/offworlder/advanced/scc
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-scc.dmi'
+
+/obj/item/rig/light/offworlder/advanced/zavod
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-zavod.dmi'
+
+/obj/item/rig/light/offworlder/advanced/zeng
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-zeng.dmi'
+
+/obj/item/rig/light/offworlder/scarab
+	name = "scarab exo-stellar skeleton module"
+	desc = "Patterned off of the advanced Exo-Stellar Skeleton, the Scarabs saw this innovation in technology but lacked the assets to tangibly create as advanced a replacement; instead, they created with, what scraps the Fleet could collect, sealed environment suits to prevent bacterial exposures in worlder populated environments. These are tailor made to the owner, with no two being the same. Despite being made of extremely low quality components, it is quite reliable. These suits are not graded for vacuum exposure."
+	icon = 'icons/obj/item/clothing/rig/offworlder_scarab.dmi'
+	icon_state = "scarab_rig"
+	helm_type = /obj/item/clothing/head/lightrig/offworlder/scarab
+	glove_type = /obj/item/clothing/gloves/lightrig
+	boot_type = /obj/item/clothing/shoes/lightrig
+
+/obj/item/clothing/head/lightrig/offworlder/scarab
+	flags_inv = BLOCKHEADHAIR
+
 /obj/item/rig/light/falcata
 	name = "falcata exoskeleton control module"
 	desc = "An armored security exoskeleton, known as the Falcata. It serves as a lightweight platform for bearing security hardsuit modules."

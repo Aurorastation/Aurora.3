@@ -4615,8 +4615,8 @@ Follow by example and make good judgement based on length which list to include 
 /datum/sprite_accessory/facial_hair/ipc_screen_blank/none
 	name = "no IPC screen"
 	icon_state = "none"
-	species_allowed = list(/datum/species/machine, /datum/species/machine/bishop)
-	robotize_type_required = list(PROSTHETIC_HOPLAN, PROSTHETIC_RAXUS, PROSTHETIC_INDRICUS, PROSTHETIC_SELEN)
+	species_allowed = list(/datum/species/machine, /datum/species/machine/industrial, /datum/species/machine/industrial/hephaestus, /datum/species/machine/industrial/xion, /datum/species/machine/zenghu, /datum/species/machine/bishop)
+	robotize_type_required = list(PROSTHETIC_HOPLAN, PROSTHETIC_RAXUS, PROSTHETIC_INDRICUS, PROSTHETIC_SISEYO, PROSTHETIC_SIENNA, PROSTHETIC_SELEN)
 
 /datum/sprite_accessory/facial_hair/ipc_screen_blank/ipc_screen_blue
 	name = "blue IPC screen"
@@ -4959,16 +4959,19 @@ Follow by example and make good judgement based on length which list to include 
 /datum/sprite_accessory/facial_hair/ipc_screen_blank/bishop/siseyo_lights
 	name = "Siseyo Lights"
 	icon_state = "siseyo_lights"
+	species_allowed = list(/datum/species/machine, /datum/species/machine/industrial, /datum/species/machine/industrial/hephaestus, /datum/species/machine/industrial/xion, /datum/species/machine/zenghu, /datum/species/machine/bishop)
 	robotize_type_required = list(PROSTHETIC_SISEYO)
 
 /datum/sprite_accessory/facial_hair/ipc_screen_blank/bishop/sienna_lights
 	name = "Sienna Lights"
 	icon_state = "sienna_lights"
+	species_allowed = list(/datum/species/machine, /datum/species/machine/industrial, /datum/species/machine/industrial/hephaestus, /datum/species/machine/industrial/xion, /datum/species/machine/zenghu, /datum/species/machine/bishop)
 	robotize_type_required = list(PROSTHETIC_SIENNA)
 
 /datum/sprite_accessory/facial_hair/ipc_screen_blank/bishop/selen_lights
 	name = "Selen Lights"
 	icon_state = "selen_lights"
+	species_allowed = list(/datum/species/machine, /datum/species/machine/industrial, /datum/species/machine/industrial/hephaestus, /datum/species/machine/industrial/xion, /datum/species/machine/zenghu, /datum/species/machine/bishop)
 	robotize_type_required = list(PROSTHETIC_SELEN)
 
 //diona stuff

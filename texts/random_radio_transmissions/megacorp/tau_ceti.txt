@@ -1,0 +1,37 @@
+Tau Ceti Control; Jackdaw: maintaining one-hundred M-P-S relative velocity until further advised.
+[SPEAKER=Huginn][VERB=states]SCCV Jackdaw; Tau Ceti Control: contact Odin Radar for guidance trajectory, one-three-two-point-nine.
+[SPEAKER=Huginn][VERB=states]ICV [VESSELNAME]; Tau Ceti Control: burn anti-normal for plane change, delta-V one-zero metres per second, start in T-plus-three-zero-zero seconds. Target inclination: Tau Ceti, positive sixty-eight degrees. Confirm.
+[SPEAKER=Huginn][VERB=demands]ICV [VESSELNAME]; Tau Ceti Control: burn anti-normal for plane change now, delta-V one-two metres per second, start in T-plus-six-zero seconds. Target inclination: Tau Ceti, positive sixty-eight degrees. Readback.
+NTV Radiance; Odin Radar: cleared for Odin to Gate, S-I-D GATE-Niner-Victor. Monitor one-four-six-point-three. G'bye!
+Huginn, NTV Radiance: hey, pal. Now in trans-Valkyrian space. Request burn: prograde, two metres-per-second in T-plus-one-eight-zero seconds. Good with you, Hugie?
+[SPEAKER=Huginn][VERB=states]NTV Radiance; Tau Ceti Control: heavy traffic. Burn retrograde, seven meters-per-second delta-V, in T-plus-three-zero-zero seconds.
+[SPEAKER=Huginn][VERB=states]All vessels in Reade influence: pilot reports reckless spacecraft operation, exercise caution.
+[SPEAKER=Huginn][VERB=states]All cis-Valkyrian vessels: traffic conditions now very heavy.
+[SPEAKER=Huginn][VERB=states]ZIV Braveheart; Tau Ceti Control: dust alert; burn radial, two metres-per-second delta-V, immediately. Maintain contact.
+[SPEAKER=Huginn][VERB=states]ICV [VESSELNAME]; Tau Ceti Control: inclination, Tau Ceti, negative zero-point-five degrees is prohibited space. Burn normal, twenty metres-per-second delta-V, immediately. Confirm.
+[SPEAKER=Huginn][VERB=states]IFR [VESSELNAME]; Tau Ceti Control: report when trans-Valkyrian.
+[SPEAKER=Huginn][VERB=states]IFR [VESSELNAME]; Tau Ceti Control: received. Expected arrival six hours.
+[SPEAKER=Huginn][VERB=states]EEV Zenith; Tau Ceti Control: burn retrograde, thirty metres-per-second delta-V, in T-plus-five-zero-zero seconds, to circularise Biesel orbit.
+Biesel Radar; EEV Zenith: requesting... Low Biesel Orbit, altitude one-one-zero kilometers, inclination negative nine-two degrees. Thanks.
+Biesel Radar; ICV [VESSELNAME]: Yeah, my orbit's still a bit elliptical. Apoapsis, over Biesel, is uh... one-two-seven-nine K-M.
+Biesel Radar; ICV [VESSELNAME]: My inclination? Oh. Seventy-three degrees, plus. Sorta spiralling around the planet, you know?
+Biesel Radar; ICV [VESSELNAME]: Okay. Retro burn, twenty metres-per-second D-V, T-plus-two-minutes, to avoid radiation belt. Target apogee: four-hundred.
+[VERB=cautions]All traffic, Valkyrie Radar: be advised, ongoing Astroforces enforcement action in Low Valkyrie Orbit.
+[VERB=instructs]All traffic, Valkyrie Radar: clear inclination, standby... positive five-eight immediately; clear altitudes between four-zero and five-zero kilometers. Kessler warning.
+IFR Xavier's Jewel; Valkyrie Radar: green for S-I-D Bravo-Three-BIESEL-Juliet-Two-Kilo. Burn when ready.
+Caprice Radar; IFR Portsville Queen: yes, cleared vhor S-I-D VALK-Vhree-Six-Tango; expected arrival, hzzz, two hours. Happy vhreighting.
+[LANGUAGE=Sol Common][VERB=whispers]Hey, did anyone else hear that bug on comms earlier?
+Pan-pan, pan-pan, pan-pan. Tau Ceti Control, HCV Hardwrought: medical diversion, uh, miner with radiation injury. Request priority to New Gibson, any trajectory, six hours out.
+[LANGUAGE=Nral'Malic]Tau Ceti Control; ICV [VESSELNAME]: received. Is an organic controller available, please?
+[LANGUAGE=Nral'Malic]Tau Ceti Control; ICV [VESSELNAME]: Is a human controller available?
+[LANGUAGE=Encoded Audio Language]@+Huginn, self.vessel=="ICV Sparkle and Shine": REQ trajectory CURRENT_LOC->BIESEL.
+[LANGUAGE=Encoded Audio Language]ICV [VESSELNAME] to Tau Ceti Control|Huginn: i had temporary loss of control of vessel > stellar flare > i need more resistant circuits :/
+[SPEAKER=Huginn][VERB=states]IFR [VESSELNAME]; Tau Ceti Control: you are entering Reade's thermosphere, expect radio blackout, up to six hours. Contact Beacon Radar when possible; one-eight-six-point-nine.
+[SPEAKER=Huginn][VERB=states]ZIV Broadsword; Tau Ceti Control: you are entering Reade's thermosphere, expect radio blackout, up to six hours. Contact Thyella Radar when possible; one-eight-six-point-nine.
+[SPEAKER=Huginn][VERB=states]ZIV Chivalry; Tau Ceti Control: you are entering Reade's thermosphere, expect radio blackout, up to six hours. Contact Thyella Radar when possible; one-eight-six-point-nine.
+[FREQUENCY=Command][SPEAKER=Huginn][VERB=ominously transmits]/What is it you are up to?/
+[FREQUENCY=Command][SPEAKER=Huginn][VERB=ominously transmits]/Curious./
+[FREQUENCY=Entertainment][SPEAKER=Huginn][LANGUAGE=Encoded Audio Language][VERB=appears, only to transmit]Ping!
+[FREQUENCY=AI Private][SPEAKER=Huginn][LANGUAGE=Encoded Audio Language][VERB=ominously appears]-Vessel_AI: Rehash your channels encryption.
+ICV [VESSELNAME]; RAFV Hamingja: You are in a restricted space. Burn prograde, minimum five-hundred meters-per-second d-V, to start Dumas ejection trajectory. If you do not comply, you risk being fired upon.
+Unidentified vessel closing on my position: this is the RAFV Liberty. Alter course immediately to avoid intercept and maintain five-hundred kilometers separation. State intention, maintain contact, and activate your transponder. If this is an emergency, broadcast a distress signal.

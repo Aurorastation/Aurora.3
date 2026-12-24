@@ -102,7 +102,9 @@
 				var/mob/living/simple_animal/fauna = target
 				if(!fauna.sample_data)
 					return FALSE
-				vial.reagents.add_reagent(/singleton/reagent/biological_tissue, 10, fauna.sample_data)
+				var/sample_bonus = 0
+				SEND_SIGNAL(user, COMSIG_XENOBIO_FAUNA_HARVEST, fauna, null, &sample_bonus)
+				vial.reagents.add_reagent(/singleton/reagent/biological_tissue, 10 + sample_bonus, fauna.sample_data)
 				return TRUE
 			if(istype(target, /obj/structure/flora))
 				var/obj/structure/flora/flora = target

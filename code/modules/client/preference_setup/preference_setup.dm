@@ -337,6 +337,6 @@
 		pref.update_preview_icon()
 	return TRUE
 
-/datum/category_item/player_setup_item/proc/preference_mob()
+/datum/category_item/player_setup_item/proc/preference_mob() as /mob
 	if(pref && pref.client && pref.client.mob)
 		return pref.client.mob
