@@ -36,6 +36,13 @@ GLOBAL_DATUM_INIT(follow_menu, /datum/tgui_module/follow_menu, new)
 	var/list/names = list()
 	var/list/namecounts = list()
 	for(var/mob/M in GLOB.mob_list)
+		// An installed positronic's brain is represented by its chassis.
+		if(istype(M, /mob/living/carbon/brain))
+			var/obj/item/mmi/mmi = M.loc
+			if(istype(mmi))
+				var/obj/item/organ/internal/machine/posibrain/positronic = mmi.loc
+				if(istype(positronic) && positronic.stored_mmi == mmi && positronic.owner && positronic.loc == positronic.owner)
+					continue
 		var/category
 		var/name = M.name
 		if(name in names)

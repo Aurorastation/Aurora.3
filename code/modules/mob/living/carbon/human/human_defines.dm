@@ -1,4 +1,7 @@
 /mob/living/carbon/human
+	/// Custom IPC chassis model displayed on examine, independent of the positronic brain.
+	var/ipc_custom_model
+
 	// Tail Style
 	var/tail_style = null
 

@@ -18,6 +18,8 @@
 	var/plating_max_health = 20
 	/// Whether exposed internal damage produces cosmetic coolant leaks.
 	var/leaks_coolant = FALSE
+	/// Whether this cooling design can dissipate heat in vacuum.
+	var/spaceproof = FALSE
 
 /singleton/synthetic_organ_preset/cooling_unit/apply_preset(obj/item/organ/internal/machine/organ)
 	. = ..()
@@ -27,6 +29,7 @@
 	cooling_unit.low_power_draw_multiplier = low_power_draw_multiplier
 	cooling_unit.plating.replace_health(plating_max_health)
 	cooling_unit.leaks_coolant = leaks_coolant
+	cooling_unit.spaceproof = spaceproof
 
 /singleton/synthetic_organ_preset/cooling_unit/air
 	name = "air cooling unit"
@@ -65,6 +68,7 @@
 
 // Xion cooling units.
 /singleton/synthetic_organ_preset/cooling_unit/air_xion
+	spaceproof = TRUE
 	name = "xion manufacturing advanced air cooling unit"
 	desc = "A very complex air cooling setup, with high-grade laminar plasteel fans and integrated space-proof heatsinks to allow the frame to still be cooled in space."
 	icon_state = "ipc_xion_fans"
@@ -77,6 +81,7 @@
 	forced_preset = /singleton/synthetic_organ_preset/cooling_unit/air_xion
 
 /singleton/synthetic_organ_preset/cooling_unit/liquid_xion
+	spaceproof = TRUE
 	name = "xion manufacturing advanced cryo-cooling pump and radiator array"
 	desc = "An extremely complex cryo-cooling setup. It uses advanced coolant to allow the frame to still function in space - but its laminar super-flow piping is extremely fragile."
 	icon_state = "ipc_xion_liquid_cooler"
@@ -90,6 +95,7 @@
 	forced_preset = /singleton/synthetic_organ_preset/cooling_unit/liquid_xion
 
 /singleton/synthetic_organ_preset/cooling_unit/passive_xion
+	spaceproof = TRUE
 	name = "xion manufacturing passive intra-fin array"
 	desc = "The simplicity of this cooling design betrays its efficiency: an extremely durable array of laminar plasteel fins, supplemented with an expensive coating that allows the synthetic to be cooled even in space."
 	icon_state = "ipc_heatsink"
