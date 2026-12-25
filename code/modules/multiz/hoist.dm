@@ -103,16 +103,16 @@
 
 	if (!source_hoist.hoistee)
 		return
-	if (!isturf(over))
+	if(!isturf(over) && !istype(over, /obj/structure/lattice/catwalk))
 		return
-	if (!over.Adjacent(source_hoist.hoistee))
+	var/turf/desturf = get_turf(over)
+	if(!desturf || !desturf.Adjacent(source_hoist.hoistee))
 		return
 
 	source_hoist.check_consistency()
 	if(!source_hoist.hoistee)
 		return
 
-	var/turf/desturf = over
 	var/atom/movable/load = source_hoist.hoistee
 	load.forceMove(desturf)
 	user.visible_message(SPAN_NOTICE("[user] detaches \the [load] from the hoist clamp."), SPAN_NOTICE("You detach \the [load] from the hoist clamp."), SPAN_NOTICE("You hear something unclamp."))
