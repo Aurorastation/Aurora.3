@@ -899,17 +899,45 @@
 	TEST_ASSERT(T, "No test turf is available.")
 	var/mob/living/carbon/human/user = new(T)
 	var/mob/living/carbon/human/victim = new(T)
+	var/datum/component/drift/old_drift = victim.AddComponent(/datum/component/drift, EAST)
+	TEST_ASSERT(!QDELETED(old_drift), "Could not establish an existing drift loop.")
 	var/obj/item/grab/grip = user.make_grab(victim, /singleton/grab/normal/passive)
 	TEST_ASSERT(!QDELETED(grip), "Could not establish the passive grip.")
+	TEST_ASSERT(QDELETED(old_drift) && !victim.GetComponent(/datum/component/drift), "Catching a drifting victim did not stop its loop.")
+	TEST_ASSERT(SEND_SIGNAL(victim, COMSIG_MOVABLE_SPACEMOVE, NORTHEAST, TRUE) & COMSIG_MOVABLE_STOP_SPACEMOVE, "A held victim was allowed to drift independently.")
+	var/obj/item/grab/reciprocal = victim.make_grab(user, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(reciprocal) && !QDELETED(grip), "Mutual passive holds were not preserved.")
 	victim.weakened = 2
 	victim.update_canmove()
 	TEST_ASSERT(!victim.canmove && victim.lying, "A passive grip bypassed knockdown and movement restrictions.")
+	TEST_ASSERT(QDELETED(reciprocal), "Knockdown did not release the victim's outgoing grip.")
 	victim.weakened = 0
 	victim.resting = FALSE
 	victim.update_canmove()
 	TEST_ASSERT(victim.canmove && !victim.lying, "A passive grip preserved stale knockdown effects.")
+	reciprocal = victim.make_grab(user, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(reciprocal) && !QDELETED(grip), "Could not reestablish mutual passive holds after knockdown.")
+	TEST_ASSERT(grip.transfer(/singleton/grab/normal/struggle), "Could not tighten the mutual passive hold.")
+	TEST_ASSERT(!QDELETED(reciprocal) && victim.is_holding(reciprocal), "An earlier grab stage forcibly released the victim's grip.")
+	var/obj/item/non_removable_item = new(T)
+	non_removable_item.canremove = FALSE
+	TEST_ASSERT(victim.put_in_inactive_hand(non_removable_item), "Could not equip the non-removable item.")
 	TEST_ASSERT(grip.transfer(/singleton/grab/normal/neck), "Could not enter a chokehold.")
 	TEST_ASSERT(victim.restrained() && !victim.canmove, "A chokehold did not immediately restrain the victim.")
+	grip.current_grab.process_effect(grip)
+	TEST_ASSERT(QDELETED(reciprocal) && !length(victim.get_active_grabs()), "A chokehold did not release the victim's outgoing grab.")
+	TEST_ASSERT(victim.is_holding(non_removable_item), "A chokehold bypassed an ordinary item's unequip restriction.")
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "Dropping the victim's outgoing grip released the incoming chokehold.")
+	// Bypass creation checks to simulate acquiring another grip during strangling.
+	reciprocal = new(victim, user, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(reciprocal), "Could not construct the stranglehold fixture.")
+	TEST_ASSERT(grip.transfer(/singleton/grab/normal/kill), "Could not enter a stranglehold.")
+	grip.choking = TRUE
+	grip.current_grab.process_effect(grip)
+	TEST_ASSERT(QDELETED(reciprocal) && !length(victim.get_active_grabs()), "An active stranglehold did not release a newly acquired grab.")
+	TEST_ASSERT(victim.is_holding(non_removable_item), "An active stranglehold bypassed an ordinary item's unequip restriction.")
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "Releasing the victim's grab released the incoming stranglehold.")
+	qdel(non_removable_item)
 	TEST_ASSERT(grip.transfer(/singleton/grab/normal/passive), "Could not relax the grip.")
 	TEST_ASSERT(!victim.restrained() && victim.canmove, "Relaxing the grip left stale restraint or movement restrictions.")
 	grip.transfer(/singleton/grab/normal/aggressive)
@@ -917,6 +945,14 @@
 	qdel(grip)
 	TEST_ASSERT(victim.canmove && !victim.restrained(), "Releasing the grip did not immediately restore movement.")
 	TEST_ASSERT(!length(victim.grabbed_by), "The released grip remained in the victim's incoming grips.")
+	TEST_ASSERT(!(SEND_SIGNAL(victim, COMSIG_MOVABLE_SPACEMOVE, EAST, TRUE) & COMSIG_MOVABLE_STOP_SPACEMOVE), "Releasing the grab left its drift blocker registered.")
+	var/datum/component/drift/self_drift = user.AddComponent(/datum/component/drift, EAST)
+	grip = user.make_grab(user, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the self-grab fixture.")
+	TEST_ASSERT(!QDELETED(self_drift), "A self-grab stopped its owner's drift loop.")
+	TEST_ASSERT(!(SEND_SIGNAL(user, COMSIG_MOVABLE_SPACEMOVE, EAST, TRUE) & COMSIG_MOVABLE_STOP_SPACEMOVE), "A self-grab could be used to brake in space.")
+	qdel(grip)
+	qdel(self_drift)
 	qdel(victim)
 	qdel(user)
 	TEST_PASS("Passive grips preserve natural posture and restrictive grips update immediately on entry and exit.")
@@ -948,7 +984,7 @@
 	return TRUE
 
 /datum/unit_test/grab_participant_deletion
-	name = "MOB: Deleting a grabbed participant releases the occupied hand"
+	name = "MOB: Grab cleanup releases hands on participant deletion or invalid movement"
 	groups = list("mob")
 
 /datum/unit_test/grab_participant_deletion/start_test()
@@ -969,7 +1005,57 @@
 	TEST_ASSERT(QDELETED(grip), "Deleting the grabber left the grip alive.")
 	TEST_ASSERT(!QDELETED(target) && !length(target.grabbed_by), "Deleting the grabber destroyed its target or left a stale incoming grip.")
 	qdel(target)
-	TEST_PASS("Participant deletion immediately releases the hand and removes the active grip.")
+	var/obj/structure/machinery/disposal/small/bin = new(T)
+	for(var/release_mode in list("move_to_floor", "move_to_disposal", "drop_into_disposal", "move_without_slot", "equip_other_holder"))
+		user = new(T)
+		target = new(T)
+		grip = user.make_grab(target, /singleton/grab/simple)
+		TEST_ASSERT(!QDELETED(grip), "Could not establish the [release_mode] fixture.")
+		switch(release_mode)
+			if("move_to_floor")
+				grip.forceMove(T)
+			if("move_to_disposal")
+				TEST_ASSERT(bin.attackby(grip, user), "Direct disposal attackby did not consume the grab interaction.")
+				TEST_ASSERT(!QDELETED(grip) && user.is_holding(grip), "Direct disposal attackby inserted an object grab token.")
+				grip.forceMove(bin)
+			if("drop_into_disposal")
+				user.drop_from_inventory(grip, bin)
+			if("move_without_slot")
+				user.u_equip(grip)
+				grip.forceMove(user)
+			if("equip_other_holder")
+				var/mob/living/carbon/human/recipient = new(T)
+				TEST_ASSERT(!recipient.put_in_active_hand(grip), "Equipping a grab onto another holder reported success.")
+				TEST_ASSERT_NULL(recipient.get_active_hand(), "Equipping a grab onto another holder left a deleted token in their hand.")
+				qdel(recipient)
+		TEST_ASSERT(QDELETED(grip), "[release_mode] left its grip alive until a later life tick.")
+		TEST_ASSERT_NULL(grip.loc, "[release_mode] left a grab token in the world.")
+		TEST_ASSERT_NULL(user.get_active_hand(), "[release_mode] left a phantom grip in the hand.")
+		TEST_ASSERT(!length(target.grabbed_by) && !length(user.get_active_grabs()), "[release_mode] left stale grab references.")
+		TEST_ASSERT_EQUAL(target.loc, T, "[release_mode] moved the grabbed target unexpectedly.")
+		TEST_ASSERT(!grip.forceMove(bin), "A stale movement reference resurrected a deleted grab.")
+		TEST_ASSERT(!user.put_in_active_hand(grip), "A deleted grab could be equipped again.")
+		TEST_ASSERT_NULL(grip.loc, "A stale movement or equip reference returned a grab to the world.")
+		qdel(target)
+		qdel(user)
+	user = new(T)
+	var/mob/living/carbon/human/victim = new(T)
+	grip = user.make_grab(victim, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the rejected disposal fixture.")
+	TEST_ASSERT(grip.resolve_attackby(bin, user), "A rejected disposal insertion fell through to ordinary item insertion.")
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "A rejected disposal insertion released the held grip.")
+	TEST_ASSERT_EQUAL(victim.loc, T, "An oversized victim was placed in the small disposal.")
+	TEST_ASSERT(!(grip in bin.contents), "A rejected disposal insertion placed the grab token in the bin.")
+	TEST_ASSERT(grip.transfer(/singleton/grab/normal/neck), "Could not establish a throwable grip.")
+	TEST_ASSERT_EQUAL(grip.throw_held(), victim, "A valid throw did not resolve to the grabbed mob.")
+	user.u_equip(grip)
+	TEST_ASSERT_NULL(grip.throw_held(), "An unheld grab still returned a victim to throw.")
+	TEST_ASSERT(QDELETED(grip) && isnull(grip.loc), "Throw validation left an unheld grab alive.")
+	TEST_ASSERT(!length(victim.grabbed_by) && victim.canmove, "Throw validation left stale restraints.")
+	qdel(victim)
+	qdel(user)
+	qdel(bin)
+	TEST_PASS("Deletion and invalid movement clean up grabs immediately, and disposal insertion never inserts grab tokens.")
 	return TRUE
 
 /datum/unit_test/grab_stale_resistance
@@ -1284,7 +1370,7 @@
 	anchored = TRUE
 
 /datum/unit_test/grab_vertical_movement
-	name = "MOB: Vertical grabs follow once, respect obstacles, and handle chains"
+	name = "MOB: Grab movement follows across decks and preserves space swaps"
 	groups = list("mob")
 	map_path = list("runtime")
 	var/list/movement_test_atoms
@@ -1299,18 +1385,22 @@
 			break
 	TEST_ASSERT(upper, "No connected decks are available.")
 	var/turf/side_lower = get_step(lower, EAST)
+	var/turf/north_lower = get_step(lower, NORTH)
+	var/turf/diagonal_lower = get_step(side_lower, NORTH)
 	var/turf/side_upper = GET_TURF_ABOVE(side_lower)
 	TEST_ASSERT(side_upper, "No neighboring vertical crossing is available.")
 	// East-facing stairs also open the tile above their western bound.
 	var/turf/west_upper = GET_TURF_ABOVE(get_step(lower, WEST))
-	var/list/original_types = list(lower.type, upper.type, side_lower.type, side_upper.type, west_upper.type)
+	var/list/original_types = list(lower.type, upper.type, side_lower.type, side_upper.type, west_upper.type, north_lower.type, diagonal_lower.type)
 	lower = lower.ChangeTurf(/turf/space)
 	upper = upper.ChangeTurf(/turf/space)
 	side_lower = side_lower.ChangeTurf(/turf/space)
 	side_upper = side_upper.ChangeTurf(/turf/space)
+	north_lower = north_lower.ChangeTurf(/turf/space)
+	diagonal_lower = diagonal_lower.ChangeTurf(/turf/space)
 	movement_test_atoms = list()
 	// Always clean up and restore the test turfs, even when an assertion fails.
-	var/result = check_movement(lower, upper, side_lower, side_upper)
+	var/result = check_space_swap(lower, side_lower, diagonal_lower) && check_movement(lower, upper, side_lower, side_upper)
 	for(var/atom/movable/AM as anything in movement_test_atoms)
 		if(!QDELETED(AM))
 			qdel(AM)
@@ -1320,9 +1410,53 @@
 	side_lower.ChangeTurf(original_types[3])
 	side_upper.ChangeTurf(original_types[4])
 	west_upper.ChangeTurf(original_types[5])
+	north_lower.ChangeTurf(original_types[6])
+	diagonal_lower.ChangeTurf(original_types[7])
 	if(result)
-		TEST_PASS("Vertical following runs once per target, respects both turfs and obstacles, and terminates at cycles.")
+		TEST_PASS("Grabbed targets follow across decks and stay held without drifting during space swaps.")
 	return result
+
+/datum/unit_test/grab_vertical_movement/proc/check_space_swap(turf/start, turf/destination, turf/diagonal)
+	for(var/prone in list(FALSE, TRUE))
+		var/mob/living/carbon/human/holder = new(start)
+		var/mob/living/carbon/human/passer = new(destination)
+		var/mob/living/carbon/human/victim = new(diagonal)
+		movement_test_atoms += list(holder, passer, victim)
+		holder.a_intent = I_HELP
+		passer.a_intent = I_HELP
+		victim.handcuffed = new /obj/item/handcuffs(victim)
+		if(prone)
+			victim.Weaken(10)
+		victim.density = !prone
+		var/obj/item/grab/grip = holder.make_grab(victim, /singleton/grab/normal/passive)
+		TEST_ASSERT(!QDELETED(grip), "Could not establish the diagonal space grip.")
+		TEST_ASSERT(!victim.has_gravity(), "The swap fixture requires zero gravity.")
+		TEST_ASSERT(!victim.newtonian_move(NORTHEAST), "A held victim started drifting before the swap.")
+		TEST_ASSERT(holder.can_swap_with(passer) && holder.swap_with_grabs(passer), "Could not swap past another person while holding a diagonal victim.")
+		holder.handle_grabs_after_move(start, EAST, holder.glide_size)
+		TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "The space swap broke the victim's grab.")
+		if(prone)
+			TEST_ASSERT(step(victim, NORTHEAST), "The prone victim's diagonal follow step failed.")
+			TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "The diagonal follow step broke the grab.")
+		TEST_ASSERT_NULL(victim.GetComponent(/datum/component/drift), "The space swap or diagonal follow started an independent drift loop.")
+		qdel(holder)
+		qdel(passer)
+		qdel(victim)
+	var/obj/item/grab_movement_test/free_target = new(start)
+	movement_test_atoms += free_target
+	for(var/list/route in list(
+		list(start, NORTHEAST),
+		list(diagonal, SOUTHWEST),
+		list(destination, NORTHWEST),
+		list(get_step(start, NORTH), SOUTHEAST),
+	))
+		free_target.forceMove(route[1])
+		TEST_ASSERT(step(free_target, route[2]), "An unheld target's diagonal step failed.")
+		var/datum/component/drift/free_drift = free_target.GetComponent(/datum/component/drift)
+		TEST_ASSERT(free_drift?.drifting_loop?.direction == route[2], "A diagonal step passed an angle instead of a direction to space drift.")
+		qdel(free_drift)
+	qdel(free_target)
+	return TRUE
 
 /datum/unit_test/grab_vertical_movement/proc/check_movement(turf/lower, turf/upper, turf/side_lower, turf/side_upper)
 	var/mob/living/carbon/human/user = new(lower)
@@ -1817,13 +1951,13 @@
 	return ..()
 
 /datum/unit_test/offhand_deletion_lifecycle
-	name = "MOB: Offhand destruction does not re-enter deletion or support-loss callbacks"
+	name = "MOB: Offhand cleanup handles deletion, bulk dropping, and movement safely"
 	groups = list("mob")
 
 /datum/unit_test/offhand_deletion_lifecycle/start_test()
 	var/turf/T = get_turf(pick(GLOB.tdome1))
 	TEST_ASSERT(T, "No test turf is available.")
-	for(var/release_mode in list("delete_support", "release_reservation", "delete_primary", "delete_holder"))
+	for(var/release_mode in list("delete_support", "release_reservation", "delete_primary", "delete_holder", "drop_held_items", "drop_support_first", "move_to_floor", "move_to_container", "move_without_slot", "prepare_support", "throw_support", "equip_other_holder"))
 		var/mob/living/carbon/human/user = new(T)
 		var/obj/item/reservation_test/item = new(T)
 		TEST_ASSERT(user.put_in_active_hand(item), "Could not equip the [release_mode] fixture.")
@@ -1839,6 +1973,34 @@
 				qdel(item)
 			if("delete_holder")
 				qdel(user)
+			if("drop_held_items")
+				user.drop_held_items()
+			if("drop_support_first")
+				user.held_item_slots = reverseList(user.held_item_slots)
+				user.drop_held_items()
+			if("move_to_floor")
+				support.forceMove(T)
+			if("move_to_container")
+				var/obj/item/storage/backpack/container = new(T)
+				TEST_ASSERT(support.resolve_attackby(container, user), "An offhand interaction fell through to ordinary item handling.")
+				TEST_ASSERT(!QDELETED(support) && R.validate(), "An offhand interaction damaged its reservation.")
+				support.forceMove(container)
+				TEST_ASSERT_NULL(support.loc, "Moving support into a container did not delete it immediately.")
+				qdel(container)
+			if("move_without_slot")
+				user.u_equip(support)
+				support.forceMove(user)
+			if("prepare_support")
+				TEST_ASSERT(!user.prepare_for_slotmove(support), "Slot preparation reported success after deleting the support.")
+			if("throw_support")
+				TEST_ASSERT(user.select_held_item_slot(R.support_slot), "Could not select the supporting hand.")
+				user.a_intent = I_DISARM
+				TEST_ASSERT(user.throw_item(T), "Throwing the support did not consume the action.")
+			if("equip_other_holder")
+				var/mob/living/carbon/human/recipient = new(T)
+				TEST_ASSERT(!recipient.equip_to_slot(support, recipient.get_active_held_item_slot()), "Equipping support onto another holder reported success.")
+				TEST_ASSERT_NULL(recipient.get_active_hand(), "Equipping support onto another holder left a deleted token in their hand.")
+				qdel(recipient)
 		TEST_ASSERT(QDELETED(R) && QDELETED(support), "[release_mode] left a reservation or support alive.")
 		TEST_ASSERT_EQUAL(support.destroy_calls, 1, "[release_mode] entered the offhand destructor more than once.")
 		TEST_ASSERT_NULL(support.reservation, "[release_mode] left ownership on the deleted support.")
@@ -1846,13 +2008,22 @@
 		TEST_ASSERT_NULL(support.loc, "[release_mode] returned the deleted support to the world.")
 		if(!QDELETED(item))
 			TEST_ASSERT_NULL(item.hand_reservation, "[release_mode] retained the primary's reservation.")
-			var/expected_notifications = (release_mode == "delete_support" || release_mode == "release_reservation") ? 1 : 0
+			var/expected_notifications = (release_mode == "delete_primary" || release_mode == "delete_holder") ? 0 : 1
 			TEST_ASSERT_EQUAL(item.support_losses, expected_notifications, "[release_mode] notified support loss an unexpected number of times.")
 		if(!QDELETED(user))
 			TEST_ASSERT(!user.is_holding(support), "[release_mode] left a phantom held support.")
+			user.drop_from_inventory(support, T)
+			TEST_ASSERT_NULL(support.loc, "Dropping a stale support reference returned it to the world.")
+			TEST_ASSERT(!user.put_in_active_hand(support), "A deleted support could be equipped again.")
+		TEST_ASSERT(!support.forceMove(T), "A stale movement reference resurrected a deleted support.")
+		TEST_ASSERT_NULL(support.loc, "A stale movement reference returned support to the world.")
 		qdel(item)
 		qdel(user)
-	TEST_PASS("Deleting either item or its owner releases support exactly once without recursive qdel.")
+	var/obj/item/offhand/orphan = new(T)
+	orphan.forceMove(T)
+	TEST_ASSERT(QDELETED(orphan), "An unowned offhand survived movement.")
+	TEST_ASSERT_NULL(orphan.loc, "An unowned offhand remained in the world after movement.")
+	TEST_PASS("Deletion, bulk dropping, and invalid movement release support exactly once without returning it to the world.")
 	return TRUE
 
 /datum/unit_test/wielded_axe_hand_swap

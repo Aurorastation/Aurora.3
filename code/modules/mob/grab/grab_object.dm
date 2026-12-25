@@ -127,8 +127,11 @@
 	playsound(grabbed.loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
 
 	RegisterSignal(grabbed, COMSIG_MOVABLE_MOVED, PROC_REF(on_grabbed_move))
+	RegisterSignal(grabbed, COMSIG_MOVABLE_SPACEMOVE, PROC_REF(on_grabbed_spacemove))
 	RegisterSignal(grabbed, COMSIG_QDELETING, PROC_REF(on_participant_deleted))
 	if(grabber != grabbed)
+		// Catching a drifting target must stop its loop before it can pull away.
+		qdel(grabbed.GetComponent(/datum/component/drift))
 		RegisterSignal(grabber, COMSIG_QDELETING, PROC_REF(on_participant_deleted))
 	var/atom/movable/screen/zone_sel/zone_sel = grabber.zone_sel
 	if(istype(zone_sel))
@@ -230,13 +233,18 @@
 /obj/item/grab/resolve_attackby(atom/A, mob/user, click_parameters)
 	if(!user.can_use_held_item(src))
 		return TRUE
-	if(!validate_grab())
+	if(user != grabber || !validate_grab())
 		return TRUE
 	if(isturf(A) && shift_grabbed_item(A, user, click_parameters))
 		return TRUE
-	if(A.grab_attack(src, user) || current_grab.hit_with_grab(src, A, get_dist(user, A) <= 1))
+	var/version = state_version
+	if(A.grab_attack(src, user))
 		return TRUE
-	. = ..()
+	// Target-specific interactions can yield and release or retarget this grip.
+	if(!validate_grab() || state_version != version || QDELETED(A))
+		return TRUE
+	current_grab.hit_with_grab(src, A, get_dist(user, A) <= 1)
+	return TRUE
 
 /// After grab validation, clicking a loose item's own turf aligns it to the table grid.
 /obj/item/grab/proc/shift_grabbed_item(turf/target, mob/user, click_parameters)
@@ -256,6 +264,16 @@
 	if(!QDELETED(src))
 		qdel(src)
 
+/obj/item/grab/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(!QDELETED(src) && grabbed)
+		validate_grab()
+
+/obj/item/grab/forceMove(atom/destination)
+	if(QDELETED(src))
+		return FALSE
+	return ..()
+
 /obj/item/grab/Destroy()
 	var/atom/movable/old_grabbed = grabbed
 	var/mob/old_grabber = grabber
@@ -271,6 +289,7 @@
 	if(grabbed)
 		UnregisterSignal(grabbed, COMSIG_QDELETING)
 		UnregisterSignal(grabbed, COMSIG_MOVABLE_MOVED)
+		UnregisterSignal(grabbed, COMSIG_MOVABLE_SPACEMOVE)
 		LAZYREMOVE(grabbed.grabbed_by, src)
 		if(!QDELETED(grabbed) && grabber && grabbed.buckled_to == grabber)
 			grabber.unbuckle()
@@ -281,6 +300,11 @@
 		UnregisterSignal(grabber, COMSIG_MOB_ZONE_SEL_CHANGE)
 		grabber = null
 	current_grab = null
+	if(old_grabber)
+		old_grabber.u_equip(src)
+		if(old_grabber.client)
+			old_grabber.client.screen -= src
+	screen_loc = null
 	. = ..()
 	if(!QDELETED(old_grabbed))
 		if(ismob(old_grabbed))
@@ -331,6 +355,17 @@
 		if(!QDELETED(reciprocal) && reciprocal.current_grab && reciprocal.grabber == grabbed && reciprocal.grabbed == grabber && reciprocal.loc == grabbed)
 			return TRUE
 	return FALSE
+
+/obj/item/grab/proc/on_grabbed_spacemove(datum/source, movement_dir, continuous_move)
+	SIGNAL_HANDLER
+	if(QDELETED(src) || QDELETED(grabber) || QDELETED(grabbed) || grabbed == grabber || loc != grabber || !isturf(grabber.loc) || !isturf(grabbed.loc))
+		return
+	var/mob/living/holder = astype(grabber)
+	if(holder?.has_had_gripper && !holder.is_holding(src))
+		return
+	// Following and swaps can temporarily separate the participants mid-step.
+	// Their movement hooks check range once both have arrived.
+	return COMSIG_MOVABLE_STOP_SPACEMOVE
 
 /obj/item/grab/proc/on_grabbed_move()
 	if(QDELETED(grabbed) || !isturf(grabbed.loc))
@@ -517,6 +552,8 @@
 		grab_effect.do_animate()
 
 /obj/item/grab/proc/throw_held()
+	if(!validate_grab())
+		return
 	return current_grab.throw_held(src)
 
 /obj/item/grab/proc/handle_resist(expected_version = null)
