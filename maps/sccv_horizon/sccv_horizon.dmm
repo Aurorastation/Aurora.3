@@ -11598,20 +11598,6 @@
 /obj/item/hullbeacon/red,
 /turf/simulated/floor/reinforced/airless,
 /area/horizon/exterior)
-"bxA" = (
-/obj/structure/platform_stairs/full/east_west_cap,
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/railing/mapped,
-/obj/effect/floor_decal/corner/lime{
-	dir = 5
-	},
-/turf/simulated/floor/tiled/white{
-	name = "cooled white floor";
-	temperature = 278.15
-	},
-/area/horizon/medical/morgue)
 "bxE" = (
 /obj/structure/disposalpipe/segment/mainline{
 	dir = 4
@@ -15823,17 +15809,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/shuttle/intrepid/flight_deck)
-"cbZ" = (
-/obj/structure/table/stone/marble,
-/obj/structure/machinery/door/blast/shutters{
-	id = "kitchen_counter_shutter";
-	dir = 8
-	},
-/obj/structure/machinery/door/firedoor{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/dark/full,
-/area/horizon/service/kitchen)
 "ccc" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/effect/floor_decal/industrial/warning{
@@ -24406,6 +24381,18 @@
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/horizon/exterior/no_shields)
+"ddv" = (
+/obj/structure/table/stone/marble,
+/obj/structure/machinery/door/blast/shutters{
+	id = "kitchen_counter_shutter";
+	dir = 8
+	},
+/obj/item/communicator_landline/service,
+/obj/structure/machinery/door/firedoor{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/horizon/service/kitchen)
 "ddB" = (
 /obj/effect/floor_decal/corner/dark_blue,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -29072,6 +29059,19 @@
 "dFx" = (
 /turf/unsimulated/floor/plating,
 /area/centcom/suppy)
+"dFz" = (
+/obj/effect/floor_decal/corner/mauve{
+	dir = 10
+	},
+/obj/structure/table/standard,
+/obj/item/flora/pottedplant_small{
+	pixel_x = -8;
+	pixel_y = -1
+	},
+/obj/structure/machinery/alarm/west,
+/obj/item/communicator_landline/science,
+/turf/simulated/floor/tiled/white,
+/area/horizon/rnd/lab)
 "dFA" = (
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -41096,16 +41096,6 @@
 /obj/structure/machinery/power/apc/south,
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_2/wing/port/near)
-"fjJ" = (
-/obj/structure/table/steel,
-/obj/structure/machinery/power/outlet{
-	pixel_y = 3
-	},
-/obj/effect/floor_decal/corner_wide/seafoam{
-	dir = 6
-	},
-/turf/simulated/floor/tiled/white,
-/area/horizon/medical/reception)
 "fjK" = (
 /obj/structure/disposalpipe/segment/mainline{
 	dir = 4
@@ -43228,6 +43218,31 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hangar/auxiliary)
+"fyx" = (
+/obj/structure/machinery/newscaster/north,
+/obj/structure/filingcabinet/filingcabinet{
+	pixel_x = 10;
+	pixel_y = 1
+	},
+/obj/structure/machinery/papershredder{
+	pixel_x = -6
+	},
+/obj/effect/floor_decal/corner/dark_blue/full{
+	dir = 1
+	},
+/obj/structure/machinery/light{
+	dir = 4
+	},
+/obj/structure/machinery/ringer/east/security_lobby{
+	pixel_x = 10
+	},
+/obj/effect/map_effect/marker/access/req_one/security,
+/obj/item/communicator_landline/security{
+	pixel_x = -7;
+	pixel_y = 8
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/security/office)
 "fyA" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
@@ -44174,12 +44189,6 @@
 	icon_state = "wood"
 	},
 /area/centcom/distress_prep)
-"fFH" = (
-/obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 5
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/horizon/engineering/atmos/propulsion)
 "fFN" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 1
@@ -60086,15 +60095,6 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/hangar/operations)
-"hIc" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 9
-	},
-/obj/structure/machinery/camera/network/reactor/fireproof{
-	c_tag = "Engineering - INDRA Reactor Core"
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/horizon/engineering/reactor/indra/mainchamber)
 "hIf" = (
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging/junction{
 	dir = 8
@@ -66238,10 +66238,6 @@
 /obj/effect/floor_decal/spline/plain,
 /turf/simulated/floor/tiled/ramp/bottom,
 /area/merchant_station/warehouse)
-"ixx" = (
-/obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/full,
-/area/horizon/engineering/lobby)
 "ixy" = (
 /obj/structure/machinery/mech_recharger,
 /obj/structure/machinery/light{
@@ -72133,6 +72129,39 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/engineering/break_room)
+"jkh" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/effect/floor_decal/corner/dark_blue{
+	dir = 1
+	},
+/obj/structure/platform_deco{
+	dir = 4
+	},
+/obj/item/folder/blue{
+	pixel_y = 7;
+	pixel_x = 5
+	},
+/obj/item/folder/blue{
+	pixel_y = 7;
+	pixel_x = 5
+	},
+/obj/item/pen/red{
+	pixel_x = 7;
+	pixel_y = 3
+	},
+/obj/item/pen/blue{
+	pixel_x = 5
+	},
+/obj/item/clipboard{
+	pixel_x = -8;
+	pixel_y = 5
+	},
+/obj/structure/table/reinforced/steel,
+/obj/item/communicator_landline/command,
+/turf/simulated/floor/tiled/dark,
+/area/horizon/command/bridge/controlroom)
 "jkm" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
 /obj/structure/machinery/door/blast/regular/open{
@@ -75830,15 +75859,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hangar/operations)
-"jIx" = (
-/obj/effect/floor_decal/corner/mauve{
-	dir = 10
-	},
-/obj/structure/table/standard,
-/obj/item/flora/pottedplant_small,
-/obj/structure/machinery/alarm/west,
-/turf/simulated/floor/tiled/white,
-/area/horizon/rnd/lab)
 "jIC" = (
 /obj/effect/floor_decal/corner/dark_blue/diagonal,
 /turf/simulated/floor/tiled/dark,
@@ -88034,6 +88054,15 @@
 	},
 /turf/simulated/floor/wood,
 /area/horizon/crew/media_office)
+"lkA" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 9
+	},
+/obj/structure/machinery/camera/network/reactor/fireproof{
+	c_tag = "Engineering - INDRA Reactor Core"
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/horizon/engineering/reactor/indra/mainchamber)
 "lkG" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -92881,6 +92910,11 @@
 /obj/structure/machinery/telecomms/allinone,
 /turf/simulated/floor/plating,
 /area/shuttle/skipjack)
+"lPO" = (
+/obj/structure/table/reinforced/steel,
+/obj/item/communicator_landline/engineering,
+/turf/simulated/floor/tiled/full,
+/area/horizon/engineering/lobby)
 "lPW" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
@@ -95342,6 +95376,12 @@
 	},
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/tcommsat/chamber)
+"mgV" = (
+/obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 5
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/horizon/engineering/atmos/propulsion)
 "mgW" = (
 /obj/structure/disposalpipe/segment{
 	dir = 8;
@@ -97268,6 +97308,15 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/gunnery/weapon_systems/casemate/grauwolf)
+"msB" = (
+/obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 4
+	},
+/obj/structure/machinery/camera/network/engineering/fireproof{
+	c_tag = "Engineering - Port Combustion Chamber"
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/horizon/engineering/atmos/propulsion)
 "msC" = (
 /turf/simulated/open,
 /area/horizon/maintenance/deck_2/wing/starboard)
@@ -97412,15 +97461,6 @@
 	name = "overgrowth"
 	},
 /area/horizon/holodeck/source_moghes)
-"mtO" = (
-/obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 4
-	},
-/obj/structure/machinery/camera/network/engineering/fireproof{
-	c_tag = "Engineering - Starboard Combustion Chamber"
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/horizon/engineering/atmos/propulsion/starboard)
 "mtS" = (
 /obj/effect/floor_decal/corner/dark_blue/diagonal,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -107255,6 +107295,15 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/security/checkpoint2)
+"nIx" = (
+/obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 4
+	},
+/obj/structure/machinery/camera/network/engineering/fireproof{
+	c_tag = "Engineering - Starboard Combustion Chamber"
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/horizon/engineering/atmos/propulsion/starboard)
 "nIy" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -113267,27 +113316,6 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/engineering/reactor/supermatter/waste)
-"owh" = (
-/obj/structure/machinery/newscaster/north,
-/obj/structure/filingcabinet/filingcabinet{
-	pixel_x = 10;
-	pixel_y = 1
-	},
-/obj/structure/machinery/papershredder{
-	pixel_x = -6
-	},
-/obj/effect/floor_decal/corner/dark_blue/full{
-	dir = 1
-	},
-/obj/structure/machinery/light{
-	dir = 4
-	},
-/obj/structure/machinery/ringer/east/security_lobby{
-	pixel_x = 10
-	},
-/obj/effect/map_effect/marker/access/req_one/security,
-/turf/simulated/floor/tiled,
-/area/horizon/security/office)
 "owk" = (
 /obj/structure/cable/yellow{
 	icon_state = "2-8"
@@ -125460,6 +125488,15 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_3/security/port)
+"qbj" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 9
+	},
+/obj/structure/machinery/camera/network/reactor/fireproof{
+	c_tag = "Engineering - Supermatter Reactor Crystal"
+	},
+/turf/simulated/floor/reinforced/reactor,
+/area/horizon/engineering/reactor/supermatter/mainchamber)
 "qbp" = (
 /obj/effect/floor_decal/spline/plain{
 	dir = 1
@@ -141422,12 +141459,6 @@
 	},
 /turf/simulated/floor/carpet,
 /area/horizon/command/heads/om)
-"rZq" = (
-/obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 9
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/horizon/engineering/atmos/propulsion/starboard)
 "rZt" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -147368,26 +147399,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hangar/auxiliary)
-"sMa" = (
-/obj/effect/floor_decal/corner/brown{
-	dir = 9
-	},
-/obj/structure/machinery/requests_console/west{
-	department = "Operations Office";
-	departmentType = 2;
-	name = "Operations Requests Console"
-	},
-/obj/structure/table/standard,
-/obj/random/pottedplant_small{
-	pixel_x = -7;
-	pixel_y = 5
-	},
-/obj/item/clipboard{
-	pixel_y = 2;
-	pixel_x = 5
-	},
-/turf/simulated/floor/tiled,
-/area/horizon/operations/office)
 "sMj" = (
 /obj/structure/machinery/telecomms/server/presets/security,
 /turf/simulated/floor/bluegrid,
@@ -150010,6 +150021,20 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_3/central)
+"tdd" = (
+/obj/structure/table/steel,
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
+	},
+/obj/effect/floor_decal/corner_wide/seafoam{
+	dir = 6
+	},
+/obj/item/pen{
+	pixel_x = 9
+	},
+/obj/item/communicator_landline/medical,
+/turf/simulated/floor/tiled/white,
+/area/horizon/medical/reception)
 "tde" = (
 /obj/structure/table/reinforced/wood,
 /obj/structure/machinery/chemical_dispenser/coffee/full{
@@ -150973,38 +150998,6 @@
 /obj/effect/map_effect/marker/access/req_all/hydroponics,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/hydroponics)
-"tjX" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/effect/floor_decal/corner/dark_blue{
-	dir = 1
-	},
-/obj/structure/platform_deco{
-	dir = 4
-	},
-/obj/item/folder/blue{
-	pixel_y = 7;
-	pixel_x = 5
-	},
-/obj/item/folder/blue{
-	pixel_y = 7;
-	pixel_x = 5
-	},
-/obj/item/pen/red{
-	pixel_x = 7;
-	pixel_y = 3
-	},
-/obj/item/pen/blue{
-	pixel_x = 5
-	},
-/obj/item/clipboard{
-	pixel_x = -8;
-	pixel_y = 5
-	},
-/obj/structure/table/reinforced/steel,
-/turf/simulated/floor/tiled/dark,
-/area/horizon/command/bridge/controlroom)
 "tjY" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -170301,6 +170294,14 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/engineering/atmos)
+"vGW" = (
+/obj/structure/machinery/iv_drip,
+/obj/effect/floor_decal/corner_wide/seafoam{
+	dir = 10
+	},
+/obj/effect/floor_decal/industrial/outline/red,
+/turf/simulated/floor/tiled/white,
+/area/horizon/medical/hallway)
 "vHd" = (
 /obj/structure/curtain/open/shower,
 /obj/structure/machinery/shower{
@@ -171926,6 +171927,27 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_3/port)
+"vTe" = (
+/obj/effect/floor_decal/corner/brown{
+	dir = 9
+	},
+/obj/structure/machinery/requests_console/west{
+	department = "Operations Office";
+	departmentType = 2;
+	name = "Operations Requests Console"
+	},
+/obj/structure/table/standard,
+/obj/random/pottedplant_small{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/clipboard{
+	pixel_y = 2;
+	pixel_x = 5
+	},
+/obj/item/communicator_landline/operations,
+/turf/simulated/floor/tiled,
+/area/horizon/operations/office)
 "vTf" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /obj/effect/floor_decal/industrial/warning{
@@ -173900,15 +173922,6 @@
 /obj/effect/map_effect/marker/access/req_all/syndicate,
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/skipjack)
-"wes" = (
-/obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
-	dir = 4
-	},
-/obj/structure/machinery/camera/network/engineering/fireproof{
-	c_tag = "Engineering - Port Combustion Chamber"
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/horizon/engineering/atmos/propulsion)
 "wet" = (
 /obj/structure/railing/mapped{
 	dir = 4
@@ -174701,6 +174714,12 @@
 /obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
 /turf/simulated/floor/plating,
 /area/horizon/hangar/operations)
+"wjC" = (
+/obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging{
+	dir = 9
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/horizon/engineering/atmos/propulsion/starboard)
 "wjD" = (
 /obj/structure/machinery/body_scanconsole{
 	dir = 4
@@ -180115,6 +180134,20 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/security/brig)
+"wQN" = (
+/obj/structure/platform_stairs/full/east_west_cap,
+/obj/structure/platform{
+	dir = 1
+	},
+/obj/structure/railing/mapped,
+/obj/effect/floor_decal/corner/lime{
+	dir = 5
+	},
+/turf/simulated/floor/tiled/white{
+	name = "cooled white floor";
+	temperature = 278.15
+	},
+/area/horizon/medical/morgue)
 "wQT" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -183716,14 +183749,6 @@
 	},
 /turf/simulated/open,
 /area/horizon/hallway/primary/deck_3/starboard)
-"xnF" = (
-/obj/structure/machinery/iv_drip,
-/obj/effect/floor_decal/corner_wide/seafoam{
-	dir = 10
-	},
-/obj/effect/floor_decal/industrial/outline/red,
-/turf/simulated/floor/tiled/white,
-/area/horizon/medical/hallway)
 "xnI" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
@@ -189801,15 +189826,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/horizon/rnd/conference)
-"yen" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 9
-	},
-/obj/structure/machinery/camera/network/reactor/fireproof{
-	c_tag = "Engineering - Supermatter Reactor Crystal"
-	},
-/turf/simulated/floor/reinforced/reactor,
-/area/horizon/engineering/reactor/supermatter/mainchamber)
 "yeo" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
@@ -216117,7 +216133,7 @@ tJW
 cck
 cck
 jPu
-bxA
+wQN
 lCH
 tJW
 xSE
@@ -216600,9 +216616,9 @@ jrC
 mVZ
 qjN
 wRn
-mtO
+nIx
 ubm
-rZq
+wjC
 tJJ
 tJJ
 fXK
@@ -230735,9 +230751,9 @@ hSE
 cZC
 tHm
 iHh
-wes
+msB
 rYo
-fFH
+mgV
 iHh
 iHh
 tEt
@@ -279103,7 +279119,7 @@ soP
 tWP
 iJN
 sin
-sMa
+vTe
 nUx
 tWP
 wHF
@@ -283461,7 +283477,7 @@ fXk
 xJT
 csw
 prM
-xnF
+vGW
 rft
 lOd
 kCM
@@ -283673,7 +283689,7 @@ faR
 gjV
 faR
 gjV
-yen
+qbj
 fuZ
 brL
 vEr
@@ -287063,7 +287079,7 @@ eVB
 tcF
 axc
 qWy
-fjJ
+tdd
 twG
 fTt
 oLK
@@ -287293,7 +287309,7 @@ lvg
 pIx
 dce
 iAH
-ixx
+lPO
 sAd
 qlz
 tCa
@@ -290947,7 +290963,7 @@ bny
 nhR
 rAy
 qma
-cbZ
+ddv
 wxI
 iFG
 utM
@@ -294461,7 +294477,7 @@ dST
 sPz
 krr
 sPz
-hIc
+lkA
 shy
 qTh
 shy
@@ -294775,7 +294791,7 @@ eIg
 eZH
 usa
 mXT
-owh
+fyx
 uac
 mvS
 pNh
@@ -295010,7 +295026,7 @@ cko
 guQ
 cEO
 tWt
-jIx
+dFz
 xsT
 jVT
 sWf
@@ -354687,7 +354703,7 @@ kbE
 dna
 tNi
 vUk
-tjX
+jkh
 dZL
 wbh
 jkS

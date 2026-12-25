@@ -162,7 +162,7 @@
 	var/langchat_message = process_chat_markup(message, list("~", "_"))
 	message = format_emote(src, message)
 	message = process_chat_markup(message, list("~", "_"))
-	var/message_flags = EMOTE_MESSAGE | (do_show_observers ? NONE : LOCAL_MESSAGE)
+	var/message_flags = EMOTE_MESSAGE | (do_show_observers ? NONE : LOCAL_MESSAGE|NO_REMOTE_EMOTE)
 	if(m_type == VISIBLE_MESSAGE)
 		visible_message(langchat_message, visible_message_flags = message_flags, emote_message = message)
 	else

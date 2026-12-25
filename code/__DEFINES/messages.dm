@@ -12,3 +12,5 @@
 #define BLOCK_SELF_HIGHLIGHT_MESSAGE (1<<3)
 /// Limit delivery to local recipients, including nearby observers.
 #define LOCAL_MESSAGE (1<<4)
+/// Explicitly keep a visual emote off remote feeds.
+#define NO_REMOTE_EMOTE (1<<5)
