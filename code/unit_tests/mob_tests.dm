@@ -910,10 +910,13 @@
 	victim.weakened = 2
 	victim.update_canmove()
 	TEST_ASSERT(!victim.canmove && victim.lying, "A passive grip bypassed knockdown and movement restrictions.")
+	TEST_ASSERT(QDELETED(reciprocal), "Knockdown did not release the victim's outgoing grip.")
 	victim.weakened = 0
 	victim.resting = FALSE
 	victim.update_canmove()
 	TEST_ASSERT(victim.canmove && !victim.lying, "A passive grip preserved stale knockdown effects.")
+	reciprocal = victim.make_grab(user, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(reciprocal) && !QDELETED(grip), "Could not reestablish mutual passive holds after knockdown.")
 	TEST_ASSERT(grip.transfer(/singleton/grab/normal/struggle), "Could not tighten the mutual passive hold.")
 	TEST_ASSERT(!QDELETED(reciprocal) && victim.is_holding(reciprocal), "An earlier grab stage forcibly released the victim's grip.")
 	var/obj/item/non_removable_item = new(T)
