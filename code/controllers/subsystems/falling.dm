@@ -79,10 +79,10 @@ SUBSYSTEM_DEF(falling)
 				victim.fall_impact(falling[victim], TRUE)
 				victim.fall_collateral(falling[victim], TRUE)
 
-			// Holds only support a load while the holder remains supported. Keep checking
-			// so releasing it or losing jetpack stabilization allows gravity to resume.
-			var/has_holder = length(victim.grabbed_by)
-			if(has_holder)
+			// Keep checking support that can disappear without the load moving,
+			// including a restraint being unanchored or a holder losing stabilization.
+			var/has_support = length(victim.grabbed_by) || victim.buckled_to
+			if(has_support)
 				falling[victim] = 0
 				if(MC_TICK_CHECK)
 					return

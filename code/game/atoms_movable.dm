@@ -421,6 +421,8 @@
 		post_buckle(.)
 		if(isliving(MA) && !MA.buckled_to)
 			SEND_SIGNAL(MA, COMSIG_LIVING_SET_BUCKLED, null)
+		if(anchored && !QDELETED(MA) && !MA.buckled_to && isopenturf(MA.loc))
+			ADD_FALLING_ATOM(MA)
 
 /atom/movable/proc/post_buckle(atom/movable/MA)
 	return

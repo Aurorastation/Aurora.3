@@ -1284,7 +1284,7 @@
 	anchored = TRUE
 
 /datum/unit_test/grab_vertical_movement
-	name = "MOB: Vertical grabs follow once, respect obstacles, and handle chains"
+	name = "MOB: Vertical loads respect hoists, anchored restraints, and grab support"
 	groups = list("mob")
 	map_path = list("runtime")
 	var/list/movement_test_atoms
@@ -1321,10 +1321,79 @@
 	side_upper.ChangeTurf(original_types[4])
 	west_upper.ChangeTurf(original_types[5])
 	if(result)
-		TEST_PASS("Vertical following runs once per target, respects both turfs and obstacles, and terminates at cycles.")
+		TEST_PASS("Hoists and anchored restraints suspend their loads, release falling correctly, and preserve vertical grab following.")
 	return result
 
 /datum/unit_test/grab_vertical_movement/proc/check_movement(turf/lower, turf/upper, turf/side_lower, turf/side_upper)
+	upper = upper.ChangeTurf(/turf/simulated/open)
+	side_upper = side_upper.ChangeTurf(/turf/simulated/open)
+	for(var/load_type in list(/obj/item, /mob/living/carbon/human, /mob/living/silicon/robot))
+		var/obj/structure/hoist/hoist = new(upper, EAST)
+		var/atom/movable/load = new load_type(side_lower)
+		movement_test_atoms += list(hoist, load)
+		hoist.source_hook.forceMove(side_lower)
+		TEST_ASSERT(hoist.attach_hoistee(load, null), "Could not clamp the [load_type] load.")
+		TEST_ASSERT(hoist.move_dir(UP), "Could not raise the [load_type] load.")
+		TEST_ASSERT_EQUAL(load.loc, side_upper, "The hoist left its load below the raised clamp.")
+		TEST_ASSERT(!load.can_fall(side_lower), "The clamped [load_type] load could fall immediately after being raised.")
+		// Model the falling subsystem removing a supported load from its queue.
+		SSfalling.falling -= load
+		load.multiz_falling = FALSE
+		hoist.release_hoistee()
+		TEST_ASSERT(!load.anchored && !load.buckled_to && load.can_fall(side_lower), "Detaching the [load_type] load left it suspended.")
+		TEST_ASSERT(load in SSfalling.falling, "Detaching the [load_type] load did not resume falling checks.")
+		if(ismob(load))
+			TEST_ASSERT(hoist.attach_hoistee(load, null), "Could not reclamp the [load_type] load.")
+			hoist.source_hook.unbuckle()
+			TEST_ASSERT(!hoist.hoistee && !load.anchored && !load.buckled_to, "Self-unbuckling left a load clamped or anchored.")
+		qdel(hoist)
+		qdel(load)
+	for(var/release_mode in list("detach", "move_load", "delete_hook", "delete_hoist", "break_hoist", "delete_load"))
+		var/obj/structure/hoist/hoist = new(upper, EAST)
+		// This type starts anchored, but this particular load was unanchored before use.
+		var/obj/grab_movement_blocker/load = new(side_lower)
+		load.anchored = FALSE
+		movement_test_atoms += list(hoist, load)
+		hoist.source_hook.forceMove(side_lower)
+		TEST_ASSERT(hoist.attach_hoistee(load, null) && hoist.move_dir(UP), "Could not raise the [release_mode] fixture.")
+		SSfalling.falling -= load
+		load.multiz_falling = FALSE
+		switch(release_mode)
+			if("detach")
+				hoist.release_hoistee()
+			if("move_load")
+				load.forceMove(upper)
+			if("delete_hook")
+				qdel(hoist.source_hook)
+			if("delete_hoist")
+				qdel(hoist)
+			if("break_hoist")
+				hoist.break_hoist()
+			if("delete_load")
+				qdel(load)
+		if(!QDELETED(hoist))
+			TEST_ASSERT_NULL(hoist.hoistee, "[release_mode] left a stale hoist load.")
+		if(!QDELETED(load))
+			TEST_ASSERT(!load.anchored && load.can_fall(GET_TURF_BELOW(get_turf(load))), "[release_mode] restored the type's anchoring instead of the load's previous state.")
+			TEST_ASSERT(load in SSfalling.falling, "[release_mode] left an unsupported load outside falling checks.")
+		qdel(hoist)
+		qdel(load)
+	var/obj/structure/bed/stool/chair/restraint = new(side_upper)
+	var/mob/living/carbon/human/occupant = new(side_upper)
+	movement_test_atoms += list(restraint, occupant)
+	TEST_ASSERT(restraint.buckle(occupant), "Could not buckle the anchored-restraint fixture.")
+	TEST_ASSERT(!occupant.anchored && !occupant.can_fall(side_lower), "A buckled occupant could fall away from an anchored restraint.")
+	restraint.anchored = FALSE
+	TEST_ASSERT(occupant.can_fall(side_lower), "An unanchored restraint provided false support.")
+	restraint.anchored = TRUE
+	SSfalling.falling -= occupant
+	occupant.multiz_falling = FALSE
+	restraint.unbuckle()
+	TEST_ASSERT(occupant.can_fall(side_lower) && (occupant in SSfalling.falling), "Unbuckling from an anchored restraint did not resume falling.")
+	qdel(restraint)
+	qdel(occupant)
+	upper = upper.ChangeTurf(/turf/space)
+	side_upper = side_upper.ChangeTurf(/turf/space)
 	var/mob/living/carbon/human/user = new(lower)
 	var/obj/item/grab_movement_test/target = new(side_lower)
 	movement_test_atoms += list(user, target)
