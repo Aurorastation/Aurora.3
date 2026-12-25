@@ -33,10 +33,10 @@ SUBSYSTEM_DEF(air)
 /datum/controller/subsystem/air/fire(resumed = FALSE, no_mc_tick = FALSE)
 	if(!milla_pending && !milla_publishing)
 		milla_begin()
-	if(milla_pending)
-		if(milla_call("ready") != "1" || !milla_publish())
-			pause()
-			return
+	// A paused subsystem can run again in the same tick. Yield while the worker
+	// is busy so the master controller doesn't spend its remaining budget polling.
+	while(milla_pending && (milla_call("ready") != "1" || !milla_publish()))
+		sleep(1 TICKS)
 	while(milla_publishing)
 		milla_drain_page(TRUE)
 		if(milla_publishing && MC_TICK_CHECK)
@@ -76,6 +76,11 @@ SUBSYSTEM_DEF(air)
 	#ifdef MILLA_DEBUG
 	ASSERT(isturf(T))
 	#endif
+	// A door can close and reopen before the solver sees either change.
+	if(length(T.air?.graphic))
+		var/turf/simulated/room = T
+		if(istype(room))
+			room.update_graphic(room.air.graphic)
 	if(T.needs_air_update)
 		return
 	tiles_to_update += T

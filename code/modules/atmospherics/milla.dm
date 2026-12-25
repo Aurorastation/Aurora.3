@@ -4,9 +4,6 @@
 /turf/simulated/var/tmp/milla_registered = FALSE
 /turf/simulated/var/tmp/milla_watch_temperature
 /turf/simulated/var/tmp/milla_watch_ignition
-/turf/simulated/var/tmp/obj/particle_emitter/conducted_heat/milla_heat_particles
-/turf/simulated/var/tmp/milla_conducted_heat_direction
-/turf/simulated/var/tmp/milla_conducted_heat_until
 /atom/movable/var/tmp/milla_push_epoch
 
 // Rust owns each committed frame. DM materializes a tile only for a caller or effect.
@@ -106,22 +103,19 @@
 /datum/controller/subsystem/air/proc/milla_can_flow(turf/T, turf/N, direction)
 	return milla_face(T, N, direction) == 1
 
-/// One denotes a gas port, zero an insulator, intermediate values a heat-only face.
+/// One denotes a gas port, zero an insulator, and intermediate values horizontal glass.
 /datum/controller/subsystem/air/proc/milla_face(turf/T, turf/N, direction)
 	if((T.blocks_air | N.blocks_air) & AIR_BLOCKED)
-		return 0 // Aurora's mapped solid walls are insulating.
-	var/conductivity = min(T.milla_obstacle_conductivity(N), N.milla_obstacle_conductivity(T))
-	if(conductivity && (direction == UP || direction == DOWN))
+		return 0
+	var/vertical = direction == UP || direction == DOWN
+	if(vertical)
 		var/turf/upper = direction == UP ? N : T
 		if(!(upper.z_flags & ZM_ALLOW_ATMOS))
-			conductivity = min(conductivity, upper.milla_deck_conductivity())
+			return 0
+	var/conductivity = min(T.milla_obstacle_conductivity(N), N.milla_obstacle_conductivity(T))
+	if(vertical && conductivity < 1)
+		return 0
 	return conductivity
-
-/turf/proc/milla_deck_conductivity()
-	return thermal_conductivity
-
-/turf/simulated/floor/milla_deck_conductivity()
-	return isnull(flooring?.apply_thermal_conductivity) ? thermal_conductivity : flooring.apply_thermal_conductivity
 
 /turf/proc/milla_obstacle_conductivity(turf/neighbor)
 	var/conductivity = 1
@@ -263,11 +257,12 @@
 		milla_drain_page()
 
 /datum/controller/subsystem/air/proc/milla_pull(turf/simulated/T)
-	var/list/row = json_decode(milla_call("tile", T.milla_key()))
-	if(length(row))
-		milla_install(T, row)
-	else
+	var/response = milla_call("tile", T.milla_key())
+	// The only two-byte response is the empty JSON array.
+	if(length(response) == 2)
 		T.milla_epoch = milla_epoch
+		return
+	milla_install(T, json_decode(response))
 
 /datum/controller/subsystem/air/proc/milla_install(turf/simulated/T, list/row)
 	T.milla_epoch = milla_epoch
@@ -295,9 +290,12 @@
 	milla_prefetch.Cut(length(milla_prefetch) - count + 1)
 	if(!length(keys))
 		return
-	var/list/rows = json_decode(milla_call("tiles", jointext(keys, " ")))
+	var/response = milla_call("tiles", jointext(keys, " "))
 	milla_batch_total++
 	milla_batched_tiles += length(keys)
+	if(length(response) == 2)
+		return
+	var/list/rows = json_decode(response)
 	for(var/list/row as anything in rows)
 		var/turf/simulated/T = locate(row[1], row[2], row[3])
 		milla_install(T, row)
@@ -323,9 +321,6 @@
 /// Rust can discard unread effects. A page already fetched by DM can also span a turf replacement.
 /datum/controller/subsystem/air/proc/milla_discard(turf/T)
 	milla_call("discard", T.milla_key())
-	var/turf/simulated/S = T
-	if(istype(S))
-		S.milla_hide_conducted_heat()
 	for(var/i = milla_effect_index, i <= length(milla_effect_page), i++)
 		var/list/row = milla_effect_page[i]
 		if(row[1] == T.x && row[2] == T.y && row[3] == T.z)
@@ -350,8 +345,6 @@
 			T.hotspot.process()
 	else if(level == 0 && !QDELETED(T.hotspot) && T.hotspot.milla_created_epoch != milla_epoch)
 		qdel(T.hotspot)
-	if(length(row) >= 8 && row[8])
-		T.milla_show_conducted_heat(row[8])
 	if(row[5] >= MILLA_AIRFLOW_LIGHTEST_PRESSURE && length(T.contents))
 		T.milla_push(row[4], row[5])
 
@@ -374,31 +367,6 @@
 	var/list/fields = splittext(response, " ")
 	milla_apply_mixture(mix, fields, 2, 3)
 	return text2num(fields[1])
-
-/turf/simulated/proc/milla_show_conducted_heat(direction)
-	if(!QDELETED(hotspot) || !QDELETED(turf_fire) || !milla_has_conductive_face(direction))
-		milla_hide_conducted_heat()
-		return
-	milla_conducted_heat_direction = direction
-	milla_conducted_heat_until = world.time + 2 SECONDS
-	if(!is_station_level(z) && SSair.suppress_nonhorizon_temperature_graphics)
-		QDEL_NULL(milla_heat_particles)
-		return
-	if(QDELETED(milla_heat_particles))
-		milla_heat_particles = new(src)
-	milla_heat_particles.pixel_x = 12 * ((direction == EAST) - (direction == WEST))
-	milla_heat_particles.pixel_y = 12 * ((direction == NORTH) - (direction == SOUTH))
-	addtimer(CALLBACK(src, PROC_REF(milla_hide_conducted_heat)), 2 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
-
-/turf/simulated/proc/milla_has_conductive_face(direction)
-	var/turf/N = get_zstep(src, direction)
-	var/conductivity = N ? SSair.milla_face(src, N, direction) : 0
-	return conductivity > 0 && conductivity < 1
-
-/turf/simulated/proc/milla_hide_conducted_heat()
-	milla_conducted_heat_direction = null
-	milla_conducted_heat_until = null
-	QDEL_NULL(milla_heat_particles)
 
 /turf/simulated/proc/milla_update_effects()
 	if(!air)

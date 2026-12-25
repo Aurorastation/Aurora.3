@@ -268,7 +268,7 @@
 	var/damage_inc_limit = (power/300)*(explosion_point/1000)*DAMAGE_RATE_LIMIT
 
 	if(!istype(L, /turf/space))
-		env = L.return_air()
+		env = L.return_air_for_machinery()
 		removed = env.remove(gasefficency * env.total_moles)	//Remove gas from surrounding area
 
 	if(!env || !removed || !removed.total_moles)
@@ -473,11 +473,9 @@
 		X.singularity_pull(src, STAGE_FIVE)
 		CHECK_TICK
 
-/obj/structure/machinery/power/supermatter/GotoAirflowDest(n) //Supermatter not pushed around by airflow
-	return
-
-/obj/structure/machinery/power/supermatter/RepelAirflowDest(n)
-	return
+// The crystal can be hauled manually but pressure waves cannot move it.
+/obj/structure/machinery/power/supermatter/AirflowCanMove(n)
+	return FALSE
 
 /obj/structure/machinery/power/supermatter/shard //Small subtype, less efficient and more sensitive, but less boom.
 	name = "Supermatter Shard"

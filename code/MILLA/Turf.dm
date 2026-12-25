@@ -4,7 +4,13 @@
 /turf/var/datum/gas_mixture/air
 
 /turf/simulated/proc/update_graphic(list/graphic_add = null, list/graphic_remove = null)
+	if(graphic_remove && LAZYLEN(graphic_remove))
+		remove_vis_contents(graphic_remove)
 	if(graphic_add && LAZYLEN(graphic_add))
+		// Test the tile itself so a pane on one edge doesn't hide the entire room.
+		if((blocks_air & AIR_BLOCKED) || milla_obstacle_conductivity(src) < 1)
+			remove_vis_contents(graphic_add)
+			return
 		if(SSair.suppress_nonhorizon_temperature_graphics && !is_station_level(z))
 			for(var/obj/gas_overlay/graphic in graphic_add)
 				if(graphic.gas_id == GAS_HEAT || graphic.gas_id == GAS_COLD)
@@ -12,8 +18,6 @@
 				add_vis_contents(graphic)
 		else
 			add_vis_contents(graphic_add)
-	if(graphic_remove && LAZYLEN(graphic_remove))
-		remove_vis_contents(graphic_remove)
 
 /turf/proc/update_air_properties()
 	SSair.mark_for_update(src)

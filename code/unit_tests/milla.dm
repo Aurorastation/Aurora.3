@@ -23,10 +23,15 @@
 	var/obj/item/pen/tracer = new(bottom)
 	var/obj/item/pen/secured = new(bottom)
 	secured.anchored = TRUE
+	var/obj/structure/machinery/power/supermatter/crystal = new(bottom)
 	SSair.milla_frame(async = TRUE)
 	gas.adjust_gas_temp(GAS_NITROGEN, 3, T20C) // Retained by machinery before the worker started.
 	bottom.return_air()
 	if(!SSair.milla_pending)
+		qdel(crystal)
+		qdel(tracer)
+		qdel(secured)
+		qdel(R)
 		TEST_FAIL("Reading the live mixture joined the worker.")
 		return UNIT_TEST_FAILED
 	SSair.milla_finish()
@@ -36,6 +41,9 @@
 		fail_reason = "The pressure pulse failed to carry a loose pen up one deck."
 	if(secured.loc != bottom)
 		fail_reason = "Airflow moved an anchored item."
+	if(crystal.loc != bottom || crystal.anchored || crystal.AirflowCanMove(100))
+		fail_reason = "The supermatter crystal moved with the pressure pulse or became anchored."
+	qdel(crystal)
 	qdel(secured)
 	qdel(tracer)
 	for(var/i in 1 to 7)
@@ -66,7 +74,63 @@
 	if(fail_reason)
 		TEST_FAIL(fail_reason)
 		return UNIT_TEST_FAILED
-	TEST_PASS("A loose pen traveled up the shaft. Gas and heat were conserved across three decks, and the rebuilt floor isolated the top deck during a breach.")
+	TEST_PASS("A loose pen traveled up the shaft while the unanchored crystal stayed put. Gas and heat were conserved across three decks, and the rebuilt floor isolated the top deck during a breach.")
+	return UNIT_TEST_PASSED
+
+/datum/unit_test/milla_shutter
+	name = "MILLA: A shutter seals the room and hides gas graphics"
+	groups = list("map", "milla")
+
+/datum/unit_test/milla_shutter/start_test()
+	var/datum/turf_reservation/R = SSmapping.request_turf_block_reservation(5, 3, 1, turf_type_override = /turf/simulated/wall)
+	if(!R)
+		TEST_FAIL("Could not reserve the shutter test room.")
+		return UNIT_TEST_FAILED
+	var/turf/corner = R.bottom_left_turfs[1]
+	var/turf/simulated/hot = locate(corner.x + 1, corner.y + 1, corner.z)
+	var/turf/simulated/threshold = get_step(hot, EAST)
+	var/turf/simulated/cold = get_step(threshold, EAST)
+	hot = hot.ChangeTurf(/turf/simulated/floor/airless)
+	threshold = threshold.ChangeTurf(/turf/simulated/floor/airless)
+	cold = cold.ChangeTurf(/turf/simulated/floor/airless)
+	hot.assume_gas(GAS_HELIUM, 100, 600)
+	threshold.assume_gas(GAS_NITROGEN, 100, 200)
+	cold.assume_gas(GAS_NITROGEN, 100, 200)
+	var/obj/structure/machinery/door/blast/shutters/shutter = new(threshold)
+	var/list/problems = list()
+	for(var/i in 1 to 5)
+		SSair.milla_frame()
+	// With no unread worker result, a fresh view must retain the room's air.
+	var/datum/gas_mixture/room = cold.return_air()
+	var/datum/gas_mixture/source = hot.return_air()
+	if(room.get_gas(GAS_HELIUM) || abs(room.temperature - 200) > 0.01 || abs(source.temperature - 600) > 0.01)
+		problems += "Heat or gas crossed the closed shutter."
+	var/obj/gas_overlay/fog = threshold.air.get_tile_overlay(GAS_COLD)
+	if(!(fog in threshold.air.graphic) || (fog in threshold.vis_contents))
+		problems += "The closed shutter displayed cold fog or the fog was missing from the mixture."
+	shutter.set_density(FALSE)
+	shutter.update_nearby_tiles()
+	if(!(fog in threshold.vis_contents) || !SSair.milla_can_flow(threshold, cold, EAST))
+		problems += "Opening the shutter did not restore the fog and gas path."
+	SSair.milla_frame()
+	SSair.milla_frame()
+	if(room.get_gas(GAS_HELIUM) <= 0 || room.temperature <= 200)
+		problems += "The open shutter did not pass warm gas."
+	threshold.assume_gas(GAS_HELIUM, 1000, 1500)
+	threshold.milla_update_effects()
+	var/obj/gas_overlay/heat = threshold.air.get_tile_overlay(GAS_HEAT)
+	if(!(heat in threshold.vis_contents))
+		problems += "The open shutter did not display heat."
+	shutter.set_density(TRUE)
+	shutter.update_nearby_tiles()
+	for(var/obj/gas_overlay/overlay in threshold.vis_contents)
+		problems += "Closing the shutter left [overlay.gas_id] visible."
+	qdel(shutter)
+	qdel(R)
+	if(length(problems))
+		TEST_FAIL(jointext(problems, " "))
+		return UNIT_TEST_FAILED
+	TEST_PASS("The shutter blocked gas, heat and fog when closed and restored the open path.")
 	return UNIT_TEST_PASSED
 
 /datum/unit_test/milla_roundstart_leaks
@@ -174,8 +238,8 @@
 		problems += "Igniter failed to sustain a lower-deck fire."
 	if(upper_burned || upper_air.get_gas(GAS_CO2) > 0.001 || abs(upper_air.get_gas(GAS_PHORON)-8) > 0.001 || sealed_temp >= PHORON_FLASHPOINT)
 		problems += "Fire crossed the sealed deck ([sealed_temp] K)."
-	if(sealed_temp <= T20C + 0.1)
-		problems += "The solid deck conducted no measurable heat."
+	if(abs(sealed_temp - T20C) > 0.01)
+		problems += "The sealed deck changed the upper temperature from [T20C] to [sealed_temp] K."
 	// The reserved wall block does not define what should be underneath this plating.
 	// Give the fixture the baseturf of an open shaft before dismantling the deck.
 	top.baseturf = /turf/simulated/open/airless

@@ -81,6 +81,11 @@ fn update(world: &mut World, line: &str) -> Option<()> {
             for (d, neighbor) in neighbors.iter_mut().enumerate() {
                 let mut field = fields.next()?;
                 if let Some((k, pos)) = field.split_once('@') {
+                    // Legacy maps may still describe a sealed deck as a heat-only port.
+                    // Only open UP/DOWN ports can exchange energy between decks.
+                    if d >= 4 {
+                        continue;
+                    }
                     barriers[d] = k.parse().ok()?;
                     field = pos;
                 }
@@ -763,30 +768,28 @@ mod tests {
     }
 
     #[test]
-    fn sealed_deck_moves_only_heat_and_balances_both_sides() {
+    fn sealed_decks_do_not_exchange_heat_or_gas() {
         let mut w = World::new(vec![20., 40.]);
+        // Legacy heat-only ports on two reserved decks sharing a physical z.
         tile(&mut w, "1,1,1 M 0 1 - - - - 0.04@7,1,1 - 1000 0:50");
         tile(&mut w, "7,1,1 M 0 1 - - - - - 0.04@1,1,1 300 1:100");
-        let a = Position(1, 1, 1);
-        let b = Position(7, 1, 1);
-        let changes = w.step();
-        let receiving = &changes.iter().find(|(p, _)| *p == b).unwrap().1;
-        assert_eq!(receiving.conducted_from, 32); // The hot tile is logically DOWN.
-        assert_eq!(receiving.fire, 0.);
-        assert_eq!(
-            changes
-                .iter()
-                .find(|(p, _)| *p == a)
-                .unwrap()
-                .1
-                .conducted_from,
-            0
-        );
-        for _ in 1..20 {
+        for _ in 0..20 {
+            assert!(w.step().is_empty());
+        }
+        assert_eq!(w.cells[&Position(1, 1, 1)].amounts, [50., 0., 1000000.]);
+        assert_eq!(w.cells[&Position(7, 1, 1)].amounts, [0., 100., 1200000.]);
+    }
+
+    #[test]
+    fn horizontal_glass_conducts_heat_without_mixing_gas() {
+        let mut w = World::new(vec![20., 40.]);
+        tile(&mut w, "1,1,1 M 0 1 - - 0.1@2,1,1 - - - 1000 0:50");
+        tile(&mut w, "2,1,1 M 0 1 - - - 0.1@1,1,1 - - 300 1:100");
+        for _ in 0..20 {
             w.step();
         }
-        let hot = &w.cells[&a].amounts;
-        let cold = &w.cells[&b].amounts;
+        let hot = &w.cells[&Position(1, 1, 1)].amounts;
+        let cold = &w.cells[&Position(2, 1, 1)].amounts;
         assert_eq!(&hot[..2], &[50., 0.]);
         assert_eq!(&cold[..2], &[0., 100.]);
         assert!(temperature(&w.heats, cold) > 300.);

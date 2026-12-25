@@ -15,7 +15,7 @@ fn child_transports_then_replays_and_exits_on_eof() {
     assert!(out.status.success());
     let bytes = &out.stdout;
     assert_eq!(u32::from_le_bytes(bytes[..4].try_into().unwrap()), 2);
-    // XYZ + ignition/direction/heat source + force/fire + two one-species (moles, energy) vectors.
+    // XYZ + ignition/direction/reserved byte + force/fire + two one-species (moles, energy) vectors.
     let stride = 6 + 4 + 16 + 2 * 16;
     assert_eq!(bytes.len(), 4 + 2 * stride + 4);
     let mut total = 0.0;
