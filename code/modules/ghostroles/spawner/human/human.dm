@@ -174,8 +174,7 @@
 	M.fully_replace_character_name(M.real_name, mname)
 
 	if(isipc(M))
-		var/obj/item/organ/internal/machine/posibrain/ipcbrain = M.internal_organs_by_name[BP_BRAIN]
-		ipcbrain.custom_model = custom_model
+		M.ipc_custom_model = custom_model
 
 	M.mind.signature = mname
 	M.mind.signfont = pick("Verdana", "Times New Roman", "Courier New")
