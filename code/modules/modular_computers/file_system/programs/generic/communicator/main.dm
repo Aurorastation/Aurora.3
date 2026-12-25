@@ -427,7 +427,7 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	var/atom/movable/subject = get_atom_on_turf(video_target?.computer)
 	return subject && isturf(subject.loc) ? subject : null
 
-/datum/computer_file/program/communicator/proc/update_video_view(animate_step = FALSE)
+/datum/computer_file/program/communicator/proc/update_video_view(step_glide = 0)
 	if(!video_viewer?.client || video_viewer.stat || video_viewer.blinded || !active_call || !(video_target in active_call.connected_comms))
 		return FALSE
 	var/datum/tgui/ui = SStgui.get_open_ui(video_viewer, computer)
@@ -441,9 +441,9 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	if(!video_feed)
 		video_feed = new
 	if(subject != video_subject)
-		animate_step = FALSE
+		step_glide = 0
 	bind_video_subject(subject)
-	video_feed.refresh(ui, origin, animate_step ? subject.glide_size : 0)
+	video_feed.refresh(ui, origin, step_glide)
 	return TRUE
 
 /// Detach movement and emote listeners when the window closes, without revoking approval.
@@ -455,24 +455,42 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	if(subject == video_subject)
 		return
 	if(video_subject)
-		UnregisterSignal(video_subject, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_VISIBLE_EMOTE))
+		UnregisterSignal(video_subject, list(COMSIG_MOVABLE_MOVED, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, COMSIG_MOB_VISIBLE_EMOTE))
 		video_feed?.clear_speech()
 	video_subject = subject
 	if(!subject)
 		return
 	RegisterSignal(subject, COMSIG_MOVABLE_MOVED, PROC_REF(on_video_subject_moved))
 	if(ismob(subject))
+		RegisterSignal(subject, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, PROC_REF(on_video_subject_glide))
 		RegisterSignal(subject, COMSIG_MOB_VISIBLE_EMOTE, PROC_REF(on_video_emote))
 
 /datum/computer_file/program/communicator/proc/on_video_subject_moved(atom/movable/subject, atom/old_loc, forced)
 	SIGNAL_HANDLER
 	if(!video_call_on || !video_feed || subject != video_subject)
 		return
-	// A diagonal move emits two cardinal signals. Pan once from the last
-	// displayed tile; the normal refresh handles an interrupted second step.
-	if(!forced && subject.moving_diagonally == FIRST_DIAG_STEP)
+	var/step_glide = 0
+	if(!forced && subject.animate_movement != NO_STEPS && !HAS_TRAIT(subject, TRAIT_NO_GLIDE))
+		if(subject.moving_diagonally == FIRST_DIAG_STEP)
+			return
+		// client/Move recalculates glide after SelfMove, once both diagonal
+		// components have resolved. Other movers already have their speed.
+		if(ismob(subject))
+			var/mob/walker = subject
+			if(walker.client?.moving)
+				return
+		step_glide = subject.glide_size
+	if(!update_video_view(step_glide))
+		stop_video_call()
+
+/datum/computer_file/program/communicator/proc/on_video_subject_glide(mob/subject, step_glide)
+	SIGNAL_HANDLER
+	if(!video_call_on || !video_feed || subject != video_subject || !subject.client?.moving || subject.moving_diagonally)
 		return
-	if(!update_video_view(!forced))
+	if(video_feed.camera_origin == get_turf(subject))
+		return
+	// set_glide_size sends the new value before assigning subject.glide_size.
+	if(!update_video_view(step_glide))
 		stop_video_call()
 
 /// Route only the approved viewer's perceived speech to the mounted camera.

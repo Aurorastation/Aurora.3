@@ -250,35 +250,73 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/map_view)
 				if(get_dist(previous, camera_origin) <= 1)
 					visible_turfs |= previous
 		camera_origin = origin
+	// Removing the trailing edge changes the southwest anchor even if the
+	// carrier is stationary. Compute both translations against the same anchor.
 	var/min_x = origin.x
 	var/min_y = origin.y
 	for(var/turf/visible as anything in visible_turfs)
 		min_x = min(min_x, visible.x)
 		min_y = min(min_y, visible.y)
-	if(!(scene.vis_contents ~= visible_turfs))
+	// A pickup can change a stack without changing the visible turfs.
+	update_item_stacks(visible_turfs, min_x, min_y, MUTATE_PLANE(GAME_PLANE, origin))
+	if(scene.vis_contents ~= visible_turfs)
+		if(previous_turf == origin)
+			return
+	else
 		scene.vis_contents = visible_turfs
-	if(previous_turf == origin)
-		return
-	// Both endpoints use the same southwest corner. Changing a second set
-	// of pixel offsets during the animation can displace the whole scene.
 	var/end_x = (1 + min_x - origin.x) * ICON_SIZE_X
 	var/end_y = (1 + min_y - origin.y) * ICON_SIZE_Y
+	// Replace any preceding pan. A transform lets the client interpolate
+	// fractional positions instead of rounding two independent pixel offsets.
+	animate(scene)
 	if(duration)
 		var/start_x = (1 + min_x - previous_turf.x) * ICON_SIZE_X
 		var/start_y = (1 + min_y - previous_turf.y) * ICON_SIZE_Y
-		// Rebase to the old camera position before starting the new pan.
-		// A separate zero-time animation can interrupt the previous step.
-		scene.pixel_x = start_x
-		scene.pixel_y = start_y
-		animate(scene, pixel_x = end_x, pixel_y = end_y, time = duration, easing = LINEAR_EASING, flags = ANIMATION_PARALLEL)
+		scene.transform = TRANSLATE_MATRIX(start_x, start_y)
+		animate(scene, transform = TRANSLATE_MATRIX(end_x, end_y), time = duration, easing = LINEAR_EASING)
 		// A client can still be drawing the last frames when the server timer
 		// fires. Let the next step replace this cleanup during continuous motion.
 		glide_timer = addtimer(CALLBACK(src, PROC_REF(finish_glide)), duration + 2 * world.tick_lag, TIMER_STOPPABLE)
 	else
-		if(previous_turf != origin)
-			animate(scene)
-		scene.pixel_x = end_x
-		scene.pixel_y = end_y
+		scene.transform = TRANSLATE_MATRIX(end_x, end_y)
+
+#define VIDEO_STACK_LIMIT 8
+
+/// Turf vis_contents draw tied items first-on-top. Restore the upper items in
+/// world order on the same moving scene, leaving turf and mob glides native.
+/atom/movable/screen/map_view/communicator/proc/update_item_stacks(list/visible_turfs, min_x, min_y, item_plane)
+	var/list/corrections = list()
+	var/list/stack = list()
+	for(var/turf/visible as anything in visible_turfs)
+		if(visible.vis_flags & VIS_HIDE)
+			continue
+		stack.Cut()
+		// Walk from the top and stop after finding one item beneath the
+		// correction limit. The native turf already draws the bottom item.
+		for(var/index in length(visible.contents) to 1 step -1)
+			var/obj/item/item = visible.contents[index]
+			if(!istype(item))
+				continue
+			if(item.layer != OBJ_LAYER || item.plane != item_plane || item.invisibility || (item.vis_flags & VIS_HIDE))
+				continue
+			if(item.throwing || item.alpha != 255 || item.render_target || item.render_source || (item.appearance_flags & RESET_TRANSFORM))
+				continue
+			if(item.last_move && item.glide_size > 0 && world.time < item.l_move_time + ICON_SIZE_ALL / item.glide_size * world.tick_lag)
+				continue
+			stack += item
+			if(length(stack) > VIDEO_STACK_LIMIT)
+				break
+		for(var/index in 1 to length(stack) - 1)
+			var/obj/item/item = stack[index]
+			var/mutable_appearance/copy = new(item.appearance)
+			copy.pixel_x += (visible.x - min_x) * ICON_SIZE_X
+			copy.pixel_y += (visible.y - min_y) * ICON_SIZE_Y
+			copy.layer = ABOVE_OBJ_LAYER - (ABOVE_OBJ_LAYER - OBJ_LAYER) * index / (VIDEO_STACK_LIMIT + 1)
+			corrections += copy.appearance
+	if(!(scene.overlays ~= corrections))
+		scene.overlays = corrections
+
+#undef VIDEO_STACK_LIMIT
 
 /atom/movable/screen/map_view/communicator/proc/finish_glide()
 	glide_timer = null
