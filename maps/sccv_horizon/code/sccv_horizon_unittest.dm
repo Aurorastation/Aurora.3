@@ -55,9 +55,9 @@
 		// IF YOU ARE GOING TO ADD MORE EXEMPT AREAS, HAVE A GOOD REASON AND MOVE THIS MESSAGE DOWN A LINE.
 	)
 
-/datum/unit_test/zas_area_test/sccv_horizon
+/datum/unit_test/milla_area_test/sccv_horizon
 	map_path = list("sccv_horizon")
 
-/datum/unit_test/zas_area_test/sccv_horizon/storage
-	name = "ZAS: Operations Bay"
+/datum/unit_test/milla_area_test/sccv_horizon/storage
+	name = "MILLA: Operations Bay"
 	area_path = /area/horizon/operations/warehouse

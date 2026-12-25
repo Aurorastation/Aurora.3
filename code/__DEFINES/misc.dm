@@ -267,7 +267,7 @@
 
 #define DEBUG_REF(D) (D ? "[REF(D)]|[D]] ([D.type])" : "NULL")
 
-// MultiZAS directions.
+// Multi-deck movement directions.
 #define NORTHUP (NORTH|UP)
 #define EASTUP (EAST|UP)
 #define SOUTHUP (SOUTH|UP)

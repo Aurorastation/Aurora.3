@@ -1,4 +1,6 @@
 /datum/gas_mixture
+	/// Set only on the live turf mixture, including when machinery retains this datum across a tick.
+	var/turf/simulated/milla_turf
 	///Associative list of gas moles.
 	///Gases with 0 moles are not tracked and are pruned by update_values()
 	var/list/gas
@@ -24,15 +26,18 @@
 	gas = list()
 
 /datum/gas_mixture/proc/get_gas(gasid)
+	milla_turf?.milla_read_air()
 	if(!gas.len)
 		return 0 //if the list is empty BYOND treats it as a non-associative list, which runtimes
 	return gas[gasid] * group_multiplier
 
 /datum/gas_mixture/proc/get_total_moles()
+	milla_turf?.milla_read_air()
 	return total_moles * group_multiplier
 
 ///Takes a gas string and the amount of moles to adjust by.  Calls update_values() if update isn't 0.
 /datum/gas_mixture/proc/adjust_gas(gasid, moles, update = 1)
+	milla_turf?.milla_watch_air(src)
 	if(moles == 0)
 		return
 
@@ -47,6 +52,7 @@
 
 ///Same as adjust_gas(), but takes a temperature which is mixed in with the gas.
 /datum/gas_mixture/proc/adjust_gas_temp(gasid, moles, temp, update = 1)
+	milla_turf?.milla_watch_air(src)
 	if(moles == 0)
 		return
 
@@ -89,8 +95,10 @@
 ///Merges all the gas from another mixture into this one.  Respects group_multipliers and adjusts temperature correctly.
 ///Does not modify giver in any way.
 /datum/gas_mixture/proc/merge(const/datum/gas_mixture/giver)
+	milla_turf?.milla_watch_air(src)
 	if(!giver)
 		return
+	giver.milla_turf?.milla_read_air()
 
 	if(abs(temperature-giver.temperature)>MINIMUM_TEMPERATURE_DELTA_TO_CONSIDER)
 		var/self_heat_capacity = heat_capacity()
@@ -110,6 +118,8 @@
 
 /// Equalizes mixtures using the full volumes and gas amounts of their groups.
 /datum/gas_mixture/proc/equalize(datum/gas_mixture/sharer)
+	milla_turf?.milla_watch_air(src)
+	sharer.milla_turf?.milla_watch_air(sharer)
 	var/our_heatcap = heat_capacity()
 	var/share_heatcap = sharer.heat_capacity()
 
@@ -136,6 +146,7 @@
 
 ///Returns the heat capacity of the gas mix based on the specific heat of the gases.
 /datum/gas_mixture/proc/heat_capacity()
+	milla_turf?.milla_read_air()
 	. = 0
 	for(var/g in gas)
 		. += gas_data.specific_heat[g] * gas[g]
@@ -144,6 +155,7 @@
 
 ///Adds or removes thermal energy. Returns the actual thermal energy change, as in the case of removing energy we can't go below TCMB.
 /datum/gas_mixture/proc/add_thermal_energy(var/thermal_energy)
+	milla_turf?.milla_watch_air(src)
 
 	if (total_moles == 0)
 		return 0
@@ -168,6 +180,7 @@
 
 ///Returns the ideal gas specific entropy of the whole mix. This is the entropy per mole of /mixed/ gas.
 /datum/gas_mixture/proc/specific_entropy()
+	milla_turf?.milla_read_air()
 	if (!gas.len || total_moles == 0)
 		return SPECIFIC_ENTROPY_VACUUM
 
@@ -194,6 +207,7 @@
  * and returns a fairly accurate entropy around room temperatures and pressures.
  */
 /datum/gas_mixture/proc/specific_entropy_gas(var/gasid)
+	milla_turf?.milla_read_air()
 	if (!(gasid in gas) || gas[gasid] == 0)
 		return SPECIFIC_ENTROPY_VACUUM	//that gas isn't here
 
@@ -218,6 +232,7 @@
 
 ///Removes moles from the gas mixture and returns a gas_mixture containing the removed air.
 /datum/gas_mixture/proc/remove(amount)
+	milla_turf?.milla_watch_air(src)
 	amount = min(amount, total_moles * group_multiplier) //Can not take more air than the gas mixture has!
 	if(amount <= 0)
 		return null
@@ -237,6 +252,7 @@
 
 ///Removes a ratio of gas from the mixture and returns a gas_mixture containing the removed air.
 /datum/gas_mixture/proc/remove_ratio(ratio, out_group_multiplier = 1)
+	milla_turf?.milla_watch_air(src)
 	if(ratio <= 0)
 		return null
 	out_group_multiplier = between(1, out_group_multiplier, group_multiplier)
@@ -265,6 +281,7 @@
 
 ///Removes moles from the gas mixture, limited by a given flag.  Returns a gax_mixture containing the removed air.
 /datum/gas_mixture/proc/remove_by_flag(flag, amount)
+	milla_turf?.milla_watch_air(src)
 	if(!flag || amount <= 0)
 		return
 
@@ -288,6 +305,7 @@
 
 ///Returns the amount of gas that has the given flag, in moles
 /datum/gas_mixture/proc/get_by_flag(flag)
+	milla_turf?.milla_read_air()
 	. = 0
 	for(var/g in gas)
 		if(gas_data.flags[g] & flag)
@@ -296,6 +314,8 @@
 ///Copies gas and temperature from another gas_mixture.
 /// If fast is TRUE, use a less accurate method that doesn't involve list iteraton.
 /datum/gas_mixture/proc/copy_from(const/datum/gas_mixture/sample, fast = FALSE)
+	milla_turf?.milla_watch_air(src)
+	sample.milla_turf?.milla_read_air()
 	gas = sample.gas.Copy()
 	temperature = sample.temperature
 	if (fast)
@@ -308,6 +328,8 @@
 ///Checks if we are within acceptable range of another gas_mixture to suspend processing or merge.
 /datum/gas_mixture/proc/compare(const/datum/gas_mixture/sample, var/vacuum_exception = 0)
 	if(!sample) return 0
+	milla_turf?.milla_read_air()
+	sample.milla_turf?.milla_read_air()
 
 	if(vacuum_exception)
 		// Special case - If one of the two is zero pressure, the other must also be zero.
@@ -360,20 +382,20 @@
 				LAZYADD(graphic_add, tile_overlay)
 	. = 0
 
-	var/heat_overlay = get_tile_overlay(GAS_HEAT)
+	var/heat_overlay = LAZYACCESS(tile_overlay_cache, GAS_HEAT)
 	//If it's hot add something
 	if(temperature >= CARBON_LIFEFORM_FIRE_RESISTANCE)
 		if(!(heat_overlay in graphic))
-			LAZYADD(graphic_add, heat_overlay)
+			LAZYADD(graphic_add, get_tile_overlay(GAS_HEAT))
 	else if (heat_overlay in graphic)
 		LAZYADD(graphic_remove, heat_overlay)
 
 	var/pressure = XGM_PRESSURE(src)
 
-	var/cold_overlay = get_tile_overlay(GAS_COLD)
+	var/cold_overlay = LAZYACCESS(tile_overlay_cache, GAS_COLD)
 	if(temperature <= FOGGING_TEMPERATURE && (pressure >= (ONE_ATMOSPHERE / 4)))
 		if(!(cold_overlay in graphic))
-			LAZYADD(graphic_add, cold_overlay)
+			LAZYADD(graphic_add, get_tile_overlay(GAS_COLD))
 	else if (cold_overlay in graphic)
 		LAZYADD(graphic_remove, cold_overlay)
 
@@ -414,6 +436,8 @@
 
 ///Simpler version of merge(), adjusts gas amounts directly and doesn't account for temperature or group_multiplier.
 /datum/gas_mixture/proc/add(datum/gas_mixture/right_side)
+	milla_turf?.milla_watch_air(src)
+	right_side.milla_turf?.milla_read_air()
 	for(var/g in right_side.gas)
 		gas[g] += right_side.gas[g]
 
@@ -423,6 +447,8 @@
 
 ///Simpler version of remove(), adjusts gas amounts directly and doesn't account for group_multiplier.
 /datum/gas_mixture/proc/subtract(datum/gas_mixture/right_side)
+	milla_turf?.milla_watch_air(src)
+	right_side.milla_turf?.milla_read_air()
 	for(var/g in right_side.gas)
 		gas[g] -= right_side.gas[g]
 
@@ -432,6 +458,7 @@
 
 ///Multiply all gas amounts by a factor.
 /datum/gas_mixture/proc/multiply(factor)
+	milla_turf?.milla_watch_air(src)
 	for(var/g in gas)
 		gas[g] *= factor
 
@@ -441,6 +468,7 @@
 
 ///Divide all gas amounts by a factor.
 /datum/gas_mixture/proc/divide(factor)
+	milla_turf?.milla_watch_air(src)
 	for(var/g in gas)
 		gas[g] /= factor
 
@@ -450,6 +478,8 @@
 
 ///Shares gas with another gas_mixture based on the amount of connecting tiles and a fixed lookup table.
 /datum/gas_mixture/proc/share_ratio(datum/gas_mixture/other, connecting_tiles, share_size = null, one_way = 0)
+	milla_turf?.milla_watch_air(src)
+	other.milla_turf?.milla_watch_air(other)
 	var/static/list/sharing_lookup_table = list(0.30, 0.40, 0.48, 0.54, 0.60, 0.66)
 	//Shares a specific ratio of gas between mixtures using simple weighted averages.
 	var/ratio = sharing_lookup_table[6]
@@ -540,6 +570,7 @@
 	return 1
 
 /datum/gas_mixture/proc/get_mass()
+	milla_turf?.milla_read_air()
 	for(var/g in gas)
 		. += gas[g] * gas_data.molar_mass[g] * group_multiplier
 

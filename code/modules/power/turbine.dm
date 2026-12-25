@@ -191,7 +191,7 @@
 		else if(overheat > 0)
 			overheat -= 2
 	rpm = 0.9 * rpm + 0.1 * rpmtarget
-	var/datum/gas_mixture/environment = inturf.return_air()
+	var/datum/gas_mixture/environment = inturf.return_air_for_machinery()
 	var/transfer_moles = environment.total_moles/10 * seconds_per_tick
 	var/datum/gas_mixture/removed = environment.remove(transfer_moles)
 	gas_contained.merge(removed)

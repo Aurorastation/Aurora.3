@@ -413,8 +413,7 @@
 	if(hotspot && !istype(T, /turf/space))
 		var/datum/gas_mixture/lowertemp = T.return_air()
 		lowertemp.temperature = max(lowertemp.temperature-2000, lowertemp.temperature / 2, T0C)
-		lowertemp.react()
-		qdel(hotspot)
+		T.apply_fire_protection()
 
 	var/amount_to_remove = max(1,round(amount * 0.5))
 

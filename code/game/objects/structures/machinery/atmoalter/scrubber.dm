@@ -78,7 +78,7 @@
 		if(holding)
 			environment = holding.air_contents
 		else if(loc)
-			environment = loc.return_air()
+			environment = loc.return_air_for_machinery()
 		else return
 
 		var/transfer_moles = min(1, volume_rate/environment.volume)*environment.total_moles
@@ -220,7 +220,7 @@
 
 	if(!loc)
 		return
-	var/datum/gas_mixture/environment = loc.return_air()
+	var/datum/gas_mixture/environment = loc.return_air_for_machinery()
 
 	var/transfer_moles = min(1, volume_rate/environment.volume)*environment.total_moles
 

@@ -4835,7 +4835,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /turf/simulated/floor/plating{
-	initial_gas = list("sulfur dioxide" = 21.8366)
+	initial_gas = list("sulfur_dioxide" = 21.8366)
 	},
 /area/shuttle/tret_industrial/main)
 "aHf" = (
@@ -10621,7 +10621,7 @@
 "pgD" = (
 /obj/structure/machinery/iff_beacon,
 /turf/simulated/floor/plating{
-	initial_gas = list("sulfur dioxide" = 21.8366)
+	initial_gas = list("sulfur_dioxide" = 21.8366)
 	},
 /area/shuttle/tret_industrial/main)
 "piW" = (
@@ -11241,7 +11241,7 @@
 	pixel_x = 6
 	},
 /turf/simulated/floor/plating{
-	initial_gas = list("sulfur dioxide" = 21.8366)
+	initial_gas = list("sulfur_dioxide" = 21.8366)
 	},
 /area/shuttle/tret_industrial/main)
 "rhs" = (
@@ -12648,7 +12648,7 @@
 "wmn" = (
 /obj/structure/machinery/shipsensors/weak,
 /turf/simulated/floor/plating{
-	initial_gas = list("sulfur dioxide" = 21.8366)
+	initial_gas = list("sulfur_dioxide" = 21.8366)
 	},
 /area/shuttle/tret_industrial/main)
 "wny" = (

@@ -13,6 +13,14 @@
 
 	muzzle_type = /obj/effect/projectile/muzzle/bullet
 
+/obj/projectile/bullet/on_ricochet(atom/A)
+	. = ..()
+	// A solid wall has no room air. Put the sparks on the incoming side.
+	var/turf/spark_turf = get_turf(src)
+	if(!spark_turf)
+		return
+	single_spark(spark_turf)
+
 /obj/projectile/bullet/on_hit(atom/target, blocked, def_zone)
 	if(isliving(target) && blocked < 100)
 		var/mob/living/L = target

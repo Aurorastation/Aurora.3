@@ -449,7 +449,7 @@ pixel_x = 10;
 	var/turf/simulated/location = loc
 	if(!istype(location))	return//returns if loc is not simulated
 
-	var/datum/gas_mixture/environment = location.return_air()
+	var/datum/gas_mixture/environment = location.return_air_for_machinery()
 
 	var/is_same_environment = TRUE
 	for(var/k in environment.gas)
@@ -554,7 +554,7 @@ pixel_x = 10;
 	if(breach_detection	== 0)
 		return 0
 
-	var/datum/gas_mixture/environment = location.return_air()
+	var/datum/gas_mixture/environment = location.return_air_for_machinery()
 	var/environment_pressure = XGM_PRESSURE(environment)
 	var/pressure_levels = TLV["pressure"]
 
@@ -748,7 +748,7 @@ pixel_x = 10;
 	var/list/environment_data = list()
 	data["has_environment"] = FALSE
 	if(istype(location))
-		var/datum/gas_mixture/environment = location.return_air()
+		var/datum/gas_mixture/environment = location.return_air_for_machinery()
 		var/total = environment.total_moles
 		data["has_environment"] = !!total
 		if(total)

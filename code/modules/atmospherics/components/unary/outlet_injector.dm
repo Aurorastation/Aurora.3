@@ -70,7 +70,7 @@
 
 	var/power_draw = -1
 	if(!loc) return FALSE
-	var/datum/gas_mixture/environment = loc.return_air()
+	var/datum/gas_mixture/environment = loc.return_air_for_machinery()
 
 	if(environment && air_contents.temperature > 0)
 		var/transfer_moles = (volume_rate/air_contents.volume)*air_contents.total_moles //apply flow rate limit
@@ -89,7 +89,7 @@
 	if(injecting || (stat & NOPOWER) || !loc)
 		return 0
 
-	var/datum/gas_mixture/environment = loc.return_air()
+	var/datum/gas_mixture/environment = loc.return_air_for_machinery()
 	if (!environment)
 		return 0
 
