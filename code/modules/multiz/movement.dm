@@ -348,6 +348,9 @@
 	// Anchored things don't fall.
 	if(anchored)
 		return FALSE
+	// An anchored restraint supports its occupant only while they are together.
+	if(buckled_to?.anchored && buckled_to.buckled == src && buckled_to.loc == loc)
+		return FALSE
 
 	if(is_supported_by_holder(dest))
 		return FALSE
