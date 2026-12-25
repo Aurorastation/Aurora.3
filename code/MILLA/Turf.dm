@@ -78,6 +78,23 @@
 /atom/proc/milla_read_air()
 	return return_air()
 
+/// Read pressure without materializing a persistent gas mixture for every mapped tile.
+/turf/proc/milla_pressure()
+	var/datum/gas_mixture/mixture = milla_read_air()
+	return XGM_PRESSURE(mixture)
+
+/turf/simulated/milla_pressure()
+	if(air)
+		return ..()
+	if(milla_registered)
+		var/response = SSair.milla_call("pressure", milla_key())
+		if(response != "seed")
+			return text2num(response)
+	var/moles = 0
+	for(var/gas_id in initial_gas)
+		moles += initial_gas[gas_id]
+	return moles * R_IDEAL_GAS_EQUATION * temperature / CELL_VOLUME
+
 /turf/simulated/milla_read_air()
 	if(!air)
 		make_air()

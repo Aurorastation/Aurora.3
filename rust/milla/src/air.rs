@@ -86,6 +86,10 @@ pub struct World {
     winds: HashMap<(Position, Position), f64>,
 }
 
+pub fn mixture_pressure(heats: &[f64], amounts: &[f64]) -> f64 {
+    amounts[..heats.len()].iter().sum::<f64>() * temperature(heats, amounts) * R_OVER_VOLUME
+}
+
 impl World {
     pub fn new(heats: Vec<f64>) -> Self {
         Self {
@@ -101,13 +105,7 @@ impl World {
     }
 
     fn pressure(&self, cell: &Cell) -> f64 {
-        self.mixture_pressure(&cell.amounts)
-    }
-
-    fn mixture_pressure(&self, amounts: &[f64]) -> f64 {
-        amounts[..self.heats.len()].iter().sum::<f64>()
-            * temperature(&self.heats, amounts)
-            * R_OVER_VOLUME
+        mixture_pressure(&self.heats, &cell.amounts)
     }
 
     pub fn set_outdoor_air(&mut self, pos: Position, target: Option<Vec<f64>>) {
@@ -465,7 +463,7 @@ impl World {
             breach_pushes.resize(nodes.len(), (0, 0.0));
             let settled_pressure: Vec<_> = result
                 .chunks_exact(width)
-                .map(|mix| self.mixture_pressure(mix))
+                .map(|mix| mixture_pressure(&self.heats, mix))
                 .collect();
             for &(i, j, dir, forward, reverse, _) in &transfers {
                 let a = &self.cells[&nodes[i]];

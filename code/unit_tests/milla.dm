@@ -37,6 +37,14 @@
 	SSair.milla_finish()
 	initial_energy += 3 * gas_data.specific_heat[GAS_NITROGEN] * T20C
 	var/fail_reason
+	// An effect may already have fetched this tile. The pressure read must not create a view.
+	var/datum/gas_mixture/previous_view = middle.air
+	var/pressure = middle.milla_pressure()
+	if(middle.air != previous_view || pressure <= 0)
+		fail_reason = "The pressure lookup changed the cached view or missed the gas entering the shaft ([pressure] kPa)."
+	var/datum/gas_mixture/sample_air = middle.milla_read_air()
+	if(abs(pressure - XGM_PRESSURE(sample_air)) > 0.01)
+		fail_reason = "The pressure lookup consumed or misreported the worker result."
 	if(tracer.loc != middle)
 		fail_reason = "The pressure pulse failed to carry a loose pen up one deck."
 	if(secured.loc != bottom)
@@ -154,8 +162,7 @@
 		// These two derelicts are intentionally mapped with depressurized rooms.
 		if(istype(T.loc, /area/hivebothub) || istype(T.loc, /area/idris_wreck))
 			continue
-		var/datum/gas_mixture/check_air = T.milla_read_air()
-		if(XGM_PRESSURE(check_air) < 50)
+		if(T.milla_pressure() < 50)
 			continue
 		for(var/d in GLOB.gzn_check)
 			var/turf/N = get_zstep(T, d)
@@ -164,8 +171,7 @@
 			// The drydock shuttle maps airless floor within its pressure hull.
 			if(istype(T.loc, /area/shuttle/decrepit_shipyard_shuttle) && N.loc == T.loc && istype(N, /turf/simulated/floor))
 				continue
-			var/datum/gas_mixture/neighbor_air = N.milla_read_air()
-			if(XGM_PRESSURE(neighbor_air) >= 1)
+			if(N.milla_pressure() >= 1)
 				continue
 			leaks++
 			if(length(examples) < 12)

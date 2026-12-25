@@ -422,6 +422,14 @@ impl Server {
                 Ok("OK".into())
             }
             "finish" => self.publish(),
+            "pressure" => {
+                let pos = position(data).ok_or("invalid position")?;
+                let Some(mix) = self.unread.get(&pos) else {
+                    return Ok("seed".into());
+                };
+                let heats = &self.registry.as_ref().ok_or("no registry")?.0;
+                Ok(air::mixture_pressure(heats, mix).to_string())
+            }
             "tile" => {
                 let pos = position(data).ok_or("invalid position")?;
                 Ok(self.take_air(pos).unwrap_or_else(|| "[]".into()))
@@ -528,7 +536,17 @@ mod tests {
             let total: f64 = cells.values().map(|c| c[i]).sum();
             assert!((total - want).abs() < 1e-6);
         }
+        let pressure = s
+            .request("pressure", "1,1,1")
+            .unwrap()
+            .parse::<f64>()
+            .unwrap();
+        let expected = &s.unread[&Position(1, 1, 1)];
+        let moles = expected[0] + expected[1];
+        let temp = expected[2] / (expected[0] * 20.0 + expected[1] * 40.0);
+        assert!((pressure - moles * temp * 8.31 / 2500.0).abs() < 1e-6);
         let row = s.request("tile", "1,1,1").unwrap();
+        assert_eq!(s.request("pressure", "1,1,1").unwrap(), "seed");
         assert_ne!(row, "[]");
         assert_ne!(s.request("tiles", "1,1,1 2,1,1").unwrap(), "[]");
         assert_eq!(s.request("page", "").unwrap(), "[]");
