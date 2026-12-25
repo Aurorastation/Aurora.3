@@ -141,7 +141,7 @@
 	var/active = is_operational() && linked_pad && !QDELETED(linked_pad) && linked_pad.is_operational()
 	if(active)
 		AddOverlays(image('icons/obj/machinery/telecomms.dmi', "hub_lights"))
-		AddOverlays(emissive_appearance('icons/obj/machinery/telecomms.dmi', "hub_lights"))
+		AddOverlays(emissive_appearance('icons/obj/machinery/telecomms.dmi', "hub_lights", src))
 	var/warn_pod = active && (linked_pad.has_incoming_pod() || linked_pad.has_scheduled_departure())
 	if(landing_alarm && landing_alarm.on != !!warn_pod)
 		landing_alarm.toggle_state()

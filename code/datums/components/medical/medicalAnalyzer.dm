@@ -206,6 +206,15 @@
 	// Brain activity.
 	var/brain_status = H.get_brain_status()
 	dat += "Brain activity: [brain_status]"
+	var/hearing_result = H.get_hearing_scan_result()
+	switch(H.get_hearing_scan_color())
+		if("red")
+			hearing_result = SPAN_SCAN_RED(hearing_result)
+		if("orange")
+			hearing_result = SPAN_SCAN_ORANGE(hearing_result)
+		else
+			hearing_result = SPAN_SCAN_GREEN(hearing_result)
+	dat += "Hearing: [hearing_result]"
 	var/brain_result = H.get_brain_result()
 
 	if(sound_scan)

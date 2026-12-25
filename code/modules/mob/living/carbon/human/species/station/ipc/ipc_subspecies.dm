@@ -135,7 +135,6 @@
 	name = SPECIES_IPC_G1
 	short_name = "ind"
 	name_plural = "Industrials"
-	bald = 1
 	bodytype = BODYTYPE_IPC_INDUSTRIAL
 	species_height = HEIGHT_CLASS_HUGE
 	height_min = 180
@@ -174,7 +173,7 @@
 		)
 
 	flags = IS_IPC | ACCEPTS_COOLER
-	appearance_flags = HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
+	appearance_flags = HAS_HAIR_COLOR |HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
 
 	maneuvers = list(
 		/singleton/maneuver/leap/industrial,
@@ -630,7 +629,7 @@
 
 	grab_mod = 1.1 // Smooth, fast
 
-	appearance_flags = HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
+	appearance_flags = HAS_HAIR_COLOR | HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
 	flags = IS_IPC | NO_SLIP
 
 	examine_color = "#ff00ff"
