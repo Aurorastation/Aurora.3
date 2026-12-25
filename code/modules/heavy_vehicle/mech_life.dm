@@ -35,7 +35,7 @@
 	if(C)
 		powered = drain_cell_power(calc_power_draw()) > 0
 		if(powered && C.percent() <= 15)
-			queue_voice_alarm('sound/mecha/betty_low_power.ogg', 1.9 SECONDS, 30 SECONDS)
+			queue_voice_alarm('sound/mecha/lowpowernano.ogg', 1.9 SECONDS, 30 SECONDS)
 
 	if(!powered)
 		//Shut down all systems

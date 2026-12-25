@@ -198,7 +198,7 @@
 	else
 		var/ratio = get_blocked_ratio(null, DAMAGE_BURN, null, (4-severity) * 20)
 		emp_damage += round((12 - (severity*3))*( 1 - ratio))
-		queue_voice_alarm('sound/mecha/betty_emp.ogg', 2.9 SECONDS, 12 SECONDS)
+		queue_voice_alarm('sound/mecha/critnano.ogg', 2.9 SECONDS, 12 SECONDS)
 
 	update_emp_protection()
 
@@ -243,7 +243,7 @@
 		if(!get_filter("mech_heat_shimmer"))
 			add_filter("mech_heat_shimmer", 5, wave_filter(x = 0, y = 1, size = 1, offset = 0))
 			animate(get_filter("mech_heat_shimmer"), offset = 1, time = 1 SECOND, loop = -1)
-			queue_voice_alarm('sound/mecha/betty_overheat.ogg', 2.0 SECONDS, 15 SECONDS)
+			queue_voice_alarm('sound/mecha/critnano.ogg', 2.0 SECONDS, 15 SECONDS)
 	else
 		remove_filter("mech_heat_shimmer")
 

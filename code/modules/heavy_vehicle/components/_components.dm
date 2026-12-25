@@ -110,33 +110,33 @@
 /obj/item/mech_component/chassis/get_damage_alarm_sound(var/damage_tier)
 	switch(damage_tier)
 		if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
-			return list('sound/mecha/betty_hull_damaged.ogg', 2.2 SECONDS)
+			return list('sound/mecha/critdestrnano.ogg', 2.2 SECONDS)
 		if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
-			return list('sound/mecha/betty_hull_critical.ogg', 1.9 SECONDS)
+			return list('sound/mecha/critdestr.ogg', 1.9 SECONDS)
 	return null
 
 /obj/item/mech_component/sensors/get_damage_alarm_sound(var/damage_tier)
 	switch(damage_tier)
 		if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
-			return list('sound/mecha/betty_sensors_damaged.ogg', 2.1 SECONDS)
+			return list('sound/mecha/critdestrnano.ogg', 2.1 SECONDS)
 		if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
-			return list('sound/mecha/betty_sensors_critical.ogg', 2.1 SECONDS)
+			return list('sound/mecha/critdestr.ogg', 2.1 SECONDS)
 	return null
 
 /obj/item/mech_component/manipulators/get_damage_alarm_sound(var/damage_tier)
 	switch(damage_tier)
 		if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
-			return list('sound/mecha/betty_arms_damaged.ogg', 2.4 SECONDS)
+			return list('sound/mecha/critdestrnano.ogg', 2.4 SECONDS)
 		if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
-			return list('sound/mecha/betty_arms_critical.ogg', 2.0 SECONDS)
+			return list('sound/mecha/weapdestrnano.ogg', 2.0 SECONDS)
 	return null
 
 /obj/item/mech_component/propulsion/get_damage_alarm_sound(var/damage_tier)
 	switch(damage_tier)
 		if(MECH_COMPONENT_DAMAGE_DAMAGED_BAD)
-			return list('sound/mecha/betty_legs_damaged.ogg', 2.2 SECONDS)
+			return list('sound/mecha/critdestrnano.ogg', 2.2 SECONDS)
 		if(MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL)
-			return list('sound/mecha/betty_legs_critical.ogg', 2.3 SECONDS)
+			return list('sound/mecha/critdestr.ogg', 2.3 SECONDS)
 	return null
 
 /// Refreshes the parent mech or frame appearance when this component crosses a damage visual threshold.
