@@ -53,3 +53,6 @@ author: TheGreyWolf
 changes:
   - bugfix: "Fixed IPC sometimes not being able to be examined."
   - bugfix: "Fixed Xion coolers not working in space."
+  - bugfix: "Positronics now keep their name when removed from the IPC chassis."
+  - bugfix: "Fixed IPC/positronics being listed twice in the ghost follow menu."
+  - bugfix: "Fixed positronic brains duplicating its examine text."

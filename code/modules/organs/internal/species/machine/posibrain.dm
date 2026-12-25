@@ -99,6 +99,7 @@
 
 /obj/item/organ/internal/machine/posibrain/die()
 	. = ..()
+	setup_brain()
 	to_chat(owner, SPAN_MACHINE_DANGER(FONT_LARGE("Your damage failsafes activate; your thought processes grind to a halt as your consciousness is cut off from the exterior world. No sensation or external input reaches you anymore.")))
 	to_chat(owner, SPAN_DANGER(FONT_LARGE("You are now in an emergency low power mode, so that your posibrain can still survive despite your chassis being destroyed.")))
 	owner?.mind?.transfer_to(stored_mmi.brainmob)
@@ -147,6 +148,8 @@
 
 /obj/item/organ/internal/machine/posibrain/removed(var/mob/living/user)
 	if(stored_mmi)
+		if(owner)
+			setup_brain()
 		stored_mmi.forceMove(get_turf(src))
 		if(owner.mind)
 			owner.mind.transfer_to(stored_mmi.brainmob)
@@ -159,9 +162,13 @@
 	qdel(src)
 
 /obj/item/organ/internal/machine/posibrain/proc/setup_brain()
+	if(!stored_mmi?.brainmob)
+		return
 	if(owner)
-		stored_mmi.brainmob.real_name = owner.name
-		stored_mmi.brainmob.name = stored_mmi.brainmob.real_name
+		// Refresh the chassis identity before transfer, but preserve an occupant already in the brain.
+		if(!stored_mmi.brainmob.mind && !stored_mmi.brainmob.key)
+			stored_mmi.brainmob.set_name(owner.real_name)
+		stored_mmi.name = "[initial(stored_mmi.name)]: [stored_mmi.brainmob.real_name]"
 		update_from_mmi()
 	else
 		stored_mmi.forceMove(get_turf(src))
