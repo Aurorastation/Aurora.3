@@ -100,7 +100,7 @@ GLOBAL_LIST_EMPTY(mecha_icon_cache)
 	var/burn_dominant = (comp.burn_damage > comp.brute_damage)
 	return "[burn_dominant ? "burn" : "brute"]_[comp.damage_state]"
 
-/// Returns a cached silhouette-masked crack/scorch overlay image for a damaged component.
+/// Should returns a cached silhouette-masked crack/scorch overlay image for a damaged component. Just returns the regular armor damage overlay until someone sprites proper ones.
 /proc/get_mech_damage_overlay(var/cache_key, var/cache_icon, var/obj/item/mech_component/comp, var/overlay_layer)
 	var/dmg_state = get_mech_damage_decal_state(comp)
 	if(!dmg_state)
@@ -108,7 +108,7 @@ GLOBAL_LIST_EMPTY(mecha_icon_cache)
 	var/use_key = "dmg2-[cache_key]-[cache_icon]-[dmg_state]-[overlay_layer]"
 	if(!GLOB.mecha_image_cache[use_key])
 		var/icon/base_icon = new /icon(cache_icon, cache_key)
-		var/icon/dmg_icon = new /icon('icons/mecha/mech_damage_decals.dmi', dmg_state)
+		var/icon/dmg_icon = new /icon('icons/effects/item_damage.dmi', 5) //Pass this dmg_state, when we have proper sprites.
 		if(base_icon.Width() != dmg_icon.Width() || base_icon.Height() != dmg_icon.Height())
 			dmg_icon.Scale(base_icon.Width(), base_icon.Height())
 		base_icon.Blend(rgb(255, 255, 255), ICON_ADD)
