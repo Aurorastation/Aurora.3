@@ -54,3 +54,4 @@ changes:
   - bugfix: "Fixed the off-hand from wielding sometimes being dropped on the floor."
   - bugfix: "Fixed grabs sometimes dropping on the floor or into disposal improperly."
   - bugfix: "Fixed dragging people in space."
+  - bugfix: "Neck grabs/chokeholds should now properly make the other person drop their grabs."

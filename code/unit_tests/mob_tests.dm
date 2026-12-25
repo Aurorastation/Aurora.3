@@ -905,6 +905,8 @@
 	TEST_ASSERT(!QDELETED(grip), "Could not establish the passive grip.")
 	TEST_ASSERT(QDELETED(old_drift) && !victim.GetComponent(/datum/component/drift), "Catching a drifting victim did not stop its loop.")
 	TEST_ASSERT(SEND_SIGNAL(victim, COMSIG_MOVABLE_SPACEMOVE, NORTHEAST, TRUE) & COMSIG_MOVABLE_STOP_SPACEMOVE, "A held victim was allowed to drift independently.")
+	var/obj/item/grab/reciprocal = victim.make_grab(user, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(reciprocal) && !QDELETED(grip), "Mutual passive holds were not preserved.")
 	victim.weakened = 2
 	victim.update_canmove()
 	TEST_ASSERT(!victim.canmove && victim.lying, "A passive grip bypassed knockdown and movement restrictions.")
@@ -912,8 +914,27 @@
 	victim.resting = FALSE
 	victim.update_canmove()
 	TEST_ASSERT(victim.canmove && !victim.lying, "A passive grip preserved stale knockdown effects.")
+	TEST_ASSERT(grip.transfer(/singleton/grab/normal/struggle), "Could not tighten the mutual passive hold.")
+	TEST_ASSERT(!QDELETED(reciprocal) && victim.is_holding(reciprocal), "An earlier grab stage forcibly released the victim's grip.")
+	var/obj/item/non_removable_item = new(T)
+	non_removable_item.canremove = FALSE
+	TEST_ASSERT(victim.put_in_inactive_hand(non_removable_item), "Could not equip the non-removable item.")
 	TEST_ASSERT(grip.transfer(/singleton/grab/normal/neck), "Could not enter a chokehold.")
 	TEST_ASSERT(victim.restrained() && !victim.canmove, "A chokehold did not immediately restrain the victim.")
+	grip.current_grab.process_effect(grip)
+	TEST_ASSERT(QDELETED(reciprocal) && !length(victim.get_active_grabs()), "A chokehold did not release the victim's outgoing grab.")
+	TEST_ASSERT(victim.is_holding(non_removable_item), "A chokehold bypassed an ordinary item's unequip restriction.")
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "Dropping the victim's outgoing grip released the incoming chokehold.")
+	// Bypass creation checks to simulate acquiring another grip during strangling.
+	reciprocal = new(victim, user, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(reciprocal), "Could not construct the stranglehold fixture.")
+	TEST_ASSERT(grip.transfer(/singleton/grab/normal/kill), "Could not enter a stranglehold.")
+	grip.choking = TRUE
+	grip.current_grab.process_effect(grip)
+	TEST_ASSERT(QDELETED(reciprocal) && !length(victim.get_active_grabs()), "An active stranglehold did not release a newly acquired grab.")
+	TEST_ASSERT(victim.is_holding(non_removable_item), "An active stranglehold bypassed an ordinary item's unequip restriction.")
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "Releasing the victim's grab released the incoming stranglehold.")
+	qdel(non_removable_item)
 	TEST_ASSERT(grip.transfer(/singleton/grab/normal/passive), "Could not relax the grip.")
 	TEST_ASSERT(!victim.restrained() && victim.canmove, "Relaxing the grip left stale restraint or movement restrictions.")
 	grip.transfer(/singleton/grab/normal/aggressive)
