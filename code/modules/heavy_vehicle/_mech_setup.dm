@@ -41,3 +41,6 @@ GLOBAL_LIST_EMPTY(mecha_damage_overlay_cache)
 #define MECH_POWER_OFF 0
 #define MECH_POWER_TRANSITION 1
 #define MECH_POWER_ON 2
+
+// Max queued voice alarms per mech to avoid long delayed backlogs.
+#define MAX_MECH_VOICE_QUEUE 4

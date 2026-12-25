@@ -324,6 +324,8 @@
 	toggled = !toggled
 	owner.hatch_closed = toggled
 	playsound(owner.loc, owner.hatch_closed ? 'sound/mecha/hatch-door-close.ogg' : 'sound/effects/air_seal.ogg', 75, 1)
+	if(!owner.hatch_closed)
+		owner.spill_cockpit_blood()
 	if(notify_user)
 		notify_user(usr, SPAN_NOTICE("The [owner.body.hatch_descriptor] is now [owner.hatch_closed ? "closed" : "open" ]."))
 	update_icon()
