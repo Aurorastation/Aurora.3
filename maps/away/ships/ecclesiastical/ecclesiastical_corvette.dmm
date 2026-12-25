@@ -184,8 +184,6 @@
 	name = "Sidearm Ammunition";
 	req_access = list(268)
 	},
-/obj/item/grenade/smokebomb,
-/obj/item/grenade/smokebomb,
 /obj/item/ammo_magazine/a357,
 /obj/item/ammo_magazine/a357,
 /obj/item/ammo_magazine/a357,
@@ -871,7 +869,7 @@
 	pixel_x = 13;
 	pixel_y = 27
 	},
-/obj/structure/machinery/optable,
+/obj/structure/machinery/optable/robotics,
 /turf/simulated/floor/plating,
 /area/ship/ecclesiastical_corvette/infirmary)
 "eK" = (
@@ -957,12 +955,6 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
-/obj/item/clothing/under/dressshirt/axiom_tunic/ecclesiastical,
-/obj/item/clothing/under/dressshirt/axiom_tunic/green,
-/obj/item/clothing/under/dressshirt/axiom_tunic/blue_trim,
-/obj/item/clothing/under/dressshirt/axiom_tunic/blue,
-/obj/item/clothing/under/dressshirt/axiom_tunic/black,
-/obj/item/clothing/under/dressshirt/axiom_tunic,
 /obj/item/clothing/accessory/scarf{
 	color = "#4D6857"
 	},
@@ -1674,6 +1666,10 @@
 /obj/structure/machinery/light/small{
 	dir = 4
 	},
+/obj/structure/machinery/computer/guestpass{
+	pixel_x = 32;
+	pixel_y = 2
+	},
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/infirmary)
 "ie" = (
@@ -1800,9 +1796,6 @@
 /obj/item/storage/backpack/industrial,
 /obj/item/storage/backpack/industrial,
 /obj/item/storage/backpack/industrial,
-/obj/item/storage/backpack/industrial,
-/obj/item/storage/backpack/industrial,
-/obj/item/storage/backpack/industrial,
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
 /obj/item/flashlight/lantern,
@@ -1895,7 +1888,13 @@
 	pixel_x = -6;
 	pixel_y = 3
 	},
-/turf/simulated/floor/tiled/dark/full,
+/obj/effect/floor_decal/corner/yellow{
+	dir = 6
+	},
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "jr" = (
 /obj/structure/machinery/atmospherics/portables_connector{
@@ -2343,6 +2342,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/spline/plain/red,
+/obj/effect/overmap/visitable/ship/landable/ecclesiastical,
 /turf/simulated/floor/tiled/gridded,
 /area/shuttle/ecclesiastical)
 "mQ" = (
@@ -2485,12 +2485,11 @@
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/cargo)
 "nn" = (
-/obj/structure/machinery/vending/medical/low_supply{
-	req_access = list(268)
-	},
 /obj/structure/sign/flag/trinaryperfection{
 	pixel_y = 32
 	},
+/obj/effect/floor_decal/industrial/outline/medical,
+/obj/structure/machinery/iv_drip,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
 "nr" = (
@@ -2653,7 +2652,9 @@
 	pixel_x = -2;
 	pixel_y = -11
 	},
-/turf/simulated/floor/tiled/dark/full,
+/obj/effect/floor_decal/corner/yellow,
+/obj/effect/floor_decal/spline/plain/corner/red,
+/turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "ol" = (
 /obj/structure/lattice/catwalk/indoor,
@@ -3100,12 +3101,16 @@
 	pixel_y = 4;
 	pixel_x = 2
 	},
-/obj/item/storage/firstaid/large/adv{
-	pixel_x = 1;
-	pixel_y = -3
-	},
 /obj/structure/reagent_dispensers/peppertank/spacecleaner{
 	pixel_y = 32
+	},
+/obj/item/flora/pottedplant_small/subterranean{
+	pixel_x = 9;
+	pixel_y = -9
+	},
+/obj/item/storage/firstaid/large{
+	pixel_x = 1;
+	pixel_y = -1
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
@@ -3850,7 +3855,11 @@
 	pixel_x = -15;
 	pixel_y = 11
 	},
-/turf/simulated/floor/tiled/dark/full,
+/obj/effect/floor_decal/corner/yellow{
+	dir = 10
+	},
+/obj/effect/floor_decal/spline/plain/red,
+/turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "vC" = (
 /obj/structure/machinery/appliance/cooker/oven,
@@ -4033,7 +4042,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/computer/ship/engines/terminal{
-	req_access = list(209);
+	req_access = list(268);
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
@@ -4804,6 +4813,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-8"
 	},
+/obj/structure/machinery/hologram/holopad,
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/infirmary)
 "Ct" = (
@@ -5150,10 +5160,10 @@
 /area/ship/ecclesiastical_corvette/equipment)
 "Eu" = (
 /obj/effect/floor_decal/industrial/outline/medical,
-/obj/structure/machinery/iv_drip,
 /obj/structure/fireaxecabinet/north{
 	pixel_y = 29
 	},
+/obj/structure/bed/roller,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
 "Ev" = (
@@ -5736,16 +5746,16 @@
 /area/ship/ecclesiastical_corvette/bridge)
 "HJ" = (
 /obj/structure/table/reinforced/steel,
+/obj/item/storage/box/unique/sharps{
+	pixel_x = -6;
+	pixel_y = 12
+	},
 /obj/item/storage/box/bodybags{
 	pixel_x = 6;
-	pixel_y = 9
+	pixel_y = 8
 	},
 /obj/item/storage/box/gloves{
-	pixel_x = 6;
-	pixel_y = 1
-	},
-/obj/item/flora/pottedplant_small/subterranean{
-	pixel_x = -6
+	pixel_x = 6
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
@@ -5863,7 +5873,14 @@
 	pixel_x = -23;
 	dir = 8;
 	id = "ecclesiastical_propulsion_vent";
-	name = "Propulsion Chamber Vent"
+	name = "Propulsion Chamber Vent";
+	pixel_y = -3
+	},
+/obj/structure/machinery/button/ignition{
+	id = "ecclesiastical_igniter_tank";
+	pixel_y = 9;
+	dir = 4;
+	pixel_x = -23
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/propulsion)
@@ -6225,6 +6242,18 @@
 /obj/item/clothing/mask/trinary_mask,
 /obj/item/clothing/mask/trinary_mask,
 /obj/structure/extinguisher_cabinet/west,
+/obj/item/clothing/accessory/poncho/trinary/shouldercape,
+/obj/item/clothing/accessory/poncho/trinary/shouldercape,
+/obj/item/clothing/accessory/poncho/trinary,
+/obj/item/clothing/accessory/poncho/trinary,
+/obj/item/clothing/accessory/poncho/trinary/blue,
+/obj/item/clothing/accessory/poncho/trinary/blue,
+/obj/item/clothing/accessory/poncho/trinary/shouldercape/blue,
+/obj/item/clothing/accessory/poncho/trinary/shouldercape/blue,
+/obj/item/clothing/accessory/poncho/trinary/pellegrina,
+/obj/item/clothing/accessory/poncho/trinary/pellegrina,
+/obj/item/clothing/accessory/poncho/trinary/pellegrina/blue,
+/obj/item/clothing/accessory/poncho/trinary/pellegrina/blue,
 /turf/simulated/floor,
 /area/ship/ecclesiastical_corvette/cargo)
 "KV" = (
@@ -6629,6 +6658,10 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/aft)
 "NQ" = (
+/obj/structure/machinery/sparker{
+	id = "ecclesiastical_igniter_tank";
+	pixel_x = -10
+	},
 /turf/simulated/floor/reinforced/carbon_dioxide,
 /area/ship/ecclesiastical_corvette/propulsion)
 "NR" = (
@@ -6686,6 +6719,10 @@
 /obj/item/clothing/head/helmet/guardian/blue,
 /obj/item/clothing/head/helmet/guardian/blue,
 /obj/item/clothing/head/helmet/guardian/blue,
+/obj/item/clothing/accessory/holster/hip/brown,
+/obj/item/clothing/accessory/holster/hip/brown,
+/obj/item/clothing/accessory/holster/armpit/brown,
+/obj/item/clothing/accessory/holster/armpit/brown,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "Ob" = (
@@ -7330,21 +7367,11 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/cargo)
 "Tc" = (
-/obj/structure/table/reinforced/steel,
-/obj/item/storage/box/unique/sharps{
-	pixel_y = 17;
-	pixel_x = -5
-	},
-/obj/item/stack/nanopaste{
-	pixel_x = 13;
-	pixel_y = 5
-	},
-/obj/item/storage/firstaid/combat{
-	pixel_x = -3;
-	pixel_y = 4
-	},
 /obj/structure/sign/flag/salamasian_republic{
 	pixel_y = 32
+	},
+/obj/structure/machinery/vending/medical/low_supply{
+	req_access = list(268)
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
@@ -7415,10 +7442,6 @@
 "TD" = (
 /obj/structure/machinery/sleeper{
 	dir = 8
-	},
-/obj/structure/machinery/computer/guestpass{
-	pixel_x = 31;
-	pixel_y = -7
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
@@ -7719,6 +7742,12 @@
 	gps_prefix = "EAV";
 	gpstag = "EAV5"
 	},
+/obj/item/stack/barricade/full{
+	pixel_y = 8
+	},
+/obj/item/stack/barricade/full{
+	pixel_y = 8
+	},
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "UM" = (
@@ -7896,7 +7925,12 @@
 /obj/item/storage/belt/security/full/alt/revolver,
 /obj/item/storage/belt/security/full/alt/revolver,
 /obj/item/storage/belt/security/full/alt/revolver,
-/obj/item/stack/barricade/full,
+/obj/item/clothing/accessory/holster/utility/machete,
+/obj/item/clothing/accessory/holster/utility/machete,
+/obj/item/material/hatchet/machete/deluxe,
+/obj/item/material/hatchet/machete/deluxe,
+/obj/item/grenade/smokebomb,
+/obj/item/grenade/smokebomb,
 /turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/equipment)
 "VO" = (
@@ -7943,6 +7977,25 @@
 /obj/item/reagent_containers/hypospray,
 /obj/item/reagent_containers/syringe/antiparasitic,
 /obj/item/storage/box/syringes,
+/obj/item/reagent_containers/blood/OMinus,
+/obj/item/reagent_containers/blood/OMinus,
+/obj/item/reagent_containers/blood/OMinus,
+/obj/item/reagent_containers/blood/sbs,
+/obj/item/reagent_containers/inhaler/pneumalin,
+/obj/item/reagent_containers/inhaler/pneumalin,
+/obj/item/tank/oxygen/yellow,
+/obj/item/tank/oxygen/yellow,
+/obj/item/clothing/mask/breath/medical,
+/obj/item/clothing/mask/breath/medical,
+/obj/item/stack/nanopaste,
+/obj/item/storage/firstaid/combat,
+/obj/item/vitals_monitor,
+/obj/item/vitals_monitor,
+/obj/item/vitals_monitor,
+/obj/item/robotanalyzer,
+/obj/item/robotanalyzer,
+/obj/item/suit_cooling_unit,
+/obj/item/suit_cooling_unit,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/infirmary)
 "VW" = (
@@ -8006,7 +8059,13 @@
 	pixel_x = 6;
 	pixel_y = 3
 	},
-/turf/simulated/floor/tiled/dark/full,
+/obj/effect/floor_decal/corner/yellow{
+	dir = 6
+	},
+/obj/effect/floor_decal/spline/plain/red{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/gridded,
 /area/ship/ecclesiastical_corvette/crew_quarters)
 "Wd" = (
 /obj/structure/lattice/catwalk/indoor,
@@ -8279,9 +8338,6 @@
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/captain_quarters)
 "Ye" = (
-/obj/structure/closet/crate/drop{
-	name = "Mission Supplies"
-	},
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/item/material/folding_table,
 /obj/item/material/folding_table,
@@ -8331,6 +8387,7 @@
 /obj/item/versebook/templeist{
 	pixel_x = -7
 	},
+/obj/structure/table/rack,
 /turf/simulated/floor,
 /area/ship/ecclesiastical_corvette/cargo)
 "Yg" = (

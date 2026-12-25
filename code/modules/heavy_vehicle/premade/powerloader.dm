@@ -27,7 +27,7 @@
 
 /mob/living/heavy_vehicle/premade/ripley/loader/ecclesiastical
 	name = "ecclesiastical powerloader"
-	e_color = COLOR_BLUE_LIGHT
+	e_color = COLOR_PALE_YELLOW
 
 /mob/living/heavy_vehicle/premade/ripley/loader/tcaf
 	name = "TCAF powerloader"

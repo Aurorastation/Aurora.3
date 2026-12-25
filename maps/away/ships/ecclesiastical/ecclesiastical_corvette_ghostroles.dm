@@ -4,8 +4,8 @@
 	desc = "You are a regular member of the Order of Guardians, a body constituting the military arm \
 		of the Trinary Perfection and the Ecclesiastical Authority of Axiom. Your ship has been directed \
 		to travel far from Axiom to seek and destroy hivebots wherever found, and to act in the best interests \
-		of the faith and every free synthetic! Otherwise, you get paid to sit around in a dingy frigate for a \
-		few months with intermittent sessions of mutiliating hivebots."
+		of the faith and every free synthetic! Mostly, you get paid to sit around in a dingy frigate \
+		with intermittent sessions of mutiliating hivebots."
 	tags = list("External")
 	mob_name_prefix = "G-R. "
 
@@ -28,10 +28,10 @@
 	shoes = /obj/item/clothing/shoes/jackboots
 	back = /obj/item/storage/backpack/industrial
 	id = /obj/item/card/id
-	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1,
-		/obj/item/clothing/accessory/holster/hip = 1)
+	accessory = /obj/item/clothing/accessory/holster/hip
 	l_ear = /obj/item/radio/headset/ship
-	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/axiom = 1)
+	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/axiom = 1, \
+	/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1)
 
 /obj/outfit/admin/guardian_regular/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
@@ -70,7 +70,7 @@
 	name = "Guardian Captain"
 	short_name = "guardian_captain"
 	desc = "You are a Captain of the Order of Guardians, an officer in command of a Corkfell-class \
-		corvete sent throughout the stars to hunt the enemies of the faith: heretics, hivebot abominations, \
+		frigate sent throughout the stars to hunt the enemies of the faith: heretics, hivebot abominations, \
 		synthetic-slaving pirates, and all the rest. Live with piety and grace, push the evils of the world \
 		just a degree further from that which you hold dear, and perhaps you can return to the holy city of \
 		Providence and find success in politics..."
@@ -95,10 +95,11 @@
 	shoes = /obj/item/clothing/shoes/jackboots
 	back = /obj/item/storage/backpack/satchel/leather
 	id = /obj/item/card/id
-	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1,
-		/obj/item/clothing/accessory/holster/hip = 1)
+	accessory = /obj/item/clothing/accessory/holster/hip
 	l_ear = /obj/item/radio/headset/ship
-	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/axiom = 1, /obj/item/gun/projectile/revolver/mateba = 1, /obj/item/ammo_magazine/a454 = 4)
+	backpack_contents = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1, \
+	/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/axiom = 1, /obj/item/gun/projectile/revolver/mateba = 1, \
+	/obj/item/ammo_magazine/a454 = 4)
 
 /datum/ghostspawner/human/ecclesiastical_missionary
 	name = "Ecclesiastical Missionary"
@@ -106,7 +107,7 @@
 	desc = "You are a missionary operating on behalf of the Trinary Perfection, having been assigned \
 		to a Corkfell-class frigate to provide chaplaincy for the Guardians on-board, and salvation \
 		to any potential converts you may encounter on the ship's path. This is a dark, dirty, miserable \
-		little ship, but does the fate of Saint Patricia Corkfell's not teach us the value of suffering? \
+		little ship, but does the tale of Saint Patricia Corkfell not teach us the value of suffering? \
 		That's what you tell yourself, anyway."
 	tags = list("External")
 	mob_name_prefix = "Their Holiness "
@@ -126,14 +127,16 @@
 	name = "Ecclesiastical Missionary"
 	head = /obj/item/clothing/head/trinary/ecclesiastical
 	suit = /obj/item/clothing/accessory/poncho/trinary
-	accessory = list(/obj/item/clothing/accessory/flagpatch/axiom = 1, /obj/item/clothing/accessory/badge/trinary = 1)
+	accessory = /obj/item/clothing/accessory/badge/trinary
 	uniform = /obj/item/clothing/under/dressshirt/axiom_tunic/ecclesiastical
-	pants = /obj/item/clothing/pants/guardian
+	pants = null
 	shoes = /obj/item/clothing/shoes/jackboots
 	id = /obj/item/card/id
 	l_ear = /obj/item/radio/headset/ship
 	back = /obj/item/storage/backpack/satchel/leather
-	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/axiom = 1, /obj/item/clothing/accessory/poncho/trinary/pellegrina = 1, /obj/item/clothing/accessory/poncho/trinary/shouldercape = 1)
+	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/melee/energy/sword/knife/axiom = 1, \
+		/obj/item/gun/projectile/revolver/security = 1, /obj/item/clothing/accessory/flagpatch/axiom = 1, \
+		/obj/item/clothing/accessory/holster/hip = 1)
 
 /obj/outfit/admin/ecclesiastical_missionary/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()

@@ -4,12 +4,12 @@
 	desc = "This is a Temple-class freight shuttle, a very simple design of orbital well-jumper \
 		derived from the Hephaestus Industries Wisp-class by the Lodge of Temple Architect."
 	shuttle = "EAV Shuttle"
-	icon_state = "shuttle"
-	moving_state = "shuttle_moving"
+	icon_state = "pod"
+	moving_state = "pod_moving"
 	designer = "Lodge of Temple Architect, Ecclesiastical Authority of Axiom"
 	sizeclass = "Pitswine-class passenger craft"
 	shiptype = "Short-distance passenger transportation"
-	colors = list("#aaafd4", "#78adf8")
+	colors = list("#8f97d0", "#6aa4f4")
 	max_speed = 1/(3 SECONDS)
 	burn_delay = 2 SECONDS
 	vessel_mass = 3000
