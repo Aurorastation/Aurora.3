@@ -108,7 +108,7 @@
 	. = ..()
 	var/datum/computer_file/program/communicator/communicator_app = get_communicator_program()
 	if(communicator_app?.video_viewer == user)
-		QDEL_NULL(communicator_app.video_feed)
+		communicator_app.release_video_feed()
 
 /obj/item/modular_computer/handheld/communicator/update_icon()
 	var/datum/computer_file/program/communicator/communicator_app = get_communicator_program()

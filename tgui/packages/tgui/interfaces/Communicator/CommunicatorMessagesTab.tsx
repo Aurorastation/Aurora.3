@@ -1,5 +1,5 @@
 import { Box, Button, Flex, Icon, Input, Section } from 'tgui-core/components';
-import { useBackend, useLocalState } from '../../backend';
+import { useBackend } from '../../backend';
 import { CommunicatorTab } from './types';
 import type { CommunicatorData, TextChat } from './types';
 
@@ -7,12 +7,8 @@ export const CommunicatorMessagesTab = () => {
   const { act, data } = useBackend<CommunicatorData>();
   const { activeChats } = data;
 
-  const [selectedChatAddr, setSelectedChatAddr] = useLocalState<string | null>(
-    'SelectedChatAddr',
-    null,
-  );
   const selectedChat = activeChats.find(
-    (chat) => chat.chatTarget === selectedChatAddr,
+    (chat) => chat.chatTarget === data.selectedChatAddress,
   );
 
   return (
@@ -24,7 +20,8 @@ export const CommunicatorMessagesTab = () => {
           <Button
             icon="circle-left"
             iconPosition="right"
-            onClick={() => setSelectedChatAddr(null)}
+            disabled={data.observer}
+            onClick={() => act('select_chat')}
           >
             Back
           </Button>
@@ -116,13 +113,8 @@ const ChatView = ({ selectedChat }: { selectedChat: TextChat }) => {
 };
 
 const AllChatList = () => {
-  const { data } = useBackend<CommunicatorData>();
+  const { act, data } = useBackend<CommunicatorData>();
   const { activeChats, allUsers } = data;
-
-  const [selectedChatAddr, setSelectedChatAddr] = useLocalState<string | null>(
-    'SelectedChatAddr',
-    null,
-  );
 
   const ChatEntry = ({ chat }: { chat: TextChat }) => {
     // TODO: Handle `chatTargetUser` being null, like in the contacts list.
@@ -146,7 +138,8 @@ const AllChatList = () => {
           fluid
           color="transparent"
           py={1}
-          onClick={() => setSelectedChatAddr(chat.chatTarget)}
+          disabled={data.observer}
+          onClick={() => act('select_chat', { target_address: chat.chatTarget })}
         >
           <Flex>
             <Flex.Item pr={0.5}>

@@ -33,6 +33,8 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	)
 
 	var/current_tab = COMM_HOME_TAB
+	/// The conversation open on this device, independent of the TGUI window.
+	var/selected_chat_address
 	var/connecting_to_address
 	var/custom_username
 	var/visible_on_network = TRUE
@@ -45,13 +47,16 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	var/datum/computer_file/program/communicator/video_target
 	/// Native map control embedded in the requesting viewer's communicator UI.
 	var/atom/movable/screen/map_view/communicator/video_feed
-	/// Whether this caller is currently being projected by holographic peers.
+	/// The outermost movable carrying the remote camera, while the feed exists.
+	var/atom/movable/video_subject
+	/// Whether this device is displaying approved remote projections.
 	var/hologram_on = FALSE
+	/// Participants who consented to being projected by this device in this call.
+	var/list/datum/computer_file/program/communicator/approved_holograms = list()
 	/// Receiver approvals pending for video/hologram features, keyed by feature then address.
 	var/alist/incoming_feature_requests = alist(VIDEO_REQUESTS = list(), HOLOGRAM_REQUESTS = list())
 	var/alist/outgoing_feature_requests = alist(VIDEO_REQUESTS = list(), HOLOGRAM_REQUESTS = list())
 	var/mob/pending_video_viewer
-	var/mob/pending_hologram_user
 
 /datum/computer_file/program/communicator/New(obj/item/modular_computer/comp)
 	. = ..()
@@ -80,7 +85,6 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	incoming_feature_requests = alist(VIDEO_REQUESTS = list(), HOLOGRAM_REQUESTS = list())
 	outgoing_feature_requests = alist(VIDEO_REQUESTS = list(), HOLOGRAM_REQUESTS = list())
 	pending_video_viewer = null
-	pending_hologram_user = null
 	return TRUE
 
 /datum/computer_file/program/communicator/kill_program(forced)
@@ -166,6 +170,7 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 		current_tab = initial(current_tab)
 
 	if(clear_chats)
+		selected_chat_address = null
 		var/list/chats_to_detach = list()
 		for(var/address in active_chats)
 			chats_to_detach |= active_chats[address]
@@ -197,7 +202,11 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	return category == CALL_REQUESTS || category == FRIEND_REQUESTS
 
 /datum/computer_file/program/communicator/proc/request_feature(datum/computer_file/program/communicator/target_comm, feature, mob/requester)
-	if(!active_call || !target_comm || !(target_comm in active_call.connected_comms) || !(feature in list(VIDEO_REQUESTS, HOLOGRAM_REQUESTS)) || length(outgoing_feature_requests[feature]))
+	if(!active_call || !target_comm || target_comm == src || !(target_comm in active_call.connected_comms) || !(feature in list(VIDEO_REQUESTS, HOLOGRAM_REQUESTS)))
+		return FALSE
+	if(feature == VIDEO_REQUESTS && length(outgoing_feature_requests[feature]))
+		return FALSE
+	if(feature == HOLOGRAM_REQUESTS && (target_comm in approved_holograms))
 		return FALSE
 	var/source_address = get_computer_address()
 	if(!source_address || (source_address in target_comm.incoming_feature_requests[feature]))
@@ -206,14 +215,14 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	target_comm.incoming_feature_requests[feature] |= source_address
 	if(feature == VIDEO_REQUESTS)
 		pending_video_viewer = requester
-	else
-		pending_hologram_user = requester
 	target_comm.computer.get_notification("New [feature] request!", 1, get_user_name())
 	target_comm.refresh_icon_state()
 	refresh_icon_state()
 	return TRUE
 
 /datum/computer_file/program/communicator/proc/respond_feature_request(datum/computer_file/program/communicator/source_comm, feature, approved)
+	if(!active_call || source_comm?.active_call != active_call || !(feature in list(VIDEO_REQUESTS, HOLOGRAM_REQUESTS)))
+		return FALSE
 	var/source_address = source_comm?.get_computer_address()
 	if(!source_address || !(source_address in incoming_feature_requests[feature]))
 		return FALSE
@@ -223,12 +232,13 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 		if(feature == VIDEO_REQUESTS)
 			source_comm.begin_video_call(source_comm.pending_video_viewer, src)
 		else if(feature == HOLOGRAM_REQUESTS)
+			source_comm.approved_holograms |= src
 			source_comm.hologram_on = TRUE
 			source_comm.active_call?.refresh_holograms()
 	var/response_text = approved ? "approved" : "denied"
 	source_comm.computer.get_notification("Your [feature] request was [response_text] by [get_user_name()].", 1, get_user_name())
-	source_comm.pending_video_viewer = null
-	source_comm.pending_hologram_user = null
+	if(feature == VIDEO_REQUESTS)
+		source_comm.pending_video_viewer = null
 	refresh_icon_state()
 	source_comm.refresh_icon_state()
 	return TRUE
@@ -298,6 +308,14 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 				return TRUE
 	return FALSE
 
+/// Select a retained conversation, including when the other device is offline.
+/datum/computer_file/program/communicator/proc/select_chat(address)
+	if(address && !active_chats[address])
+		return FALSE
+	selected_chat_address = address
+	current_tab = COMM_MESSAGING_TAB
+	return TRUE
+
 /datum/computer_file/program/communicator/proc/get_or_create_chat(datum/computer_file/program/communicator/target_comm)
 	RETURN_TYPE(/datum/comm_chat)
 	if(!target_comm || target_comm == src)
@@ -356,7 +374,7 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 		return FALSE
 	var/list/target_choices = list()
 	for(var/datum/computer_file/program/communicator/available_target as anything in video_targets)
-		var/target_label = "[available_target.get_user_name()] ([available_target.get_computer_address()])"
+		var/target_label = "[html_decode(available_target.get_user_name())] ([available_target.get_computer_address()])"
 		target_choices[target_label] = available_target
 	var/selected_label = tgui_input_list(user, "Select the participant's video camera to watch.", "Video Camera", target_choices)
 	var/datum/computer_file/program/communicator/target_comm = target_choices[selected_label]
@@ -372,7 +390,7 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	var/datum/tgui/ui = SStgui.get_open_ui(user, computer)
 	if(!ui || ui.status != UI_INTERACTIVE)
 		return FALSE
-	QDEL_NULL(video_feed)
+	release_video_feed()
 	video_call_on = TRUE
 	video_viewer = user
 	video_target = target_comm
@@ -382,14 +400,18 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 		return FALSE
 	current_tab = COMM_CALL_TAB
 	refresh_icon_state()
+	// Mount this feed even when the other participant approved it between UI ticks.
+	ui.send_update()
 	return TRUE
 
 /datum/computer_file/program/communicator/proc/stop_video_call()
-	QDEL_NULL(video_feed)
+	var/datum/tgui/ui = video_viewer?.client && computer ? SStgui.get_open_ui(video_viewer, computer) : null
+	release_video_feed()
 	video_call_on = FALSE
 	video_viewer = null
 	video_target = null
 	refresh_icon_state()
+	ui?.send_update()
 
 /// Resolves the selected device's physical carrier, regardless of inventory nesting.
 /datum/computer_file/program/communicator/proc/get_video_camera_target()
@@ -397,43 +419,101 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	var/atom/movable/subject = get_atom_on_turf(video_target?.computer)
 	return subject && isturf(subject.loc) ? subject : null
 
-/datum/computer_file/program/communicator/proc/update_video_view()
+/datum/computer_file/program/communicator/proc/update_video_view(animate_step = FALSE)
 	if(!video_viewer?.client || video_viewer.stat || video_viewer.blinded || !active_call || !(video_target in active_call.connected_comms))
 		return FALSE
 	var/datum/tgui/ui = SStgui.get_open_ui(video_viewer, computer)
-	var/turf/origin = get_turf(get_video_camera_target())
+	var/atom/movable/subject = get_video_camera_target()
+	var/turf/origin = get_turf(subject)
 	if(!origin)
 		return FALSE
 	if(!ui || ui.closing || ui.status != UI_INTERACTIVE)
-		QDEL_NULL(video_feed)
+		release_video_feed()
 		return TRUE
 	if(!video_feed)
 		video_feed = new
-	video_feed.refresh(ui, origin)
+	if(subject != video_subject)
+		animate_step = FALSE
+	bind_video_subject(subject)
+	video_feed.refresh(ui, origin, animate_step ? subject.glide_size : 0)
 	return TRUE
+
+/// Detach movement and emote listeners when the window closes, without revoking approval.
+/datum/computer_file/program/communicator/proc/release_video_feed()
+	bind_video_subject(null)
+	QDEL_NULL(video_feed)
+
+/datum/computer_file/program/communicator/proc/bind_video_subject(atom/movable/subject)
+	if(subject == video_subject)
+		return
+	if(video_subject)
+		UnregisterSignal(video_subject, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_VISIBLE_EMOTE))
+		video_feed?.clear_speech()
+	video_subject = subject
+	if(!subject)
+		return
+	RegisterSignal(subject, COMSIG_MOVABLE_MOVED, PROC_REF(on_video_subject_moved))
+	if(ismob(subject))
+		RegisterSignal(subject, COMSIG_MOB_VISIBLE_EMOTE, PROC_REF(on_video_emote))
+
+/datum/computer_file/program/communicator/proc/on_video_subject_moved(atom/movable/subject, atom/old_loc, forced)
+	SIGNAL_HANDLER
+	if(!video_call_on || !video_feed || subject != video_subject)
+		return
+	// A diagonal move emits two cardinal signals. Pan once from the last
+	// displayed tile; the normal refresh handles an interrupted second step.
+	if(!forced && subject.moving_diagonally == FIRST_DIAG_STEP)
+		return
+	if(!update_video_view(!forced))
+		stop_video_call()
+
+/// Route only the approved viewer's perceived speech to the mounted camera.
+/datum/computer_file/program/communicator/proc/show_video_speech(datum/computer_file/program/communicator/sender, mob/speaker, mob/listener, rendered_text)
+	if(!video_call_on || !video_feed || video_target != sender || video_viewer != listener || video_subject != speaker)
+		return FALSE
+	if(speaker != get_video_camera_target() || speaker.is_invisible_to(listener) || listener.is_blind())
+		return FALSE
+	var/datum/tgui/ui = SStgui.get_open_ui(listener, computer)
+	if(ui?.status != UI_INTERACTIVE || ui.closing || !ui.window?.visible || !(video_feed.assigned_map in ui.open_byondui_elements))
+		return FALSE
+	video_feed.show_speech(listener.client, rendered_text, speaker.langchat_color)
+	return TRUE
+
+/datum/computer_file/program/communicator/proc/on_video_emote(mob/subject, bubble_text, list/ignored_mobs, chat_text, list/delivered_mobs)
+	SIGNAL_HANDLER
+	if(!video_call_on || !video_feed || !video_viewer?.client || video_viewer.stat || video_viewer.is_blind() || (video_viewer in ignored_mobs) || (video_viewer in delivered_mobs))
+		return
+	if(subject != get_video_camera_target() || subject.is_invisible_to(video_viewer) || !(video_target in active_call?.connected_comms))
+		return
+	var/datum/tgui/ui = SStgui.get_open_ui(video_viewer, computer)
+	if(ui?.status == UI_INTERACTIVE && !ui.closing && ui.window?.visible && (video_feed.assigned_map in ui.open_byondui_elements))
+		video_viewer.show_message("[icon2html(computer, video_viewer)] [chat_text]", VISIBLE_MESSAGE)
 
 /datum/computer_file/program/communicator/proc/toggle_hologram(mob/user)
 	if(!active_call || get_device_tier() < COMMUNICATOR_TIER_HOLOGRAPHIC)
 		return FALSE
-	var/can_project = FALSE
-	for(var/datum/computer_file/program/communicator/other_comm as anything in active_call.connected_comms)
-		if(other_comm != src && other_comm.get_device_tier() >= COMMUNICATOR_TIER_HOLOGRAPHIC)
-			can_project = TRUE
-			break
-	if(!can_project)
-		computer.output_error("No holographic call participant is available.")
-		return FALSE
 	if(hologram_on)
-		hologram_on = FALSE
+		clear_holograms()
 		active_call.refresh_holograms()
 		refresh_icon_state()
 		return TRUE
-	var/datum/computer_file/program/communicator/target_comm = null
+	var/requested = FALSE
 	for(var/datum/computer_file/program/communicator/other_comm as anything in active_call.connected_comms)
 		if(other_comm != src && other_comm.get_device_tier() >= COMMUNICATOR_TIER_HOLOGRAPHIC)
-			target_comm = other_comm
-			break
-	return request_feature(target_comm, HOLOGRAM_REQUESTS, user)
+			if(request_feature(other_comm, HOLOGRAM_REQUESTS, user))
+				requested = TRUE
+	if(!requested && !length(outgoing_feature_requests[HOLOGRAM_REQUESTS]))
+		computer.output_error("No holographic call participant is available.")
+	return requested
+
+/// Revoke approvals and outstanding requests when projection stops or the call ends.
+/datum/computer_file/program/communicator/proc/clear_holograms()
+	hologram_on = FALSE
+	approved_holograms.Cut()
+	for(var/datum/computer_file/program/communicator/peer as anything in active_call?.connected_comms)
+		peer.incoming_feature_requests[HOLOGRAM_REQUESTS] -= get_computer_address()
+		peer.refresh_icon_state()
+	outgoing_feature_requests[HOLOGRAM_REQUESTS].Cut()
 
 /datum/computer_file/program/communicator/proc/refresh_icon_state(update_computer = TRUE)
 	if(active_call)

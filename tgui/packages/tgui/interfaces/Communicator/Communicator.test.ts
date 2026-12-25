@@ -1,8 +1,20 @@
 import { describe, expect, it } from 'bun:test';
 
-import { FormatAddress, SortUsersByName } from './helpers';
+import { FilterContacts, FormatAddress, SortUsersByName } from './helpers';
 
 describe('Communicator helpers', () => {
+  it('searches names and partial numbers across group separators', () => {
+    const contacts = [
+      { address: 'fc00:abcd:1234:0001', username: 'Security Stan' },
+      { address: 'fc00:0000:0000:0002', username: 'Medical' },
+    ];
+    for (const query of [' STAN ', 'CD:12', 'cd12']) {
+      expect(FilterContacts(contacts, query)).toEqual([contacts[0]]);
+    }
+    expect(FilterContacts(contacts, 'unknown')).toEqual([]);
+    expect(FilterContacts(contacts, ' ')).toEqual(contacts);
+  });
+
   it('formats every alphanumeric communicator number character', () => {
     expect(FormatAddress('FC00-call-HOME-z9!')).toBe('fc00:call:home:z9');
   });

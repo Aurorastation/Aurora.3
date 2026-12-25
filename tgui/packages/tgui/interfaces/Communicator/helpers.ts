@@ -18,6 +18,19 @@ export function GetUserByName(data: CommunicatorData, name: string) {
   return data.allUsers.find((user) => user.username === name);
 }
 
+export function FilterContacts<T extends UserDetails>(
+  contacts: T[],
+  query: string,
+) {
+  const term = query.trim().toLowerCase();
+  const number = term.replaceAll(':', '');
+  return contacts.filter(
+    ({ username, address }) =>
+      username?.toLowerCase().includes(term) ||
+      (!!number && address.replaceAll(':', '').includes(number)),
+  );
+}
+
 export function SortUsersByName<T extends UserDetails>(userList: T[]) {
   return [...userList].sort((userA, userB) => {
     const nameA = userA.username.toLowerCase();

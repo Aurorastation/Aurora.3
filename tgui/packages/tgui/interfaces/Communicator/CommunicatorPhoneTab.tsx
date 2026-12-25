@@ -12,7 +12,6 @@ import {
 import { useBackend, useLocalState } from '../../backend';
 import { FriendsList } from './CommunicatorContactTab';
 import { FormatAddress, GetUserByAddress } from './helpers';
-import { CommunicatorTab } from './types';
 import type { CommunicatorData } from './types';
 
 const MAX_ADDR_DIGITS = 16; // Four groups of four characters
@@ -44,10 +43,6 @@ export const CommunicatorPhoneTab = () => {
     'targetAddress',
     '',
   );
-  const [, setSelectedChatAddr] = useLocalState<string | null>(
-    'SelectedChatAddr',
-    null,
-  );
 
   // Whether or not the `targetAddress` fully matches a user in `data.allUsers`.
   const targetAddrIsValid = !!GetUserByAddress(data, targetAddress);
@@ -55,7 +50,7 @@ export const CommunicatorPhoneTab = () => {
   return (
     // TODO: Real styling to make this look better
     <Flex direction="column" justify="space-between" height="100%">
-      <Flex.Item grow>
+      <Flex.Item grow minHeight={0}>
         <FriendsList />
       </Flex.Item>
       <Flex.Item>
@@ -105,10 +100,6 @@ export const CommunicatorPhoneTab = () => {
                 color={targetAddrIsValid && 'green'}
                 onClick={() => {
                   act('start_chat', { target_address: targetAddress });
-                  setSelectedChatAddr(targetAddress);
-                  act('switch_tab', {
-                    new_tab: CommunicatorTab.Messaging,
-                  });
                   setTargetAddress('');
                 }}
               >

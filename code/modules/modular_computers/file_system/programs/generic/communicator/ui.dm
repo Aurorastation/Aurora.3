@@ -8,7 +8,7 @@
 #define COMM_DATA(comm_app, comm_address, user_name) ( \
 	alist( \
 		"address" = comm_address, \
-		"username" = user_name, \
+		"username" = html_decode(user_name), \
 		"visible" = comm_app.visible_on_network, \
 		"connectingToAddr" = comm_app.connecting_to_address, \
 		"tier" = comm_app.get_device_tier(), \
@@ -24,7 +24,7 @@
 		if(friend_comm)
 			active_friends += list(COMM_DATA(friend_comm, friend_address, friend_comm.get_user_name()))
 		else
-			missing_friends += list(alist("address" = friend_address, "username" = friend_name))
+			missing_friends += list(alist("address" = friend_address, "username" = html_decode(friend_name)))
 
 	var/alist/active_call_data
 	if(active_call)
@@ -44,13 +44,13 @@
 		var/list/chat_messages = list()
 		for(var/datum/comm_text_message/message as anything in chat.messages)
 			chat_messages += list(alist(
-				"content" = message.content,
+				"content" = html_decode(message.content),
 				"senderAddress" = message.sender_address,
 				"timeSent" = message.time_sent,
 			))
 		active_chats_data += list(alist(
 			"chatTarget" = chat.get_other_address(src),
-			"targetName" = chat.get_other_name(src),
+			"targetName" = html_decode(chat.get_other_name(src)),
 			"messages" = chat_messages,
 		))
 
@@ -76,6 +76,7 @@
 	data["activeCall"] = active_call_data
 	data["videoMap"] = video_viewer == user ? video_feed?.assigned_map : null
 	data["activeChats"] = active_chats_data
+	data["selectedChatAddress"] = selected_chat_address
 	data["callSettings"] = alist(
 		"speakerphoneOn" = speakerphone_on,
 		"microphoneOn" = microphone_on,
@@ -95,7 +96,7 @@
 			feature_requests += list(alist("address" = address, "feature" = feature))
 	data["featureRequests"] = feature_requests
 	data["userComm"] = COMM_DATA(src, get_computer_address(), get_user_name())
-	data["registeredIdName"] = computer.registered_id ? computer.registered_id.registered_name : null
+	data["registeredIdName"] = computer.registered_id ? html_decode(computer.registered_id.registered_name) : null
 	data["deviceTierName"] = get_tier_name()
 	data["allUsers"] = all_users
 	return data
@@ -112,6 +113,12 @@
 	if(isobserver(usr) && action != "switch_tab")
 		to_chat(usr, SPAN_WARNING("Observers cannot operate communicators."))
 		return TRUE
+
+	if(action == "select_chat")
+		var/address = params["target_address"]
+		if(!isnull(address) && !istext(address))
+			return FALSE
+		return select_chat(address)
 
 	if(params["target_address"])
 		return handle_ui_act_target(action, params, ui, state)
@@ -206,7 +213,7 @@
 			if(params["action"] == "send")
 				send_comm_request(target_address, FRIEND_REQUESTS)
 			else if(params["action"] == "respond")
-				var/choice = tgui_alert(usr, "Contact request from [target_comm.get_user_name()]", "Contact Request", list("Accept", "Decline"))
+				var/choice = tgui_alert(usr, "Contact request from [html_decode(target_comm.get_user_name())]", "Contact Request", list("Accept", "Decline"))
 				if(!choice)
 					return FALSE
 				target_comm.cancel_comm_request(get_computer_address(), FRIEND_REQUESTS)
@@ -218,7 +225,8 @@
 		if("call_request")
 			switch(params["action"])
 				if("send")
-					request_voice_call(target_comm, target_address)
+					if(request_voice_call(target_comm, target_address))
+						usr.visible_message("[SPAN_BOLD("\The [usr]")] taps on [usr.get_pronoun("his")] communicator to place a call.", visible_message_flags = LOCAL_MESSAGE)
 				if("cancel")
 					cancel_voice_call(target_comm, target_address)
 				if("accept")
@@ -231,7 +239,9 @@
 			respond_feature_request(target_comm, feature, params["action"] == "accept")
 
 		if("start_chat")
-			get_or_create_chat(target_comm)
+			if(!get_or_create_chat(target_comm))
+				return FALSE
+			return select_chat(target_address)
 
 		if("send_message")
 			send_text_message(target_address, params["message"])

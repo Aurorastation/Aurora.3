@@ -23,10 +23,8 @@
 	comm_2.active_chats[comm_1_address] = src
 
 /datum/comm_chat/Destroy(force)
-	if(comm_1?.active_chats[comm_2_address] == src)
-		comm_1.active_chats -= comm_2_address
-	if(comm_2?.active_chats[comm_1_address] == src)
-		comm_2.active_chats -= comm_1_address
+	detach_chat(comm_1, comm_2_address)
+	detach_chat(comm_2, comm_1_address)
 	comm_1 = null
 	comm_2 = null
 	QDEL_LIST(messages)
@@ -49,15 +47,22 @@
 		return TRUE
 	return communicator == comm_1 || communicator == comm_2
 
+/// Remove only this conversation and its selection, leaving other threads intact.
+/datum/comm_chat/proc/detach_chat(datum/computer_file/program/communicator/communicator, address)
+	PRIVATE_PROC(TRUE)
+	if(communicator?.active_chats[address] != src)
+		return
+	communicator.active_chats -= address
+	if(communicator.selected_chat_address == address)
+		communicator.selected_chat_address = null
+
 /// Removes one endpoint without destroying the history retained by the other endpoint.
 /datum/comm_chat/proc/remove_participant(datum/computer_file/program/communicator/communicator)
 	if(communicator == comm_1)
-		if(comm_1.active_chats[comm_2_address] == src)
-			comm_1.active_chats -= comm_2_address
+		detach_chat(comm_1, comm_2_address)
 		comm_1 = null
 	else if(communicator == comm_2)
-		if(comm_2.active_chats[comm_1_address] == src)
-			comm_2.active_chats -= comm_1_address
+		detach_chat(comm_2, comm_1_address)
 		comm_2 = null
 	else
 		return FALSE

@@ -16,6 +16,7 @@ export type CommunicatorData = {
 
   activeCall?: VoiceCall;
   activeChats: TextChat[];
+  selectedChatAddress: Address | null;
   callSettings: CallSettings;
 
   friendsList: FriendsList;

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useLayoutEffect, useRef } from 'react';
 import { Box, Button, ByondUi, Flex, Icon, Stack } from 'tgui-core/components';
 import { useBackend } from '../../backend';
 import { GetUserByAddress } from './helpers';
@@ -8,6 +8,21 @@ import type { CommunicatorData } from './types';
 export const CommunicatorCallTab = () => {
   const { act, data } = useBackend<CommunicatorData>();
   const { activeCall, callRequests, userComm } = data;
+  const videoContainer = useRef<HTMLDivElement>(null);
+  const hasRequestBanner = data.featureRequests.length > 0;
+
+  // ByondUi measures on mount and window resize only. The request banner
+  // moves the feed without resizing the window or changing the map ID.
+  useLayoutEffect(() => {
+    if (!data.videoMap || !videoContainer.current) {
+      return;
+    }
+    const { left, top } = videoContainer.current.getBoundingClientRect();
+    const scale = window.devicePixelRatio ?? 1;
+    Byond.winset(data.videoMap, {
+      pos: `${left * scale},${top * scale}`,
+    });
+  }, [data.videoMap, hasRequestBanner]);
 
   const incomingCall = !!callRequests.incoming.length;
   const outgoingCall = !!callRequests.outgoing.length;
@@ -32,7 +47,7 @@ export const CommunicatorCallTab = () => {
         centerItem={
           <>
             {data.videoMap && (
-              <Box className="comm-video-feed">
+              <div ref={videoContainer} className="comm-video-feed">
                 <ByondUi
                   key={data.videoMap}
                   width="100%"
@@ -45,7 +60,7 @@ export const CommunicatorCallTab = () => {
                     letterbox: false,
                   }}
                 />
-              </Box>
+              </div>
             )}
             <OptionButtons />
           </>
@@ -251,7 +266,7 @@ const OptionButtons = () => {
       </Flex.Item>
       <Flex.Item>
         <Button
-          disabled={!canHologram || data.observer || hologramPending}
+          disabled={!canHologram || data.observer || (hologramPending && !hologramOn)}
           selected={hologramOn || hologramPending}
           onClick={() => act('toggle_hologram')}
         >

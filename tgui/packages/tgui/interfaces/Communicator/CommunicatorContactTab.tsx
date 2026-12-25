@@ -4,12 +4,13 @@ import {
   Button,
   Divider,
   Flex,
+  Input,
   LabeledList,
   Section,
   Tooltip,
 } from 'tgui-core/components';
 import { useBackend, useLocalState } from '../../backend';
-import { SortUsersByName, UserIsActive } from './helpers';
+import { FilterContacts, SortUsersByName, UserIsActive } from './helpers';
 import { CommunicatorTab } from './types';
 import type { CommunicatorData, UserDetails } from './types';
 
@@ -17,7 +18,11 @@ export const CommunicatorContactTab = () => {
   const { data } = useBackend<CommunicatorData>();
   const { allUsers } = data;
 
-  const publicUsers = SortUsersByName(allUsers.filter((user) => user.visible));
+  const [query, setQuery] = useLocalState('publicSearch', '');
+  const publicUsers = FilterContacts(
+    SortUsersByName(allUsers.filter((user) => user.visible)),
+    query,
+  );
 
   return (
     <Flex direction="column" justify="space-between" height="100%">
@@ -26,7 +31,12 @@ export const CommunicatorContactTab = () => {
       </Flex.Item>
       <Divider />
       <Flex.Item basis="50%">
-        <Section title="Public Devices" fill scrollable>
+        <Section
+          title="Public Devices"
+          fill
+          scrollable
+          buttons={<ContactSearch query={query} onChange={setQuery} />}
+        >
           {(publicUsers.length && (
             <LabeledList>
               {publicUsers.map((user) => (
@@ -38,20 +48,39 @@ export const CommunicatorContactTab = () => {
                 />
               ))}
             </LabeledList>
-          )) || <Box>No devices detected on your local network.</Box>}
+          )) || (
+            <Box>
+              {query ? 'No matching devices.' : 'No devices detected on your local network.'}
+            </Box>
+          )}
         </Section>
       </Flex.Item>
     </Flex>
   );
 };
 
+const ContactSearch = (props: {
+  query: string;
+  onChange: (text: string) => void;
+}) => (
+  <Input
+    width="12em"
+    mr={0.5}
+    placeholder="Name or number"
+    value={props.query}
+    onChange={props.onChange}
+  />
+);
+
 // Exported separately for use in the phone tab.
 export const FriendsList = () => {
   const { act, data } = useBackend<CommunicatorData>();
   const { friendsList } = data;
 
-  const allFriends = SortUsersByName(
-    friendsList.missing.concat(friendsList.active),
+  const [query, setQuery] = useLocalState('contactSearch', '');
+  const allFriends = FilterContacts(
+    SortUsersByName(friendsList.missing.concat(friendsList.active)),
+    query,
   );
 
   return (
@@ -60,15 +89,18 @@ export const FriendsList = () => {
       fill
       scrollable
       buttons={
-        <Button
-          icon="address-card"
-          iconPosition="right"
-          tooltip="Add a known communicator number, including an offline one"
-          disabled={data.observer}
-          onClick={() => act('add_contact_manual')}
-        >
-          Add Address
-        </Button>
+        <>
+          <ContactSearch query={query} onChange={setQuery} />
+          <Button
+            icon="address-card"
+            iconPosition="right"
+            tooltip="Add a known communicator number, including an offline one"
+            disabled={data.observer}
+            onClick={() => act('add_contact_manual')}
+          >
+            Add Address
+          </Button>
+        </>
       }
     >
       {(allFriends.length && (
@@ -102,7 +134,9 @@ export const FriendsList = () => {
         </LabeledList>
       )) || (
         <Tooltip position="right" content=":(">
-          <Box inline>Your contact list is empty.</Box>
+          <Box inline>
+            {query ? 'No matching contacts.' : 'Your contact list is empty.'}
+          </Box>
         </Tooltip>
       )}
     </Section>
@@ -121,10 +155,6 @@ const ContactListing = ({ contact, text, ExtraButton }: ContactListingProps) => 
   const [, setTargetAddress] = useLocalState<string>(
     'targetAddress',
     '',
-  );
-  const [selectedChatAddr, setSelectedChatAddr] = useLocalState<string | null>(
-    'SelectedChatAddr',
-    null,
   );
 
   return (
@@ -162,8 +192,6 @@ const ContactListing = ({ contact, text, ExtraButton }: ContactListingProps) => 
             disabled={!UserIsActive(contact) || data.observer}
             onClick={() => {
               act('start_chat', { target_address: contact.address });
-              setSelectedChatAddr(contact.address);
-              act('switch_tab', { new_tab: CommunicatorTab.Messaging });
             }}
           >
             Message
