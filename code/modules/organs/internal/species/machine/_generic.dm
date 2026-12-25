@@ -120,9 +120,6 @@
 			damage_taken = 10 * emp_coeff
 			take_internal_damage(damage_taken)
 
-	if(damage_taken)
-		SEND_SIGNAL(owner, COMSIG_DAMAGE_TO_ENDOSKELETON, damage_taken)
-
 /**
  * Called when prefs are synced to the organ to set the proper synthetic organ preset. Turns the pref into a preset singleton.
  * Remember that the base type is the default, AKA when no prefs are set that organ will spawn.

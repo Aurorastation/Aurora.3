@@ -141,6 +141,12 @@
 // every hearing sensitive atom has this trait
 #define TRAIT_HEARING_SENSITIVE "hearing_sensitive"
 
+/// Atom is currently under flooring or another underfloor cover.
+#define TRAIT_UNDERFLOOR "underfloor"
+
+/// Atom is visible to T-ray scanners while hidden under flooring.
+#define TRAIT_T_RAY_VISIBLE "t_ray_visible"
+
 /// forces the mob to speak gibberish, like highly damaged borgs
 #define TRAIT_SPEAKING_GIBBERISH "speaking_gibberish"
 
@@ -186,6 +192,12 @@
 /// Trait is added from a species verb.
 #define TRAIT_SOURCE_SPECIES_VERB "species_verb"
 
+/// Trait is added from a character quirk.
+#define TRAIT_SOURCE_QUIRK "quirk"
+
+/// Prevents involuntary vomiting from unpalatable or incompatible food and drink.
+#define TRAIT_IRON_STOMACH "iron_stomach"
+
 // DISABILITY TRAITS
 
 /// Causes the mob to take twice as long to clot their wounds
@@ -210,8 +222,14 @@
 /// The mob is being moved without placing its feet on the ground.
 #define TRAIT_NO_FOOTFALL "no_footfall"
 
+/// Skips the vertical offset from elevated walking surfaces.
+#define TRAIT_IGNORE_ELEVATION "ignore_elevation"
+
 /// Trait comes from leaning on a wall.
 #define TRAIT_SOURCE_WALL_LEANING "wall_leaning"
+
+/// Trait comes from shifting away from the center of a tile.
+#define TRAIT_SOURCE_PIXEL_SHIFT "pixel_shift"
 
 /// Phoron worm burrow.
 #define TRAIT_SOURCE_WORM_BURROW "worm_burrow"
@@ -231,7 +249,19 @@
 /// Unlinks gliding from movement speed, meaning that there will be a delay between movements rather than a single move movement between tiles
 #define TRAIT_NO_GLIDE "no_glide"
 
-// MOB CATEGORY traits used for pattern matching certain subtypes of mobs
+/// A visual distortion plane is currently in use for the given z layer.
+#define TRAIT_DISTORTION_IN_USE(z_layer) "distortion_in_use_#[z_layer]"
+
+/// The escape-menu render plane should be visible.
+#define TRAIT_ESCAPE_MENU_OPEN "escape_menu_open"
+
+/// The parallax render planes should be visible.
+#define TRAIT_PARALLAX_DISPLAYED "parallax_displayed"
+
+/// Field of view masking is active for this mob.
+#define TRAIT_FOV_APPLIED "fov_applied"
+
+/// MOB CATEGORY traits used for pattern matching certain subtypes of mobs
 #define TRAIT_SOURCE_MOB_CATEGORY "mob_category"
 /// All "Space Fauna" EG: Space Carp
 #define TRAIT_MC_SPACE_FAUNA "space_fauna"

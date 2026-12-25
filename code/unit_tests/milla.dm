@@ -106,11 +106,12 @@
 	if(room.get_gas(GAS_HELIUM) || abs(room.temperature - 200) > 0.01 || abs(source.temperature - 600) > 0.01)
 		problems += "Heat or gas crossed the closed shutter."
 	var/obj/gas_overlay/fog = threshold.air.get_tile_overlay(GAS_COLD)
-	if(!(fog in threshold.air.graphic) || (fog in threshold.vis_contents))
+	var/obj/gas_overlay/rendered_fog = fog.get_offset_overlay(threshold)
+	if(!(fog in threshold.air.graphic) || (rendered_fog in threshold.vis_contents))
 		problems += "The closed shutter displayed cold fog or the fog was missing from the mixture."
 	shutter.set_density(FALSE)
 	shutter.update_nearby_tiles()
-	if(!(fog in threshold.vis_contents) || !SSair.milla_can_flow(threshold, cold, EAST))
+	if(!(rendered_fog in threshold.vis_contents) || !SSair.milla_can_flow(threshold, cold, EAST))
 		problems += "Opening the shutter did not restore the fog and gas path."
 	SSair.milla_frame()
 	SSair.milla_frame()
@@ -119,7 +120,7 @@
 	threshold.assume_gas(GAS_HELIUM, 1000, 1500)
 	threshold.milla_update_effects()
 	var/obj/gas_overlay/heat = threshold.air.get_tile_overlay(GAS_HEAT)
-	if(!(heat in threshold.vis_contents))
+	if(!(heat.get_offset_overlay(threshold) in threshold.vis_contents))
 		problems += "The open shutter did not display heat."
 	shutter.set_density(TRUE)
 	shutter.update_nearby_tiles()

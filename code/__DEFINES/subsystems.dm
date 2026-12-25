@@ -160,10 +160,10 @@
 #define RECORD_GENERAL BITFLAG(0)
 #define RECORD_MEDICAL BITFLAG(1)
 #define RECORD_SECURITY BITFLAG(2)
+#define RECORD_COMMENT_PAGE_SIZE 10
 #define RECORD_LOCKED BITFLAG(3)
 #define RECORD_WARRANT BITFLAG(4)
-#define RECORD_VIRUS BITFLAG(5)
-#define RECORD_SHUTTLE_MANIFEST BITFLAG(6)
+#define RECORD_SHUTTLE_MANIFEST BITFLAG(5)
 
 
 // - SSjobs --
@@ -270,7 +270,6 @@
 #define INIT_ORDER_WEATHER    -9
 #define INIT_ORDER_ODYSSEY	-15
 #define INIT_ORDER_LIGHTING -20
-#define INIT_ORDER_ZCOPY -21 //Aurora snowflake, Z-mimic flush. Should run after SSoverlay & SSicon_smooth so it copies the smoothed sprites.
 #define INIT_ORDER_PATH -50
 #define INIT_ORDER_STATPANELS -97
 #define INIT_ORDER_CHAT -100 //Should be last to ensure chat remains smooth during init.

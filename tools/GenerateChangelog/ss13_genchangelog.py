@@ -136,10 +136,8 @@ for fileName in glob.glob(os.path.join(args.ymlDir, "*.yml")):
         if new > 0:
             print('  Added {0} new changelog entries.'.format(new))
 
-    if cl.get('delete-after', False):
-        if os.path.isfile(fileName):
-            print('  Deleting {0} (delete-after set)...'.format(fileName))
-            os.remove(fileName)
-
     with open(monthFile, 'w', encoding='utf-8') as f:
         yaml.dump(currentEntries, f, default_flow_style=False)
+
+    print('  Deleting {0}...'.format(fileName))
+    os.remove(fileName)

@@ -237,6 +237,14 @@
 	icon_state = "lounge"
 	horizon_deck = 3
 
+/area/horizon/crew/central_ring_lounge
+	name = "Central Ring Lounge"
+	icon_state = "lounge"
+	horizon_deck = 2
+	location_ew = LOC_AMIDSHIPS
+	sound_environment = SOUND_AREA_SMALL_SOFTFLOOR
+	area_blurb = "Comfortable seating and wooden furnishings offer a quiet place to unwind beside the Horizon's central ring."
+
 /area/horizon/crew/chargebay
 	name = "Charge Bay"
 	icon_state = "mechbay"

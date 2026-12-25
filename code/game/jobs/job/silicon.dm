@@ -4,6 +4,7 @@
 	departments = list(DEPARTMENT_EQUIPMENT = JOBROLE_SUPERVISOR)
 	department_flag = ENGSEC
 	faction = "Station"
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	total_positions = null // Not used by AI, see get_total_positions and is_position_available below
 	spawn_positions = null // Not used by AI, see get_spawn_positions below
 	selection_color = "#6c5b73"
@@ -40,6 +41,7 @@
 	departments = SIMPLEDEPT(DEPARTMENT_EQUIPMENT)
 	department_flag = ENGSEC
 	faction = "Station"
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	total_positions = 2
 	spawn_positions = 2
 	supervisors = "your laws and the AI"	//Nodrak

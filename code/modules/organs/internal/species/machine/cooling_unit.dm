@@ -17,6 +17,7 @@
 #define COOLING_POWER_HIGH_DRAW_MULTIPLIER 2.9
 
 /obj/item/organ/internal/machine/cooling_unit
+	default_action_type = /datum/action/item_action/organ/internal_control
 	name = "air cooling unit"
 	desc = "One of the most complex and vital components of a synthetic. It regulates its internal temperature and prevents the chassis from overheating."
 	icon = 'icons/obj/organs/ipc_organs.dmi'
@@ -106,6 +107,13 @@
 	if(!ui)
 		ui = new(user, src, "CoolingUnitThermostat", "Cooling Unit Regulation", 400, 600)
 		ui.open()
+
+/obj/item/organ/internal/machine/cooling_unit/ui_status(mob/user, datum/ui_state/state)
+	if(user == owner && loc == owner)
+		if(user.incapacitated(INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)))
+			return UI_DISABLED
+		return UI_INTERACTIVE
+	return ..()
 
 /obj/item/organ/internal/machine/cooling_unit/ui_data(mob/user)
 	var/list/data = list()

@@ -153,6 +153,7 @@
 	stickersheet["Hieroaetheria sticker sheet"] = /obj/item/storage/stickersheet/hieroaetheria
 	stickersheet["Uueoa-Esa sticker sheet"] = /obj/item/storage/stickersheet/hegemony
 	stickersheet["Anti-Establishment sticker sheet"] = /obj/item/storage/stickersheet/resistance
+	stickersheet["Trinarist Prayer Seal sheet"] = /obj/item/storage/stickersheet/prayer_seals
 	gear_tweaks += new /datum/gear_tweak/path(stickersheet)
 
 /datum/gear/toy/stickersheet_custom

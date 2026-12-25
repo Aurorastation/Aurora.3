@@ -93,7 +93,9 @@
 		M.Released()
 
 	contained = null
-	qdel(src)
+	// Destroy() also releases the occupant; do not recursively delete an ongoing destruction.
+	if(!QDELETED(src))
+		qdel(src)
 
 //Similar to above function, but will not deposit things in any container, only directly on a turf.
 //Can be called safely anywhere. Notably on holders held or worn on a mob

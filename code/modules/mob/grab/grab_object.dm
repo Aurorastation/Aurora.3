@@ -104,11 +104,13 @@
 	grabbed = target
 	if(!ismovable(grabbed))
 		return INITIALIZE_HINT_QDEL
+	grabber.reset_pixel_shift()
 	target_zone = grabber.get_target_zone()
 	special_target_functional = current_grab.check_special_target(src)
 
 	var/mob/living/grabbed_mob = get_grabbed_mob()
 	if(grabbed_mob)
+		grabbed_mob.reset_pixel_shift()
 		grabbed_mob.update_icon()
 		var/mob/living/carbon/human/H = grabbed_mob
 		if(istype(H))

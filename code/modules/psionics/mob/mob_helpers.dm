@@ -40,6 +40,9 @@
  * And for "Any positive mods allowed", use check_psi_sensitivity > 0
  */
 /atom/movable/proc/check_psi_sensitivity()
+	if(!isnull(cached_psi_sensitivity))
+		return cached_psi_sensitivity
+
 	var/effective_sensitivity = 0
 	// effective_sensitivity is being sent as a Pointer by marking it with the Ampersand (&)
 	// This means that components which have a RegisterSignal() associated with this will receive the memory address of the var/effective_sensitivity in this proc.
@@ -50,6 +53,7 @@
 
 	// Pointers can be problematic if they're used to point to a value on a datum, since that can cause unintended hard deletes.
 	// Here however, their use is acceptable because the pointer will cease to exist as soon as the proc reaches this return statement.
+	cached_psi_sensitivity = effective_sensitivity
 	return effective_sensitivity
 
 /mob/living/check_psi_sensitivity()

@@ -60,7 +60,8 @@
 				if(message_sound && !isdeaf(M) && (M.client?.prefs.sfx_toggles & ASFX_VOX))
 					sound_to(M, message_sound)
 
-	if(do_newscast && zlevels == SSatlas.current_map.contact_levels)
+	// Connected deck lists are built separately, so check coverage rather than list identity.
+	if(do_newscast && length(zlevels & SSatlas.current_map.contact_levels))
 		NewsCast(message, message_title)
 	if(do_print && zlevels == SSatlas.current_map.contact_levels)
 		post_comm_message(message_title, message)

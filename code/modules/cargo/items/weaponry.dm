@@ -394,6 +394,34 @@
 	groupable = TRUE
 	spawn_amount = 3
 
+/singleton/cargo_item/hmg_belt_box
+	category = "weaponry"
+	name = "12.5mm belt box"
+	supplier = "zavodskoi"
+	description = "A 100-round belt box of live 12.5mm ammunition for the Pyrénées heavy machine gun."
+	price = 1200
+	items = list(
+		/obj/item/ammo_magazine/heavy_machinegun
+	)
+	access = list(/datum/access/horizon/security::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/hmg_practice_belt_box
+	category = "weaponry"
+	name = "12.5mm practice belt box"
+	supplier = "zavodskoi"
+	description = "A 100-round belt box of 12.5mm practice ammunition for the Pyrénées heavy machine gun."
+	price = 100
+	items = list(
+		/obj/item/ammo_magazine/heavy_machinegun/practice
+	)
+	access = list(/datum/access/horizon/security::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
 /singleton/cargo_item/carbinemagazine_556
 	category = "weaponry"
 	name = "C-type carbine magazine (5.56mm)"

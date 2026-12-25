@@ -101,6 +101,8 @@
 		owner.hallucination += 20
 
 /obj/item/organ/internal/augment/calf_override
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "calf overdrive"
 	icon_state = "ams"
 	organ_tag = BP_AUG_CALF_OVERRIDE
@@ -182,6 +184,8 @@
 		expended = TRUE
 
 /obj/item/organ/internal/augment/farseer_eye
+	default_action_type = /datum/action/item_action/organ/internal_control/vision_enhancement
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~INCAPACITATION_RESTRAINED
 	name = "farseer eye"
 	icon_state = "hunterseye"
 	organ_tag = "farseer eye"
@@ -202,13 +206,15 @@
 		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses retract.", vision_distance = 3)
 	else
 		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses begin sliding into place...", vision_distance = 3)
-		if(!do_after(user, 1.5 SECONDS))
+		if(!do_after(user, 1.5 SECONDS, incapacitation_flags = activation_incapacitation_flags))
 			return
 		owner.visible_message("<b>[user]'s</b> eyes clicks loudly as they focus ahead.", vision_distance = 3)
 
 	zoom(owner, 6, 7, FALSE, FALSE)
 
 /obj/item/organ/internal/augment/eye_flashlight
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "eye flashlight"
 	icon_state = "mk1eyes"
 	organ_tag = "eye flashlight"
@@ -327,7 +333,7 @@
 		"wirecutters"
 		)
 
-/obj/item/combitool/robotic/throw_at()
+/obj/item/combitool/robotic/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	usr.drop_from_inventory(src)
 
 /obj/item/combitool/robotic/dropped()
@@ -353,7 +359,7 @@
 	icon_state = "integrateddrill"
 	item_state = "integrateddrill"
 
-/obj/item/pickaxe/drill/integrated/throw_at()
+/obj/item/pickaxe/drill/integrated/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	usr.drop_from_inventory(src)
 
 /obj/item/pickaxe/drill/integrated/dropped()
@@ -362,6 +368,7 @@
 	qdel(src)
 
 /obj/item/organ/external/hand/right/autakh/medical
+	default_action_type = /datum/action/item_action/organ/prone_allowed
 	name = "medical grasper"
 	action_button_name = "Deploy Mounted Health Scanner"
 
@@ -381,9 +388,9 @@
 		to_chat(owner, SPAN_DANGER("\The [src] is still recharging!"))
 		return FALSE
 
-	if(owner.stat || owner.paralysis || owner.stunned || owner.weakened)
+	if(owner.stat || owner.paralysis || owner.stunned)
 		to_chat(owner, SPAN_DANGER("You can not use \the [src] in your current state!"))
-		return
+		return FALSE
 
 	if(is_broken())
 		to_chat(owner, SPAN_DANGER("\The [src] is too damaged to be used!"))
@@ -507,7 +514,7 @@
 /obj/item/melee/baton/autakh/attackby(obj/item/attacking_item, mob/user)
 	return
 
-/obj/item/melee/baton/autakh/throw_at()
+/obj/item/melee/baton/autakh/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	usr.drop_from_inventory(src)
 
 /obj/item/melee/baton/autakh/dropped()

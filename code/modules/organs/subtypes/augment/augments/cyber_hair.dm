@@ -1,4 +1,6 @@
 /obj/item/organ/internal/augment/cyber_hair
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "synthetic hair extensions"
 	cooldown = 20
 	action_button_icon = "cyber_hair"
