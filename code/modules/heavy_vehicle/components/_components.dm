@@ -179,11 +179,11 @@
 	if(RC.take_damage(brute, burn))
 		if(istype(loc, /mob/living/heavy_vehicle))
 			var/mob/living/heavy_vehicle/mech = loc
-			mech.queue_voice_alarm('sound/mecha/betty_internal_damage.ogg', 2.2 SECONDS, 10 SECONDS)
-			mech.queue_voice_alarm('sound/mecha/betty_critical_damage.ogg', 1.9 SECONDS, 15 SECONDS)
+			mech.queue_voice_alarm('sound/mecha/internaldmgalarm.ogg', 2.2 SECONDS, 10 SECONDS)
+			mech.queue_voice_alarm('sound/mecha/critdestrnano.ogg', 1.9 SECONDS, 15 SECONDS)
 		else
-			playsound(src, 'sound/mecha/betty_internal_damage.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
-			playsound(src, 'sound/mecha/betty_critical_damage.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
+			playsound(src, 'sound/mecha/internaldmgalarm.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
+			playsound(src, 'sound/mecha/critdestrnano.ogg', 100, 0, falloff_exponent = (SOUND_FALLOFF_EXPONENT+4))
 		spark(src, 8)
 		if(istype(RC, /obj/item/robot_parts/robot_component/actuator))
 			spray_hydraulic_fluid()

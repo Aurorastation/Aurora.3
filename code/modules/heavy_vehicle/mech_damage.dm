@@ -144,7 +144,7 @@
 			var/mob/living/pilot = pick(pilots)
 			if(prob(body.cockpit_hatch_size))
 				visible_message(SPAN_DANGER("\The [used_weapon] pierces the mangled cockpit of \the [src], striking the pilot inside!"))
-				queue_voice_alarm('sound/mecha/betty_cockpit_breach.ogg', 1.6 SECONDS, 15 SECONDS)
+				queue_voice_alarm('sound/mecha/internaldmgalarm.ogg', 1.6 SECONDS, 15 SECONDS)
 				pilot.apply_damage(damage * body.cockpit_pilot_damage_multiplier, damagetype, def_zone, used_weapon, damage_flags, armor_pen * body.cockpit_pilot_armour_piercing_multiplier, silent = FALSE, check_armor = check_armor)
 
 	//Only 2 types of damage concern mechs and vehicles
@@ -156,8 +156,8 @@
 
 	if((damagetype == DAMAGE_BRUTE || damagetype == DAMAGE_BURN) && prob(25+(damage*2)))
 		if(prob(damage))
-			queue_voice_alarm('sound/mecha/betty_internal_damage.ogg', 2.2 SECONDS, 10 SECONDS)
-			queue_voice_alarm('sound/mecha/betty_critical_damage.ogg', 1.9 SECONDS, 15 SECONDS)
+			queue_voice_alarm('sound/mecha/internaldmgalarm.ogg', 2.2 SECONDS, 10 SECONDS)
+			queue_voice_alarm('sound/mecha/critdestrnano.ogg', 1.9 SECONDS, 15 SECONDS)
 		spark(src, 3)
 	updatehealth()
 	play_damage_hit_visual(damage, damagetype)
