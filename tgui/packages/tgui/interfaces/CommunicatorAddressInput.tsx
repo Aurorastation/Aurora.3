@@ -5,6 +5,7 @@ import { isEscape, KEY } from 'tgui-core/keys';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { Loader } from './common/Loader';
+import { ADDRESS_CHARACTERS } from './Communicator/helpers';
 
 type CommunicatorAddressInputData = {
   groups: string[];
@@ -15,12 +16,11 @@ type CommunicatorAddressInputData = {
 };
 
 const validAddressGroup = (value: string) => /^[a-z0-9]{4}$/i.test(value);
-const addressCharacters = '0123456789abcdefghijklmnopqrstuvwxyz';
 
 const randomAddressGroup = () =>
   Array.from(
     { length: 4 },
-    () => addressCharacters[Math.floor(Math.random() * addressCharacters.length)],
+    () => ADDRESS_CHARACTERS[Math.floor(Math.random() * ADDRESS_CHARACTERS.length)],
   ).join('');
 
 export const CommunicatorAddressInput = () => {

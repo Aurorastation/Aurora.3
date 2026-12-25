@@ -11,30 +11,13 @@ import {
 } from 'tgui-core/components';
 import { useBackend, useLocalState } from '../../backend';
 import { FriendsList } from './CommunicatorContactTab';
-import { FormatAddress, GetUserByAddress } from './helpers';
+import { ADDRESS_CHARACTERS, FormatAddress, GetUserByAddress } from './helpers';
 import type { CommunicatorData } from './types';
 
 const MAX_ADDR_DIGITS = 16; // Four groups of four characters
 const MAX_ADDR_COLONS = 3; // Three separators
 const MAX_ADDRESS_LEN = MAX_ADDR_DIGITS + MAX_ADDR_COLONS;
-const PHONE_KEYS = [
-  '0',
-  '1',
-  '2',
-  '3',
-  '4',
-  '5',
-  '6',
-  '7',
-  '8',
-  '9',
-  'a',
-  'b',
-  'c',
-  'd',
-  'e',
-  'f',
-] as const;
+const PHONE_KEYS = ADDRESS_CHARACTERS.split('');
 
 export const CommunicatorPhoneTab = () => {
   const { act, data } = useBackend<CommunicatorData>();

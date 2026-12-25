@@ -1,6 +1,7 @@
 import type { ActiveUser, CommunicatorData, UserDetails } from './types';
 
 const MAX_ADDRESS_CHARACTERS = 16;
+export const ADDRESS_CHARACTERS = '0123456789abcdefghijklmnopqrstuvwxyz';
 
 export function FormatAddress(newValue: string) {
   const alphanumeric = newValue
