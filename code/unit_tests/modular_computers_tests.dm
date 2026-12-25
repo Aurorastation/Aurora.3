@@ -109,8 +109,14 @@ ABSTRACT_TYPE(/datum/unit_test/modular_computers)
 	test_relay.power_change()
 	TEST_ASSERT(test_relay.provides_core_service(), "The test relay was not operational.")
 	TEST_ASSERT(GLOB.ntnet_global.get_signal_for_endpoint(test_turf, NTNET_COMMUNICATION), "The test relay did not cover the test turf.")
-	var/obj/item/modular_computer/handheld/communicator/first_device = new(test_turf)
-	var/obj/item/modular_computer/handheld/communicator/second_device = new(test_turf)
+	var/datum/gear/computer/handheld/communicator/communicator_gear = GLOB.gear_datums["communicator"]
+	TEST_ASSERT_NOTNULL(communicator_gear, "The communicator was missing from the loadout.")
+	var/obj/item/modular_computer/handheld/communicator/first_device = communicator_gear.spawn_item(test_turf, list(), null)
+	var/list/custom_loadout = list(
+		"[/datum/gear_tweak/communicator_display_name]" = "  Research & <Science>  ",
+		"[/datum/gear_tweak/communicator_visibility]" = "Unlisted",
+	)
+	var/obj/item/modular_computer/handheld/communicator/second_device = communicator_gear.spawn_item(test_turf, custom_loadout, null)
 	var/obj/item/card/id/first_id = new(test_turf)
 	var/obj/item/card/id/second_id = new(test_turf)
 	first_id.registered_name = "Communicator Tester One"
@@ -152,7 +158,11 @@ ABSTRACT_TYPE(/datum/unit_test/modular_computers)
 	TEST_ASSERT_EQUAL(first_address, custom_address, "The loadout number customization did not update the communicator number.")
 	TEST_ASSERT_EQUAL(GLOB.active_communicator_apps[first_address], first_app, "The first registered communicator was not in the active directory.")
 
-	second_app.visible_on_network = FALSE
+	TEST_ASSERT_EQUAL(first_app.get_user_name(), first_id.registered_name, "An existing loadout did not default to the ID name.")
+	TEST_ASSERT(first_app.visible_on_network, "An existing loadout did not default to listed.")
+	TEST_ASSERT_EQUAL(second_app.get_user_name(), html_encode("Research & <Science>"), "The sanitized display name did not survive registration.")
+	TEST_ASSERT_EQUAL(second_device.name, initial(second_device.name), "The display name renamed the physical communicator.")
+	TEST_ASSERT(!second_app.visible_on_network, "Registration exposed an unlisted communicator.")
 	var/list/private_directory_data = first_app.ui_data(null)["allUsers"]
 	var/private_address_was_leaked = FALSE
 	for(var/list/user_data as anything in private_directory_data)
@@ -166,6 +176,8 @@ ABSTRACT_TYPE(/datum/unit_test/modular_computers)
 		if(user_data["address"] == second_address)
 			known_private_address_found = TRUE
 	TEST_ASSERT(known_private_address_found, "A saved hidden communicator could not be resolved by number.")
+	second_app.set_display_name("__reset")
+	TEST_ASSERT_EQUAL(second_app.get_user_name(), second_id.registered_name, "Resetting the display name did not restore the ID name.")
 	second_app.visible_on_network = TRUE
 
 	TEST_ASSERT(first_app.request_voice_call(second_app, second_address), "The first communicator could not place a call.")

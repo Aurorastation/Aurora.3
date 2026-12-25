@@ -186,6 +186,14 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	var/obj/item/modular_computer/handheld/communicator/communicator = computer
 	return custom_username || communicator?.directory_name || computer?.registered_id?.registered_name
 
+/// Apply the same name validation to loadout preferences and in-game settings.
+/datum/computer_file/program/communicator/proc/set_display_name(name_input)
+	var/new_name = sanitize(name_input, MAX_NAME_LEN)
+	if(!new_name || new_name == "__reset" || new_name == computer?.registered_id?.registered_name)
+		custom_username = null
+	else
+		custom_username = new_name
+
 /datum/computer_file/program/communicator/proc/get_device_tier()
 	var/obj/item/modular_computer/handheld/communicator/communicator = computer
 	return communicator?.communicator_tier || COMMUNICATOR_TIER_BASIC
@@ -476,7 +484,7 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	var/datum/tgui/ui = SStgui.get_open_ui(listener, computer)
 	if(ui?.status != UI_INTERACTIVE || ui.closing || !ui.window?.visible || !(video_feed.assigned_map in ui.open_byondui_elements))
 		return FALSE
-	video_feed.show_speech(listener.client, rendered_text, speaker.langchat_color)
+	INVOKE_ASYNC(video_feed, TYPE_PROC_REF(/atom/movable/screen/map_view/communicator, show_speech), listener.client, rendered_text, speaker.langchat_color)
 	return TRUE
 
 /datum/computer_file/program/communicator/proc/on_video_emote(mob/subject, bubble_text, list/ignored_mobs, chat_text, list/delivered_mobs)

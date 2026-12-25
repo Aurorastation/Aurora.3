@@ -152,10 +152,13 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/map_view)
 		speech.del_on_map_removal = FALSE
 		speech.maptext_width = 3 * ICON_SIZE_X
 		speech.set_position(1, 3)
-	speech.color = speech_color
-	speech.maptext = generate_text_image(message)
+	var/text = generate_text_image(message)
 	var/height
-	WXH_TO_HEIGHT(viewer.MeasureText(speech.maptext, null, speech.maptext_width), height)
+	WXH_TO_HEIGHT(viewer.MeasureText(text, null, speech.maptext_width), height)
+	if(QDELETED(src) || !viewer)
+		return
+	speech.color = speech_color
+	speech.maptext = text
 	speech.maptext_height = clamp(height, ICON_SIZE_Y, 2 * ICON_SIZE_Y)
 	speech.maptext_y = ICON_SIZE_Y - speech.maptext_height
 	viewer.register_map_obj(speech)

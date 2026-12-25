@@ -90,6 +90,8 @@ ABSTRACT_TYPE(/datum/gear/computer/handheld/wristbound)
 	communicators["holographic communicator"] = /obj/item/modular_computer/handheld/communicator/holographic
 	gear_tweaks += new /datum/gear_tweak/path(communicators)
 	gear_tweaks += new /datum/gear_tweak/communicator_address
+	gear_tweaks += new /datum/gear_tweak/communicator_display_name
+	gear_tweaks += new /datum/gear_tweak/communicator_visibility
 
 // After spawning the communicator, register it to the player to avoid them needing to swipe their ID to activate it.
 /datum/gear/computer/handheld/communicator/spawn_item(location, metadata, mob/living/carbon/human/H)
@@ -137,3 +139,35 @@ ABSTRACT_TYPE(/datum/gear/computer/handheld/wristbound)
 	comm_app?.remove_from_active(network_card.identification_addr)
 	network_card.identification_addr = metadata
 	comm_app?.add_to_active(metadata)
+
+/// The caller name is independent of the physical item's custom name.
+/datum/gear_tweak/communicator_display_name/get_contents(metadata)
+	return "Display name: [metadata && metadata != "__reset" ? metadata : "Registered ID"]"
+
+/datum/gear_tweak/communicator_display_name/get_metadata(user, metadata)
+	var/current_name = metadata == "__reset" ? null : metadata
+	var/new_name = tgui_input_text(user, "Choose a display name. Leave it blank to use your registered ID name.", "Communicator Display Name", current_name, MAX_NAME_LEN, encode = FALSE)
+	if(isnull(new_name))
+		return
+	// Loadout customization treats an empty result as cancellation.
+	return trim(new_name) || "__reset"
+
+/datum/gear_tweak/communicator_display_name/tweak_item(obj/item/modular_computer/handheld/communicator/comm, metadata, mob/living/carbon/human/H)
+	var/datum/computer_file/program/communicator/app = comm.get_communicator_program()
+	if(app && istext(metadata))
+		app.set_display_name(metadata)
+
+/// Both choices must be nonempty so an unlisted device survives loading a saved preset.
+/datum/gear_tweak/communicator_visibility/get_default()
+	return "Listed"
+
+/datum/gear_tweak/communicator_visibility/get_contents(metadata)
+	return "Public directory: [metadata]"
+
+/datum/gear_tweak/communicator_visibility/get_metadata(user, metadata)
+	return metadata == "Unlisted" ? "Listed" : "Unlisted"
+
+/datum/gear_tweak/communicator_visibility/tweak_item(obj/item/modular_computer/handheld/communicator/comm, metadata, mob/living/carbon/human/H)
+	var/datum/computer_file/program/communicator/app = comm.get_communicator_program()
+	if(app)
+		app.visible_on_network = metadata != "Unlisted"

@@ -172,11 +172,7 @@
 			computer.silent = !computer.silent
 
 		if("set_username")
-			var/new_name = sanitize(params["new_name"], MAX_NAME_LEN)
-			if(!new_name || new_name == "__reset" || new_name == computer.registered_id?.registered_name)
-				custom_username = null
-			else
-				custom_username = new_name
+			set_display_name(params["new_name"])
 			for(var/friend_address in friends)
 				var/datum/computer_file/program/communicator/friend_comm = GLOB.active_communicator_apps[friend_address]
 				var/source_address = get_computer_address()
