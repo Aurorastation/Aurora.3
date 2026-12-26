@@ -215,6 +215,7 @@
 		piece.icon = icon
 		piece.icon_state = "[initial(icon_state)]_[piece.clothing_class()]"
 		piece.item_state = "[initial(icon_state)]"
+		piece.color = color
 		piece.contained_sprite = TRUE
 		if(length(icon_supported_species_tags))
 			set_piece_adaptation(piece)
