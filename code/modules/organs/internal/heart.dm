@@ -33,8 +33,11 @@
 	/// The percent chance each tick that a heart in fibrillation will immediately stop
 	var/fibrillation_stop_risk = 5
 
-	/// How much pain is required for a heart attack to be possible.
-	var/shock_stage_for_fibrillation = 120
+	/**
+	 * How much shock stage is required for a heart attack to be possible. Shock stage ticks up over time from pain.
+	 * This is decreased by blood loss, heart damage and chemicals. Anything that makes the heart work hard while in shock.
+	 */
+	var/shock_stage_for_fibrillation = 160
 
 	/// Percent chance of a heart attack when above a certain amount of pain.
 	var/shock_risk_from_pain = 30
@@ -188,6 +191,20 @@
 
 	// If fibrillation, then it can be PULSE_THREADY
 	var/fibrillation = oxy <= BLOOD_VOLUME_SURVIVE || (owner.shock_stage > shock_stage_for_fibrillation && prob(shock_risk_from_pain))
+	// Risk of heart attack from pain is increased by low blood volume, blood thinners, drugs that increase the heart rate and by damage.
+	var/fibrillation_stage_modifiers = owner.chem_effects[CE_BLOODTHIN] + (owner.chem_effects[CE_PULSE]*10) + (damage/max_damage * 50)
+	switch(circulation)
+		if (-INFINITY to BLOOD_VOLUME_SURVIVE)
+			fibrillation = TRUE
+		if (BLOOD_VOLUME_SURVIVE to BLOOD_VOLUME_BAD)
+			fibrillation = (owner.shock_stage > (shock_stage_for_fibrillation - fibrillation_stage_modifiers - 50) && prob(shock_risk_from_pain))
+		if (BLOOD_VOLUME_BAD to BLOOD_VOLUME_OKAY)
+			fibrillation = (owner.shock_stage > (shock_stage_for_fibrillation - fibrillation_stage_modifiers - 20) && prob(shock_risk_from_pain))
+		if (BLOOD_VOLUME_OKAY to BLOOD_VOLUME_SAFE)
+			fibrillation = (owner.shock_stage > (shock_stage_for_fibrillation - fibrillation_stage_modifiers - 10) && prob(shock_risk_from_pain))
+		if (BLOOD_VOLUME_SAFE to INFINITY) //With no blood loss, or complications, heart attacks from pain alone should be very unlikely.
+			fibrillation = (owner.shock_stage > (shock_stage_for_fibrillation - fibrillation_stage_modifiers) && prob(shock_risk_from_pain))
+
 	if(pulse && fibrillation)	//I SAID MOAR OXYGEN
 		pulse = PULSE_THREADY
 

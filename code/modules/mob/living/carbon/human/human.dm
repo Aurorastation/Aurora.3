@@ -2094,10 +2094,10 @@
 	var/obj/item/organ/internal/heart/heart = internal_organs_by_name[BP_HEART]
 	if(istype(heart) && !(heart.status & ORGAN_DEAD))
 		if(!nervous_system_failure())
-			visible_message("<b>[src]</b> jerks and gasps for breath!")
+			visible_message("<b>[src]</b> jerks and gasps for breath!", "You feel a spasm as your heart begins to beat again!")
 		else
-			visible_message("<b>[src]</b> twitches a bit as [get_pronoun("his")] heart restarts!")
-		shock_stage = min(shock_stage, 100) // 120 is the point at which the heart stops.
+			visible_message("<b>[src]</b> twitches a bit as [get_pronoun("his")] heart restarts!", "You feel a spasm as your heart begins to beat again!")
+		shock_stage = min(shock_stage, 100) // 140 is the point at which a regular heart can stop, with no other health complications.
 		if(getOxyLoss() >= 75)
 			setOxyLoss(75)
 		heart.pulse = PULSE_NORM

@@ -1892,7 +1892,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 		pain = 0
 		return
 	var/last_pain = pain
-	pain = max(0, min(species.total_health * 2, pain - amount))
+	pain = max(0, min(species.total_health * 1.1, pain - amount))
 	SEND_SIGNAL(src, COMSIG_UPDATE_LIMB_IMAGE)
 	return -(pain-last_pain)
 
@@ -1911,7 +1911,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 		amount -= (owner.chem_effects[CE_PAINKILLER]/3)
 		if(amount <= 0)
 			return
-	pain = max(0, min(pain + amount, species.total_health * 2))
+	pain = max(0, min(pain + amount, species.total_health * 1.1))
 	if(owner && ((amount > 15 && prob(20)) || (amount > 30 && prob(60))))
 		owner.emote("scream")
 	if(amount > 5 && owner)
