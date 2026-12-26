@@ -1,0 +1,4 @@
+author: Hellfirejag
+delete-after: True
+changes:
+  - balance: "Tweaked research persistence to decay 1 row of nodes per 36 hours (up from 24 hours)."
