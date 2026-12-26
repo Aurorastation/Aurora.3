@@ -843,7 +843,7 @@
 		dat += "Other:				[occ["other_amount"]] units<BR>"
 
 	dat += "<b><br>Symptom Status</b><br><HR>"
-	dat += "Radiation Level:  [round(occ["rads"])] Gy<br>"
+	dat += "Radiation Level:  [round(occ["rads"])] mGy<br>"
 	dat += "Genetic Damage:   [occ["cloneloss"]]<br>"
 	if(occ["paralysis"])
 		dat += "Est Paralysis Level:	[round(occ["paralysis"] / 4)] Seconds Left<br>"
