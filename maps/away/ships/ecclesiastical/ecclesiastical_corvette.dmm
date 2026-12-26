@@ -3126,7 +3126,7 @@
 /area/ship/ecclesiastical_corvette/aft)
 "rh" = (
 /obj/effect/floor_decal/industrial/outline/service,
-/obj/structure/machinery/atmospherics/unary/heater{
+/obj/structure/machinery/atmospherics/unary/temperature/heater{
 	dir = 1
 	},
 /obj/structure/machinery/light{
@@ -3152,7 +3152,7 @@
 /turf/simulated/floor/plating,
 /area/ship/ecclesiastical_corvette/infirmary)
 "rs" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -6066,9 +6066,8 @@
 /area/ship/ecclesiastical_corvette/kitchen)
 "JW" = (
 /obj/effect/floor_decal/industrial/outline/service,
-/obj/structure/machinery/atmospherics/unary/freezer{
-	dir = 1;
-	icon_state = "freezer"
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
+	dir = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/ecclesiastical_corvette/hydro)
