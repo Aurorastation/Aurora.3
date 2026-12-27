@@ -2617,6 +2617,12 @@
 	},
 /turf/simulated/floor,
 /area/ship/ecclesiastical_corvette/cargo)
+"oh" = (
+/obj/effect/landmark/entry_point/port{
+	dir = 4
+	},
+/turf/simulated/wall/shuttle/dark/cardinal/blue,
+/area/shuttle/ecclesiastical)
 "oj" = (
 /obj/structure/machinery/power/apc/west{
 	req_access = list(268)
@@ -4958,6 +4964,9 @@
 	pixel_x = 29;
 	pixel_y = -8
 	},
+/obj/effect/landmark/entry_point/aft{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark/full,
 /area/shuttle/ecclesiastical)
 "CW" = (
@@ -6792,6 +6801,12 @@
 	},
 /turf/simulated/floor/marble,
 /area/ship/ecclesiastical_corvette/infirmary)
+"OQ" = (
+/obj/effect/landmark/entry_point/starboard{
+	dir = 8
+	},
+/turf/simulated/wall/shuttle/dark/cardinal/blue,
+/area/shuttle/ecclesiastical)
 "OU" = (
 /obj/effect/floor_decal/corner/yellow/full,
 /obj/effect/floor_decal/spline/plain/corner/blue{
@@ -6974,6 +6989,22 @@
 /obj/structure/machinery/suit_storage_unit/standard_unit,
 /turf/simulated/floor,
 /area/ship/ecclesiastical_corvette/cargo)
+"Qh" = (
+/obj/effect/map_effect/window_spawner/full/shuttle{
+	color = "#6176a1";
+	frame_color = "#6176a1";
+	spawn_firedoor = 1;
+	spawn_grille = 1
+	},
+/obj/structure/machinery/door/blast/shutters/open{
+	id = "ecclesiastical_lockdown_shuttle";
+	dir = 2
+	},
+/obj/effect/landmark/entry_point/fore{
+	dir = 2
+	},
+/turf/simulated/floor/tiled/dark/full,
+/area/shuttle/ecclesiastical)
 "Qi" = (
 /obj/effect/map_effect/window_spawner/full/borosilicate/reinforced{
 	frame_color = "#c24f4f"
@@ -40326,7 +40357,7 @@ UH
 Hh
 Hh
 Hh
-Hh
+oh
 Hh
 NR
 Rp
@@ -41092,7 +41123,7 @@ FS
 vb
 FS
 UA
-VQ
+Qh
 NA
 ad
 mC
@@ -41868,7 +41899,7 @@ eP
 Hh
 Hh
 Hh
-Hh
+OQ
 Hh
 rB
 Rp
