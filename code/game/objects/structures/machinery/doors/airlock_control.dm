@@ -296,7 +296,7 @@
 		balloon_alert(user, "cables inserted")
 		buildstage = 1
 	else
-		balloon_alert(user, "insufficient cables, at least 5 needed")
+		balloon_alert(user, "insufficient cables, at least 5 needed!")
 
 	return ITEM_INTERACT_SUCCESS
 
