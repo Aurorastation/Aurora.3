@@ -473,6 +473,10 @@
 	return ..()
 
 /obj/structure/machinery/atmospherics/unary/vent_pump/multitool_act(mob/living/user, obj/item/tool)
+	if(get_atmospherics_skill(user) < SKILL_LEVEL_TRAINED)
+		to_chat(user, SPAN_WARNING("You lack the atmospherics training to link \the [src]!"))
+		return ITEM_INTERACT_SUCCESS
+
 	var/obj/item/multitool/MT = tool
 	var/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/AC = MT?.get_buffer()
 	if(!istype(AC))

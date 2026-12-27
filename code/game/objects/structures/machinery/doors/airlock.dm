@@ -146,6 +146,10 @@
 	var/list/req_one_access_by_level
 
 /obj/structure/machinery/door/airlock/proc/link_action(mob/user)
+	if(get_atmospherics_skill(user) < SKILL_LEVEL_TRAINED)
+		to_chat(user, SPAN_WARNING("You lack the atmospherics training to link \the [src]!"))
+		return
+
 	var/obj/item/multitool/MT = user.get_active_hand()
 	if(isrobot(user))
 		var/mob/living/silicon/robot/R = user

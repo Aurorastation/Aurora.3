@@ -22,6 +22,7 @@ type ComponentLink = {
 export type StandardAirlockConsoleData = {
   chamber_pressure?: number;
   component_links?: Record<string, ComponentLink>;
+  configured?: BooleanLike;
   controller_powered: BooleanLike;
   cycle_status?: string;
   external_air_cycling?: BooleanLike;
@@ -29,10 +30,12 @@ export type StandardAirlockConsoleData = {
   exterior_door_power?: BooleanLike;
   exterior_door_state?: string;
   frequency?: number;
+  has_setup_skill?: BooleanLike;
   id_tag?: string;
   interior_door_lock?: string;
   interior_door_power?: BooleanLike;
   interior_door_state?: string;
+  panel_open?: BooleanLike;
   pump_status?: 'off' | 'release' | 'siphon' | 'unknown';
   processing?: boolean;
   ready_to_activate?: BooleanLike;
@@ -109,6 +112,12 @@ export const AirlockConsoleStandard = (props) => {
                 Controller is not wired yet. Insert cables before finishing.
               </NoticeBox>
             )}
+            {!!data.configured && !!data.panel_open && (
+              <NoticeBox info>
+                Maintenance panel is open. Close the panel with a screwdriver to
+                return to airlock controls.
+              </NoticeBox>
+            )}
             <Box mb={1} color="label">
               Use a multitool on this controller to buffer it, then use the
               multitool on each door, vent pump, sensor, and access button to
@@ -174,7 +183,7 @@ export const AirlockConsoleStandard = (props) => {
             <Stack mt={2} align="center">
               <Stack.Item>
                 <Button
-                  content="Finish Airlock"
+                  content={data.configured ? 'Update Airlock' : 'Finish Airlock'}
                   icon="check"
                   color="good"
                   disabled={!data.ready_to_activate}
@@ -184,9 +193,11 @@ export const AirlockConsoleStandard = (props) => {
               <Stack.Item grow>
                 {!data.ready_to_activate ? (
                   <Box color="label" ml={1}>
-                    {data.setup_available
-                      ? 'Link all required components to finish.'
-                      : 'Wire the controller first.'}
+                    {!data.setup_available
+                      ? 'Wire the controller first.'
+                      : !data.has_setup_skill
+                        ? 'Requires Trained atmospherics skill to finalize.'
+                        : 'Link all required components to finish.'}
                   </Box>
                 ) : chamberSensorNeedsClose ? (
                   <Box color="average" ml={1}>

@@ -171,6 +171,10 @@
 		balloon_alert(user, "insert some cables first!")
 		return ITEM_INTERACT_SUCCESS
 
+	if(get_atmospherics_skill(user) < SKILL_LEVEL_TRAINED)
+		to_chat(user, SPAN_WARNING("You lack the atmospherics training to configure \the [src]'s linking node."))
+		return ITEM_INTERACT_SUCCESS
+
 	var/obj/item/multitool/MT = tool
 	MT.set_buffer(src)
 	to_chat(user, SPAN_NOTICE("You attach \the [src]'s linking node to \the [MT]'s machinery buffer."))
@@ -293,6 +297,14 @@
 
 	return links
 
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/proc/has_required_links(list/links)
+	return length(links["interior_door"]) \
+		&& length(links["exterior_door"]) \
+		&& length(links["chamber_pump"]) \
+		&& length(links["chamber_sensor"]) \
+		&& length(links["interior_button"]) \
+		&& length(links["exterior_button"])
+
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -302,10 +314,11 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/ui_data(mob/user)
 	var/list/data = list()
 
+	var/in_setup_mode = !deconstruction_protected && (!program || panel_open)
 	data["controller_powered"] = !(stat & NOPOWER)
-	data["setup_mode"] = !deconstruction_protected && !program
+	data["setup_mode"] = in_setup_mode
 
-	if(!deconstruction_protected && !program)
+	if(in_setup_mode)
 		var/list/links = get_linked_components()
 		var/list/component_links = list()
 		for(var/slot in links)
@@ -325,9 +338,12 @@
 				"online" = device_online
 			)
 
-		var/required_linked = length(links["interior_door"]) && length(links["exterior_door"]) && length(links["chamber_pump"]) && length(links["chamber_sensor"])
+		var/has_setup_skill = (get_atmospherics_skill(user) >= SKILL_LEVEL_TRAINED)
 		data["setup_available"] = (buildstage == 1)
-		data["ready_to_activate"] = (buildstage == 1 && !!required_linked)
+		data["has_setup_skill"] = has_setup_skill
+		data["ready_to_activate"] = (buildstage == 1 && has_setup_skill && !!has_required_links(links))
+		data["configured"] = !!program
+		data["panel_open"] = panel_open
 		data["external_air_cycling"] = !!(length(links["pump_out_internal"]) && length(links["pump_out_external"]))
 		data["component_links"] = component_links
 		data["id_tag"] = id_tag
@@ -357,12 +373,20 @@
 		return TRUE
 
 	if(action == "finish_setup")
-		if(program || deconstruction_protected || buildstage != 1)
+		if(deconstruction_protected || buildstage != 1 || (program && !panel_open))
+			return TRUE
+
+		if(get_atmospherics_skill(usr) < SKILL_LEVEL_TRAINED)
+			to_chat(usr, SPAN_WARNING("You lack the atmospherics training to finalize \the [src]!"))
 			return TRUE
 
 		var/list/links = get_linked_components()
-		if(!length(links["interior_door"]) || !length(links["exterior_door"]) || !length(links["chamber_pump"]) || !length(links["chamber_sensor"]))
+		if(!has_required_links(links))
 			return TRUE
+
+		if(program)
+			program.unset_master()
+			QDEL_NULL(program)
 
 		for(var/slot in list("chamber_sensor", "exterior_sensor"))
 			for(var/obj/structure/machinery/airlock_sensor/sensor in links[slot])
@@ -377,7 +401,7 @@
 
 	if(action == "command")
 		var/command_name = sanitize(params["command"])
-		if(program)
+		if(program && !panel_open)
 			program.receive_user_command(command_name)
 
 //Access controller for door control - used in virology and the like

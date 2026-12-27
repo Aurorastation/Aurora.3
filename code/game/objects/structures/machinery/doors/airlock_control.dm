@@ -241,6 +241,10 @@
 		balloon_alert(user, "insert some cables first!")
 		return ITEM_INTERACT_SUCCESS
 
+	if(get_atmospherics_skill(user) < SKILL_LEVEL_TRAINED)
+		to_chat(user, SPAN_WARNING("You lack the atmospherics training to link \the [src]!"))
+		return ITEM_INTERACT_SUCCESS
+
 	var/obj/item/multitool/MT = user.get_active_hand()
 	if(isrobot(user))
 		var/mob/living/silicon/robot/R = user
@@ -455,6 +459,10 @@
 /obj/structure/machinery/access_button/multitool_act(mob/living/user, obj/item/tool)
 	if(buildstage != 1)
 		balloon_alert(user, "insert some cables first!")
+		return ITEM_INTERACT_SUCCESS
+
+	if(get_atmospherics_skill(user) < SKILL_LEVEL_TRAINED)
+		to_chat(user, SPAN_WARNING("You lack the atmospherics training to link \the [src]!"))
 		return ITEM_INTERACT_SUCCESS
 
 	var/obj/item/multitool/MT = user.get_active_hand()
