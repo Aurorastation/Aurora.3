@@ -37,7 +37,7 @@
 
 			spark(I, 5, GLOB.cardinals)
 			spark(user, 5, GLOB.cardinals)
-			I.visible_message(SPAN_DANGER("\The [I] vanishes into thin air!"))
+			I.visible_message(SPAN_DANGER("\The [I] vanishes into thin air!"), visible_message_flags = LOCAL_MESSAGE)
 			I.forceMove(get_turf(user))
 			user.drop_item(src)
 			src.loc = null
@@ -55,22 +55,16 @@
 			addtimer(CALLBACK(src, PROC_REF(seize_mob), L, user), 5, TIMER_UNIQUE|TIMER_STOPPABLE|TIMER_DELETE_ME)
 
 /obj/item/spell/apportation/proc/seize_mob(var/mob/living/L, var/mob/user)
-	if(!user.Adjacent(L))
+	if(!user.Adjacent(L) || !isliving(user))
 		to_chat(user, SPAN_WARNING("\The [L] is out of your reach."))
 		return
 
-	L.Weaken(3)
+	var/mob/living/living_user = user
 
-	var/obj/item/grab/G = new /obj/item/grab(user, user, L)
-	if(!G)
-		return
+	L.Weaken(3)
 
 	user.visible_message(SPAN_WARNING("<b>\The [user]</b> seizes [L]!"))
 	user.drop_item(src)
-	user.put_in_hands(G)
-	playsound(loc, SFX_GRAB, 50, FALSE, -1)
-	G.state = GRAB_PASSIVE
-	G.icon_state = "grabbed"
-	G.synch()
+	living_user.make_grab(L, defer_hand = TRUE)
 
 	qdel(src)

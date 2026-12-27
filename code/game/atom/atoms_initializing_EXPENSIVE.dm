@@ -40,6 +40,11 @@
 	else if(!(A.flags_1 & INITIALIZED_1))
 		BadInitializeCalls[the_type] |= BAD_INIT_DIDNT_INIT
 	else
+		// Snapshot the finished sprite after subtype initializers choose their state, layer and blocking mode.
+		if(ismovable(A) && !QDELING(A))
+			var/atom/movable/movable = A
+			if(movable.blocks_emissive == EMISSIVE_BLOCK_GENERIC && !movable.generic_emissive_blocker)
+				movable.update_emissive_block()
 		SEND_SIGNAL(A, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE)
 		SEND_GLOBAL_SIGNAL(COMSIG_GLOB_ATOM_AFTER_POST_INIT, A)
 		var/atom/location = A.loc
@@ -122,6 +127,23 @@
 		stack_trace("Warning: [src]([type]) initialized multiple times!")
 	flags_1 |= INITIALIZED_1
 
+	if(isnull(default_pixel_x))
+		default_pixel_x = pixel_x
+	else
+		pixel_x = default_pixel_x
+	if(isnull(default_pixel_y))
+		default_pixel_y = pixel_y
+	else
+		pixel_y = default_pixel_y
+	if(isnull(default_pixel_z))
+		default_pixel_z = pixel_z
+	else
+		pixel_z = default_pixel_z
+	if(isnull(default_pixel_w))
+		default_pixel_w = pixel_w
+	else
+		pixel_w = default_pixel_w
+
 	if(LAZYLEN(reagents_to_add))
 		if(!reagents)
 			create_reagents(0)
@@ -129,7 +151,7 @@
 			reagents.maximum_volume += max(LAZYACCESS(reagents_to_add, v) - REAGENTS_FREE_SPACE(reagents), 0)
 			reagents.add_reagent(v, LAZYACCESS(reagents_to_add, v), LAZYACCESS(reagent_data, v))
 
-	if(light_system != MOVABLE_LIGHT && light_system != DIRECTIONAL_LIGHT && light_power && light_range)
+	if(!IS_OVERLAY_LIGHT_SYSTEM(light_system) && light_system != NO_LIGHT_SUPPORT && light_power && light_range)
 		update_light()
 
 	if(loc)
@@ -148,6 +170,9 @@
 		var/datum/space_level/L = SSmapping.get_level(z)
 		stack_trace("Atom [src] ([type]) \[ X:[x] Y:[y] Z:[z] (Space level: [L ? L.name : "NOT FOUND"]) \] is abstract, but is trying to initialize!")
 		return INITIALIZE_HINT_QDEL
+
+	// Does nothing outside of tests
+	validate_atom_icon(src)
 
 	return INITIALIZE_HINT_NORMAL
 

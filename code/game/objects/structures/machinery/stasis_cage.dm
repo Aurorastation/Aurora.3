@@ -5,7 +5,7 @@
 	icon_state = "stasis_cage"
 	density = TRUE
 	layer = ABOVE_OBJ_LAYER
-	req_access = list(/datum/access/research::id)
+	req_access = list(/datum/access/horizon/research::id)
 	idle_power_usage = 0
 	active_power_usage = 5000
 	use_power = POWER_USE_IDLE
@@ -98,7 +98,9 @@
 		return
 
 	user.visible_message(SPAN_NOTICE("[user] begins undoing the locks and latches on \the [src]."))
-	if(do_after(user, 2 SECONDS, src))
+	var/delay_mult = 1
+	SEND_SIGNAL(user, COMSIG_XENOBIO_FAUNA_CONTAINMENT, src, &delay_mult, null)
+	if(do_after(user, max(0.5 SECONDS, (2 SECONDS) * delay_mult), src))
 		user.visible_message(SPAN_NOTICE("[user] releases \the [contained] from \the [src]!"))
 		release()
 
@@ -131,6 +133,7 @@
 
 
 /obj/structure/machinery/stasis_cage/attack_hand(mob/user)
+	. = ..()
 	if (!panel_open)
 		try_release(user)
 	else
@@ -203,13 +206,13 @@
 	. = ..()
 	if(contained)
 		if(prob(30))
-			visible_message(SPAN_DANGER("\The [src]'s lights flicker, unlocking the container!"))
+			visible_message(SPAN_DANGER("\The [src]'s lights flicker, unlocking the container!"), visible_message_flags = LOCAL_MESSAGE)
 			release()
 			broken = TRUE
 			update_icon()
 			spark(src, 1)
 			return
-	visible_message(SPAN_DANGER("\The [src] sparks violently, damaging the lid!"))
+	visible_message(SPAN_DANGER("\The [src] sparks violently, damaging the lid!"), visible_message_flags = LOCAL_MESSAGE)
 	broken = TRUE
 	spark(src, 1)
 
@@ -254,7 +257,9 @@
 	user.visible_message(SPAN_NOTICE("\The [user] begins stuffing \the [target] into \the [src]."), SPAN_NOTICE("You begin stuffing \the [target] into \the [src]."))
 	playsound(src, 'sound/machines/AirlockClose.ogg', 100)
 	add_fingerprint(user)
-	if (do_after(user, 2 SECONDS, src))
+	var/delay_mult = 1
+	SEND_SIGNAL(user, COMSIG_XENOBIO_FAUNA_CONTAINMENT, src, &delay_mult, null)
+	if (do_after(user, max(0.5 SECONDS, (2 SECONDS) * delay_mult), src))
 		if(QDELETED(target) || contained || broken || !use_power)
 			return
 		if(target.buckled_to)

@@ -11,7 +11,7 @@
 	var/obj/structure/machinery/computer/rdconsole/linked_console
 
 /obj/structure/machinery/r_n_d/attack_hand(mob/user as mob)
-	return
+	. = ..()
 
 /obj/structure/machinery/r_n_d/proc/getMaterialType(var/name)
 	return SSmaterials.material_stack_type(name)
@@ -211,7 +211,7 @@
 		return
 
 	if(!has_required_reagents(design_to_build))
-		visible_message(SPAN_WARNING("\The [src] stops because the required reagents are no longer available."))
+		visible_message(SPAN_WARNING("\The [src] stops because the required reagents are no longer available."), visible_message_flags = LOCAL_MESSAGE)
 		pause_console_job()
 		return
 

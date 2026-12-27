@@ -18,13 +18,18 @@
 
 	egg = /singleton/reagent/kois/black
 
+/obj/item/organ/internal/parasite/blackkois/Destroy()
+	if(owner)
+		LAZYREMOVE(owner.additional_vision_handlers, src)
+	return ..()
+
 /obj/item/organ/internal/parasite/blackkois/process()
 	..()
 
 	if(prob(10) && (owner.can_feel_pain()))
 		if(stage < 3)
 			to_chat(owner, SPAN_WARNING("You feel a stinging pain in your head!"))
-		else
+		else if(prob(10))
 			to_chat(owner, "A part of you tries to fight back, but the taste of the black k'ois puts you at ease.")
 		owner.visible_message("<b>[owner]</b> winces slightly.")
 		owner.adjustHalLoss(5)
@@ -43,14 +48,14 @@
 		if(prob(5))
 			if(stage < 4)
 				to_chat(owner, SPAN_WARNING("You feel something squirming inside of you!"))
-			else
+			else if(prob(5))
 				to_chat(owner, SPAN_GOOD("You feel it, within you. Its presence soothes, a constant companion. There is no need to resist. We are with you. We will not abandon you."))
 			owner.reagents.add_reagent(/singleton/reagent/kois/black, 4)
 
 		else if(prob(5))
 			if(stage < 4)
 				to_chat(owner, SPAN_GOOD("In your struggle, a part of you wishes for the spread to continue."))
-			else
+			else if(prob(5))
 				to_chat(owner, SPAN_GOOD("You cannot ever believe that you struggled against this feeling. You are home. You are happy."))
 
 		else if(prob(10))
@@ -84,7 +89,7 @@
 			owner.set_default_language(LANGUAGE_LIIDRA)
 			removed_langs = TRUE
 
-		owner.lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+		LAZYDISTINCTADD(owner.additional_vision_handlers, src)
 		owner.add_client_color(/datum/client_color/vaurca)
 		owner.update_sight()
 
@@ -92,7 +97,7 @@
 			if(owner.can_feel_pain())
 				to_chat(owner, SPAN_WARNING("You feel an unbearable pain in your mind!"))
 				owner.emote("scream")
-			else if(full_zombie)
+			else if(full_zombie && prob(10))
 				to_chat(owner, SPAN_GOOD("Your mind hums with a billion voices that are not your own. You will never be alone again. Unbidden, a smile comes to your face."))
 			owner.adjustBrainLoss(1, 55)
 
@@ -131,7 +136,13 @@
 			add_verb(owner, /mob/living/carbon/human/proc/kois_infect)
 			full_zombie = TRUE
 
+/obj/item/organ/internal/parasite/blackkois/additional_lighting_color_cutoffs()
+	if(stage < 4)
+		return null
+	return list(10, 25, 10)
+
 /obj/item/organ/internal/parasite/blackkois/removed(var/mob/living/carbon/human/target)
+	LAZYREMOVE(target.additional_vision_handlers, src)
 	var/obj/item/organ/internal/brain/B = target.internal_organs_by_name[BP_BRAIN]
 	switch(stage)
 		if(1)

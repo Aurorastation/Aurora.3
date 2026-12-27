@@ -16,7 +16,7 @@
 	return ..()
 
 /obj/item/storage/internal/attack_hand()
-	return		//make sure this is never picked up
+	SHOULD_CALL_PARENT(FALSE)		//make sure this is never picked up
 
 /obj/item/storage/internal/mob_can_equip(M, slot, disable_warning = FALSE, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
 	return 0	//make sure this is never picked up
@@ -42,7 +42,9 @@
 			src.open(user)
 			return 0
 
-		if (!( istype(over_object, /atom/movable/screen) ))
+		var/atom/movable/screen/inventory/ui_element = over_object
+
+		if (!( istype(ui_element) ))
 			return 1
 
 		var/obj/item/real_master_item = special_master_item_handling ? get_master_item() : master_item
@@ -52,23 +54,15 @@
 		if (!(real_master_item.loc == user) || (real_master_item.loc && real_master_item.loc.loc == user))
 			return 0
 
-		var/atom/movable/screen/inventory/inventory_slot = over_object
-		var/target_slot
-		switch(inventory_slot.slot_id)
-			if(slot_r_hand)
-				target_slot = slot_r_hand
-			if(slot_l_hand)
-				target_slot = slot_l_hand
-		if(!target_slot)
+		var/target_slot = ui_element.slot_id
+		if(!(target_slot in user.get_empty_hand_slots()))
 			return 0
 		if(user.get_equipped_item(target_slot))
 			return 0
 
 		if (!( user.restrained() ) && !( user.stat ))
-			if(!user.prepare_for_slotmove(real_master_item)) //Prevents removing hardsuits when they have storage modules in them.
-				return 0
-			user.equip_to_slot_if_possible(real_master_item, target_slot)
-			real_master_item.add_fingerprint(user)
+			if(user.transfer_to_slot(real_master_item, target_slot))
+				real_master_item.add_fingerprint(user)
 			return 0
 	return 0
 
@@ -102,6 +96,9 @@
 	return 1
 
 /obj/item/storage/internal/Adjacent(atom/neighbor, atom/target, atom/movable/mover)
+	// Preserve special access such as storage opened through another mob's strip menu.
+	if(..())
+		return TRUE
 	var/obj/item/real_master_item = special_master_item_handling ? get_master_item() : master_item
 	return real_master_item.Adjacent(neighbor)
 

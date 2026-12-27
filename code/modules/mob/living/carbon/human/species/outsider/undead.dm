@@ -23,7 +23,6 @@
 	language = LANGUAGE_CULT
 	name_language = LANGUAGE_CULT
 	unarmed_types = list(/datum/unarmed_attack/claws/strong, /datum/unarmed_attack/bite/sharp)
-	default_lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_INVISIBLE
 	has_organ = list() //skeletons are empty shells for now, maybe we can add something in the future
 	siemens_coefficient = 0
 	ethanol_resistance = -1 //no drunk skeletons
@@ -158,7 +157,6 @@
 	default_language = LANGUAGE_GIBBERING
 
 	unarmed_types = list(/datum/unarmed_attack/bite/infectious, /datum/unarmed_attack/claws/strong/zombie)
-	default_lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_INVISIBLE
 
 	has_fine_manipulation = FALSE
 
@@ -198,7 +196,7 @@
 	slowdown = 1
 
 	vision_flags = DEFAULT_SIGHT
-	default_lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
+	default_lighting_cutoff = LIGHTING_CUTOFF_HIGH
 
 	reagent_tag = IS_UNDEAD
 
@@ -580,7 +578,7 @@
 	if(do_after(src, 3 SECONDS))
 		visible_message(SPAN_DANGER(FONT_LARGE("[src] picks up a large boulder out of the ground!")))
 		var/obj/item/tank_rock/TR = new()
-		put_in_any_hand_if_possible(TR)
+		put_in_hands(TR)
 
 /obj/item/tank_rock
 	name = "boulder"

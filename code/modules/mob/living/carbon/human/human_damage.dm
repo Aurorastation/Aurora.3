@@ -13,7 +13,7 @@
 	if(stat == DEAD)
 		var/genetic_damage = getCloneLoss()
 		if(genetic_damage > 100 && !(mutations & SKELETON)) //They need flesh to slough off
-			visible_message(SPAN_WARNING("\The [src]'s flesh sloughs off [get_pronoun("his")] body into a puddle of viscera and goop."), SPAN_WARNING("Your flesh sloughs off your body into a puddle of viscera and goop."), range = 5)
+			visible_message(SPAN_WARNING("\The [src]'s flesh sloughs off [get_pronoun("his")] body into a puddle of viscera and goop."), SPAN_WARNING("Your flesh sloughs off your body into a puddle of viscera and goop."), vision_distance = 5)
 			ChangeToSkeleton(FALSE)
 		else
 			var/fire_dmg = getFireLoss()
@@ -326,6 +326,35 @@
 			parts += O
 	return parts
 
+/mob/living/carbon/human/proc/apply_gravity_crush()
+	if(resting || buckled_to || (status_flags & GODMODE))
+		return
+	if(istype(get_turf(src), /turf/space) || !has_gravity())
+		return
+
+	to_chat(src, SPAN_DANGER("The sudden surge of gravity crushes you!"))
+	stamina = 0
+	hud_used?.move_intent?.update_move_icon(src)
+
+	var/list/obj/item/organ/external/limbs = get_damageable_organs()
+	var/limb_count = length(limbs)
+	if(!limb_count)
+		return
+
+	var/brute_remaining = 30
+	var/limbs_remaining = limb_count
+	var/pain_per_limb = 50 / limb_count
+	for(var/obj/item/organ/external/limb in limbs)
+		// Limb damage rounds to tenths. Distribute the rounding difference across the remaining limbs.
+		var/brute_share = round(brute_remaining / limbs_remaining, 0.1)
+		limb.take_damage(brute_share, 0)
+		limb.add_pain(pain_per_limb)
+		brute_remaining -= brute_share
+		limbs_remaining--
+
+	UpdateDamageIcon()
+	BITSET(hud_updateflag, HEALTH_HUD)
+
 //Heals ONE external organ, organ gets randomly selected from damaged ones.
 //It automatically updates damage overlays if necesary
 //It automatically updates health status
@@ -437,10 +466,10 @@ This function restores all organs.
  *
  * Returns an `/obj/item/organ` corresponding to the `zone`, or null if the organ doesn't exist
  */
-/mob/living/carbon/human/proc/get_organ(zone)
+/mob/living/carbon/human/proc/get_organ(zone, var/expected_type = /obj/item/organ)
 	SHOULD_NOT_SLEEP(TRUE)
 	SHOULD_BE_PURE(TRUE)
-	RETURN_TYPE(/obj/item/organ)
+	RETURN_TYPE(expected_type)
 
 	//This allows us to maintain the proc purity, though it kinda looks stupid
 	var/zone_to_get
@@ -456,7 +485,9 @@ This function restores all organs.
 		zone_to_get = zone
 
 	if(zone_to_get in organs_by_name)
-		return organs_by_name[zone_to_get]
+		var/obj/item/organ = organs_by_name[zone_to_get]
+		if (!expected_type || istype(organ, expected_type))
+			return organ
 
 /mob/living/carbon/human/apply_damage(damage = 0, damagetype = DAMAGE_BRUTE, def_zone, used_weapon, damage_flags = 0, armor_pen, silent = FALSE, check_armor)
 	if (invisibility == INVISIBILITY_LEVEL_TWO && back && (istype(back, /obj/item/rig)))
@@ -488,8 +519,8 @@ This function restores all organs.
 					def_zone = zone
 					. = .() || .
 				return
-			def_zone = ran_zone(def_zone)
-		organ = get_organ(check_zone(def_zone))
+			def_zone = ran_zone(src, def_zone)
+		organ = get_organ(check_zone(def_zone, src))
 
 	if(damage_flags & DAMAGE_FLAG_IGNORE_PROSTHETICS)
 		if(BP_IS_ROBOTIC(organ))
@@ -508,12 +539,17 @@ This function restores all organs.
 	if(!organ)
 		return FALSE
 
-	handle_suit_punctures(damagetype, damage, def_zone)
+	// Direct fire scorches the suit through material exposure.
+	if(!(damage_flags & DAMAGE_FLAG_FIRE))
+		handle_suit_punctures(damagetype, damage, def_zone)
 
-	var/list/after_armor = modify_damage_by_armor(def_zone, damage, damagetype, damage_flags, src, armor_pen, silent)
+	var/list/after_armor = modify_damage_by_armor(def_zone, damage, damagetype, damage_flags, src, armor_pen, silent, check_armor)
 	damage = after_armor[1]
 	damagetype = after_armor[2]
 	damage_flags = after_armor[3]
+	if(isprojectile(used_weapon)) //Set the flags so that embed and penetration checks can use the modified flags.
+		var/obj/projectile/P = used_weapon
+		P.damage_flags = damage_flags //If a bullet has gone through one person AND been blocked by armor it should have less chance to and hit embed and hit organs anyway.
 	if(!damage)
 		return FALSE
 
@@ -557,6 +593,7 @@ This function restores all organs.
 		return 0
 
 	var/traumatic_shock = getHalLoss()                 // Pain.
+	traumatic_shock += chem_effects[CE_PAINGIVER]
 	traumatic_shock -= chem_effects[CE_PAINKILLER]
 
 	return max(0,traumatic_shock)

@@ -21,6 +21,7 @@
 	pickup_sound = 'sound/items/pickup/knife.ogg'
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	surgerysound = 'sound/items/surgery/scalpel.ogg'
+	use_material_sound = FALSE
 
 /obj/item/material/knife/bloody/Initialize()
 	. = ..()
@@ -28,7 +29,7 @@
 
 /obj/item/material/knife/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if(active == 1)
-		if((target_zone != BP_EYES && target_zone != BP_HEAD) || target_mob.eyes_protected(src, FALSE))
+		if(target_zone != BP_EYES || target_mob.eyes_protected(src, FALSE))
 			return ..()
 		if((user.is_clumsy()) && prob(50))
 			target_mob = user
@@ -79,7 +80,7 @@
 	src.add_blood()
 
 /obj/item/material/knife/raskariim
-	name = "adhomian ritual dagger"
+	name = "\improper Adhomian ritual dagger"
 	desc = "An adhomian knife used in occult rituals."
 	icon = 'icons/obj/tajara_items.dmi'
 	icon_state = "raskariim_dagger"
@@ -139,8 +140,8 @@
 	icon_state = "butterfly"
 	item_state = null
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/weapons/lefthand_knives.dmi',
-		slot_r_hand_str = 'icons/mob/items/weapons/righthand_knives.dmi',
+		BP_L_HAND = 'icons/mob/items/weapons/lefthand_knives.dmi',
+		BP_R_HAND = 'icons/mob/items/weapons/righthand_knives.dmi',
 		)
 	hitsound = null
 	active = 0

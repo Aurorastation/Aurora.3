@@ -13,7 +13,6 @@
 	is_wieldable = TRUE
 
 	fire_sound = 'sound/weapons/crossbow.ogg'
-	fire_sound_text = "a metallic thunk"
 	recoil = 1
 
 	desc_extended = "Adapted from fishing tools, Frozen Sea Harpoon Guns were found to be useful weapons in the hands of the Royal Navy and Army. Their ammunition can be equipped \
@@ -53,7 +52,7 @@
 
 
 /obj/item/gun/launcher/harpoon/attack_hand(mob/user)
-	if(user.get_inactive_hand() == src)
+	if(user.is_holding_offhand(src))
 		if(harpoons.len)
 			var/obj/item/material/harpoon/I = harpoons[1]
 			I.forceMove(get_turf(src))

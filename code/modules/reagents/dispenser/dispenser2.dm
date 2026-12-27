@@ -14,6 +14,14 @@
 	var/list/spawn_cartridges
 	/// Associative, label -> cartridge.
 	var/list/cartridges = list()
+	/// Whether this mapped dispenser is a host for persistent cartridge types.
+	var/persistent_cartridges = FALSE
+	/// Optional mapper-supplied suffix for otherwise identical dispensers sharing a turf.
+	var/persistent_cartridge_id_suffix
+	/// Original map identity. Runtime-created and off-station dispensers leave this null.
+	var/tmp/persistent_cartridge_id
+	/// Restored contents must initialize before installing cartridges and filling missing slots.
+	var/tmp/restoring_persistent_cartridges = FALSE
 	///Current container.
 	var/obj/item/reagent_containers/container
 	/// Name of the dispenser on the UI.
@@ -31,21 +39,108 @@
 	/// Allow these cans/glasses/condiment bottles but forbid ACTUAL food.
 	var/list/drink_accepted = list(/obj/item/reagent_containers/food/drinks, /obj/item/reagent_containers/food/condiment)
 
+/obj/structure/machinery/chemical_dispenser/get_persistence_hint()
+	if(persistent_cartridge_id)
+		var/obj/item/reagent_containers/chem_disp_cartridge/cartridge_type = /obj/item/reagent_containers/chem_disp_cartridge
+		return persistence_hint("Eligible cartridges and their remaining original reagent stock carry over between rounds aboard the SCCV Horizon. Cartridges left installed return to this dispenser. Missing preset cartridges are replaced empty.", initial(cartridge_type.persistent_objects_expiration_time_days))
+	return ..()
+
 /obj/structure/machinery/chemical_dispenser/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "It has [cartridges.len] cartridges installed, and has space for [DISPENSER_MAX_CARTRIDGES - cartridges.len] more."
 
-/obj/structure/machinery/chemical_dispenser/Initialize()
+/obj/structure/machinery/chemical_dispenser/Initialize(mapload)
 	. = ..()
-	if(spawn_cartridges)
-		for(var/type in spawn_cartridges)
-			add_cartridge(new type(src))
+	if(mapload && persistent_cartridges && SSpersistence.map_supports_persistence)
+		persistent_cartridge_id = get_persistent_cartridge_map_id()
+		if(persistent_cartridge_id)
+			restoring_persistent_cartridges = TRUE
+			return INITIALIZE_HINT_LATELOAD
+	if(spawn_cartridges && !(mapload && persistent_cartridge_id))
+		for(var/cartridge_path in spawn_cartridges)
+			var/obj/item/reagent_containers/chem_disp_cartridge/cartridge = new cartridge_path(src)
+			add_cartridge(cartridge)
+
+/obj/structure/machinery/chemical_dispenser/LateInitialize()
+	..()
+	if(!restoring_persistent_cartridges)
+		return
+	restore_persistent_cartridges()
+	restoring_persistent_cartridges = FALSE
+	add_missing_persistent_cartridges()
+
+/** Installs restored stock before creating replacements, cleaning up legacy duplicate contents. */
+/obj/structure/machinery/chemical_dispenser/proc/restore_persistent_cartridges()
+	for(var/obj/item/reagent_containers/chem_disp_cartridge/cartridge in contents.Copy())
+		var/obj/item/reagent_containers/chem_disp_cartridge/existing = cartridges[cartridge.label]
+		if(existing && existing != cartridge && existing.type == cartridge.type)
+			// Earlier rounds could save uninstalled cartridges as installed. Prefer the fullest copy.
+			if(cartridge.get_persistent_stock() > existing.get_persistent_stock())
+				remove_cartridge(existing.label)
+				if(existing.reagents.total_volume)
+					existing.forceMove(get_turf(src))
+				else
+					qdel(existing)
+			else if(!cartridge.reagents.total_volume)
+				qdel(cartridge)
+				continue
+		if(!add_cartridge(cartridge))
+			cartridge.forceMove(get_turf(src))
+
+/** Returns the mapped identity used to restore persistent cartridge objects into this dispenser. */
+/obj/structure/machinery/chemical_dispenser/proc/get_persistent_cartridge_map_id()
+	if(persistent_cartridge_id)
+		return persistent_cartridge_id
+	if(!persistent_cartridges)
+		return
+	var/turf/dispenser_turf = get_turf(src)
+	if(!dispenser_turf || !is_station_level(dispenser_turf.z))
+		return
+	var/map_id = "[type]-[dispenser_turf.x]-[dispenser_turf.y]-[dispenser_turf.z]"
+	if(persistent_cartridge_id_suffix)
+		map_id += "-[persistent_cartridge_id_suffix]"
+	return map_id
+
+/** Returns an installed cartridge of the exact requested type, ignoring its mutable label. */
+/obj/structure/machinery/chemical_dispenser/proc/get_cartridge_by_type(cartridge_type)
+	for(var/label in cartridges)
+		var/obj/item/reagent_containers/chem_disp_cartridge/cartridge = cartridges[label]
+		if(cartridge.type == cartridge_type)
+			return cartridge
+
+/** Adds empty replacements for preset cartridge types not restored by object persistence. */
+/obj/structure/machinery/chemical_dispenser/proc/add_missing_persistent_cartridges()
+	if(!persistent_cartridge_id || !spawn_cartridges)
+		return
+
+	var/list/installed_types = list()
+	for(var/label in cartridges)
+		var/obj/item/reagent_containers/chem_disp_cartridge/cartridge = cartridges[label]
+		installed_types[cartridge.type] = TRUE
+
+	for(var/cartridge_path in spawn_cartridges)
+		var/cartridge_type = initial(cartridge_path:type)
+		if(installed_types[cartridge_type])
+			continue
+		var/obj/item/reagent_containers/chem_disp_cartridge/cartridge = new cartridge_path()
+		// Prefabs can include temperature overrides. Compare actual types before adding a replacement.
+		if(get_cartridge_by_type(cartridge.type))
+			qdel(cartridge)
+			continue
+		cartridge.apply_persistent_stock(0)
+		if(add_cartridge(cartridge))
+			installed_types[cartridge_type] = TRUE
+		else
+			qdel(cartridge)
 
 /obj/structure/machinery/chemical_dispenser/proc/add_cartridge(obj/item/reagent_containers/chem_disp_cartridge/C, mob/user)
 	if(!istype(C))
 		if(user)
 			to_chat(user, SPAN_WARNING("[C] will not fit in [src]!"))
 		return
+
+	if(cartridges[C.label] == C)
+		return TRUE
 
 	if(cartridges.len >= DISPENSER_MAX_CARTRIDGES)
 		if(user)
@@ -70,7 +165,16 @@
 
 	cartridges[C.label] = C
 	sortTim(cartridges, GLOBAL_PROC_REF(cmp_text_asc))
+	// Chemistry dispensers exclude even previously tracked cartridges from persistence.
+	if(!persistent_cartridges)
+		C.persistence_excluded = TRUE
+		SSpersistence.objectsDeregisterTrack(C)
+	// Register eligible loose cartridges inserted into a mapped persistent dispenser.
+	else if(C.is_persistent && !C.persistence_excluded)
+		if(persistent_cartridge_id && SSpersistence.map_supports_persistence)
+			SSpersistence.objectsRegisterTrack(C)
 	SStgui.update_uis(src)
+	return TRUE
 
 /obj/structure/machinery/chemical_dispenser/proc/remove_cartridge(label)
 	. = cartridges[label]
@@ -157,10 +261,13 @@
 	data["is_beaker_loaded"] = !!container
 	data["beaker_max_volume"] = container?.reagents?.maximum_volume
 	data["beaker_current_volume"] = container?.reagents?.total_volume
+	var/pharm_skill = get_pharmacology_skill(user)
+	var/obfuscate_chems = !accept_drinking && (pharm_skill <= SKILL_LEVEL_UNFAMILIAR)
 	var/list/beakerD = list()
 	for(var/_R in container?.reagents?.reagent_volumes)
 		var/singleton/reagent/R = GET_SINGLETON(_R)
-		beakerD += list(list("name" = R.name, "volume" = REAGENT_VOLUME(container.reagents, _R)))
+		var/display_name = (obfuscate_chems && !is_basic_everyday_reagent(R)) ? "Unknown Reagent" : R.name
+		beakerD += list(list("name" = display_name, "volume" = REAGENT_VOLUME(container.reagents, _R)))
 	data["beaker_contents"] = beakerD
 	var/list/chemicals = list()
 	for(var/label in cartridges)
@@ -190,8 +297,13 @@
 			var/label = params["dispense"]
 			if(cartridges[label] && container?.is_open_container())
 				var/obj/item/reagent_containers/chem_disp_cartridge/C = cartridges[label]
+				var/dispense_amount = amount
+				if(!accept_drinking && get_pharmacology_skill(usr) <= SKILL_LEVEL_UNFAMILIAR)
+					var/jitter = pick(-3, -2, -1, 1, 2, 3)
+					dispense_amount = clamp(amount + jitter, 1, container?.reagents?.maximum_volume || 120)
+					to_chat(usr, SPAN_WARNING("Unfamiliar with the dispenser's calibration, you clumsily dispense [dispense_amount] units instead of [amount]!"))
 				playsound(src.loc, 'sound/machines/reagent_dispense.ogg', 25, 1)
-				C.reagents.trans_to(container, amount)
+				C.reagents.trans_to(container, dispense_amount)
 				. = TRUE
 
 		if("ejectBeaker")
@@ -212,4 +324,5 @@
 	ui_interact(user)
 
 /obj/structure/machinery/chemical_dispenser/attack_hand(mob/user as mob)
+	. = ..()
 	ui_interact(user)

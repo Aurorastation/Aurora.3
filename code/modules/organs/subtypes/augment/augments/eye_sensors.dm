@@ -1,4 +1,6 @@
 /obj/item/organ/internal/augment/eye_sensors
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "integrated HUD sensors"
 	icon_state = "augment_eyes"
 	cooldown = 25
@@ -80,7 +82,7 @@
 
 	switch(selected_hud)
 		if(SEC_HUDTYPE)
-			req_access = list(/datum/access/security::id)
+			req_access = list(/datum/access/horizon/security::id)
 			if(allowed(owner))
 				active_hud = "security"
 				process_sec_hud(owner, 1)
@@ -110,7 +112,7 @@
 	switch(selected_hud)
 
 		if(MED_HUDTYPE)
-			req_access = list(/datum/access/medical::id)
+			req_access = list(/datum/access/horizon/medical::id)
 			if(allowed(owner))
 				active_hud = "medical"
 				process_med_hud(owner, 1)

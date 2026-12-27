@@ -76,6 +76,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -113,7 +114,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
-	dir = 1;
 	pixel_y = 5
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -312,6 +312,7 @@
 /area/ship/dominian_science_vessel/research)
 "aHP" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	pixel_y = -25;
 	id_tag = "dominian_science_shuttle_dock";
 	frequency = 1380
@@ -331,7 +332,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = 22;
-	dir = 4;
+	dir = 8;
 	pixel_y = -28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -471,7 +472,7 @@
 	master_tag = "portext"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -705,7 +706,6 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_y = -19;
-	dir = 1
 	},
 /obj/structure/machinery/light{
 	icon_state = "tube_empty"
@@ -1212,7 +1212,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -20;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 1
@@ -1231,7 +1231,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = -28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 4
@@ -1393,13 +1393,12 @@
 "dKg" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/machinery/alarm/east{
-	req_access = list(226)
-	},
+/obj/structure/machinery/alarm/east,
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/plating,
 /area/ship/dominian_science_vessel/starboard_hall)
 "dMj" = (
@@ -1609,7 +1608,7 @@
 	master_tag = "shipexterior"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_y = 6;
 	pixel_x = 20
 	},
@@ -1947,7 +1946,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 4
@@ -1971,6 +1970,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -2041,6 +2041,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -2175,9 +2176,8 @@
 /obj/effect/floor_decal/corner/blue{
 	dir = 10
 	},
-/obj/structure/machinery/computer/ship/targeting{
-	req_access = list(226)
-	},
+/obj/structure/machinery/computer/ship/targeting,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_science_vessel/bridge)
 "fUz" = (
@@ -2451,6 +2451,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28;
 	pixel_y = -28
 	},
@@ -2478,6 +2479,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -2669,7 +2671,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 12;
 	pixel_y = -28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 4
@@ -2766,7 +2768,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -19;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -2778,7 +2780,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/light{
@@ -2895,7 +2897,6 @@
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
-	dir = 1;
 	pixel_y = -19
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -3206,6 +3207,7 @@
 	master_tag = "starboardext"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 26
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -3311,7 +3313,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	dir = 1;
 	pixel_y = -20
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux{
@@ -3573,6 +3574,7 @@
 	name = "airlock_dominian_science_dock_port"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 20;
 	pixel_x = -6
 	},
@@ -3621,7 +3623,6 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	dir = 1;
 	pixel_y = 5
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -3753,7 +3754,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 20;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	master_tag = "airlock_dominian_science_shuttle";
@@ -3842,7 +3843,6 @@
 /area/ship/dominian_science_vessel/port_propulsion)
 "liI" = (
 /obj/structure/machinery/door/airlock/command{
-	req_access = list(226);
 	dir = 4;
 	name = "Captain's Quarters"
 	},
@@ -3858,6 +3858,7 @@
 /obj/structure/machinery/door/firedoor/noid{
 	dir = 8
 	},
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/dominian_science_vessel/officer)
 "lkY" = (
@@ -3985,7 +3986,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/structure/machinery/light{
@@ -4147,6 +4148,7 @@
 	name = "airlock_dominian_science_dock_port"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 20
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
@@ -4398,7 +4400,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -12;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
 	dir = 4
@@ -4521,9 +4523,9 @@
 "nke" = (
 /obj/structure/machinery/computer/ship/helm{
 	dir = 8;
-	accellimit = 0.005;
-	req_access = list(226)
+	accellimit = 0.005
 	},
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/dominian_science_shuttle)
 "noq" = (
@@ -4961,6 +4963,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -4972,7 +4975,6 @@
 "oDy" = (
 /obj/structure/machinery/door/airlock/command{
 	name = "Bridge";
-	req_access = list(226);
 	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -4981,6 +4983,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/firedoor/noid,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/dominian_science_vessel/bridge)
 "oEd" = (
@@ -4998,6 +5001,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -24;
 	pixel_y = 28
 	},
@@ -5022,10 +5026,10 @@
 "oNi" = (
 /obj/structure/machinery/door/airlock/command{
 	name = "Bridge";
-	req_access = list(226);
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/tiled/dark/full,
 /area/ship/dominian_science_vessel/bridge)
 "oNj" = (
@@ -5151,6 +5155,7 @@
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -5218,6 +5223,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -5290,6 +5296,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -5307,7 +5314,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4;
+	dir = 8;
 	pixel_y = 6
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -5484,7 +5491,7 @@
 	cycle_to_external_air = 1
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
-	dir = 8;
+	dir = 4;
 	pixel_x = 21
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -6101,9 +6108,8 @@
 /turf/simulated/floor/plating,
 /area/ship/dominian_science_vessel/port_hall)
 "sBA" = (
-/obj/structure/machinery/computer/ship/targeting{
-	req_access = list(226)
-	},
+/obj/structure/machinery/computer/ship/targeting,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/dominian_science_vessel/bridge)
 "sBG" = (
@@ -6397,7 +6403,6 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
-	dir = 1;
 	pixel_y = 12
 	},
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -6495,9 +6500,8 @@
 /turf/simulated/floor/tiled/dark,
 /area/ship/dominian_science_vessel/engineering)
 "tCH" = (
-/obj/structure/machinery/computer/ship/helm{
-	req_access = list(226)
-	},
+/obj/structure/machinery/computer/ship/helm,
+/obj/effect/map_effect/marker/access/req_all/away/house_volvalaad_ship,
 /turf/simulated/floor/carpet/rubber,
 /area/ship/dominian_science_vessel/bridge)
 "tEo" = (
@@ -6770,7 +6774,6 @@
 /obj/structure/machinery/airlock_sensor/airlock_interior{
 	pixel_y = -20;
 	pixel_x = 4;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	master_tag = "airlock_dominian_science_shuttle";
@@ -6799,7 +6802,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 20;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/effect/floor_decal/industrial/hatch_door/red{
@@ -6849,6 +6852,7 @@
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = 28
 	},
@@ -7532,7 +7536,7 @@
 	name = "airlock_dominian_science_dock_aft"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 8;
+	dir = 4;
 	pixel_x = 19
 	},
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -7635,7 +7639,6 @@
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	dir = 1;
 	pixel_y = 12
 	},
 /obj/effect/shuttle_landmark/dominian_science_vessel/dock/aft,

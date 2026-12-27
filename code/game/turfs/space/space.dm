@@ -6,12 +6,13 @@
 	footstep_sound = null //Override to make sure because yeah
 	tracks_footprint = FALSE
 
-	plane = SPACE_PLANE
+	plane = PLANE_SPACE
 
 	temperature = T20C
 	thermal_conductivity = OPEN_HEAT_TRANSFER_COEFFICIENT
 //	heat_capacity = 700000 No.
 	is_hole = TRUE
+	underfloor_accessibility = UNDERFLOOR_INTERACTABLE
 
 	z_eventually_space = TRUE
 	turf_flags = TURF_FLAG_BACKGROUND
@@ -27,7 +28,7 @@
 			return
 		to_chat(user, SPAN_NOTICE("You try deducing the angles and positioning of local stars..."))
 		if(do_after(user, 3 SECONDS))
-			var/obj/effect/overmap/visitable/location = GLOB.map_sectors["[z]"]
+			var/obj/effect/overmap/visitable/location = get_map_sector(z)
 			. += SPAN_NOTICE("Through your sense of navigation, you realize you must be around Sector [location.x] - [location.y]")
 
 /turf/space/dynamic //For use in edge cases where you want the turf to not be completely lit, like in places where you have placed lattice.
@@ -42,7 +43,15 @@
 	flags_1 |= INITIALIZED_1
 
 	if(use_space_appearance)
-		appearance = SSskybox.space_appearance_cache[(((x + y) ^ ~(x * y) + z) % 25) + 1]
+		appearance = SSparallax.space_appearance
+
+	update_plane_from_z()
+
+	if(SSmapping.max_plane_offset)
+		notify_multiz_turf_new()
+
+	if(length(vis_contents))
+		vis_contents.Cut()
 
 	if(GLOB.config.starlight)
 		update_starlight()
@@ -66,7 +75,14 @@
 	// Otherwise, if a space turf borders a simulated turf, it should be producing starlight.
 	// Some callers already know this and can skip building another range list.
 	if(has_simulated_neighbor || locate(/turf/simulated) in RANGE_TURFS(1, src))
-		set_light(SSatlas.current_sector.starlight_range, SSatlas.current_sector.starlight_power, l_color = SSskybox.background_color)
+		enable_starlight()
+
+/// Turns on starlight for space turfs when the caller already knows this turf should be starlit.
+/turf/space/proc/enable_starlight()
+	if(!GLOB.config.starlight || !use_starlight)
+		return
+	if(!light_on)
+		set_light(SSatlas.current_sector.starlight_range, SSatlas.current_sector.starlight_power, l_color = SSparallax.starlight_color)
 
 // We don't want this doing anything on space, otherwise update_starlight() would run set_light on space turfs twice.
 /turf/space/set_default_lighting()
@@ -83,10 +99,8 @@
 /turf/space/is_space()
 	return 1
 
-// override for space turfs, since they should never hide anything
-/turf/space/levelupdate()
-	for(var/obj/O in src)
-		O.hide(0)
+/turf/space/get_base_underfloor_accessibility()
+	return UNDERFLOOR_INTERACTABLE
 
 /turf/space/can_have_cabling()
 	if (locate(/obj/structure/lattice/catwalk) in src)
@@ -95,6 +109,12 @@
 	return 0
 
 /turf/space/attackby(obj/item/attacking_item, mob/user)
+
+	var/obj/item/stack/material/glass/sheets = attacking_item
+	if(istype(sheets))
+		var/singleton/flooring/pane = sheets.get_build_flooring()
+		if(pane?.covers_open_space)
+			return pane.try_build(src, sheets, user)
 
 	if (istype(attacking_item, /obj/item/stack/rods))
 		var/obj/structure/lattice/L = locate(/obj/structure/lattice, src)

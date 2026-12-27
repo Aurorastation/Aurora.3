@@ -82,11 +82,16 @@
 
 /singleton/surgery_step/slime/saw_core/end_step(mob/living/user, mob/living/carbon/slime/target, target_zone, obj/item/tool)
 	target.cores--
-	user.visible_message(SPAN_NOTICE("[user] cuts out one of [target]'s cores with \the [tool]."),,	\
+	user.visible_message(SPAN_NOTICE("[user] cuts out one of [target]'s cores with \the [tool]."),	\
 		SPAN_NOTICE("You cut out one of [target]'s cores with \the [tool]. [target.cores] cores left."))
 
 	if(target.cores >= 0)
 		new target.coretype(target.loc)
+		var/bonus_core_chance = 0
+		SEND_SIGNAL(user, COMSIG_XENOBIO_SLIME_EXTRACT, target, null, &bonus_core_chance, null)
+		if(bonus_core_chance && prob(bonus_core_chance))
+			new target.coretype(target.loc)
+			to_chat(user, SPAN_NOTICE("Your precision lets you salvage an intact bonus core from \the [target]!"))
 	if(target.cores < 0)
 		target.icon_state = "[target.colour] baby slime dead-nocore"
 

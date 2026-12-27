@@ -68,6 +68,23 @@
 	path = /obj/structure/closet/crate/gear_loadout/ceres/single
 	telecrystal_cost = 10
 
+/datum/uplink_item/item/gear_loadout/ecclesiastical
+	name = "Order of Guardians Assets (Group)"
+	desc = "A crate containing gear for a group. The voidsuits are only usable by humans and synthetics."
+	path = /obj/structure/closet/crate/gear_loadout/order_of_guardians
+
+/datum/uplink_item/item/gear_loadout/ecclesiastical_single
+	name = "Order of Guardians Assets (Single)"
+	desc = "A crate containing gear for a single individual. Personally blessed by the Ecclesiarch, hallelujah."
+	path = /obj/structure/closet/crate/gear_loadout/order_of_guardians/single
+	telecrystal_cost = 10
+
+/datum/uplink_item/item/gear_loadout/ecclesiastical_single_officer
+	name = "Order of Guardians Officer Assets (Single)"
+	desc = "A crate containing gear for a single individual. Used by officers of the rank of Gefreiter and above."
+	path = /obj/structure/closet/crate/gear_loadout/order_of_guardians/single/officer
+	telecrystal_cost = 10
+
 /datum/uplink_item/item/gear_loadout/cowboys
 	name = "Frontier Cowboys (Group)"
 	desc = "A crate containing gear for a group. Yeehaw."
@@ -247,4 +264,16 @@
 	name = "Zavodskoi Assets (Single)"
 	desc = "A crate containing gear for a single individual. The voidsuit is only usable by humans."
 	path = /obj/structure/closet/crate/secure/gear_loadout/zavodskoi/single
+	telecrystal_cost = 10
+
+/datum/uplink_item/item/gear_loadout/siib
+	name = "SIIB Assets (Group)"
+	desc = "A crate containing gear for a group. While most of the gear is usable by non-humans, what is a non-human doing in this gear anyway?"
+	path = /obj/structure/closet/crate/secure/gear_loadout/siib
+	telecrystal_cost = 35
+
+/datum/uplink_item/item/gear_loadout/siib_single
+	name = "SIIB Assets (Single)"
+	desc = "A crate containing gear for a single individual. While most of the gear is usable by non-humans, what is a non-human doing in this gear anyway?"
+	path = /obj/structure/closet/crate/secure/gear_loadout/siib/single
 	telecrystal_cost = 10

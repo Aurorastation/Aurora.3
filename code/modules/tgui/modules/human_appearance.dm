@@ -206,13 +206,18 @@
 		if("prosthetics")
 			if(can_change(APPEARANCE_PROSTHETICS))
 				var/limb = tgui_input_list(owner, "Select a Limb", "Limb Modifications", valid_limbs)
-				limb = reverse_parse_zone(limb) //turn it back into a proper organ tag
+				if(!limb)
+					return
+				for (var/obj/item/organ/external/_O in owner.organs)
+					if(_O::name == limb)
+						limb = _O.limb_name
+						break
 				if(limb)
 					var/company = tgui_input_list(owner, "Select a Limb Type", "Limb Modifications", owner.species.possible_external_organs_modifications) //For amputated or nymph we just pass it straight into change_limb
 					if(company == "Prosthesis")
 						company = tgui_input_list(owner, "Select a Manufacturer", "Limb Modifications", valid_prosthetics)
-					owner.change_limb(limb, company)
-					. = TRUE
+					if(company)
+						. = owner.change_limb(limb, company)
 		if("organs")
 			if(can_change(APPEARANCE_PROSTHETICS))
 				var/organ = tgui_input_list(owner, "Select an Organ", "Organ Modification", valid_organs)

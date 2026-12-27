@@ -5,6 +5,7 @@
 	icon_state = "pscrubber:0"
 	density = TRUE
 	w_class = WEIGHT_CLASS_NORMAL
+	movable_flags = MOVABLE_FLAG_WHEELED
 
 	var/on = FALSE
 	var/volume_rate = 800
@@ -116,8 +117,8 @@
 	return src.attack_hand(user)
 
 /obj/structure/machinery/portable_atmospherics/powered/scrubber/attack_hand(var/mob/user)
+	. = ..()
 	ui_interact(user)
-	return
 
 /obj/structure/machinery/portable_atmospherics/powered/scrubber/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -190,7 +191,8 @@
 	name = "[name] (ID [id])"
 
 /obj/structure/machinery/portable_atmospherics/powered/scrubber/huge/attack_hand(var/mob/user as mob)
-		to_chat(usr, SPAN_NOTICE("You can't directly interact with this machine. Use the scrubber control console."))
+	. = ..()
+	to_chat(usr, SPAN_NOTICE("You can't directly interact with this machine. Use the scrubber control console."))
 
 /obj/structure/machinery/portable_atmospherics/powered/scrubber/huge/update_icon()
 	src.overlays = 0
@@ -233,13 +235,20 @@
 		update_connected_network()
 
 /obj/structure/machinery/portable_atmospherics/powered/scrubber/huge/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.tool_behaviour == TOOL_WRENCH)
+	if(attacking_item.tool_behaviour == TOOL_WRENCH || istype(attacking_item, /obj/item/pipewrench))
 		if(on)
 			to_chat(user, SPAN_WARNING("Turn \the [src] off first!"))
 			return TRUE
 
+		var/connect_delay = get_portable_connect_delay(user)
+		if(connect_delay > 0)
+			if(!attacking_item.use_tool(src, user, connect_delay, volume = 50))
+				return TRUE
+			if(QDELETED(src) || on)
+				return TRUE
+		else
+			attacking_item.play_tool_sound(get_turf(src), 50)
 		anchored = !anchored
-		attacking_item.play_tool_sound(get_turf(src), 50)
 		to_chat(user, SPAN_NOTICE("You [anchored ? "wrench" : "unwrench"] \the [src]."))
 
 		return TRUE

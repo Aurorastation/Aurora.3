@@ -25,14 +25,15 @@
 	melee_damage_lower = 40
 	melee_damage_upper = 40
 	armor_penetration = 20
-	resist_mod = 10
+	mob_strength = MOB_STRENGTH_VERY_STRONG
+	mob_weight = MOB_WEIGHT_SUPERHEAVY
 	mob_size = 30
 	environment_smash = 2
 	attacktext = "chomps"
 	attack_vis_effect = ATTACK_EFFECT_BITE
 	attack_sound = 'sound/weapons/bloodyslice.ogg'
 
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 
 	faction = "Moghes"
 	butchering_products = list(/obj/item/stack/material/animalhide/lizard = 20)

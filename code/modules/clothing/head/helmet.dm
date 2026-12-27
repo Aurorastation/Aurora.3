@@ -1,6 +1,7 @@
 /obj/item/clothing/head/helmet
 	name = "helmet"
 	desc = "Standard Security gear. Protects the head from impacts."
+	maxhealth = 250
 	icon_state = "helmet"
 	item_state = "helmet"
 	item_flags = ITEM_FLAG_THICK_MATERIAL
@@ -77,8 +78,12 @@
 	if(has_storage)
 		hold.emp_act(severity)
 
-/obj/item/clothing/head/helmet/hear_talk(mob/M, var/msg, verb, datum/language/speaking)
-	if(has_storage) hold.hear_talk(M, msg, verb, speaking)
+/obj/item/clothing/head/helmet/hear_talk(atom/movable/M, var/msg, verb, datum/language/speaking, datum/say_message/say_message = null)
+	if(has_storage)
+		if(say_message)
+			hold.Hear(say_message)
+		else
+			hold.hear_talk(M, msg, verb, speaking)
 	return ..()
 
 /obj/item/clothing/head/helmet/proc/toggle_camera()
@@ -148,23 +153,10 @@
 	icon_state = "helm_skrell_commander"
 	item_state = "helm_skrell_commander"
 
-/obj/item/clothing/head/helmet/hos/dermal
-	name = "dermal armor patch"
-	desc = "You're not quite sure how you manage to take it on and off, but it implants nicely in your head."
-	icon_state = "dermal"
-	has_storage = FALSE
-	allow_hair_covering = FALSE
-
-/obj/item/clothing/head/helmet/hop
-	name = "crew resource's hat"
-	desc = "A stylish hat that both protects you from enraged former-crewmembers and gives you a false sense of authority."
-	icon_state = "hopcap"
-	has_storage = FALSE
-	flags_inv = 0
-
 /obj/item/clothing/head/helmet/formalcaptain
 	name = "parade hat"
 	desc = "No one in a commanding position should be without a perfect, white hat of ultimate authority."
+	maxhealth = 200
 	icon_state = "officercap"
 	has_storage = FALSE
 	flags_inv = 0
@@ -172,6 +164,7 @@
 /obj/item/clothing/head/helmet/riot
 	name = "riot helmet"
 	desc = "It's a helmet specifically designed to protect against close range attacks."
+	maxhealth = 300
 	icon = 'icons/obj/item/clothing/head/modular_armor_helmets.dmi'
 	contained_sprite = TRUE
 	icon_auto_adapt = TRUE
@@ -247,6 +240,7 @@
 /obj/item/clothing/head/helmet/ballistic
 	name = "ballistic helmet"
 	desc = "A helmet with reinforced plating to protect against ballistic projectiles."
+	maxhealth = 300
 	icon = 'icons/obj/item/clothing/head/modular_armor_helmets.dmi'
 	contained_sprite = TRUE
 	icon_state = "helm_ballistic"
@@ -284,6 +278,7 @@
 /obj/item/clothing/head/helmet/swat
 	name = "\improper SWAT helmet"
 	desc = "They're often used by highly trained Swat Members."
+	maxhealth = 300
 	icon_state = "swat"
 	item_state = "swat"
 	armor = list(
@@ -341,6 +336,7 @@
 /obj/item/clothing/head/helmet/gladiator
 	name = "gladiator helmet"
 	desc = "Ave, Imperator, morituri te salutant."
+	maxhealth = 200
 	icon_state = "gladiator"
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|BLOCKHAIR
 	body_parts_covered = HEAD|FACE
@@ -365,23 +361,6 @@
 	)
 	siemens_coefficient = 0.35
 
-
-/obj/item/clothing/head/helmet/augment
-	name = "augment array"
-	desc = "A helmet with optical and cranial augments coupled to it."
-	icon_state = "v62"
-	armor = list(
-		MELEE = ARMOR_MELEE_VERY_HIGH,
-		BULLET = ARMOR_BALLISTIC_MEDIUM,
-		LASER = ARMOR_LASER_PISTOL,
-		ENERGY = ARMOR_ENERGY_RESISTANT,
-		BOMB = ARMOR_BOMB_PADDED
-	)
-	flags_inv = HIDEEARS|HIDEEYES
-	body_parts_covered = HEAD|EYES
-	cold_protection = HEAD
-	min_cold_protection_temperature = HELMET_MIN_COLD_PROTECTION_TEMPERATURE
-	siemens_coefficient = 0.1
 
 /obj/item/clothing/head/helmet/iachelmet
 	name = "IAC helmet"
@@ -447,6 +426,7 @@
 /obj/item/clothing/head/helmet/tank
 	name = "padded cap"
 	desc = "A padded skullcap for those prone to bumping their heads against hard surfaces."
+	maxhealth = 200
 	icon_state = "tank"
 	flags_inv = BLOCKHEADHAIR
 	color = "#5f5f5f"
@@ -506,7 +486,7 @@
 /obj/item/clothing/head/helmet/legion
 	name = "foreign legion helmet"
 	desc = "A large helmet meant to fit some pretty big heads. It has a ballistic faceplate on the front of it."
-	icon_state = "legion_helmet"
+	icon_state = "swat"
 	body_parts_covered = HEAD|FACE|EYES
 	flags_inv = HIDEEARS|HIDEEYES|BLOCKHEADHAIR
 	armor = list(

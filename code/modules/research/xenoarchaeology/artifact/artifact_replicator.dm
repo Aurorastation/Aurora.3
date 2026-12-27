@@ -88,7 +88,7 @@
 	if(spawning_types.len && powered())
 		spawn_progress_time += world.time - last_process_time
 		if(spawn_progress_time > max_spawn_time)
-			src.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src] pings!"))
+			src.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src] pings!"), visible_message_flags = LOCAL_MESSAGE)
 
 			var/obj/source_material = pop(stored_materials)
 			var/spawn_type = pop(spawning_types)
@@ -111,25 +111,44 @@
 				icon_state = "borgcharger0(old)"
 
 		else if(prob(5))
-			src.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src] [pick("clicks","whizzes","whirrs","whooshes","clanks","clongs","clonks","bangs")]."))
+			src.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src] [pick("clicks","whizzes","whirrs","whooshes","clanks","clongs","clonks","bangs")]."), visible_message_flags = LOCAL_MESSAGE)
 
 	last_process_time = world.time
 
 /obj/structure/machinery/replicator/attack_hand(mob/user as mob)
+	. = ..()
 	interact(user)
 
+/obj/structure/machinery/replicator/proc/get_deciphered_hint(atom/spawn_path, arch_skill)
+	if(!spawn_path || arch_skill < SKILL_LEVEL_TRAINED)
+		return ""
+	if(arch_skill >= SKILL_LEVEL_PROFESSIONAL)
+		return " <i>(Deciphered: [initial(spawn_path.name)])</i>"
+	if(ispath(spawn_path, /mob/living))
+		return " <i>(Glyphs indicate: Autonomous Construct — CAUTION)</i>"
+	if(ispath(spawn_path, /obj/item/surgery) || ispath(spawn_path, /obj/item/healthanalyzer) || ispath(spawn_path, /obj/item/autopsy_scanner) || ispath(spawn_path, /obj/item/roller) || ispath(spawn_path, /obj/item/breath_analyzer))
+		return " <i>(Glyphs indicate: Medical Apparatus)</i>"
+	if(ispath(spawn_path, /obj/item/grenade) || ispath(spawn_path, /obj/item/handcuffs) || ispath(spawn_path, /obj/item/flash))
+		return " <i>(Glyphs indicate: Tactical/Ordnance Device)</i>"
+	if(ispath(spawn_path, /obj/structure/closet))
+		return " <i>(Glyphs indicate: Storage Receptacle)</i>"
+	return " <i>(Glyphs indicate: Utility/Handheld Tool)</i>"
+
 /obj/structure/machinery/replicator/interact(mob/user)
+	var/arch_skill = GET_SKILL_LEVEL(user, ARCHAOLOGY_SKILL_COMPONENT) || SKILL_LEVEL_UNFAMILIAR
 	var/dat = "The control panel displays an incomprehensible selection of controls, many with unusual markings or text around them.<br>"
 	dat += "<br>"
 	for(var/index=1, index<=construction.len, index++)
-		dat += "<A href='byond://?src=[REF(src)];activate=[index]'>\[[construction[index]]\]</a><br>"
+		var/button_key = construction[index]
+		var/atom/spawn_path = construction[button_key]
+		dat += "<A href='byond://?src=[REF(src)];activate=[index]'>\[[button_key]\]</a>[get_deciphered_hint(spawn_path, arch_skill)]<br>"
 
 	user << browse(HTML_SKELETON(dat), "window=alien_replicator")
 
 /obj/structure/machinery/replicator/attackby(obj/item/attacking_item, mob/user)
 	user.drop_from_inventory(attacking_item, src)
 	stored_materials.Add(attacking_item)
-	src.visible_message(SPAN_NOTICE("[user] inserts [attacking_item] into [src]."))
+	src.visible_message(SPAN_NOTICE("[user] inserts [attacking_item] into [src]."), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/structure/machinery/replicator/Topic(href, href_list)
 
@@ -138,13 +157,13 @@
 		if(index > 0 && index <= construction.len)
 			if(stored_materials.len > spawning_types.len)
 				if(spawning_types.len)
-					src.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] a [pick("light","dial","display","meter","pad")] on [src]'s front [pick("blinks","flashes")] [pick("red","yellow","blue","orange","purple","green","white")]."))
+					src.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] a [pick("light","dial","display","meter","pad")] on [src]'s front [pick("blinks","flashes")] [pick("red","yellow","blue","orange","purple","green","white")]."), visible_message_flags = LOCAL_MESSAGE)
 				else
-					src.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src]'s front compartment slides shut."))
+					src.visible_message(SPAN_NOTICE("[icon2html(src, viewers(get_turf(src)))] [src]'s front compartment slides shut."), visible_message_flags = LOCAL_MESSAGE)
 
 				spawning_types.Add(construction[construction[index]])
 				spawn_progress_time = 0
 				update_use_power(POWER_USE_ACTIVE)
 				icon_state = "borgcharger1(old)"
 			else
-				src.visible_message(fail_message)
+				src.visible_message(fail_message, visible_message_flags = LOCAL_MESSAGE)

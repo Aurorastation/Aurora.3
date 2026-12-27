@@ -43,12 +43,13 @@
 	power_use = 12000
 	desc = "A series of high resolution optical sensors."
 	vision_flags = SEE_TURFS
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 
 /obj/item/mech_component/sensors/light/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_UTILITY, MECH_SOFTWARE_MEDICAL)
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/medical(software))
 
 /obj/item/mech_component/chassis/light
 	name = "light exosuit chassis"

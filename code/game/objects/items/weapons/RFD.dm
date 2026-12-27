@@ -17,8 +17,8 @@ ABSTRACT_TYPE(/obj/item/rfd)
 	icon_state = "rfd"
 	item_state = "rfd"
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_tools.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_tools.dmi'
+		BP_L_HAND = 'icons/mob/items/lefthand_tools.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_tools.dmi'
 		)
 	opacity = FALSE
 	density = FALSE
@@ -432,7 +432,7 @@ ABSTRACT_TYPE(/obj/item/rfd)
 /obj/item/rfd/service/Initialize()
 	. = ..()
 	radial_modes = list(
-		"Cigarette" = image(icon = 'icons/obj/clothing/masks.dmi', icon_state = "cigoff"),
+		"Cigarette" = image(icon = 'icons/obj/item/clothing/masks.dmi', icon_state = "cigoff"),
 		"Drinking Glass" = image(icon = 'icons/obj/drinks.dmi', icon_state = "glass_empty"),
 		"Paper" = image(icon = 'icons/obj/bureaucracy.dmi', icon_state = "paper"),
 		"Pen" = image(icon = 'icons/obj/bureaucracy.dmi', icon_state = "pen"),

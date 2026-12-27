@@ -50,7 +50,7 @@
 	allowed_module_types = MODULE_GENERAL | MODULE_LIGHT_COMBAT | MODULE_HEAVY_COMBAT | MODULE_SPECIAL
 
 /obj/item/rig/unathi/fancy/equipped
-	req_access = list(/datum/access/kataphract::id)
+	req_access = list(/datum/access/centcomm/kataphract::id)
 	initial_modules = list(
 		/obj/item/rig_module/vision/nvg,
 		/obj/item/rig_module/actuators/combat,
@@ -61,7 +61,7 @@
 	)
 
 /obj/item/rig/unathi/fancy/ninja
-	req_access = list(/datum/access/syndicate::id)
+	req_access = list(/datum/access/antag/syndicate::id)
 	initial_modules = list(
 		/obj/item/rig_module/vision/thermal,
 		/obj/item/rig_module/chem_dispenser/combat,
@@ -103,7 +103,7 @@
 	helm_type = /obj/item/clothing/head/helmet/space/rig/tcaf
 
 /obj/item/rig/unathi/redsnout/equipped
-	req_access = list(/datum/access/tcaf::id)
+	req_access = list(/datum/access/centcomm/tcaf::id)
 	initial_modules = list(
 		/obj/item/rig_module/actuators/combat,
 		/obj/item/rig_module/mounted/smg,
@@ -217,7 +217,7 @@
 			if(cell)
 				cell.give(T.max_charges)
 
-/obj/item/rig/tesla/toggle_seals(mob/initiator, instant)
+/obj/item/rig/tesla/toggle_seals(mob/initiator, instant, show_progress = FALSE, immediate_deploy = FALSE, interruptible = FALSE)
 	var/obj/item/organ/internal/augment/tesla/T = wearer.internal_organs_by_name[BP_AUG_TESLA]
 	if(istype(T, /obj/item/organ/internal/augment/tesla/advanced) && !T.is_broken())
 		. = ..()

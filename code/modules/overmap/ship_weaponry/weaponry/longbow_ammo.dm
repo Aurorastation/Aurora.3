@@ -17,7 +17,7 @@
 			var/obj/item/primer/P = attacking_item
 			user.visible_message(SPAN_NOTICE("[H] starts connecting \the [P] to the casing..."), SPAN_NOTICE("You start connecting \the [P] to the casing..."))
 			if(do_after(H, 3 SECONDS))
-				visible_message(SPAN_NOTICE("You connect \the [P] to the casing!"), SPAN_NOTICE("[H] connects \the [P] to the casing!"))
+				visible_message(SPAN_NOTICE("You connect \the [P] to the casing!"), blind_message = SPAN_NOTICE("[H] connects \the [P] to the casing!"), visible_message_flags = LOCAL_MESSAGE)
 				H.drop_from_inventory(P)
 				add_primer(P)
 				playsound(src, 'sound/machines/rig/rig_deploy.ogg', 40)
@@ -25,7 +25,7 @@
 			var/obj/item/warhead/W = attacking_item
 			user.visible_message( SPAN_NOTICE("[H] starts connecting \the [W] to the casing..."), SPAN_NOTICE("You start connecting \the [W] to the casing..."))
 			if(do_after(H, 5 SECONDS))
-				visible_message(SPAN_NOTICE("You connect \the [W] to the casing!"), SPAN_NOTICE("[H] connects \the [W] to the casing!"))
+				visible_message(SPAN_NOTICE("You connect \the [W] to the casing!"), blind_message = SPAN_NOTICE("[H] connects \the [W] to the casing!"), visible_message_flags = LOCAL_MESSAGE)
 				H.drop_from_inventory(W)
 				add_warhead(W)
 				playsound(src, 'sound/machines/rig/rig_deploy.ogg', 40)
@@ -85,7 +85,7 @@
 	. = ..()
 	if(warhead)
 		if(prob(75))
-			visible_message(SPAN_DANGER("\The [src] goes off!"))
+			visible_message(SPAN_DANGER("\The [src] goes off!"), visible_message_flags = LOCAL_MESSAGE)
 			warhead.cookoff()
 			qdel(src)
 
@@ -95,6 +95,7 @@
 	icon = 'icons/obj/guns/ship/ship_ammo_longarm.dmi'
 	icon_state = "primer_med_obj"
 	w_class = WEIGHT_CLASS_HUGE
+	mass = 25
 	var/primer_state = "primer_med" //This is the overlay state when it gets applied to the projectile.
 	var/speed = 30 //Somewhat of a misleading name. This is the lag in world ticks between each walk() called by the overmap projectile. Lower is better.
 
@@ -118,6 +119,7 @@
 	icon = 'icons/obj/guns/ship/ship_ammo_longarm.dmi'
 	icon_state = "generic_warhead_obj"
 	w_class = WEIGHT_CLASS_HUGE
+	mass = 100
 	var/warhead_state = "generic_warhead" //This is the overlay state when it gets applied to the projectile.
 	var/caliber
 	var/warhead_type
@@ -135,7 +137,9 @@
 	var/cookoff_heavy = 3
 	var/cookoff_light = 4
 
-/obj/item/warhead/longbow/too_heavy_to_throw()
+/obj/item/warhead/longbow/too_heavy_to_throw(mob/user)
+	if(user && user.get_lift_capacity() >= get_effective_mass())
+		return FALSE
 	return TRUE
 
 /obj/item/warhead/longbow/throw_impact(atom/hit_atom)
@@ -168,7 +172,7 @@
 		cookoff(TRUE)
 
 /obj/item/warhead/longbow/proc/cookoff(var/caused_by_heat = TRUE)
-	visible_message(SPAN_DANGER("\The [src] [caused_by_heat ? "cooks" : "goes"] off and explodes!"))
+	visible_message(SPAN_DANGER("\The [src] [caused_by_heat ? "cooks" : "goes"] off and explodes!"), visible_message_flags = LOCAL_MESSAGE)
 	explosion(get_turf(src), cookoff_devastation, cookoff_heavy, cookoff_light, spreading = TRUE)
 	qdel(src)
 

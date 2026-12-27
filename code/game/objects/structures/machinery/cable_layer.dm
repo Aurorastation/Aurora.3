@@ -23,6 +23,7 @@
 		layCable(new_turf,M_Dir)
 
 /obj/structure/machinery/cablelayer/attack_hand(mob/user)
+	. = ..()
 	if(!cable && !on)
 		to_chat(user, SPAN_WARNING("\The [src] doesn't have any cable loaded."))
 		return
@@ -78,7 +79,7 @@
 		on = FALSE
 		reset()
 		playsound(loc, 'sound/machines/buzz-sigh.ogg', 50, TRUE)
-		visible_message(SPAN_WARNING("A red light flashes on \the [src]."))
+		visible_message(SPAN_WARNING("A red light flashes on \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		return
 	var/cable_color = cable.color
 	cable.use(amount)
@@ -92,7 +93,7 @@
 /obj/structure/machinery/cablelayer/proc/layCable(var/turf/new_turf,var/M_Dir)
 	if(!istype(new_turf))
 		return reset()
-	if(!new_turf.is_plating())
+	if(!new_turf.can_lay_cable())
 		return reset()
 	var/fdirn = turn(M_Dir,180)
 	for(var/obj/structure/cable/LC in new_turf)		// check to make sure there's not a cable there already

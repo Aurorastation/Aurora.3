@@ -183,7 +183,7 @@
 
 		attacking_item.play_tool_sound(get_turf(src), 50)
 		visible_message(SPAN_NOTICE("\The [user] removes \the [cell] from the [src]."),
-						SPAN_NOTICE("You remove \the [cell] from \the [src]."))
+						SPAN_NOTICE("You remove \the [cell] from \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		cell.forceMove(get_turf(src))
 		user.put_in_hands(cell)
 		cell = null
@@ -216,7 +216,8 @@
 	icon = 'icons/obj/machinery/light.dmi'
 	icon_state = "floor-construct-stage1"
 	anchored = TRUE
-	layer = TURF_DETAIL_LAYER
+	plane = FLOOR_PLANE
+	layer = MID_TURF_LAYER
 	stage = 1
 	fixture_type = "floorbulb"
 	sheets_refunded = 1
@@ -227,6 +228,7 @@
 	icon = 'icons/obj/machinery/light.dmi'
 	icon_state = "floortube-construct-stage1"
 	anchored = TRUE
-	layer = TURF_DETAIL_LAYER
+	plane = FLOOR_PLANE
+	layer = MID_TURF_LAYER
 	stage = 1
 	fixture_type = "floorlight"

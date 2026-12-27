@@ -60,7 +60,6 @@
 	wiring.heal_damage(wiring.max_wires)
 	plating.heal_damage(plating.max_health)
 	electronics.heal_damage(electronics.max_integrity)
-	integrity_event_cooldown = initial(integrity_event_cooldown)
 
 /obj/item/organ/internal/machine/heal_damage(amount)
 	. = ..()
@@ -120,9 +119,6 @@
 		if(EMP_LIGHT)
 			damage_taken = 10 * emp_coeff
 			take_internal_damage(damage_taken)
-
-	if(damage_taken)
-		SEND_SIGNAL(owner, COMSIG_DAMAGE_TO_ENDOSKELETON, damage_taken)
 
 /**
  * Called when prefs are synced to the organ to set the proper synthetic organ preset. Turns the pref into a preset singleton.

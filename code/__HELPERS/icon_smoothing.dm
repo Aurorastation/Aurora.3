@@ -33,7 +33,7 @@
 
 #define NULLTURF_BORDER 123456789
 
-#define DEFAULT_UNDERLAY_ICON 			'icons/turf/floors.dmi'
+#define DEFAULT_UNDERLAY_ICON 			'icons/turf/flooring/plating.dmi'
 #define DEFAULT_UNDERLAY_ICON_STATE 	"plating"
 #define DEFAULT_UNDERLAY_IMAGE			image(DEFAULT_UNDERLAY_ICON, DEFAULT_UNDERLAY_ICON_STATE)
 
@@ -199,10 +199,10 @@
 				var/istate = "[((x + y) ^ ~(x * y) + z) % 25]"
 				underlay_appearance.icon = 'icons/turf/space.dmi'
 				underlay_appearance.icon_state = istate
-				underlay_appearance.plane = SPACE_PLANE
+				underlay_appearance.plane = PLANE_SPACE
 
 				var/image/dust = image('icons/turf/space_parallax1.dmi', istate)
-				dust.plane = DUST_PLANE
+				dust.plane = PLANE_SPACE_PARALLAX
 				dust.alpha = 80
 				dust.blend_mode = BLEND_ADD
 				U += dust

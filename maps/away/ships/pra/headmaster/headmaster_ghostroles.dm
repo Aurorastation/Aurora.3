@@ -1,5 +1,6 @@
 // Orbital Fleet Kosmostrelki - Elite crew of the PRA's Orbital Fleet spaceships.
 /datum/ghostspawner/human/headmaster_kosmostrelki
+	starting_education = /singleton/education/offship/soldier
 	short_name = "headmaster_kosmostrelki"
 	name = "Headmaster Ship Kosmostrelki"
 	desc = "Crew an Orbital Fleet ship."
@@ -32,13 +33,14 @@
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/clothing/accessory/badge/hadii_card = 1)
 
 	r_pocket = /obj/item/storage/wallet/random
-	l_hand = /obj/item/martial_manual/tajara
+	hands = list(/obj/item/martial_manual/tajara)
 
 /obj/outfit/admin/headmaster_kosmostrelki/get_id_access()
-	return list(/datum/access/pra::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/pra::id, /datum/access/horizon/external_airlocks::id)
 
 // Kosmostrelki Captain - Orbital Fleet Captain in official and operational command of the Headmaster
 /datum/ghostspawner/human/headmaster_kosmostrelki/captain
+	starting_education = /singleton/education/offship/officer
 	short_name = "headmaster_captain"
 	name = "Headmaster Ship Captain"
 	desc = "Command an Orbital Fleet ship."
@@ -66,6 +68,7 @@
 
 // Party Commissar - High-ranking party commissar attached to the Kosmostrelki unit and ship to ensure the loyalty of the crew.
 /datum/ghostspawner/human/headmaster_kosmostrelki/commissar
+	starting_education = /singleton/education/offship/officer
 	short_name = "headmaster_commissar"
 	name = "Headmaster Party Commissar"
 	desc = "Ensure that the Kosmostrelki follow the principles of Hadiism."

@@ -53,7 +53,8 @@
 	equipment_see_invis	= 0
 	equipment_vision_flags = 0
 	equipment_prescription = 0
-	equipment_darkness_modifier = 0
+	equipment_lighting_cutoff = null
+	equipment_color_cutoffs = null
 	equipment_overlays.Cut()
 
 	var/binoc_check
@@ -76,14 +77,19 @@
 
 /mob/living/carbon/human/proc/process_glasses(var/obj/item/clothing/glasses/G)
 	if(G && G.active)
-		equipment_darkness_modifier += G.darkness_view
 		equipment_vision_flags |= G.vision_flags
 		equipment_prescription = equipment_prescription || G.prescription
 		if(G.overlay)
 			equipment_overlays |= G.overlay
-		if(lighting_alpha > G.lighting_alpha) //only change the lighting alpha if what we have is worse
-			lighting_alpha = G.lighting_alpha
-		if(G.see_invisible)
+		if(!isnull(G.lighting_cutoff))
+			var/current_lighting_cutoff = isnull(equipment_lighting_cutoff) ? 0 : equipment_lighting_cutoff
+			equipment_lighting_cutoff = max(current_lighting_cutoff, G.lighting_cutoff)
+		if(length(G.color_cutoffs))
+			if(length(equipment_color_cutoffs))
+				equipment_color_cutoffs = blend_cutoff_colors(equipment_color_cutoffs, G.color_cutoffs)
+			else
+				equipment_color_cutoffs = G.color_cutoffs.Copy()
+		if(G.see_invisible >= 0)
 			if(equipment_see_invis)
 				equipment_see_invis = min(equipment_see_invis, G.see_invisible)
 			else
@@ -95,6 +101,13 @@
 /mob/living/carbon/human/proc/process_rig(var/obj/item/rig/O)
 	if(O.visor && O.visor.active && O.visor.vision_mode && O.visor.vision_mode.glasses && (!O.helmet || (head && O.helmet == head)))
 		process_glasses(O.visor.vision_mode.glasses)
+
+/// Returns the flash protection physically covering the human's eyes.
+/// Unlike the equipment vision cache, this must continue to apply while looking through cameras or zoom optics.
+/mob/living/carbon/human/proc/get_equipment_flash_protection()
+	. = FLASH_PROTECTION_NONE
+	for(var/obj/item/equipment as anything in get_equipped_items())
+		. += equipment.get_equipped_flash_protection(src)
 
 /// Applies organ/markings prefs to this mob.
 /mob/living/carbon/human/proc/sync_organ_prefs_to_mob(datum/preferences/prefs, apply_prosthetics = TRUE, apply_markings = TRUE)
@@ -184,12 +197,6 @@
 						LAZYINITLIST(O.temporary_markings)
 						O.temporary_markings[M] = attr
 
-/mob/living/carbon/human/proc/sync_trait_prefs_to_mob(datum/preferences/prefs)
-	var/list/traits = prefs.disabilities
-	for(var/M in traits)
-		var/datum/character_disabilities/trait = GLOB.chargen_disabilities_list[M]
-		trait.apply_self(src)
-
 /**
  * Helper proc that grabs whatever organ this humantype uses to see.
  * Usually eyes, but can be something else.
@@ -230,7 +237,7 @@
 	addtimer(CALLBACK(psi, TYPE_PROC_REF(/datum/psi_complexus, check_psionic_trigger), 100, source, TRUE), 4.5 SECONDS, TIMER_STOPPABLE|TIMER_DELETE_ME)
 
 /mob/living/carbon/human/get_resist_power()
-	return species.resist_mod
+	return species.mob_strength + species.mob_weight
 
 /// Handle cases where the mob's awareness may reside in another mob, but still cares about how its brain is doing
 /mob/living/carbon/human/proc/find_mob_consciousness()
@@ -405,16 +412,27 @@
 /mob/living/carbon/human/get_hearing_sensitivity()
 	return species.hearing_sensitivity
 
+/// Distinguishes acquired hearing loss from the permanent deafness disability.
+/mob/living/carbon/human/proc/get_hearing_scan_result()
+	if(sdisabilities & DEAF)
+		return "Permanent, untreatable hearing loss."
+	if(ear_damage >= HEARING_DAMAGE_LIMIT)
+		return "Persistent hearing loss."
+	if(ear_deaf > 0)
+		return "Temporary hearing loss."
+	return "No issues"
+
+/mob/living/carbon/human/proc/get_hearing_scan_color()
+	if((sdisabilities & DEAF) || ear_damage >= HEARING_DAMAGE_LIMIT)
+		return "red"
+	if(ear_deaf > 0)
+		return "orange"
+	return "green"
+
 /mob/living/carbon/human/proc/is_listening()
 	if(src in GLOB.intent_listener)
 		return TRUE
 	return FALSE
-
-/mob/living/carbon/human/get_organ_name_from_zone(var/def_zone)
-	var/obj/item/organ/external/E = organs_by_name[parse_zone(def_zone)]
-	if(E)
-		return E.name
-	return ..()
 
 /mob/living/carbon/human/is_anti_materiel_vulnerable()
 	if(isSynthetic())
@@ -462,10 +480,9 @@
 	indicator.pixel_y = species.typing_indicator_y_offset
 
 /mob/living/carbon/human/proc/wash()
-	if(r_hand)
-		r_hand.clean_blood()
-	if(l_hand)
-		l_hand.clean_blood()
+	for(var/obj/item/held in get_held_items())
+		held.clean_blood()
+	update_inv_hands(FALSE)
 	if(back)
 		if(back.clean_blood())
 			update_inv_back(0)

@@ -83,6 +83,7 @@
 "av" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/light/small/emergency{
@@ -1318,7 +1319,6 @@
 "ga" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -23
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -2692,6 +2692,7 @@
 "mK" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
 	pixel_y = 25
 	},
 /obj/structure/machinery/light/small/emergency{
@@ -2792,6 +2793,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -8
 	},
@@ -3332,7 +3334,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
 	pixel_x = 28;
 	pixel_y = -6;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -4905,7 +4907,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = 8;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/external/freebooter_salvager/port,
 /turf/simulated/floor/tiled/dark/full,
@@ -5043,10 +5045,12 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = -26;
 	pixel_y = -9
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -37;
 	pixel_y = -8
 	},
@@ -6219,7 +6223,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 27;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -6291,7 +6295,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -23;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4
@@ -6833,7 +6837,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = 30;
 	pixel_x = -8;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 1
@@ -6892,7 +6896,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 27;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/docking/freebooter_salvager/shuttle_hangar,
 /turf/simulated/floor/plating,
@@ -6986,12 +6990,10 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 27;
 	pixel_y = 1;
-	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 40;
 	pixel_y = 2;
-	dir = 1
 	},
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/decal/cleanable/dirt,
@@ -7037,12 +7039,10 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 27;
 	pixel_y = 1;
-	dir = 1
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 40;
 	pixel_y = 2;
-	dir = 1
 	},
 /obj/effect/map_effect/marker/airlock/docking/freebooter_salvager/shuttle_hangar,
 /turf/simulated/floor/tiled/dark/full,
@@ -7116,7 +7116,6 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
 	pixel_y = 8;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
@@ -7415,7 +7414,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = -23;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/docking/freebooter_salvager/shuttle_hangar,
 /obj/structure/cable{
@@ -7713,6 +7712,7 @@
 /area/ship/freebooter_salvager/afthallway)
 "Jn" = (
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = -25;
 	pixel_y = 2
 	},
@@ -8299,7 +8299,6 @@
 "Mf" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/airlock_sensor{
-	dir = 1;
 	pixel_y = -23
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
@@ -8982,12 +8981,12 @@
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -26;
 	pixel_y = -23;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/access_button{
 	pixel_x = -27;
 	pixel_y = -36;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/shuttle/freebooter_salvager,
@@ -10680,7 +10679,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = 30;
 	pixel_x = 8;
-	dir = 4
+	dir = 8
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 1
@@ -10912,7 +10911,7 @@
 /obj/structure/machinery/access_button{
 	pixel_y = -30;
 	pixel_x = -8;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker/airlock/external/freebooter_salvager/starboard,
 /turf/simulated/floor/tiled/dark/full,

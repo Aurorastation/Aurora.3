@@ -11,7 +11,7 @@
 	icon_state = "farmbot0"
 	health = 50
 	maxhealth = 50
-	req_one_access = list(/datum/access/hydroponics::id, /datum/access/robotics::id, /datum/access/xenobotany::id)
+	req_one_access = list(/datum/access/horizon/hydroponics::id, /datum/access/horizon/robotics::id, /datum/access/horizon/xenobotany::id)
 
 	var/action = "" // Used to update icon
 	var/waters_trays = TRUE
@@ -149,7 +149,7 @@
 	..()
 	if(!on)
 		return
-	if(attacking || pulledby)
+	if(attacking || LAZYLEN(grabbed_by))
 		return
 
 	if(target)
@@ -456,7 +456,7 @@
 		created_name = t
 
 /obj/item/farmbot_arm_assembly/attack_hand(mob/user)
-	return //it's a converted watertank, no you cannot pick it up and put it in your backpack
+	SHOULD_CALL_PARENT(FALSE) //it's a converted watertank, no you cannot pick it up and put it in your backpack
 
 
 #undef FARMBOT_COLLECT

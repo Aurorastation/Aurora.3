@@ -16,10 +16,13 @@
 	var/datum/weakref/locked_obj
 	var/locked_obj_name
 
-	var/max_teleport_range = 4 //max overmap teleport distance
-	var/calibration = 0 // a percentage chance for teleporting into space instead of your target. 0 is perfectly calibrated, 100 is totally uncalibrated
+	/// Max overmap teleport distance
+	var/max_teleport_range = 4
+	/// Percentage chance for teleporting into space instead of your target. 0 is perfectly calibrated, 100 is totally uncalibrated
+	var/calibration = 0
 	var/engaged = FALSE
-	var/ignore_distance = FALSE // For antag teleporters.
+	/// For antag teleporters.
+	var/ignore_distance = FALSE
 
 /obj/structure/machinery/teleport/pad/Initialize()
 	. = ..()
@@ -44,7 +47,7 @@
 
 /obj/structure/machinery/teleport/pad/proc/teleport(atom/movable/M as mob|obj)
 	if(!locked_obj)
-		audible_message(SPAN_WARNING("Failure: Cannot authenticate locked on coordinates. Please reinstate coordinate matrix."))
+		audible_message(SPAN_WARNING("Failure: Cannot authenticate locked on coordinates. Please reinstate coordinate matrix."), audible_message_flags = LOCAL_MESSAGE)
 	var/obj/teleport_obj = locked_obj.resolve()
 	if(!teleport_obj)
 		locked_obj = null
@@ -58,17 +61,15 @@
 
 /obj/structure/machinery/teleport/pad/update_icon()
 	ClearOverlays()
-	if (engaged)
-		var/image/I = image(icon, src, "[initial(icon_state)]_active_overlay")
-		I.plane = ABOVE_LIGHTING_PLANE
-		AddOverlays(I)
+	if(engaged)
+		icon_state = "pad_active"
+		AddOverlays(emissive_appearance(icon, "[initial(icon_state)]_active_overlay", src))
 		set_light(4, 0.4)
 	else
+		icon_state = "pad_idle"
 		set_light(0)
 		if (operable())
-			var/image/I = image(icon, src, "[initial(icon_state)]_idle_overlay")
-			I.plane = ABOVE_LIGHTING_PLANE
-			AddOverlays(I)
+			AddOverlays(emissive_appearance(icon, "[initial(icon_state)]_idle_overlay", src))
 
 /obj/structure/machinery/teleport/pad/proc/within_range(var/target)
 	if(ignore_distance)
@@ -81,8 +82,8 @@
 		if (AreConnectedZLevels(z, T.z))
 			return TRUE
 		else if(SSatlas.current_map.use_overmap)
-			var/my_sector = GLOB.map_sectors["[z]"]
-			var/target_sector = GLOB.map_sectors["[T.z]"]
+			var/my_sector = get_map_sector(src)
+			var/target_sector = get_map_sector(T.z)
 			if (istype(my_sector, /obj/effect/overmap/visitable) && istype(target_sector, /obj/effect/overmap/visitable))
 				if(get_dist(my_sector, target_sector) < max_teleport_range)
 					return TRUE
@@ -93,7 +94,7 @@
 
 	use_power_oneoff(5000)
 	update_use_power(POWER_USE_ACTIVE)
-	visible_message(SPAN_NOTICE("Teleporter engaged!"))
+	visible_message(SPAN_NOTICE("Teleporter engaged!"), visible_message_flags = LOCAL_MESSAGE)
 	add_fingerprint(usr)
 	engaged = TRUE
 	queue_icon_update()
@@ -105,7 +106,7 @@
 	update_use_power(POWER_USE_IDLE)
 	locked_obj = null
 	locked_obj_name = null
-	visible_message(SPAN_NOTICE("Teleporter disengaged!"))
+	visible_message(SPAN_NOTICE("Teleporter disengaged!"), visible_message_flags = LOCAL_MESSAGE)
 	engaged = FALSE
 	queue_icon_update()
 
@@ -114,12 +115,12 @@
 	queue_icon_update()
 
 /obj/structure/machinery/teleport/pad/proc/start_recalibration()
-	audible_message(SPAN_NOTICE("Recalibrating..."))
+	audible_message(SPAN_NOTICE("Recalibrating..."), audible_message_flags = LOCAL_MESSAGE)
 	addtimer(CALLBACK(src, PROC_REF(recalibrate)), 5 SECONDS, TIMER_UNIQUE)
 
 /obj/structure/machinery/teleport/pad/proc/recalibrate()
 	calibration = 0
-	audible_message(SPAN_NOTICE("Calibration complete."))
+	audible_message(SPAN_NOTICE("Calibration complete."), audible_message_flags = LOCAL_MESSAGE)
 
 /obj/structure/machinery/teleport/pad/ninja
 	ignore_distance = TRUE
@@ -137,6 +138,7 @@
 	anchored = TRUE
 
 /obj/structure/machinery/teleport_odyssey/attack_hand(mob/user)
+	. = ..()
 	// find valid POIs for the odyssey scenario site
 	var/list/obj/effect/landmark/minimap_poi/possible_pois = list()
 	for(var/obj/effect/landmark/minimap_poi/poi in SSholomap.pois)

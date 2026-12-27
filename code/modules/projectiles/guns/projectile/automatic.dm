@@ -6,6 +6,7 @@
 	item_state = "saber"
 	w_class = WEIGHT_CLASS_NORMAL
 	load_method = SPEEDLOADER //yup. until someone sprites a magazine for it.
+	chamber_from_internal_feed = TRUE
 	max_shells = 22
 	caliber = "9mm"
 	origin_tech = list(TECH_COMBAT = 4, TECH_MATERIAL = 2)
@@ -13,7 +14,7 @@
 	ammo_type = /obj/item/ammo_casing/c9mm
 	accuracy = 1
 	multi_aim = 1
-	burst_delay = 2
+	burst_delay = ROF_SMG
 	sel_mode = 1
 	fire_delay = ROF_SMG
 	can_suppress = TRUE
@@ -23,8 +24,8 @@
 
 	firemodes = list(
 		list(mode_name="semiauto",       can_autofire=0, burst=1, fire_delay=ROF_SMG),
-		list(mode_name="3-round bursts", can_autofire=0, burst=3, burst_accuracy=list(1,0,0), dispersion=list(0, 10, 15)),
-		list(mode_name="short bursts",   can_autofire=0, burst=5, burst_accuracy=list(1,0,,-1,-1), dispersion=list(5, 10, 15, 20)),
+		list(mode_name="3-round bursts", can_autofire=0, burst=3, burst_accuracy=list(0,-1,-1), dispersion=list(0, 10, 15)),
+		list(mode_name="short bursts",   can_autofire=0, burst=5, burst_accuracy=list(0,-1,-1,-2,-2), dispersion=list(5, 10, 15, 20)),
 		list(mode_name="full auto",		can_autofire=1, burst=1, fire_delay=5, fire_delay_wielded=2, burst_accuracy = list(0,-1,-1,-2,-2,-2,-3,-3), dispersion = list(5, 10, 15, 20, 25)) //Guns that can't be wielded shouldn't get a one handed penalty.
 		)
 
@@ -181,7 +182,7 @@
 
 	firemodes = list(
 		list(mode_name="semiauto",       burst=1, fire_delay=ROF_RIFLE),
-		list(mode_name="short bursts",   burst=5, burst_accuracy=list(1,0,0,-1,-1), dispersion=list(5, 5, 15)),
+		list(mode_name="short bursts",   burst=5, burst_accuracy=list(0,-1,-1,-2,-2), dispersion=list(5, 5, 15)),
 		list(mode_name="full auto",		can_autofire=1, burst=1, fire_delay=5, fire_delay_wielded=2, burst_accuracy = list(0,-1,-1,-2,-2,-2,-3,-3), dispersion = list(5, 10, 15, 20, 25)),
 		)
 
@@ -203,11 +204,13 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	origin_tech = list(TECH_COMBAT = 6, TECH_MATERIAL = 1, TECH_ILLEGAL = 4)
 	slot_flags = SLOT_BACK
 	load_method = MAGAZINE
+	chamber_from_internal_feed = FALSE
 	fire_sound = 'sound/weapons/gunshot/gunshot_rifle.ogg'
 	empty_sound = SFX_OUT_OF_AMMO_RIFLE
 	magazine_type = /obj/item/ammo_magazine/c762
 	allowed_magazines = list(/obj/item/ammo_magazine/c762)
 	fire_delay = ROF_RIFLE
+	burst_delay = ROF_PISTOL
 
 	is_wieldable = TRUE
 	can_suppress = FALSE
@@ -216,8 +219,8 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 
 	firemodes = list(
 		list(mode_name="semiauto",       burst=1, fire_delay=ROF_RIFLE),
-		list(mode_name="3-round bursts", burst=3, burst_accuracy=list(1,0,0), one_hand_fa_penalty=12, dispersion=list(0, 5, 10)),
-		list(mode_name="short bursts",   burst=5, burst_accuracy=list(1,0,0,-1,-1), one_hand_fa_penalty=12, dispersion=list(5, 5, 15)),
+		list(mode_name="3-round bursts", burst=3, burst_accuracy=list(0,-1,-1), one_hand_fa_penalty=12, dispersion=list(0, 5, 10)),
+		list(mode_name="short bursts",   burst=5, burst_accuracy=list(0,-1,-1,-2,-2), one_hand_fa_penalty=12, dispersion=list(5, 5, 15)),
 		list(mode_name="full auto",		can_autofire=1, burst=1, fire_delay=5, fire_delay_wielded=2, one_hand_fa_penalty=12, burst_accuracy = list(0,-1,-1,-2,-2,-2,-3,-3), dispersion = list(5, 10, 15, 20, 25)),
 		)
 
@@ -227,7 +230,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 
 	//wielding information
 	fire_delay_wielded = 6
-	accuracy_wielded = 2
+	accuracy_wielded = 0
 
 /obj/item/gun/projectile/automatic/rifle/sts35
 	name = "\improper STS35 assault rifle"
@@ -376,10 +379,11 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	knife_x_offset = 23
 	knife_y_offset = 13
 
+	accuracy_wielded = 1 //More accurate in general, not just more accurate in burst mode.
 	burst_delay = 4
 	firemodes = list(
 		list(mode_name="semiauto", burst=1, fire_delay=ROF_INTERMEDIATE),
-		list(mode_name="3-round bursts", burst=3, burst_accuracy=list(2,1,1), dispersion=list(0, 7.5)),
+		list(mode_name="3-round bursts", burst=3, burst_accuracy=list(0,-1,-1), dispersion=list(0, 7.5)),
 		list(mode_name="fire grenades", use_launcher=1)
 		)
 
@@ -409,18 +413,24 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 		..()
 
 /obj/item/gun/projectile/automatic/rifle/z8/attack_hand(mob/user)
-	if(user.get_inactive_hand() == src && use_launcher)
+	if(user.is_holding_offhand(src) && use_launcher)
 		launcher.unload(user)
 	else
 		..()
 
-/obj/item/gun/projectile/automatic/rifle/z8/Fire(atom/target, mob/living/user, params, pointblank=0, reflex=0)
-	if(use_launcher)
-		launcher.Fire(target, user, params, pointblank, reflex)
+/obj/item/gun/projectile/automatic/rifle/z8/eject(mob/user)
+	if(!chamber_firing && use_launcher && launcher?.chambered)
+		launcher.eject(user)
+		return
+	return ..()
+
+/obj/item/gun/projectile/automatic/rifle/z8/fire_gun(atom/target, mob/living/user, params, pointblank=0, reflex=0, accuracy_decrease=0, is_offhand=FALSE, atom/controller)
+	if(user && use_launcher)
+		. = launcher.fire_gun(target, user, params, pointblank, reflex, accuracy_decrease, is_offhand)
 		if(!launcher.chambered)
 			switch_firemodes() //switch back automatically
 	else
-		..()
+		return ..()
 
 /obj/item/gun/projectile/automatic/rifle/z8/update_icon()
 	..()
@@ -449,21 +459,18 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	magazine_type = /obj/item/ammo_magazine/a556/carbine/polymer
 	allowed_magazines = list(/obj/item/ammo_magazine/a556/carbine, /obj/item/ammo_magazine/a556/carbine/polymer)
 
-	burst_delay = 4
 	firemodes = list(
 		list(mode_name="semiauto", burst=1, fire_delay=ROF_RIFLE),
-		list(mode_name="2-round bursts", burst=2, burst_accuracy=list(1, 1))
+		list(mode_name="2-round bursts", burst=2, burst_accuracy=list(0, 0))
 	)
 
 /obj/item/gun/projectile/automatic/rifle/jingya/unloaded
 	magazine_type = null
 
 /obj/item/gun/projectile/automatic/rifle/jingya/update_icon()
+	item_state = ammo_magazine ? "arx" : "arx-empty"
 	..()
-	if(ammo_magazine)
-		icon_state = "arx"
-	else
-		icon_state = "arx-empty"
+	icon_state = ammo_magazine ? "arx" : "arx-empty"
 
 /obj/item/gun/projectile/automatic/rifle/l6_saw
 	name = "\improper CA-75E LMG"
@@ -473,6 +480,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	icon = 'icons/obj/guns/faction/caisc/ca-75e.dmi'
 	icon_state = "l6closed100"
 	item_state = "l6closedmag"
+	persistent_chamber = FALSE // Unique Action operates the belt feed cover.
 	w_class = WEIGHT_CLASS_BULKY
 	force = 10
 	slot_flags = SLOT_BACK
@@ -485,10 +493,11 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	load_method = MAGAZINE
 	magazine_type = /obj/item/ammo_magazine/a762
 	has_unique_gun_action = TRUE
+	burst_delay = ROF_SMG
 
 	firemodes = list(
-		list(mode_name="short bursts",	burst=5, burst_accuracy = list(1,0,0,-1,-1), dispersion = list(3, 6, 9)),
-		list(mode_name="long bursts",	burst=8, burst_accuracy = list(1,0,0,-1,-1,-1,-2,-2), dispersion = list(8)),
+		list(mode_name="short bursts",	burst=5, burst_accuracy = list(0,-1,-1,-2,-2), dispersion = list(3, 6, 9)),
+		list(mode_name="long bursts",	burst=8, burst_accuracy = list(0,-1,-1,-2,-2,-2,-3,-3), dispersion = list(8)),
 		list(mode_name="full auto", can_autofire=1, burst=1, fire_delay=5, fire_delay_wielded=2, one_hand_fa_penalty=12, burst_accuracy = list(0,-1,-1,-2,-2,-2,-3,-3), dispersion = list(5, 10, 15, 20, 25))
 		)
 
@@ -519,7 +528,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	..()
 
 /obj/item/gun/projectile/automatic/rifle/l6_saw/attack_hand(mob/user as mob)
-	if(!cover_open && user.get_inactive_hand() == src)
+	if(!cover_open && user.is_holding_offhand(src))
 		toggle_cover(user) //open the cover
 	else
 		return ..() //once open, behave like normal
@@ -591,8 +600,11 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 		var/obj/item/ammo_casing/C = stripper.stored_ammo[1]
 		magazine.stored_ammo.Add(C)
 		stripper.stored_ammo.Remove(C)
+		C.forceMove(magazine)
 	update_icon()
 	stripper.update_icon()
+	magazine.update_icon()
+	update_maptext()
 	playsound(src, 'sound/weapons/reload_clip.ogg', 30)
 
 /obj/item/gun/projectile/automatic/rifle/adhomian/attackby(obj/item/attacking_item, mob/user)
@@ -726,7 +738,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 
 	firemodes = list(
 		list(mode_name="semiauto",       can_autofire=0, burst=1, fire_delay=ROF_SMG),
-		list(mode_name="3-round bursts", can_autofire=0, burst=3, burst_accuracy=list(1,0,0), dispersion=list(0, 10, 15))
+		list(mode_name="3-round bursts", can_autofire=0, burst=3, burst_accuracy=list(0,-1,-1), dispersion=list(0, 10, 15))
 	)
 
 /obj/item/gun/projectile/automatic/tommygun/konyang/update_icon()
@@ -745,7 +757,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 
 	firemodes = list(
 		list(mode_name="semiauto",       burst=1, fire_delay=ROF_RIFLE),
-		list(mode_name="3-round bursts", burst=3, burst_accuracy=list(1,0,0),       dispersion=list(0, 5, 10)),
+		list(mode_name="3-round bursts", burst=3, burst_accuracy=list(0,-1,-1),       dispersion=list(0, 5, 10)),
 		list(mode_name="full auto",		can_autofire=1, burst=1, fire_delay=5, fire_delay_wielded=2, one_hand_fa_penalty=12, burst_accuracy = list(0,-1,-1,-2,-2,-2,-3,-3), dispersion = list(5, 10, 15, 20, 25)),
 		)
 
@@ -821,6 +833,10 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	set src in usr
 
 	if(wielded)
+		var/cancelled = FALSE
+		SEND_SIGNAL(usr, COMSIG_GUN_SCOPE, src, &cancelled, COMSIG_GUN_SCOPE)
+		if(cancelled)
+			return
 		toggle_scope(2.0, usr)
 	else
 		to_chat(usr, SPAN_WARNING("You can't look through the scope without stabilizing the rifle!"))
@@ -873,6 +889,7 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	item_state = "poacher"
 	slot_flags = SLOT_BACK|SLOT_OCLOTHING
 	load_method = SINGLE_CASING
+	chamber_from_internal_feed = TRUE
 	w_class = WEIGHT_CLASS_BULKY
 	ammo_type = /obj/item/ammo_casing/vintage
 	handle_casings = EJECT_CASINGS
@@ -913,9 +930,10 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	caliber = "a556"
 	magazine_type = /obj/item/ammo_magazine/a556/dlmg
 	allowed_magazines = list(/obj/item/ammo_magazine/a556/dlmg)
+	burst_delay = ROF_SMG
 	firemodes = list(
-		list(mode_name="short bursts",	burst=5, burst_accuracy = list(1,0,0,-1,-1), dispersion = list(3, 6, 9)),
-		list(mode_name="long bursts",	burst=8, burst_accuracy = list(1,0,0,-1,-1,-1,-2,-2), dispersion = list(8)),
+		list(mode_name="short bursts",	burst=5, burst_accuracy = list(0,-1,-1,-2,-2), dispersion = list(3, 6, 9)),
+		list(mode_name="long bursts",	burst=8, burst_accuracy = list(0,-1,-1,-2,-2,-2,-3,-3), dispersion = list(8)),
 		list(mode_name="full auto", can_autofire=1, burst=1, fire_delay=5, fire_delay_wielded=2, one_hand_fa_penalty=12, burst_accuracy = list(0,-1,-1,-2,-2,-2,-3,-3), dispersion = list(5, 10, 15, 20, 25))
 	)
 
@@ -1015,9 +1033,10 @@ ABSTRACT_TYPE(/obj/item/gun/projectile/automatic/rifle)
 	caliber = "5.8mm"
 	magazine_type = /obj/item/ammo_magazine/hookmg
 	allowed_magazines = list(/obj/item/ammo_magazine/hookmg)
+	burst_delay = ROF_SMG
 	firemodes = list(
-		list(mode_name="short bursts",	burst=5, burst_accuracy = list(1,0,0,-1,-1), dispersion = list(3, 6, 9)),
-		list(mode_name="long bursts",	burst=8, burst_accuracy = list(1,0,0,-1,-1,-1,-2,-2), dispersion = list(8)),
+		list(mode_name="short bursts",	burst=5, burst_accuracy = list(0,-1,-1,-2,-2), dispersion = list(3, 6, 9)),
+		list(mode_name="long bursts",	burst=8, burst_accuracy = list(0,-1,-1,-2,-2,-2,-3,-3), dispersion = list(8)),
 		list(mode_name="full auto", can_autofire=1, burst=1, fire_delay=5, fire_delay_wielded=2, one_hand_fa_penalty=12, burst_accuracy = list(0,-1,-1,-2,-2,-2,-3,-3), dispersion = list(5, 10, 15, 20, 25))
 	)
 	slot_flags = null

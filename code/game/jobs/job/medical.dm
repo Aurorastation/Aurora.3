@@ -18,16 +18,22 @@
 	)
 
 	job_access = list(
-		/datum/access/medical::id, /datum/access/medical_equip::id, /datum/access/morgue::id, /datum/access/genetics::id, /datum/access/heads::id,
-		/datum/access/pharmacy::id, /datum/access/virology::id, /datum/access/cmo::id, /datum/access/surgery::id, /datum/access/RC_announce::id, /datum/access/engine::id, /datum/access/ship_weapons::id, /datum/access/construction::id,
-		/datum/access/keycard_auth::id, /datum/access/sec_doors::id, /datum/access/psychiatrist::id, /datum/access/eva::id, /datum/access/external_airlocks::id, /datum/access/research::id, /datum/access/mining::id, /datum/access/mailsorting::id,
-		/datum/access/paramedic::id, /datum/access/maint_tunnels::id, /datum/access/intrepid::id, /datum/access/spark::id, /datum/access/quark::id, /datum/access/canary::id, /datum/access/teleporter::id
+		/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/morgue::id, /datum/access/horizon/genetics::id, /datum/access/horizon/heads::id,
+		/datum/access/horizon/pharmacy::id, /datum/access/horizon/virology::id, /datum/access/horizon/cmo::id, /datum/access/horizon/surgery::id, /datum/access/horizon/RC_announce::id, /datum/access/horizon/engine::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/construction::id,
+		/datum/access/horizon/keycard_auth::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/psychiatrist::id, /datum/access/horizon/eva::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/research::id, /datum/access/horizon/mining::id, /datum/access/horizon/mailsorting::id,
+		/datum/access/horizon/paramedic::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id, /datum/access/horizon/teleporter::id
 	)
 
 	minimal_player_age = 10
 	outfit = /obj/outfit/job/cmo
 
 	blacklisted_species = list(SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/cmo
 	name = "Chief Medical Officer"
@@ -38,7 +44,7 @@
 	suit_store = /obj/item/flashlight/pen
 	shoes = /obj/item/clothing/shoes/sneakers/brown
 	id = /obj/item/card/id/scc/silver
-	l_hand = /obj/item/storage/firstaid/adv
+	hands = list(/obj/item/storage/firstaid/adv)
 
 	headset = /obj/item/radio/headset/heads/cmo
 	bowman = /obj/item/radio/headset/heads/cmo/alt
@@ -73,9 +79,17 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	job_access = list(/datum/access/medical::id, /datum/access/medical_equip::id, /datum/access/morgue::id, /datum/access/surgery::id, /datum/access/genetics::id, /datum/access/eva::id)
+	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/morgue::id, /datum/access/horizon/surgery::id, /datum/access/horizon/genetics::id, /datum/access/horizon/eva::id)
+	skeleton_access = list(/datum/access/horizon/pharmacy::id, /datum/access/horizon/virology::id, /datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/doctor
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
 	skill_requirements = alist(
 		/singleton/skill/surgery = SKILL_LEVEL_TRAINED
 	)
@@ -99,9 +113,17 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	job_access = list(/datum/access/medical::id, /datum/access/medical_equip::id, /datum/access/morgue::id, /datum/access/surgery::id, /datum/access/genetics::id, /datum/access/eva::id)
+	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/morgue::id, /datum/access/horizon/surgery::id, /datum/access/horizon/genetics::id, /datum/access/horizon/eva::id)
+	skeleton_access = list(/datum/access/horizon/pharmacy::id, /datum/access/horizon/virology::id, /datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/doctor/surgeon
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
 	skill_requirements = alist(
 		/singleton/skill/surgery = SKILL_LEVEL_PROFESSIONAL
 	)
@@ -146,7 +168,7 @@
 
 /obj/outfit/job/doctor/surgeon/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	if(!isskrell(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/head/surgery(H), slot_head)
+		H.equip_to_slot_or_del(new /obj/item/clothing/head/surgery(H), slot_head_str)
 
 /datum/job/pharmacist
 	title = "Pharmacist"
@@ -166,9 +188,21 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	job_access = list(/datum/access/medical::id, /datum/access/medical_equip::id, /datum/access/pharmacy::id, /datum/access/virology::id)
+	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/pharmacy::id, /datum/access/horizon/virology::id)
+	skeleton_access = list(
+		/datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/morgue::id,
+		/datum/access/horizon/surgery::id,
+		/datum/access/horizon/genetics::id,
+	)
 	outfit = /obj/outfit/job/pharmacist
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/pharmacist
 	name = "Pharmacist"
@@ -216,11 +250,25 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	job_access = list(/datum/access/medical::id, /datum/access/medical_equip::id, /datum/access/psychiatrist::id)
+	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/psychiatrist::id)
+	skeleton_access = list(
+		/datum/access/horizon/maint_tunnels::id,
+		/datum/access/horizon/morgue::id,
+		/datum/access/horizon/surgery::id,
+		/datum/access/horizon/pharmacy::id,
+		/datum/access/horizon/virology::id,
+		/datum/access/horizon/genetics::id,
+	)
 	alt_titles = list("Psychologist")
 	outfit = /obj/outfit/job/psychiatrist
 	alt_outfits = list("Psychologist" = /obj/outfit/job/psychiatrist/psycho)
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
 
 /obj/outfit/job/psychiatrist
 	name = "Psychiatrist"
@@ -273,10 +321,22 @@
 		SPECIES_SKRELL_AXIORI = 55
 	)
 
-	job_access = list(/datum/access/medical::id, /datum/access/medical_equip::id, /datum/access/morgue::id, /datum/access/surgery::id, /datum/access/eva::id, /datum/access/maint_tunnels::id, /datum/access/engine::id, /datum/access/research::id, /datum/access/sec_doors::id, /datum/access/external_airlocks::id, /datum/access/paramedic::id)
+	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id, /datum/access/horizon/morgue::id, /datum/access/horizon/surgery::id, /datum/access/horizon/eva::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/engine::id, /datum/access/horizon/research::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/paramedic::id)
+	skeleton_access = list(
+		/datum/access/horizon/pharmacy::id,
+		/datum/access/horizon/virology::id,
+		/datum/access/horizon/psychiatrist::id,
+	)
 	outfit = /obj/outfit/job/med_tech
 
 	blacklisted_species = list(SPECIES_DIONA, SPECIES_DIONA_COEUS, SPECIES_IPC_G2, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+
 	skill_requirements = alist(
 		/singleton/skill/surgery = SKILL_LEVEL_FAMILIAR
 	)
@@ -322,6 +382,13 @@
 	department_flag = MEDSCI
 	faction = "Station"
 	alt_titles = list("Paramedic Trainee", "Pharmacy Intern", "Resident Physician", "Resident Surgeon", "Resident Psychiatrist")
+	skeleton_parent_job = /datum/job/doctor
+	skeleton_parent_jobs_by_title = list(
+		"Paramedic Trainee" = /datum/job/med_tech,
+		"Pharmacy Intern" = /datum/job/pharmacist,
+		"Resident Surgeon" = /datum/job/surgeon,
+		"Resident Psychiatrist" = /datum/job/psychiatrist,
+	)
 	alt_outfits = list("Paramedic Trainee" = /obj/outfit/job/intern_med/medtech, "Pharmacy Intern" = /obj/outfit/job/intern_med/pharmacist, "Resident Surgeon" = /obj/outfit/job/intern_med/surgeon, "Resident Psychiatrist" = /obj/outfit/job/intern_med/psychiatrist)
 	alt_ages = list("Pharmacy Intern" = list(
 		SPECIES_HUMAN = 25,
@@ -354,9 +421,37 @@
 		SPECIES_SKRELL_AXIORI = 50
 	)
 
-	job_access = list(/datum/access/medical::id, /datum/access/medical_equip::id)
+	job_access = list(/datum/access/horizon/medical::id, /datum/access/horizon/medical_equip::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/intern_med
 	blacklisted_species = list(SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_IMPAIRED
+	alt_disability_limits = list(
+		"Paramedic Trainee" = list(
+			"mobility" = JOB_MOBILITY_UNIMPAIRED,
+			"speech" = JOB_SPEECH_MINIMAL_IMPEDIMENT,
+			"limbs" = JOB_LIMBS_UNIMPAIRED,
+		),
+		"Pharmacy Intern" = list(
+			"mobility" = JOB_MOBILITY_IMPAIRED,
+			"limbs" = JOB_LIMBS_UNIMPAIRED,
+		),
+		"Resident Physician" = list(
+			"mobility" = JOB_MOBILITY_IMPAIRED,
+			"limbs" = JOB_LIMBS_UNIMPAIRED,
+		),
+		"Resident Surgeon" = list(
+			"mobility" = JOB_MOBILITY_IMPAIRED,
+			"limbs" = JOB_LIMBS_UNIMPAIRED,
+		),
+		"Resident Psychiatrist" = list("speech" = JOB_SPEECH_MINIMAL_IMPEDIMENT),
+	)
+
 	skill_requirements = alist(
 		/singleton/skill/surgery = SKILL_LEVEL_FAMILIAR
 	)
@@ -418,7 +513,7 @@
 
 /obj/outfit/job/intern_med/surgeon/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	if(!isskrell(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/head/surgery(H), slot_head)
+		H.equip_to_slot_or_del(new /obj/item/clothing/head/surgery(H), slot_head_str)
 
 /obj/outfit/job/intern_med/psychiatrist
 	name = "Resident Psychiatrist"

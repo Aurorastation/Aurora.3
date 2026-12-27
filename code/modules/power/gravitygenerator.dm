@@ -72,6 +72,7 @@
 	return main_part.get_status()
 
 /obj/structure/machinery/gravity_generator/part/attack_hand(mob/user as mob)
+	. = ..()
 	return main_part.attack_hand(user)
 
 /obj/structure/machinery/gravity_generator/part/set_broken()
@@ -145,7 +146,7 @@
 /obj/structure/machinery/gravity_generator/main/LateInitialize()
 	..()
 	if(SSatlas.current_map.use_overmap && !linked)
-		var/my_sector = GLOB.map_sectors["[z]"]
+		var/my_sector = get_map_sector(src)
 		if (istype(my_sector, /obj/effect/overmap/visitable))
 			attempt_hook_up(my_sector)
 	if(linked)
@@ -486,7 +487,10 @@
 		if(M.z in connected_z_levels)
 			if(ishuman(M))
 				var/mob/living/carbon/human/H = M
-				var/obj/item/clothing/shoes/magboots/boots = H.get_equipped_item(slot_shoes)
+				if(isoffworlder(H))
+					H.apply_gravity_crush()
+					continue
+				var/obj/item/clothing/shoes/magboots/boots = H.get_equipped_item(slot_shoes_str)
 				if(istype(boots) || H.buckled_to)
 					to_chat(M, SPAN_WARNING("You feel a surge of nausea and g-force, but you avoid being thrown around!"))
 					continue

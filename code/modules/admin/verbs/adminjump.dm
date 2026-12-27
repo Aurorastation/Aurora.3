@@ -21,7 +21,7 @@
 			message_admins("[key_name_admin(usr)] jumped to [A]", 1)
 			feedback_add_details("admin_verb","JA") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		else
-			alert("Admin jumping disabled")
+			tgui_alert(usr, "Admin jumping disabled")
 
 /client/proc/jumptoturf(var/turf/T in world)
 	set name = "Jump to Turf"
@@ -38,7 +38,7 @@
 			usr.forceMove(T)
 			feedback_add_details("admin_verb","JT") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		else
-			alert("Admin jumping disabled")
+			tgui_alert(usr, "Admin jumping disabled")
 		return
 
 /client/proc/jumptomob(var/mob/M in GLOB.mob_list)
@@ -62,7 +62,7 @@
 				else
 					to_chat(A, "This mob is not located in the game world.")
 		else
-			alert("Admin jumping disabled")
+			tgui_alert(usr, "Admin jumping disabled")
 
 /client/proc/jumptocoord(tx as num, ty as num, tz as num)
 	set category = "Admin.Jump"
@@ -73,16 +73,17 @@
 
 	if (GLOB.config.allow_admin_jump)
 		if(src.mob)
+			var/turf/destination = locate(tx, ty, tz)
+			if(!destination)
+				return
 			var/mob/A = src.mob
 			A.on_mob_jump()
-			A.x = tx
-			A.y = ty
-			A.z = tz
+			A.forceMove(destination)
 			feedback_add_details("admin_verb","JC") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		message_admins("[key_name_admin(usr)] jumped to coordinates [tx], [ty], [tz]")
 
 	else
-		alert("Admin jumping disabled")
+		tgui_alert(usr, "Admin jumping disabled")
 
 /client/proc/jumptozlevel()
 	set category = "Admin.Jump"
@@ -91,7 +92,7 @@
 	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || isstoryteller(src.mob))
 		if(GLOB.config.allow_admin_jump)
 			var/list/zlevels = list()
-			for(var/z=0, z<world.maxz, z++)
+			for(var/z in 1 to world.maxz)
 				zlevels += z
 			var/selection = input("Select z-level to jump to.", "Admin Jumping", null, null) as null|anything in zlevels
 			if(!selection)
@@ -100,13 +101,11 @@
 			if(src && src.mob)
 				var/mob/A = src.mob
 				A.on_mob_jump()
-				A.x = world.maxx/2
-				A.y = world.maxy/2
-				A.z = selection
+				A.forceMove(locate(world.maxx / 2, world.maxy / 2, selection))
 				message_admins("[key_name_admin(usr)] jumped to z-level [selection]", 1)
 				feedback_add_details("admin_verb","JZ") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		else
-			alert("Admin jumping disabled")
+			tgui_alert(usr, "Admin jumping disabled")
 
 /client/proc/jumptoshuttle()
 	set category = "Admin.Jump"
@@ -128,7 +127,7 @@
 				message_admins("[key_name_admin(usr)] jumped to shuttle [selection]", 1)
 				feedback_add_details("admin_verb","JSHU") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		else
-			alert("Admin jumping disabled")
+			tgui_alert(usr, "Admin jumping disabled")
 
 /client/proc/jumptoship()
 	set category = "Admin.Jump"
@@ -150,7 +149,7 @@
 				message_admins("[key_name_admin(usr)] jumped to ship [selection]", 1)
 				feedback_add_details("admin_verb","JSHI") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		else
-			alert("Admin jumping disabled")
+			tgui_alert(usr, "Admin jumping disabled")
 
 /client/proc/jumptosector()
 	set category = "Admin.Jump"
@@ -169,13 +168,11 @@
 			if(src && src.mob && sector && sector.map_z && sector.map_z[1])
 				var/mob/A = src.mob
 				A.on_mob_jump()
-				A.x = world.maxx/2
-				A.y = world.maxy/2
-				A.z = sector.map_z[1]
+				A.forceMove(locate(world.maxx / 2, world.maxy / 2, sector.map_z[1]))
 				message_admins("[key_name_admin(usr)] jumped to sector [selection]", 1)
 				feedback_add_details("admin_verb","JSEC") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		else
-			alert("Admin jumping disabled")
+			tgui_alert(usr, "Admin jumping disabled")
 
 /client/proc/jumptokey()
 	set category = "Admin.Jump"
@@ -199,7 +196,7 @@
 		usr.forceMove(M.loc)
 		feedback_add_details("admin_verb","JK") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	else
-		alert("Admin jumping disabled")
+		tgui_alert(usr, "Admin jumping disabled")
 
 /client/proc/Getmob(var/mob/M in GLOB.mob_list)
 	set category = "Admin.Jump"
@@ -207,15 +204,36 @@
 	set desc = "Mob to teleport"
 	if(check_rights(R_ADMIN|R_MOD|R_DEBUG) || isstoryteller(src.mob))
 		if(GLOB.config.allow_admin_jump)
-			log_admin("[key_name(usr)] teleported [key_name(M)]")
-			message_admins("[key_name_admin(usr)] teleported [key_name_admin(M)]", 1)
-			if(M.buckled_to)
-				M.buckled_to.unbuckle()
-			M.on_mob_jump()
-			M.forceMove(get_turf(usr))
+			if(QDELETED(M))
+				return
+			var/mob/target = M
+			var/mob/living/heavy_vehicle/mech = M.loc
+			if(istype(mech) && (M in mech.pilots))
+				var/choice = tgui_alert(src.mob, "[M] is piloting [mech]. What should be moved? Moving the mech also brings any other occupants.", "Get Mech Pilot", list("Pilot and mech", "Pilot only", "Cancel"))
+				if(!choice || choice == "Cancel")
+					return
+				// The pilot or admin may have moved or lost access while the prompt was open.
+				if(QDELETED(M) || QDELETED(mech) || M.loc != mech || !(M in mech.pilots) || !GLOB.config.allow_admin_jump)
+					return
+				if(!(check_rights(R_ADMIN|R_MOD|R_DEBUG) || isstoryteller(src.mob)))
+					return
+				if(choice == "Pilot and mech")
+					target = mech
+			var/turf/destination = get_turf(src.mob)
+			if(!destination)
+				return
+			var/with_mech = target == mech ? " with [mech]" : ""
+			log_admin("[key_name(usr)] teleported [key_name(M)][with_mech]")
+			message_admins("[key_name_admin(usr)] teleported [key_name_admin(M)][with_mech]", 1)
+			if(target.buckled_to)
+				target.buckled_to.unbuckle()
+			if(target == M && istype(mech) && (M in mech.pilots))
+				mech.remove_pilot(M)
+			target.on_mob_jump()
+			target.forceMove(destination)
 			feedback_add_details("admin_verb","GM") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		else
-			alert("Admin jumping disabled")
+			tgui_alert(usr, "Admin jumping disabled")
 
 /client/proc/Getkey()
 	set category = "Admin.Jump"
@@ -243,7 +261,7 @@
 			M.forceMove(get_turf(usr))
 			feedback_add_details("admin_verb","GK") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	else
-		alert("Admin jumping disabled")
+		tgui_alert(usr, "Admin jumping disabled")
 
 /client/proc/sendmob(var/mob/M in sortmobs())
 	set category = "Admin.Jump"
@@ -260,4 +278,4 @@
 			log_admin("[key_name(usr)] teleported [key_name(M)] to [A]")
 			message_admins("[key_name_admin(usr)] teleported [key_name_admin(M)] to [A]", 1)
 		else
-			alert("Admin jumping disabled")
+			tgui_alert(usr, "Admin jumping disabled")

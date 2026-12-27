@@ -61,13 +61,13 @@
 	if(!ability_check())
 		return
 	if(zoom)
-		owner.visible_message("[SPAN_BOLD("\The [owner]")]'s eyes widens as they stop focusing ahead.", range = 3)
+		owner.visible_message("[SPAN_BOLD("\The [owner]")]'s eyes widens as they stop focusing ahead.", vision_distance = 3)
 	else
-		owner.visible_message("[SPAN_BOLD("\The [owner]")]'s eyes begins to narrow as they focus on something in the distance.", range = 3)
+		owner.visible_message("[SPAN_BOLD("\The [owner]")]'s eyes begins to narrow as they focus on something in the distance.", vision_distance = 3)
 		if(!do_after(owner, 1.5 SECONDS))
-			owner.visible_message("[SPAN_BOLD("\The [owner]")]'s eyes stop focusing.", range = 3)
+			owner.visible_message("[SPAN_BOLD("\The [owner]")]'s eyes stop focusing.", vision_distance = 3)
 			return
-		owner.visible_message("[SPAN_BOLD("\The [owner]")]'s eyes narrows as their lenses shift to focus ahead.", range = 3)
+		owner.visible_message("[SPAN_BOLD("\The [owner]")]'s eyes narrows as their lenses shift to focus ahead.", vision_distance = 3)
 
 	zoom(owner, 3, 7, FALSE, FALSE)
 
@@ -118,8 +118,7 @@
 		owner.visible_message("[SPAN_BOLD("\The [owner]")][eye_emote]")
 
 	night_vision = TRUE
-	if(can_change_invisible())
-		owner.lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 	if(status & ORGAN_ROBOT)
 		if(vision_mechanical_color)
 			owner.add_client_color(vision_mechanical_color)
@@ -134,8 +133,7 @@
 	if(!night_vision)
 		return
 	night_vision = FALSE
-	if(can_change_invisible())
-		owner.lighting_alpha = LIGHTING_PLANE_ALPHA_VISIBLE
+	lighting_cutoff = initial(lighting_cutoff)
 	if(status & ORGAN_ROBOT)
 		if(vision_mechanical_color)
 			owner.remove_client_color(vision_mechanical_color)

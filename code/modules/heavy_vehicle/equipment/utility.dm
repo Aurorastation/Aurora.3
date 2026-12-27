@@ -39,22 +39,22 @@
 		if(istype(target, /obj/structure/machinery/door/firedoor))
 			var/obj/structure/machinery/door/firedoor/FD = target
 			if(FD.blocked)
-				FD.visible_message(SPAN_WARNING("\The [owner] begins prying on \the [FD]!"))
+				FD.visible_message(SPAN_WARNING("\The [owner] begins prying on \the [FD]!"), visible_message_flags = LOCAL_MESSAGE)
 				if(do_after(user, 10 SECONDS, owner, (DO_DEFAULT & ~DO_USER_CAN_TURN) | DO_USER_UNIQUE_ACT, extra_checks = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(atom_maintain_position), FD, FD.loc)) && FD.blocked)
 					playsound(FD, 'sound/effects/meteorimpact.ogg', 100, 1)
 					playsound(FD, 'sound/machines/airlock_open_force.ogg', 100, 1)
 					FD.blocked = FALSE
 					INVOKE_ASYNC(FD, TYPE_PROC_REF(/obj/structure/machinery/door/firedoor, open))
-					FD.visible_message(SPAN_WARNING("\The [owner] tears \the [FD] open!"))
+					FD.visible_message(SPAN_WARNING("\The [owner] tears \the [FD] open!"), visible_message_flags = LOCAL_MESSAGE)
 			else
-				FD.visible_message(SPAN_WARNING("\The [owner] begins forcing \the [FD]!"))
+				FD.visible_message(SPAN_WARNING("\The [owner] begins forcing \the [FD]!"), visible_message_flags = LOCAL_MESSAGE)
 				if(do_after(user, 4 SECONDS, owner, (DO_DEFAULT & ~DO_USER_CAN_TURN) | DO_USER_UNIQUE_ACT, extra_checks = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(atom_maintain_position), FD, FD.loc)) && !FD.blocked)
 					if(FD.density)
-						FD.visible_message(SPAN_WARNING("\The [owner] forces \the [FD] open!"))
+						FD.visible_message(SPAN_WARNING("\The [owner] forces \the [FD] open!"), visible_message_flags = LOCAL_MESSAGE)
 						playsound(FD, 'sound/machines/airlock_open_force.ogg', 100, 1)
 						INVOKE_ASYNC(FD, TYPE_PROC_REF(/obj/structure/machinery/door/firedoor, open))
 					else
-						FD.visible_message(SPAN_WARNING("\The [owner] forces \the [FD] closed!"))
+						FD.visible_message(SPAN_WARNING("\The [owner] forces \the [FD] closed!"), visible_message_flags = LOCAL_MESSAGE)
 						playsound(FD, 'sound/machines/airlock_close_force.ogg', 100, 1)
 						INVOKE_ASYNC(FD, TYPE_PROC_REF(/obj/structure/machinery/door/firedoor, close))
 			return
@@ -66,7 +66,7 @@
 			if(!AD.operating)
 				playsound(src.loc, 'sound/machines/hydraulic_long.ogg', 100, 1, ignore_walls = TRUE)
 				if(AD.welded || AD.locked)
-					AD.visible_message(SPAN_WARNING("\The [owner] begins prying on \the [AD]!"))
+					AD.visible_message(SPAN_WARNING("\The [owner] begins prying on \the [AD]!"), visible_message_flags = LOCAL_MESSAGE)
 					var/time_to_open = 15 SECONDS
 					if(AD.welded && AD.locked)
 						time_to_open = 30 SECONDS
@@ -75,21 +75,21 @@
 						AD.locked = FALSE
 						AD.update_icon()
 						playsound(AD, 'sound/machines/airlock_open_force.ogg', 100, 1)
-						AD.visible_message(SPAN_WARNING("\The [owner] tears \the [AD] open!"))
+						AD.visible_message(SPAN_WARNING("\The [owner] tears \the [AD] open!"), visible_message_flags = LOCAL_MESSAGE)
 						INVOKE_ASYNC(AD, TYPE_PROC_REF(/obj/structure/machinery/door/airlock, open), TRUE)
 						break_door(AD)
 				else
-					AD.visible_message(SPAN_WARNING("\The [owner] begins forcing \the [AD]!"))
+					AD.visible_message(SPAN_WARNING("\The [owner] begins forcing \the [AD]!"), visible_message_flags = LOCAL_MESSAGE)
 					if(do_after(user, 5 SECONDS, owner, (DO_DEFAULT & ~DO_USER_CAN_TURN) | DO_USER_UNIQUE_ACT, extra_checks = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(atom_maintain_position), AD, AD.loc)) && !(AD.operating || AD.welded || AD.locked))
 						if(AD.density)
 							INVOKE_ASYNC(AD, TYPE_PROC_REF(/obj/structure/machinery/door/airlock, open), TRUE)
 							playsound(AD, 'sound/machines/airlock_open_force.ogg', 100, 1)
-							AD.visible_message(SPAN_DANGER("\The [owner] forces \the [AD] open!"))
+							AD.visible_message(SPAN_DANGER("\The [owner] forces \the [AD] open!"), visible_message_flags = LOCAL_MESSAGE)
 							break_door(AD)
 						else
 							INVOKE_ASYNC(AD, TYPE_PROC_REF(/obj/structure/machinery/door/airlock, close), TRUE)
 							playsound(AD, 'sound/machines/airlock_close_force.ogg', 100, 1)
-							AD.visible_message(SPAN_DANGER("\The [owner] forces \the [AD] closed!"))
+							AD.visible_message(SPAN_DANGER("\The [owner] forces \the [AD] closed!"), visible_message_flags = LOCAL_MESSAGE)
 							break_door(AD)
 			return
 
@@ -120,11 +120,14 @@
 			var/mob/living/M = target
 			if(user.a_intent == I_HURT)
 				admin_attack_log(user, M, "attempted to clamp [M] with [src] ", "Was subject to a clamping attempt.", ", using \a [src], attempted to clamp")
-				owner.setClickCooldown(owner.arms ? owner.arms.action_delay * 3 : 30) //This is an inefficient use of your powers
+				var/melee_damage = owner.arms ? owner.arms.melee_damage / 2 : 0
+				var/attack_delay = owner.arms ? owner.arms.action_delay * 3 : 30 //This is an inefficient use of your powers
+				SEND_SIGNAL(user, COMSIG_MECH_MELEE_ATTACK, owner, &melee_damage, &attack_delay)
+				owner.setClickCooldown(max(1, attack_delay))
 				if(prob(15))
 					owner.visible_message(SPAN_DANGER("[owner] swings its [src] in a wide arc at [target] but misses completely!"))
 					return
-				M.attack_generic(owner, (owner.arms ? owner.arms.melee_damage / 2 : 0), "slammed") //Honestly you should not be able to do this without hands, but still
+				M.attack_generic(owner, max(0, melee_damage), "slammed") //Honestly you should not be able to do this without hands, but still
 				M.throw_at(get_edge_target_turf(owner ,owner.dir),5, 2)
 				to_chat(user, SPAN_WARNING("You slam [target] with [src.name]."))
 				owner.visible_message(SPAN_DANGER("[owner] slams [target] with the hydraulic clamp."))
@@ -138,7 +141,7 @@
 		return
 
 	playsound(Airlock, 'sound/effects/meteorimpact.ogg', 100, 1, ignore_walls = TRUE)
-	Airlock.visible_message(SPAN_DANGER("\The [Airlock]'s bolts give off a deafening mechanical screech as they are torn apart."))
+	Airlock.visible_message(SPAN_DANGER("\The [Airlock]'s bolts give off a deafening mechanical screech as they are torn apart."), visible_message_flags = LOCAL_MESSAGE)
 	Airlock.bolt_cut_state = 2
 	Airlock.set_broken()
 
@@ -189,7 +192,7 @@
 	return (get_fuel()/max_fuel)
 
 /obj/item/weldingtool/get_hardpoint_maptext()
-	return "[get_fuel()]/[max_fuel]"
+	return MAPTEXT_TINY_UNICODE("[get_fuel()]/[max_fuel]")
 
 /obj/item/mecha_equipment/clamp/Destroy()
 	QDEL_NULL_LIST(carrying)
@@ -224,6 +227,7 @@
 	light_range = 8
 	light_color = LIGHT_COLOR_TUNGSTEN
 	origin_tech = list(TECH_MATERIAL = 1, TECH_ENGINEERING = 1)
+	light_on = FALSE
 	module_hints = list(
 		"<b>Alt Click(Icon):</b> Light up a large area in front of the mech.",
 	)
@@ -282,18 +286,97 @@
 	var/obj/effect/warp/small/warpeffect = null
 
 /obj/effect/ebeam/warp
-	plane = WARP_EFFECT_PLANE
+	plane = DISPLACEMENT_PLANE
 	appearance_flags = DEFAULT_APPEARANCE_FLAGS | TILE_BOUND | NO_CLIENT_COLOR
-	z_flags = ZMM_IGNORE
+
+/obj/effect/ebeam/warp/Initialize(mapload)
+	. = ..()
+	update_displacement_source()
+
+/obj/effect/ebeam/warp/Destroy()
+	clear_displacement_source()
+	return ..()
+
+/obj/effect/ebeam/warp/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	update_displacement_source()
+
+/obj/effect/ebeam/warp/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents = TRUE)
+	. = ..()
+	if(same_z_layer)
+		return
+	update_displacement_source()
 
 /obj/effect/warp/small
-	plane = WARP_EFFECT_PLANE
+	plane = DISPLACEMENT_PLANE
 	appearance_flags = PIXEL_SCALE | NO_CLIENT_COLOR
 	icon = 'icons/effects/96x96.dmi'
 	icon_state = "singularity_s3"
 	pixel_x = -32
 	pixel_y = -32
-	z_flags = ZMM_IGNORE
+
+// this is all so fucking clunky. i need a better way to do this. but for now it works.
+/obj/effect/warp/small/Initialize(mapload)
+	. = ..()
+	update_displacement_source()
+
+/obj/effect/warp/small/Destroy()
+	clear_displacement_source()
+	return ..()
+
+/obj/effect/warp/small/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	update_displacement_source()
+
+/obj/effect/warp/small/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents = TRUE)
+	. = ..()
+	if(same_z_layer)
+		return
+	update_displacement_source()
+
+/datum/beam/catapult_lock
+	var/endpoint_signals_registered = FALSE
+
+/datum/beam/catapult_lock/Start()
+	register_endpoint_signals()
+	return ..()
+
+/datum/beam/catapult_lock/after_calculate()
+	return
+
+/datum/beam/catapult_lock/Destroy()
+	unregister_endpoint_signals()
+	return ..()
+
+/datum/beam/catapult_lock/proc/register_endpoint_signals()
+	if(endpoint_signals_registered)
+		return
+	if(origin)
+		RegisterSignal(origin, COMSIG_MOVABLE_MOVED, PROC_REF(endpoint_moved))
+		RegisterSignal(origin, COMSIG_QDELETING, PROC_REF(endpoint_deleted))
+	if(target && target != origin)
+		RegisterSignal(target, COMSIG_MOVABLE_MOVED, PROC_REF(endpoint_moved))
+		RegisterSignal(target, COMSIG_QDELETING, PROC_REF(endpoint_deleted))
+	endpoint_signals_registered = TRUE
+
+/datum/beam/catapult_lock/proc/unregister_endpoint_signals()
+	if(!endpoint_signals_registered)
+		return
+	if(origin)
+		UnregisterSignal(origin, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
+	if(target && target != origin)
+		UnregisterSignal(target, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
+	endpoint_signals_registered = FALSE
+
+/datum/beam/catapult_lock/proc/endpoint_moved()
+	SIGNAL_HANDLER
+	if(recalculating)
+		return
+	recalculate_in(0)
+
+/datum/beam/catapult_lock/proc/endpoint_deleted()
+	SIGNAL_HANDLER
+	End()
 
 /obj/item/mecha_equipment/catapult/proc/beamdestroyed()
 	if(beam)
@@ -347,7 +430,8 @@
 						to_chat(user, SPAN_NOTICE("Unable to lock on [target]."))
 						return
 					locked = AM
-					beam = owner.Beam(BeamTarget = target, icon_state = "r_beam", maxdistance = max_dist, beam_type = /obj/effect/ebeam/warp)
+					// The catapult lock owns this beam's lifetime and only recalculates it when an endpoint moves.
+					beam = owner.Beam(BeamTarget = target, icon_state = "r_beam", time = -1, maxdistance = max_dist, beam_type = /obj/effect/ebeam/warp, beam_sleep_time = null, beam_datum_type = /datum/beam/catapult_lock)
 					RegisterSignal(beam, COMSIG_QDELETING, PROC_REF(beamdestroyed))
 
 					animate(target,pixel_y= initial(target.pixel_y) - 2,time=1 SECOND, easing = SINE_EASING, flags = ANIMATION_PARALLEL, loop = -1)
@@ -365,8 +449,9 @@
 						deactivate()
 						owner.use_cell_power(active_power_use * CELLRATE)
 					else
+						var/atom/movable/disengaged = locked
 						locked = null
-						to_chat(user, SPAN_NOTICE("Lock on \the [locked] disengaged."))
+						to_chat(user, SPAN_NOTICE("Lock on \the [disengaged] disengaged."))
 						deactivate()
 			if(CATAPULT_AREA)
 				if(!warpeffect)
@@ -466,7 +551,7 @@
 
 /obj/item/mecha_equipment/drill/get_hardpoint_maptext()
 	if(drill_head)
-		return "Integrity: [round(drill_head.get_durability_percentage())]%"
+		return "Integrity: " + MAPTEXT_TINY_UNICODE("[round(drill_head.get_durability_percentage())]%")
 	return
 
 /obj/item/mecha_equipment/drill/afterattack(var/atom/target, var/mob/living/user, var/inrange, var/params)
@@ -628,7 +713,7 @@
 	if(!sleeper.occupant)
 		to_chat(user, SPAN_WARNING("There's no one to eject!"))
 	else
-		visible_message(SPAN_NOTICE("\The [src] ejects [sleeper.occupant.name]."))
+		visible_message(SPAN_NOTICE("\The [src] ejects [sleeper.occupant.name]."), visible_message_flags = LOCAL_MESSAGE)
 		sleeper.go_out()
 		icon_state = "mecha_passenger_open"
 		update_icon()
@@ -823,7 +908,7 @@
 		AC = attacking_item
 		to_chat(user, SPAN_NOTICE("You insert \the [AC] into \the [src]."))
 		anomaly_overlay = image(AC.icon, null, AC.icon_state)
-		anomaly_overlay.pixel_y = 3
+		anomaly_overlay.pixel_z = 3
 		AddOverlays(anomaly_overlay)
 		return TRUE
 	if(attacking_item.tool_behaviour == TOOL_WRENCH)

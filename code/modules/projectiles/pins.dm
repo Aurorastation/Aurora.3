@@ -97,9 +97,9 @@ Firing pins as a rule can't be removed without replacing them, blame a really sh
 	to_chat(user, fail_message)
 	if(selfdestruct)//sound stolen from the lawgiver. todo, remove this from the lawgiver. there can only be one.
 		user.show_message(SPAN_DANGER("SELF-DESTRUCTING...<br>"), 1)
-		visible_message(SPAN_DANGER("\The [gun] explodes!"))
+		visible_message(SPAN_DANGER("\The [gun] explodes!"), visible_message_flags = LOCAL_MESSAGE)
 		playsound(user, 'sound/weapons/lawgiver_idfail.ogg', 40, 1)
-		var/obj/item/organ/external/E = user.organs_by_name[user.hand ? BP_L_HAND : BP_R_HAND]
+		var/obj/item/organ/external/E = user.get_active_hand_organ()
 		E.droplimb(0,DROPLIMB_BLUNT)
 		explosion(get_turf(gun), -1, 0, 2, 3, spreading = TRUE)
 		if(gun)
@@ -132,7 +132,7 @@ Pins Below.
 	fail_message = SPAN_WARNING("PSIONICS CHECK FAILED.")
 
 /obj/item/firing_pin/psionic/pin_auth(mob/living/user)
-	if(user.has_psionics())
+	if(user?.has_psionics())
 		return 1
 	else
 		return 0
@@ -145,7 +145,7 @@ Pins Below.
 	var/req_implant
 
 /obj/item/firing_pin/implant/pin_auth(mob/living/user)
-	if (locate(req_implant) in user)
+	if (user && (locate(req_implant) in user))
 		return 1
 	else
 		return 0
@@ -243,10 +243,10 @@ Pins Below.
 	name = "access-keyed firing pin"
 	desc = "This access locked firing pin allows weapons to be fired only when the user has the required access."
 	fail_message = SPAN_WARNING("ACCESS CHECK FAILED.")
-	req_access = list(/datum/access/weapons::id)
+	req_access = list(/datum/access/horizon/weapons::id)
 
 /obj/item/firing_pin/access/pin_auth(mob/living/user)
-	return allowed(user)
+	return user && allowed(user)
 
 /obj/item/firing_pin/away_site
 	name = "away site firing pin"
@@ -255,7 +255,7 @@ Pins Below.
 
 /obj/item/firing_pin/away_site/pin_auth(mob/living/user)
 	var/turf/T = get_turf(src)
-	return !is_station_level(T.z)
+	return T && !is_station_level(T.z)
 
 ///A list of all initialized wireless firing pins. Used in the firearm tracking program in guntracker.dm
 GLOBAL_LIST_EMPTY_TYPED(wireless_firing_pins, /obj/item/firing_pin/wireless)

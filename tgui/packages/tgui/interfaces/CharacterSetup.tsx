@@ -2,8 +2,8 @@ import { type ReactNode, useEffect } from 'react';
 import {
   Box,
   Button,
+  Dropdown,
   Icon,
-  Input,
   Section,
   Stack,
   Tabs,
@@ -11,6 +11,11 @@ import {
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { CharacterPreview } from './common/CharacterPreview';
+import {
+  CharacterSetupLoadout,
+  type LoadoutCatalog,
+  type LoadoutPreferenceItem,
+} from './common/CharacterSetupLoadout';
 import { LoadingScreen } from './common/LoadingScreen';
 
 type Category = {
@@ -50,7 +55,9 @@ type FormField = {
   inline_actions?: boolean;
   label: string;
   note?: string;
+  options?: { displayText: string; value: string }[];
   pencode?: boolean;
+  preview?: { image: string } | { icon: string };
   actions_below?: boolean;
   topic?: Record<string, string | number>;
   value?: string | number;
@@ -106,7 +113,6 @@ type SpeciesOption = {
 type BodyPreferenceItem = BasePreferenceItem & {
   kind: 'body';
   appearance: BodyAppearance[];
-  disabilities: string[];
   fields: BodyField[];
   has_internal_organs: boolean;
   has_skin_preset: boolean;
@@ -125,10 +131,9 @@ type BackgroundPreferenceItem = BasePreferenceItem & {
   kind: 'background';
   banned: boolean;
   records: {
-    clear_value: string;
-    edit_action: string;
     name: string;
     preview: string;
+    type: string;
   }[];
 };
 
@@ -167,25 +172,28 @@ type SkillsPreferenceItem = BasePreferenceItem & {
   education_description: string;
 };
 
-type LoadoutItem = {
+type QuirkEntry = {
   available: boolean;
-  cost: number;
   description: string;
   name: string;
-  restrictions: string[];
+  point_cost: number;
+  required: boolean;
   selected: boolean;
-  tweaks: PreferenceAction[];
+  selection?: string;
+  selections?: string[];
+  slot_cost: number;
+  type: string;
+  unavailable_reason?: string;
 };
 
-type LoadoutPreferenceItem = BasePreferenceItem & {
-  kind: 'loadout';
-  categories: { has_selected: boolean; name: string; selected: boolean }[];
-  cost: number;
-  cost_limit: number;
-  gear_reset: boolean | number;
-  items: LoadoutItem[];
-  search: string;
-  slot: number;
+type QuirksPreferenceItem = BasePreferenceItem & {
+  kind: 'quirks';
+  categories: { name: string; selected: boolean }[];
+  points: number;
+  points_limit: number;
+  quirks: QuirkEntry[];
+  slots: number;
+  slots_limit: number;
 };
 
 type OccupationJob = {
@@ -219,6 +227,7 @@ type PreferenceItem =
   | BodyPreferenceItem
   | BackgroundPreferenceItem
   | SkillsPreferenceItem
+  | QuirksPreferenceItem
   | LoadoutPreferenceItem
   | OccupationPreferenceItem;
 
@@ -241,12 +250,15 @@ type CharacterSetupData = {
   };
   categories: Category[];
   items: PreferenceItem[];
+  /** Static data, sent once */
+  loadout_catalog?: LoadoutCatalog | null;
 };
 
 const categoryIcons: Record<string, string> = {
   General: 'user',
   Origin: 'globe',
   Skills: 'brain',
+  Quirks: 'puzzle-piece',
   Occupation: 'briefcase',
   Roles: 'masks-theater',
   Loadout: 'shirt',
@@ -711,33 +723,6 @@ export const CharacterSetup = () => {
             </Box>
           ))}
           <Box>
-            <b>Disabilities:</b>{' '}
-            <a
-              onClick={() => sendPreferenceAction(item, 'trait_add')}
-              role="button"
-              tabIndex={0}
-            >
-              Adjust
-            </a>
-          </Box>
-          {!!item.disabilities.length && (
-            <Box className="preference-detail-list">
-              {item.disabilities.map((disability) => (
-                <Box key={disability}>
-                  {disability}{' '}
-                  <Button
-                    compact
-                    color="transparent"
-                    icon="minus"
-                    onClick={() =>
-                      sendPreferenceAction(item, 'trait_remove', disability)
-                    }
-                  />
-                </Box>
-              ))}
-            </Box>
-          )}
-          <Box>
             <b>Limbs:</b>{' '}
             <a
               onClick={() => sendPreferenceAction(item, 'limbs')}
@@ -990,7 +975,9 @@ export const CharacterSetup = () => {
                 <Button
                   fluid
                   color="transparent"
-                  onClick={() => sendPreferenceAction(item, record.edit_action)}
+                  onClick={() =>
+                    sendPreferenceAction(item, 'edit_record', record.type)
+                  }
                 >
                   {record.preview}
                 </Button>
@@ -1001,7 +988,7 @@ export const CharacterSetup = () => {
                   color="bad"
                   icon="trash"
                   onClick={() =>
-                    sendPreferenceAction(item, 'clear', record.clear_value)
+                    sendPreferenceAction(item, 'clear', record.type)
                   }
                 >
                   Clear
@@ -1102,7 +1089,54 @@ export const CharacterSetup = () => {
                       style={{ backgroundColor: field.color }}
                     />
                   )}
-                  {field.pencode ? (
+                  {field.options && field.action ? (
+                    <Stack align="center">
+                      <Stack.Item grow>
+                        <Dropdown
+                          fluid
+                          width="100%"
+                          options={field.options}
+                          selected={String(field.value ?? '')}
+                          displayText={
+                            field.options.find(
+                              (option) => option.value === field.value,
+                            )?.displayText
+                          }
+                          onSelected={(value) =>
+                            sendPreferenceAction(item, field.action!, value)
+                          }
+                        />
+                      </Stack.Item>
+                      {field.preview && (
+                        <Stack.Item>
+                          <Box
+                            inline
+                            textAlign="center"
+                            width="32px"
+                            height="32px"
+                            lineHeight="32px"
+                          >
+                            {'image' in field.preview ? (
+                              <img
+                                alt="Cursor preview"
+                                src={`data:image/png;base64,${field.preview.image}`}
+                                width={32}
+                                height={32}
+                                style={{
+                                  imageRendering: 'pixelated',
+                                  verticalAlign: 'middle',
+                                }}
+                              />
+                            ) : (
+                              <span role="img" aria-label="Cursor preview">
+                                <Icon name={field.preview.icon} />
+                              </span>
+                            )}
+                          </Box>
+                        </Stack.Item>
+                      )}
+                    </Stack>
+                  ) : field.pencode ? (
                     <span style={{ fontFamily: field.font }}>
                       {renderPencode(String(field.value ?? ''))}
                     </span>
@@ -1227,126 +1261,74 @@ export const CharacterSetup = () => {
     </Box>
   );
 
-  const renderLoadout = (item: LoadoutPreferenceItem) => (
-    <Box className="loadout-preferences">
-      {item.gear_reset ? (
-        <Box color="bad" mb={1} textAlign="center">
-          Your loadout failed to load and will be reset if you save this slot.
-        </Box>
-      ) : null}
-      <Stack align="center" justify="center">
-        <Stack.Item>
-          <Button
-            icon="chevron-left"
-            onClick={() => sendPreferenceAction(item, 'prev_slot')}
-          />
+  const renderQuirks = (item: QuirksPreferenceItem) => (
+    <Box className="quirks-preferences">
+      <Stack mb={1}>
+        <Stack.Item grow>
+          <b>{item.points}</b> points remaining (base {item.points_limit})
         </Stack.Item>
         <Stack.Item>
-          <Box bold>
-            Slot {item.slot} &middot; {item.cost}/{item.cost_limit} points
-          </Box>
-        </Stack.Item>
-        <Stack.Item>
-          <Button
-            icon="chevron-right"
-            onClick={() => sendPreferenceAction(item, 'next_slot')}
-          />
-        </Stack.Item>
-        <Stack.Item>
-          <Button
-            icon="clone"
-            onClick={() => sendPreferenceAction(item, 'duplicate_loadout')}
-          >
-            Duplicate Loadout
-          </Button>
-        </Stack.Item>
-        <Stack.Item>
-          <Button
-            color="bad"
-            icon="trash"
-            onClick={() => sendPreferenceAction(item, 'clear_loadout')}
-          >
-            Clear Loadout
-          </Button>
+          <b>{item.slots}</b> / {item.slots_limit} slots remaining
         </Stack.Item>
       </Stack>
-      <Box className="loadout-categories">
+      <Tabs fluid>
         {item.categories.map((category) => (
-          <Button
-            color={category.has_selected ? 'average' : undefined}
+          <Tabs.Tab
             key={category.name}
-            onClick={() =>
-              sendPreferenceAction(item, 'select_category', category.name)
-            }
             selected={category.selected}
+            onClick={() =>
+              sendPreferenceTopic(item, { set_category: category.name })
+            }
           >
             {category.name}
-          </Button>
+          </Tabs.Tab>
         ))}
-      </Box>
-      <Input
-        fluid
-        onDragStart={(event) => event.stopPropagation()}
-        onBlur={(value) =>
-          sendPreferenceAction(item, 'search_input_refresh', value)
-        }
-        onMouseDown={(event) => event.stopPropagation()}
-        placeholder="Search this category"
-        value={item.search}
-      />
-      <Box className="loadout-items">
-        {item.items.map((gear) => (
-          <Box
-            className={`loadout-item${gear.selected ? ' loadout-item--selected' : ''}${!gear.available ? ' loadout-item--unavailable' : ''}`}
-            key={gear.name}
-          >
+      </Tabs>
+      <Box className="quirk-list" mt={1}>
+        {item.quirks.map((quirk) => (
+          <Box className="quirk-row" key={quirk.type}>
             <Stack align="center">
               <Stack.Item grow>
-                <Button
-                  color={gear.selected ? 'average' : 'transparent'}
-                  fluid
-                  onClick={() =>
-                    sendPreferenceAction(item, 'toggle_gear', gear.name)
-                  }
-                  selected={gear.selected}
-                >
-                  {gear.name}
-                </Button>
+                <Box bold>{quirk.name}</Box>
+                <Box color="label">{quirk.description}</Box>
+                <Box color={quirk.point_cost < 0 ? 'good' : 'average'}>
+                  {quirk.point_cost < 0
+                    ? `Grants ${Math.abs(quirk.point_cost)}`
+                    : `Costs ${quirk.point_cost}`}{' '}
+                  {Math.abs(quirk.point_cost) === 1 ? 'point' : 'points'},{' '}
+                  {quirk.slot_cost}{' '}
+                  {quirk.slot_cost === 1 ? 'slot' : 'slots'}
+                </Box>
               </Stack.Item>
-              <Stack.Item>
-                <Box bold>{gear.cost} pt</Box>
-              </Stack.Item>
-            </Stack>
-            <Box color="label" mt={0.5}>
-              {gear.description}
-            </Box>
-            {!!gear.restrictions.length && (
-              <Box fontSize={0.85} mt={0.5}>
-                {gear.restrictions.join(' · ')}
-              </Box>
-            )}
-            {!!gear.tweaks.length && (
-              <Box className="loadout-item__tweaks" mt={0.5}>
-                {gear.tweaks.map((tweak) => (
+              {!!quirk.selections?.length && quirk.selected && (
+                <Stack.Item>
                   <Button
-                    compact
-                    fluid
-                    key={tweak.label}
                     onClick={() =>
-                      tweak.topic && sendPreferenceTopic(item, tweak.topic)
+                      sendPreferenceTopic(item, { select: quirk.type })
                     }
                   >
-                    {tweak.preview_color && (
-                      <Box
-                        className="preference-action__color"
-                        style={{ backgroundColor: tweak.preview_color }}
-                      />
-                    )}
-                    {tweak.label}
+                    {quirk.selection}
                   </Button>
-                ))}
-              </Box>
-            )}
+                </Stack.Item>
+              )}
+              <Stack.Item>
+                <Button
+                  disabled={
+                    quirk.required || (!quirk.available && !quirk.selected)
+                  }
+                  icon={
+                    quirk.required ? 'lock' : quirk.selected ? 'minus' : 'plus'
+                  }
+                  selected={quirk.selected}
+                  tooltip={!quirk.available ? quirk.unavailable_reason : null}
+                  onClick={() =>
+                    sendPreferenceTopic(item, { toggle: quirk.type })
+                  }
+                >
+                  {quirk.required ? 'Required' : quirk.selected ? 'Remove' : 'Add'}
+                </Button>
+              </Stack.Item>
+            </Stack>
           </Box>
         ))}
       </Box>
@@ -1365,8 +1347,14 @@ export const CharacterSetup = () => {
           renderForm(item)
         ) : item.kind === 'skills' ? (
           renderSkills(item)
+        ) : item.kind === 'quirks' ? (
+          renderQuirks(item)
         ) : item.kind === 'loadout' ? (
-          renderLoadout(item)
+          <CharacterSetupLoadout
+            catalog={data.loadout_catalog || undefined}
+            item={item}
+            sendTopic={(topic) => sendPreferenceTopic(item, topic)}
+          />
         ) : item.kind === 'occupation' ? (
           renderOccupation(item)
         ) : (
@@ -1383,6 +1371,7 @@ export const CharacterSetup = () => {
       (item) =>
         item.kind === 'occupation' ||
         item.kind === 'skills' ||
+        item.kind === 'quirks' ||
         item.kind === 'loadout',
     );
 

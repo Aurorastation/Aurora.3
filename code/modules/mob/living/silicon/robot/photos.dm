@@ -1,6 +1,10 @@
+/mob/living/silicon/robot/proc/get_photo_ai()
+	return connected_ai
+
 /mob/living/silicon/robot/proc/photosync()
-	var/obj/item/camera/siliconcam/master_cam = connected_ai ? connected_ai.ai_camera : null
-	if(!master_cam)
+	var/mob/living/silicon/ai/master_ai = get_photo_ai()
+	var/obj/item/camera/siliconcam/master_cam = master_ai?.ai_camera
+	if(!master_cam || !ai_camera)
 		return
 
 	var/synced = FALSE

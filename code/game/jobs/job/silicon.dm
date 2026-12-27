@@ -4,6 +4,7 @@
 	departments = list(DEPARTMENT_EQUIPMENT = JOBROLE_SUPERVISOR)
 	department_flag = ENGSEC
 	faction = "Station"
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	total_positions = null // Not used by AI, see get_total_positions and is_position_available below
 	spawn_positions = null // Not used by AI, see get_spawn_positions below
 	selection_color = "#6c5b73"
@@ -13,7 +14,7 @@
 	account_allowed = 0
 	economic_modifier = 0
 
-/datum/job/ai/equip(var/mob/living/carbon/human/H, var/alt_title)
+/datum/job/ai/equip(var/mob/living/carbon/human/H, visualsOnly, announce, alt_title, obj/outfit/outfit_override)
 		if(!H)	return 0
 		return 1
 
@@ -40,6 +41,7 @@
 	departments = SIMPLEDEPT(DEPARTMENT_EQUIPMENT)
 	department_flag = ENGSEC
 	faction = "Station"
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	total_positions = 2
 	spawn_positions = 2
 	supervisors = "your laws and the AI"	//Nodrak
@@ -49,18 +51,19 @@
 	account_allowed = 0
 	economic_modifier = 0
 
-/datum/job/cyborg/equip(var/mob/living/carbon/human/H, var/alt_title)
+/datum/job/cyborg/equip(var/mob/living/carbon/human/H, visualsOnly, announce, alt_title, obj/outfit/outfit_override)
 	if(!H)
 		return FALSE
 	return TRUE
 
-/datum/job/cyborg/equip_preview(mob/living/carbon/human/H, datum/preferences/prefs, var/alt_title, var/faction_override)
+/datum/job/cyborg/equip_preview(mob/living/carbon/human/H, datum/preferences/prefs, var/alt_title, var/faction_override, datum/callback/equip_loadout)
+	equip_loadout?.Invoke()
 	var/equip_preview_mob = prefs.equip_preview_mob
 
 	if(equip_preview_mob & EQUIP_PREVIEW_JOB_HAT)
-		H.equip_to_slot_or_del(new /obj/item/clothing/head/cardborg(H), slot_head)
+		H.equip_to_slot_or_del(new /obj/item/clothing/head/cardborg(H), slot_head_str)
 
 	if(equip_preview_mob & EQUIP_PREVIEW_JOB_SUIT)
-		H.equip_to_slot_or_del(new /obj/item/clothing/suit/cardborg(H), slot_wear_suit)
+		H.equip_to_slot_or_del(new /obj/item/clothing/suit/cardborg(H), slot_wear_suit_str)
 
 	return TRUE

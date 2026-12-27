@@ -4,8 +4,8 @@
 	program_icon_state = "security"
 	program_key_icon_state = "yellow_key"
 	extended_desc = "This program allows monitoring and control of active penal robotics."
-	required_access_run = /datum/access/armory::id
-	required_access_download = /datum/access/armory::id
+	required_access_run = /datum/access/horizon/armory::id
+	required_access_download = /datum/access/horizon/armory::id
 	requires_ntnet = TRUE
 	available_on_ntnet = TRUE
 	network_destination = "penal robotics monitoring system"
@@ -118,7 +118,7 @@
 			return FALSE
 
 		A.eyeobj.setLoc(get_turf(C))
-		A.client.eye = A.eyeobj
+		A.client.set_eye(A.eyeobj)
 		return TRUE
 
 	if(!can_reach_camera(C))

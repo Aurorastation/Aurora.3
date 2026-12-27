@@ -13,7 +13,8 @@ jobs:
       (github.event.comment.author_association == 'MEMBER') ||
       (github.event.comment.author_association == 'OWNER'))
 
-    runs-on: ubuntu-latest
+    # Keep in sync with the runners in byond.yml: the .so must not need a newer glibc than the test runners have.
+    runs-on: ubuntu-24.04
     steps:
       - name: Like the comment
         env:

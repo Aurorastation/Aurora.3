@@ -36,12 +36,16 @@
 /obj/item/reagent_containers/food/snacks/chips,
 /obj/structure/lattice,
 /turf/template_noop,
-/area/space)
+/area/idris_wreck/kitchen)
 "ai" = (
 /obj/structure/table/wood/mahogany,
 /obj/item/reagent_containers/food/drinks/drinkingglass/newglass/coffeecup/idris,
 /turf/simulated/floor/tiled/airless,
 /area/idris_wreck/captain)
+"ao" = (
+/obj/random/spacecash,
+/turf/template_noop,
+/area/idris_wreck/kitchen)
 "ap" = (
 /turf/simulated/wall/shuttle/idris,
 /area/idris_wreck/bridge)
@@ -173,8 +177,7 @@
 "bz" = (
 /obj/structure/machinery/door/airlock/atmos{
 	dir = 8;
-	name = "Atmospherics";
-	req_access = list(220)
+	name = "Atmospherics"
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
@@ -188,6 +191,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/atmos)
 "bA" = (
@@ -483,9 +487,9 @@
 	},
 /obj/structure/machinery/door/airlock/glass_security{
 	dir = 4;
-	name = "EVA Storage";
-	req_access = list(220)
+	name = "EVA Storage"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/eva)
 "eq" = (
@@ -535,6 +539,10 @@
 /obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/eva)
+"fn" = (
+/obj/structure/lattice,
+/turf/template_noop,
+/area/idris_wreck/cryo)
 "fo" = (
 /obj/effect/floor_decal/corner{
 	color = "#4B7A73";
@@ -616,14 +624,13 @@
 /area/idris_wreck/atmos)
 "fK" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/structure/closet/crate/secure{
-	req_access = list(220)
-	},
+/obj/structure/closet/crate/secure,
 /obj/random/finances,
 /obj/random/finances,
 /obj/random/finances,
 /obj/random/highvalue/no_crystal,
 /obj/random/highvalue/no_crystal,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/idris_wreck/vault)
 "fL" = (
@@ -743,10 +750,10 @@
 /area/idris_wreck/central)
 "gS" = (
 /obj/structure/machinery/door/airlock/vault/bolted{
-	req_access = list(103);
 	id_tag = "idris_wreck_vault";
 	name = "Vault"
 	},
+/obj/effect/map_effect/marker/access/req_all/cent_specops,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/central)
 "gT" = (
@@ -754,10 +761,10 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/vault/bolted{
-	req_access = list(103);
 	id_tag = "idris_wreck_vault1";
 	name = "Vault"
 	},
+/obj/effect/map_effect/marker/access/req_all/cent_specops,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/vault)
 "gW" = (
@@ -843,6 +850,9 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/airless,
 /area/idris_wreck/captain)
+"hE" = (
+/turf/template_noop,
+/area/idris_wreck/portthrust)
 "hH" = (
 /obj/effect/floor_decal/corner{
 	color = "#4B7A73";
@@ -955,6 +965,10 @@
 /obj/structure/machinery/atmospherics/unary/engine,
 /turf/simulated/floor/airless,
 /area/idris_wreck/portthrust)
+"iH" = (
+/obj/structure/lattice,
+/turf/template_noop,
+/area/idris_wreck/starbthrust)
 "iN" = (
 /obj/structure/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -1038,9 +1052,9 @@
 /area/idris_wreck/vault)
 "jx" = (
 /obj/structure/machinery/door/airlock/security{
-	req_access = list(220);
 	name = "Security Unit Storage"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/armory)
 "jy" = (
@@ -1125,6 +1139,9 @@
 	},
 /turf/simulated/floor/tiled,
 /area/idris_wreck/afthall)
+"kL" = (
+/turf/template_noop,
+/area/idris_wreck/kitchen)
 "kQ" = (
 /obj/effect/landmark/scorcher,
 /turf/simulated/floor/tiled/airless,
@@ -1337,6 +1354,11 @@
 	},
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/afthall)
+"nE" = (
+/obj/item/stack/rods,
+/obj/structure/lattice,
+/turf/template_noop,
+/area/idris_wreck/starbthrust)
 "nG" = (
 /obj/effect/floor_decal/corner{
 	color = "#4B7A73";
@@ -1349,15 +1371,14 @@
 	icon_state = "2-4"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/structure/closet/crate/secure{
-	req_access = list(220)
-	},
+/obj/structure/closet/crate/secure,
 /obj/random/finances,
 /obj/random/finances,
 /obj/random/finances,
 /obj/random/finances,
 /obj/random/highvalue/no_crystal,
 /obj/random/highvalue/no_crystal,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/idris_wreck/vault)
 "nR" = (
@@ -1378,10 +1399,10 @@
 	name = "Door Bolt Control";
 	pixel_x = 7;
 	pixel_y = -25;
-	specialfunctions = 4;
-	req_access = list(220)
+	specialfunctions = 4
 	},
 /obj/structure/machinery/light,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/idris_wreck/vault)
 "og" = (
@@ -1493,9 +1514,9 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/service{
-	name = "Cryogenics";
-	req_access = list(220)
+	name = "Cryogenics"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/cryo)
 "pj" = (
@@ -1565,9 +1586,9 @@
 	},
 /obj/structure/machinery/door/airlock/engineering{
 	dir = 4;
-	req_access = list(220);
 	name = "Port Nacelle"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/portthrust)
 "pM" = (
@@ -1643,7 +1664,7 @@
 "qS" = (
 /obj/structure/lattice,
 /turf/template_noop,
-/area/space)
+/area/idris_wreck/kitchen)
 "rd" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
@@ -1806,6 +1827,10 @@
 /obj/structure/machinery/recharge_station,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/armory)
+"sU" = (
+/obj/structure/lattice,
+/turf/template_noop,
+/area/idris_wreck/portthrust)
 "sV" = (
 /obj/effect/floor_decal/corner/diagonal{
 	color = "#4B7A73"
@@ -1912,9 +1937,9 @@
 	},
 /obj/structure/machinery/door/airlock/service{
 	dir = 4;
-	name = "Cafeteria";
-	req_access = list(220)
+	name = "Cafeteria"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/kitchen)
 "tJ" = (
@@ -1949,15 +1974,14 @@
 /area/idris_wreck/portthrust)
 "ue" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/structure/closet/crate/secure{
-	req_access = list(220)
-	},
+/obj/structure/closet/crate/secure,
 /obj/random/finances,
 /obj/random/finances,
 /obj/random/finances,
 /obj/random/finances,
 /obj/random/highvalue/no_crystal,
 /obj/random/highvalue/no_crystal,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/idris_wreck/vault)
 "ug" = (
@@ -1988,11 +2012,15 @@
 	},
 /turf/simulated/floor/carpet/brown,
 /area/idris_wreck/captain)
+"uy" = (
+/obj/item/stack/rods,
+/turf/template_noop,
+/area/idris_wreck/kitchen)
 "uE" = (
 /obj/item/clothing/under/rank/security/idris,
 /obj/structure/lattice,
 /turf/template_noop,
-/area/space)
+/area/idris_wreck/cryo)
 "uH" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 9
@@ -2008,6 +2036,10 @@
 /obj/random/dirt_75,
 /turf/simulated/floor/airless,
 /area/idris_wreck/portthrust)
+"uK" = (
+/obj/item/stack/rods,
+/turf/template_noop,
+/area/idris_wreck/starbthrust)
 "uM" = (
 /obj/structure/machinery/light{
 	dir = 8
@@ -2088,6 +2120,10 @@
 	},
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/mainthall)
+"vM" = (
+/obj/structure/lattice,
+/turf/template_noop,
+/area/idris_wreck/central)
 "vQ" = (
 /obj/effect/decal/cleanable/blood/oil,
 /obj/effect/floor_decal/corner{
@@ -2414,9 +2450,9 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/command{
-	name = "Bridge";
-	req_access = list(220)
+	name = "Bridge"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/forehall)
 "yO" = (
@@ -2446,7 +2482,7 @@
 "za" = (
 /obj/structure/window_frame/empty,
 /turf/simulated/floor/airless,
-/area/space)
+/area/idris_wreck/cryo)
 "zb" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -2499,9 +2535,9 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/highsecurity{
-	name = "Reactor Array";
-	req_access = list(220)
+	name = "Reactor Array"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/engi)
 "zG" = (
@@ -2551,7 +2587,7 @@
 /obj/effect/landmark/corpse/izharshan,
 /obj/structure/lattice,
 /turf/template_noop,
-/area/space)
+/area/idris_wreck/central)
 "zX" = (
 /obj/structure/table/wood/mahogany,
 /obj/effect/floor_decal/corner{
@@ -2587,9 +2623,9 @@
 	},
 /obj/structure/machinery/door/airlock/command{
 	name = "Captain's Office";
-	req_access = list(220);
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/captain)
 "Ap" = (
@@ -2617,18 +2653,18 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/security{
-	req_access = list(220);
 	name = "Armory"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/armory)
 "AL" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/door/airlock/security{
-	req_access = list(220);
 	name = "Security Unit Storage"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/armory)
 "AM" = (
@@ -2861,10 +2897,10 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/vault/bolted{
-	req_access = list(103);
 	id_tag = "idris_wreck_vault";
 	name = "Vault"
 	},
+/obj/effect/map_effect/marker/access/req_all/cent_specops,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/central)
 "CS" = (
@@ -2943,6 +2979,9 @@
 	},
 /turf/simulated/floor/tiled,
 /area/idris_wreck/afthall)
+"Du" = (
+/turf/template_noop,
+/area/idris_wreck/starbthrust)
 "Dx" = (
 /obj/structure/table/steel,
 /obj/structure/machinery/photocopier/faxmachine{
@@ -3188,7 +3227,7 @@
 /obj/structure/lattice,
 /obj/random/spacecash,
 /turf/template_noop,
-/area/space)
+/area/idris_wreck/kitchen)
 "FK" = (
 /obj/effect/landmark/corpse/idris/robot,
 /turf/template_noop,
@@ -3221,9 +3260,9 @@
 	},
 /obj/structure/machinery/door/airlock/engineering{
 	dir = 4;
-	req_access = list(220);
 	name = "Engineering"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/engi)
 "Ga" = (
@@ -3286,9 +3325,9 @@
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel,
 /obj/structure/machinery/door/airlock/engineering{
-	name = "Thrusters";
-	req_access = list(220)
+	name = "Thrusters"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/afthall)
 "GV" = (
@@ -3366,13 +3405,13 @@
 	name = "Door Bolt Control";
 	pixel_x = 7;
 	pixel_y = 25;
-	specialfunctions = 4;
-	req_access = list(220)
+	specialfunctions = 4
 	},
 /obj/effect/floor_decal/corner{
 	color = "#4B7A73";
 	dir = 5
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/airless,
 /area/idris_wreck/central)
 "HI" = (
@@ -3443,6 +3482,10 @@
 /obj/structure/lattice/catwalk/indoor/grate,
 /turf/simulated/floor/plating,
 /area/idris_wreck/central)
+"Id" = (
+/obj/effect/landmark/corpse/idris/robot,
+/turf/template_noop,
+/area/idris_wreck/central)
 "Ih" = (
 /obj/item/material/shard,
 /turf/template_noop,
@@ -3458,6 +3501,9 @@
 	},
 /turf/simulated/floor/tiled/airless,
 /area/idris_wreck/captain)
+"Il" = (
+/turf/template_noop,
+/area/idris_wreck/central)
 "Io" = (
 /obj/effect/landmark/corpse/idris,
 /obj/item/gun/energy/rifle,
@@ -3733,6 +3779,10 @@
 /obj/random/dirt_75,
 /turf/simulated/floor/carpet/brown,
 /area/idris_wreck/captain)
+"KL" = (
+/obj/item/stack/rods,
+/turf/template_noop,
+/area/idris_wreck/central)
 "KP" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
@@ -3979,13 +4029,12 @@
 	icon_state = "1-2"
 	},
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/structure/closet/crate/secure{
-	req_access = list(220)
-	},
+/obj/structure/closet/crate/secure,
 /obj/random/vault_weapon,
 /obj/random/vault_weapon,
 /obj/random/finances,
 /obj/random/finances,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/idris_wreck/vault)
 "ML" = (
@@ -4118,9 +4167,9 @@
 	},
 /obj/structure/machinery/door/airlock/service{
 	dir = 4;
-	name = "Cryogenics";
-	req_access = list(220)
+	name = "Cryogenics"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/cryoentrance)
 "Pb" = (
@@ -4182,10 +4231,10 @@
 /area/idris_wreck/atmos)
 "PF" = (
 /obj/structure/machinery/door/airlock/vault/bolted{
-	req_access = list(103);
 	id_tag = "idris_wreck_vault1";
 	name = "Vault"
 	},
+/obj/effect/map_effect/marker/access/req_all/cent_specops,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/vault)
 "PT" = (
@@ -4203,9 +4252,9 @@
 	},
 /obj/structure/machinery/door/airlock/engineering{
 	dir = 4;
-	req_access = list(220);
 	name = "Starboard Nacelle"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full/airless,
 /area/idris_wreck/mainthall)
 "PU" = (
@@ -4248,7 +4297,7 @@
 "Qw" = (
 /obj/random/civgun/rifle,
 /turf/template_noop,
-/area/space)
+/area/idris_wreck/central)
 "Qx" = (
 /obj/effect/map_effect/window_spawner/full/borosilicate/reinforced/firedoor,
 /turf/simulated/floor/plating,
@@ -4482,9 +4531,7 @@
 /area/idris_wreck/starbthrust)
 "Sf" = (
 /obj/effect/floor_decal/industrial/hatch/grey,
-/obj/structure/closet/crate/secure{
-	req_access = list(220)
-	},
+/obj/structure/closet/crate/secure,
 /obj/random/vault_rig,
 /obj/random/vault_rig,
 /obj/random/vault_rig,
@@ -4497,8 +4544,13 @@
 /obj/random/rig_module,
 /obj/random/rig_module,
 /obj/random/rig_module,
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled,
 /area/idris_wreck/vault)
+"Sg" = (
+/obj/item/stack/rods,
+/turf/template_noop,
+/area/idris_wreck/portthrust)
 "Si" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/grille/firedoor,
 /turf/simulated/floor/airless,
@@ -4571,9 +4623,9 @@
 /area/idris_wreck/engi)
 "SP" = (
 /obj/structure/machinery/door/airlock/command{
-	name = "Captain's Quarters";
-	req_access = list(220)
+	name = "Captain's Quarters"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/captain)
 "SQ" = (
@@ -4723,9 +4775,9 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/glass_command{
-	name = "Central Ring";
-	req_access = list(220)
+	name = "Central Ring"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/idris,
 /turf/simulated/floor/tiled/full,
 /area/idris_wreck/central)
 "UH" = (
@@ -4909,7 +4961,7 @@
 /obj/item/grenade/empgrenade,
 /obj/structure/lattice,
 /turf/template_noop,
-/area/space)
+/area/idris_wreck/central)
 "Wk" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
@@ -4948,6 +5000,10 @@
 	},
 /turf/simulated/floor/tiled,
 /area/idris_wreck/engi)
+"Wo" = (
+/obj/structure/lattice,
+/turf/template_noop,
+/area/idris_wreck/armory)
 "Wr" = (
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
@@ -5212,7 +5268,7 @@
 /mob/living/simple_animal/hostile/icarus_drone/malf,
 /obj/structure/lattice,
 /turf/template_noop,
-/area/space)
+/area/idris_wreck/central)
 "Zr" = (
 /obj/structure/machinery/vending/coffee,
 /obj/structure/sign/flag/idris/large/north{
@@ -12714,12 +12770,12 @@ aY
 aY
 aY
 aY
-qS
-qS
+iH
+iH
 rs
 tV
 rs
-qS
+iH
 aY
 aY
 aY
@@ -12872,12 +12928,12 @@ aY
 aY
 aY
 aY
-aY
-qS
-qS
-qS
-qS
-aY
+iH
+iH
+iH
+iH
+iH
+iH
 aY
 aY
 aY
@@ -13029,12 +13085,12 @@ aY
 aY
 aY
 aY
-aY
-qS
-qS
-aY
-qS
-aY
+iH
+iH
+iH
+Du
+Du
+iH
 aY
 aY
 aY
@@ -13186,12 +13242,12 @@ aY
 aY
 aY
 aY
-aY
-aY
-aY
-aY
-aY
-aY
+iH
+Du
+Du
+Du
+Du
+iH
 aY
 aY
 aY
@@ -13343,12 +13399,12 @@ aY
 aY
 aY
 aY
-aY
-YA
-aY
-qS
-aY
-YA
+iH
+uK
+Du
+iH
+Du
+nE
 aY
 aY
 aY
@@ -13500,12 +13556,12 @@ aY
 aY
 aY
 aY
-aY
-aY
-aY
-YA
-aY
-aY
+iH
+Du
+Du
+uK
+Du
+iH
 aY
 aY
 aY
@@ -13657,13 +13713,13 @@ aY
 aY
 aY
 aY
-aY
-qS
-aY
-aY
-qS
-qS
-qS
+iH
+iH
+Du
+Du
+iH
+iH
+iH
 vs
 aY
 aY
@@ -13815,10 +13871,10 @@ aY
 aY
 aY
 aY
-qS
-qS
-qS
-qS
+iH
+iH
+iH
+iH
 KP
 og
 vs
@@ -13972,7 +14028,7 @@ aY
 aY
 aY
 aY
-qS
+iH
 Jr
 RI
 rs
@@ -16370,8 +16426,8 @@ FE
 qS
 qS
 qS
-aY
-aY
+qS
+qS
 qS
 qS
 qS
@@ -16525,11 +16581,11 @@ SC
 Rp
 gu
 ah
-aY
-aY
-aY
-aY
-YA
+kL
+kL
+kL
+kL
+uy
 qS
 qS
 fv
@@ -16682,11 +16738,11 @@ sC
 Rp
 Rp
 qS
-aY
-aY
-aY
-aY
-aY
+kL
+kL
+kL
+kL
+kL
 qS
 oA
 Li
@@ -16840,11 +16896,11 @@ qS
 qS
 qS
 qS
-aY
+kL
 qS
-aY
-aY
-aY
+kL
+kL
+kL
 oA
 zn
 Cc
@@ -16994,12 +17050,12 @@ vQ
 UH
 ia
 qS
-aY
-aY
-aY
-aY
-aY
-aY
+kL
+kL
+kL
+kL
+kL
+kL
 qS
 qS
 KD
@@ -17018,7 +17074,7 @@ to
 Mm
 hL
 Tb
-qS
+fn
 aY
 uE
 Ot
@@ -17151,12 +17207,12 @@ HF
 Dm
 ia
 qS
-aY
-aY
-aY
-aY
-aY
-aY
+kL
+qS
+kL
+kL
+kL
+kL
 qS
 SQ
 Pg
@@ -17174,8 +17230,8 @@ pg
 CS
 DJ
 WA
-qS
-qS
+fn
+fn
 YQ
 YQ
 DX
@@ -17306,15 +17362,15 @@ Yu
 gS
 gK
 gN
+vM
+qS
+kL
 qS
 qS
-aY
-aY
-aY
-aY
-aY
-YA
-aY
+kL
+kL
+uy
+kL
 Xr
 rB
 zn
@@ -17462,15 +17518,15 @@ Sb
 jt
 IR
 XT
-qS
+vM
 zT
-aY
-aY
-aY
-aY
-aY
-aY
-YA
+kL
+kL
+kL
+qS
+kL
+kL
+uy
 qS
 tJ
 rB
@@ -17619,13 +17675,13 @@ gT
 wr
 CM
 ia
-qS
-aY
-aY
-aY
-EG
-aY
-aY
+vM
+Il
+kL
+kL
+ao
+kL
+kL
 qS
 qS
 qS
@@ -17777,12 +17833,12 @@ cj
 IR
 ia
 Wi
+vM
 qS
 qS
-aY
-aY
-aY
-aY
+qS
+kL
+kL
 qS
 tY
 tY
@@ -17933,14 +17989,14 @@ Sb
 Sb
 IR
 hh
-qS
+vM
 Qw
-aY
-aY
-aY
-aY
-qS
-qS
+Il
+Il
+vM
+vM
+vM
+vM
 Gc
 id
 tA
@@ -18089,14 +18145,14 @@ ta
 Sb
 Sb
 IR
-qS
-qS
-aY
-aY
-aY
-aY
-aY
-qS
+vM
+vM
+Il
+Il
+Il
+Il
+Il
+vM
 JM
 gF
 Tg
@@ -18246,14 +18302,14 @@ Sb
 Sb
 Sb
 IR
-qS
-aY
-aY
-FK
-aY
-aY
-aY
-qS
+vM
+Il
+Il
+Id
+vM
+Il
+Il
+vM
 Ff
 Ff
 Ff
@@ -18403,14 +18459,14 @@ IR
 IR
 IR
 ia
-qS
-qS
-qS
-aY
-aY
-aY
-qS
-qS
+vM
+vM
+vM
+Il
+vM
+Il
+vM
+vM
 Ff
 zp
 aa
@@ -18559,14 +18615,14 @@ UX
 FB
 Yh
 ia
-qS
-qS
-aY
-aY
-aY
-aY
-aY
-qS
+vM
+vM
+Il
+Il
+Il
+Il
+Il
+vM
 TE
 Ff
 Ij
@@ -18715,15 +18771,15 @@ mW
 Iy
 mW
 df
-qS
-qS
-aY
-aY
-aY
-aY
-qS
-qS
-qS
+vM
+vM
+Il
+Il
+Il
+Il
+vM
+vM
+vM
 Cj
 Ff
 yB
@@ -18747,8 +18803,8 @@ uS
 AL
 VI
 me
-qS
-qS
+Wo
+Wo
 kS
 ap
 ap
@@ -18872,15 +18928,15 @@ cv
 kg
 XD
 ia
-qS
-aY
-aY
-aY
-aY
-aY
-aY
-aY
-qS
+vM
+Il
+Il
+Il
+Il
+Il
+Il
+Il
+vM
 Cj
 Ff
 Qv
@@ -18904,7 +18960,7 @@ jl
 kS
 sO
 QD
-qS
+Wo
 aY
 aY
 ap
@@ -19028,16 +19084,16 @@ IR
 IR
 IR
 IR
-qS
-qS
-aY
+vM
+vM
+vM
 Zl
-aY
-aY
-aY
-YA
-qS
-qS
+vM
+vM
+Il
+KL
+vM
+vM
 Cj
 Ff
 ln
@@ -19155,7 +19211,7 @@ aY
 aY
 aY
 aY
-qS
+aY
 aY
 aY
 oG
@@ -19190,10 +19246,10 @@ aY
 aY
 aY
 aY
-qS
-aY
-qS
-qS
+vM
+vM
+vM
+vM
 gJ
 SC
 Ff
@@ -19315,7 +19371,7 @@ aY
 aY
 aY
 aY
-qS
+sU
 QA
 uW
 Xy
@@ -19348,9 +19404,9 @@ aY
 aY
 aY
 YA
-aY
-aY
-qS
+vM
+vM
+vM
 EZ
 Ai
 Ff
@@ -19471,9 +19527,9 @@ aY
 aY
 aY
 aY
-qS
-qS
-qS
+aY
+sU
+sU
 SW
 Lr
 gG
@@ -19629,9 +19685,9 @@ aY
 aY
 aY
 aY
-qS
-qS
-qS
+sU
+sU
+sU
 QA
 QA
 ty
@@ -19786,11 +19842,11 @@ aY
 aY
 aY
 aY
-qS
-qS
-qS
-qS
-qS
+sU
+sU
+sU
+sU
+sU
 dA
 oG
 aY
@@ -19942,11 +19998,11 @@ aY
 aY
 aY
 aY
-qS
-qS
-aY
-aY
-qS
+sU
+sU
+hE
+hE
+sU
 aY
 aY
 aY
@@ -20099,11 +20155,11 @@ aY
 aY
 aY
 aY
-qS
-aY
-aY
-aY
-qS
+sU
+hE
+hE
+hE
+sU
 aY
 aY
 aY
@@ -20256,11 +20312,11 @@ aY
 aY
 aY
 aY
-aY
-aY
-aY
-aY
-aY
+sU
+hE
+hE
+sU
+sU
 aY
 aY
 aY
@@ -20412,11 +20468,11 @@ aY
 aY
 aY
 aY
-qS
-aY
-YA
-aY
-qS
+sU
+sU
+Sg
+sU
+sU
 aY
 aY
 aY
@@ -20570,9 +20626,9 @@ aY
 aY
 aY
 aY
-aY
-aY
-aY
+sU
+hE
+sU
 aY
 aY
 aY
@@ -20727,9 +20783,9 @@ aY
 aY
 aY
 YA
-aY
-aY
-aY
+sU
+hE
+sU
 aY
 aY
 aY
@@ -20883,10 +20939,10 @@ aY
 aY
 aY
 aY
-qS
-qS
-qS
-qS
+sU
+sU
+sU
+sU
 aY
 aY
 aY
@@ -21038,11 +21094,11 @@ aY
 aY
 dA
 dA
-qS
-qS
-qS
-qS
-qS
+sU
+sU
+sU
+sU
+sU
 aY
 aY
 aY
@@ -21197,9 +21253,9 @@ oG
 tz
 QA
 QA
-qS
-qS
-qS
+sU
+sU
+sU
 aY
 aY
 aY
@@ -21355,8 +21411,8 @@ nb
 fF
 BB
 HY
-qS
-qS
+sU
+sU
 aY
 aY
 aY

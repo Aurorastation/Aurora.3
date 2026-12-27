@@ -112,7 +112,7 @@
 /obj/structure/ledge
 	name = "tall ledge"
 	desc = "A tall ledge that seems difficult to surpass. You'd need some effort to get over this!"
-	icon = 'icons/obj/structure/urban/ledges.dmi'
+	icon = 'icons/turf/flooring/ledges.dmi'
 	icon_state = "half-height"
 	layer = 2
 	anchored = TRUE
@@ -128,13 +128,13 @@
 	icon_state = "quarter-height"
 
 /obj/structure/ledge/quarter/above_decals
-	layer = ABOVE_TILE_LAYER // Forgive me.
+	layer = ABOVE_NORMAL_TURF_LAYER
 
 /obj/structure/ledge/quarter/corner
 	icon_state = "quarter-corner"
 
 /obj/structure/ledge/quarter/corner/above_decals
-	layer = ABOVE_TILE_LAYER // Forgive me.
+	layer = ABOVE_NORMAL_TURF_LAYER
 
 /obj/structure/ledge/roof
 	name = "roof ledge"

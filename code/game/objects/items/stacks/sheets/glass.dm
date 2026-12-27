@@ -29,7 +29,11 @@
 
 /obj/item/stack/material/glass/assembly_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Combining this item with metal rods will create reinforced glass."
+	if(material?.rod_product)
+		. += "Combining this item with metal rods will create reinforced glass."
+	var/singleton/flooring/flooring = get_build_flooring()
+	if(flooring?.covers_open_space)
+		. += "Apply a sheet to open space to install a glass floor."
 
 /obj/item/stack/material/glass/attack_self(mob/user as mob)
 	construct_window(user)

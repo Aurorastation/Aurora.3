@@ -3,6 +3,7 @@
 //
 /obj/item/clothing/accessory/holster
 	name = "shoulder holster"
+	examine_group = ACCESSORY_EX_GROUP_UTILITY
 	desc = "A handgun holster."
 	icon = 'icons/obj/item/clothing/accessory/holster.dmi'
 	icon_state = "holster"
@@ -62,7 +63,7 @@
 	if(!holstered)
 		return
 
-	if(istype(user.get_active_hand(), /obj) && istype(user.get_inactive_hand(), /obj))
+	if(!user.can_fine_manipulate() || !user.get_empty_hand_slot(active_pair_only = TRUE))
 		to_chat(user, SPAN_WARNING("You need an empty hand to draw \the [holstered]!"))
 	else if (use_check(user))
 		to_chat(user, SPAN_WARNING("You can't draw \the [holstered] in your current state!"))
@@ -122,7 +123,10 @@
 /obj/item/clothing/accessory/holster/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
 	. = ..()
 	if (holstered)
-		. += "A [holstered] is holstered here."
+		if(distance <= 2)
+			. += "A [holstered] is holstered here."
+		else
+			. += "Something is holstered here."
 	else
 		. += "It is empty."
 
@@ -143,7 +147,8 @@
 	if(!istype(usr, /mob/living))
 		return
 
-	if(usr.stat)
+	// Being in the mob's contents is not enough: the shortcut needs an equipped source.
+	if(usr.stat || !usr.get_inventory_slot(src) || !usr.can_fine_manipulate() || !usr.can_use_held_item(src))
 		return
 
 	// Can't we just use src here?
@@ -152,8 +157,9 @@
 		var/obj/item/clothing/suit/armor/tactical/tacticool = src
 		H = tacticool.holster
 
-	if (!H)
-		to_chat(usr, SPAN_WARNING("Something is very wrong."))
+	if (!H || QDELETED(H))
+		to_chat(usr, SPAN_WARNING("There is no holster attached here."))
+		return
 
 	if(!H.holstered)
 		var/obj/item/W = usr.get_active_hand()

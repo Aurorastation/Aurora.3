@@ -8,6 +8,8 @@ GLOBAL_LIST_EMPTY(directory)
 
 /// List of all mobs **with clients attached**. Excludes /mob/abstract/new_player
 GLOBAL_LIST_EMPTY(player_list)
+/// List of all clients (ckeys) that connected during the round. Includes disconnected ones.
+GLOBAL_LIST_EMPTY(round_connected_ckeys)
 /// List of all mobs, including clientless.
 GLOBAL_LIST_EMPTY(mob_list)
 /// List of all human mobs and sub-types, including clientless.
@@ -86,8 +88,6 @@ GLOBAL_LIST_EMPTY(facial_hair_styles_male_list)
 GLOBAL_LIST_EMPTY(facial_hair_styles_female_list)
 /// List of body markings. List of strings to /datum/sprite_accessory/marking.
 GLOBAL_LIST_EMPTY(body_marking_styles_list)
-/// List of valid disabilities in the loadout.
-GLOBAL_LIST_EMPTY(chargen_disabilities_list)
 /// List of valid player genders in the loadout.
 GLOBAL_LIST_INIT(valid_player_genders, list(MALE, FEMALE, NEUTER, PLURAL))
 
@@ -109,7 +109,7 @@ GLOBAL_LIST_INIT(pdalist, list("Nothing", "Standard PDA", "Classic PDA", "Rugged
 GLOBAL_LIST_INIT(headsetlist, list("Nothing", "Headset", "Bowman Headset", "Double Headset", "Wristbound Radio", "Sleek Wristbound Radio", "Clip-on Radio"))
 
 /// Primary Radio Slot loadout choices.
-GLOBAL_LIST_INIT(primary_radio_slot_choice, list("Left Ear", "Right Ear", "Wrist"))
+GLOBAL_LIST_INIT(primary_radio_slot_choice, list("Left Ear", "Right Ear", "Wrist", "Uniform", "Outerwear"))
 
 /// Used to track fauna spawners on the phoron deposit away site.
 GLOBAL_LIST_INIT(fauna_spawners, list())
@@ -128,7 +128,7 @@ GLOBAL_DATUM_INIT(cameranet, /datum/visualnet/camera, new)
 /// Escape locations for Nar'Sie. Escape shuttles, generally.
 GLOBAL_LIST_EMPTY(escape_list)
 
-GLOBAL_LIST_INIT(syndicate_access, list(/datum/access/maint_tunnels::id, /datum/access/syndicate::id, /datum/access/external_airlocks::id))
+GLOBAL_LIST_INIT(syndicate_access, list(/datum/access/horizon/maint_tunnels::id, /datum/access/antag/syndicate::id, /datum/access/horizon/external_airlocks::id))
 
 /// Cloaking devices.
 GLOBAL_LIST_EMPTY(cloaking_devices)
@@ -198,16 +198,6 @@ GLOBAL_LIST_EMPTY(all_particles)
 		GLOB.body_marking_styles_list[M.name] = M
 
 	sortTim(GLOB.body_marking_styles_list, GLOBAL_PROC_REF(cmp_text_asc))
-
-	//Disability datums
-	paths = subtypesof(/datum/character_disabilities)
-	for(var/path in paths)
-		if(is_abstract(path))
-			continue
-		var/datum/character_disabilities/T = new path()
-		GLOB.chargen_disabilities_list[T.name] = T
-
-	sortTim(GLOB.chargen_disabilities_list, GLOBAL_PROC_REF(cmp_text_asc))
 
 	//List of job. I can't believe this was calculated multiple times per tick!
 	paths = subtypesof(/datum/job)

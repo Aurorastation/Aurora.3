@@ -100,7 +100,7 @@
 /obj/structure/machinery/telecomms/LateInitialize()
 	. = ..()
 	if(SSatlas.current_map.use_overmap && !linked)
-		var/my_sector = GLOB.map_sectors["[z]"]
+		var/my_sector = get_map_sector(src)
 		if (istype(my_sector, /obj/effect/overmap/visitable))
 			attempt_hook_up(my_sector)
 
@@ -148,7 +148,7 @@
 /obj/structure/machinery/telecomms/update_icon()
 	ClearOverlays()
 	if(operable() && use_power)
-		AddOverlays(emissive_appearance(icon, "[icon_state]_lights"))
+		AddOverlays(emissive_appearance(icon, "[icon_state]_lights", src))
 		AddOverlays("[icon_state]_lights")
 	if(panel_open)
 		AddOverlays("[icon_state]_panel")
@@ -316,4 +316,3 @@
 	if (overmap_dist > overmap_range)
 		return -1
 	return overmap_dist
-

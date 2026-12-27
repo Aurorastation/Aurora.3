@@ -11,13 +11,13 @@
 	has_resources = FALSE
 
 /turf/simulated/floor/exoplanet/tiled/dark
-	name = "plasteel tiles"
+	name = "dark steel tiles"
 	icon_state = "dark_preview"
 	initial_flooring = /singleton/flooring/tiling/dark
 	tile_decal_state = "dark_light"
 
 /turf/simulated/floor/exoplanet/tiled/dark/full
-	name = "full plasteel tile"
+	name = "full dark steel tile"
 	icon_state = "monotile_dark_preview"
 	initial_flooring = /singleton/flooring/tiling/dark/full
 	tile_outline = "monotile"

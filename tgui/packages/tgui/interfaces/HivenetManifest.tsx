@@ -24,12 +24,18 @@ type HiveColorStyle = CSSProperties & {
 
 export const HivenetManifest = () => {
   const { data } = useBackend<HivenetManifestData>();
+  const hives = Object.entries(data.all_vaurca || {}).filter(
+    ([, hiveData]) => hiveData.vaurca.length > 0,
+  );
 
   return (
     <Window theme="vaurca">
       <Window.Content scrollable>
-        {Object.entries(data.all_vaurca || {}).map(([hive, hiveData]) => {
-          return hiveData.vaurca.length ? (
+        {hives.length === 0 && (
+          <Section>There are no nearby awake Vaurca on the Hivenet.</Section>
+        )}
+        {hives.map(([hive, hiveData]) => {
+          return (
             <Section
               key={hive}
               title={hive}
@@ -59,7 +65,7 @@ export const HivenetManifest = () => {
                 })}
               </Table>
             </Section>
-          ) : null;
+          );
         })}
       </Window.Content>
     </Window>

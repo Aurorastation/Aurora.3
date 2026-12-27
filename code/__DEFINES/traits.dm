@@ -115,6 +115,8 @@
 			: FALSE)\
 		: FALSE)
 #define HAS_TRAIT_NOT_FROM(target, trait, source) (target.status_traits ? (target.status_traits[trait] ? (length(target.status_traits[trait] - source) > 0) : FALSE) : FALSE)
+/// Returns a list of trait sources for this trait.
+#define GET_TRAIT_SOURCES(target, trait) (target.status_traits?[trait] || list())
 
 // common trait sources
 #define TRAIT_GENERIC "generic"
@@ -122,6 +124,7 @@
 #define DISABILITY_TRAIT "disability"
 
 #define TRAIT_SOURCE_INHERENT "t_s_inherent"
+#define TRAIT_SOURCE_FLOORING "t_s_flooring"
 /// cannot be removed without admin intervention
 #define ROUNDSTART_TRAIT "roundstart"
 #define CULTURE_TRAIT "culture"
@@ -137,6 +140,12 @@
 
 // every hearing sensitive atom has this trait
 #define TRAIT_HEARING_SENSITIVE "hearing_sensitive"
+
+/// Atom is currently under flooring or another underfloor cover.
+#define TRAIT_UNDERFLOOR "underfloor"
+
+/// Atom is visible to T-ray scanners while hidden under flooring.
+#define TRAIT_T_RAY_VISIBLE "t_ray_visible"
 
 /// forces the mob to speak gibberish, like highly damaged borgs
 #define TRAIT_SPEAKING_GIBBERISH "speaking_gibberish"
@@ -183,6 +192,12 @@
 /// Trait is added from a species verb.
 #define TRAIT_SOURCE_SPECIES_VERB "species_verb"
 
+/// Trait is added from a character quirk.
+#define TRAIT_SOURCE_QUIRK "quirk"
+
+/// Prevents involuntary vomiting from unpalatable or incompatible food and drink.
+#define TRAIT_IRON_STOMACH "iron_stomach"
+
 // DISABILITY TRAITS
 
 /// Causes the mob to take twice as long to clot their wounds
@@ -204,8 +219,17 @@
 /// Apply this to make a mob passable by other mobs.
 #define TRAIT_UNDENSE "undense"
 
+/// The mob is being moved without placing its feet on the ground.
+#define TRAIT_NO_FOOTFALL "no_footfall"
+
+/// Skips the vertical offset from elevated walking surfaces.
+#define TRAIT_IGNORE_ELEVATION "ignore_elevation"
+
 /// Trait comes from leaning on a wall.
 #define TRAIT_SOURCE_WALL_LEANING "wall_leaning"
+
+/// Trait comes from shifting away from the center of a tile.
+#define TRAIT_SOURCE_PIXEL_SHIFT "pixel_shift"
 
 /// Phoron worm burrow.
 #define TRAIT_SOURCE_WORM_BURROW "worm_burrow"
@@ -225,7 +249,24 @@
 /// Unlinks gliding from movement speed, meaning that there will be a delay between movements rather than a single move movement between tiles
 #define TRAIT_NO_GLIDE "no_glide"
 
-// MOB CATEGORY traits used for pattern matching certain subtypes of mobs
+/// A visual distortion plane is currently in use for the given z layer.
+#define TRAIT_DISTORTION_IN_USE(z_layer) "distortion_in_use_#[z_layer]"
+
+/// The escape-menu render plane should be visible.
+#define TRAIT_ESCAPE_MENU_OPEN "escape_menu_open"
+
+/// The parallax render planes should be visible.
+#define TRAIT_PARALLAX_DISPLAYED "parallax_displayed"
+
+/// Field of view masking is active for this mob.
+#define TRAIT_FOV_APPLIED "fov_applied"
+
+/// MOB CATEGORY traits used for pattern matching certain subtypes of mobs
 #define TRAIT_SOURCE_MOB_CATEGORY "mob_category"
 /// All "Space Fauna" EG: Space Carp
 #define TRAIT_MC_SPACE_FAUNA "space_fauna"
+
+/// Gloves give you an instant aggressive grab
+#define TRAIT_AGGRESSIVE_GRAB "aggressive_grab"
+/// All living plant/fungal fauna EG: Pine Trees, Walking Mushrooms, Killer Tomatoes
+#define TRAIT_MC_PLANT "plant_fauna"

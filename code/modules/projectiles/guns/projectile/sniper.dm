@@ -94,6 +94,10 @@
 		return
 
 	if(wielded)
+		var/cancelled = FALSE
+		SEND_SIGNAL(usr, COMSIG_GUN_SCOPE, src, &cancelled, COMSIG_GUN_SCOPE)
+		if(cancelled)
+			return
 		toggle_scope(2.0, usr)
 	else
 		to_chat(usr, SPAN_WARNING("You can't look through the scope without stabilizing the rifle!"))
@@ -122,7 +126,7 @@
 	else
 		icon_state = "slugger"
 
-/obj/item/gun/projectile/heavysniper/unathi/handle_post_fire(mob/user)
+/obj/item/gun/projectile/heavysniper/unathi/post_fire(mob/user)
 	..()
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
@@ -132,14 +136,8 @@
 			H.drop_item(src)
 			src.throw_at(get_edge_target_turf(src, REVERSE_DIR(H.dir)), 3, 3)
 
-			var/obj/item/organ/external/LH = H.get_organ(BP_L_HAND)
-			var/obj/item/organ/external/RH = H.get_organ(BP_R_HAND)
-			var/active_hand = H.hand
-
-			if(active_hand)
-				LH.take_damage(30)
-			else
-				RH.take_damage(30)
+			var/obj/item/organ/external/hand = H.get_active_hand_organ()
+			hand.take_damage(30)
 
 /obj/item/gun/projectile/heavysniper/tranq
 	name = "tranquilizer rifle"
@@ -227,9 +225,27 @@
 	set src in usr
 
 	if(wielded)
+		var/cancelled = FALSE
+		SEND_SIGNAL(usr, COMSIG_GUN_SCOPE, src, &cancelled, COMSIG_GUN_SCOPE)
+		if(cancelled)
+			return
 		toggle_scope(2.0, usr)
 	else
 		to_chat(usr, SPAN_WARNING("You can't look through the scope without stabilizing the rifle!"))
+
+// Generic version of the above. Inherits all stats, but doesn't look the same!
+/obj/item/gun/projectile/dragunov/generic
+	name = "\improper PVR-3 marksman rifle"
+	desc = "The PVR-3, the third Petrova Version Rifle, is a marksman rifle manufactured by a number \
+		of frontier interests. A favourite of collectors; valuable enough to impress, but not so \
+		valuable as to bankrupt the collector."
+	icon = 'icons/obj/guns/faction/frontier/petrova.dmi'
+	icon_state = "dragunov"
+	item_state = "dragunov"
+
+	desc_extended = "The Petrova Version Rifles are famously eclectic in calibre, each using an \
+		increasingly more eccentric cartridge than the last. This one uses Adhomian cartridges, \
+		which have been praised for their reliability by the line's eponymous creator."
 
 /obj/item/gun/projectile/automatic/rifle/w556
 	name = "\improper Greyhound marksman rifle"
@@ -277,6 +293,10 @@
 	set src in usr
 
 	if(wielded)
+		var/cancelled = FALSE
+		SEND_SIGNAL(usr, COMSIG_GUN_SCOPE, src, &cancelled, COMSIG_GUN_SCOPE)
+		if(cancelled)
+			return
 		toggle_scope(2.0, usr)
 	else
 		to_chat(usr, SPAN_WARNING("You can't look through the scope without stabilizing the rifle!"))

@@ -9,7 +9,7 @@
 	icon_state = "shieldwalloff"
 	anchored = FALSE
 	density = TRUE
-	req_access = list(/datum/access/engine_equip::id)
+	req_access = list(/datum/access/horizon/engine_equip::id)
 	/// Range at which it can pair with another shield wall generator (must be this many spaces BETWEEN THEM at maximum)
 	var/range = 9
 	var/power_state = FALSE
@@ -49,6 +49,7 @@
 		AddOverlays("+bolts")
 
 /obj/structure/machinery/shieldwallgen/attack_hand(mob/user)
+	. = ..()
 	if(!anchored)
 		to_chat(user, SPAN_WARNING("The shield generator needs to be firmly secured to the floor first."))
 		return TRUE
@@ -120,7 +121,7 @@
 
 	if(power_state >= POWER_STARTING)
 		if(!is_powered)
-			visible_message(SPAN_WARNING("\The [src] shuts down due to a lack of power."), SPAN_NOTICE("You hear a heavy droning fade out."))
+			visible_message(SPAN_WARNING("\The [src] shuts down due to a lack of power."), blind_message = SPAN_NOTICE("You hear a heavy droning fade out."), visible_message_flags = LOCAL_MESSAGE)
 			power_state = POWER_INACTIVE
 			update_icon()
 			alldir_cleanup()
@@ -224,7 +225,7 @@
 
 	storedpower -= 400 * hitting_projectile.get_structure_damage()
 	if(power_state >= POWER_STARTING)
-		visible_message(SPAN_WARNING("\The [src]'s shielding sparks as \the [hitting_projectile] hits it!"))
+		visible_message(SPAN_WARNING("\The [src]'s shielding sparks as \the [hitting_projectile] hits it!"), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/shieldwall
 	name = "energy shield"
@@ -265,6 +266,7 @@
 	return ..()
 
 /obj/shieldwall/attack_hand(mob/user)
+	SHOULD_CALL_PARENT(FALSE)
 	to_chat(user, SPAN_WARNING("\The [src] pushes you back as you try to touch it."))
 
 /obj/shieldwall/process()
@@ -291,7 +293,7 @@
 			G = gen_primary
 		else
 			G = gen_secondary
-		visible_message(SPAN_WARNING("\The [src] wobbles precariously as \the [hitting_projectile] impacts it!"))
+		visible_message(SPAN_WARNING("\The [src] wobbles precariously as \the [hitting_projectile] impacts it!"), visible_message_flags = LOCAL_MESSAGE)
 		G.storedpower -= 400 * hitting_projectile.get_structure_damage()
 
 /obj/shieldwall/ex_act(severity)

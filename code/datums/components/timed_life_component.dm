@@ -40,6 +40,10 @@ ABSTRACT_TYPE(/datum/component/timed_life)
 	lifetime = new_lifetime
 	refresh()
 
+/// Adds time to what remains, rather than restarting the original duration.
+/datum/component/timed_life/proc/extend_lifetime(additional_time)
+	set_lifetime(max(0, time_to_die - REALTIMEOFDAY) + additional_time)
+
 /datum/component/timed_life/process(seconds_per_tick)
 	if (REALTIMEOFDAY >= time_to_die)
 		qdel(src)

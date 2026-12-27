@@ -6,8 +6,8 @@
 	extended_desc = "A program made to interface with positronics and prosthetic systems."
 	size = 14
 	requires_access_to_run = PROGRAM_ACCESS_LIST_ONE
-	required_access_run = list(/datum/access/research::id, /datum/access/robotics::id)
-	required_access_download = list(/datum/access/research::id, /datum/access/robotics::id)
+	required_access_run = list(/datum/access/horizon/research::id, /datum/access/horizon/robotics::id)
+	required_access_download = list(/datum/access/horizon/research::id, /datum/access/horizon/robotics::id)
 	available_on_ntnet = FALSE
 	tgui_id = "RoboticsComputer"
 	var/datum/tgui_module/ipc_diagnostic/diagnostic
@@ -290,6 +290,7 @@
 			)
 			if(istype(contained_organ, /obj/item/organ/internal/machine))
 				var/obj/item/organ/internal/machine/machine_organ = contained_organ
+				organ_data["destroyed"] = !!(machine_organ.status & ORGAN_DEAD)
 				organ_data["wiring_status"] = machine_organ.wiring.get_status()
 				organ_data["plating_status"] = machine_organ.plating.get_status()
 				organ_data["electronics_status"] = machine_organ.electronics.get_status()
@@ -317,8 +318,10 @@
 			var/list/organ_data = list()
 			if(istype(organ, /obj/item/organ/internal/machine))
 				var/obj/item/organ/internal/machine/machine_organ = organ
-				if(!machine_organ.diagnostics_suite_visible)
+				// Dead components lose telemetry, but remain installed and must be reported.
+				if(!machine_organ.diagnostics_suite_visible && (!(machine_organ.status & ORGAN_DEAD) || !initial(machine_organ.diagnostics_suite_visible)))
 					continue
+				organ_data["destroyed"] = !!(machine_organ.status & ORGAN_DEAD)
 				organ_data["wiring_status"] = machine_organ.wiring.get_status()
 				organ_data["plating_status"] = machine_organ.plating.get_status()
 				organ_data["electronics_status"] = machine_organ.electronics.get_status()
@@ -393,6 +396,7 @@
 			)
 			if(istype(organ, /obj/item/organ/internal/machine))
 				var/obj/item/organ/internal/machine/machine_organ = organ
+				organ_data["destroyed"] = !!(machine_organ.status & ORGAN_DEAD)
 				organ_data["wiring_status"] = machine_organ.wiring.get_status()
 				organ_data["plating_status"] = machine_organ.plating.get_status()
 				organ_data["electronics_status"] = machine_organ.electronics.get_status()

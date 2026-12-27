@@ -1,3 +1,57 @@
+// Pixel shifting uses Azure Peak's one-pixel increments, limits and movement input.
+#define PIXEL_SHIFT_MAXIMUM 16
+#define PIXEL_SHIFT_PASSABLE_THRESHOLD 8
+
+/client
+	/// Whether the pixel shift key is held.
+	var/pixel_shift_held = FALSE
+
+/client/verb/pixel_shift_down()
+	set hidden = TRUE
+	pixel_shift_held = TRUE
+
+/client/verb/pixel_shift_up()
+	set hidden = TRUE
+	pixel_shift_held = FALSE
+
+/mob
+	/// Current pixel shift relative to the mob's default position.
+	var/pixel_shift_x = 0
+	var/pixel_shift_y = 0
+
+/mob/living/carbon/proc/shift_pixels(direction)
+	if(!isturf(loc) || buckled_to || lying || resting || !canmove || incapacitated() || length(pinned) || length(grabbed_by) || length(get_active_grabs()) || HAS_TRAIT(src, TRAIT_LEANING))
+		return
+
+	var/was_shifted = pixel_shift_x || pixel_shift_y
+	pixel_shift_x = clamp(pixel_shift_x + !!(direction & EAST) - !!(direction & WEST), -PIXEL_SHIFT_MAXIMUM, PIXEL_SHIFT_MAXIMUM)
+	pixel_shift_y = clamp(pixel_shift_y + !!(direction & NORTH) - !!(direction & SOUTH), -PIXEL_SHIFT_MAXIMUM, PIXEL_SHIFT_MAXIMUM)
+	if(!pixel_shift_x && !pixel_shift_y)
+		if(was_shifted)
+			UnregisterSignal(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN, COMSIG_GUN_FIRED))
+	else if(!was_shifted)
+		RegisterSignals(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN, COMSIG_GUN_FIRED), PROC_REF(reset_pixel_shift))
+
+	if(abs(pixel_shift_x) > PIXEL_SHIFT_PASSABLE_THRESHOLD || abs(pixel_shift_y) > PIXEL_SHIFT_PASSABLE_THRESHOLD)
+		ADD_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_PIXEL_SHIFT)
+	else
+		REMOVE_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_PIXEL_SHIFT)
+	reset_offsets(0)
+
+/mob/proc/reset_pixel_shift()
+	SIGNAL_HANDLER
+
+	if(!pixel_shift_x && !pixel_shift_y)
+		return
+	pixel_shift_x = 0
+	pixel_shift_y = 0
+	UnregisterSignal(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN, COMSIG_GUN_FIRED))
+	REMOVE_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_PIXEL_SHIFT)
+	reset_offsets(0)
+
+#undef PIXEL_SHIFT_MAXIMUM
+#undef PIXEL_SHIFT_PASSABLE_THRESHOLD
+
 /mob/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
 	if(air_group || (height==0))
 		return TRUE
@@ -5,19 +59,7 @@
 	if(mover?.movement_type & PHASING)
 		return TRUE
 
-	if(ismob(mover))
-		var/mob/moving_mob = mover
-		if(moving_mob.pulledby == src)
-			return TRUE
-		if(length(moving_mob.grabbed_by))
-			for(var/obj/item/grab/G in moving_mob.grabbed_by)
-				if(G.assailant == src)
-					return TRUE
-		if(HAS_TRAIT(src, TRAIT_UNDENSE))
-			return TRUE
-		return (!mover.density || !density || lying)
-	else
-		return (!mover.density || !density || lying)
+	return (!mover.density || !density || lying)
 
 /mob/proc/setMoveCooldown(var/timeout)
 	if(client)
@@ -95,10 +137,8 @@
 /client/verb/delete_key_pressed()
 	set hidden = 1
 
-	if(!usr.pulling)
-		to_chat(usr, SPAN_NOTICE("You are not pulling anything."))
-		return
-	usr.stop_pulling()
+	for(var/obj/item/grab/G as anything in mob.get_active_grabs())
+		G.current_grab.let_go(G)
 
 /client/verb/swap_hand()
 	set hidden = 1
@@ -203,6 +243,12 @@
 			mob.recalculate_glide_size(old_move_delay, move_delay, direct)
 			Process_Incorpmove(direct, mob)
 			return
+		if(iscarbon(L))
+			var/mob/living/carbon/shifter = L
+			if(pixel_shift_held && !shifter.buckled_to && isturf(shifter.loc) && !shifter.control_object)
+				shifter.shift_pixels(direct)
+				return FALSE
+			shifter.reset_pixel_shift()
 		if(mob.client && ((mob.client.view != world.view) || (mob.client.pixel_x != 0) || (mob.client.pixel_y != 0)))		// If mob moves while zoomed in with device, unzoom them.
 			for(var/obj/item/item in mob)
 				if(item.zoom)
@@ -219,17 +265,6 @@
 				console.jump_on_click(mob,T)
 				return
 
-		if(length(mob.grabbed_by))
-			var/turf/target_turf = get_step(mob, direct)
-			for(var/obj/item/grab/G in mob.grabbed_by)
-				// can't move, try resisting and stop movement
-				if(G.state > GRAB_PASSIVE || get_dist(G.assailant, target_turf) > 1)
-					L.resist()
-					return
-
-		for(var/obj/item/grab/G in list(mob.l_hand, mob.r_hand))
-			G.reset_kill_state() //no wandering across the station/asteroid while choking someone
-
 	if(!mob.canmove || mob.paralysis)
 		return
 
@@ -238,6 +273,10 @@
 
 	if(isobj(mob.loc) || ismob(mob.loc))	//Inside an object, tell it we are moving out
 		var/atom/movable/O = mob.loc
+		if(istype(O, /mob/living/heavy_vehicle))
+			var/mob/living/heavy_vehicle/mech = O
+			if(mob in mech.pilots)
+				return O.relaymove(mob, direct)
 		move_delay += (mob.movement_delay() + GLOB.config.walk_speed) * GLOB.config.walk_delay_multiplier
 		O.recalculate_glide_size(old_move_delay, move_delay, direct)
 		return O.relaymove(mob, direct)
@@ -251,15 +290,6 @@
 				return 0
 			else
 				mob.inertia_dir = 0 //If not then we can reset inertia and move
-
-		if(mob.restrained())		//Why being pulled while cuffed prevents you from moving
-			var/mob/puller = mob.pulledby
-			if(puller)
-				if(!puller.restrained() && puller.stat == 0 && puller.canmove && mob.Adjacent(puller))
-					to_chat(src, SPAN_NOTICE("You're restrained! You can't move!"))
-					return FALSE
-				else
-					puller.stop_pulling()
 
 		if(length(mob.pinned))
 			to_chat(src, SPAN_WARNING("You're pinned to a wall by [mob.pinned[1]]!"))
@@ -326,51 +356,34 @@
 			if(crawl_tally >= 120)
 				return FALSE
 
-
 		//Wheelchair pushing goes here for now.
 		//TODO: Fuck wheelchairs.
-		if(istype(mob.pulledby, /obj/structure))
-			var/obj/structure/S = mob.pulledby
+		for(var/obj/item/grab/G as anything in mob.get_active_grabs())
+			var/obj/structure/S = G.grabbed
+			if(!istype(S, /obj/structure/cart) && !istype(S, /obj/structure/bed/stool/chair/office/wheelchair))
+				continue
+			if(!G.validate_grab())
+				continue
 			move_delay += S.slowdown
-			var/cart_glide_size = mob.pulledby.recalculate_glide_size(old_move_delay, move_delay, direct)
+			var/cart_glide_size = S.recalculate_glide_size(old_move_delay, move_delay, direct)
 			mob.set_glide_size(cart_glide_size)
-			return mob.pulledby.relaymove(mob, direct)
+			return S.relaymove(mob, direct)
 
-		var/old_loc = mob.loc
+		var/atom/old_loc = mob.loc
 
-		//We are now going to move
-		moving = 1
-		var/new_glide_size = mob.recalculate_glide_size(old_move_delay, move_delay, direct)
-
-		if (mob.pulling)
-			mob.pulling.set_glide_size(new_glide_size)
-			mob.pulling.relaymove(mob, direct)
-
-		if(mob_is_human)
-			for(var/obj/item/grab/G in list(mob.l_hand, mob.r_hand))
-				switch(G.get_grab_type())
-					if(MOB_GRAB_FIREMAN)
-						move_delay++
-					if(MOB_GRAB_NORMAL)
-						move_delay = max(move_delay, world.time + 7)
-						step(G.affecting, get_dir(G.affecting.loc, mob.loc))
-
+		moving = TRUE
 		if(mob.confused && prob(25) && mob.m_intent == M_RUN)
 			step(mob, pick(GLOB.cardinals))
 		else
 			. = mob.SelfMove(new_loc, direct)
 
-		for (var/obj/item/grab/G in list(mob.l_hand, mob.r_hand))
-			G.affecting.set_glide_size(new_glide_size)
-			for (var/obj/item/grab/T in list(G.affecting.l_hand, G.affecting.r_hand))
-				T.adjust_position()
-			G.adjust_position()
+		if(mob.loc != old_loc) // don't bother handling grabs if we didn't actually move
+			var/grab_glide_size = mob.recalculate_glide_size(old_move_delay, move_delay, direct)
+			// Vertical following already ran from living/Moved(), including zMove() verbs.
+			if(!isturf(old_loc) || !isturf(mob.loc) || old_loc.z == mob.z)
+				mob.handle_grabs_after_move(old_loc, direct, grab_glide_size)
 
-		for (var/obj/item/grab/G in mob.grabbed_by)
-			G.affecting.set_glide_size(new_glide_size)
-			G.adjust_position()
-
-		moving = 0
+		moving = FALSE
 
 		if(sprint_tally && mob.loc != old_loc)
 			var/mob/living/carbon/human/H = mob
@@ -438,8 +451,9 @@
 			use_mob.forceMove(get_step(use_mob, direct))
 			use_mob.dir = direct
 		if(INCORPOREAL_MECH)
-			new /obj/effect/temp_visual/incorporeal_mech(mobloc, use_mob.dir, use_mob)
-			use_mob.forceMove(get_step(use_mob, direct))
+			var/mob/living/heavy_vehicle/mech = use_mob
+			if(!istype(mech) || !mech.phase_step(direct))
+				return FALSE
 		if(INCORPOREAL_SHADE)
 			if(!use_mob.canmove || use_mob.anchored)
 				return

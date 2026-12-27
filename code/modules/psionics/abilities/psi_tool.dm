@@ -17,6 +17,9 @@
 /obj/item/spell/psi_tool/on_innate_cast(mob/user)
 	if(!ishuman(user))
 		return
+	if(!user.can_use_hands())
+		to_chat(user, SPAN_WARNING("You need an unrestricted hand to form a psionic tool!"))
+		return
 	. = ..()
 	if(!.)
 		return
@@ -24,7 +27,7 @@
 	var/mob/living/carbon/human/H = user
 
 	var/obj/item/psychic_power/tinker/PT = new(user)
-	if(H.put_in_any_hand_if_possible(PT))
+	if(H.put_in_hands(PT))
 		qdel(src)
 		return TRUE
 	else

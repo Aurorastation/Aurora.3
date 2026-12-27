@@ -183,7 +183,7 @@
 "bO" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -193,7 +193,7 @@
 	master_tag = "scrapper_ship_2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -421,12 +421,12 @@
 /obj/structure/machinery/light/small,
 /obj/structure/machinery/button/remote/blast_door{
 	id = "scrapper_bridge";
-	name = "Bridge Shutters";
-	req_access = list(202)
+	name = "Bridge Shutters"
 	},
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/shuttle/scrapper_ship/bridge)
 "eZ" = (
@@ -600,6 +600,7 @@
 "gU" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -700,7 +701,6 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -857,9 +857,9 @@
 	icon_state = "door_locked";
 	id_tag = "scrapper_station_door";
 	locked = 1;
-	req_access = list(202);
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/scrapper_base)
 "jW" = (
@@ -1010,7 +1010,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(202);
 	name = "Bridge";
 	dir = 4
 	},
@@ -1020,6 +1019,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -1400,11 +1400,11 @@
 	dir = 4
 	},
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(202);
 	name = "Bridge";
 	dir = 4
 	},
 /obj/structure/machinery/door/firedoor/noid,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -1426,11 +1426,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(202);
 	name = "Workshop";
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -1459,7 +1459,6 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
 	pixel_x = 28;
-	dir = 1
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/effect/map_effect/marker_helper/airlock/interior,
@@ -1573,7 +1572,6 @@
 "sJ" = (
 /obj/structure/machinery/door/airlock/mining{
 	name = "Storage";
-	req_access = list(202);
 	dir = 1
 	},
 /obj/structure/cable/green{
@@ -1584,6 +1582,7 @@
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/scrapper_base/quarters)
 "sR" = (
@@ -1670,7 +1669,7 @@
 "tz" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -1680,7 +1679,7 @@
 	master_tag = "scrapper_2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -1797,13 +1796,13 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(202);
 	name = "Solars";
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -1861,7 +1860,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	dir = 4;
+	dir = 8;
 	pixel_y = 25
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
@@ -1970,6 +1969,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "tajara_scrapper";
 	pixel_y = 24;
@@ -2025,12 +2025,12 @@
 	icon_state = "door_locked";
 	id_tag = "scrapper_station_door";
 	locked = 1;
-	req_access = list(202);
 	dir = 4
 	},
 /obj/effect/shuttle_landmark/tajara_scrapper/hangar{
 	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/scrapper_base)
 "xN" = (
@@ -2205,7 +2205,7 @@
 "zT" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux,
@@ -2216,7 +2216,7 @@
 	master_tag = "scrapper_3"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -2505,6 +2505,7 @@
 "Fo" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -2631,7 +2632,6 @@
 "Gq" = (
 /obj/structure/machinery/door/airlock/mining{
 	name = "Living Quarters";
-	req_access = list(202);
 	dir = 1
 	},
 /obj/structure/cable/green{
@@ -2641,6 +2641,7 @@
 	},
 /obj/structure/machinery/door/firedoor/noid,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/scrapper_base/storage)
 "Gr" = (
@@ -2881,6 +2882,7 @@
 "IV" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -3338,11 +3340,11 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(202);
 	name = "Engine";
 	dir = 1
 	},
 /obj/structure/machinery/door/firedoor/noid,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -3388,7 +3390,7 @@
 "Pa" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -3398,7 +3400,7 @@
 	master_tag = "scrapper_1"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -3444,7 +3446,7 @@
 "Ps" = (
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 20;
-	dir = 8;
+	dir = 4;
 	pixel_y = -6
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume/aux{
@@ -3454,7 +3456,7 @@
 	master_tag = "scrapper_ship_1"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20;
 	pixel_y = 6
 	},
@@ -3542,7 +3544,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
 	pixel_x = -28;
-	dir = 4;
+	dir = 8;
 	pixel_y = 25
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/aux,
@@ -4023,7 +4025,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(202);
 	name = "Engine";
 	dir = 1
 	},
@@ -4033,6 +4034,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -4110,7 +4112,6 @@
 /area/shuttle/scrapper_ship/starboard_engines)
 "Xg" = (
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(202);
 	name = "Atmos";
 	dir = 1
 	},
@@ -4122,6 +4123,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/door/firedoor/noid,
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/tiled/dark,
 /area/scrapper_base/atmos)
 "Xh" = (
@@ -4156,6 +4158,7 @@
 "Xr" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -4186,7 +4189,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/door/airlock/hatch{
-	req_access = list(202);
 	name = "Workshop";
 	dir = 1
 	},
@@ -4196,6 +4198,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/effect/map_effect/marker/access/req_all/away/generic_away_site,
 /turf/simulated/floor/plating{
 	temperature = 278.15
 	},
@@ -4213,6 +4216,7 @@
 /area/scrapper_base)
 "XU" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1337;
 	id_tag = "tajaran_scrapper_shuttle_dock";
 	pixel_y = -28;

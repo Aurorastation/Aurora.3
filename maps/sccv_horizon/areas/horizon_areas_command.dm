@@ -140,10 +140,45 @@
 	area_blurb = "The full expanse of space lies beyond a thick pane of reinforced glass, all that protects you from a cold and painful death. The computers hum, showing various displays and holographic signs. The sight would be overwhelming to one unused to such an environment. Even at full power, the sensors fail to map even a fraction of the dots of light making up the cosmic filament."
 	area_flags = AREA_FLAG_RAD_SHIELDED
 
-//Teleporter
-/area/horizon/command/teleporter
-	name = "Teleporter"
-	area_lighting = LIGHT_CLINICAL_COLORS
-	icon_state = "teleporter"
-	horizon_deck = 1
-	area_blurb = "The air in here always feels charged with the subdued crackle of electricity, tasting faintly of ozone."
+/// GUNNERY_AREAS
+/area/horizon/gunnery
+	name = "Gunnery Wing"
+	icon_state = "bridge_weapon"
+	horizon_deck = 2
+	area_lighting = LIGHT_ENGINEERING_COLORS
+	sound_environment = SOUND_AREA_LARGE_ENCLOSED
+	ambience = AMBIENCE_HIGHSEC
+	holomap_color = HOLOMAP_AREACOLOR_OPERATIONS
+	department = SUBLOC_WEAPON_SYSTEMS
+
+/area/horizon/gunnery/waste_station
+	name = "Gunnery Wing -  Waste Station"
+	sound_environment = SOUND_AREA_SMALL_ENCLOSED
+	ambience = list(AMBIENCE_ENGINEERING, AMBIENCE_ATMOS)
+
+/area/horizon/gunnery/hallway
+	name = "Gunnery Wing - Hallway"
+	icon_state = "hallS"
+	holomap_color = HOLOMAP_AREACOLOR_HALLWAYS
+
+/area/horizon/gunnery/ammunition_magazine
+	name = "Gunnery Wing - Ammunition Magazine"
+	icon_state = "ammo"
+	sound_environment = SOUND_AREA_SMALL_ENCLOSED
+	area_blurb = "Armor-piercing, bunker-busting, high-explosive... Don't sneeze!"
+	area_flags = AREA_FLAG_RAD_SHIELDED
+
+/area/horizon/gunnery/weapon_systems
+	name = "Gunnery Wing - Weapon Systems"
+	area_blurb = "One of the SCCV Horizon's daunting weapons bays."
+	area_flags = AREA_FLAG_RAD_SHIELDED
+
+/area/horizon/gunnery/weapon_systems/fire_control
+	name = "Gunnery Wing - Fire Control Compartment"
+	sound_environment = SOUND_AREA_SMALL_ENCLOSED
+
+/area/horizon/gunnery/weapon_systems/casemate/grauwolf
+	name = "Gunnery Wing - Grauwolf Weapon System"
+
+/area/horizon/gunnery/weapon_systems/casemate/longbow
+	name = "Gunnery Wing - Longbow Weapon System"

@@ -3,6 +3,7 @@
 ***************/
 /datum/uplink_item/item/ninja_modules
 	category = /datum/uplink_category/ninja_modules
+	antag_roles = list(MODE_NINJA)
 
 /datum/uplink_item/item/ninja_modules/energency_generator
 	name = "Emergency Power Generator"

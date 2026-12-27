@@ -70,6 +70,7 @@
 	if(filtering)
 		if(beaker)
 			if(beaker.reagents.total_volume < beaker.reagents.maximum_volume)
+				SEND_SIGNAL(occupant, COMSIG_CARBON_REAGENTS_PURGED)
 				var/pumped = 0
 				for(var/_x in occupant.reagents.reagent_volumes)
 					occupant.reagents.trans_to_obj(beaker, 3)
@@ -95,13 +96,20 @@
 		occupant.SetStasis(stasis)
 
 /obj/structure/machinery/sleeper/update_icon()
-	flick("[initial(icon_state)]-anim", src)
+	ClearOverlays()
+	if(panel_open)
+		AddOverlays("[icon_state]-panel")
 	if(occupant)
-		if(stat & NOPOWER || stat & BROKEN)
+		if(stat & BROKEN)
+			icon_state = "[initial(icon_state)]-broken-closed"
+		else if(stat & NOPOWER)
 			icon_state = "[initial(icon_state)]-closed"
 		else
 			icon_state = "[initial(icon_state)]-working"
+			AddOverlays(emissive_appearance(icon, "[icon_state]-e", src))
 		return
+	else if(stat & BROKEN)
+		icon_state = "[initial(icon_state)]-broken"
 	else
 		icon_state = initial(icon_state)
 
@@ -240,7 +248,32 @@
 		return
 	return attack_hand(user)
 
+/obj/structure/machinery/sleeper/grab_attack(obj/item/grab/G, mob/user)
+	var/mob/living/victim = G.get_grabbed_mob()
+	if(!istype(victim) || !victim.bucklecheck(user))
+		return FALSE
+
+	if(display_loading_message)
+		user.visible_message(SPAN_NOTICE("[user] starts putting [victim] into \the [src]."), SPAN_NOTICE("You start putting [victim] into \the [src]."), vision_distance = 3)
+
+	if(do_mob(user, victim, 2 SECONDS, needhand = FALSE))
+		if(occupant)
+			to_chat(user, SPAN_WARNING("\The [src] is already occupied."))
+			return FALSE
+		if(victim != G.grabbed)
+			return FALSE
+
+		victim.forceMove(src)
+		update_use_power(POWER_USE_ACTIVE)
+		occupant = victim
+		flick("[initial(icon_state)]-anim", src)
+		update_icon()
+		qdel(G)
+		return TRUE
+	return FALSE
+
 /obj/structure/machinery/sleeper/attackby(obj/item/attacking_item, mob/user)
+	. = ..()
 	if(!istype(attacking_item, /obj/item/forensics))
 		add_fingerprint(user)
 	if(istype(attacking_item, /obj/item/reagent_containers/glass))
@@ -252,36 +285,6 @@
 
 		else
 			to_chat(user, SPAN_WARNING("\The [src] has a beaker already."))
-		return TRUE
-	else if(istype(attacking_item, /obj/item/grab))
-
-		var/obj/item/grab/G = attacking_item
-		var/mob/living/L = G.affecting
-		var/bucklestatus = L.bucklecheck(user)
-		if(!bucklestatus)
-			return TRUE
-
-		if(!istype(L))
-			to_chat(user, SPAN_WARNING("The machine won't accept that."))
-			return TRUE
-
-		if(display_loading_message)
-			user.visible_message(SPAN_NOTICE("[user] starts putting [G.affecting] into [src]."),
-									SPAN_NOTICE("You start putting [G.affecting] into [src]."), range = 3)
-
-		if (do_mob(user, G.affecting, 20, needhand = 0))
-			if(occupant)
-				to_chat(user, SPAN_WARNING("\The [src] is already occupied."))
-				return TRUE
-			if(L != G.affecting)//incase it isn't the same mob we started with
-				return TRUE
-
-			var/mob/M = G.affecting
-			M.forceMove(src)
-			update_use_power(POWER_USE_ACTIVE)
-			occupant = M
-			update_icon()
-			qdel(G)
 		return TRUE
 	else if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 		src.panel_open = !src.panel_open
@@ -356,28 +359,28 @@
 
 	if(display_loading_message)
 		if(M == user)
-			visible_message("\The [user] starts climbing into \the [src].")
+			visible_message("\The [user] starts climbing into \the [src].", visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message("\The [user] starts putting [M] into \the [src].")
+			visible_message("\The [user] starts putting [M] into \the [src].", visible_message_flags = LOCAL_MESSAGE)
 
 	if(do_after(user, 2 SECONDS, src, DO_UNIQUE))
 		if(occupant)
 			to_chat(user, SPAN_WARNING("\The [src] is already occupied."))
 			return
-		M.stop_pulling()
 		if(M.client)
 			M.client.perspective = EYE_PERSPECTIVE
-			M.client.eye = src
+			M.client.set_eye(src)
 		M.forceMove(src)
 		update_use_power(POWER_USE_ACTIVE)
 		occupant = M
+		flick("[initial(icon_state)]-anim", src)
 		update_icon()
 
 /obj/structure/machinery/sleeper/proc/go_out()
 	if(!occupant)
 		return
 	if(occupant.client)
-		occupant.client.eye = occupant.client.mob
+		occupant.client.set_eye(occupant.client.mob)
 		occupant.client.perspective = MOB_PERSPECTIVE
 	occupant.forceMove(get_turf(src))
 	occupant = null
@@ -386,6 +389,7 @@
 			continue
 		A.forceMove(get_turf(src))
 	update_use_power(POWER_USE_IDLE)
+	flick("[initial(icon_state)]-anim", src)
 	update_icon()
 	toggle_filter()
 	toggle_pump()

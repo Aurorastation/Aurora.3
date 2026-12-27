@@ -4,6 +4,12 @@
 
 	/// Job access.
 	var/list/job_access = list()
+	/// Temporary access added to this job's ID during skeleton crew staffing.
+	var/list/skeleton_access
+	/// Parent job whose standard access this trainee receives during skeleton staffing.
+	var/skeleton_parent_job
+	/// Alternate title to parent job type for trainees with a specialty.
+	var/list/skeleton_parent_jobs_by_title
 
 	/// Bitflags for the job.
 	var/flag = 0
@@ -70,6 +76,15 @@
 	var/list/blacklisted_citizenship = list()
 	/// Whether the citizenship blacklist should prevent selecting this job in character setup.
 	var/check_citizenship_in_preferences = TRUE
+	/// Highest permitted severity in each independent disability category.
+	var/max_mobility_impairment = JOB_MOBILITY_HEAVILY_IMPAIRED
+	var/max_eyesight_impairment = JOB_EYESIGHT_BLIND
+	var/max_speech_impairment = JOB_SPEECH_MUTE
+	var/max_hearing_impairment = JOB_HEARING_IMPAIRED
+	var/max_limb_impairment = JOB_LIMBS_IMPAIRED // Maximum impairment for most Horizon jobs
+	/// Alternate titles can override individual categories. Omitted categories inherit the job's limits.
+	/// Keys are "mobility", "eyesight", "speech", "hearing", and "limbs". Bilateral loss requires permission on the base job.
+	var/list/alt_disability_limits
 
 	/// The job name of the aide and bodyguard slots. Used for consulars and representatives.
 	var/aide_job
@@ -124,10 +139,11 @@
 	H.species.before_equip(H, visualsOnly, src)
 	H.preEquipOutfit(get_outfit(H, alt_title), visualsOnly)
 
-/datum/job/proc/equip(mob/living/carbon/human/H, visualsOnly = FALSE, announce = TRUE, alt_title = null)
+/datum/job/proc/equip(mob/living/carbon/human/H, visualsOnly = FALSE, announce = TRUE, alt_title = null, obj/outfit/outfit_override)
 	if(!H)
 		return 0
-	H.equipOutfit(get_outfit(H, alt_title), visualsOnly)
+
+	H.equipOutfit(istype(outfit_override) ? outfit_override : get_outfit(H, alt_title), visualsOnly)
 
 	H.species.after_equip(H, visualsOnly, src)
 
@@ -148,6 +164,10 @@
 			if(ECONOMICALLY_POOR)			econ_status = 0.50
 			if(ECONOMICALLY_DESTITUTE)		econ_status = 0.25
 			if(ECONOMICALLY_RUINED)			econ_status = 0.01
+			if(ECONOMICALLY_BANKRUPT)		econ_status = 0
+			if(ECONOMICALLY_DEBT_MINOR)		econ_status = -0.05
+			if(ECONOMICALLY_DEBT_MODERATE)	econ_status = -0.25
+			if(ECONOMICALLY_DEBT_MAJOR)		econ_status = -0.50
 
 	//give them an account in the station database
 	var/species_modifier = (H.species ? H.species.economic_modifier : null)
@@ -156,11 +176,44 @@
 		species_modifier = human_species.economic_modifier
 
 	var/money_amount = initial_funds_override ? initial_funds_override : (rand(5,10) + rand(5, 10)) * econ_status * economic_modifier * species_modifier + (rand(0,99) / 100)
-	var/datum/money_account/account = SSeconomy.create_and_assign_account(H, null, money_amount, public_account)
+	var/starting_funds_location = H.client ? H.client.prefs.starting_funds_location : STARTING_FUNDS_BANK_ACCOUNT
+	if(starting_funds_location == STARTING_FUNDS_CHARGE_CARD && !((H.client?.prefs.economic_status) in list(ECONOMICALLY_WEALTHY, ECONOMICALLY_WELLOFF)))
+		starting_funds_location = STARTING_FUNDS_BANK_ACCOUNT
+	var/physical_money_amount
+	if(money_amount > 0)
+		switch(starting_funds_location)
+			if(STARTING_FUNDS_CASH)
+				physical_money_amount = round(min(money_amount / 2, STARTING_FUNDS_CASH_CAP), 0.01)
+			if(STARTING_FUNDS_CHARGE_CARD)
+				physical_money_amount = round(min(money_amount / 2, STARTING_FUNDS_CHARGE_CARD_CAP), 0.01)
+	var/account_balance = money_amount
+	if(!isnull(physical_money_amount))
+		account_balance -= physical_money_amount
+	var/datum/money_account/account = SSeconomy.create_and_assign_account(H, null, account_balance, public_account)
 	to_chat(H, SPAN_BOLD(SPAN_NOTICE("Your account number is: [account.account_number], your account pin is: [account.remote_access_pin]")))
 
+	return physical_money_amount
+
+/datum/job/proc/equip_starting_funds(var/mob/living/carbon/human/H, var/money_amount)
+	var/obj/item/spacecash/physical_funds
+	switch(H.client?.prefs.starting_funds_location)
+		if(STARTING_FUNDS_CASH)
+			var/obj/item/spacecash/bundle/cash_bundle = new(H)
+			cash_bundle.worth = money_amount
+			cash_bundle.update_icon()
+			physical_funds = cash_bundle
+		if(STARTING_FUNDS_CHARGE_CARD)
+			var/obj/item/spacecash/ewallet/charge_card = new(H)
+			charge_card.worth = money_amount
+			charge_card.owner_name = H.real_name
+			physical_funds = charge_card
+
+	if(physical_funds)
+		H.equip_or_collect(physical_funds, slot_in_backpack_str)
+
 // overrideable separately so AIs/borgs can have cardborg hats without unneccessary new()/del()
-/datum/job/proc/equip_preview(mob/living/carbon/human/H, datum/preferences/prefs, var/alt_title, var/faction_override)
+/datum/job/proc/equip_preview(mob/living/carbon/human/H, datum/preferences/prefs, var/alt_title, var/faction_override, datum/callback/equip_loadout)
+	var/obj/outfit/outfit_override
 	if(faction_override)
 		var/faction = SSjobs.name_factions[faction_override]
 		if(faction)
@@ -170,28 +223,41 @@
 				if(ispath(new_outfit))
 					var/obj/outfit/O = new new_outfit
 					O.pre_equip(H, TRUE)
-					O.equip(H, TRUE)
+					outfit_override = O
 
-	pre_equip(H, TRUE)
-	. = equip(H, TRUE, FALSE, alt_title=alt_title)
+	if(!outfit_override)
+		pre_equip(H, TRUE)
 
-	// slightly hacky, but effectively what we're doing here is checking whether we want this preview mob to actually have the uniform we're putting onto it
-	// if not, we drop it from the inventory into nullspace, and then deleting it
-	// i don't THINK this'll make performance that much worse, considering how much we already do to equip the mob in the first place
+	// Match spawning: radio/backpack, selected loadout, then the main job outfit.
+	equip_loadout?.Invoke()
+	var/obj/item/selected_head = H.head
+	var/obj/item/selected_uniform = H.w_uniform
+	var/obj/item/selected_suit = H.wear_suit
+	. = equip(H, TRUE, FALSE, alt_title = alt_title, outfit_override = outfit_override)
+
+	// Hide disabled job layers without removing the selected loadout or custom items.
 
 	var/equip_preview_mob = prefs.equip_preview_mob
 
-	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_HAT) && H.head)
-		H.drop_from_inventory(H.head)
-		qdel(H.head)
+	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_HAT) && H.head != selected_head)
+		QDEL_NULL(H.head)
 
-	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_UNIFORM) && H.w_uniform)
-		H.drop_from_inventory(H.w_uniform)
-		qdel(H.w_uniform)
+	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_UNIFORM) && H.w_uniform != selected_uniform)
+		QDEL_NULL(H.w_uniform)
 
-	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_SUIT) && H.wear_suit)
-		H.drop_from_inventory(H.wear_suit)
-		qdel(H.wear_suit)
+	if(!(equip_preview_mob & EQUIP_PREVIEW_JOB_SUIT) && H.wear_suit != selected_suit)
+		QDEL_NULL(H.wear_suit)
+
+/datum/job/proc/get_skeleton_access(list/permanent_access, selected_title = title)
+	var/list/temporary_access = skeleton_access ? skeleton_access - permanent_access : null
+
+	var/parent_type = LAZYACCESS(skeleton_parent_jobs_by_title, selected_title) || skeleton_parent_job
+	var/datum/job/parent_job = SSjobs.GetJobType(parent_type)
+	if(parent_job)
+		var/list/parent_access = parent_job.get_access(parent_job.title)
+		for(var/access_id in parent_access - permanent_access)
+			LAZYDISTINCTADD(temporary_access, access_id)
+	return temporary_access
 
 /datum/job/proc/get_access(selected_title)
 	SHOULD_NOT_SLEEP(TRUE)
@@ -200,6 +266,60 @@
 
 	if (LAZYLEN(title_accesses) && title_accesses[selected_title])
 		. += title_accesses[selected_title]
+
+/// Returns the first restriction that applies to the character's saved preferences.
+/datum/job/proc/get_disability_restriction(datum/preferences/prefs, selected_title = prefs.GetPlayerAltTitle(src))
+	var/mobility = JOB_MOBILITY_UNIMPAIRED
+	// Nearsighted characters receive prescription eyewear in EquipRank().
+	var/eyesight = JOB_EYESIGHT_PERFECT
+	var/speech = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	var/hearing = JOB_HEARING_HEALTHY
+	var/limbs = JOB_LIMBS_UNIMPAIRED
+	var/list/organs = prefs.organ_data
+	if(LAZYLEN(organs))
+		if(organs[BP_L_LEG] == ORGAN_PREF_AMPUTATED || organs[BP_R_LEG] == ORGAN_PREF_AMPUTATED || organs[BP_L_FOOT] == ORGAN_PREF_AMPUTATED || organs[BP_R_FOOT] == ORGAN_PREF_AMPUTATED)
+			mobility = JOB_MOBILITY_HEAVILY_IMPAIRED
+		if(organs[BP_EYES] == ORGAN_PREF_REMOVED)
+			eyesight = JOB_EYESIGHT_BLIND
+		var/left_hand_missing = organs[BP_L_HAND] == ORGAN_PREF_AMPUTATED || organs[BP_L_ARM] == ORGAN_PREF_AMPUTATED
+		var/right_hand_missing = organs[BP_R_HAND] == ORGAN_PREF_AMPUTATED || organs[BP_R_ARM] == ORGAN_PREF_AMPUTATED
+		if(left_hand_missing && right_hand_missing)
+			limbs = JOB_LIMBS_BILATERAL_LOSS
+		else if(left_hand_missing || right_hand_missing)
+			limbs = JOB_LIMBS_IMPAIRED
+
+	for(var/quirk_type in prefs.quirks)
+		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+		if(istype(quirk, /singleton/quirk/broken))
+			var/singleton/quirk/broken/fracture = quirk
+			switch(fracture.affected_limb)
+				if(BP_L_LEG, BP_R_LEG, BP_L_FOOT, BP_R_FOOT)
+					mobility = max(mobility, JOB_MOBILITY_IMPAIRED)
+				if(BP_L_ARM, BP_R_ARM, BP_L_HAND, BP_R_HAND)
+					limbs = max(limbs, JOB_LIMBS_IMPAIRED)
+		else if(istype(quirk, /singleton/quirk/deuteranopia) || istype(quirk, /singleton/quirk/protanopia) || istype(quirk, /singleton/quirk/tritanopia) || istype(quirk, /singleton/quirk/total_colorblind))
+			eyesight = max(eyesight, JOB_EYESIGHT_FLAWED)
+		else if(istype(quirk, /singleton/quirk/stutter))
+			speech = JOB_SPEECH_IMPEDIMENT
+		else if(istype(quirk, /singleton/quirk/deaf))
+			if(!("hearing aid selection" in prefs.gear) && !("cochlear implant" in prefs.gear))
+				hearing = JOB_HEARING_IMPAIRED
+
+	var/list/limits = LAZYACCESS(alt_disability_limits, selected_title)
+	if(mobility > (("mobility" in limits) ? limits["mobility"] : max_mobility_impairment))
+		return "MOBILITY RESTRICTED"
+	if(eyesight > (("eyesight" in limits) ? limits["eyesight"] : max_eyesight_impairment))
+		return "EYESIGHT RESTRICTED"
+	if(speech > (("speech" in limits) ? limits["speech"] : max_speech_impairment))
+		return "SPEECH RESTRICTED"
+	if(hearing > (("hearing" in limits) ? limits["hearing"] : max_hearing_impairment))
+		return "HEARING RESTRICTED"
+	var/limb_limit = ("limbs" in limits) ? limits["limbs"] : max_limb_impairment
+	if(max_limb_impairment < JOB_LIMBS_BILATERAL_LOSS)
+		limb_limit = min(limb_limit, JOB_LIMBS_IMPAIRED)
+	if(limbs > limb_limit)
+		return "UPPER LIMB RESTRICTED"
+	return null
 
 /datum/job/proc/get_total_positions()
 	return total_positions
@@ -386,6 +506,12 @@
 
 /obj/outfit/job/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
+
+/obj/outfit/job/imprint_idcard(mob/living/carbon/human/H, obj/item/card/id/C)
+	. = ..()
+	if(istype(C))
+		var/datum/job/job = SSjobs.GetJobType(jobtype) || SSjobs.GetJob(H.job)
+		C.skeleton_access = job?.get_skeleton_access(C.access, get_id_assignment(H, TRUE))
 
 /obj/outfit/job/get_id_access(mob/living/carbon/human/H)
 	var/datum/job/J = SSjobs.GetJobType(jobtype)

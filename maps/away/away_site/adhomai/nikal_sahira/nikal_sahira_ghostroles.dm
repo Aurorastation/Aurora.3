@@ -248,7 +248,7 @@
 	)
 
 /obj/outfit/admin/crevus/generic_vendor/firearm_salesperson/get_id_access()
-	return list(/datum/access/crevus_firearm_store)
+	return list(/datum/access/away/crevus_firearm_store)
 
 // ---------- Artisan Shop Vendor
 
@@ -377,7 +377,7 @@
 
 /obj/outfit/admin/crevus/generic_vendor/the_lock/post_equip(mob/living/carbon/human/H)
 	. = ..()
-	H.equip_or_collect(new /obj/item/radio/map_preset(H, "the_lock_attendants"), slot_in_backpack)
+	H.equip_or_collect(new /obj/item/radio/map_preset(H, "the_lock_attendants"), slot_in_backpack_str)
 
 // ---------- Rhan-Cresh Highway Patrolman
 
@@ -431,7 +431,7 @@
 	H.wear_suit?.color = "#736258"
 	H.wear_suit?.accent_color = "#C0C0C0"
 	H.wear_suit?.update_worn_icon()
-	H.equip_or_collect(new /obj/item/radio/map_preset(H, "rhan_cresh_patrol"), slot_in_backpack)
+	H.equip_or_collect(new /obj/item/radio/map_preset(H, "rhan_cresh_patrol"), slot_in_backpack_str)
 
 // ---------- Azaula Entertainment Enforcers
 
@@ -487,7 +487,7 @@
 	H.wear_suit?.color = pick(possible_colors)
 	H.wear_suit?.accent_color = "#C0C0C0"
 	H.wear_suit?.update_worn_icon()
-	H.equip_or_collect(new /obj/item/radio/map_preset(H, "azaula_enforcer"), slot_in_backpack)
+	H.equip_or_collect(new /obj/item/radio/map_preset(H, "azaula_enforcer"), slot_in_backpack_str)
 
 // ---------- Gangs
 
@@ -568,21 +568,21 @@
 
 	// random equipment
 	//if(prob(50))
-	H.equip_or_collect(new /obj/random/medical, slot_in_backpack)
+	H.equip_or_collect(new /obj/random/medical, slot_in_backpack_str)
 	if(prob(50))
-		H.equip_or_collect(new /obj/random/loot, slot_in_backpack)
+		H.equip_or_collect(new /obj/random/loot, slot_in_backpack_str)
 	if(prob(55))
-		H.equip_or_collect(new /obj/item/crowbar/red, slot_in_backpack)
+		H.equip_or_collect(new /obj/item/crowbar/red, slot_in_backpack_str)
 
 // ----- Violet Knuckles variant
 /obj/outfit/admin/crevus/gang_member/gang1/post_equip(mob/living/carbon/human/H)
 	. = ..()
-	H.equip_or_collect(new /obj/item/radio/map_preset(H, "gang_violet_knuckles"), slot_in_backpack)
+	H.equip_or_collect(new /obj/item/radio/map_preset(H, "gang_violet_knuckles"), slot_in_backpack_str)
 
 // ----- Sham'tyrs variant
 /obj/outfit/admin/crevus/gang_member/gang2/post_equip(mob/living/carbon/human/H)
 	. = ..()
-	H.equip_or_collect(new /obj/item/radio/map_preset(H, "gang_shamtyrs"), slot_in_backpack)
+	H.equip_or_collect(new /obj/item/radio/map_preset(H, "gang_shamtyrs"), slot_in_backpack_str)
 
 /datum/ghostspawner/human/crevus_gang1_boss
 	short_name = "crevus_gang1_boss"
@@ -641,21 +641,21 @@
 
 	// random equipment
 	if(prob(50))
-		H.equip_or_collect(new /obj/random/medical, slot_in_backpack)
+		H.equip_or_collect(new /obj/random/medical, slot_in_backpack_str)
 	if(prob(50))
-		H.equip_or_collect(new /obj/random/loot, slot_in_backpack)
+		H.equip_or_collect(new /obj/random/loot, slot_in_backpack_str)
 	if(prob(55))
-		H.equip_or_collect(new /obj/item/crowbar/red, slot_in_backpack)
+		H.equip_or_collect(new /obj/item/crowbar/red, slot_in_backpack_str)
 
 // ----- Violet Knuckles variant
 /obj/outfit/admin/crevus/gang_boss/gang1/post_equip(mob/living/carbon/human/H, visualsOnly)
 	. = ..()
-	H.equip_or_collect(new /obj/item/radio/map_preset(H, "gang_violet_knuckles"), slot_in_backpack)
+	H.equip_or_collect(new /obj/item/radio/map_preset(H, "gang_violet_knuckles"), slot_in_backpack_str)
 
 // ----- Sham'tyrs variant
 /obj/outfit/admin/crevus/gang_boss/gang2/post_equip(mob/living/carbon/human/H, visualsOnly)
 	. = ..()
-	H.equip_or_collect(new /obj/item/radio/map_preset(H, "gang_shamtyrs"), slot_in_backpack)
+	H.equip_or_collect(new /obj/item/radio/map_preset(H, "gang_shamtyrs"), slot_in_backpack_str)
 
 // ----- Gang 2
 

@@ -42,6 +42,8 @@
 	item_state = "strongman"
 	contained_sprite = TRUE
 
+ABSTRACT_TYPE(/obj/item/clothing/shoes/sandal)
+
 /obj/item/clothing/shoes/sandal/strongman
 	name = "strongzhan sandals"
 	desc = "Reinforced leather sandals made for strong feet."
@@ -130,6 +132,7 @@
 	density = TRUE
 
 /obj/structure/balloon_dispenser/attack_hand(mob/living/user)
+	. = ..()
 	to_chat(user, "You pick a balloon.")
 	var/obj/item/toy/balloon/color/B = new(get_turf(src))
 	user.put_in_active_hand(B)

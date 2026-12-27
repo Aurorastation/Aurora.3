@@ -19,10 +19,10 @@
 		item_state = initial(icon_state)
 
 /obj/item/clothing/mask/breath/lyodsuit/lower_message(mob/user)
-	user.visible_message("<b>[user]</b> rolls \the [src] up to reveal their face.", SPAN_NOTICE("You roll \the [src] up to reveal your face."), range = 3)
+	user.visible_message("<b>[user]</b> rolls \the [src] up to reveal their face.", SPAN_NOTICE("You roll \the [src] up to reveal your face."), vision_distance = 3)
 
 /obj/item/clothing/mask/breath/lyodsuit/raise_message(mob/user)
-	user.visible_message("<b>[user]</b> pulls \the [src] down to cover their face.", SPAN_NOTICE("You pull \the [src] down to cover your face."), range = 3)
+	user.visible_message("<b>[user]</b> pulls \the [src] down to cover their face.", SPAN_NOTICE("You pull \the [src] down to cover your face."), vision_distance = 3)
 
 /obj/item/clothing/gloves/lyodsuit
 	name = "lyodsuit gloves"
@@ -318,7 +318,7 @@
 	item_state = "dominia_consular_coat"
 	min_cold_protection_temperature = LIGHT_MIN_COLD_PROTECTION_TEMPERATURE
 
-/obj/item/clothing/suit/storage/toggle/dominia
+ABSTRACT_TYPE(/obj/item/clothing/suit/storage/toggle/dominia)
 	contained_sprite = TRUE
 
 /obj/item/clothing/suit/storage/toggle/dominia/bomber
@@ -343,7 +343,7 @@
 	item_state = "dominia_bomber_long"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|ARMS
 
-/obj/item/clothing/under/dominia
+ABSTRACT_TYPE(/obj/item/clothing/under/dominia)
 	contained_sprite = TRUE
 
 /obj/item/clothing/under/dominia/imperial_suit
@@ -441,11 +441,11 @@
 
 /obj/item/clothing/under/dominia/lyodsuit/hoodie/attack_self(mob/user)
 	..()
-	if(equip_slot == slot_w_uniform)
+	if(equip_slot == slot_w_uniform_str)
 		toggle_mask()
 
 /obj/item/clothing/under/dominia/lyodsuit/hoodie/equipped(mob/user, slot)
-	if(slot != slot_w_uniform)
+	if(slot != slot_w_uniform_str)
 		remove_mask()
 	..()
 
@@ -486,7 +486,7 @@
 				to_chat(H, SPAN_WARNING("You're already wearing something on your head!"))
 				return
 			else
-				H.equip_to_slot_if_possible(mask, slot_wear_mask, 0, 0, 1)
+				H.equip_to_slot_if_possible(mask, slot_wear_mask_str, 0, 0, 1)
 				hood_raised = TRUE
 				H.update_inv_wear_mask()
 				item_state = "dom_thermal"

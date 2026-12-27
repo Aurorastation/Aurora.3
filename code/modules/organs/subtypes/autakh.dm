@@ -101,6 +101,8 @@
 		owner.hallucination += 20
 
 /obj/item/organ/internal/augment/calf_override
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "calf overdrive"
 	icon_state = "ams"
 	organ_tag = BP_AUG_CALF_OVERRIDE
@@ -182,6 +184,8 @@
 		expended = TRUE
 
 /obj/item/organ/internal/augment/farseer_eye
+	default_action_type = /datum/action/item_action/organ/internal_control/vision_enhancement
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~INCAPACITATION_RESTRAINED
 	name = "farseer eye"
 	icon_state = "hunterseye"
 	organ_tag = "farseer eye"
@@ -199,16 +203,18 @@
 		return FALSE
 
 	if(zoom)
-		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses retract.", range = 3)
+		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses retract.", vision_distance = 3)
 	else
-		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses begin sliding into place...", range = 3)
-		if(!do_after(user, 1.5 SECONDS))
+		owner.visible_message("<b>[user]'s</b> eyes whirrs loudly as the zoom lenses begin sliding into place...", vision_distance = 3)
+		if(!do_after(user, 1.5 SECONDS, incapacitation_flags = activation_incapacitation_flags))
 			return
-		owner.visible_message("<b>[user]'s</b> eyes clicks loudly as they focus ahead.", range = 3)
+		owner.visible_message("<b>[user]'s</b> eyes clicks loudly as they focus ahead.", vision_distance = 3)
 
 	zoom(owner, 6, 7, FALSE, FALSE)
 
 /obj/item/organ/internal/augment/eye_flashlight
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "eye flashlight"
 	icon_state = "mk1eyes"
 	organ_tag = "eye flashlight"
@@ -327,7 +333,7 @@
 		"wirecutters"
 		)
 
-/obj/item/combitool/robotic/throw_at()
+/obj/item/combitool/robotic/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	usr.drop_from_inventory(src)
 
 /obj/item/combitool/robotic/dropped()
@@ -353,7 +359,7 @@
 	icon_state = "integrateddrill"
 	item_state = "integrateddrill"
 
-/obj/item/pickaxe/drill/integrated/throw_at()
+/obj/item/pickaxe/drill/integrated/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	usr.drop_from_inventory(src)
 
 /obj/item/pickaxe/drill/integrated/dropped()
@@ -362,6 +368,7 @@
 	qdel(src)
 
 /obj/item/organ/external/hand/right/autakh/medical
+	default_action_type = /datum/action/item_action/organ/prone_allowed
 	name = "medical grasper"
 	action_button_name = "Deploy Mounted Health Scanner"
 
@@ -376,38 +383,34 @@
 		if(action.button)
 			action.button.update_icon()
 
-/obj/item/organ/external/hand/right/autakh/medical/attack_self(var/mob/user)
-	. = ..()
+/obj/item/organ/external/hand/right/autakh/medical/can_activate()
+	if(owner.last_special > world.time)
+		to_chat(owner, SPAN_DANGER("\The [src] is still recharging!"))
+		return FALSE
 
-	if(.)
+	if(owner.stat || owner.paralysis || owner.stunned)
+		to_chat(owner, SPAN_DANGER("You can not use \the [src] in your current state!"))
+		return FALSE
 
-		if(owner.last_special > world.time)
-			to_chat(owner, SPAN_DANGER("\The [src] is still recharging!"))
-			return
+	if(is_broken())
+		to_chat(owner, SPAN_DANGER("\The [src] is too damaged to be used!"))
+		return FALSE
 
-		if(owner.stat || owner.paralysis || owner.stunned || owner.weakened)
-			to_chat(owner, SPAN_DANGER("You can not use \the [src] in your current state!"))
-			return
+	if(is_bruised())
+		spark(get_turf(owner), 3)
 
-		if(is_broken())
-			to_chat(owner, SPAN_DANGER("\The [src] is too damaged to be used!"))
-			return
+	return TRUE
 
-		if(is_bruised())
-			spark(get_turf(owner), 3)
-
-		var/obj/item/grab/G = owner.get_active_hand()
-		if(!istype(G))
-			to_chat(owner, SPAN_DANGER("You must grab someone before trying to analyze their health!"))
-			return
-
-		owner.last_special = world.time + 50
-		if(ishuman(G.affecting))
-			var/mob/living/carbon/human/H = G.affecting
-			var/datum/component/health_analyzer/h_analyzer = src.GetComponent(/datum/component/health_analyzer)
-			if(!h_analyzer)
-				return
-			h_analyzer.health_scan_mob(H, owner, FALSE, TRUE)
+/obj/item/organ/external/hand/right/autakh/medical/activate(atom/target)
+	var/mob/living/mob_target = target
+	if(!mob_target)
+		return FALSE
+	var/datum/component/health_analyzer/h_analyzer = src.GetComponent(/datum/component/health_analyzer)
+	if(!h_analyzer)
+		return
+	h_analyzer.health_scan_mob(mob_target, owner, FALSE, TRUE)
+	owner.last_special = world.time + (5 SECONDS)
+	return TRUE
 
 /obj/item/organ/external/hand/right/autakh/security
 	name = "security grasper"
@@ -421,34 +424,37 @@
 		if(action.button)
 			action.button.update_icon()
 
-/obj/item/organ/external/hand/right/autakh/security/attack_self(var/mob/user)
-	. = ..()
+/obj/item/organ/external/hand/right/autakh/security/can_activate()
+	if(owner.last_special > world.time)
+		to_chat(owner, SPAN_DANGER("\The [src] is still recharging!"))
+		return FALSE
 
-	if(.)
+	if(owner.stat || owner.paralysis || owner.stunned || owner.weakened)
+		to_chat(owner, SPAN_DANGER("You can not use \the [src] in your current state!"))
+		return FALSE
 
-		if(owner.last_special > world.time)
-			to_chat(owner, SPAN_DANGER("\The [src] is still recharging!"))
-			return
+	if(is_broken())
+		to_chat(owner, SPAN_DANGER("\The [src] is too damaged to be used!"))
+		return FALSE
 
-		if(owner.stat || owner.paralysis || owner.stunned || owner.weakened)
-			to_chat(owner, SPAN_DANGER("You can not use \the [src] in your current state!"))
-			return
+	if(owner.nutrition <= 200)
+		to_chat(owner, SPAN_DANGER("Your energy reserves are too low to use your [src]!"))
+		return FALSE
 
-		if(owner.get_active_hand())
-			to_chat(owner, SPAN_DANGER("You must empty your active hand before enabling your [src]!"))
-			return
+	if(owner.get_active_hand())
+		to_chat(owner, SPAN_DANGER("You must empty your active hand before enabling your [src]!"))
+		return FALSE
 
-		if(is_broken())
-			to_chat(owner, SPAN_DANGER("\The [src] is too damaged to be used!"))
-			return
+	if(is_bruised())
+		spark(get_turf(owner), 3)
 
-		if(is_bruised())
-			spark(get_turf(owner), 3)
+	return TRUE
 
-		var/obj/item/M = new augment_type(owner)
-		owner.put_in_active_hand(M)
-		owner.visible_message(SPAN_NOTICE("\The [M] slides out of \the [owner]'s [src]."),
-								SPAN_NOTICE("You deploy \the [M]!"))
+/obj/item/organ/external/hand/right/autakh/security/activate(atom/target)
+	var/obj/item/M = new augment_type(owner)
+	owner.put_in_active_hand(M)
+	owner.visible_message(SPAN_NOTICE("\The [M] slides out of \the [owner]'s [src]."),
+							SPAN_NOTICE("You deploy \the [M]!"))
 
 /obj/item/melee/baton/autakh
 	name = "integrated stun baton"
@@ -508,7 +514,7 @@
 /obj/item/melee/baton/autakh/attackby(obj/item/attacking_item, mob/user)
 	return
 
-/obj/item/melee/baton/autakh/throw_at()
+/obj/item/melee/baton/autakh/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	usr.drop_from_inventory(src)
 
 /obj/item/melee/baton/autakh/dropped()

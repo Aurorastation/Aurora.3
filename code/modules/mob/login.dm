@@ -16,7 +16,7 @@
 				if( (client.connection != "web") && (M.computer_id == client.computer_id) )
 					if(matches)	matches += " and "
 					matches += "ID ([client.computer_id])"
-					spawn() alert("You have logged in already with another key this round, please log out of this one NOW or risk being banned!")
+					spawn() tgui_alert(usr, "You have logged in already with another key this round, please log out of this one NOW or risk being banned!")
 				if(matches)
 					if(M.client)
 						message_admins(SPAN_WARNING("<B>Notice: </B></span><span class='notice'><A href='byond://?src=[REF(usr)];priv_msg=[REF(src)]'>[key_name_admin(src)]</A> has the same [matches] as <A href='byond://?src=[REF(usr)];priv_msg=[REF(M)]'>[key_name_admin(M)]</A>."), 1)
@@ -57,6 +57,7 @@
 	SHOULD_NOT_SLEEP(TRUE)
 	SHOULD_CALL_PARENT(TRUE)
 	SEND_SIGNAL(src, COMSIG_MOB_LOGIN)
+	SScursor.apply_theme(client)
 
 	GLOB.player_list |= src
 	update_Login_details()
@@ -66,22 +67,23 @@
 	client.screen.Cut()				//remove hud items just in case
 	if(hud_used)
 		qdel(hud_used)		//remove the hud objects
-	hud_used = new /datum/hud(src)
 
 	disconnect_time = null
 	next_move = 1
-	set_sight(sight|SEE_SELF)
-	disconnect_time = null
 
-	my_client = client
+	canon_client = client
+
+	set_sight(sight|SEE_SELF)
+	hud_used = new /datum/hud(src)
+	disconnect_time = null
 
 	player_age = client.player_age
 
 	if(loc && !isturf(loc))
-		client.eye = loc
+		client.set_eye(loc)
 		client.perspective = EYE_PERSPECTIVE
 	else
-		client.eye = src
+		client.set_eye(src)
 		client.perspective = MOB_PERSPECTIVE
 
 	if(eyeobj)
@@ -109,8 +111,8 @@
 	// Check code/modules/admin/verbs/antag-ooc.dm for definition
 	client.add_aooc_if_necessary()
 
-	if(client && !istype(src, /mob/abstract/new_player)) //Do not update the skybox if it's a new player mob, they don't see it anyways and it can runtime
-		client.update_skybox(TRUE)
+	if(client && !istype(src, /mob/abstract/new_player)) //Do not update parallax if it's a new player mob, they don't see it anyways and it can runtime
+		client.refresh_parallax_skybox_layers()
 
 	if(spell_masters)
 		for(var/atom/movable/screen/movable/spell_master/spell_master in spell_masters)

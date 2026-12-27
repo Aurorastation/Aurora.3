@@ -65,8 +65,15 @@
 
 	var/can_change_icon_state = TRUE
 	var/set_unsafe_on_init = FALSE
+	/// Stable ID of the filing cabinet whose long-term storage contains this paper.
+	var/tmp/persistent_filing_cabinet_id
 
 	persistent_objects_expiration_time_days = 180
+
+/obj/item/paper/get_material()
+	if(paper_like)
+		return GET_SINGLETON(MATERIAL_PAPER)
+	return ..()
 
 /obj/item/paper/Destroy()
 	info = null
@@ -129,6 +136,65 @@
 	update_icon()
 	update_space(info)
 	updateinfolinks()
+
+/// Whether this paper has any player-authored content worth persisting.
+/obj/item/paper/proc/is_blank()
+	return name == initial(name) && !length(info) && !length(stamps) && !length(stamped)
+
+/// Whether this paper is blank and undamaged enough to return to a paper dispenser.
+/obj/item/paper/proc/is_unused()
+	return is_blank() && !crumpled && !old_name && !rigged
+
+/// Serializes this paper for storage inside another persistent paperwork object.
+/obj/item/paper/proc/get_persistent_document_data()
+	if(is_blank())
+		return
+	var/list/paper_content = persistent_objects_get_content()
+	paper_content["filing_cabinet_id"] = null
+	return list(
+		"type" = "[type]",
+		"content" = paper_content
+	)
+
+/// Restores a paper serialized by get_persistent_document_data() inside a paperwork container.
+/proc/restore_persistent_document_paper(list/data, atom/location)
+	if(!islist(data) || !islist(data["content"]))
+		return
+	var/paper_type = text2path(data["type"])
+	if(!ispath(paper_type, /obj/item/paper))
+		return
+	var/list/paper_content = data["content"]
+	var/obj/item/paper/paper = new paper_type(location)
+	paper.set_content(paper_content["title"], paper_content["text"], adddefaultfont = FALSE)
+	if("color" in paper_content)
+		paper.color = paper_content["color"]
+	paper.persistent_filing_cabinet_id = null
+	if(isnum(paper_content["pixel_x"]))
+		paper.pixel_x = paper_content["pixel_x"]
+	if(isnum(paper_content["pixel_y"]))
+		paper.pixel_y = paper_content["pixel_y"]
+	if(istype(paper, /obj/item/paper/stickynotes))
+		var/obj/item/paper/stickynotes/sticky_note = paper
+		sticky_note.persistent_placement = FALSE
+	return paper
+
+/obj/item/paper/get_persistence_hint()
+	return persistence_hint("Written paper carries over between rounds aboard the SCCV Horizon when pinned to a notice board or placed in a filing cabinet's Long-Term storage. Blank paper is not saved. Removing the paper from persistent storage cancels persistence.")
+
+/// Updates tracking after this paper's contents change while it is in a persistence-supporting location.
+/obj/item/paper/proc/update_persistence_tracking(mob/user)
+	if(is_blank())
+		SSpersistence.objectsDeregisterTrack(src)
+		return
+
+	if(persistent_filing_cabinet_id || istype(loc, /obj/structure/noticeboard))
+		SSpersistence.objectsRegisterTrack(src, user ? ckey(user.key) : null)
+		return
+
+	if(istype(src, /obj/item/paper/stickynotes))
+		var/obj/item/paper/stickynotes/sticky_note = src
+		if(sticky_note.persistent_placement)
+			SSpersistence.objectsRegisterTrack(src, user ? ckey(user.key) : null)
 
 /obj/item/paper/update_icon()
 	if(!can_change_icon_state)
@@ -465,7 +531,7 @@
 		user.visible_message("<span class='[class]'>[user] burns right through \the [src], turning it to ash. It flutters through the air before settling on the floor in a heap.</span>", \
 		"<span class='[class]'>You burn right through \the [src], turning it to ash. It flutters through the air before settling on the floor in a heap.</span>")
 
-		if(user.get_inactive_hand() == src)
+		if(user.is_holding_offhand(src))
 			user.drop_from_inventory(src)
 
 		new /obj/effect/decal/cleanable/ash(src.loc)
@@ -521,6 +587,79 @@
 			// Refer to paper/proc/show_content to edit the spans here.
 			. = replacetext(., written_lang_regex.match, "<span class='[L.written_style] [reader_understands ? "understood" : "scramble"]'>[L.short && reader_understands ? "([L.short]) [content]" : content]</span>")
 
+/// Finds the implement that would be used if this user wrote on the paper now.
+/obj/item/paper/proc/get_writing_implement(mob/user)
+	var/obj/item/implement = user.get_active_hand()
+
+	if(!implement && istype(loc, /obj/item/portable_typewriter))
+		var/obj/item/portable_typewriter/located_typewriter = loc
+		implement = located_typewriter.pen
+
+	if(istype(implement, /obj/item/portable_typewriter))
+		var/obj/item/portable_typewriter/held_typewriter = implement
+		implement = held_typewriter.pen
+
+	if(!implement || implement.tool_behaviour != TOOL_PEN)
+		implement = user.get_held_tool(TOOL_PEN)
+
+	if(implement && implement.tool_behaviour == TOOL_PEN)
+		return implement
+
+	if(user.back && istype(user.back, /obj/item/rig))
+		var/obj/item/rig/rig = user.back
+		var/obj/item/rig_module/device/pen/module = locate(/obj/item/rig_module/device/pen) in rig.installed_modules
+		if(!rig.offline && module)
+			return module.device
+
+	if(istype(loc, /obj/item/clipboard))
+		var/obj/item/clipboard/clipboard = loc
+		return clipboard.haspen
+
+/// Snapshots the current writing context for TGUI's local papercode preview.
+/obj/item/paper/proc/get_writing_preview_context(mob/user)
+	var/list/context = get_pencode_preview_context(FALSE, TRUE, TRUE, TRUE, free_space)
+	context["background_color"] = color || COLOR_WHITE
+	var/obj/item/implement = get_writing_implement(user)
+	if(!implement)
+		return context
+	var/obj/item/pen/writing_pen = implement
+
+	var/is_crayon = istype(implement, /obj/item/pen/crayon)
+	var/is_typewriter = istype(implement, /obj/item/pen/typewriter)
+	var/is_fountain = FALSE
+	if(istype(implement, /obj/item/pen/fountain) || istype(implement, /obj/item/pen/augment))
+		var/obj/item/pen/fountain_pen = implement
+		is_fountain = fountain_pen.cursive
+
+	context["signature"] = get_signature(writing_pen, user)
+	context["signature_font"] = get_signfont(writing_pen, user)
+	context["font_color"] = writing_pen.colour
+	if(is_crayon)
+		context["font_face"] = crayonfont
+		context["font_style"] = "bold"
+		context["disabled_tags"] = list("*", "hr", "small", "list", "table", "row", "cell", "logo_scc", "logo_scc_small", "logo_nt", "logo_nt_small", "logo_zh", "logo_zh_small", "logo_idris", "logo_idris_small", "logo_eridani", "logo_eridani_small", "logo_zavod", "logo_zavod_small", "logo_hp", "logo_hp_small", "logo_be", "logo_golden", "logo_pvpolice", "logo_pvpolice_small", "logo_outereyes", "logo_outereyes_small", "twinsuns", "twinsuns_small", "raskara_sigil", "raskara_sigil_small", "barcode")
+	else if(is_fountain)
+		context["font_face"] = fountainfont
+		context["font_style"] = "italic"
+	else if(is_typewriter)
+		context["font_face"] = typewriterfont
+		context["font_style"] = "italic"
+		context["disabled_tags"] = list("*", "hr", "small", "list", "table", "row", "cell", "barcode")
+	else
+		context["font_face"] = deffont
+
+	var/list/languages = list()
+	for(var/key in GLOB.language_keys)
+		var/datum/language/language = GLOB.language_keys[key]
+		if(language?.written_style && user.say_understands(null, language))
+			languages += list(list(
+				"key" = key,
+				"short" = language.short,
+				"style" = language.written_style
+			))
+	context["languages"] = languages
+	return context
+
 /obj/item/paper/Topic(href, href_list)
 	..()
 	if(!usr || (usr.stat || usr.restrained()))
@@ -534,43 +673,20 @@
 			to_chat(usr, SPAN_INFO("There isn't enough space left on \the [src] to write anything."))
 			return
 
-		var/t =  sanitize(input("Enter what you want to write:", "Write", null, null) as message, free_space, extra = 0)
+		var/t = sanitize(tgui_input_text(usr, "Enter what you want to write:", "Write", max_length = free_space, multiline = TRUE, encode = FALSE, preview_context = get_writing_preview_context(usr)), free_space, extra = FALSE)
 
 		if(!t)
 			return
 
-		var/obj/item/i = usr.get_active_hand() // Check to see if he still got that darn pen, also check if he's using a crayon or pen.
-
-		if(!i && istype(loc, /obj/item/portable_typewriter))
-			var/obj/item/portable_typewriter/T = loc
-			if(T.pen)
-				i = T.pen
-
-		if(i && istype(i, /obj/item/portable_typewriter) || !i && istype(loc, /obj/item/portable_typewriter))
-			var/obj/item/portable_typewriter/T = i
-			if(T.pen)
-				i = T.pen
-
-		if(!i || !i.tool_behaviour == TOOL_PEN)
-			i = usr.get_inactive_hand()
+		var/obj/item/i = get_writing_implement(usr)
+		if(!i)
+			return
 		var/obj/item/clipboard/c
 		var/iscrayon = FALSE
 		var/isfountain = FALSE
 		var/istypewriter = FALSE
-		if(!i.tool_behaviour == TOOL_PEN)
-			if(usr.back && istype(usr.back,/obj/item/rig))
-				var/obj/item/rig/r = usr.back
-				var/obj/item/rig_module/device/pen/m = locate(/obj/item/rig_module/device/pen) in r.installed_modules
-				if(!r.offline && m)
-					i = m.device
-				else
-					return
-			if(istype(src.loc, /obj/item/clipboard))
-				c = src.loc
-				if(c.haspen)
-					i = c.haspen
-			else
-				return
+		if(istype(src.loc, /obj/item/clipboard))
+			c = src.loc
 
 		if(istype(i, /obj/item/pen/crayon))
 			iscrayon = TRUE
@@ -618,6 +734,7 @@
 			playsound(src, pick('sound/items/bureaucracy/pen1.ogg','sound/items/bureaucracy/pen2.ogg'), 20)
 
 		update_icon()
+		update_persistence_tracking(usr)
 		if(c)
 			c.update_icon()
 
@@ -647,7 +764,7 @@
 		tape.stick(src, user)
 		return
 
-	if((istype(attacking_item, /obj/item/paper) &&  !istype(src, /obj/item/paper/stickynotes/pad)) || istype(attacking_item, /obj/item/photo))
+	if(istype(attacking_item, /obj/item/paper) || istype(attacking_item, /obj/item/photo))
 		if (istype(attacking_item, /obj/item/paper/carbon))
 			var/obj/item/paper/carbon/C = attacking_item
 			if (!C.iscopy && !C.copied)
@@ -663,12 +780,13 @@
 		//TODO: Look into this stuff
 		if (istype(user, /mob/living/carbon/human))
 			var/mob/living/carbon/human/h_user = user
-			if (h_user.r_hand == src)
-				h_user.drop_from_inventory(src)
-				h_user.equip_to_slot_if_possible(B, slot_r_hand)
-			else if (h_user.l_hand == src)
-				h_user.drop_from_inventory(src)
-				h_user.equip_to_slot_if_possible(B, slot_l_hand)
+			if (src in h_user.get_held_items())
+				for(var/slot in h_user.held_item_slots)
+					var/datum/inventory_slot/inv_slot = h_user.held_item_slots[slot]
+					if((src == inv_slot?.holding))
+						h_user.drop_from_inventory(src)
+						h_user.equip_to_slot_if_possible(B, slot)
+						break
 			else if (h_user.l_store == src)
 				h_user.drop_from_inventory(src)
 				B.forceMove(h_user)
@@ -707,6 +825,7 @@
 		var/obj/item/pen/robopen/RP = attacking_item
 		if(istype(RP) && RP.mode == RENAME_PAPER)
 			RP.RenamePaper(user,src)
+			update_persistence_tracking(user)
 		else
 			var/datum/browser/paper_win = new(user, name, null, 450, 500, null, TRUE)
 			paper_win.set_content("<head><title>[capitalize_first_letters(name)]</title><style>body {background-color: [color];}</style></head><body>[info_links][stamps]</body>")
@@ -751,6 +870,7 @@
 		burnpaper(attacking_item, user)
 
 	update_icon()
+	update_persistence_tracking(user)
 	add_fingerprint(user)
 	return
 
@@ -848,17 +968,30 @@
 	var/list/content = list()
 	content["title"] = name
 	content["text"] = info
+	content["color"] = color
+	content["pixel_x"] = pixel_x
+	content["pixel_y"] = pixel_y
+	if(persistent_filing_cabinet_id)
+		content["filing_cabinet_id"] = persistent_filing_cabinet_id
 	return content
 
 /obj/item/paper/persistent_objects_apply_content(content, x, y, z)
 	set_content(content["title"], content["text"], adddefaultfont = FALSE)
+	if("color" in content)
+		color = content["color"]
+	persistent_filing_cabinet_id = content["filing_cabinet_id"]
 	src.x = x
 	src.y = y
 	src.z = z
-	for(var/obj/object in loc) // Pin to noticeboard
-		if(istype(object, /obj/structure/noticeboard))
-			var/obj/structure/noticeboard/notice_board = object
-			notice_board.add_papers_from_turf()
+	if(isnum(content["pixel_x"]))
+		pixel_x = content["pixel_x"]
+	if(isnum(content["pixel_y"]))
+		pixel_y = content["pixel_y"]
+	if(!persistent_filing_cabinet_id)
+		for(var/obj/object in loc) // Pin to noticeboard
+			if(istype(object, /obj/structure/noticeboard))
+				var/obj/structure/noticeboard/notice_board = object
+				notice_board.add_papers_from_turf()
 
 /*
 * Sticky notes
@@ -877,6 +1010,8 @@
 	free_space = MAX_MESSAGE_LEN //Smaller piece of paper means less space to write.
 	slot_flags = 0
 	item_flags = ITEM_FLAG_NO_BLUDGEON
+	/// Whether this note was deliberately stuck to something and should begin persisting once written on.
+	var/tmp/persistent_placement = FALSE
 
 /obj/item/paper/stickynotes/update_icon()
 	if(icon_state == "stickynote_scrap")
@@ -889,7 +1024,6 @@
 
 /obj/item/paper/stickynotes/persistent_objects_get_content()
 	var/list/content = ..()
-	content["color"] = color
 	content["pixel_x"] = pixel_x
 	content["pixel_y"] = pixel_y
 	return content
@@ -897,14 +1031,21 @@
 /obj/item/paper/stickynotes/persistent_objects_apply_content(content, x, y, z)
 	src.name = content["title"]
 	src.info = content["text"]
-	src.color = content["color"]
+	src.persistent_filing_cabinet_id = content["filing_cabinet_id"]
+	if("color" in content)
+		src.color = content["color"]
 	src.pixel_x = content["pixel_x"]
 	src.pixel_y = content["pixel_y"]
+	persistent_placement = TRUE
 	src.x = x
 	src.y = y
 	src.z = z
 
+/obj/item/paper/stickynotes/get_persistence_hint()
+	return persistence_hint("Written sticky notes placed in the world aboard the SCCV Horizon remain between rounds. Blank notes are not saved. Picking a note up cancels persistence. Written notes can also be archived in a filing cabinet's Long-Term storage.")
+
 /obj/item/paper/stickynotes/pickup()
+	persistent_placement = FALSE
 	SSpersistence.objectsDeregisterTrack(src)
 	..()
 
@@ -922,7 +1063,9 @@
 	if(!params || !prox)
 		return
 
-	SSpersistence.objectsRegisterTrack(src, ckey(user.key))
+	persistent_placement = TRUE
+	if(!is_blank())
+		SSpersistence.objectsRegisterTrack(src, ckey(user.key))
 	user.drop_from_inventory(src,source_turf)
 	if(params) //Parallels taped paper placement method, and avoids seeing stickynotes through walls
 		var/list/mouse_control = mouse_safe_xy(params)
@@ -939,41 +1082,99 @@
 			else if(dir_offset & SOUTH)
 				pixel_y -= 32
 
-/obj/item/paper/stickynotes/pad
+/obj/item/stickynote_pad
 	name = "sticky note pad"
 	desc = "A pad of densely packed sticky notes."
+	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "stickypad_full"
 	item_state = "stickynote"
+	contained_sprite = TRUE
+	throwforce = 0
 	w_class = WEIGHT_CLASS_SMALL
+	throw_range = 1
+	throw_speed = 1
+	layer = ABOVE_OBJ_LAYER
+	attack_verb = list("bapped")
+	color = COLOR_PALE_YELLOW
+	item_flags = ITEM_FLAG_NO_BLUDGEON
+	drop_sound = 'sound/items/drop/paper.ogg'
+	pickup_sound = 'sound/items/pickup/paper.ogg'
+	/// The number of sticky notes remaining in the pad.
 	var/papers = 25
+	/// The sticky note type dispensed by the pad.
 	var/paper_type = /obj/item/paper/stickynotes
 
-/obj/item/paper/stickynotes/pad/update_icon()
+/obj/item/stickynote_pad/Initialize(mapload)
+	var/obj/item/paper/paper_path = /obj/item/paper
+	persistent_objects_expiration_time_days = initial(paper_path.persistent_objects_expiration_time_days)
+	. = ..()
+	update_icon()
+
+/obj/item/stickynote_pad/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(!isturf(loc))
+		SSpersistence.objectsDeregisterTrack(src)
+
+/obj/item/stickynote_pad/update_icon()
 	if(papers <= 15)
 		icon_state = "stickypad_empty"
-	else if(papers <= 25)
+	else if(papers < initial(papers))
 		icon_state = "stickypad_used"
 	else
 		icon_state = "stickypad_full"
-	if(info)
-		icon_state = "[icon_state]_words"
 
-/obj/item/paper/stickynotes/pad/feedback_hints(mob/user, distance, is_adjacent)
+/obj/item/stickynote_pad/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "It has [papers] sticky note\s left."
 
-/obj/item/paper/stickynotes/pad/mechanics_hints()
+/obj/item/stickynote_pad/mechanics_hints()
 	. += ..()
 	. += "You can click it on grab intent to pick it up."
+	. += "You can return an unused sticky note to the pad by clicking the pad with it."
 
-/obj/item/paper/stickynotes/pad/attack_hand(mob/user)
+/obj/item/stickynote_pad/get_persistence_hint()
+	return persistence_hint("When left on the SCCV Horizon, this pad and its remaining sticky notes remain available between rounds. Picking it up or storing it removes it from persistence.")
+
+/obj/item/stickynote_pad/pickup(mob/user)
+	SSpersistence.objectsDeregisterTrack(src)
+	return ..()
+
+/obj/item/stickynote_pad/dropped(mob/user)
+	. = ..()
+	var/turf/pad_turf = get_turf(src)
+	if(isturf(loc) && pad_turf && is_station_level(pad_turf.z))
+		SSpersistence.objectsRegisterTrack(src, user ? ckey(user.key) : null)
+	else
+		SSpersistence.objectsDeregisterTrack(src)
+
+/obj/item/stickynote_pad/on_enter_storage(obj/item/storage/storage)
+	. = ..()
+	SSpersistence.objectsDeregisterTrack(src)
+
+/obj/item/stickynote_pad/attackby(obj/item/attacking_item, mob/user)
+	if(!istype(attacking_item, /obj/item/paper/stickynotes))
+		return ..()
+
+	var/obj/item/paper/stickynotes/sticky_note = attacking_item
+	if(!sticky_note.is_unused())
+		to_chat(user, SPAN_WARNING("You can only return an unused sticky note to [src]."))
+		return
+	if(papers >= initial(papers))
+		to_chat(user, SPAN_NOTICE("[src] is already full."))
+		return
+
+	user.drop_from_inventory(sticky_note, get_turf(src))
+	papers++
+	to_chat(user, SPAN_NOTICE("You return [sticky_note] to [src]."))
+	qdel(sticky_note)
+	update_icon()
+
+/obj/item/stickynote_pad/attack_hand(mob/user)
 	if(user.a_intent == I_GRAB)
 		return ..()
 
 	var/obj/item/paper/stickynotes/paper = new paper_type(get_turf(src))
-	paper.set_content("sticky note", info)
 	paper.color = color
-	info = null
 	user.put_in_hands(paper)
 	to_chat(user, SPAN_NOTICE("You pull \the [paper] off \the [src]."))
 	papers--
@@ -983,7 +1184,29 @@
 
 	update_icon()
 
-/obj/item/paper/stickynotes/pad/random/Initialize()
+/obj/item/stickynote_pad/persistent_objects_get_content()
+	var/list/content = ..()
+	content["papers"] = papers
+	content["color"] = color
+	content["pixel_x"] = pixel_x
+	content["pixel_y"] = pixel_y
+	return content
+
+/obj/item/stickynote_pad/persistent_objects_apply_content(content, x, y, z)
+	src.x = x
+	src.y = y
+	src.z = z
+	if(isnum(content["papers"]))
+		papers = clamp(content["papers"], 1, initial(papers))
+	if(content["color"])
+		color = content["color"]
+	if(isnum(content["pixel_x"]))
+		pixel_x = content["pixel_x"]
+	if(isnum(content["pixel_y"]))
+		pixel_y = content["pixel_y"]
+	update_icon()
+
+/obj/item/stickynote_pad/random/Initialize()
 	. = ..()
 	color = pick(COLOR_YELLOW_GRAY , COLOR_GREEN_GRAY, COLOR_BLUE_GRAY , COLOR_ORANGE, COLOR_PALE_PINK)
 

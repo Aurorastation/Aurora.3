@@ -190,7 +190,7 @@
 	base_surgery_time = 9 SECONDS
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 
-/singleton/surgery_step/internal/detach_organ/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component)
+/singleton/surgery_step/internal/detach_organ/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component, obj/item/tool)
 	return get_internal_organ_removal_skill_requirements(user, target, target_zone, FALSE, preferred_skill_component)
 
 /singleton/surgery_step/internal/detach_organ/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
@@ -258,7 +258,7 @@
 	base_surgery_time = 6 SECONDS
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 
-/singleton/surgery_step/internal/remove_organ/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component)
+/singleton/surgery_step/internal/remove_organ/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component, obj/item/tool)
 	return get_internal_organ_removal_skill_requirements(user, target, target_zone, TRUE, preferred_skill_component)
 
 /**
@@ -274,7 +274,7 @@
 		&& selected_organ.parent_organ == target_zone \
 		&& (organ_must_be_cut_away || !(selected_organ.status & ORGAN_ZOMBIFIED)) \
 		&& !!(selected_organ.status & ORGAN_CUT_AWAY) == !!organ_must_be_cut_away)
-		add_internal_organ_removal_skills(selected_organ, permitted_skills)
+		add_organ_surgery_skills(selected_organ, permitted_skills)
 	else
 		for(var/obj/item/organ/internal/organ in target.internal_organs)
 			if(organ.parent_organ != target_zone)
@@ -283,19 +283,9 @@
 				continue
 			if(!!(organ.status & ORGAN_CUT_AWAY) != !!organ_must_be_cut_away)
 				continue
-			add_internal_organ_removal_skills(organ, permitted_skills)
+			add_organ_surgery_skills(organ, permitted_skills)
 
 	return get_alternative_surgery_skill_requirements(user, permitted_skills, SKILL_LEVEL_TRAINED, preferred_skill_component)
-
-/singleton/surgery_step/internal/proc/add_internal_organ_removal_skills(obj/item/organ/organ, list/permitted_skills)
-	if(BP_IS_ROBOTIC(organ) || organ.robotic >= ROBOTIC_MECHANICAL)
-		permitted_skills |= ROBOTICS_SKILL_COMPONENT
-	else if(organ.organ_tag == BP_BRAIN \
-		|| (organ.status & ORGAN_ASSISTED) \
-		|| organ.robotic >= ROBOTIC_ASSISTED)
-		permitted_skills |= list(SURGERY_SKILL_COMPONENT, ROBOTICS_SKILL_COMPONENT)
-	else
-		permitted_skills |= SURGERY_SKILL_COMPONENT
 
 /singleton/surgery_step/internal/remove_organ/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!..())
@@ -354,6 +344,9 @@
 	)
 	base_surgery_time = 6 SECONDS
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
+
+/singleton/surgery_step/internal/replace_organ/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component, obj/item/tool)
+	return get_organ_surgery_skill_requirements(user, tool, SKILL_LEVEL_TRAINED, preferred_skill_component)
 
 /singleton/surgery_step/internal/replace_organ/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!..())
@@ -458,6 +451,17 @@
 	)
 	base_surgery_time = 10 SECONDS
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
+
+/singleton/surgery_step/internal/attach_organ/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component, obj/item/tool)
+	var/obj/item/organ/selected_organ = target.internal_organs_by_name[target.op_stage.current_organ]
+	if(selected_organ && (selected_organ.status & ORGAN_CUT_AWAY) && !BP_IS_ROBOTIC(selected_organ) && selected_organ.parent_organ == target_zone)
+		return get_organ_surgery_skill_requirements(user, selected_organ, SKILL_LEVEL_TRAINED, preferred_skill_component)
+
+	var/list/permitted_skills = list()
+	for(var/obj/item/organ/internal/organ in target.internal_organs)
+		if((organ.status & ORGAN_CUT_AWAY) && !BP_IS_ROBOTIC(organ) && organ.parent_organ == target_zone)
+			add_organ_surgery_skills(organ, permitted_skills)
+	return get_alternative_surgery_skill_requirements(user, permitted_skills, SKILL_LEVEL_TRAINED, preferred_skill_component)
 
 /singleton/surgery_step/internal/attach_organ/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!..())

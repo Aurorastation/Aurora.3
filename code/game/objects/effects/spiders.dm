@@ -57,8 +57,12 @@
 		return TRUE
 	if(mover?.movement_type & PHASING)
 		return TRUE
-	if(istype(mover, /mob/living/simple_animal/hostile/giant_spider) || (mover.pulledby && istype(mover.pulledby, /mob/living/simple_animal/hostile/giant_spider)))
+	if(istype(mover, /mob/living/simple_animal/hostile/giant_spider))
 		return TRUE
+	else if(mover.grabbed_by)
+		for(var/obj/item/grab/G as anything in mover.grabbed_by)
+			if(istype(G.grabber, /mob/living/simple_animal/hostile/giant_spider))
+				return TRUE
 	else if(istype(mover, /mob/living))
 		if(prob(50))
 			to_chat(mover, SPAN_WARNING("You get stuck in \the [src] for a moment."))
@@ -161,7 +165,7 @@
 		..()
 
 /obj/effect/spider/spiderling/proc/die()
-	visible_message(SPAN_WARNING("\The [src] dies!"))
+	visible_message(SPAN_WARNING("\The [src] dies!"), visible_message_flags = LOCAL_MESSAGE)
 	new /obj/effect/decal/cleanable/spiderling_remains(loc)
 	qdel(src)
 
@@ -171,13 +175,42 @@
 	travelling_in_vent = FALSE
 	vent_travel_generation++
 
+/// Reserve one trip while waiting at the vent. A jar can cancel it at any point.
+/obj/effect/spider/spiderling/proc/travel_through_vent(obj/structure/machinery/atmospherics/unary/vent_pump/exit_vent)
+	set waitfor = FALSE
+
+	travelling_in_vent = TRUE
+	var/generation = vent_travel_generation
+	sleep(rand(2 SECONDS, 6 SECONDS))
+	if(QDELETED(src) || generation != vent_travel_generation)
+		return
+	if(QDELETED(entry_vent) || entry_vent.welded || !isturf(loc) || !Adjacent(entry_vent) || QDELETED(exit_vent) || exit_vent.welded)
+		stop_automated_movement()
+		return
+
+	var/turf/origin = get_turf(entry_vent)
+	var/travel_time = max(0, round(get_dist(loc, exit_vent.loc) / 2))
+	// Moving through the normal path updates the larva's plane across decks.
+	forceMove(exit_vent)
+	sleep(travel_time)
+	if(QDELETED(src) || generation != vent_travel_generation)
+		return
+	if(!QDELETED(exit_vent) && !exit_vent.welded)
+		if(prob(50))
+			visible_message(SPAN_NOTICE("You hear something squeezing through the ventilation ducts."), vision_distance = 2, visible_message_flags = LOCAL_MESSAGE)
+		sleep(travel_time)
+		if(QDELETED(src) || generation != vent_travel_generation)
+			return
+
+	var/turf/destination = (QDELETED(exit_vent) || exit_vent.welded) ? origin : get_turf(exit_vent)
+	stop_automated_movement()
+	forceMove(destination)
+	var/area/new_area = get_area(src)
+	new_area?.Entered(src)
+
 /obj/effect/spider/spiderling/process()
-	if(travelling_in_vent)
-		if(istype(src.loc, /turf))
-			travelling_in_vent = FALSE
-			entry_vent = null
-	else if(entry_vent)
-		if(get_dist(src, entry_vent) <= 1)
+	if(entry_vent || travelling_in_vent)
+		if(!travelling_in_vent && Adjacent(entry_vent))
 			if(entry_vent.network && entry_vent.network.normal_members.len)
 				var/list/vents = list()
 				for(var/obj/structure/machinery/atmospherics/unary/vent_pump/temp_vent in entry_vent.network.normal_members)
@@ -185,37 +218,7 @@
 				if(!vents.len)
 					entry_vent = null
 					return
-				var/obj/structure/machinery/atmospherics/unary/vent_pump/exit_vent = pick(vents)
-				var/current_vent_travel_generation = vent_travel_generation
-
-				spawn(rand(20,60))
-					if(!QDELETED(src) && current_vent_travel_generation == vent_travel_generation)
-						var/travel_time = round(get_dist(loc, exit_vent.loc) / 2)
-						travelling_in_vent = TRUE
-						loc = exit_vent
-						spawn(travel_time)
-							if(!QDELETED(src) && current_vent_travel_generation == vent_travel_generation)
-								if(!exit_vent || exit_vent.welded)
-									loc = entry_vent
-									entry_vent = null
-									return
-
-								if(prob(50))
-									visible_message(SPAN_NOTICE("You hear something squeezing through the ventilation ducts."), range = 2)
-								sleep(travel_time)
-								// It's possible for the grem to get qdel'd during the sleep above this line.
-								if(QDELETED(src))
-									return
-
-								if(!exit_vent || exit_vent.welded)
-									loc = entry_vent
-									entry_vent = null
-									return
-								loc = exit_vent.loc
-								entry_vent = null
-								var/area/new_area = get_area(loc)
-								if(new_area)
-									new_area.Entered(src)
+				travel_through_vent(pick(vents))
 			else
 				entry_vent = null
 	else if(prob(25) && isturf(loc))
@@ -224,7 +227,7 @@
 			var/target_atom = pick(nearby)
 			GLOB.move_manager.move_to(src, target_atom, 0, 5)
 			if(prob(25))
-				src.visible_message(SPAN_NOTICE("\The [src] skitters[pick(" away"," around","")]."))
+				src.visible_message(SPAN_NOTICE("\The [src] skitters[pick(" away"," around","")]."), visible_message_flags = LOCAL_MESSAGE)
 	else if(prob(5))
 		//vent crawl!
 		for(var/obj/structure/machinery/atmospherics/unary/vent_pump/v in view(7,src))
@@ -239,7 +242,7 @@
 		qdel(src)
 
 	else if(prob(1))
-		src.visible_message(SPAN_NOTICE("\The [src] skitters."))
+		src.visible_message(SPAN_NOTICE("\The [src] skitters."), visible_message_flags = LOCAL_MESSAGE)
 
 	if(can_mature)
 		growth_level += (rand(0, 1) * growth_rate)
@@ -248,12 +251,12 @@
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	user.do_attack_animation(src)
 	if(prob(20))
-		visible_message(SPAN_WARNING("\The [user] tries to stomp on \the [src], but misses!"))
+		visible_message(SPAN_WARNING("\The [user] tries to stomp on \the [src], but misses!"), visible_message_flags = LOCAL_MESSAGE)
 		var/list/nearby = oview(2, src)
 		if(length(nearby))
 			GLOB.move_manager.move_to(src, pick(nearby), 0, 2)
 			return
-	visible_message(SPAN_WARNING("\The [user] stomps \the [src] dead!"))
+	visible_message(SPAN_WARNING("\The [user] stomps \the [src] dead!"), visible_message_flags = LOCAL_MESSAGE)
 	die()
 
 /obj/effect/spider/spiderling/attackby(obj/item/attacking_item, mob/user)
@@ -281,7 +284,7 @@
 	icon_state = pick("cocoon1","cocoon2","cocoon3")
 
 /obj/effect/spider/cocoon/Destroy()
-	src.visible_message(SPAN_WARNING("\The [src] splits open."))
+	src.visible_message(SPAN_WARNING("\The [src] splits open."), visible_message_flags = LOCAL_MESSAGE)
 	for(var/atom/movable/A in contents)
 		A.forceMove(src.loc)
 	return ..()

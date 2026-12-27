@@ -1,6 +1,6 @@
 // explosion logic is in code/controllers/Processes/explosives.dm now
 
-/proc/explosion(turf/epicenter, devastation_range, heavy_impact_range, light_impact_range, flash_range, adminlog = 1, z_transfer = UP|DOWN, spreading = GLOB.config.use_spreading_explosions, mob/source_mob, source_name = "an explosion")
+/proc/explosion(turf/epicenter, devastation_range, heavy_impact_range, light_impact_range, flash_range, adminlog = 1, z_transfer = UP|DOWN, spreading = GLOB.config.use_spreading_explosions, mob/source_mob, source_name = "an explosion", datum/callback/completion_callback)
 	UNLINT(src = null)	//so we don't abort once src is deleted
 	var/datum/explosiondata/data = new
 	data.epicenter = epicenter
@@ -21,6 +21,7 @@
 	data.power_falloff = data.rec_pow / max(1, light_impact_range + 2)
 	data.source_mob = source_mob
 	data.source_name = source_name
+	data.completion_callback = completion_callback
 
 	// queue work
 	SSexplosives.queue(data)

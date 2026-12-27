@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/izharshan
+	starting_education = /singleton/education/offship/soldier
 	short_name = "izharshan_crew"
 	name = "Izharshan Crewman"
 	desc = "Quartermaster, Vesselhide, Gunner or mere Crew, whatever your role is, you will obey your captain, for your pirate clan and fleet, the Izharshan. NOT AN ANTAGONIST! Do not act as such."
@@ -21,6 +22,7 @@
 	has_idris_account = FALSE
 
 /datum/ghostspawner/human/izharshan/captain
+	starting_education = /singleton/education/offship/officer
 	short_name = "izharshan_captain"
 	name = "Izharshan Captain"
 	desc = "Lead your ship for the honor and wealth of pirate clan and fleet Izharshan. Your ship has poor side armor, so be careful threatening ships with bigger guns, but your flechettes can intimidate the rest. If all else fails, you can bring the entire ship into boarding range. NOT AN ANTAGONIST! Do not act as such."
@@ -61,7 +63,7 @@
 	)
 
 /obj/outfit/admin/izharshan/get_id_access()
-	return list(/datum/access/unathi_pirate::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/unathi_pirate::id, /datum/access/horizon/external_airlocks::id)
 
 /obj/outfit/admin/izharshan/captain
 	name = "Izharshan Captain"

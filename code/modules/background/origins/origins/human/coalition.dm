@@ -34,8 +34,11 @@
 
 /singleton/origin_item/origin/himeo/on_apply(mob/living/carbon/human/H)
 	. = ..()
-	H.default_lighting_alpha = LIGHTING_PLANE_ALPHA_VERY_VISIBLE
-	H.AddElement(/datum/element/light_sensitivity)
+	H.default_lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
+
+/singleton/origin_item/origin/himeo/on_remove(mob/living/carbon/human/H)
+	. = ..()
+	H.default_lighting_cutoff = H.species.default_lighting_cutoff
 
 /singleton/origin_item/origin/vysoka
 	name = "Free System of Vysoka"
@@ -69,15 +72,6 @@
 	possible_religions = list(RELIGION_NONE, RELIGION_CHRISTIANITY, RELIGION_ISLAM, RELIGION_BUDDHISM, RELIGION_HINDU, RELIGION_TAOISM, RELIGION_JUDAISM, RELIGION_SIKHISM, RELIGION_OTHER)
 	origin_traits_descriptions = list("have a small resistance to radiation")
 
-/singleton/origin_item/origin/gadpathur/on_apply(var/mob/living/carbon/human/H)
-	. = ..()
-	H.AddComponent(/datum/component/armor, list(RAD = ARMOR_RAD_MINOR))
-
-/singleton/origin_item/origin/gadpathur/on_remove(mob/living/carbon/human/H)
-	. = ..()
-	var/datum/component/armor/armor_component = H.GetComponent(/datum/component/armor)
-	qdel(armor_component)
-
 /singleton/origin_item/origin/gadpathur_exile
 	name = "Gadpathurian Exile"
 	desc = "As an exile from Gadpathur you are, above all other things, a failure. A failure to meet the standards of Gadpathurian society found unworthy of defending it from the Solarian imperialists. You are a weakness that the planet and its people cannot afford to keep around, lest you compromise its defense. Stripped over everything that makes you Gadpathurian and cast aside to the Republic of Biesel or Coalition of Colonies, it is now up to you -- and you alone -- to make something of yourself despite your status as a failure. The one certainty is that your home will not take you back, no matter what you do."
@@ -85,15 +79,6 @@
 	possible_citizenships = list(CITIZENSHIP_COALITION, CITIZENSHIP_BIESEL)
 	possible_religions = RELIGIONS_COALITION
 	origin_traits_descriptions = list("have a small resistance to radiation")
-
-/singleton/origin_item/origin/gadpathur_exile/on_apply(var/mob/living/carbon/human/H)
-	. = ..()
-	H.AddComponent(/datum/component/armor, list(RAD = ARMOR_RAD_MINOR))
-
-/singleton/origin_item/origin/gadpathur_exile/on_remove(mob/living/carbon/human/H)
-	. = ..()
-	var/datum/component/armor/armor_component = H.GetComponent(/datum/component/armor)
-	qdel(armor_component)
 
 /singleton/origin_item/origin/assunzione
 	name = "Republic of Assunzione"
@@ -103,10 +88,6 @@
 	possible_citizenships = CITIZENSHIPS_COALITION
 	possible_religions = list(RELIGION_LUCEISM)
 	origin_traits_descriptions = list("tend to feel nervous in the dark")
-
-/singleton/origin_item/origin/assunzione/on_apply(mob/living/carbon/human/H)
-	. = ..()
-	H.AddElement(/datum/element/dark_afraid)
 
 /singleton/origin_item/origin/ncf
 	name = "Non-Coalition Frontier"

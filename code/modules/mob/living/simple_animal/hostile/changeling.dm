@@ -30,7 +30,7 @@
 	ranged = 1
 	projectiletype = /obj/projectile/bonedart/ling
 	projectilesound = 'sound/weapons/bloodyslice.ogg'
-	resist_mod = 15
+	mob_strength = MOB_STRENGTH_VERY_STRONG
 	mob_size = 25
 	environment_smash = 2
 	attacktext = "mangles"
@@ -38,7 +38,7 @@
 	attack_sound = 'sound/weapons/bloodyslice.ogg'
 	emote_sounds = list('sound/effects/creatures/bear_loud_1.ogg', 'sound/effects/creatures/bear_loud_2.ogg', 'sound/effects/creatures/bear_loud_3.ogg', 'sound/effects/creatures/bear_loud_4.ogg')
 
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 
 	minbodytemp = 0
 	maxbodytemp = 350
@@ -137,8 +137,9 @@
 	src.is_devouring = FALSE
 	return
 
-/mob/living/simple_animal/hostile/true_changeling/attempt_grab(var/mob/living/grabber)
-	to_chat(grabber, SPAN_WARNING("\The [src] contorts and shifts away from you when you try to grab it!"))
+/mob/living/simple_animal/hostile/true_changeling/handle_grab_interaction(mob/user)
+	. = ..()
+	to_chat(user, SPAN_WARNING("\The [src] contorts and shifts away from you when you try to grab it!"))
 	return FALSE
 
 /mob/living/simple_animal/hostile/lesser_changeling
@@ -168,7 +169,7 @@
 	attack_sound = 'sound/weapons/bloodyslice.ogg'
 	attack_vis_effect = ATTACK_EFFECT_SLASH
 
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 
 	pass_flags = PASSTABLE
 

@@ -1,8 +1,8 @@
 /datum/gear/cosmetic
 	display_name = "handheld mirror"
 	path = /obj/item/mirror
-	sort_category = "Cosmetics"
-	slot = slot_in_backpack
+	misc_tags = list("Cosmetics")
+	slot = slot_in_backpack_str
 
 /datum/gear/cosmetic/haircomb
 	display_name = "comb"

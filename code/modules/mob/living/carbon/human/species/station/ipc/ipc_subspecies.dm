@@ -38,6 +38,9 @@
 	eyes = "eyes_s"
 	show_ssd = "completely quiescent"
 
+	warning_low_pressure = 60
+	hazard_low_pressure = 20
+
 	heat_level_1 = 500
 	heat_level_2 = 1000
 	heat_level_3 = 2000
@@ -132,7 +135,6 @@
 	name = SPECIES_IPC_G1
 	short_name = "ind"
 	name_plural = "Industrials"
-	bald = 1
 	bodytype = BODYTYPE_IPC_INDUSTRIAL
 	species_height = HEIGHT_CLASS_HUGE
 	height_min = 180
@@ -144,17 +146,16 @@
 	burn_mod = 1.1
 
 	grab_mod = 0.8 // Big, easy to grab onto
-	resist_mod = 10 // Good luck wrestling against this powerhouse.
 
 	slowdown = 2
 
 	blurb = "The first commercialized attempt Hephaestus Industries made at an industrial-type IPC. Designed for extra durability and increased weight loads, the first generation Industrial was considered a success, though it possessed some issues. A limited power cell and actuators designed for heavy lifting and not locomotion resulted in a slow and frequently charging machine. A special addition to the chassis makes up for these drawbacks - the ability to simply slot a suit cooling unit onto the model's back and make use of its built-in heat transferal conduits, allowing the Industrial to perform EVA without any extra peripherals such as a voidsuit."
 
-	icobase = 'icons/mob/human_races/ipc/r_industrial.dmi'
-	deform = 'icons/mob/human_races/ipc/r_industrial.dmi'
-	preview_icon = 'icons/mob/human_races/ipc/industrial_preview.dmi'
+	icobase = 'icons/mob/human_races/ipc/r_g1_industrial.dmi'
+	deform = 'icons/mob/human_races/ipc/r_g1_industrial.dmi'
+	preview_icon = 'icons/mob/human_races/ipc/g1_industrial_preview.dmi'
 
-	eyes = "eyes_industry"
+	eyes = "g1_eyes"
 	show_ssd = "completely quiescent"
 
 	has_limbs = list(
@@ -172,11 +173,15 @@
 		)
 
 	flags = IS_IPC | ACCEPTS_COOLER
-	appearance_flags = HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
+	appearance_flags = HAS_HAIR_COLOR |HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
 
 	maneuvers = list(
-		/singleton/maneuver/leap/industrial
+		/singleton/maneuver/leap/industrial,
+		/singleton/maneuver/kick
 	)
+
+	warning_low_pressure = 40
+	hazard_low_pressure = -1
 
 	heat_level_1 = 800
 	heat_level_2 = 1600
@@ -213,6 +218,32 @@
 /datum/species/machine/industrial/get_light_color()
 	return LIGHT_COLOR_TUNGSTEN
 
+/datum/species/machine/industrial/handle_strip(var/mob/user, var/mob/living/carbon/human/H, var/action)
+	if(action != "internal_storage" || !H.can_strip(user) || H.species != src)
+		return
+	var/obj/item/organ/internal/machine/internal_storage/organ = H.internal_organs_by_name[BP_INTERNAL_STORAGE]
+	var/obj/item/storage/internal_storage/storage = organ?.storage
+	if(!storage)
+		return
+	if(!organ.is_externally_accessible())
+		to_chat(user, SPAN_WARNING("\The [H]'s internal storage hatch is locked."))
+		return
+	H.visible_message(SPAN_WARNING("\The [user] is trying to search \the [H]'s internal storage!"))
+	if(!do_after(user, HUMAN_STRIP_DELAY, H, do_flags = DO_EQUIP))
+		return
+	if(!H.can_strip(user) || H.species != src || QDELETED(organ) || QDELETED(storage) || !organ.is_externally_accessible() || H.internal_organs_by_name[BP_INTERNAL_STORAGE] != organ || organ.storage != storage || storage.loc != organ)
+		return
+	if(organ.is_broken())
+		to_chat(user, SPAN_WARNING("The hatch to the internal storage is completely destroyed!"))
+		return
+	H.strip_menu?.open_storage(user, storage)
+
+/datum/species/machine/industrial/get_strip_actions(var/mob/living/carbon/human/H)
+	var/obj/item/organ/internal/machine/internal_storage/organ = H.internal_organs_by_name[BP_INTERNAL_STORAGE]
+	if(organ?.storage)
+		return list("internal_storage" = "Search internal storage")
+	return list()
+
 /datum/species/machine/industrial/handle_death(var/mob/living/carbon/human/H)
 	return
 
@@ -245,7 +276,6 @@
 	burn_mod = 0.5
 
 	grab_mod = 0.9
-	resist_mod = 10
 
 	flash_mod = 0
 	siemens_coefficient = 0
@@ -340,18 +370,17 @@
 	short_name = "hif"
 	bodytype = BODYTYPE_IPC_INDUSTRIAL
 
-	icobase = 'icons/mob/human_races/ipc/r_ind_hephaestus.dmi'
-	deform = 'icons/mob/human_races/ipc/r_ind_hephaestus.dmi'
-	preview_icon = 'icons/mob/human_races/ipc/ind_hephaestus_preview.dmi'
+	icobase = 'icons/mob/human_races/ipc/r_g2_industrial.dmi'
+	deform = 'icons/mob/human_races/ipc/r_g2_industrial.dmi'
+	preview_icon = 'icons/mob/human_races/ipc/g2_industrial_preview.dmi'
 
-	eyes = "heph_eyes"
+	eyes = "g2_eyes"
 
 	unarmed_types = list(/datum/unarmed_attack/industrial/heavy, /datum/unarmed_attack/palm/industrial)
 
 	slowdown = 1
 	brute_mod = 0.9
 	grab_mod = 0.7 // Bulkier and bigger than the G1
-	resist_mod = 12 // Overall stronger than G1
 
 	heat_level_1 = 1000
 	heat_level_2 = 2000
@@ -502,7 +531,9 @@
 
 	brute_mod = 0.9
 	grab_mod = 0.9
-	resist_mod = 8
+
+	warning_low_pressure = -1
+	hazard_low_pressure = -1
 
 	cold_level_1 = -1 //RaceDefault 50 Default -1
 	cold_level_2 = -1 //RaceDefault -1 Default -1
@@ -597,9 +628,8 @@
 	standing_jump_range = 3
 
 	grab_mod = 1.1 // Smooth, fast
-	resist_mod = 4 // Not super strong, but still rather strong
 
-	appearance_flags = HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
+	appearance_flags = HAS_HAIR_COLOR | HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
 	flags = IS_IPC | NO_SLIP
 
 	examine_color = "#ff00ff"
@@ -639,7 +669,8 @@
 		/mob/living/carbon/human/proc/check_tag
 		)
 	maneuvers = list(
-		/singleton/maneuver/leap/zenghu
+		/singleton/maneuver/leap/zenghu,
+		/singleton/maneuver/kick
 	)
 
 	machine_ui_theme = "zenghu"
@@ -664,7 +695,6 @@
 
 	brute_mod = 1.2
 	grab_mod = 1.1
-	resist_mod = 4
 	num_alternate_languages = 3
 
 	appearance_flags = HAS_HAIR_COLOR | HAS_UNDERWEAR | HAS_SOCKS

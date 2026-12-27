@@ -23,7 +23,9 @@
 	anchored = TRUE
 	buckle_dir = SOUTH
 	buckle_lying = 1
+	surface_height = 8
 	build_amt = 2
+	supports_painting = TRUE
 	pass_flags_self = PASSTABLE
 	var/singleton/material/padding_material
 
@@ -41,11 +43,8 @@
 	var/held_item = null
 	slowdown = 2.5
 
-	/// Shit for wheelchairs. Doesn't really get used here, but it's for code cleanliness.
-	var/driving = FALSE
-	var/mob/living/pulling = null
-	/// Check for fire-extinguisher-driven chairs
-	var/propelled = 0
+	var/driving = FALSE // Shit for wheelchairs. Doesn't really get used here, but it's for code cleanliness.
+	var/propelled = 0 // Check for fire-extinguisher-driven chairs
 
 /obj/structure/bed/mechanics_hints()
 	. = list()
@@ -106,6 +105,7 @@
 	// Padding overlay.
 	if(padding_material)
 		generate_overlay_cache(padding_material, CACHE_TYPE_PADDING, apply_painted_colour = TRUE)
+	update_emissive_block()
 
 /obj/structure/bed/proc/generate_overlay_cache(var/new_material, var/cache_type, var/cache_layer = layer, var/apply_painted_colour = FALSE) // Cache type refers to what cache we're making. Material type refers if we're taking from the padding or the chair material itself.
 	var/singleton/material/overlay_material = new_material
@@ -126,7 +126,7 @@
 			else if(overlay_material.icon_colour) // Either that, or just fall back on the regular material color.
 				I.color = overlay_material.icon_colour
 		furniture_cache[cache_key] = I
-	AddOverlays(furniture_cache[cache_key]) // Use image from cache key!
+	AddOverlaysWithEmissiveBlocker(furniture_cache[cache_key]) // Use image from cache key!
 
 /obj/structure/bed/proc/generate_strings(padding_update = FALSE)
 	if(material_alteration & MATERIAL_ALTERATION_NAME)
@@ -162,6 +162,25 @@
 			if (prob(5))
 				qdel(src)
 				return
+
+/obj/structure/bed/grab_attack(obj/item/grab/G, mob/user)
+	var/mob/living/grabbed = G.grabbed
+	if(!istype(grabbed))
+		return FALSE
+	user.visible_message(SPAN_NOTICE("[user] attempts to buckle [grabbed] into \the [src]!"))
+	if(do_after(user, 2 SECONDS, grabbed, DO_UNIQUE))
+		if(grabbed != G.grabbed)
+			return FALSE
+		grabbed.forceMove(loc)
+		spawn(0)
+			if(buckle(grabbed, user))
+				grabbed.visible_message(\
+					SPAN_DANGER("[grabbed.name] is buckled to [src] by [user.name]!"),\
+					SPAN_DANGER("You are buckled to [src] by [user.name]!"),\
+					SPAN_NOTICE("You hear metal clanking."))
+		qdel(G)
+		return TRUE
+	return FALSE
 
 /obj/structure/bed/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.tool_behaviour == TOOL_WRENCH)
@@ -216,20 +235,6 @@
 			to_chat(user, "You fasten \the [src] to the floor.")
 		playsound(src, 'sound/items/Screwdriver.ogg', 100, 1)
 
-	else if(istype(attacking_item, /obj/item/grab))
-		var/obj/item/grab/G = attacking_item
-		var/mob/living/affecting = G.affecting
-		user.visible_message(SPAN_NOTICE("[user] attempts to buckle [affecting] into \the [src]!"))
-		if(do_after(user, 2 SECONDS, affecting, DO_UNIQUE))
-			affecting.forceMove(loc)
-			spawn(0)
-				if(buckle(affecting, user))
-					affecting.visible_message(\
-						SPAN_DANGER("[affecting.name] is buckled to [src] by [user.name]!"),\
-						SPAN_DANGER("You are buckled to [src] by [user.name]!"),\
-						SPAN_NOTICE("You hear metal clanking."))
-			qdel(attacking_item)
-
 	else if(istype(attacking_item, /obj/item/gripper) && buckled)
 		var/obj/item/gripper/G = attacking_item
 		if(!G.wrapped)
@@ -276,9 +281,7 @@
 	if(buckled && !istype(src, /obj/structure/bed/roller))
 		var/mob/living/occupant = buckled
 		if(!driving)
-			occupant.buckled_to = null
-			occupant.Move(src.loc)
-			occupant.buckled_to = src
+			occupant.move_with_buckle(src.loc)
 			if (occupant && (src.loc != occupant.loc))
 				if (propelled)
 					for (var/mob/O in src.loc)
@@ -286,10 +289,6 @@
 							Collide(O)
 				else
 					unbuckle()
-			if (pulling && (get_dist(src, pulling) > 1))
-				pulling.pulledby = null
-				to_chat(pulling, SPAN_WARNING("You lost your grip!"))
-				pulling = null
 		else
 			if (occupant && (src.loc != occupant.loc))
 				src.forceMove(occupant.loc) // Failsafe to make sure the wheelchair stays beneath the occupant after driving
@@ -299,15 +298,26 @@
 	if(!buckled)
 		return
 
-	if(propelled || (pulling && (pulling.a_intent == I_HURT)))
-		var/mob/living/occupant = unbuckle()
+	var/harm_intent = FALSE
+	var/obj/item/grab/harm_grab
 
-		if (pulling && (pulling.a_intent == I_HURT))
-			occupant.throw_at(A, 3, 3, pulling)
+	if(!propelled && LAZYLEN(grabbed_by))
+		for(var/obj/item/grab/G as anything in grabbed_by)
+			if(G.grabber.a_intent == I_HURT)
+				harm_intent = TRUE
+				harm_grab = G
+				break
+
+	if(propelled || harm_intent)
+		var/mob/living/occupant = unbuckle()
+		var/mob/living/grabber = harm_grab.grabber
+
+		if (harm_intent)
+			occupant.throw_at(A, 3, 3, grabber)
 		else if (propelled)
 			occupant.throw_at(A, 3, propelled)
 
-		var/def_zone = ran_zone()
+		var/def_zone = ran_zone(occupant)
 		occupant.throw_at(A, 3, propelled)
 		occupant.apply_effect(6, STUN)
 		occupant.apply_effect(6, WEAKEN)
@@ -316,17 +326,17 @@
 		playsound(src.loc, "punch", 50, 1, -1)
 		if(isliving(A))
 			var/mob/living/victim = A
-			def_zone = ran_zone()
+			def_zone = ran_zone(victim)
 			victim.apply_effect(6, STUN)
 			victim.apply_effect(6, WEAKEN)
 			victim.apply_effect(6, STUTTER)
 			victim.apply_damage(10, DAMAGE_BRUTE, def_zone)
 
-		if(pulling)
-			occupant.visible_message(SPAN_DANGER("[pulling] has thrusted \the [name] into \the [A], throwing \the [occupant] out of it!"))
-			pulling.attack_log += "\[[time_stamp()]\]<span class='warning'> Crashed [occupant.name]'s ([occupant.ckey]) [name] into \a [A]</span>"
-			occupant.attack_log += "\[[time_stamp()]\]<font color='orange'> Thrusted into \a [A] by [pulling.name] ([pulling.ckey]) with \the [name]</font>"
-			msg_admin_attack("[pulling.name] ([pulling.ckey]) has thrusted [occupant.name]'s ([occupant.ckey]) [name] into \a [A] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[pulling.x];Y=[pulling.y];Z=[pulling.z]'>JMP</a>)",ckey=key_name(pulling),ckey_target=key_name(occupant))
+		if(harm_intent)
+			occupant.visible_message(SPAN_DANGER("[grabber] has thrusted \the [name] into \the [A], throwing \the [occupant] out of it!"))
+			grabber.attack_log += "\[[time_stamp()]\]<span class='warning'> Crashed [occupant.name]'s ([occupant.ckey]) [name] into \a [A]</span>"
+			occupant.attack_log += "\[[time_stamp()]\]<font color='orange'> Thrusted into \a [A] by [grabber.name] ([grabber.ckey]) with \the [name]</font>"
+			msg_admin_attack("[grabber.name] ([grabber.ckey]) has thrusted [occupant.name]'s ([occupant.ckey]) [name] into \a [A] (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[grabber.x];Y=[grabber.y];Z=[grabber.z]'>JMP</a>)",ckey=key_name(grabber),ckey_target=key_name(occupant))
 		else
 			occupant.visible_message(SPAN_DANGER("[occupant] crashed into \the [A]!"))
 
@@ -348,22 +358,11 @@
 
 /obj/structure/bed/padded/bunk
 	pixel_y = 16
-	var/sleeby_shift = 16
+	surface_height = 16
 
-/obj/structure/bed/padded/bunk/post_buckle(atom/movable/MA)
+/obj/structure/bed/padded/bunk/post_buckle(atom/movable/occupant)
 	. = ..()
-	if(MA == buckled)
-		if(istype(MA, /mob/living))
-			var/mob/living/M = MA
-			M.old_y = sleeby_shift
-		buckled.pixel_y = sleeby_shift
-		update_icon()
-	else
-		if(istype(MA, /mob/living))
-			var/mob/living/M = MA
-			M.old_y = 0
-		MA.pixel_y = 0
-		update_icon()
+	update_icon()
 
 /obj/structure/bed/aqua
 	name = "aquabed"
@@ -385,9 +384,11 @@
 	icon_state = "standard_down"
 	item_state = "rollerbed"
 	anchored = FALSE
+	surface_height = 0
 	makes_rolling_sound = TRUE
 	base_icon = "standard"
 	held_item = /obj/item/roller
+	movable_flags = MOVABLE_FLAG_WHEELED
 	var/obj/item/reagent_containers/beaker
 	var/obj/item/vitals_monitor/vitals
 	var/obj/item/paper/medscan
@@ -407,11 +408,15 @@
 		/obj/item/reagent_containers/blood,
 		/obj/item/reagent_containers/glass/beaker,
 		/obj/item/reagent_containers/glass/bottle)
-	var/patient_shift = 9 //How much are mobs moved up when they are buckled_to.
+	/// Fraction of a buckled occupant's effective mass that counts toward pulling load.
+	var/buckled_mass_multiplier = 0.5
 	slowdown = 0
+	surgery_surface = TRUE
+	surgery_odds_modifier = -20
 
 /obj/structure/bed/roller/Initialize()
 	. = ..()
+	AddElement(/datum/element/elevation, 9, affects_walkers = FALSE)
 	LAZYADD(can_buckle, /obj/structure/closet/body_bag)
 
 /obj/structure/bed/roller/Destroy()
@@ -440,10 +445,10 @@
 			iv.AddOverlays(image(icon, "light_low"))
 		if(density)
 			iv.pixel_y = iv_pixel_offset_y
-		AddOverlays(iv)
+		AddOverlaysWithEmissiveBlocker(iv)
 		if(has_iv_light)
 			var/image/light = image(icon, "iv[iv_attached]_l")
-			AddOverlays(light)
+			AddOverlaysWithEmissiveBlocker(light)
 	if(vitals)
 		vitals.update_monitor()
 		add_vis_contents(vitals)
@@ -451,7 +456,8 @@
 		var/image/scan = image(icon, "holder_medscan")
 		if(!density)
 			scan.pixel_y = scan_pixel_offset_y
-		AddOverlays(scan)
+		AddOverlaysWithEmissiveBlocker(scan)
+	update_emissive_block()
 
 /obj/structure/bed/roller/feedback_hints(mob/user, distance, show_extended)
 	if(medscan && distance<=medscan_view_distance)
@@ -530,11 +536,16 @@
 
 /obj/structure/bed/roller/proc/remove_vitals(mob/user)
 	to_chat(user, SPAN_NOTICE("You detach \the [vitals] from \the [src]."))
+	var/obj/item/vitals_monitor/detached_monitor = vitals
 	vitals.bed = null
 	vitals.update_monitor()
-	user.put_in_hands(vitals)
+	vitals.dropInto(get_turf(src))
 	vitals = null
 	update_icon()
+	if(!user.get_active_hand() && length(user.get_empty_hand_slots()) >= 2)
+		detached_monitor.attack_hand(user)
+	else
+		to_chat(user, SPAN_NOTICE("You set \the [detached_monitor] down because you need two free hands to lift it."))
 
 /obj/structure/bed/roller/proc/remove_paper(mob/user)
 	to_chat(user, SPAN_NOTICE("You detach \the [medscan] from \the [src]."))
@@ -630,6 +641,11 @@
 		round_value = FALSE)
 	to_chat(usr, SPAN_NOTICE("Transfer rate set to [src.iv_transfer_rate] u/sec."))
 
+/obj/structure/bed/roller/get_effective_mass()
+	. = ..()
+	if(buckled)
+		. += buckled.get_effective_mass() * buckled_mass_multiplier
+
 /obj/structure/bed/roller/Move()
 	. = ..()
 	if(buckled)
@@ -642,22 +658,14 @@
 /obj/structure/bed/roller/post_buckle(atom/movable/MA)
 	. = ..()
 	if(MA == buckled)
-		if(istype(MA, /mob/living))
-			var/mob/living/M = MA
-			M.old_y = patient_shift
 		density = TRUE
-		buckled.pixel_y = patient_shift
-		update_icon()
 	else
-		if(istype(MA, /mob/living))
+		if(iv_attached && istype(MA, /mob/living))
 			var/mob/living/M = MA
-			M.old_y = 0
-			if(iv_attached)
-				detach_iv(M, usr)
+			detach_iv(M, usr)
 		density = FALSE
 		anchored = FALSE
-		MA.pixel_y = 0
-		update_icon()
+	update_icon()
 
 
 /obj/structure/bed/roller/hover
@@ -667,6 +675,7 @@
 	makes_rolling_sound = FALSE
 	held_item = /obj/item/roller/hover
 	has_iv_light = FALSE
+	buckled_mass_multiplier = 0.25
 
 /obj/structure/bed/roller/hover/Initialize()
 	.=..()
@@ -796,6 +805,7 @@
 		AddOverlays(I)
 
 /obj/structure/roller_rack/attack_hand(mob/user)
+	. = ..()
 	if(!LAZYLEN(held))
 		to_chat(user, SPAN_NOTICE("The rack is empty."))
 		return

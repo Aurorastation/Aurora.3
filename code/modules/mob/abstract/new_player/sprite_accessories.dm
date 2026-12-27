@@ -2034,6 +2034,12 @@ Follow by example and make good judgement based on length which list to include 
 	length = 2
 	chatname = "hair bun"
 
+/datum/sprite_accessory/hair/balding/bun_short4
+	name = "Bun, Short 4"
+	icon_state = "hair_bun_short4"
+	length = 2
+	chatname = "hair bun"
+
 /datum/sprite_accessory/hair/balding/bun_loose
 	name = "Bun, Loose"
 	icon_state = "hair_bun_loose"
@@ -2051,6 +2057,30 @@ Follow by example and make good judgement based on length which list to include 
 	icon_state = "hair_ponytail_spiky"
 	length = 4
 	chatname = "ponytail"
+
+/datum/sprite_accessory/hair/balding/ponytail_short6
+	name = "Ponytail, Short 6"
+	icon_state = "hair_ponytail_short6"
+	length = 2
+	chatname = "short ponytail"
+
+/datum/sprite_accessory/hair/balding/twintails_low
+	name = "Twintails, Low"
+	icon_state = "hair_twintails_low"
+	length = 4
+	chatname = "twintails"
+
+/datum/sprite_accessory/hair/balding/messy_long
+	name = "Messy, Long"
+	icon_state = "hair_messy_long"
+	length = 4
+	chatname = "long hair"
+
+/datum/sprite_accessory/hair/balding/wavy_curls
+	name = "Wavy, Curls"
+	icon_state = "hair_wavy_curls"
+	length = 4
+	chatname = "long hair"
 
 /*
 /////////////////////////////////////
@@ -2118,6 +2148,34 @@ Follow by example and make good judgement based on length which list to include 
 /datum/sprite_accessory/hair_gradients/short_highlights/downshift
 	name = "Short Highlights (-1 Downshift)"
 	icon_state = "short_highlights-1"
+
+/datum/sprite_accessory/hair_gradients/long_fade_down
+	name = "Long Fade Down"
+	icon_state = "long_fade_down"
+
+/datum/sprite_accessory/hair_gradients/long_fade_up
+	name = "Long Fade Up"
+	icon_state = "long_fade_up"
+
+/datum/sprite_accessory/hair_gradients/short_fade_down
+	name = "Short Fade Down"
+	icon_state = "short_fade_down"
+
+/datum/sprite_accessory/hair_gradients/short_fade_up
+	name = "Short Fade Up"
+	icon_state = "short_fade_up"
+
+/datum/sprite_accessory/hair_gradients/wavy
+	name = "Wavy"
+	icon_state = "wavy"
+
+/datum/sprite_accessory/hair_gradients/spiked_wavy
+	name = "Spiked Wavy"
+	icon_state = "spiked_wavy"
+
+/datum/sprite_accessory/hair_gradients/streaked
+	name = "Streaked"
+	icon_state = "streaked"
 
 /datum/sprite_accessory/hair_gradients/taj_inner_ear_fur
 	name = "Inner Ear Fur"
@@ -3410,6 +3468,19 @@ Follow by example and make good judgement based on length which list to include 
 	length = 3
 	chatname = "long mane"
 
+/datum/sprite_accessory/hair/taj_ears/taj_ears_hair_flat
+	name = "Tajara Flat"
+	icon_state = "hair_flat"
+	length = 1
+	chatname = "neat mane"
+
+/datum/sprite_accessory/hair/taj_ears/taj_ears_tassels
+	name = "Tajara Tassels"
+	icon_state = "hair_tassels"
+	length = 3
+	chatname = "braided mane"
+
+
 //msai hair, longer ears
 /datum/sprite_accessory/hair/msai_ears
 	icon = 'icons/mob/human_face/msai_hair.dmi'
@@ -3754,6 +3825,18 @@ Follow by example and make good judgement based on length which list to include 
 	icon_state = "msai_long_wavy"
 	length = 3
 	chatname = "long mane"
+
+/datum/sprite_accessory/hair/msai_ears/msai_ears_tassels
+	name = "M'sai Tassels"
+	icon_state = "msai_tassels"
+	length = 3
+	chatname = "braided mane"
+
+/datum/sprite_accessory/hair/msai_ears/msai_ears_hair_flat
+	name = "M'sai Flat"
+	icon_state = "msai_flat"
+	length = 1
+	chatname = "neat mane"
 
 //tesla rejuvenation suit hair
 /datum/sprite_accessory/hair/tesla_ears
@@ -4244,6 +4327,14 @@ Follow by example and make good judgement based on length which list to include 
 	name = "Tajara Smallsatche"
 	icon_state = "facial_smallstache"
 
+/datum/sprite_accessory/facial_hair/taj_goatee/taj_shortmane
+	name = "Tajara Short Mane"
+	icon_state = "facial_shortmane"
+
+/datum/sprite_accessory/facial_hair/taj_goatee/taj_jawline
+	name = "Tajara Jawline"
+	icon_state = "facial_jawline"
+
 
 /datum/sprite_accessory/facial_hair/tesla_body_goatee
 	icon = 'icons/mob/human_face/tesla_body_facial_hair.dmi'
@@ -4524,8 +4615,8 @@ Follow by example and make good judgement based on length which list to include 
 /datum/sprite_accessory/facial_hair/ipc_screen_blank/none
 	name = "no IPC screen"
 	icon_state = "none"
-	species_allowed = list(/datum/species/machine, /datum/species/machine/bishop)
-	robotize_type_required = list(PROSTHETIC_HOPLAN, PROSTHETIC_RAXUS, PROSTHETIC_INDRICUS, PROSTHETIC_SELEN)
+	species_allowed = list(/datum/species/machine, /datum/species/machine/industrial, /datum/species/machine/industrial/hephaestus, /datum/species/machine/industrial/xion, /datum/species/machine/zenghu, /datum/species/machine/bishop)
+	robotize_type_required = list(PROSTHETIC_HOPLAN, PROSTHETIC_RAXUS, PROSTHETIC_INDRICUS, PROSTHETIC_SISEYO, PROSTHETIC_SIENNA, PROSTHETIC_SELEN)
 
 /datum/sprite_accessory/facial_hair/ipc_screen_blank/ipc_screen_blue
 	name = "blue IPC screen"
@@ -4868,16 +4959,19 @@ Follow by example and make good judgement based on length which list to include 
 /datum/sprite_accessory/facial_hair/ipc_screen_blank/bishop/siseyo_lights
 	name = "Siseyo Lights"
 	icon_state = "siseyo_lights"
+	species_allowed = list(/datum/species/machine, /datum/species/machine/industrial, /datum/species/machine/industrial/hephaestus, /datum/species/machine/industrial/xion, /datum/species/machine/zenghu, /datum/species/machine/bishop)
 	robotize_type_required = list(PROSTHETIC_SISEYO)
 
 /datum/sprite_accessory/facial_hair/ipc_screen_blank/bishop/sienna_lights
 	name = "Sienna Lights"
 	icon_state = "sienna_lights"
+	species_allowed = list(/datum/species/machine, /datum/species/machine/industrial, /datum/species/machine/industrial/hephaestus, /datum/species/machine/industrial/xion, /datum/species/machine/zenghu, /datum/species/machine/bishop)
 	robotize_type_required = list(PROSTHETIC_SIENNA)
 
 /datum/sprite_accessory/facial_hair/ipc_screen_blank/bishop/selen_lights
 	name = "Selen Lights"
 	icon_state = "selen_lights"
+	species_allowed = list(/datum/species/machine, /datum/species/machine/industrial, /datum/species/machine/industrial/hephaestus, /datum/species/machine/industrial/xion, /datum/species/machine/zenghu, /datum/species/machine/bishop)
 	robotize_type_required = list(PROSTHETIC_SELEN)
 
 //diona stuff
@@ -6921,7 +7015,7 @@ Follow by example and make good judgement based on length which list to include 
 //hephaestus g1
 /datum/sprite_accessory/marking/g1_panels
 	name = "G1 - Full Panel Colors"
-	icon = 'icons/mob/human_races/markings_industrial.dmi'
+	icon = 'icons/mob/human_races/markings_g1_industrial.dmi'
 	icon_state = "g1_primary"
 	icon_blend_mode = ICON_MULTIPLY
 	is_painted = TRUE
@@ -6948,7 +7042,7 @@ Follow by example and make good judgement based on length which list to include 
 //hephaestus g2
 /datum/sprite_accessory/marking/g2_panels
 	name = "G2 - Full Panel Colors"
-	icon = 'icons/mob/human_races/markings_hephaestus.dmi'
+	icon = 'icons/mob/human_races/markings_g2_industrial.dmi'
 	icon_state = "g2_primary"
 	icon_blend_mode = ICON_MULTIPLY
 	is_painted = TRUE

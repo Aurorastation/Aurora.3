@@ -1,4 +1,14 @@
 // Interface for humans.
+/obj/item/rig/proc/trigger_self_destruct()
+	set name = "Detonate Hardsuit"
+	set desc = "Trigger the hardsuit's self-destruct module, even while incapacitated."
+	set category = "Hardsuit.Module Control"
+	set src = usr.contents
+
+	var/obj/item/rig_module/self_destruct/module = locate() in installed_modules
+	if(module)
+		module.do_engage(null, usr)
+
 /obj/item/rig/verb/hardsuit_interface()
 	set name = "Open Hardsuit Interface"
 	set desc = "Open the hardsuit system interface."

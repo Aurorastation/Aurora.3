@@ -80,7 +80,7 @@
 		return TRUE
 
 	if(isprojectile(mover))
-		visible_message(SPAN_DANGER("\The [src] rapidly deflates!"))
+		visible_message(SPAN_DANGER("\The [src] rapidly deflates!"), visible_message_flags = LOCAL_MESSAGE)
 		deflate(TRUE)
 		return TRUE
 	return FALSE
@@ -114,8 +114,8 @@
 				return
 
 /obj/structure/inflatable/attack_hand(mob/user)
+	. = ..()
 	add_fingerprint(user)
-	return
 
 /obj/structure/inflatable/attackby(obj/item/attacking_item, mob/user)
 	if(!istype(attacking_item) || istype(attacking_item, /obj/item/inflatable_dispenser))
@@ -137,10 +137,10 @@
 	if(health <= 0)
 		deflate(TRUE)
 
-/obj/structure/inflatable/CtrlClick()
+/obj/structure/inflatable/CtrlClick(mob/user)
 	hand_deflate()
 
-/obj/structure/inflatable/proc/deflate(var/violent = FALSE, msg = TRUE)
+/obj/structure/inflatable/proc/deflate(var/violent = FALSE, msg = TRUE, mob/user = null)
 	if(deflating)
 		return
 	playsound(loc, 'sound/machines/hiss.ogg', 75, TRUE)
@@ -149,7 +149,7 @@
 			return
 		deflating = TRUE
 		if(msg)
-			visible_message(SPAN_WARNING("\The [src] rapidly deflates!"))
+			visible_message(SPAN_WARNING("\The [src] rapidly deflates!"), visible_message_flags = LOCAL_MESSAGE)
 		var/matrix/M = new
 		M.Scale(0.6)
 		M.Turn(pick(-40, 40))
@@ -159,12 +159,13 @@
 		if(!undeploy_path)
 			return
 		deflating = TRUE
+		var/deflate_time = get_inflatable_deflate_delay(user)
 		if(msg)
-			visible_message(SPAN_NOTICE("\The [src] slowly deflates."))
+			visible_message(SPAN_NOTICE("\The [src] [deflate_time <= 1.5 SECONDS ? "quickly" : "slowly"] deflates."), visible_message_flags = LOCAL_MESSAGE)
 		var/matrix/M = new
 		M.Scale(0.6)
-		animate(src, 2.6 SECONDS, transform = M)
-		addtimer(CALLBACK(src, PROC_REF(post_deflate)), 2.6 SECONDS)
+		animate(src, deflate_time, transform = M)
+		addtimer(CALLBACK(src, PROC_REF(post_deflate)), deflate_time)
 
 /obj/structure/inflatable/proc/post_deflate()
 	var/obj/item/inflatable/R = new undeploy_path(loc)
@@ -185,7 +186,7 @@
 		return
 
 	verbs -= /obj/structure/inflatable/verb/hand_deflate
-	deflate()
+	deflate(FALSE, TRUE, usr)
 
 /obj/structure/inflatable/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
 	health -= damage
@@ -225,7 +226,9 @@
 		return TryToSwitchState(user)
 
 /obj/structure/inflatable/door/attack_hand(mob/user)
-	return TryToSwitchState(user)
+	. = ..()
+	if(!.)
+		return TryToSwitchState(user)
 
 /obj/structure/inflatable/door/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
 	if(air_group)
@@ -235,7 +238,7 @@
 	if(istype(mover, /obj/effect/beam))
 		return !opacity
 	if(isprojectile(mover))
-		visible_message(SPAN_DANGER("\The [src] rapidly deflates!"))
+		visible_message(SPAN_DANGER("\The [src] rapidly deflates!"), visible_message_flags = LOCAL_MESSAGE)
 		deflate(TRUE)
 		return TRUE
 	return !density

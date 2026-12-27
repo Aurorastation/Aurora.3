@@ -139,7 +139,7 @@
 // -------------------------------------------------
 /obj/structure/cash_register/commissary
 	storage_type = null
-	req_one_access = list(/datum/access/bar::id, /datum/access/galley::id, /datum/access/cargo::id)
+	req_one_access = list(/datum/access/horizon/bar::id, /datum/access/horizon/galley::id, /datum/access/horizon/cargo::id)
 	/// Physical currencies accepted by this register.
 	var/accepted_currencies = CURRENCY_ALL
 	var/destination = "Operations"
@@ -190,7 +190,7 @@
 	idle_power_usage = 10
 	anchored = TRUE
 	var/turned_on = FALSE
-	req_one_access = list(/datum/access/bar::id, /datum/access/galley::id, /datum/access/cargo::id)
+	req_one_access = list(/datum/access/horizon/bar::id, /datum/access/horizon/galley::id, /datum/access/horizon/cargo::id)
 	var/destination = "Operations"
 
 /obj/structure/machinery/commissary_wall_shop/mechanics_hints(mob/user, distance, is_adjacent)
@@ -217,6 +217,7 @@
 	qp_shop.interact_object(attacking_item, user)
 
 /obj/structure/machinery/commissary_wall_shop/attack_hand(mob/living/user)
+	. = ..()
 	if(!turned_on)
 		balloon_alert(user, "turned off")
 		return
@@ -250,7 +251,7 @@
 		set_light(FALSE)
 		return
 
-	var/mutable_appearance/screen_overlay = mutable_appearance(icon, "kitchenterminal-active", plane = ABOVE_LIGHTING_PLANE)
+	var/mutable_appearance/screen_overlay = mutable_appearance(icon, "kitchenterminal-active", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
 	AddOverlays(screen_overlay)
 	set_light(1.4, 1, COLOR_CYAN)
 

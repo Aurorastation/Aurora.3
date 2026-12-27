@@ -828,6 +828,7 @@
 "cCu" = (
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -1660,7 +1661,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -2304,7 +2305,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = -8;
 	pixel_y = 28;
-	dir = 8
+	dir = 4
 	},
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/effect/map_effect/marker/airlock/external{
@@ -2820,6 +2821,7 @@
 	master_tag = "freebooter_port_2"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,
@@ -2860,7 +2862,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -27;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker/airlock/shuttle{
 	master_tag = "airlock_freebooter_shuttle";
@@ -4538,13 +4540,13 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker_helper/airlock/interior,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 27;
 	pixel_y = 8
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = 38;
 	pixel_y = 9;
-	dir = 1
 	},
 /obj/effect/floor_decal/industrial/hatch/red,
 /obj/effect/map_effect/marker/airlock/shuttle{
@@ -4679,7 +4681,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/map_effect/marker/airlock/external{
@@ -4924,6 +4926,7 @@
 "sVT" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = -27;
 	pixel_y = -2
 	},
@@ -4932,6 +4935,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_x = -40;
 	pixel_y = -3
 	},
@@ -5395,7 +5399,7 @@
 /obj/structure/machinery/access_button{
 	pixel_x = 8;
 	pixel_y = 28;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
 /obj/effect/floor_decal/industrial/hatch/red,
@@ -5651,6 +5655,7 @@
 	master_tag = "freebooter_port_2"
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 28;
 	pixel_x = 6
 	},
@@ -6082,7 +6087,7 @@
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
 	pixel_x = 23;
-	dir = 8
+	dir = 4
 	},
 /obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8
@@ -6330,6 +6335,7 @@
 	master_tag = "freebooter_port_1"
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = -25
 	},
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden,

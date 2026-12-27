@@ -18,16 +18,22 @@
 	)
 
 	job_access = list(
-		/datum/access/engine::id, /datum/access/engine_equip::id, /datum/access/tech_storage::id, /datum/access/maint_tunnels::id, /datum/access/teleporter::id, /datum/access/external_airlocks::id, /datum/access/atmospherics::id,
-		/datum/access/emergency_storage::id, /datum/access/eva::id, /datum/access/leviathan::id, /datum/access/ship_weapons::id, /datum/access/heads::id, /datum/access/construction::id, /datum/access/sec_doors::id, /datum/access/research::id,
-		/datum/access/medical::id, /datum/access/mining::id, /datum/access/mailsorting::id, /datum/access/ce::id, /datum/access/RC_announce::id, /datum/access/keycard_auth::id, /datum/access/tcomsat::id, /datum/access/ai_upload::id, /datum/access/tech_support::id,
-		/datum/access/bridge_crew::id, /datum/access/intrepid::id, /datum/access/spark::id, /datum/access/quark::id, /datum/access/canary::id, /datum/access/network::id
+		/datum/access/horizon/engine::id, /datum/access/horizon/engine_equip::id, /datum/access/horizon/tech_storage::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/teleporter::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/atmospherics::id,
+		/datum/access/horizon/emergency_storage::id, /datum/access/horizon/eva::id, /datum/access/horizon/leviathan::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/heads::id, /datum/access/horizon/construction::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/research::id,
+		/datum/access/horizon/medical::id, /datum/access/horizon/mining::id, /datum/access/horizon/mailsorting::id, /datum/access/horizon/ce::id, /datum/access/horizon/RC_announce::id, /datum/access/horizon/keycard_auth::id, /datum/access/horizon/tcomsat::id, /datum/access/horizon/ai_upload::id, /datum/access/horizon/tech_support::id,
+		/datum/access/horizon/bridge_crew::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id, /datum/access/horizon/network::id
 	)
 
 	minimal_player_age = 7
 	outfit = /obj/outfit/job/chief_engineer
 
 	blacklisted_species = list(SPECIES_TAJARA_MSAI, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_PERFECT
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	skill_requirements = alist(
 		/singleton/skill/mechanical_engineering = SKILL_LEVEL_TRAINED,
@@ -66,14 +72,14 @@
 /obj/outfit/job/chief_engineer/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(istajara(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes)
-		H.equip_to_slot_or_del(new /obj/item/clothing/gloves/yellow/specialt(H), slot_gloves)
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes_str)
+		H.equip_to_slot_or_del(new /obj/item/clothing/gloves/yellow/specialt(H), slot_gloves_str)
 	else if(isunathi(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes)
-		H.equip_to_slot_or_del(new /obj/item/clothing/gloves/yellow/specialu(H), slot_gloves)
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes_str)
+		H.equip_to_slot_or_del(new /obj/item/clothing/gloves/yellow/specialu(H), slot_gloves_str)
 	else
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots(H), slot_shoes)
-		H.equip_to_slot_or_del(new /obj/item/clothing/gloves/yellow(H), slot_gloves)
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots(H), slot_shoes_str)
+		H.equip_to_slot_or_del(new /obj/item/clothing/gloves/yellow(H), slot_gloves_str)
 
 /datum/job/engineer
 	title = "Ship Engineer"
@@ -95,11 +101,18 @@
 	)
 
 	job_access = list(
-		/datum/access/eva::id, /datum/access/engine::id, /datum/access/engine_equip::id, /datum/access/tech_storage::id, /datum/access/maint_tunnels::id, /datum/access/ship_weapons::id, /datum/access/external_airlocks::id, /datum/access/construction::id, /datum/access/leviathan::id
+		/datum/access/horizon/eva::id, /datum/access/horizon/engine::id, /datum/access/horizon/engine_equip::id, /datum/access/horizon/tech_storage::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/construction::id, /datum/access/horizon/leviathan::id
 	)
+	skeleton_access = list(/datum/access/horizon/atmospherics::id)
 	outfit = /obj/outfit/job/engineer
 
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_PERFECT
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	skill_requirements = alist(
 		/singleton/skill/mechanical_engineering = SKILL_LEVEL_TRAINED,
@@ -147,11 +160,11 @@
 /obj/outfit/job/engineer/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(istajara(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes)
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes_str)
 	else if(isunathi(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes)
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes_str)
 	else
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots(H), slot_shoes)
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots(H), slot_shoes_str)
 
 /datum/job/atmos
 	title = "Atmospheric Technician"
@@ -174,10 +187,17 @@
 	)
 
 	job_access = list(
-		/datum/access/eva::id, /datum/access/engine::id, /datum/access/maint_tunnels::id, /datum/access/external_airlocks::id, /datum/access/construction::id, /datum/access/atmospherics::id, /datum/access/leviathan::id
+		/datum/access/horizon/eva::id, /datum/access/horizon/engine::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/construction::id, /datum/access/horizon/atmospherics::id, /datum/access/horizon/leviathan::id
 	)
+	skeleton_access = list(/datum/access/horizon/engine_equip::id, /datum/access/horizon/tech_storage::id)
 	outfit = /obj/outfit/job/atmos
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_PERFECT
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	skill_requirements = alist(
 		/singleton/skill/mechanical_engineering = SKILL_LEVEL_TRAINED,
@@ -225,11 +245,11 @@
 /obj/outfit/job/atmos/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(istajara(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes)
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes_str)
 	else if(isunathi(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes)
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots/toeless(H), slot_shoes_str)
 	else
-		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots(H), slot_shoes)
+		H.equip_to_slot_or_del(new /obj/item/clothing/shoes/workboots(H), slot_shoes_str)
 
 /datum/job/intern_eng
 	title = "Engineering Apprentice"
@@ -238,6 +258,8 @@
 	department_flag = ENGSEC
 	faction = "Station"
 	alt_titles = list("Atmospherics Apprentice")
+	skeleton_parent_job = /datum/job/engineer
+	skeleton_parent_jobs_by_title = list("Atmospherics Apprentice" = /datum/job/atmos)
 	alt_outfits = list("Atmospherics Apprentice" = /obj/outfit/job/intern_atmos)
 	total_positions = 3
 	spawn_positions = 3
@@ -246,10 +268,16 @@
 	selection_color = "#c67519"
 
 	job_access = list(
-		/datum/access/maint_tunnels::id, /datum/access/construction::id, /datum/access/engine_equip::id, /datum/access/engine::id
+		/datum/access/horizon/maint_tunnels::id, /datum/access/horizon/construction::id, /datum/access/horizon/engine_equip::id, /datum/access/horizon/engine::id
 	)
 	outfit = /obj/outfit/job/intern_eng
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_PERFECT
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	minimum_character_age = list(
 		SPECIES_HUMAN = 24,

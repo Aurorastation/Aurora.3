@@ -18,6 +18,8 @@
 
 	var/obj/vehicle/train/lead
 	var/obj/vehicle/train/tow
+	/// Whether this vehicle can be connected to the ordinary train hitch system.
+	var/train_hitch_compatible = TRUE
 
 	can_hold_mob = TRUE
 
@@ -88,8 +90,8 @@
 	if(driver?.m_intent == M_RUN)
 		if(isliving(A))
 			var/mob/living/M = A
-			visible_message(SPAN_WARNING("[src] knocks over [M]!"))
-			var/def_zone = ran_zone()
+			visible_message(SPAN_WARNING("[src] knocks over [M]!"), visible_message_flags = LOCAL_MESSAGE)
+			var/def_zone = ran_zone(M)
 			M.apply_effects(5, 5)				//knock people down if you hit them
 			// Keep fractional movement delays; instantaneous movement uses one tick for damage scaling.
 			var/collision_delay = move_delay > 0 ? move_delay : world.tick_lag
@@ -108,7 +110,7 @@
 	var/mob/living/driver = get_driver()
 	if(driver?.m_intent != M_RUN)
 		return
-	visible_message(SPAN_WARNING("\The [src] collides with \the [target_mob], jolting its driver!"))
+	visible_message(SPAN_WARNING("\The [src] collides with \the [target_mob], jolting its driver!"), visible_message_flags = LOCAL_MESSAGE)
 	to_chat(driver, SPAN_WARNING("You collide with \the [target_mob]! They are too big to run over."))
 	driver.apply_damage(10, DAMAGE_PAIN)
 	driver.Stun(1)
@@ -141,6 +143,7 @@
 			to_chat(user, SPAN_WARNING("You were unable to load \the [dropped] on \the [src]."))
 
 /obj/vehicle/train/attack_hand(mob/user as mob)
+	. = ..()
 	if(use_check_and_message(user))
 		return 0
 
@@ -165,6 +168,9 @@
 /obj/vehicle/train/proc/attach_to(obj/vehicle/train/T, mob/user)
 	if (get_dist(src, T) > 1)
 		to_chat(user, SPAN_WARNING("\The [src] is too far away from \the [T] to hitch them together."))
+		return
+	if (!train_hitch_compatible || !T.train_hitch_compatible)
+		to_chat(user, SPAN_WARNING("\The [src] and \the [T] do not have compatible hitches."))
 		return
 
 	if (lead)

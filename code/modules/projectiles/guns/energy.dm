@@ -5,7 +5,6 @@ ABSTRACT_TYPE(/obj/item/gun/energy)
 	icon_state = "energykill100"
 	item_state = "energykill100"
 	fire_sound = 'sound/weapons/Taser.ogg'
-	fire_sound_text = "laser blast"
 	update_icon_on_init = TRUE
 
 	safetyon_sound = 'sound/weapons/laser_safetyon.ogg'
@@ -60,6 +59,8 @@ ABSTRACT_TYPE(/obj/item/gun/energy)
 	var/turret_sprite_set = "carbine"
 	/// Is the gun in lethal (secondary) mode by default?
 	var/turret_is_lethal = TRUE
+
+	accuracy = 1
 
 /obj/item/gun/energy/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -315,7 +316,7 @@ ABSTRACT_TYPE(/obj/item/gun/energy)
 
 	..()
 
-/obj/item/gun/energy/handle_post_fire()
+/obj/item/gun/energy/post_fire()
 	..()
 	update_maptext()
 

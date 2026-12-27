@@ -60,7 +60,7 @@
 	l_pocket = /obj/item/radio
 
 /obj/outfit/admin/pra_base/get_id_access()
-	return list(/datum/access/pra::id)
+	return list(/datum/access/away/pra::id)
 
 /datum/ghostspawner/human/pra_base/commissar
 	short_name = "pra_base_commissar"
@@ -93,6 +93,6 @@
 						/obj/item/storage/box/hadii_manifesto = 1,
 						/obj/item/storage/box/hadii_card = 1
 						)
-	l_hand = /obj/item/megaphone
+	hands = list(/obj/item/megaphone)
 
 	accessory = /obj/item/clothing/accessory/hadii_pin

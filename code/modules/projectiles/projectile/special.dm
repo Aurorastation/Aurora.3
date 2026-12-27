@@ -10,28 +10,27 @@
 /obj/projectile/ion/on_hit(atom/target, blocked, def_zone)
 	. = ..()
 
+	apply_emp_effect(target)
+
+/// Applies this projectile's single EMP effect. Subtypes should override this instead of on_hit().
+/obj/projectile/ion/proc/apply_emp_effect(atom/target)
 	empulse(target, pulse_range, pulse_range)
 
-/obj/projectile/ion/stun/on_hit(atom/target, blocked, def_zone)
-	. = ..()
-
+/obj/projectile/ion/stun/apply_emp_effect(atom/target)
 	if(isipc(target))
 		var/mob/living/carbon/human/H = target
 		var/obj/item/organ/internal/machine/surge/s = H.internal_organs_by_name[BP_SURGE_PROTECTOR]
 		if(!isnull(s))
-			if(s.surge_left >= 0.5)
+			if(s.try_absorb_emp(0.5))
 				playsound(src.loc, 'sound/magic/LightningShock.ogg', 25, 1)
-				s.surge_left -= 0.5
 				if(s.surge_left)
 					H.visible_message(SPAN_WARNING("[H] was not affected by EMP pulse."),
 										SPAN_WARNING("Warning: EMP detected, integrated surge prevention module activated. There are [s.surge_left] preventions left."))
 				else
-					s.broken = 1
-					s.icon_state = "surge_ipc_broken"
-					to_chat(H, SPAN_WARNING("Warning: EMP detected, integrated surge prevention module activated. The surge prevention module is fried, replacement recommended."))
+					to_chat(H, SPAN_WARNING("Warning: EMP blocked. The surge prevention module is depleted and must recharge."))
 				return
 			else
-				to_chat(src, SPAN_DANGER("Warning: EMP detected, integrated surge prevention module is fried and unable to protect from EMP. Replacement recommended."))
+				to_chat(H, SPAN_DANGER("Warning: EMP detected. The surge prevention module has insufficient charge to protect you."))
 	if (isrobot(target))
 		var/mob/living/silicon/robot/R = target
 		var/datum/robot_component/surge/C = R.components["surge"]
@@ -255,6 +254,8 @@
 	icon_state = "fireball"
 	damage = 20
 	damage_type = DAMAGE_BURN
+	damage_flags = DAMAGE_FLAG_FIRE
+	check_armor = FIRE
 
 /obj/projectile/magic/fireball/on_hit(atom/target, blocked, def_zone)
 	explosion(get_turf(target), 0, 0, 4, spreading = TRUE)

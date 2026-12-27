@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/miners_guild
+	starting_education = /singleton/education/offship/generalist
 	short_name = "miners_guild"
 	name = "Unathi Guild Miner"
 	desc = "Crew a Miners' Guild outpost in the sector. Break rocks, earn your paycheck."
@@ -18,6 +19,7 @@
 	uses_species_whitelist = FALSE
 
 /datum/ghostspawner/human/miners_guild/foreman
+	starting_education = /singleton/education/offship/generalist
 	short_name = "miners_guild_boss"
 	name = "Unathi Guild Foreman"
 	desc = "Command a Miners' Guild outpost in the sector. Break rocks, manage your crew, earn your paycheck."
@@ -36,7 +38,7 @@
 	backpack_contents = list(/obj/item/storage/box/survival = 1, /obj/item/storage/wallet/random = 1)
 
 /obj/outfit/admin/miners_guild/get_id_access()
-	return list(/datum/access/generic_away_site::id, /datum/access/external_airlocks::id)
+	return list(/datum/access/away/generic_away_site::id, /datum/access/horizon/external_airlocks::id)
 
 /obj/outfit/admin/miners_guild/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	if(H?.w_uniform)

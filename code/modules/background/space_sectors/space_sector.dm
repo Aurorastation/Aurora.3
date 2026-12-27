@@ -1,41 +1,3 @@
-#define RADIO_BROADCASTS "broadcasts"
-#define RADIO_NEXT_BROADCAST "next_broadcast"
-#define RADIO_BROADCAST_INDEX "broadcast_index"
-
-/datum/lore_radio_broadcast
-	var/message
-	var/datum/language/language
-
-/datum/lore_radio_broadcast/New(message, datum/language/language)
-	. = ..()
-	src.message = message
-	src.language = language
-
-/// Parses an optional [LANGUAGE=Language Name] prefix and applies lore radio text markup.
-/proc/parse_lore_radio_broadcast(message)
-	var/datum/language/language
-	var/static/language_prefix = "\[LANGUAGE="
-	var/language_prefix_end = length(language_prefix) + 1
-	if(copytext(message, 1, language_prefix_end) == language_prefix)
-		var/language_tag_end = findtext(message, "\]", language_prefix_end)
-		if(language_tag_end)
-			var/language_name = copytext(message, language_prefix_end, language_tag_end)
-			language = GLOB.all_languages[language_name]
-			if(language)
-				message = trim_left(copytext(message, language_tag_end + 1))
-			else
-				log_error("Lore radio broadcast specifies unknown language '[language_name]': [message]")
-
-	var/regex/italics_regex = regex("/(.*?)/")
-	message = replacetext(message, italics_regex, "<i>$1</i>")
-	if(findtext(message, "\[RANDOMNOTE\]"))
-		message = replacetext(message, "\[RANDOMNOTE\]", " [pick("\u2669", "\u266A", "\u266B")] ")
-		while(findtext(message, "  "))
-			message = replacetext(message, "  ", " ")
-		message = trim(message)
-
-	return new /datum/lore_radio_broadcast(message, language)
-
 /datum/space_sector
 	var/name
 	var/description
@@ -71,6 +33,13 @@
 	/// This gets converted into a formatted list after initialization like so: list(RADIO_BROADCASTS = list(/datum/lore_radio_broadcast), RADIO_NEXT_BROADCAST = world.time, RADIO_BROADCAST_INDEX = the entry in the list that will be broadcasted)
 	var/list/lore_radio_stations = null //what radio stations can be heard by the lore radio item here
 
+	/// Similar to lore_radio_stations but for random/scripted radio transmissions.
+	/// Set this to a .txt in '.../texts/random_radio_transmissions/'. It will be converted into a formatted list after init, as: list(RADIO_BROADCASTS = list(/datum/random_radio_broadcast), RADIO_NEXT_BROADCAST = world.time
+	/// Tags that require an input: [LANGUAGE=Language Name], [FREQUENCY=Frequency Name], [VERB=Verb], [SPEAKER=Speaker] See: '/texts/random_radio_transmissions/megacorp/tau_ceti.txt' for a comprehensive example.
+	/// Tags that replace text: [RANDOMNOTE] (inserts a musical note), [VESSELNAME] (picks from list of ship names), [EXONAME_RANDOM] (generates an exoplanet name), [SPEAKER_RANDOM] (generates a name for the speaker - overwrites [SPEAKER=Speaker])
+	/// As transmissions are played, they are removed from the list. When the list is empty, it is nulled.
+	var/list/random_radio_transmissions = null
+
 	var/list/sector_lobby_art = null //if this is set, it will override the map lobby icons
 	var/sector_lobby_transitions = null //if this is set, it will override the map lobby transition
 	var/sector_hud_menu = null //if this is set, it will override the hud menu icons
@@ -98,10 +67,14 @@
 	var/ccia_link = TRUE
 	/// Does this sector allow Vaurcae catch fluff echoes of the greater Hivenet? Primarily for Lemurian Sea, but some super remote areas also fit. Obviously, consult w/ lore.
 	var/hivenet_echoes = TRUE
+	/// Does this sector receive lore radio broadcasts and have random radio transmissions?
+	var/sector_broadcasts = TRUE
 	/// Whether ghost roles are available in this sector.
 	var/ghostroles_enabled = TRUE
 	/// Whether away sites are loaded in this sector.
 	var/away_sites_enabled = TRUE
+	/// Whether parallax layering should be applied to the sector (FALSE for sectors like the Lemurian Sea, which should have no visible stuff).
+	var/parallax_layering_enabled = TRUE
 
 	/// This variable is a multiplier applied to the 'overmap_event_areas' datum/map/var to increase or decrease the total number of hazards spawned in the sector.
 	var/overmap_hazards_multiplier = 1.0
@@ -219,7 +192,7 @@
 		next_port_visit_string = days_calculated == 0 ? "Today" : days_calculated == 1 ? "in [days_calculated] day" : "in [days_calculated] days"
 
 	// For now, i've put processing to only happen if the sector has a radio station
-	// but if, in the future, you add more stuff for the processor to handle, feel free to move it out of the if block
+	// but if, in the future, you add more stuff for the processor to handle, feel free to move it out of the if block // it now does random radio transmissions too!
 	if(length(lore_radio_stations))
 		for(var/station in lore_radio_stations)
 			var/list/station_broadcasts = file2list(lore_radio_stations[station])
@@ -236,13 +209,35 @@
 				RADIO_BROADCAST_INDEX = rand(1, broadcast_length) // start randomly in the broadcast so it isn't in the same sequence every time
 			)
 
-		START_PROCESSING(SSprocessing, src)
+	if(random_radio_transmissions)
+		var/list/radio_transmissions = file2list(random_radio_transmissions)
+
+		var/text_transmission_index = 1
+		for(var/transmission in radio_transmissions)
+			radio_transmissions[text_transmission_index] = parse_random_radio_transmission(transmission)
+			text_transmission_index++
+
+		random_radio_transmissions = list(
+			RADIO_BROADCASTS = radio_transmissions,
+			RADIO_NEXT_BROADCAST = 2500 // give the round a little time before starting
+		)
+
+	if(sector_broadcasts)
+		if(length(lore_radio_stations) || random_radio_transmissions)
+			START_PROCESSING(SSprocessing, src)
 
 /datum/space_sector/Destroy(force)
 	STOP_PROCESSING(SSprocessing, src)
 	return ..()
 
 /datum/space_sector/process(seconds_per_tick)
+	if(!sector_broadcasts) // this can be toggled mid-round by admins/storytellers, so has to be checked
+		STOP_PROCESSING(SSprocessing, src)
+		return
+	else if(!length(lore_radio_stations) && (!random_radio_transmissions || !length(random_radio_transmissions[RADIO_BROADCASTS])))
+		STOP_PROCESSING(SSprocessing, src)
+		return
+
 	for(var/station in lore_radio_stations)
 		var/list/broadcast_info = lore_radio_stations[station]
 		if(world.time < broadcast_info[RADIO_NEXT_BROADCAST])
@@ -259,6 +254,24 @@
 		else
 			broadcast_info[RADIO_BROADCAST_INDEX]++
 			broadcast_info[RADIO_NEXT_BROADCAST] = world.time + (rand(10, 14) SECONDS) // otherwise, throw in a randomish delay (considering we're on SSprocessing, it'll uusssuaaalllyyy be about 2 seconds at minimum)
+
+	if(random_radio_transmissions)
+		if(world.time < random_radio_transmissions[RADIO_NEXT_BROADCAST])
+			return
+
+		var/list/available_transmissions = random_radio_transmissions[RADIO_BROADCASTS]
+
+		var/transmission_index = rand(1, length(available_transmissions))
+		var/datum/random_radio_transmission/transmission = available_transmissions[transmission_index]
+
+		GLOB.global_announcer.autosay(transmission.message, transmission.speaker, transmission.frequency, transmission.language, transmission.say_verb)
+		available_transmissions -= transmission // remove transmissions once they are used, to avoid duplicate traffic control instructions/similar
+
+		if(length(available_transmissions))
+			random_radio_transmissions[RADIO_NEXT_BROADCAST] = world.time + (rand(5, 15) MINUTES) // don't want to spam Hailing
+		else // clean up, once all available transmissions have been removed from the list
+			QDEL_LIST(available_transmissions)
+			random_radio_transmissions = null
 
 /datum/space_sector/proc/get_chat_description()
 	return "<hr><div align='center'><hr1><B>Current Sector: [name]!</B></hr1><br><i>[description]</i><hr></div>"
@@ -277,7 +290,3 @@
 
 /datum/space_sector/proc/lore_radio_message(/obj/item/R, chosen_station) //used for the lore radio in lore_radio.dm.
 	return
-
-#undef RADIO_BROADCASTS
-#undef RADIO_NEXT_BROADCAST
-#undef RADIO_BROADCAST_INDEX

@@ -15,6 +15,7 @@
 	matter = list(MATERIAL_STEEL = 2000)
 	can_turret = TRUE
 	zoomdevicename = null
+	can_throw_on_harm = TRUE
 	max_shots = 0
 	burst_delay = 0
 	pin = null
@@ -30,6 +31,10 @@
 	var/criticality = 1 //multiplier for the negative effects of capacitor failures. Not just limited to critical failures.
 	///This multiplies the malus of all components, above 1 the gun degrades faster, below 1 it degrades slower.
 	var/fragility = 1
+	///Calculated unwielded fire delay from components, preserved across unwield/unscope.
+	var/base_fire_delay
+	///Calculated unwielded accuracy from components, preserved across unwield/unscope.
+	var/base_accuracy
 	///True if the gun has a custom name.
 	var/named = 0
 	///True if the gun has a custom description.
@@ -61,6 +66,14 @@
 /obj/item/gun/energy/laser/prototype/Destroy()
 	UnregisterSignal(src, COMSIG_PROJECTILE_ON_HIT)
 	return ..()
+
+/obj/item/gun/energy/laser/prototype/update_firing_delays()
+	. = ..()
+	if(!wielded)
+		if(!isnull(base_fire_delay))
+			fire_delay = base_fire_delay
+		if(!isnull(base_accuracy))
+			accuracy = base_accuracy
 
 ///This handles the improvement potential gain from firing the weapon. The actual improvement is handled in repair of the individual compoents, this just determines how much improvement potential is gained.
 /obj/item/gun/energy/laser/prototype/proc/on_projectile_hit(fired_from, atom/movable/firer, atom/target, angle, def_zone, blocked)
@@ -192,9 +205,6 @@
 			if(do_after(user, 12/skill_level SECONDS, src, DO_REPAIR_CONSTRUCT))
 				repair_components(N, skill_level, user)
 
-	//TODO: High skilled technicans can add mods to guns after final assembly, requires a rework of the weapon analyzer.
-	//if(istype(attacking_item, /obj/item/laser_components/modifier))
-
 	if(attacking_item.tool_behaviour != TOOL_SCREWDRIVER)
 		return ..()
 	to_chat(user, "You disassemble \the [src].")
@@ -219,7 +229,7 @@
 	else
 		to_chat(user, "There is nothing to repair on the gun!")
 
-/obj/item/gun/energy/laser/prototype/handle_post_fire(mob/user, atom/target)
+/obj/item/gun/energy/laser/prototype/post_fire(mob/user, atom/target)
 	return ..()
 
 /obj/item/gun/energy/laser/prototype/update_icon()
@@ -244,7 +254,9 @@
 	chargetime = initial(chargetime)
 	fire_delay = initial(fire_delay)
 	fire_delay_wielded = initial(fire_delay_wielded)
+	base_fire_delay = null
 	accuracy = initial(accuracy)
+	base_accuracy = null
 	criticality = initial(criticality)
 	fragility = initial(fragility)
 	fire_sound = initial(fire_sound)
@@ -255,7 +267,8 @@
 
 /obj/item/gun/energy/laser/prototype/proc/delayed_overload(var/mob/user)
 	if(capacitor.reliability - capacitor.condition > 0)
-		to_chat(user, SPAN_DANGER("\The [src.capacitor] stops overloading, you fixed it just in time."))
+		if(user)
+			to_chat(user, SPAN_DANGER("\The [src.capacitor] stops overloading, you fixed it just in time."))
 	else
 		if(prob(50 * criticality))
 			critical_fail(user)
@@ -293,29 +306,39 @@
 		handle_mod()
 
 	if(capacitor.reliability - capacitor.condition <= 0) //The gun explodes if its capacitor reaches 0 reliability.
-		var/overload_delay = 3/criticality
-		var/skill_level = (GET_SKILL_LEVEL(user, FIREARMS_SKILL_COMPONENT) + GET_SKILL_LEVEL(user, RESEARCH_SKILL_COMPONENT))
-		switch(skill_level ? skill_level : 6)
-			if(2 to 3)
-				to_chat(user, SPAN_HIGHDANGER("\The [src] hisses ominously!"))
-			if(4 to 5)
-				overload_delay *= 1.5
-				to_chat(user, SPAN_HIGHDANGER("\The [src] hisses ominously as \the [capacitor]'s housing begins to fail, you release the trigger but it's too late! Get rid of it!"))
-			if(6 to INFINITY)
-				overload_delay *= 2
-				to_chat(user, SPAN_HIGHDANGER("You instantly release the trigger as \the [capacitor]'s housing begins to fail! You have less than [round(overload_delay)] seconds to repair \the [src] or throw it away!"))
+		var/overload_delay = 5 / max(criticality, 0.1)
+		if(user) //Turrets can also fire modlasers, don't assume there will be a user
+			var/skill_level = (GET_SKILL_LEVEL(user, FIREARMS_SKILL_COMPONENT) + GET_SKILL_LEVEL(user, RESEARCH_SKILL_COMPONENT))
+			switch(skill_level ? skill_level : 6)
+				if(2 to 3)
+					to_chat(user, SPAN_HIGHDANGER("\The [src] hisses ominously!"))
+					balloon_alert(user, "your gun hisses ominously!")
+				if(4 to 5)
+					overload_delay *= 2
+					to_chat(user, SPAN_HIGHDANGER("\The [src] hisses ominously as \the [capacitor]'s housing begins to fail, you release the trigger but it's too late! Get rid of it!"))
+					balloon_alert(user, "throw your gun!")
+				if(6 to INFINITY)
+					overload_delay *= 4
+					to_chat(user, SPAN_HIGHDANGER("You instantly release the trigger as \the [capacitor]'s housing begins to fail! You have less than [round(overload_delay)] seconds to repair \the [src] or throw it away!"))
+					balloon_alert(user, "fix or throw your gun!")
+		else
+			src.visible_message(SPAN_HIGHDANGER("\The [src] hisses ominously!"))
+			balloon_alert_to_viewers("\The [src] hisses ominously!")
 
 		addtimer(CALLBACK(src, PROC_REF(delayed_overload)), overload_delay SECONDS, TIMER_STOPPABLE|TIMER_DELETE_ME)
 		animate(src, overload_delay SECONDS + rand(-5, 5), -1, LINEAR_EASING, color = COLOR_RED)
 		return
 
 	if(focusing_lens.reliability - focusing_lens.condition <= 0)
-		to_chat(user, SPAN_DANGER("\The [src]'s focusing lens shatters with a loud crack!"))
+		if(user)
+			to_chat(user, SPAN_DANGER("\The [src]'s focusing lens shatters with a loud crack!"))
 		qdel(focusing_lens)
 		focusing_lens = null
 
 	power_supply.maxcharge = max_shots*charge_cost
 	charge_cost /= max(1, (burst - 1))
+	base_fire_delay = fire_delay
+	base_accuracy = accuracy
 	fire_delay_wielded = fire_delay * 0.75
 	accuracy_wielded = accuracy + abs(accuracy)/2
 	scoped_accuracy = accuracy_wielded + abs(accuracy)
@@ -422,7 +445,8 @@
 				damaged_components.Remove(component) //If a component has reached the improvement cap, it can't be improved anymore.
 
 		if(!upgradable_components.len)
-			to_chat(user, SPAN_WARNING("There's nothing to improve on the components of this gun."))
+			if(user)
+				to_chat(user, SPAN_WARNING("There's nothing to improve on the components of this gun."))
 			break
 
 		var/obj/item/laser_components/selected_component = pick(upgradable_components)
@@ -491,6 +515,10 @@
 
 	if(zoomdevicename)
 		if(wielded)
+			var/cancelled = FALSE
+			SEND_SIGNAL(usr, COMSIG_GUN_SCOPE, src, &cancelled, COMSIG_GUN_SCOPE)
+			if(cancelled)
+				return
 			toggle_scope(2.0, usr)
 		else
 			to_chat(usr, SPAN_WARNING("You can't look through the scope without stabilizing the rifle!"))

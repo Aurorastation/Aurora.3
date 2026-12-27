@@ -6,6 +6,10 @@
 	name = "Candidacy"
 	sort_order = 1
 
+/datum/category_item/player_setup_item/antagonism/candidacy/Destroy()
+	GLOB.deferred_antag_preferences -= src
+	return ..()
+
 /datum/category_item/player_setup_item/antagonism/candidacy/load_character(var/savefile/S)
 	S["be_special"]	>> pref.be_special_role
 
@@ -32,8 +36,14 @@
 	if (!istype(pref.be_special_role))
 		pref.be_special_role = list()
 
+	// Login can load preferences before the antagonist registry is populated.
+	if (!GLOB.antag_types_initialized)
+		GLOB.deferred_antag_preferences |= src
+		return
+
+	var/list/valid_roles = valid_special_roles()
 	for (var/role in pref.be_special_role)
-		if (!(role in valid_special_roles()))
+		if (!(role in valid_roles))
 			pref.be_special_role -= role
 
 /datum/category_item/player_setup_item/antagonism/candidacy/ui_data(var/mob/user)

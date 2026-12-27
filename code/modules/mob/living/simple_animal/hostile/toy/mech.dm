@@ -65,8 +65,8 @@
 				rival.apply_damage(2, DAMAGE_BRUTE)
 			if(2)
 				visible_message("<b>[src]</b> leaps into the air and superman punches \the [rival]!")
-				animate(src, pixel_z = 16, time = 3, easing = SINE_EASING | EASE_IN)
-				animate(pixel_z = 0, time = 3, easing = SINE_EASING | EASE_OUT)
+				animate(src, pixel_z = 16, time = 3, easing = SINE_EASING | EASE_IN, flags = ANIMATION_RELATIVE)
+				animate(pixel_z = -16, time = 3, easing = SINE_EASING | EASE_OUT, flags = ANIMATION_RELATIVE)
 				playsound(loc, 'sound/weapons/cardboardhit.ogg', 50, 1)
 				rival.apply_damage(2, DAMAGE_BRUTE)
 	if(rival.health <= 0)
@@ -81,7 +81,7 @@
 	return ..()
 
 /mob/living/simple_animal/hostile/mech/react_to_message(datum/say_message/msg)
-	if(!seeking_targets)
+	if(ismob(msg.speaker) && !seeking_targets)
 		addtimer(CALLBACK(src, PROC_REF(handle_hear_say), msg.speaker, msg.to_string()), 0.5 SECONDS)
 
 /mob/living/simple_animal/hostile/mech/proc/handle_hear_say(var/mob/speaker, var/text)

@@ -7,7 +7,7 @@
 	icon_state = "grinder"
 	density = TRUE
 	anchored = TRUE
-	req_access = list(/datum/access/galley::id,/datum/access/morgue::id)
+	req_access = list(/datum/access/horizon/galley::id,/datum/access/horizon/morgue::id)
 
 	/// Is it on?
 	var/operating = FALSE
@@ -80,12 +80,12 @@
 		return FALSE
 
 	if(istype(victim_mob, /mob) && victim_mob.loc == input_plate)
-		visible_message(SPAN_DANGER("[victim_mob] gets automatically fed into \the [src]!"))
+		visible_message(SPAN_DANGER("[victim_mob] gets automatically fed into \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 	else
 		return FALSE
 	if(victim_human.client)
 		victim_human.client.perspective = EYE_PERSPECTIVE
-		victim_human.client.eye = src
+		victim_human.client.set_eye(src)
 	victim_mob.forceMove(src)
 	occupant = victim_mob
 	startgibbing(victim_mob)
@@ -115,6 +115,7 @@
 	return
 
 /obj/structure/machinery/gibber/attack_hand(mob/user as mob)
+	. = ..()
 	if(stat & (NOPOWER|BROKEN))
 		return
 	if(operating)
@@ -127,16 +128,16 @@
 	to_chat(user, SPAN_DANGER("You [emagged ? "disable" : "enable"] [src]'s safety guard."))
 	return TRUE
 
-/obj/structure/machinery/gibber/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/grab))
-		var/obj/item/grab/G = attacking_item
-		if(G.state < GRAB_AGGRESSIVE)
-			to_chat(user, SPAN_DANGER("You need a better grip to do that!"))
-			return
-		move_into_gibber(user,G.affecting)
-		user.drop_from_inventory(G)
+/obj/structure/machinery/gibber/grab_attack(obj/item/grab/G, mob/user)
+	if(!G.has_grab_flags(GRAB_FORCE_HARM))
+		to_chat(user, SPAN_DANGER("You need a better grip to do that!"))
+		return FALSE
+	move_into_gibber(user, G.grabbed)
+	user.drop_from_inventory(G)
+	return TRUE
 
-	else if(isorgan(attacking_item))
+/obj/structure/machinery/gibber/attackby(obj/item/attacking_item, mob/user)
+	if(isorgan(attacking_item))
 		user.drop_from_inventory(attacking_item)
 		//TODO: Gibber Animations
 		qdel(attacking_item)
@@ -184,7 +185,7 @@
 
 	if(victim.client)
 		victim.client.perspective = EYE_PERSPECTIVE
-		victim.client.eye = src
+		victim.client.set_eye(src)
 	victim.forceMove(src)
 	occupant = victim
 	update_icon()
@@ -206,7 +207,7 @@
 	for(var/obj/O in src)
 		O.forceMove(loc)
 	if (occupant.client)
-		occupant.client.eye = occupant.client.mob
+		occupant.client.set_eye(occupant.client.mob)
 		occupant.client.perspective = MOB_PERSPECTIVE
 	occupant.forceMove(loc)
 	occupant = null
@@ -217,10 +218,10 @@
 	if(operating)
 		return
 	if(!occupant)
-		visible_message(SPAN_DANGER("You hear a loud metallic grinding sound."))
+		visible_message(SPAN_DANGER("You hear a loud metallic grinding sound."), visible_message_flags = LOCAL_MESSAGE)
 		return
 	use_power_oneoff(1000)
-	visible_message(SPAN_DANGER("You hear a loud [occupant.isSynthetic() ? "metallic" : "squelchy"] grinding sound."))
+	visible_message(SPAN_DANGER("You hear a loud [occupant.isSynthetic() ? "metallic" : "squelchy"] grinding sound."), visible_message_flags = LOCAL_MESSAGE)
 	operating = TRUE
 	update_icon()
 

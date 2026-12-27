@@ -138,24 +138,9 @@
 
 	user.drop_item(get_turf(src))
 
-// attack with hand, move pulled object onto conveyor
-/obj/structure/machinery/conveyor/attack_hand(mob/user as mob)
-	if ((!( user.canmove ) || user.restrained() || !( user.pulling )))
-		return
-	if (user.pulling.anchored)
-		return
-	if ((user.pulling.loc != user.loc && get_dist(user, user.pulling) > 1))
-		return
-	if (ismob(user.pulling))
-		var/mob/M = user.pulling
-		M.stop_pulling()
-		step(user.pulling, get_dir(user.pulling.loc, src))
-		user.stop_pulling()
-	else
-		step(user.pulling, get_dir(user.pulling.loc, src))
-		user.stop_pulling()
-	return
-
+/obj/structure/machinery/conveyor/grab_attack(obj/item/grab/G, mob/user)
+	step(G.grabbed, get_dir(G.grabbed.loc, src))
+	return TRUE
 
 // make the conveyor broken
 // also propagate inoperability to any connected conveyor with the same ID
@@ -203,6 +188,7 @@
 //
 
 /obj/structure/machinery/conveyor_switch
+	allow_restricted_hand_interaction = TRUE
 
 	name = "conveyor switch"
 	desc = "A conveyor control switch."
@@ -234,20 +220,12 @@
 
 // attack with hand, switch position
 /obj/structure/machinery/conveyor_switch/attack_hand(mob/user)
+	. = ..()
 	if(!allowed(user))
 		to_chat(user, SPAN_WARNING("Access denied."))
 		return
 
-	if(position == 0)
-		if(last_pos < 0)
-			position = 1
-			last_pos = 0
-		else
-			position = -1
-			last_pos = 0
-	else
-		last_pos = position
-		position = 0
+	toggle_position()
 
 	operated = 1
 	update()
@@ -263,6 +241,20 @@
 			if (istype(S))
 				S.position = position
 				S.update()
+
+/// Change state once; switch subtypes share access checks and belt notifications.
+/obj/structure/machinery/conveyor_switch/proc/toggle_position()
+	if(position == 0)
+		if(last_pos < 0)
+			position = 1
+			last_pos = 0
+		else
+			position = -1
+			last_pos = 0
+	else
+		last_pos = position
+		position = 0
+
 
 /obj/structure/machinery/conveyor_switch/attackby(obj/item/attacking_item, mob/user, params)
 	if(attacking_item.tool_behaviour == TOOL_CROWBAR)
@@ -276,27 +268,8 @@
 	var/convdir = 1 //Set to 1 or -1 depending on which way you want the convayor to go. (In other words keep at 1 and set the proper dir on the belts.)
 	desc = "A conveyor control switch. It appears to only go in one direction."
 
-// attack with hand, switch position
-/obj/structure/machinery/conveyor_switch/oneway/attack_hand(mob/user)
-	if(position == 0)
-		position = convdir
-	else
-		position = 0
-
-	operated = 1
-	update()
-
-	for (var/thing in GET_LISTENERS(id))
-		var/listener/L = thing
-		var/obj/structure/machinery/conveyor/C = L.target
-		if (istype(C))
-			C.operating = C.reversed ? position * - 1 : position
-			C.setmove()
-		else
-			var/obj/structure/machinery/conveyor_switch/S = L.target
-			if (istype(S))
-				S.position = position
-				S.update()
+/obj/structure/machinery/conveyor_switch/oneway/toggle_position()
+	position = position == 0 ? convdir : 0
 
 //
 // CONVEYOR CONSTRUCTION STARTS HERE

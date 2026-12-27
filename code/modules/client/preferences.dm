@@ -22,6 +22,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/ooccolor = "#010000"			//Whatever this is set to acts as 'reset' color and is thus unusable as an actual custom color
 	var/list/be_special_role = list()		//Special role selection
 	var/UI_style = "Midnight"
+	var/cursor_theme = "byond"
 	var/toggles = TOGGLES_DEFAULT
 	var/sfx_toggles = ASFX_DEFAULT
 	var/UI_style_color = "#ffffff"
@@ -44,6 +45,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/gender = MALE					//gender of character (well duh)
 	var/pronouns = NEUTER				//what the character will appear as to others when examined
 	var/age = 30						//age of character
+	var/birthdate = null				//the character's birthdate in YYYY-MM-DD format. Used to set character age. Allows for negative numbers to account for extremely long-lived species (Currently only Vaurca Gynes).
 	var/height						//character's height
 	var/spawnpoint = "Arrivals Shuttle" //where this character will spawn (0-2).
 	var/b_type = "A+"					//blood type (not-chooseable)
@@ -118,6 +120,8 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/list/skills = list()
 	/// The character's current spent skill points. Assoc list of SKILL_CATEGORY define to number of remaining skill points.
 	var/list/skill_points_remaining
+	/// Selected quirks, keyed by quirk type. Values are TRUE or a selector value.
+	var/list/quirks = list()
 
 	/// The character's psionics. JSON.
 	var/list/psionics = list()
@@ -130,6 +134,8 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/show_character_slots = FALSE
 	/// Whether the character setup is sending its lightweight opening payload.
 	var/character_setup_loading = FALSE
+	/// Whether the static data sent to the character setup had the loadout catalog. If not, it is sent again once it can be built.
+	var/loadout_catalog_sent = FALSE
 	var/static/list/preview_map_ids = list(
 		"1" = "character_setup_preview_north",
 		"2" = "character_setup_preview_south",
@@ -177,9 +183,8 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/exploit_record = ""
 	var/ccia_record = ""
 	var/list/ccia_actions = list()
-	var/list/disabilities = list()
-
 	var/economic_status = ECONOMICALLY_AVERAGE
+	var/starting_funds_location = STARTING_FUNDS_BANK_ACCOUNT
 
 	var/uplinklocation = "PDA"
 
@@ -305,6 +310,11 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		ui.open()
 		addtimer(CALLBACK(src, PROC_REF(check_character_setup_bootstrap), ui), 8 SECONDS)
 
+/datum/preferences/ui_assets(mob/user)
+	return list(
+		get_asset_datum(/datum/asset/spritesheet/loadout)
+	)
+
 /// Reloads only the Character Setup browser if its React frontend never mounts.
 /datum/preferences/proc/check_character_setup_bootstrap(datum/tgui/ui)
 	if(!character_setup_loading || QDELETED(ui) || ui.closing || ui.window?.locked_by != ui)
@@ -319,10 +329,16 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	. = ..()
 	show_character_slots = FALSE
 	character_setup_loading = FALSE
-	if(client)
+	if(client && user?.client)
 		for(var/map_id in preview_map_ids)
 			winset(client, preview_map_ids[map_id], "is-visible=false")
 	clear_character_previews()
+
+/datum/preferences/ui_static_data(mob/user)
+	// Like the rest of the preferences, the catalog is withheld from the lightweight opening payload
+	var/list/catalog = character_setup_loading ? null : get_loadout_ui_catalog()
+	loadout_catalog_sent = !!catalog
+	return list("loadout_catalog" = catalog)
 
 /datum/preferences/ui_data(mob/user)
 	var/list/data = list()
@@ -357,12 +373,17 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		if("character_setup_ready")
 			character_setup_loading = FALSE
 			// Always answer retries so a missed full payload can recover without F5.
-			return TRUE
+			// This is a full update, as the static data (eg. the loadout catalog) may have been missed too.
+			update_static_data(user, ui)
+			return FALSE
 
 		if("select_category")
 			var/datum/category_group/player_setup_category/category = locate(params["category"])
 			if(category && (category in player_setup.categories))
 				player_setup.selected_category = category
+				if(!loadout_catalog_sent && get_loadout_ui_catalog())
+					update_static_data(user, ui)
+					return FALSE
 				return TRUE
 
 		if("preference_topic")
@@ -379,6 +400,7 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 
 		if("reload")
 			load_preferences()
+			SScursor.apply_theme(user.client)
 			load_character()
 			update_preview_icon()
 			show_character_previews()
@@ -438,9 +460,9 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		if("delete")
 			if(!GLOB.config.sql_saves)
 				return FALSE
-			if(alert(user, "You will be unable to re-create a character with the same name! Are you sure you want to permanently delete [real_name]? The slot cannot be restored.", "Permanently Delete Character", "No", "Yes") != "Yes")
+			if(tgui_alert(user, "You will be unable to re-create a character with the same name! Are you sure you want to permanently delete [real_name]? The slot cannot be restored.", "Permanently Delete Character", list("No", "Yes")) != "Yes")
 				return FALSE
-			if(alert(user, "Are you sure you want to PERMANENTLY delete your character?", "Confirm Permanent Deletion", "Yes", "No") != "Yes")
+			if(tgui_alert(user, "Are you sure you want to PERMANENTLY delete your character?", "Confirm Permanent Deletion", list("Yes", "No")) != "Yes")
 				return FALSE
 			delete_character_sql(user.client)
 			clear_character_previews()
@@ -611,8 +633,6 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	// Destroy/cyborgize organs & setup body markings
 	character.sync_organ_prefs_to_mob(src)
 
-	character.sync_trait_prefs_to_mob(src)
-
 	character.all_underwear.Cut()
 	character.all_underwear_metadata.Cut()
 	for(var/underwear_category_name in all_underwear)
@@ -651,12 +671,17 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	// Load all of the player-set skills first.
 	for(var/skill_type in skills)
 		var/singleton/skill/skill = GET_SINGLETON(skill_type)
-		skill.on_spawn(character, skills[skill.type])
+		var/skill_level = skills[skill.type]
+		skill.on_spawn(character, skill_level)
+		if(skill_level > SKILL_LEVEL_UNFAMILIAR)
+			LAZYSET(character.skills, skill.type, skill_level)
 
 	// Attempt to load all the "required" skills.
 	// Player-set skills won't be overwritten here as LoadComponent will never re-initialize a component that already exists.
 	for(var/singleton/skill/required_skill as anything in SSskills.required_skills)
 		character.LoadComponent(required_skill.component_type, SKILL_LEVEL_UNFAMILIAR)
+
+	apply_spawn_quirks(character)
 
 	if(icon_updates)
 		character.force_update_limbs()
@@ -665,6 +690,51 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		character.update_hair(0)
 		character.update_underwear(0)
 		character.update_icon()
+
+/// Combines player selections with mandatory quirks from the current background.
+/// Keep origin grants out of the saved selections so changing origins removes them automatically.
+/datum/preferences/proc/get_effective_quirks()
+	var/list/effective_quirks = quirks.Copy()
+	for(var/singleton/quirk/quirk as anything in SSquirks.all_quirks)
+		if(quirk.is_required_for_background(src) && !(quirk.type in effective_quirks))
+			effective_quirks[quirk.type] = length(quirk.selections) ? quirk.selections[1] : TRUE
+	return effective_quirks
+
+/// Applies early-stage quirk hooks (elements, components, traits) during character creation.
+/datum/preferences/proc/apply_spawn_quirks(mob/character)
+	if(!ishuman(character))
+		return
+	// Preview mobs are reused across origin and quirk changes. Clear the old
+	// background quirk effects before applying the current selections and grants.
+	character.RemoveElement(/datum/element/light_sensitivity)
+	character.RemoveElement(/datum/element/dark_afraid)
+	for(var/singleton/quirk/quirk as anything in SSquirks.all_quirks)
+		if(quirk.background_trait)
+			REMOVE_TRAIT(character, quirk.background_trait, TRAIT_SOURCE_QUIRK)
+	var/mob/living/carbon/human/human = character
+	var/datum/component/armor/armor_component = human.GetComponent(human.species.natural_armor_type)
+	armor_component?.set_quirk_radiation_resistance(FALSE)
+	apply_quirk_stage(character, post_spawn = FALSE)
+
+/**
+ * Applies late-stage quirk hooks after skills, equipment, loadout items, custom items,
+ * augments, and other organ replacements have finished spawning.
+ */
+/datum/preferences/proc/apply_quirks(mob/character)
+	apply_quirk_stage(character, post_spawn = TRUE)
+
+/datum/preferences/proc/apply_quirk_stage(mob/character, post_spawn = FALSE)
+	if(!ishuman(character))
+		return
+	var/list/effective_quirks = get_effective_quirks()
+	for(var/quirk_type in effective_quirks)
+		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+		if(!istype(quirk) || !quirk.can_select(src))
+			continue
+		if(post_spawn)
+			quirk.on_post_spawn(character, effective_quirks[quirk_type])
+		else
+			quirk.on_spawn(character, effective_quirks[quirk_type])
 
 /datum/preferences/proc/get_character_slot_data(mob/user)
 	var/list/slots = list()
@@ -807,10 +877,11 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 		flavour_texts_robot = list()
 
 		ccia_actions = list()
-		disabilities = list()
+		quirks = list()
 		psionics = list()
 
 		economic_status = ECONOMICALLY_AVERAGE
+		starting_funds_location = STARTING_FUNDS_BANK_ACCOUNT
 
 // Deletes a character from the database
 /datum/preferences/proc/delete_character_sql(var/client/C)

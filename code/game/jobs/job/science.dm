@@ -18,15 +18,21 @@
 	)
 
 	job_access = list(
-		/datum/access/rd::id, /datum/access/heads::id, /datum/access/tox::id, /datum/access/genetics::id, /datum/access/morgue::id, /datum/access/eva::id, /datum/access/external_airlocks::id, /datum/access/tox_storage::id,
-		/datum/access/teleporter::id, /datum/access/sec_doors::id, /datum/access/medical::id, /datum/access/engine::id, /datum/access/ship_weapons::id, /datum/access/construction::id, /datum/access/mining::id, /datum/access/mailsorting::id, /datum/access/research::id,
-		/datum/access/xenobiology::id, /datum/access/xenobotany::id, /datum/access/ai_upload::id, /datum/access/tech_storage::id, /datum/access/RC_announce::id, /datum/access/keycard_auth::id, /datum/access/tcomsat::id, /datum/access/gateway::id,
-		/datum/access/xenoarch::id, /datum/access/network::id, /datum/access/maint_tunnels::id, /datum/access/tech_support::id, /datum/access/intrepid::id, /datum/access/spark::id, /datum/access/quark::id, /datum/access/canary::id
+		/datum/access/horizon/rd::id, /datum/access/horizon/heads::id, /datum/access/horizon/tox::id, /datum/access/horizon/genetics::id, /datum/access/horizon/morgue::id, /datum/access/horizon/eva::id, /datum/access/horizon/external_airlocks::id, /datum/access/horizon/tox_storage::id,
+		/datum/access/horizon/teleporter::id, /datum/access/horizon/sec_doors::id, /datum/access/horizon/medical::id, /datum/access/horizon/engine::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/construction::id, /datum/access/horizon/mining::id, /datum/access/horizon/mailsorting::id, /datum/access/horizon/research::id,
+		/datum/access/horizon/xenobiology::id, /datum/access/horizon/xenobotany::id, /datum/access/horizon/ai_upload::id, /datum/access/horizon/tech_storage::id, /datum/access/horizon/RC_announce::id, /datum/access/horizon/keycard_auth::id, /datum/access/horizon/tcomsat::id, /datum/access/horizon/gateway::id,
+		/datum/access/horizon/xenoarch::id, /datum/access/horizon/network::id, /datum/access/horizon/maint_tunnels::id, /datum/access/horizon/tech_support::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id
 	)
 	minimal_player_age = 14
 	outfit = /obj/outfit/job/rd
 
 	blacklisted_species = list(SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, SPECIES_VAURCA_BREEDER, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	skill_requirements = alist(
 		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
@@ -40,7 +46,7 @@
 	suit = /obj/item/clothing/suit/storage/toggle/labcoat
 	shoes = /obj/item/clothing/shoes/sneakers/brown
 	id = /obj/item/card/id/scc/silver
-	l_hand = /obj/item/clipboard
+	hands = list(/obj/item/clipboard)
 
 	headset = /obj/item/radio/headset/heads/rd
 	bowman = /obj/item/radio/headset/heads/rd/alt
@@ -75,11 +81,18 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	job_access = list(/datum/access/tox::id, /datum/access/tox_storage::id, /datum/access/research::id, /datum/access/intrepid::id, /datum/access/spark::id, /datum/access/quark::id, /datum/access/canary::id)
+	job_access = list(/datum/access/horizon/tox::id, /datum/access/horizon/tox_storage::id, /datum/access/horizon/research::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	minimal_player_age = 14
 	outfit = /obj/outfit/job/scientist
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/scientist
 	name = "Scientist"
@@ -129,11 +142,18 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	job_access = list(/datum/access/research::id, /datum/access/xenoarch::id, /datum/access/tox::id, /datum/access/tox_storage::id, /datum/access/intrepid::id, /datum/access/spark::id, /datum/access/quark::id, /datum/access/canary::id)
+	job_access = list(/datum/access/horizon/research::id, /datum/access/horizon/xenoarch::id, /datum/access/horizon/tox::id, /datum/access/horizon/tox_storage::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	minimal_player_age = 14
 	outfit = /obj/outfit/job/scientist/xenoarchaeologist
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_UNIMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 	skill_requirements = alist(
 		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
@@ -181,12 +201,19 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	job_access = list(/datum/access/tox::id, /datum/access/research::id, /datum/access/xenobiology::id, /datum/access/tox_storage::id, /datum/access/intrepid::id, /datum/access/spark::id, /datum/access/quark::id, /datum/access/canary::id)
+	job_access = list(/datum/access/horizon/tox::id, /datum/access/horizon/research::id, /datum/access/horizon/xenobiology::id, /datum/access/horizon/tox_storage::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	minimal_player_age = 14
 
 	outfit = /obj/outfit/job/scientist/xenobiologist
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 /obj/outfit/job/scientist/xenobiologist
 	name = "Xenobiologist"
@@ -218,12 +245,19 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 
-	job_access = list(/datum/access/tox::id, /datum/access/tox_storage::id, /datum/access/research::id, /datum/access/xenobotany::id, /datum/access/intrepid::id, /datum/access/spark::id, /datum/access/quark::id, /datum/access/canary::id)
+	job_access = list(/datum/access/horizon/tox::id, /datum/access/horizon/tox_storage::id, /datum/access/horizon/research::id, /datum/access/horizon/xenobotany::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 
 	minimal_player_age = 14
 
 	outfit = /obj/outfit/job/scientist/xenobotanist
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
 
 /obj/outfit/job/scientist/xenobotanist
@@ -245,14 +279,32 @@
 	department_flag = MEDSCI
 	faction = "Station"
 	alt_titles = list("Xenoarchaeology Intern", "Anomalistics Intern", "Xenobiology Intern", "Xenobotany Intern")
+	skeleton_parent_job = /datum/job/scientist
+	skeleton_parent_jobs_by_title = list(
+		"Xenoarchaeology Intern" = /datum/job/xenoarchaeologist,
+		"Anomalistics Intern" = /datum/job/xenoarchaeologist,
+		"Xenobiology Intern" = /datum/job/xenobiologist,
+		"Xenobotany Intern" = /datum/job/xenobotanist,
+	)
 	total_positions = 3
 	spawn_positions = 3
 	supervisors = "the Research Director"
 	selection_color = "#a44799"
 
-	job_access = list(/datum/access/research::id, /datum/access/tox::id)
+	job_access = list(/datum/access/horizon/research::id, /datum/access/horizon/tox::id)
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/intern_sci
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_mobility_impairment = JOB_MOBILITY_IMPAIRED
+	max_eyesight_impairment = JOB_EYESIGHT_FLAWED
+	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
+	max_hearing_impairment = JOB_HEARING_HEALTHY
+	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
+	alt_disability_limits = list(
+		"Xenoarchaeology Intern" = list("mobility" = JOB_MOBILITY_UNIMPAIRED),
+		"Anomalistics Intern" = list("mobility" = JOB_MOBILITY_UNIMPAIRED),
+	)
 
 /obj/outfit/job/intern_sci
 	name = "Research Intern"

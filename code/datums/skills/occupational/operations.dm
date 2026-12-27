@@ -1,6 +1,6 @@
 /singleton/skill/robotics
 	name = "Robotics"
-	description = "Governs the user's ability to perform surgical procedures on synthetics, as well as the complexity of what procedures can be performed. " \
+	description = "\[PHYSICAL & MENTAL SKILL\] Governs the user's ability to perform surgical procedures on synthetics, as well as the complexity of what procedures can be performed. " \
 		+ "A low rank in this skill causes surgery procedures to have a significantly higher chance to fail, while high ranks improve surgical chances. " \
 		+ "The more advanced a surgery is, the greater the penalties will be from attempting it unskilled. " \
 		+ "Having high ranks in this skill can also help offset the penalties from using non-ideal tools in surgery. " \
@@ -9,6 +9,7 @@
 	uneducated_skill_cap = SKILL_LEVEL_FAMILIAR
 	category =  /singleton/skill_category/occupational
 	subcategory = SKILL_SUBCATEGORY_OPERATIONS
+	skill_flags = SKILL_FLAG_PHYSICAL | SKILL_FLAG_MENTAL // Robotics experience is know-how and physical efficiency for surgeries
 	component_type = ROBOTICS_SKILL_COMPONENT
 	required = TRUE
 	skill_level_descriptions = alist(
@@ -53,7 +54,7 @@
 
 /singleton/skill/pilot_spacecraft
 	name = "Pilot: Spacecraft"
-	description = "Governs the user's ability to pilot spacecraft of any size, and is required to do so in the first place."
+	description = "\[MENTAL SKILL\] Governs the user's ability to pilot spacecraft of any size, and is required to do so in the first place."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	uneducated_skill_cap = SKILL_LEVEL_TRAINED
 	category =  /singleton/skill_category/occupational
@@ -98,12 +99,13 @@
 		SKILL_LEVEL_PROFESSIONAL = 10
 	)
 	required = TRUE
-	antag_level = SKILL_LEVEL_PROFESSIONAL //So antags are always able to do Horizon/ship hijack gimmicks
 	component_type = PILOT_SPACECRAFT_SKILL_COMPONENT
 
 /singleton/skill/pilot_mechs
 	name = "Pilot: Exosuits"
-	description = "Governs the user's ability to pilot mechs of any kind."
+	description = "\[MENTAL SKILL\] Governs the user's ability to maneuver mechs, operate their weapons, and protect the cockpit with evasive torso twists. " \
+		+ "Higher ranks improve maneuvering, melee damage, melee attack speed, and the chance to divert incoming pilot hits onto the mech. " \
+		+ "Torso twists require a conscious pilot and a responsive mech, and cannot protect against environmental effects."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	uneducated_skill_cap = SKILL_LEVEL_PROFESSIONAL
 	category =  /singleton/skill_category/occupational
@@ -111,30 +113,70 @@
 	skill_level_descriptions = alist(
 		SKILL_LEVEL_UNFAMILIAR = "What's a mech?<br>" \
 			+ " - You have a 10% chance to move in a wrong direction when controlling mechs.<br>" \
-			+ " - It takes you 5 seconds to find the power switch when turning on a mech.",
+			+ " - It takes you 5 additional seconds to find the power switch when toggling a mech's power.<br>" \
+			+ " - You receive no melee damage or melee attack delay bonuses, and cannot perform protective torso twists.",
 		SKILL_LEVEL_FAMILIAR = "You have a license to pilot mechs, but are relatively inexperienced.<br>" \
-			+ " - You have 0.5 second faster movement delays when Strafing, Reversing, or Turning a mech. This can never let you move faster than a mech's forward speed.",
+			+ " - You have 0.5 second faster movement delays when Strafing, Reversing, or Turning a mech. This can never let you move faster than a mech's forward speed.<br>" \
+			+ " - Mech punches and hydraulic-clamp slams deal 10% more damage and have 10% shorter attack delays.<br>" \
+			+ " - When an incoming attack would hit a pilot, you have a 10% chance to execute a torso twist, making the attack hit the mech instead.",
 		SKILL_LEVEL_TRAINED = "You have a decent amount of experience piloting mechs.<br>" \
-			+ " - You have 1 second faster movement delays when Strafing, Reversing, or Turning a mech. This can never let you move faster than a mech's forward speed.",
+			+ " - You have 1 second faster movement delays when Strafing, Reversing, or Turning a mech. This can never let you move faster than a mech's forward speed.<br>" \
+			+ " - Mech punches and hydraulic-clamp slams deal 20% more damage and have 20% shorter attack delays.<br>" \
+			+ " - When an incoming attack would hit a pilot, you have a 20% chance to execute a torso twist, making the attack hit the mech instead.",
 		SKILL_LEVEL_PROFESSIONAL = "Look on the bright side kid, you get to keep all the money.<br>" \
-			+ " - You have 1.5 second faster movement delays when Strafing, Reversing, or Turning a mech. This can never let you move faster than a mech's forward speed.",
+			+ " - You have 1.5 second faster movement delays when Strafing, Reversing, or Turning a mech. This can never let you move faster than a mech's forward speed.<br>" \
+			+ " - Mech punches and hydraulic-clamp slams deal 30% more damage and have 30% shorter attack delays.<br>" \
+			+ " - When an incoming attack would hit a pilot, you have a 30% chance to execute a torso twist, making the attack hit the mech instead.",
 	)
 	required = TRUE
 	component_type = PILOT_MECHS_SKILL_COMPONENT
 
 /singleton/skill/conditioning
 	name = "Conditioning"
-	description = "Governs a character's ability to pick up, drag, and throw heavy objects, particularly crates, people, ammunition, and machinery components. " \
+	/// Alternate displayed name when configuring an IPC character.
+	var/ipc_name = "High-Torque Servos"
+	description = "\[PHYSICAL SKILL\] Governs a character's ability to pick up, drag, and throw heavy objects, particularly crates, people, ammunition, and machinery components. " \
 		+ "By default, most characters can comfortably lift or drag 1.25x their body weight without penalty. " \
 		+ "This includes determining how heavy a character you can fireman carry, and with how much slowdown. "
+	/// Alternate general description displayed when configuring an IPC character.
+	var/ipc_description = "\[PHYSICAL SKILL\] Represents high-torque actuator and hydraulic calibration in a synthetic's chassis, governing its ability to pick up, drag, and throw heavy objects such as crates, people, ammunition, and machinery components. " \
+		+ "By default, most characters can comfortably lift or drag 1.25x their chassis weight without penalty. " \
+		+ "This includes determining how heavy a character you can fireman carry, and with how much slowdown."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	uneducated_skill_cap = SKILL_LEVEL_PROFESSIONAL
 	category =  /singleton/skill_category/occupational
 	subcategory = SKILL_SUBCATEGORY_OPERATIONS
+	skill_flags = SKILL_FLAG_PHYSICAL
 	skill_level_descriptions = alist(
 		SKILL_LEVEL_UNFAMILIAR = "You have no modifiers from your Conditioning.",
-		SKILL_LEVEL_FAMILIAR = "Your maximum Lift Capacity is increased by 25%, you climb 15% faster, and you have a 20% chance to catch yourself during sudden shuttle acceleration when something is within reach.",
-		SKILL_LEVEL_TRAINED = "Your maximum Lift Capacity is increased by 50%, you climb 30% faster, and you have a 40% chance to catch yourself during sudden shuttle acceleration when something is within reach.",
-		SKILL_LEVEL_PROFESSIONAL = "Your maximum Lift Capacity is increased by 75%, you climb 45% faster, and you have a 60% chance to catch yourself during sudden shuttle acceleration when something is within reach."
+		SKILL_LEVEL_FAMILIAR = "Your maximum Lift Capacity is increased by 25%, you climb, escape restraints, and perform physical maneuvers with 15% less delay or exertion, you have a 10% lower chance to slip, and you have a 20% chance to catch yourself during sudden shuttle acceleration when something is within reach.",
+		SKILL_LEVEL_TRAINED = "Your maximum Lift Capacity is increased by 50%, you climb, escape restraints, and perform physical maneuvers with 30% less delay or exertion, you can throw bulky or heavy objects farther, you have a 20% lower chance to slip, and you have a 40% chance to catch yourself during sudden shuttle acceleration when something is within reach.",
+		SKILL_LEVEL_PROFESSIONAL = "Your maximum Lift Capacity is increased by 75%, you climb, escape restraints, and perform physical maneuvers with 45% less delay or exertion, you can throw bulky or heavy objects much farther, you have a 30% lower chance to slip, and you have a 60% chance to catch yourself during sudden shuttle acceleration when something is within reach."
+	)
+	/// Alternate skill level descriptions displayed when configuring an IPC character.
+	var/alist/ipc_skill_level_descriptions = alist(
+		SKILL_LEVEL_UNFAMILIAR = "You have no modifiers from High-Torque Servos.",
+		SKILL_LEVEL_FAMILIAR = "Your maximum Lift Capacity is increased by 25%, you climb, escape restraints, and perform physical maneuvers with 15% less delay or power draw, you have a 10% lower chance to slip, and you have a 20% chance to catch yourself during sudden shuttle acceleration when something is within reach.",
+		SKILL_LEVEL_TRAINED = "Your maximum Lift Capacity is increased by 50%, you climb, escape restraints, and perform physical maneuvers with 30% less delay or power draw, you can throw bulky or heavy objects farther, you have a 20% lower chance to slip, and you have a 40% chance to catch yourself during sudden shuttle acceleration when something is within reach.",
+		SKILL_LEVEL_PROFESSIONAL = "Your maximum Lift Capacity is increased by 75%, you climb, escape restraints, and perform physical maneuvers with 45% less delay or power draw, you can throw bulky or heavy objects much farther, you have a 30% lower chance to slip, and you have a 60% chance to catch yourself during sudden shuttle acceleration when something is within reach."
 	)
 	component_type = CONDITIONING_SKILL_COMPONENT
+
+/singleton/skill/conditioning/get_name(datum/preferences/pref, datum/species/species_override)
+	var/datum/species/species = species_override || GLOB.all_species[pref?.species]
+	if(species && (species.flags & IS_MECHANICAL))
+		return ipc_name
+	return ..()
+
+/singleton/skill/conditioning/get_description(datum/preferences/pref, datum/species/species_override)
+	var/datum/species/species = species_override || GLOB.all_species[pref?.species]
+	if(species && (species.flags & IS_MECHANICAL))
+		return ipc_description
+	return ..()
+
+/singleton/skill/conditioning/get_skill_level_descriptions(datum/preferences/pref, datum/species/species_override)
+	var/datum/species/species = species_override || GLOB.all_species[pref?.species]
+	if(species && (species.flags & IS_MECHANICAL))
+		return ipc_skill_level_descriptions
+	return ..()
+

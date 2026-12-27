@@ -3,13 +3,13 @@
 	name = "cerebro-energetic enhancer"
 	desc = "A matte-black, eyeless cerebro-energetic enhancement helmet. It uses highly sophisticated, and illegal, techniques to drill into your brain and install psi-infected AIs into the fluid cavities between your lobes."
 	action_button_name = "Install Boosters"
-	icon = 'icons/obj/clothing/hats.dmi'
+	icon = 'icons/obj/item/clothing/hats.dmi'
 	contained_sprite = FALSE
 	icon_state = "amp"
 
 	item_state_slots = list(
-		slot_l_hand_str = "helmet",
-		slot_r_hand_str = "helmet"
+		BP_L_HAND = "helmet",
+		BP_R_HAND = "helmet"
 		)
 
 	var/operating = FALSE
@@ -122,13 +122,13 @@
 	H.update_action_buttons()
 	H.client.init_verbs()
 
-	set_light(0.5, 0.1, 3, 2, l_color = "#880000")
+	set_light(0.5, 0.1, l_color = "#880000")
 
 /obj/item/psionic_jumpstarter
 	name = "psionic jumpstarter"
 	desc = "Use this to jumpstart your psionic rank to Psionically Harmonious, enabling you to use the Psionic Point Shop and buy offensive psionic abilities. \
 			This won't work on species with no Zona Bovinae, like synthetics, vaurcae or dionae! This item is definitely not canon."
-	icon = 'icons/obj/clothing/hats.dmi'
+	icon = 'icons/obj/item/clothing/hats.dmi'
 	icon_state = "amp"
 	contained_sprite = FALSE
 

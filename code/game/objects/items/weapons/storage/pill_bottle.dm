@@ -17,7 +17,7 @@
 	max_storage_space = DEFAULT_BOX_STORAGE
 
 /obj/item/storage/pill_bottle/attack_self(mob/living/user)
-	if(user.get_inactive_hand())
+	if(!user.get_empty_hand_slot(active_pair_only = TRUE))
 		to_chat(user, SPAN_NOTICE("You need an empty hand to take something out."))
 		return
 	if(contents.len)
@@ -45,6 +45,11 @@
 	name = "bottle of 10u Bicaridine pills"
 	desc = "Contains pills used to treat minor injuries and bleeding."
 	starts_with = list(/obj/item/reagent_containers/pill/bicaridine = 7)
+
+/obj/item/storage/pill_bottle/inacusiate
+	name = "bottle of 5u Inacusiate pills"
+	desc = "Contains pills used to treat acquired hearing loss."
+	starts_with = list(/obj/item/reagent_containers/pill/inacusiate = 7)
 
 /obj/item/storage/pill_bottle/dexalin
 	name = "bottle of 15u Dexalin pills"

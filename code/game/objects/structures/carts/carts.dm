@@ -9,9 +9,8 @@ ABSTRACT_TYPE(/obj/structure/cart)
 	material = MATERIAL_STEEL
 	slowdown = 0
 	atom_flags = CRITICAL_ATOM
+	movable_flags = MOVABLE_FLAG_WHEELED
 	var/movesound = 'sound/effects/roll.ogg'
-	var/driving
-	var/mob/living/pulling
 
 /obj/structure/cart/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -43,64 +42,41 @@ ABSTRACT_TYPE(/obj/structure/cart)
 /obj/structure/cart/relaymove(mob/living/user, direction)
 	. = ..()
 
-	if(user.stat || user.stunned || user.weakened || user.paralysis || user.lying || user.restrained())
-		if(user == pulling)
-			pulling = null
-			user.pulledby = null
-			to_chat(user, SPAN_WARNING("You lost your grip!"))
+	if(user.incapacitated() || user.restrained() || !has_push_grip(user))
 		return
-	if(user.pulling && (user == pulling))
-		pulling = null
-		user.pulledby = null
-		return
-	if(pulling && (get_dist(src, pulling) > 1))
-		pulling = null
-		user.pulledby = null
-		if(user==pulling)
-			return
 
-	var/turf/turf = null
-	if(pulling)
-		turf = pulling.loc
-		if(get_dist(src, pulling) >= 1)
-			step(pulling, get_dir(pulling.loc, src.loc))
+	user.set_glide_size(glide_size)
+
+	if(!can_step_with_grabbers(user, direction))
+		// Keep collision interactions (including opening doors), but leave handlers in place.
+		step(src, direction)
+		set_dir(direction)
+		return
+
+	// move driver
+	if(LAZYLEN(grabbed_by))
+		for(var/obj/item/grab/G as anything in grabbed_by)
+			var/turf/next_driver_step = get_step(G.grabber, get_dir(G.grabber, loc))
+			if(get_dist(src, G.grabber) <= 1)
+				if(next_driver_step != get_step(src, direction)) //don't overlap turfs
+					step(G.grabber, get_dir(G.grabber, loc))
+			else
+				qdel(G)
+
+	// move cart
 	step(src, direction)
 	set_dir(direction)
-	if(pulling)
-		if(pulling.loc == src.loc)
-			pulling.forceMove(turf)
-		else
-			spawn(0)
-			if(get_dist(src, pulling) > 1)
-				pulling = null
-				user.pulledby = null
-			pulling.set_dir(get_dir(pulling, src))
 
 /obj/structure/cart/Move()
 	. = ..()
-	if(.)
-		if(pulling && (get_dist(src, pulling) > 1))
-			pulling.pulledby = null
-			to_chat(pulling, SPAN_WARNING("You lost your grip!"))
-			pulling = null
-		if(has_gravity())
-			playsound(src, movesound, 10, TRUE)
+	if(has_gravity())
+		playsound(src, movesound, 50, 1)
 
-/obj/structure/cart/CtrlClick(var/mob/user)
-	if(in_range(src, user))
-		if(!ishuman(user))	return
-		if(!pulling)
-			pulling = user
-			user.pulledby = src
-			if(user.pulling)
-				user.stop_pulling()
-			user.set_dir(get_dir(user, src))
-			to_chat(user, SPAN_NOTICE("You grip \the [name]'s handles."))
-		else
-			to_chat(user, SPAN_NOTICE("You let go of \the [name]'s handles."))
-			pulling.pulledby = null
-			pulling = null
-		return
+	if(LAZYLEN(grabbed_by))
+		for(var/obj/item/grab/G as anything in grabbed_by)
+			if(get_dist(src, G.grabber) > 1)
+				to_chat(G.grabber, SPAN_WARNING("You lost your grip!"))
+				qdel(G)
 
 /obj/structure/cart/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
 	if(air_group || (height==0))
@@ -109,8 +85,10 @@ ABSTRACT_TYPE(/obj/structure/cart)
 		return TRUE
 	if(istype(mover) && mover.pass_flags & PASSTABLE)
 		return TRUE
-	if(istype(mover, /mob/living) && mover == pulling)
-		return TRUE
+	if(istype(mover, /mob/living))
+		for(var/obj/item/grab/G as anything in grabbed_by)
+			if(G.grabber == mover)
+				return TRUE
 	else
 		if(istype(mover, /obj/projectile))
 			return prob(20)
@@ -131,3 +109,72 @@ ABSTRACT_TYPE(/obj/structure/cart/storage)
 	if(has_items)
 		spill()
 	. = ..()
+
+/// Subtypes define storage acceptance independently of their tool interactions.
+/obj/structure/cart/storage/proc/can_store_item(obj/item/item)
+	return FALSE
+
+/obj/structure/cart/storage/proc/store_item(obj/item/item, mob/user)
+	return FALSE
+
+/// Clear a subtype's storage bookkeeping only after the object has actually moved.
+/obj/structure/cart/storage/proc/remove_stored_reference(atom/movable/item)
+	return
+
+/obj/structure/cart/storage/attack_hand(mob/user)
+	. = ..()
+	if(.)
+		return
+	if(!isliving(user) || !user.can_fine_manipulate() || user.incapacitated() || user.restrained())
+		return
+	get_storage_contents_list()
+	var/requested_slot = user.get_active_held_item_slot()
+	var/list/choices = list()
+	for(var/atom/movable/stored in storage_contents)
+		if(QDELETED(stored) || stored.loc != src)
+			continue
+		choices[stored] = image(stored.icon, stored.icon_state)
+	if(!length(choices))
+		return
+	var/atom/movable/chosen = show_radial_menu(user, src, choices, require_near = TRUE, tooltips = TRUE)
+	if(QDELETED(src) || QDELETED(chosen) || !chosen || user.incapacitated() || user.restrained() || !Adjacent(user) || user.get_active_held_item_slot() != requested_slot || !user.can_fine_manipulate())
+		return
+	get_storage_contents_list()
+	if(!(chosen in choices) || !(chosen in storage_contents) || chosen.loc != src)
+		return
+
+	if(isitem(chosen))
+		var/obj/item/item = chosen
+		if(ishuman(user))
+			// Equip directly: a failed put_in_hands() would drop stored cargo on the floor.
+			var/list/slots = list(requested_slot)
+			if(user.can_fine_manipulate())
+				for(var/slot in user.get_empty_hand_slots())
+					slots |= slot
+			var/equipped = FALSE
+			var/mob/living/carbon/human/human = user
+			for(var/slot in slots)
+				var/obj/item/organ/external/gripper = human.get_organ(slot)
+				if(!gripper || !gripper.is_usable() || ORGAN_IS_DISLOCATED(gripper) || !human.can_fine_manipulate(slot))
+					continue
+				if(user.equip_to_slot_if_possible(item, slot, disable_warning = TRUE))
+					equipped = TRUE
+					break
+			if(!equipped)
+				to_chat(user, SPAN_WARNING("You need a free grip capable of holding \the [item]."))
+				return
+		else
+			user.put_in_hands(item)
+			if(item.loc == src)
+				return
+	else
+		// Large mounted structures, such as mop buckets, need ordinary hands.
+		if(!user.can_fine_manipulate())
+			return
+		chosen.forceMove(get_turf(user))
+		chosen.update_icon()
+
+	remove_stored_reference(chosen)
+	get_storage_contents_list()
+	update_slowdown()
+	to_chat(user, SPAN_NOTICE("You take \the [chosen] from \the [src]."))

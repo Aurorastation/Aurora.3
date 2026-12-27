@@ -40,8 +40,8 @@
 
 	if(istype(target, /obj/item/grab))
 		var/obj/item/grab/G = target
-		if(G.affecting)
-			var/mob/M = G.affecting
+		if(G.grabbed)
+			var/mob/M = G.grabbed
 			charged_item = mob_charge(M)
 
 	if(istype(target, /obj/item/cell/))
@@ -56,7 +56,7 @@
 	if(!charged_item)
 		return 0
 	else
-		charged_item.visible_message(SPAN_NOTICE("[charged_item] suddenly sparks with energy!"))
+		charged_item.visible_message(SPAN_NOTICE("[charged_item] suddenly sparks with energy!"), visible_message_flags = (ismob(charged_item) ? NONE : LOCAL_MESSAGE))
 		return 1
 
 

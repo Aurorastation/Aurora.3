@@ -2,7 +2,7 @@
 	name = "curtain"
 	icon = 'icons/obj/curtain.dmi'
 	icon_state = "closed"
-	layer = ABOVE_WINDOW_LAYER
+	layer = ABOVE_HUMAN_LAYER
 	opacity = 1
 	density = 0
 	anchored = TRUE //curtains start secured in place
@@ -17,7 +17,7 @@
 
 /obj/structure/curtain/open
 	icon_state = "open"
-	layer = ABOVE_HUMAN_LAYER
+	layer = ABOVE_WINDOW_LAYER
 	opacity = 0
 
 /obj/structure/curtain/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
@@ -26,7 +26,7 @@
 		return .
 
 	if(hitting_projectile.damage > 0)
-		visible_message(SPAN_WARNING("[hitting_projectile] tears [src] down!"))
+		visible_message(SPAN_WARNING("[hitting_projectile] tears [src] down!"), visible_message_flags = LOCAL_MESSAGE)
 		qdel(src)
 
 /obj/structure/curtain/attack_hand(mob/user)
@@ -44,12 +44,12 @@
 		if(manipulating)	return
 		manipulating = TRUE
 		visible_message(SPAN_NOTICE("[user] begins cutting down \the [src]."),
-					SPAN_NOTICE("You begin cutting down \the [src]."))
+					SPAN_NOTICE("You begin cutting down \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		if(!attacking_item.use_tool(src, user, 30, volume = 50))
 			manipulating = FALSE
 			return
 		visible_message(SPAN_NOTICE("[user] cuts down \the [src]."),
-					SPAN_NOTICE("You cut down \the [src]."))
+					SPAN_NOTICE("You cut down \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		dismantle()
 
 	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER) //You can anchor/unanchor curtains
@@ -60,7 +60,7 @@
 				to_chat(user, "There is already a curtain secured here!")
 				return
 		attacking_item.play_tool_sound(get_turf(src), 50)
-		visible_message(SPAN_NOTICE("\The [src] has been [anchored ? "secured in place" : "unsecured"] by \the [user]."))
+		visible_message(SPAN_NOTICE("\The [src] has been [anchored ? "secured in place" : "unsecured"] by \the [user]."), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/structure/curtain/proc/toggle()
 	src.set_opacity(!src.opacity)
@@ -70,6 +70,7 @@
 	else
 		icon_state = "open"
 		layer = ABOVE_WINDOW_LAYER
+	update_emissive_block()
 
 /obj/structure/curtain/black
 	name = "black curtain"
@@ -120,13 +121,9 @@
 /obj/structure/curtain/open/bar
 	name = "curtain"
 	color = "#792f27"
-	icon_state = "open"
+	layer = ABOVE_ABOVE_HUMAN_LAYER
 
 /obj/structure/curtain/open/bar/toggle()
-	src.set_opacity(!src.opacity)
-	if(opacity)
-		icon_state = "closed"
-		layer = ABOVE_ABOVE_HUMAN_LAYER
-	else
-		icon_state = "open"
-		layer = ABOVE_ABOVE_HUMAN_LAYER
+	set_opacity(!opacity)
+	icon_state = opacity ? "closed" : "open"
+	update_emissive_block()

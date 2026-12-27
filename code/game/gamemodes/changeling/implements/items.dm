@@ -33,12 +33,12 @@
 /obj/item/melee/arm_blade/dropped(mob/user)
 	. = ..()
 	visible_message(SPAN_DANGER("With a sickening crunch, [user] reforms their arm blade into an arm!"),
-	SPAN_WARNING("You hear organic matter ripping and tearing!"))
+	blind_message = SPAN_WARNING("You hear organic matter ripping and tearing!"), visible_message_flags = LOCAL_MESSAGE)
 	playsound(loc, 'sound/effects/blobattack.ogg', 30, 1)
 	QDEL_IN(src, 1)
 
 /obj/item/melee/arm_blade/process()
-	if(!creator || loc != creator || (creator.l_hand != src && creator.r_hand != src))
+	if(!creator || loc != creator || (src in creator.get_held_items()))
 		// Tidy up a bit.
 		if(istype(loc,/mob/living))
 			var/mob/living/carbon/human/host = loc
@@ -86,12 +86,12 @@
 /obj/item/shield/riot/changeling/dropped(mob/user)
 	. = ..()
 	visible_message(SPAN_DANGER("With a sickening crunch, [user] reforms their shield into an arm!"),
-	SPAN_WARNING("You hear organic matter ripping and tearing!"))
+	blind_message = SPAN_WARNING("You hear organic matter ripping and tearing!"), visible_message_flags = LOCAL_MESSAGE)
 	playsound(loc, 'sound/effects/blobattack.ogg', 30, 1)
 	QDEL_IN(src, 1)
 
 /obj/item/shield/riot/changeling/process()
-	if(!creator || loc != creator || (creator.l_hand != src && creator.r_hand != src))
+	if(!creator || loc != creator || (src in creator.get_held_items()))
 		// Tidy up a bit.
 		if(istype(loc,/mob/living))
 			var/mob/living/carbon/human/host = loc

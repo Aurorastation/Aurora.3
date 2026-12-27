@@ -73,7 +73,6 @@
 	slot_flags = SLOT_BELT
 
 	fire_sound = 'sound/weapons/click.ogg'
-	fire_sound_text = "a metallic thunk"
 	recoil = 0
 	release_force = 10
 	throw_distance = 10
@@ -91,7 +90,7 @@
 		return next
 	return null
 
-/obj/item/gun/launcher/syringe/handle_post_fire()
+/obj/item/gun/launcher/syringe/post_fire()
 	..()
 	darts -= next
 	next = null
@@ -108,7 +107,7 @@
 	add_fingerprint(user)
 
 /obj/item/gun/launcher/syringe/attack_hand(mob/living/user as mob)
-	if(user.get_inactive_hand() == src)
+	if(user.is_holding_offhand(src))
 		if(!darts.len)
 			to_chat(user, SPAN_WARNING("[src] is empty."))
 			return

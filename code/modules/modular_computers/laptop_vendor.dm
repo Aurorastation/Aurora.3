@@ -40,6 +40,25 @@
 	var/dev_card = 0						// 0: None, 1: Standard
 	var/dev_aislot = 0						// 0: None, 1: Standard
 
+	var/icon_vend = "robotics-vend"
+	var/icon_broken = "robotics-broken"
+	var/icon_off = "robotics-off"
+	var/icon_screen = "robotics-screen"
+	var/icon_deny = "robotics-deny"
+	var/light_mask = "robotics-light-mask"
+
+/obj/structure/machinery/lapvend/update_icon()
+	ClearOverlays()
+	if(stat & BROKEN || stat & NOPOWER)
+		icon_state = icon_off
+		return
+	if(src.light_mask)
+		var/image/E = emissive_appearance(icon, light_mask, src)
+		AddOverlays(E)
+	if(src.icon_screen)
+		var/image/I = image(icon, icon_screen)
+		AddOverlays(I)
+
 // Removes all traces of old order and allows you to begin configuration from scratch.
 /obj/structure/machinery/lapvend/proc/reset_order()
 	state = LAPVEND_STATE_SELECT
@@ -306,6 +325,7 @@
 			return TRUE
 
 /obj/structure/machinery/lapvend/attack_hand(mob/user)
+	. = ..()
 	if(anchored)
 		ui_interact(user)
 	else
@@ -398,9 +418,9 @@
 		cash = id_container
 	if(id_card)
 		if(id_card == id_container || !id_container)
-			visible_message("<span class='info'>\The [usr] swipes \the [id_card] through \the [src].</span>")
+			visible_message("<span class='info'>\The [usr] swipes \the [id_card] through \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message("<span class='info'>\The [usr] swipes \the [id_container] through \the [src].</span>")
+			visible_message("<span class='info'>\The [usr] swipes \the [id_container] through \the [src].</span>", visible_message_flags = LOCAL_MESSAGE)
 		playsound(src.loc, 'sound/machines/id_swipe.ogg', 50, 1)
 		//Allow BSTs to take stuff from vendors, for debugging and adminbus purposes
 		if(istype(id_card, /obj/item/card/id/bst))
@@ -441,7 +461,7 @@
 			ping("Insufficient funds!")
 			return FALSE
 		else
-			visible_message(SPAN_INFO("\The [usr] inserts [cash] into \the [src]."))
+			visible_message(SPAN_INFO("\The [usr] inserts [cash] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 			playsound(src.loc, SFX_PRINT, 50, 1)
 			var/change = credit_value - total_price
 			if(cash.is_bundle())

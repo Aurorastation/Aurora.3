@@ -25,6 +25,10 @@
 	name = "damaged solarian powerloader"
 	h_l_hand = null
 
+/mob/living/heavy_vehicle/premade/ripley/loader/ecclesiastical
+	name = "ecclesiastical powerloader"
+	e_color = COLOR_BLUE_LIGHT
+
 /mob/living/heavy_vehicle/premade/ripley/loader/tcaf
 	name = "TCAF powerloader"
 	e_color = COLOR_TCAF
@@ -69,7 +73,8 @@
 /obj/item/mech_component/sensors/ripley/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_UTILITY, MECH_SOFTWARE_ENGINEERING)
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/engineering(software))
 
 /obj/item/mech_component/chassis/ripley
 	name = "open exosuit chassis"
@@ -130,7 +135,8 @@
 /obj/item/mech_component/sensors/firefighter/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_UTILITY, MECH_SOFTWARE_ENGINEERING)
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/engineering(software))
 
 /mob/living/heavy_vehicle/premade/firefighter/sol
 	name = "solarian firefighting exosuit"
@@ -162,12 +168,13 @@
 	gender = PLURAL
 	power_use = 50000
 	vision_flags = SEE_MOBS
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 
 /obj/item/mech_component/sensors/combatripley/prebuild()
 	..()
 	software = new(src)
-	software.installed_software = list(MECH_SOFTWARE_UTILITY, MECH_SOFTWARE_WEAPONS)
+	software.install_software(new /obj/item/circuitboard/exosystem/utility(software))
+	software.install_software(new /obj/item/circuitboard/exosystem/weapons(software))
 
 /mob/living/heavy_vehicle/premade/ripley/remote
 	name = "remote power loader"
@@ -185,7 +192,7 @@
 	name = "stationbound power loader"
 	e_color = COLOR_GREEN_GRAY
 	dummy_colour = COLOR_GREEN_GRAY
-	dummy_type = /mob/living/simple_animal/spiderbot/ai
+	dummy_type = /mob/living/simple_animal/spiderbot/remote_mech/ai
 	remote_network = REMOTE_AI_MECH
 	remote_type = /obj/item/remote_mecha/ai
 	does_hardpoint_lock = FALSE

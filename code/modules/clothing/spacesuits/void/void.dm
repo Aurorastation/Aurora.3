@@ -19,7 +19,7 @@
 	min_pressure_protection = 0
 	siemens_coefficient = 0.5
 	contained_sprite = FALSE
-	icon = 'icons/obj/clothing/hats.dmi'
+	icon = 'icons/obj/item/clothing/hats.dmi'
 
 	//Species-specific stuff.
 	species_restricted = list(BODYTYPE_HUMAN)
@@ -30,10 +30,10 @@
 		BODYTYPE_IPC = 'icons/mob/species/machine/helmet.dmi'
 	)
 	sprite_sheets_obj = list(
-		BODYTYPE_UNATHI = 'icons/obj/clothing/species/unathi/hats.dmi',
-		BODYTYPE_TAJARA = 'icons/obj/clothing/species/tajaran/hats.dmi',
-		BODYTYPE_SKRELL = 'icons/obj/clothing/species/skrell/hats.dmi',
-		BODYTYPE_IPC = 'icons/obj/clothing/species/machine/hats.dmi'
+		BODYTYPE_UNATHI = 'icons/obj/item/clothing/species/unathi/hats.dmi',
+		BODYTYPE_TAJARA = 'icons/obj/item/clothing/species/tajaran/hats.dmi',
+		BODYTYPE_SKRELL = 'icons/obj/item/clothing/species/skrell/hats.dmi',
+		BODYTYPE_IPC = 'icons/obj/item/clothing/species/machine/hats.dmi'
 	)
 
 	light_overlay = "helmet_light"
@@ -43,7 +43,8 @@
 	icon_state = "void"
 	item_state = "void"
 	desc = "A high-tech dark red space suit. Used for AI satellite maintenance."
-	slowdown = 0.5
+	slowdown = 0
+	mass = 110
 	armor = list(
 		MELEE = ARMOR_MELEE_RESISTANT,
 		BULLET = ARMOR_BALLISTIC_MINOR,
@@ -58,7 +59,7 @@
 	max_heat_protection_temperature = SPACE_SUIT_MAX_HEAT_PROTECTION_TEMPERATURE
 	siemens_coefficient = 0.5
 	contained_sprite = FALSE
-	icon = 'icons/obj/clothing/suits.dmi'
+	icon = 'icons/obj/item/clothing/suits.dmi'
 
 	species_restricted = list(BODYTYPE_HUMAN, BODYTYPE_SKRELL)
 	sprite_sheets_refit = list(
@@ -68,10 +69,10 @@
 		BODYTYPE_IPC = 'icons/mob/species/machine/suit.dmi'
 	)
 	sprite_sheets_obj = list(
-		BODYTYPE_UNATHI = 'icons/obj/clothing/species/unathi/suits.dmi',
-		BODYTYPE_TAJARA = 'icons/obj/clothing/species/tajaran/suits.dmi',
-		BODYTYPE_SKRELL = 'icons/obj/clothing/species/skrell/suits.dmi',
-		BODYTYPE_IPC= 'icons/obj/clothing/species/machine/suits.dmi'
+		BODYTYPE_UNATHI = 'icons/obj/item/clothing/species/unathi/suits.dmi',
+		BODYTYPE_TAJARA = 'icons/obj/item/clothing/species/tajaran/suits.dmi',
+		BODYTYPE_SKRELL = 'icons/obj/item/clothing/species/skrell/suits.dmi',
+		BODYTYPE_IPC= 'icons/obj/item/clothing/species/machine/suits.dmi'
 	)
 
 	movement_sounds = SFX_VOIDSUIT_FOOTSTEPS
@@ -120,13 +121,13 @@
 		return
 
 	if(boots)
-		if (H.equip_to_slot_if_possible(boots, slot_shoes))
+		if (H.equip_to_slot_if_possible(boots, slot_shoes_str))
 			boots.canremove = 0
 
 	if(helmet)
 		if(H.head)
 			to_chat(M, "You are unable to deploy your suit's helmet as \the [H.head] is in the way.")
-		else if (H.equip_to_slot_if_possible(helmet, slot_head))
+		else if (H.equip_to_slot_if_possible(helmet, slot_head_str))
 			to_chat(M, "Your suit's helmet deploys with a hiss.")
 			playsound(loc, helmet_deploy_sound, 30)
 			helmet.canremove = 0
@@ -134,12 +135,12 @@
 	if(tank)
 		if(H.s_store) //In case someone finds a way.
 			to_chat(M, "Alarmingly, the valve on your suit's installed tank fails to engage.")
-		else if (H.equip_to_slot_if_possible(tank, slot_s_store))
+		else if (H.equip_to_slot_if_possible(tank, slot_s_store_str))
 			to_chat(M, "The valve on your suit's installed tank safely engages.")
 			tank.canremove = 0
 
 	if(cooler)
-		if (H.equip_to_slot_if_possible(cooler, slot_s_store))
+		if (H.equip_to_slot_if_possible(cooler, slot_s_store_str))
 			cooler.canremove = 0
 
 /obj/item/clothing/suit/space/void/proc/cleanup_from_mob()
@@ -202,7 +203,7 @@
 		if(H.head)
 			to_chat(H, SPAN_DANGER("You cannot deploy your helmet while wearing \the [H.head]."))
 			return
-		if(H.equip_to_slot_if_possible(helmet, slot_head))
+		if(H.equip_to_slot_if_possible(helmet, slot_head_str))
 			helmet.pickup(H)
 			helmet.canremove = 0
 			to_chat(H, "<span class='info'>You deploy your suit helmet, sealing you off from the world.</span>")
@@ -226,7 +227,7 @@
 	tank.canremove = 1
 	playsound(src, 'sound/effects/air_seal.ogg', 50, 1)
 
-	if(user.get_inventory_slot(src) == slot_wear_suit)
+	if(user.get_inventory_slot(src) == slot_wear_suit_str)
 		user.drop_from_inventory(tank)
 	else
 		tank.forceMove(get_turf(src))
@@ -250,7 +251,7 @@
 	cooler.canremove = 1
 	playsound(src, 'sound/items/Deconstruct.ogg', 30, 1)
 
-	if(user.get_inventory_slot(src) == slot_wear_suit)
+	if(user.get_inventory_slot(src) == slot_wear_suit_str)
 		user.drop_from_inventory(cooler)
 	else
 		cooler.forceMove(get_turf(src))
@@ -263,10 +264,10 @@
 
 	if(!istype(user,/mob/living)) return
 
-	if(istype(attacking_item, /obj/item/clothing/accessory) || istype(attacking_item, /obj/item/hand_labeler))
+	if(istype(attacking_item, /obj/item/clothing/accessory) || istype(attacking_item, /obj/item/radio/headset/wrist/clip) || istype(attacking_item, /obj/item/hand_labeler))
 		return ..()
 
-	if(user.get_inventory_slot(src) == slot_wear_suit)
+	if(user.get_inventory_slot(src) == slot_wear_suit_str)
 		to_chat(user, SPAN_WARNING("You cannot modify \the [src] while it is being worn."))
 		return
 

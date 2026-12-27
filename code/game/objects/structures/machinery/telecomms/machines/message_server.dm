@@ -151,9 +151,9 @@
 		if(!Console.silent)
 			playsound(Console.loc, 'sound/machines/twobeep.ogg', 50, 1)
 			if(priority >= 2)
-				Console.audible_message("[icon2html(Console, viewers(get_turf(Console)))] *The Requests Console beeps: 'PRIORITY [category_label] from [sender]'",, 5)
+				Console.audible_message("[icon2html(Console, viewers(get_turf(Console)))] *The Requests Console beeps: 'PRIORITY [category_label] from [sender]'", deaf_message = 5, audible_message_flags = LOCAL_MESSAGE)
 			else
-				Console.audible_message("[icon2html(Console, viewers(get_turf(Console)))] *The Requests Console beeps: '[category_label] from [sender]'",, 4)
+				Console.audible_message("[icon2html(Console, viewers(get_turf(Console)))] *The Requests Console beeps: '[category_label] from [sender]'", deaf_message = 4, audible_message_flags = LOCAL_MESSAGE)
 		var/notification_text = priority >= 2 ? "A high priority [lowertext(category_label)] has arrived!" : "A new [lowertext(category_label)] has arrived!"
 		for(var/datum/weakref/ref in Console.alert_pdas)
 			var/obj/item/modular_computer/pda = ref.resolve()
@@ -164,6 +164,7 @@
 
 
 /obj/structure/machinery/telecomms/message_server/attack_hand(user as mob)
+	. = ..()
 //	to_chat(user, "\blue There seem to be some parts missing from this server. They should arrive on the station in a few days, give or take a few CentCom delays.")
 	to_chat(user, "You toggle request console message passing from [use_power ? "On" : "Off"] to [use_power ? "Off" : "On"]")
 	toggle_power()

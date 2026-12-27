@@ -106,7 +106,6 @@ GLOBAL_LIST_INIT(admin_verbs_admin, list(
 	/client/proc/clear_toxins,
 	/client/proc/wipe_ai,	// allow admins to force-wipe AIs
 	/client/proc/fix_player_list,
-	/client/proc/reset_openturf,
 	/client/proc/toggle_aooc,
 	/client/proc/force_away_mission,
 	/client/proc/alooc,
@@ -236,9 +235,12 @@ GLOBAL_LIST_INIT(admin_verbs_debug, list(
 	/client/proc/cmd_display_del_log,
 	/client/proc/cmd_display_harddel_log,
 	/client/proc/cmd_display_init_log,
+	/client/proc/debug_plane_masters,
+	/client/proc/dump_plane_cube_chain,
+	/client/proc/probe_plane_atom,
+	/client/proc/toggle_flat_multiz_plane_scaling,
 	/client/proc/cmd_generate_lag,
 	/client/proc/cmd_ss_panic,
-	/client/proc/reset_openturf,
 	/datum/admins/proc/capture_map,
 	/datum/admins/proc/map_template_load,
 	/datum/admins/proc/map_template_load_new_z,
@@ -251,6 +253,7 @@ GLOBAL_LIST_INIT(admin_verbs_debug, list(
 	/client/proc/profiler_start,
 	/datum/admins/proc/force_initialize_weather,
 	/datum/admins/proc/force_weather_state,
+	/datum/admins/proc/force_exoplanet_weather_state,
 	/datum/admins/proc/force_kill_weather,
 	/client/proc/check_timer_sources
 	))
@@ -390,7 +393,6 @@ GLOBAL_LIST_INIT(admin_verbs_hideable, list(
 	/client/proc/jobbans,
 	/client/proc/investigate_show,
 	/client/proc/cmd_admin_list_open_jobs,
-	/client/proc/reset_openturf,
 	/client/proc/Debug2,
 	/client/proc/DebugToggle,
 	/client/proc/DebugToggleAll,
@@ -463,7 +465,9 @@ GLOBAL_LIST_INIT(admin_verbs_mod, list(
 	/client/proc/aooc,
 	/client/proc/toggle_aooc,
 	/client/proc/alooc,
-	/client/proc/allow_character_respawn
+	/client/proc/allow_character_respawn,
+	/client/proc/toggle_random_radio_transmissions,
+	/client/proc/radio_transmission
 ))
 
 
@@ -550,7 +554,9 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	/datum/admins/proc/call_supply_drop,
 	/datum/admins/proc/call_drop_pod,
 	/client/proc/event_manager_panel,
-	/client/proc/toggle_random_events
+	/client/proc/toggle_random_events,
+	/client/proc/toggle_random_radio_transmissions,
+	/client/proc/radio_transmission
 ))
 
 
@@ -745,7 +751,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	set category = "Fun"
 	set name = "OOC Text Color"
 	if(!holder)	return
-	var/response = alert(src, "Please choose a distinct color that is easy to read and doesn't mix with all the other chat and radio frequency colors.", "Change own OOC color", "Pick new color", "Reset to default", "Cancel")
+	var/response = tgui_alert(src, "Please choose a distinct color that is easy to read and doesn't mix with all the other chat and radio frequency colors.", "Change own OOC color", list("Pick new color", "Reset to default", "Cancel"))
 	if(response == "Pick new color")
 		prefs.ooccolor = input(src, "Please select your OOC colour.", "OOC colour") as color
 	else if(response == "Reset to default")
@@ -844,7 +850,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 		SSair.can_fire = TRUE
 		to_chat(usr, "<b>Enabled air processing.</b>")
 	else
-		if(alert("Confirm disabling air processing?",,"Yes","No") == "No")
+		if(tgui_alert(usr, "Confirm disabling air processing?", , list("Yes", "No")) == "No")
 			return
 		SSair.can_fire = FALSE
 		to_chat(usr, "<b>Disabled air processing.</b>")
@@ -869,7 +875,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 
 
 	if(holder)
-		if(alert("Confirm self-deadmin for the round? You can re-admin yourself at any time.",,"Yes","No") == "Yes")
+		if(tgui_alert(usr, "Confirm self-deadmin for the round? You can re-admin yourself at any time.", , list("Yes", "No")) == "Yes")
 			log_admin("[src] deadmined themself.")
 			message_admins("[src] deadmined themself.", 1)
 			deadmin()
@@ -955,7 +961,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 		to_chat(usr, "Only mobs with clients can alter their own appearance.")
 		return
 
-	switch(alert("Do you wish for [H] to be allowed to select non-whitelisted races?","Alter Mob Appearance","Yes","No","Cancel"))
+	switch(tgui_alert(usr, "Do you wish for [H] to be allowed to select non-whitelisted races?", "Alter Mob Appearance", list("Yes", "No", "Cancel")))
 		if("Yes")
 			log_and_message_admins("has allowed [H] to change [H.get_pronoun("his")] appearance, without whitelisting of races.")
 			H.change_appearance(APPEARANCE_ALL, H, FALSE)
@@ -996,7 +1002,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 		if(!istype(selected_human, /mob/living/carbon/human))
 			to_chat(usr, SPAN_WARNING("You can only do this to humans!"))
 			return
-		switch(alert("Are you sure you wish to edit this mob's appearance? Skrell, Unathi and Tajaran can result in unintended consequences.",,"Yes","No"))
+		switch(tgui_alert(usr, "Are you sure you wish to edit this mob's appearance? Skrell, Unathi and Tajaran can result in unintended consequences.", , list("Yes", "No")))
 			if("No")
 				return
 		var/new_facial = input("Please select facial hair color.", "Character Generation") as color
@@ -1039,7 +1045,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 		if(new_fstyle)
 			selected_human.f_style = new_fstyle
 
-		var/new_gender = alert(usr, "Please select gender.", "Character Generation", "Male", "Female")
+		var/new_gender = tgui_alert(usr, "Please select gender.", "Character Generation", list("Male", "Female"))
 		if (new_gender)
 			if(new_gender == "Male")
 				selected_human.gender = MALE
@@ -1176,7 +1182,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	if (!check_rights(R_SERVER|R_DEBUG))
 		return
 
-	var/ans = alert(src, "This will force explosions to run in the [GLOB.config.use_spreading_explosions ? "old manner (circular)" : "new, realistic manner (spreading)"]. Do you want to proceed?", "Switch explosion type", "Yes", "Cancel")
+	var/ans = tgui_alert(src, "This will force explosions to run in the [GLOB.config.use_spreading_explosions ? "old manner (circular)" : "new, realistic manner (spreading)"]. Do you want to proceed?", "Switch explosion type", list("Yes", "Cancel"))
 
 	if (!ans || ans == "Cancel")
 		to_chat(src, SPAN_NOTICE("Cancelled."))
@@ -1197,7 +1203,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 
 	var/mob/living/silicon/ai/target = tgui_input_list(usr, "Choose the AI to force-wipe.", "AI Termination", GLOB.ai_list)
 
-	if (!target || alert("Are you sure you want to wipe [target.name]? They will be ghosted and their job slot freed.", "Confirm AI Termination", "No", "No", "Yes") != "Yes")
+	if (!target || tgui_alert(usr, "Are you sure you want to wipe [target.name]? They will be ghosted and their job slot freed.", "Confirm AI Termination", list("No", "No", "Yes")) != "Yes")
 		return
 
 	log_and_message_admins("admin-wiped [key_name_admin(target)]'s core.")
@@ -1211,7 +1217,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	if(!check_rights(R_ADMIN))
 		return
 
-	if(alert(usr, "Are you sure you want to end the round?", "Confirm Round End", "No", "Yes") != "Yes")
+	if(tgui_alert(usr, "Are you sure you want to end the round?", "Confirm Round End", list("No", "Yes")) != "Yes")
 		return
 
 	log_and_message_admins("has ended the round with the End Round button.")
@@ -1225,7 +1231,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	if (!check_rights(R_DEBUG))
 		return
 
-	if (alert("Reconnect to SQL?", "SQL Reconnection", "No", "No", "Yes") != "Yes")
+	if (tgui_alert(usr, "Reconnect to SQL?", "SQL Reconnection", list("No", "No", "Yes")) != "Yes")
 		return
 
 	log_and_message_admins("is attempting to reconnect the server to MySQL.")
@@ -1240,7 +1246,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	if (!check_rights(R_DEBUG|R_ADMIN))
 		return
 
-	if (alert("Regenerate player lists?", "Player List Repair", "No", "No", "Yes") != "Yes")
+	if (tgui_alert(usr, "Regenerate player lists?", "Player List Repair", list("No", "No", "Yes")) != "Yes")
 		return
 
 	log_and_message_admins("is rebuilding the master player mob list.")
@@ -1257,21 +1263,6 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 				log_debug(msg)
 				message_admins(SPAN_DANGER(msg))
 				GLOB.player_list -= M
-
-/client/proc/reset_openturf()
-	set category = "Debug"
-	set name = "Reset Openturfs"
-	set desc = "Deletes and regenerates all openturf overlays in the world."
-
-	if (!check_rights(R_DEBUG|R_ADMIN))
-		return
-
-	if (alert("Rebuild openturfs? Openturfs may look strange while this runs.", "Fix openturf", "No", "No", "DO IT") != "DO IT")
-		return
-
-	log_and_message_admins("has regenerated all openturfs.")
-
-	SSzcopy.hard_reset()
 
 /client/proc/add_client_color(mob/T as mob in GLOB.mob_list)
 	set category = "Debug"

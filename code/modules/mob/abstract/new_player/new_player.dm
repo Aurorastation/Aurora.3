@@ -101,10 +101,10 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 		if(SSticker.current_state <= GAME_STATE_PREGAME) // Make sure we don't ready up after the round has started
 			// Cannot join without a saved character, if we're on SQL saves.
 			if (GLOB.config.sql_saves && !client.prefs.current_character)
-				alert(src, "You have not saved your character yet. Please do so before readying up.")
+				tgui_alert(src, "You have not saved your character yet. Please do so before readying up.")
 				return
 			if(client.unacked_warning_count > 0)
-				alert(src, "You can not ready up, because you have unacknowledged warnings or notifications. Acknowledge them in OOC->Warnings and Notifications.")
+				tgui_alert(src, "You can not ready up, because you have unacknowledged warnings or notifications. Acknowledge them in OOC->Warnings and Notifications.")
 				return
 
 			var/new_ready_state = text2num(href_list["ready"])
@@ -129,7 +129,7 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 
 		// Cannot join without a saved character, if we're on SQL saves.
 		if (GLOB.config.sql_saves && !client.prefs.current_character)
-			alert(src, "You have not saved your character yet. Please do so before attempting to join.")
+			tgui_alert(src, "You have not saved your character yet. Please do so before attempting to join.")
 			return
 
 		if(!check_rights(R_ADMIN, 0))
@@ -163,7 +163,7 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 			return
 
 		if(client.unacked_warning_count > 0)
-			alert(usr, "You can not join the game, because you have unacknowledged warnings or notifications. Acknowledge them in OOC->Warnings and Notifications.")
+			tgui_alert(usr, "You can not join the game, because you have unacknowledged warnings or notifications. Acknowledge them in OOC->Warnings and Notifications.")
 			return
 
 		var/datum/species/S = GLOB.all_species[client.prefs.species]
@@ -260,6 +260,9 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 		|| !(client.prefs.GetPlayerAltTitle(job) in client.prefs.GetValidTitles(job)))
 		return FALSE
 
+	if(job.get_disability_restriction(client.prefs))
+		return FALSE
+
 	// Checks for skill requirements.
 	for (var/key,value in job.skill_requirements)
 		if (key && client.prefs.skills[key] < value)
@@ -277,7 +280,7 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 		to_chat(usr, SPAN_NOTICE("There is an administrative lock on entering the game!"))
 		return 0
 	if(GLOB.config.sql_saves && !client.prefs.current_character)
-		alert(usr, "You have not saved your character yet. Please do so before attempting to join.")
+		tgui_alert(usr, "You have not saved your character yet. Please do so before attempting to join.")
 		return 0
 	if(!IsJobAvailable(rank))
 		to_chat(usr, SPAN_NOTICE("[rank] is not available. Please try another."))
@@ -286,10 +289,9 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 		to_chat(usr, SPAN_NOTICE("Spawn location [spawning_at] invalid for [SSatlas.current_map]. Defaulting to [SSatlas.current_map.default_spawn]."))
 		spawning_at = SSatlas.current_map.default_spawn
 
-	spawning = 1
-	close_spawn_windows()
-
-	SSjobs.AssignRole(src, rank, 1)
+	if(!SSjobs.AssignRole(src, rank, TRUE))
+		to_chat(src, SPAN_NOTICE("[rank] is not available. Please try another."))
+		return FALSE
 
 	var/mob/living/character = create_character()	//creates the human and transfers vars and mind
 
@@ -297,6 +299,7 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 	SSjobs.EquipAugments(character, character.client.prefs)
 	character = SSjobs.EquipRank(character, rank, TRUE, spawning_at)					//equips the human
 	equip_custom_items(character, body_only = FALSE) // Equips all other custom items.
+	character.client.prefs.apply_quirks(character)
 
 	// AIs don't need a spawnpoint, they must spawn at an empty core
 	if(character.mind.assigned_role == "AI")
@@ -405,13 +408,6 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 	new_character.dna.b_type = client.prefs.b_type
 	new_character.sync_organ_dna()
 	new_character.fixblood() // now that dna is set
-	if(client.prefs.disabilities & NEARSIGHTED)
-		// Set defer to 1 if you add more crap here so it only recalculates struc_enzymes once. - N3X
-		new_character.dna.SetSEState(GLASSESBLOCK,1,0)
-
-	// And uncomment this, too.
-	//new_character.dna.UpdateSE()
-
 	// Do the initial caching of the player's body icons.
 	new_character.force_update_limbs()
 	new_character.update_eyes()
@@ -471,5 +467,5 @@ INITIALIZE_IMMEDIATE(/mob/abstract/new_player)
 /mob/abstract/new_player/MayRespawn()
 	return 1
 
-/mob/abstract/new_player/show_message(msg, type, alt, alt_type)
+/mob/abstract/new_player/show_message(msg, type, alt, alt_type, avoid_highlighting = FALSE)
 	return

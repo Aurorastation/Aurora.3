@@ -216,7 +216,7 @@
 		return
 
 	var/mob/living/carbon/C = src
-	if(!C.stat && alert("Are we sure we wish to fake our death?", , "Yes", "No") == "No") //Confirmation for living changelings if they want to fake their death
+	if(!C.stat && tgui_alert(usr, "Are we sure we wish to fake our death?", , list("Yes", "No")) == "No") //Confirmation for living changelings if they want to fake their death
 		return
 	to_chat(C, SPAN_NOTICE("We will attempt to regenerate our form."))
 
@@ -462,7 +462,7 @@
 
 	var/mob/living/carbon/M = src
 
-	if(M.l_hand && M.r_hand)
+	if(!M.get_empty_hand_slot())
 		to_chat(M, SPAN_DANGER("Your hands are full."))
 		return
 
@@ -500,7 +500,7 @@
 
 	var/mob/living/carbon/M = src
 
-	if(M.l_hand && M.r_hand)
+	if(!M.get_empty_hand_slot())
 		to_chat(M, SPAN_DANGER("Your hands are full."))
 		return
 
@@ -540,7 +540,7 @@
 
 	var/mob/living/carbon/human/M = src
 
-	if(alert("Are we sure we wish to reveal ourselves and assume our ultimate form? This is irreversible, and we will not be able to revert to our disguised form.", , "Yes", "No") == "No") //Changelings have to confirm whether they want to go full horrorform
+	if(tgui_alert(usr, "Are we sure we wish to reveal ourselves and assume our ultimate form? This is irreversible, and we will not be able to revert to our disguised form.", , list("Yes", "No")) == "No") //Changelings have to confirm whether they want to go full horrorform
 		return
 
 	changeling.use_charges(50)
@@ -680,12 +680,12 @@
 	changeling.use_charges(5)
 
 	if(H.sight & SEE_MOBS)
-		H.sight &= ~SEE_MOBS
+		H.clear_sight(SEE_MOBS)
 		changeling.using_thermals = FALSE
 		H.stop_sight_update = FALSE
 		to_chat(H, SPAN_NOTICE("We have turned off our heat receptors. We are now more vulnerable to sudden lights."))
 	else
-		H.sight |= SEE_MOBS
+		H.add_sight(SEE_MOBS)
 		changeling.using_thermals = TRUE
 		H.stop_sight_update = TRUE
 		to_chat(H, SPAN_NOTICE("We have turned on our heat receptors."))
@@ -708,5 +708,4 @@
 		H.put_in_hands(FL)
 		to_chat(H, SPAN_NOTICE("We have recreated our finger to act like an electric lockpick."))
 		changeling.use_charges(5)
-
 

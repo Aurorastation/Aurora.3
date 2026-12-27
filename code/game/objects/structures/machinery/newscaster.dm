@@ -144,7 +144,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 		if(isbroken) //If the thing is smashed, add crack overlay on top of the unpowered sprite.
 			ClearOverlays()
 			var/mutable_appearance/cracked_overlay = overlay_image(icon, "crack3")
-			var/mutable_appearance/cracked_overlay_emis = emissive_appearance(icon, "crack3")
+			var/mutable_appearance/cracked_overlay_emis = emissive_appearance(icon, "crack3", src)
 			AddOverlays(list(cracked_overlay, cracked_overlay_emis))
 		return
 
@@ -152,7 +152,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 
 	var/mutable_appearance/screen = overlay_image(icon, "newscaster-screen")
 	var/mutable_appearance/screen_hologram = overlay_image(icon, "newscaster-screen")
-	var/mutable_appearance/screen_emis = emissive_appearance(icon, "newscaster-screen")
+	var/mutable_appearance/screen_emis = emissive_appearance(icon, "newscaster-screen", src)
 	screen_hologram.filters += filter(type="color", color=list(
 		0, 0, 0, 0,
 		0, 0, 0, 0,
@@ -173,7 +173,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 	if(!alert || !SSnews.wanted_issue)
 		var/mutable_appearance/screen_title = overlay_image(icon, "newscaster-title")
 		var/mutable_appearance/screen_hologram_title = overlay_image(icon, "newscaster-title")
-		var/mutable_appearance/screen_emis_title = emissive_appearance(icon, "newscaster-title")
+		var/mutable_appearance/screen_emis_title = emissive_appearance(icon, "newscaster-title", src)
 		screen_hologram_title.filters += filter(type="color", color=list(
 			0, 0, 0, 0,
 			0, 0, 0, 0,
@@ -195,7 +195,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 	if(SSnews.wanted_issue) //wanted icon state, there can be no overlays on it as it's a priority message
 		var/mutable_appearance/screen_title = overlay_image(icon, "newscaster-wanted")
 		var/mutable_appearance/screen_hologram_title = overlay_image(icon, "newscaster-wanted")
-		var/mutable_appearance/screen_emis_title = emissive_appearance(icon, "newscaster-wanted")
+		var/mutable_appearance/screen_emis_title = emissive_appearance(icon, "newscaster-wanted", src)
 		screen_hologram_title.filters += filter(type="color", color=list(
 			0, 0, 0, 0,
 			0, 0, 0, 0,
@@ -218,7 +218,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 	if(alert) //new message alert overlay
 		var/mutable_appearance/screen_title = overlay_image(icon, "newscaster-alert")
 		var/mutable_appearance/screen_hologram_title = overlay_image(icon, "newscaster-alert")
-		var/mutable_appearance/screen_emis_title = emissive_appearance(icon, "newscaster-alert")
+		var/mutable_appearance/screen_emis_title = emissive_appearance(icon, "newscaster-alert", src)
 		screen_hologram_title.filters += filter(type="color", color=list(
 			0, 0, 0, 0,
 			0, 0, 0, 0,
@@ -284,6 +284,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 	return src.attack_hand(user)
 
 /obj/structure/machinery/newscaster/attack_hand(mob/user as mob)            //########### THE MAIN BEEF IS HERE! And in the proc below this...############
+	. = ..()
 
 	if(!src.ispowered || src.isbroken)
 		return
@@ -597,7 +598,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 			if(src.channel_name == "" || src.channel_name == "\[REDACTED\]" || src.scanned_user == "Unknown" || check || (src.scanned_user in existing_authors) )
 				src.screen=7
 			else
-				var/choice = alert("Please confirm Feed channel creation","Network Channel Handler","Confirm","Cancel")
+				var/choice = tgui_alert(usr, "Please confirm Feed channel creation", "Network Channel Handler", list("Confirm", "Cancel"))
 				if(choice=="Confirm")
 					SSnews.CreateFeedChannel(src.channel_name, src.scanned_user, c_locked)
 					src.screen=5
@@ -615,7 +616,9 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 			src.updateUsrDialog()
 
 		else if(href_list["set_new_message"])
-			src.msg = pencode2html(sanitize(input(usr, "Write your Feed story", "Network Channel Handler", "") as message, max_length = MAX_BOOK_MESSAGE_LEN, encode = 0, trim = 0, extra = 0))
+			var/new_message = tgui_input_text(usr, "Write your Feed story", "Network Channel Handler", "", max_length = MAX_BOOK_MESSAGE_LEN, multiline = TRUE, encode = FALSE, preview_context = get_pencode_preview_context(FALSE, FALSE, FALSE, TRUE, MAX_BOOK_MESSAGE_LEN))
+			if(!isnull(new_message))
+				src.msg = pencode2html(sanitize(new_message, max_length = MAX_BOOK_MESSAGE_LEN, encode = 0, trim = 0, extra = 0))
 			src.updateUsrDialog()
 
 		else if(href_list["set_attachment"])
@@ -740,7 +743,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 			if(src.msg == "" || src.channel_name == "" || src.scanned_user == "Unknown")
 				src.screen = 16
 			else
-				var/choice = alert("Please confirm Wanted Issue [(input_param==1) ? ("creation.") : ("edit.")]","Network Security Handler","Confirm","Cancel")
+				var/choice = tgui_alert(usr, "Please confirm Wanted Issue [(input_param==1) ? ("creation.") : ("edit.")]", "Network Security Handler", list("Confirm", "Cancel"))
 				if(choice=="Confirm")
 					if(input_param==1)          //If input_param == 1 we're submitting a new wanted issue. At 2 we're just editing an existing one. See the else below
 						var/datum/feed_message/WANTED = new /datum/feed_message
@@ -754,7 +757,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 						src.screen = 15
 					else
 						if(SSnews.wanted_issue.is_admin_message)
-							alert("The wanted issue has been distributed by a [SSatlas.current_map.company_name] higherup. You cannot edit it.","Ok")
+							tgui_alert(usr, "The wanted issue has been distributed by a [SSatlas.current_map.company_name] higherup. You cannot edit it.", "Ok")
 							return
 						SSnews.wanted_issue.author = src.channel_name
 						SSnews.wanted_issue.body = src.msg
@@ -767,9 +770,9 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 
 		else if(href_list["cancel_wanted"])
 			if(SSnews.wanted_issue.is_admin_message)
-				alert("The wanted issue has been distributed by a [SSatlas.current_map.company_name] higherup. You cannot take it down.","Ok")
+				tgui_alert(usr, "The wanted issue has been distributed by a [SSatlas.current_map.company_name] higherup. You cannot take it down.", "Ok")
 				return
-			var/choice = alert("Please confirm Wanted Issue removal","Network Security Handler","Confirm","Cancel")
+			var/choice = tgui_alert(usr, "Please confirm Wanted Issue removal", "Network Security Handler", list("Confirm", "Cancel"))
 			if(choice=="Confirm")
 				SSnews.wanted_issue = null
 				for(var/obj/structure/machinery/newscaster/NEWSCASTER in GLOB.allCasters)
@@ -783,7 +786,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 		else if(href_list["censor_channel_author"])
 			var/datum/feed_channel/FC = locate(href_list["censor_channel_author"])
 			if(FC.is_admin_channel)
-				alert("This channel was created by a [SSatlas.current_map.company_name] Officer or a external news agency. You cannot censor it.","Ok")
+				tgui_alert(usr, "This channel was created by a [SSatlas.current_map.company_name] Officer or a external news agency. You cannot censor it.", "Ok")
 				return
 			if(FC.author != "<B>\[REDACTED\]</B>")
 				FC.backup_author = FC.author
@@ -796,7 +799,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 		else if(href_list["censor_channel_story_author"])
 			var/datum/feed_message/MSG = locate(href_list["censor_channel_story_author"])
 			if(MSG.is_admin_message)
-				alert("This message was created by a [SSatlas.current_map.company_name] Officer or a external news agency. You cannot censor its author.","Ok")
+				tgui_alert(usr, "This message was created by a [SSatlas.current_map.company_name] Officer or a external news agency. You cannot censor its author.", "Ok")
 				return
 			if(MSG.author != "<B>\[REDACTED\]</B>")
 				MSG.backup_author = MSG.author
@@ -809,7 +812,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 		else if(href_list["censor_channel_story_body"])
 			var/datum/feed_message/MSG = locate(href_list["censor_channel_story_body"])
 			if(MSG.is_admin_message)
-				alert("This channel was created by a [SSatlas.current_map.company_name] Officer or a external news agency. You cannot censor it.","Ok")
+				tgui_alert(usr, "This channel was created by a [SSatlas.current_map.company_name] Officer or a external news agency. You cannot censor it.", "Ok")
 				return
 			if(MSG.body != "<B>\[REDACTED\]</B>")
 				MSG.backup_body = MSG.body
@@ -835,7 +838,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 		else if(href_list["toggle_d_notice"])
 			var/datum/feed_channel/FC = locate(href_list["toggle_d_notice"])
 			if(FC.is_admin_channel)
-				alert("This channel was created by a [SSatlas.current_map.company_name] Officer or a external news agency. You cannot place a D-Notice upon it.","Ok")
+				tgui_alert(usr, "This channel was created by a [SSatlas.current_map.company_name] Officer or a external news agency. You cannot place a D-Notice upon it.", "Ok")
 				return
 			FC.censored = !FC.censored
 			FC.update()

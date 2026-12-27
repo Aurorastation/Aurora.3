@@ -28,21 +28,30 @@
 	var/on = 0
 	var/fire_dam_coeff = 1.0
 	var/brute_dam_coeff = 1.0
-	var/open = 0	//Maint panel
+	/// Maint panel
+	var/open = 0
 	var/locked = 1
 	var/stat = 0
 	var/emagged = 0
-	var/powered = 0		//set if vehicle is powered and should use fuel when moving
-	var/move_delay = 1	//set this to limit the speed of the vehicle
+	/// Set if vehicle is powered and should use fuel when moving
+	var/powered = 0
+	/// Set this to limit the speed of the vehicle
+	var/move_delay = 1
 
 	var/obj/item/cell/cell
-	var/charge_use = 5	//set this to adjust the amount of power the vehicle uses per move
+	/// Set this to adjust the amount of power the vehicle uses per move
+	var/charge_use = 5
 
-	var/atom/movable/load		//all vehicles can take a load, since they should all be a least drivable
-	var/load_item_visible = 1	//set if the loaded item should be overlayed on the vehicle sprite
-	var/load_offset_x = 0		//pixel_x offset for item overlay
-	var/load_offset_y = 0		//pixel_y offset for item overlay
-	var/mob_offset_y = 0		//pixel_y offset for mob overlay
+	/// All vehicles can take a load, since they should all be a least drivable
+	var/atom/movable/load
+	/// Set if the loaded item should be overlayed on the vehicle sprite
+	var/load_item_visible = 1
+	/// Pixel_x offset for item overlay
+	var/load_offset_x = 0
+	/// Pixel_y offset for item overlay
+	var/load_offset_y = 0
+	/// Pixel_y offset for mob overlay
+	var/mob_offset_y = 0
 	var/flying = FALSE
 	var/organic = FALSE
 	var/corpse = null
@@ -59,6 +68,12 @@
 /obj/vehicle/Initialize()
 	. = ..()
 	setup_vehicle()
+	update_surface_elevation()
+
+/obj/vehicle/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(old_loc != loc)
+		update_surface_elevation()
 
 /obj/vehicle/Destroy()
 	QDEL_NULL(cell)
@@ -243,13 +258,13 @@
 /obj/vehicle/proc/explode()
 	var/turf/Tsec = get_turf(src)
 	if(organic)
-		visible_message(SPAN_WARNING("\The [src] dies!"))
+		visible_message(SPAN_WARNING("\The [src] dies!"), visible_message_flags = LOCAL_MESSAGE)
 		var/body = new corpse(Tsec)
 		if(isliving(body))
 			var/mob/living/M = body
 			M.death()
 	else
-		visible_message(SPAN_WARNING("\The [src] blows apart!"))
+		visible_message(SPAN_WARNING("\The [src] blows apart!"), visible_message_flags = LOCAL_MESSAGE)
 
 		new /obj/item/stack/rods(Tsec)
 		new /obj/item/stack/rods(Tsec)
@@ -281,7 +296,7 @@
 	stat |= BROKEN
 	repair_stage = VEHICLE_REPAIR_NEEDS_STEEL
 	turn_off()
-	visible_message(SPAN_DANGER("\The [src] breaks down!"))
+	visible_message(SPAN_DANGER("\The [src] breaks down!"), visible_message_flags = LOCAL_MESSAGE)
 	if(ismob(load))
 		unload(load)
 	spark(src, 3, GLOB.alldirs)
@@ -402,21 +417,29 @@
 /obj/vehicle/proc/load(var/atom/movable/thing_to_load)
 	//This loads objects onto the vehicle so they can still be interacted with.
 	//Define allowed items for loading in specific vehicle definitions.
-	if(!isturf(thing_to_load.loc)) //To prevent loading things from someone's inventory, which wouldn't get handled properly.
+	if(QDELETED(src) || QDELETED(thing_to_load) || !isturf(thing_to_load.loc) || !isturf(loc))
 		return FALSE
-	if(load || thing_to_load.anchored)
+	if(load || thing_to_load.anchored || thing_to_load.buckled_to)
 		return FALSE
-	if(eject_prone_riders && isliving(thing_to_load))
-		var/mob/living/rider = thing_to_load
-		if(rider.lying)
-			return FALSE
+	var/mob/rider = ismob(thing_to_load) ? thing_to_load : null
+	if(eject_prone_riders && isliving(rider) && rider.lying)
+		return FALSE
+
+	var/turf/original_turf = thing_to_load.loc
+	var/original_dir = thing_to_load.dir
+	var/original_facing_dir = rider?.facing_dir
+	var/original_layer = thing_to_load.layer
+	var/original_pixel_x = thing_to_load.pixel_x
+	var/original_pixel_y = thing_to_load.pixel_y
+	var/original_move_delay = rider?.client?.move_delay
 
 	// if a crate/closet, close before loading
 	var/obj/structure/closet/closet = thing_to_load
 	if(istype(closet))
 		closet.close()
 
-	thing_to_load.forceMove(loc)
+	if(!thing_to_load.forceMove(loc) || QDELETED(thing_to_load) || QDELETED(src))
+		return FALSE
 	thing_to_load.set_dir(dir)
 	thing_to_load.anchored = TRUE
 
@@ -433,10 +456,31 @@
 			else
 				thing_to_load.pixel_y += 10
 
-	if(ismob(thing_to_load))
-		buckle(thing_to_load, thing_to_load)
+	if(rider)
+		if(!buckle(rider, rider) || load != rider || rider.buckled_to != src)
+			if(load == rider)
+				load = null
+			if(QDELETED(rider))
+				return FALSE
+			if(rider.buckled_to == src)
+				unbuckle()
+			if(rider.buckled_to)
+				return FALSE
+
+			rider.anchored = FALSE
+			if(rider.loc != original_turf)
+				rider.forceMove(original_turf)
+			rider.facing_dir = null
+			rider.set_dir(original_dir)
+			rider.facing_dir = original_facing_dir
+			rider.layer = original_layer
+			rider.pixel_x = original_pixel_x
+			rider.pixel_y = original_pixel_y
+			if(!isnull(original_move_delay) && rider.client)
+				rider.client.move_delay = original_move_delay
+			return FALSE
 		if(eject_prone_riders)
-			RegisterSignal(thing_to_load, COMSIG_MOB_LYING_DOWN, PROC_REF(eject_lying_rider))
+			RegisterSignal(rider, COMSIG_MOB_LYING_DOWN, PROC_REF(eject_lying_rider))
 
 	return TRUE
 
@@ -504,7 +548,6 @@
 	load.anchored = 0		//we can only load non-anchored items, so it makes sense to set this to false
 	load.pixel_x = initial(load.pixel_x)
 	load.pixel_y = initial(load.pixel_y)
-	load.layer = initial(load.layer)
 
 	if(ismob(load))
 		unbuckle(user)
@@ -512,6 +555,7 @@
 			var/mob/living/carbon/human/H = load
 			H.update_body()
 
+	load.layer = initial(load.layer)
 	load = null
 
 	return 1
@@ -532,7 +576,7 @@
 /obj/vehicle/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
 	if(!damage)
 		return
-	visible_message(SPAN_DANGER("[user] [attack_message] the [src]!"))
+	visible_message(SPAN_DANGER("[user] [attack_message] the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 	user.attack_log += "\[[time_stamp()]\] <span class='warning'>attacked [src.name]</span>"
 	user.do_attack_animation(src)
 	add_damage(damage)
@@ -541,13 +585,7 @@
 	return TRUE
 
 /obj/vehicle/can_fall(turf/below, turf/simulated/open/dest = src.loc)
-	if (flying)
-		return FALSE
-
-	if (LAZYLEN(dest.climbers) && (src in dest.climbers))
-		return FALSE
-
-	if (!dest.is_hole)
+	if(flying || !istype(dest) || !dest.is_hole)
 		return FALSE
 
 	// See if something prevents us from falling.

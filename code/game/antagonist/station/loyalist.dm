@@ -53,17 +53,16 @@ GLOBAL_DATUM(loyalists, /datum/antagonist/loyalists)
 		return FALSE
 
 	if(!player.back)
-		player.equip_to_slot_or_del(new /obj/item/storage/backpack(player), slot_back) // if they have no backpack, spawn one
-	player.equip_to_slot_or_del(new /obj/item/announcer(player), slot_in_backpack)
-	player.equip_to_slot_or_del(new /obj/item/special_uplink/rev(player, player.mind), slot_in_backpack)
+		player.equip_to_slot_or_del(new /obj/item/storage/backpack(player), slot_back_str) // if they have no backpack, spawn one
+	player.equip_to_slot_or_del(new /obj/item/announcer(player), slot_in_backpack_str)
+	player.equip_to_slot_or_del(new /obj/item/special_uplink/rev(player, player.mind), slot_in_backpack_str)
 
 	give_codewords(player)
 	INVOKE_ASYNC(src, PROC_REF(alert_loyalist_status), player)
 	return TRUE
 
 /datum/antagonist/loyalists/proc/alert_loyalist_status(var/mob/living/carbon/human/player) //This is still dumb but it works
-	alert(player, "As a Head Loyalist you are given an uplink with a lot of telecrystals. \
+	tgui_alert(player, "As a Head Loyalist you are given an uplink with a lot of telecrystals. \
 				Your goal is to create and progress a story. Use the announcement device you spawn with to whip people into a frenzy, \
 				and the uplink disguised as a radio to equip them. DO NOT PLAY THIS ROLE AS A SUPER TRAITOR. \
-				Doing so may lead to administrative action being taken.",
-				"Antagonist Introduction", "I understand.")
+				Doing so may lead to administrative action being taken.", "Antagonist Introduction", list("I understand."))
