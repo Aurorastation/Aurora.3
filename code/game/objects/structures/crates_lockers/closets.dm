@@ -679,11 +679,15 @@
 		to_chat(usr, SPAN_WARNING("This mob type can't use this verb."))
 
 /obj/structure/closet/update_icon()
+	update_closet_appearance(opened ? BELOW_OBJ_LAYER : OBJ_LAYER)
+
+/// Rebuild the lid and its blockers on the same layer as the crate, including on shelves and tables.
+/obj/structure/closet/proc/update_closet_appearance(new_layer)
+	layer = new_layer
 	if(!door_underlay)
 		ClearOverlays()
 
 	if(!opened)
-		layer = OBJ_LAYER
 		if(welded)
 			AddOverlaysWithEmissiveBlocker("[icon_door_overlay]welded")
 		if(!is_animating_door)
@@ -699,8 +703,7 @@
 				update_secure_overlays()
 		if(secure && secure_lights)
 			update_secure_overlays()
-	else if(opened)
-		layer = BELOW_OBJ_LAYER
+	else
 		if(!is_animating_door)
 			AddOverlaysWithEmissiveBlocker("[icon_door_override ? icon_door : icon_state]_open")
 		if(secure && secure_lights)

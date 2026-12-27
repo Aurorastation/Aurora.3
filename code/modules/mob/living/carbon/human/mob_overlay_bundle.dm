@@ -36,27 +36,23 @@
 		LAZYADD(above, new_overlay)
 	return src
 
+/// Maps each sibling appearance to its category, preserving insertion order.
 /image/var/list/plane_overlay_siblings
-/image/var/list/plane_overlay_sibling_categories
 /// Generate a current-shape emissive blocker when this image is flattened into a human mob overlay list.
 /image/var/generate_mob_emissive_blocker = FALSE
 
 /image/proc/AddPlaneOverlaySibling(source, category)
 	if(!source)
 		return
-	LAZYADD(plane_overlay_siblings, source)
-	if(category)
-		LAZYINITLIST(plane_overlay_sibling_categories)
-		plane_overlay_sibling_categories["REF[source]"] = category
+	LAZYSET(plane_overlay_siblings, source, category)
 
 /image/proc/CutPlaneOverlaySiblingsByCategory(category)
 	if(!category || !LAZYLEN(plane_overlay_siblings))
 		return
 	for(var/sibling in plane_overlay_siblings.Copy())
-		if(plane_overlay_sibling_categories?["REF[sibling]"] != category)
+		if(plane_overlay_siblings[sibling] != category)
 			continue
 		LAZYREMOVE(plane_overlay_siblings, sibling)
-		plane_overlay_sibling_categories -= "REF[sibling]"
 
 /image/proc/ReplacePlaneOverlayBlocker(atom/offset_spokesman)
 	if(!offset_spokesman)
@@ -176,12 +172,19 @@
 				return found
 	return null
 
+/// Keep body, eyes and worn lights in the same order when a table covers the wearer.
+/mob/living/carbon/human/proc/mob_emissive_layer(normal_layer)
+	if(crawling_under_table)
+		return HIDING_MOB_LAYER + (normal_layer - MOB_SHADOW_LAYER)
+	return normal_layer
+
 /// Order nested accessory glow and Plane Cube siblings together, leaving cached images intact.
-/proc/order_worn_overlay(image/parent, list/layer_state)
+/proc/order_worn_overlay(image/parent, list/layer_state, mob/living/carbon/human/wearer)
 	if(!layer_state || (!length(parent.overlays) && !LAZYLEN(parent.plane_overlay_siblings)))
 		return parent
 
-	var/base_layer = MOB_SHADOW_UPPER_LAYER + layer_state["order"] * 0.00002
+	var/base_layer = wearer ? wearer.mob_emissive_layer(MOB_SHADOW_UPPER_LAYER) : MOB_SHADOW_UPPER_LAYER
+	base_layer += layer_state["order"] * 0.00002
 	var/ordered = parent
 	if(length(parent.overlays) && PLANE_TO_TRUE(parent.plane) != EMISSIVE_PLANE)
 		ordered = layer_worn_emissives(parent, base_layer)
@@ -193,7 +196,7 @@
 		var/mutable_appearance/sibling_appearance = sibling
 		if(sibling_appearance.layer == EMISSIVE_LAYER_UNBLOCKABLE)
 			continue
-		switch(parent.plane_overlay_sibling_categories?["REF[sibling]"])
+		switch(parent.plane_overlay_siblings[sibling])
 			if("blocker")
 				sibling_appearance.layer = base_layer
 				used_layer = TRUE

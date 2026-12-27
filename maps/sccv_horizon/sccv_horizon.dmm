@@ -13016,6 +13016,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/firealarm/east,
 /turf/simulated/floor/tiled,
 /area/horizon/security/investigations_hallway)
 "bHB" = (
@@ -46142,9 +46143,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/machinery/light/floor{
 	dir = 4
 	},
 /obj/structure/sign/radshield{
@@ -108019,6 +108017,15 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/engineering/atmos/propulsion/starboard)
+"nML" = (
+/obj/effect/floor_decal/corner/dark_blue{
+	dir = 6
+	},
+/obj/structure/machinery/light/floor{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/security/investigations_hallway)
 "nMN" = (
 /obj/structure/sign/directions/security{
 	dir = 4
@@ -179433,7 +179440,6 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/obj/structure/machinery/firealarm/east,
 /obj/effect/floor_decal/corner/dark_blue/full{
 	dir = 4
 	},
@@ -363133,7 +363139,7 @@ hzo
 fSz
 aOw
 oxp
-ill
+nML
 ill
 aam
 kBn
