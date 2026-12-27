@@ -2245,6 +2245,16 @@
 	var/mob/living/carbon/human/pusher = new(lane[1])
 	var/obj/item/pushed = new(lane[2])
 	pushed.density = TRUE
+	pushed.mass = pusher.get_lift_capacity() / 2
+	var/light_push_delay = pusher.get_push_movement_delay(pushed)
+	TEST_ASSERT(light_push_delay > 0, "Pushing a light object did not impose any movement penalty.")
+	TEST_ASSERT_EQUAL(pusher.get_load_movement_delay(pushed), 0, "The pushing penalty changed ordinary carrying rules.")
+	pushed.mass = pusher.get_lift_capacity() * 3
+	var/heavy_push_delay = pusher.get_push_movement_delay(pushed)
+	TEST_ASSERT(heavy_push_delay > light_push_delay, "A heavy object was no slower to push than a light one.")
+	pusher.mob_strength *= 2
+	TEST_ASSERT(pusher.get_push_movement_delay(pushed) < heavy_push_delay, "Greater strength did not reduce the heavy object's pushing penalty.")
+	pusher.mob_strength /= 2
 	pushed.mass = pusher.get_lift_capacity() * 2
 	pusher.set_glide_size(initial(pusher.glide_size) / 2)
 	TEST_ASSERT(pusher.Move(lane[2], EAST), "A successful object push still blocked the walking step.")

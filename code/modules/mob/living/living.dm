@@ -125,7 +125,7 @@ default behaviour is:
 			if(!QDELETED(pushed_object) && pushed_object.loc != old_location)
 				// Spread the load cost across the step instead of spending a separate turn bumping.
 				if(client)
-					client.move_delay = max(client.move_delay, world.time) + get_load_movement_delay(pushed_object)
+					client.move_delay = max(client.move_delay, world.time) + get_push_movement_delay(pushed_object)
 					set_glide_size(DELAY_TO_GLIDE_SIZE(client.move_delay - world.time))
 				pushed_object.set_glide_size(glide_size)
 				if(isturf(old_location))
