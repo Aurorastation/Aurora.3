@@ -71,3 +71,5 @@
 	icon_state = "bluenew"
 	requires_power = TRUE
 	no_light_control = FALSE
+	base_turf = /turf/simulated/floor/exoplanet/desert
+	area_flags = AREA_FLAG_INDESTRUCTIBLE_TURFS

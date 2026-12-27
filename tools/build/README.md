@@ -6,10 +6,10 @@ This build script is the recommended way to compile the game, including not only
   a) Press `Ctrl+Shift+B` to build.
   b) Press `F5` to build and run with debugger attached.
 - Windows:
-  a) Double-click `BUILD.bat` in the repository root to build (will wait for a key press before it closes).
-  b) Double-click `tools/build/build.bat` to build (will exit as soon as it finishes building).
+  a) Run `.\tools\build\build.bat` from PowerShell in the repository root.
+  b) Alternatively, double-click `bin/build.cmd`.
 - Linux:
-  a) Run `tools/build/build` from the repository root.
+  a) Run `bash tools/build/build.sh` from the repository root.
 
 The script will skip build steps whose inputs have not changed since the last run.
 
@@ -17,14 +17,22 @@ The script will skip build steps whose inputs have not changed since the last ru
 
 You can get a list of all targets that you can build by running the following command:
 
+```powershell
+.\tools\build\build.bat --help
 ```
-tools/build/build --help
+
+On Linux:
+
+```sh
+bash tools/build/build.sh --help
 ```
 
 ## Dependencies
 
-- On Windows, `build.bat` will automatically install a private (vendored) copy of Node.
-- On Linux, install Node using your package manager or from <https://nodejs.org/en/download/>.
+- Toolchain versions are pinned in [dependencies.sh](../../dependencies.sh).
+- On Windows, `build.bat` automatically installs a private (vendored) copy of Bun.
+- On Linux, the wrapper uses Bun from `PATH`, installing it with the official
+  installer if it is missing. For reproducible builds, use the pinned Bun version.
 - On Linux, unless using tgs4 or later you will need to compile rust-g on the server and obtain a .so file, for instructions see https://github.com/tgstation/rust-g
 
 ## Why?

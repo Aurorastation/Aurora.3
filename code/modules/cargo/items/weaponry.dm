@@ -73,7 +73,7 @@
 /singleton/cargo_item/ballisticcarbine
 	category = "weaponry"
 	name = "ballistic carbine"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A durable, rugged looking semi-automatic weapon of a make popular on the frontier worlds. Uses 5.56mm rounds."
 	price = 1500
 	items = list(
@@ -213,7 +213,7 @@
 /singleton/cargo_item/adhomianrecoillessrifle
 	category = "weaponry"
 	name = "adhomian recoilless rifle"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "Shoulder-fired man-portable anti-tank recoilless rifle with a single shot. Relatively inexpensive and does its job."
 	price = 1200
 	items = list(
@@ -227,7 +227,7 @@
 /singleton/cargo_item/boltactionrifle
 	category = "weaponry"
 	name = "bolt action rifle"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "An Adhomian bolt-action rifle."
 	price = 750
 	items = list(
@@ -241,7 +241,7 @@
 /singleton/cargo_item/prarifle
 	category = "weaponry"
 	name = "Tsarrayut'yan automatic rifle"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "An Adhomian assault rifle from the People's Republic of Adhomai."
 	price = 1650
 	items = list(
@@ -255,7 +255,7 @@
 /singleton/cargo_item/derringer
 	category = "weaponry"
 	name = "derringer"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A blast from the past that can fit in your pocket."
 	price = 650
 	items = list(
@@ -269,7 +269,7 @@
 /singleton/cargo_item/silencedpistol
 	category = "weaponry"
 	name = "silenced pistol"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "Internally silenced for stealthy operations."
 	price = 1350
 	items = list(
@@ -394,6 +394,34 @@
 	groupable = TRUE
 	spawn_amount = 3
 
+/singleton/cargo_item/hmg_belt_box
+	category = "weaponry"
+	name = "12.5mm belt box"
+	supplier = "zavodskoi"
+	description = "A 100-round belt box of live 12.5mm ammunition for the Pyrénées heavy machine gun."
+	price = 1200
+	items = list(
+		/obj/item/ammo_magazine/heavy_machinegun
+	)
+	access = list(/datum/access/horizon/security::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/hmg_practice_belt_box
+	category = "weaponry"
+	name = "12.5mm practice belt box"
+	supplier = "zavodskoi"
+	description = "A 100-round belt box of 12.5mm practice ammunition for the Pyrénées heavy machine gun."
+	price = 100
+	items = list(
+		/obj/item/ammo_magazine/heavy_machinegun/practice
+	)
+	access = list(/datum/access/horizon/security::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
 /singleton/cargo_item/carbinemagazine_556
 	category = "weaponry"
 	name = "C-type carbine magazine (5.56mm)"
@@ -453,7 +481,7 @@
 /singleton/cargo_item/magazine_762
 	category = "weaponry"
 	name = "rifle magazine (7.62mm)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A 7.62mm rifle magazine."
 	price = 65
 	items = list(
@@ -467,7 +495,7 @@
 /singleton/cargo_item/clip_68
 	category = "weaponry"
 	name = "rifle clip (6.8mm)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A clip of 6.8mm for Adhomian rifles."
 	price = 30
 	items = list(
@@ -481,7 +509,7 @@
 /singleton/cargo_item/magazine_68
 	category = "weaponry"
 	name = "rifle magazine (6.8mm)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A 6.8mm rifle magazine."
 	price = 65
 	items = list(
@@ -495,7 +523,7 @@
 /singleton/cargo_item/magazine_68ap
 	category = "weaponry"
 	name = "rifle magazine (6.8mm AP)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "An AP 6.8mm rifle magazine."
 	price = 80
 	items = list(
@@ -509,7 +537,7 @@
 /singleton/cargo_item/magazine_68sniper
 	category = "weaponry"
 	name = "sniper rifle magazine (6.8mm AP)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "An AP 6.8mm rifle magazine."
 	price = 70
 	items = list(
@@ -523,7 +551,7 @@
 /singleton/cargo_item/magazine_9
 	category = "weaponry"
 	name = "pistol magazine (9mm)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A 9mm pistol magazine."
 	price = 25
 	items = list(
@@ -649,7 +677,7 @@
 /singleton/cargo_item/duslug
 	category = "weaponry"
 	name = "depleted uranium gauss slugs"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A box with several depleted uranium slugs, aimed for use in older gauss rifles."
 	price = 125
 	items = list(

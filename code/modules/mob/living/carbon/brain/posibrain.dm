@@ -94,8 +94,6 @@
 /obj/item/mmi/digital/posibrain/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
 	. = ..()
 
-	. += "This is [icon2html(src, user)] \a <EM>[src]</EM>!\n[desc]\n"
-
 	if(brainmob?.key)
 		switch(brainmob.stat)
 			if(CONSCIOUS)

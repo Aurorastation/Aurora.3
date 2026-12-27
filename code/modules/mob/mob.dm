@@ -121,7 +121,6 @@
 	bloody_hands_mob = null
 	QDEL_NULL(eyeobj)
 	QDEL_NULL(bg)
-	my_client = null
 	return ..()
 
 /mob/New()
@@ -308,16 +307,19 @@
 /mob/proc/reset_view(atom/A)
 	if (client)
 		A = A ? A : eyeobj
+		var/list/view_target = list(A)
+		SEND_SIGNAL(src, COMSIG_MOB_RESET_VIEW, view_target)
+		A = view_target[1]
 		if (istype(A, /atom/movable))
 			client.perspective = EYE_PERSPECTIVE
-			client.eye = A
+			client.set_eye(A)
 		else
 			if (isturf(loc))
-				client.eye = client.mob
+				client.set_eye(client.mob)
 				client.perspective = MOB_PERSPECTIVE
 			else
 				client.perspective = EYE_PERSPECTIVE
-				client.eye = loc
+				client.set_eye(loc)
 	if(istype(src, /mob/living))
 		var/mob/living/living_mob = src
 		living_mob.update_camera_view_action()
@@ -328,7 +330,7 @@
 	return client && istype(client.eye, /obj/structure/machinery/camera)
 
 /mob/proc/is_viewing_overmap()
-	return client && istype(client.eye, /obj/effect/overmap)
+	return client && (istype(client.eye, /obj/effect/overmap) || istype(client.eye, /obj/effect/supply_pod_overmap_marker))
 
 /mob/proc/is_viewing_remote_view()
 	return is_viewing_camera() || is_viewing_overmap()
@@ -626,7 +628,7 @@
 	var/mob/mob_eye = creatures[eye_name]
 
 	if(client && mob_eye)
-		client.eye = mob_eye
+		client.set_eye(mob_eye)
 		if (is_admin)
 			client.adminobs = 1
 			if(mob_eye == client.mob || client.eye == client.mob)
@@ -756,6 +758,7 @@
 		lying_is_intentional = FALSE
 
 	if(buckled_to)
+		reset_pixel_shift()
 		if(buckled_to.buckle_lying != -1)
 			lying = buckled_to.buckle_lying
 			lying_is_intentional = FALSE
@@ -1149,7 +1152,7 @@
 	. = ..()
 
 	if(. && client)
-		client.update_skybox(old_z != GET_Z(src))
+		client.update_parallax_after_movement(old_z != GET_Z(src))
 
 /mob/verb/northfaceperm()
 	set hidden = 1
@@ -1197,23 +1200,19 @@
 	else
 		throw_mode_on()
 
-#define THROW_MODE_ICON 'icons/hud/cursor/throw_mode.dmi'
-
 /mob/proc/throw_mode_off()
 	src.in_throw_mode = 0
 	if(src.throw_icon) //in case we don't have the HUD and we use the hotkey
 		src.throw_icon.icon_state = "act_throw_off"
-	if(client?.mouse_pointer_icon == THROW_MODE_ICON)
-		client.mouse_pointer_icon = initial(client.mouse_pointer_icon)
+	if(client)
+		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
 
 /mob/proc/throw_mode_on()
 	src.in_throw_mode = 1
 	if(src.throw_icon)
 		src.throw_icon.icon_state = "act_throw_on"
-	if(client?.mouse_pointer_icon == initial(client.mouse_pointer_icon))
-		client.mouse_pointer_icon = THROW_MODE_ICON
-
-#undef THROW_MODE_ICON
+	if(client)
+		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
 
 /mob/proc/is_invisible_to(var/mob/viewer)
 	if(isAI(viewer))
@@ -1430,15 +1429,25 @@
 /mob/proc/get_equipped_speed_mod_items()
 	return get_held_items()
 
-///Set the lighting plane hud alpha to the mobs lighting_alpha var
-/mob/proc/sync_lighting_plane_alpha()
-	if(hud_used)
-		var/atom/movable/screen/plane_master/lighting/lighting = hud_used.plane_masters["[LIGHTING_PLANE]"]
-		if (lighting)
-			lighting.alpha = lighting_alpha
-		var/atom/movable/screen/plane_master/lighting/exterior_lighting = hud_used.plane_masters["[EXTERIOR_LIGHTING_PLANE]"]
-		if (exterior_lighting)
-			exterior_lighting.alpha = min(GLOB.minimum_exterior_lighting_alpha, lighting_alpha)
+/// Returns this mob's default lighting cutoff.
+/mob/proc/default_lighting_cutoff()
+	return initial(lighting_cutoff)
+
+///Set the lighting plane hud filters to the mob's lighting_cutoff var.
+/mob/proc/sync_lighting_plane_cutoff()
+	if(!hud_used)
+		return
+	if(!lighting_color_cutoffs)
+		lighting_color_cutoffs = list(lighting_cutoff_red, lighting_cutoff_green, lighting_cutoff_blue)
+	for(var/atom/movable/screen/plane_master/rendering_plate/lighting/lighting as anything in hud_used.get_true_plane_masters(RENDER_PLANE_LIGHTING))
+		lighting.set_light_cutoff(lighting_cutoff, lighting_color_cutoffs)
+
+/// Can this mob see in the dark?
+/mob/proc/has_nightvision()
+	var/light_offset = lighting_cutoff
+	if(length(lighting_color_cutoffs) == 3)
+		light_offset += (lighting_color_cutoffs[1] + lighting_color_cutoffs[2] + lighting_color_cutoffs[3]) / 3
+	return light_offset >= LIGHTING_NIGHTVISION_THRESHOLD
 
 /mob/proc/IsMultiZAdjacent(var/atom/neighbor)
 

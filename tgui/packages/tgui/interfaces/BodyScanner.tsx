@@ -29,6 +29,8 @@ export type ScannerData = {
   name: string;
   species: string;
   brain_activity: number;
+  hearing: string;
+  hearing_color: string;
   pulse: number;
   blood_pressure: number;
   blood_pressure_level: number;
@@ -287,6 +289,12 @@ export const ScannerWindow = (props) => {
                 color={damageLabel(data.toxLoss)}
               >
                 {standardizeSeverityLabel(data.toxLoss)}
+              </LabeledList.Item>
+              <LabeledList.Item
+                label="Hearing"
+                color={data.hearing_color}
+              >
+                {data.hearing}
               </LabeledList.Item>
             </LabeledList>
           </Section>

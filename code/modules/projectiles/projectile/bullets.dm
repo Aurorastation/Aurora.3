@@ -307,6 +307,19 @@
 	armor_penetration = 30
 	penetrating = 1
 
+/obj/projectile/bullet/rifle/a125
+	name = "12.5mm bullet"
+	icon_state = "gauss"
+	ping_effect = "ping_s"
+	dir = NORTH
+	set_dir_on_move = FALSE
+	damage = 40
+	armor_penetration = 45
+	penetrating = 2
+	maim_rate = 3
+	anti_materiel_potential = 2
+	pierce_decay_damage = 0.8
+
 /obj/projectile/bullet/rifle/a145
 	damage = 80
 	stun = 3
@@ -430,6 +443,18 @@
 	damage = 5
 	armor_penetration = 0
 	embed = FALSE
+
+/obj/projectile/bullet/rifle/a125/practice
+	name = "12.5mm practice bullet"
+	icon_state = "gauss_silenced"
+	damage = 5
+	armor_penetration = 0
+	embed = FALSE
+	sharp = FALSE
+	penetrating = 0
+	projectile_piercing = NONE
+	maim_rate = 0
+	anti_materiel_potential = 0
 
 /obj/projectile/bullet/shotgun/practice
 	name = "practice"

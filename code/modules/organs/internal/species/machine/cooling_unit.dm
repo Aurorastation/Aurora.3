@@ -17,6 +17,7 @@
 #define COOLING_POWER_HIGH_DRAW_MULTIPLIER 2.9
 
 /obj/item/organ/internal/machine/cooling_unit
+	default_action_type = /datum/action/item_action/organ/internal_control
 	name = "air cooling unit"
 	desc = "One of the most complex and vital components of a synthetic. It regulates its internal temperature and prevents the chassis from overheating."
 	icon = 'icons/obj/organs/ipc_organs.dmi'
@@ -107,6 +108,13 @@
 		ui = new(user, src, "CoolingUnitThermostat", "Cooling Unit Regulation", 400, 600)
 		ui.open()
 
+/obj/item/organ/internal/machine/cooling_unit/ui_status(mob/user, datum/ui_state/state)
+	if(user == owner && loc == owner)
+		if(user.incapacitated(INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)))
+			return UI_DISABLED
+		return UI_INTERACTIVE
+	return ..()
+
 /obj/item/organ/internal/machine/cooling_unit/ui_data(mob/user)
 	var/list/data = list()
 	// K = C + 273.15 | C = K – 273.15
@@ -177,12 +185,12 @@
 			//cooling is going to SUCK if you have heat-regulating clothes
 			temperature_change *= 0.5
 
-	// Check if there is somehow no air, or if we are in an ambient without enough air to properly cool us.
-	if((!ambient || (ambient && owner.calculate_affecting_pressure(XGM_PRESSURE(ambient)) < owner.species.warning_low_pressure)))
+	// Cooling depends on ambient pressure, even when the chassis or clothing protects against vacuum.
+	if(!ambient || XGM_PRESSURE(ambient) < WARNING_LOW_PRESSURE)
 		if(!spaceproof)
 			temperature_change *= 0
 		else
-			temperature_change = min(temperature_change * 3, 10) //give it a little boost to counteract temp gain in space
+			temperature_change = min(temperature_change * 3, 10 * seconds_per_tick) //give it a little boost to counteract temp gain in space
 
 	if(is_broken())
 		temperature_change *= 0.5 //uh oh

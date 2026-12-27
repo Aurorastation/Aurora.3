@@ -1,4 +1,6 @@
 /obj/item/organ/internal/augment/health_scanner
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = "integrated health scanner"
 	action_button_name = "Activate Health Scanner"
 	action_button_icon = "health"

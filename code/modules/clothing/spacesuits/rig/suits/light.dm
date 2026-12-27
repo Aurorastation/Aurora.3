@@ -325,11 +325,58 @@
 		/obj/item/rig_module/mounted/xray
 		)
 
+/obj/item/rig/light/offworlder/advanced
+	name = "advanced exo-stellar skeleton module"
+	desc = "Patterned off of the standard Exo-Stellar Skeleton, the advanced version is the pinnacle of all biomedical advancement. This is filled with suites of advanced life support machinery that allow even the most decrepit offworlder the chance of a more normal life. The price of these are so exorbitant that most offworlders choose to rent it from their employer, leading to getting it repossessed if they get fired. These suits are not graded for vacuum exposure."
+	icon = 'icons/obj/item/clothing/rig/offworlder_advanced.dmi'
+	glove_type = /obj/item/clothing/gloves/lightrig
+	boot_type = /obj/item/clothing/shoes/lightrig
+
+/obj/item/rig/light/offworlder/advanced/colorable
+	icon_state = "offworlder_rig_colorable"
+
+/obj/item/rig/light/offworlder/advanced/heph
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-heph.dmi'
+
+/obj/item/rig/light/offworlder/advanced/idris
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-idris.dmi'
+
+/obj/item/rig/light/offworlder/advanced/nt
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-nt.dmi'
+
+/obj/item/rig/light/offworlder/advanced/orion
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-orion.dmi'
+
+/obj/item/rig/light/offworlder/advanced/pmcg
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-pmcg.dmi'
+
+/obj/item/rig/light/offworlder/advanced/scc
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-scc.dmi'
+
+/obj/item/rig/light/offworlder/advanced/zavod
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-zavod.dmi'
+
+/obj/item/rig/light/offworlder/advanced/zeng
+	icon = 'icons/obj/item/clothing/rig/advanced_ess-zeng.dmi'
+
+/obj/item/rig/light/offworlder/scarab
+	name = "scarab exo-stellar skeleton module"
+	desc = "Patterned off of the advanced Exo-Stellar Skeleton, the Scarabs saw this innovation in technology but lacked the assets to tangibly create as advanced a replacement; instead, they created with, what scraps the Fleet could collect, sealed environment suits to prevent bacterial exposures in worlder populated environments. These are tailor made to the owner, with no two being the same. Despite being made of extremely low quality components, it is quite reliable. These suits are not graded for vacuum exposure."
+	icon = 'icons/obj/item/clothing/rig/offworlder_scarab.dmi'
+	icon_state = "scarab_rig"
+	helm_type = /obj/item/clothing/head/lightrig/offworlder/scarab
+	glove_type = /obj/item/clothing/gloves/lightrig
+	boot_type = /obj/item/clothing/shoes/lightrig
+
+/obj/item/clothing/head/lightrig/offworlder/scarab
+	flags_inv = BLOCKHEADHAIR
+
 /obj/item/rig/light/falcata
 	name = "falcata exoskeleton control module"
 	desc = "An armored security exoskeleton, known as the Falcata. It serves as a lightweight platform for bearing security hardsuit modules."
 	icon = 'icons/obj/item/clothing/rig/falcata.dmi'
 	icon_state = "falcata_rig"
+	worn_emissives_require_power = TRUE
 	icon_supported_species_tags = list("skr", "taj", "una", "vau",)
 	suit_type = "falcata combat exoskeleton"
 	body_parts_covered = UPPER_TORSO | LOWER_TORSO | LEGS | ARMS
@@ -354,13 +401,6 @@
 	helm_type =  /obj/item/clothing/head/helmet/space/rig/light/falcata
 	glove_type = null
 	boot_type = null
-
-/obj/item/rig/light/falcata/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
-	var/image/I = ..()
-	if(slot == slot_back_str && !offline)
-		var/image/emissive_overlay = emissive_appearance(mob_icon, "falcata_rig_ba-emissive")
-		I.AddOverlays(emissive_overlay)
-	return I
 
 /obj/item/rig/light/falcata/set_vision(var/active)
 	if(helmet)
@@ -387,19 +427,6 @@
 	body_parts_covered = null
 	breach_threshold = 45 // We aren't a real hardsuit, rather a very thick torso plate.
 	flags_inv = 0 // Don't hide jumpsuit or tail
-
-/obj/item/clothing/suit/space/rig/light/falcata/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
-	var/image/I = ..()
-	if(slot != slot_wear_suit_str)
-		return I
-
-	var/obj/item/rig/rigcontroller = H.get_equipped_item(slot_back_str)
-	if(!istype(rigcontroller, /obj/item/rig) || rigcontroller.offline)
-		return I
-
-	var/image/emissive_overlay = emissive_appearance(mob_icon, "falcata_rig_sealed_su-emissive")
-	I.AddOverlays(emissive_overlay)
-	return I
 
 /obj/item/clothing/head/helmet/space/rig/light/falcata
 	name = "helmet"

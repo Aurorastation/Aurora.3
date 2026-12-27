@@ -32,7 +32,7 @@
 			animation.master = holder
 			target.ExtinguishMob()
 			if(target.buckled_to)
-				target.buckled_to = null
+				target.buckled_to.unbuckle()
 			jaunt_disappear(animation, target)
 			target.forceMove(holder)
 			target.transforming=0 //mob is safely inside holder now, no need for protection.
@@ -53,7 +53,7 @@
 						if(target.forceMove(T))
 							break
 			target.canmove = 1
-			target.client.eye = target
+			target.client.set_eye(target)
 			qdel(animation)
 			qdel(holder)
 

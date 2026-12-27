@@ -68,6 +68,9 @@
 	 */
 	var/min_cold_protection_temperature = null
 
+	/// Boolean, if the item had cold protection which has since been removed, see [/obj/item/proc/remove_thermal_insulation]
+	var/thermal_insulation_removed = FALSE
+
 	//Set this variable if the item protects its wearer against high pressures below an upper bound. Keep at null to disable protection
 	var/max_pressure_protection
 
@@ -383,9 +386,20 @@
 
 /obj/item/get_examine_text(mob/user, distance, is_adjacent, infix, suffix, get_extended = FALSE)
 	. = ..(user, distance, is_adjacent, get_extended = get_extended)
+	if(thermal_insulation_removed)
+		. += SPAN_NOTICE("It appears to have had its thermal insulation removed.")
 	var/datum/component/armor/armor_component = GetComponent(/datum/component/armor)
 	if((armor_component && !armor_component.hidden) || get_cold_protection_rating())
 		. += FONT_SMALL(SPAN_NOTICE("\[?\] This item has protection values. <a href='byond://?src=[REF(src)];examine_armor=1'>\[Show Protection Values\]</a>"))
+
+/// Removes the item's protection against the cold. Does nothing if it has none. Returns TRUE if the insulation was removed.
+/obj/item/proc/remove_thermal_insulation()
+	if(!cold_protection || isnull(min_cold_protection_temperature))
+		return FALSE
+	// null is what disables cold protection, 0 is not an acceptable value
+	min_cold_protection_temperature = null
+	thermal_insulation_removed = TRUE
+	return TRUE
 
 /obj/item/proc/get_cold_protection_rating()
 	if(!cold_protection || isnull(min_cold_protection_temperature))
@@ -1067,9 +1081,6 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	if(M.stat || !(ishuman(M)))
 		to_chat(M, SPAN_WARNING("You are unable to focus through \the [devicename]!"))
 		cannotzoom = 1
-	else if(!zoom && (GLOB.global_hud.darkMask[1] in M.client.screen))
-		to_chat(M, SPAN_WARNING("Your visor gets in the way of looking through the [devicename]!"))
-		cannotzoom = 1
 	else if(do_device_check && !zoom && M.get_active_hand() != src)
 		to_chat(M, SPAN_WARNING("You are too distracted to look through the [devicename], perhaps if it was in your active hand this might work better."))
 		cannotzoom = 1
@@ -1077,7 +1088,7 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	if(!zoom && !cannotzoom)
 		if(M.hud_used.hud_shown)
 			M.toggle_zoom_hud()	// If the user has already limited their HUD this avoids them having a HUD when they zoom in
-		M.client.view = viewsize
+		M.client.change_view(viewsize)
 		zoom = 1
 
 		var/tilesize = 32
@@ -1101,7 +1112,7 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 			M.visible_message("<b>[M]</b> peers through \the [zoomdevicename ? "[zoomdevicename] of \the [src.name]" : "[src.name]"].")
 
 	else
-		M.client.view = world.view
+		M.client.change_view(world.view)
 		if(!M.hud_used.hud_shown)
 			M.toggle_zoom_hud()
 		zoom = 0
@@ -1361,7 +1372,7 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	else
 		maptext = ""
 
-/obj/item/throw_at()
+/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	..()
 	in_inventory = FALSE
 	if(is_destroyed())

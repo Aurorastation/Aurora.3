@@ -1,29 +1,5 @@
-#define TURF_IS_MIMICING(T) (isturf(T) && (T:z_flags & ZM_MIMIC_BELOW))
-#define CHECK_OO_EXISTENCE(OO) if (OO && !TURF_IS_MIMICING(OO.loc)) { qdel(OO); }
-#define UPDATE_OO_IF_PRESENT CHECK_OO_EXISTENCE(bound_overlay); if (bound_overlay) { update_above(); }
-
 // Turf MZ flags.
-#define ZM_MIMIC_BELOW     1	// If this turf should mimic the turf on the Z below.
-#define ZM_MIMIC_OVERWRITE 2	// If this turf is Z-mimicing, overwrite the turf's appearance instead of using a movable. This is faster, but means the turf cannot have its own appearance (say, edges or a translucent sprite).
 #define ZM_ALLOW_ATMOS     4	// If this turf permits passage of air.
-#define ZM_MIMIC_NO_AO    8	// If the turf shouldn't apply regular turf AO and only do Z-mimic AO.
-#define ZM_NO_OCCLUDE     16	// Don't occlude below atoms if we're a non-mimic z-turf.
-#define ZM_MIMIC_BASETURF 32 // We dont want to show space, we want to show the base turf of the area (for stuff like glass floors)
-
-// Movable flags.
-#define ZMM_IGNORE 1	//! Do not copy this movable.
-
-// Convenience flag.
-#define ZM_MIMIC_DEFAULTS (ZM_MIMIC_BELOW)
-
-// For debug purposes, should contain the above defines in ascending order.
-GLOBAL_LIST_INIT(mimic_defines, list("ZM_MIMIC_BELOW",
-	"ZM_MIMIC_OVERWRITE",
-//	"ZM_ALLOW_LIGHTING", //Exists on Nebula, but not Aurora?
-	"ZM_ALLOW_ATMOS",
-	"ZM_MIMIC_NO_AO",
-	"ZM_NO_OCCLUDE",
-	"ZM_MIMIC_BASETURF"))
 
 ///EMP will protect itself.
 #define EMP_PROTECT_SELF (1<<0)
@@ -53,8 +29,12 @@ GLOBAL_LIST_INIT(mimic_defines, list("ZM_MIMIC_BELOW",
 #define ATOM_FLAG_ALWAYS_ALLOW_PICKUP FLAG(7)
 /// A reagent container that can dispense when being attacked by another container.
 #define ATOM_FLAG_DISPENSER FLAG(8)
+/// While dense, this atom covers lower-layer atoms on its turf.
+#define ATOM_FLAG_OBSCURES_BELOW FLAG(9)
 
 #define ATOM_AWAITING_OVERLAY_UPDATE FLAG(10)
+/// Allows reaching this atom through directional window panes on its own turf.
+#define ATOM_FLAG_ADJACENT_EXCEPTION FLAG(11)
 
 // Movable flags.
 
@@ -115,6 +95,12 @@ GLOBAL_LIST_INIT(mimic_defines, list("ZM_MIMIC_BELOW",
 #define ITEM_FLAG_NO_MOVE FLAG(12)
 /// Can be used for surgery, giving the "You're not sure what you can do with this." message if no surgery is available.
 #define ITEM_FLAG_SURGERY FLAG(13)
+
+// Deployable-item lifecycle flags.
+#define DEPLOY_ON_INITIALIZE FLAG(14)
+#define IS_DEPLOYED FLAG(15)
+#define DEPLOYED_NO_PICKUP FLAG(16)
+#define DEPLOYED_WRENCH_DISASSEMBLE FLAG(17)
 
 ///All the cardinal direction bitflags.
 #define ALL_CARDINALS (NORTH|SOUTH|EAST|WEST)

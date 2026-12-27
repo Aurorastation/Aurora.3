@@ -25,7 +25,7 @@
 <b>Integrity:</b> Implant will last so long as the nanobots are inside the bloodstream."}
 
 /obj/item/implant/mindshield/implanted(mob/M)
-	RegisterSignal(M, COMSIG_PSI_CHECK_SENSITIVITY, PROC_REF(modify_sensitivity), override = TRUE)
+	REGISTER_PSI_CHECK(M, PROC_REF(modify_sensitivity))
 	RegisterSignal(M, COMSIG_PSI_MIND_POWER, PROC_REF(cancel_power), override = TRUE)
 	to_chat(M, SPAN_GOOD("You feel your mind steel against external suggestion!"))
 	if(istype(M, /mob/living/carbon/human))
@@ -45,7 +45,7 @@
 	if(!imp_in)
 		return ..()
 
-	UnregisterSignal(imp_in, COMSIG_PSI_CHECK_SENSITIVITY)
+	UNREGISTER_PSI_CHECK(imp_in)
 	UnregisterSignal(imp_in, COMSIG_PSI_MIND_POWER)
 	return ..()
 

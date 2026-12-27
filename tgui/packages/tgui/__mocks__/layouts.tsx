@@ -29,4 +29,5 @@ mock.module('../layouts', () => ({
   Window,
   Layout: Window,
   Pane: Window,
+  NtosWindow: Window,
 }));
