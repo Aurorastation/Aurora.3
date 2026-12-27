@@ -20,6 +20,8 @@
 	var/t_n2 = null
 
 	var/now_pushing = null
+	/// Tile vacated by an object pushed during the current Move(), eligible for one follow-up attempt.
+	var/tmp/turf/push_follow_target
 	var/mob_bump_flag = 0
 	var/mob_swap_flags = 0
 	var/mob_push_flags = 0

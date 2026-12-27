@@ -2186,7 +2186,7 @@
 	return TRUE
 
 /datum/unit_test/grab_load_accounting
-	name = "MOB: Several grips count each physical load once"
+	name = "MOB: Physical loads count once and successful object pushes allow following"
 	groups = list("mob")
 
 /datum/unit_test/grab_load_accounting/start_test()
@@ -2216,7 +2216,61 @@
 	qdel(user)
 	qdel(first_target)
 	qdel(second_target)
-	TEST_PASS("Mass delay counts distinct targets once, ignores self-grips, and handles zero lift capacity.")
+	if(!check_push_following(T))
+		return FALSE
+	TEST_PASS("Mass delay counts distinct loads once and successful object pushes let the pusher follow safely.")
+	return TRUE
+
+/datum/unit_test/grab_load_accounting/proc/check_push_following(turf/site)
+	var/list/lane
+	for(var/turf/simulated/floor/candidate in range(5, site))
+		var/list/candidate_lane = list(candidate)
+		var/turf/next_tile = candidate
+		for(var/step_index in 1 to 3)
+			next_tile = get_step(next_tile, EAST)
+			if(!next_tile)
+				break
+			candidate_lane += next_tile
+		if(length(candidate_lane) != 4)
+			continue
+		var/clear = TRUE
+		for(var/turf/tile as anything in candidate_lane)
+			if(!istype(tile, /turf/simulated/floor) || tile.density || tile.contains_dense_objects() || (locate(/mob) in tile))
+				clear = FALSE
+				break
+		if(clear)
+			lane = candidate_lane
+			break
+	TEST_ASSERT(lane, "No clear four-tile lane is available for pushing.")
+	var/mob/living/carbon/human/pusher = new(lane[1])
+	var/obj/item/pushed = new(lane[2])
+	pushed.density = TRUE
+	pushed.mass = pusher.get_lift_capacity() * 2
+	pusher.set_glide_size(initial(pusher.glide_size) / 2)
+	TEST_ASSERT(pusher.Move(lane[2], EAST), "A successful object push still blocked the walking step.")
+	TEST_ASSERT(pusher.loc == lane[2] && pushed.loc == lane[3], "The pusher did not follow into the vacated tile.")
+	TEST_ASSERT_EQUAL(pushed.glide_size, pusher.glide_size, "The pushed object did not share the pusher's glide speed.")
+	TEST_ASSERT(pusher.Move(lane[3], EAST), "A second push required a separate walking step.")
+	TEST_ASSERT(pusher.loc == lane[3] && pushed.loc == lane[4], "Continuous pushing did not advance both objects once per step.")
+
+	pusher.forceMove(lane[1])
+	pushed.forceMove(lane[2])
+	var/obj/grab_movement_blocker/blocker = new(lane[3])
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The pusher advanced through an object that could not move.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed.loc == lane[2], "A blocked push moved the pusher or object.")
+	qdel(blocker)
+	pushed.anchored = TRUE
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The pusher advanced through an anchored object.")
+	pushed.anchored = FALSE
+	blocker = new(lane[2])
+	blocker.layer = BELOW_OBJ_LAYER
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "Following a push bypassed a second obstacle on the tile.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed.loc == lane[3], "The blocked follow-up did not leave the successful push intact.")
+	TEST_ASSERT(!pusher.now_pushing && !pusher.push_follow_target, "A failed follow-up left stale pushing state.")
+	qdel(blocker)
+	TEST_ASSERT(pusher.Move(lane[2], EAST), "A blocked follow-up prevented the next ordinary walking step.")
+	qdel(pushed)
+	qdel(pusher)
 	return TRUE
 
 /datum/unit_test/prosthetic_hand_selection
