@@ -1,0 +1,5 @@
+author: DreamySkrell
+
+changes:
+  - refactor: "Converted the mercenary shuttle's airlock to use the airlock map markers."
+  - bugfix: "The mercenary shuttle's inner airlock doors now require syndicate access, matching the outer ones."
