@@ -35,12 +35,18 @@
 	UnregisterSignal(source, COMSIG_SUBSYSTEM_POST_INITIALIZE)
 	update_parallax_pref()
 
-/datum/hud/proc/has_active_parallax()
-	if(!HAS_TRAIT(src, TRAIT_PARALLAX_DISPLAYED))
-		return FALSE
-
+/// Only multiply against a skybox that's actually present on this map.
+/datum/hud/proc/has_active_parallax(map)
 	var/client/displaying_client = mymob?.canon_client || mymob?.client
-	var/atom/movable/screen/parallax_home/rock = displaying_client?.parallax_rock
+	if(!displaying_client)
+		return FALSE
+	var/atom/movable/screen/parallax_home/rock
+	if(map)
+		rock = locate() in displaying_client.screen_maps[map]
+	else
+		if(!HAS_TRAIT(src, TRAIT_PARALLAX_DISPLAYED))
+			return FALSE
+		rock = displaying_client.parallax_rock
 	return !QDELETED(rock) && rock.applied_skybox_data && (rock in displaying_client.screen)
 
 /datum/hud/proc/sync_parallax_plane_masters()
@@ -160,7 +166,21 @@
 	var/max_allowed_dist = (glide_rate / world.tick_lag) + 1
 	var/run_parallax = (rock.animate_parallax && glide_rate && !areaobj?.parallax_movedir && displaying_client.dont_animate_parallax <= world.time && largest_change <= max_allowed_dist)
 
-	for(var/atom/movable/screen/parallax_layer/parallax_layer as anything in rock.parallax_layers)
+	rock.position_layers(posobj, offset_x, offset_y, run_parallax ? glide_rate : 0)
+
+/// A camera has its own origin and view size. Its layers never follow the client's eye or view changes.
+/atom/movable/screen/parallax_home/proc/sync_map_view(turf/origin, radius, animated)
+	if(!sync_layers(origin.z, animated))
+		return FALSE
+	for(var/atom/movable/screen/parallax_layer/layer as anything in parallax_layers)
+		if(layer.tile_layer || layer.cover_view)
+			layer.update_for_view(radius)
+	position_layers(origin)
+	return TRUE
+
+/atom/movable/screen/parallax_home/proc/position_layers(turf/posobj, offset_x = 0, offset_y = 0, glide_rate = 0)
+	var/largest_change = max(abs(offset_x), abs(offset_y))
+	for(var/atom/movable/screen/parallax_layer/parallax_layer as anything in parallax_layers)
 		if(QDELETED(parallax_layer))
 			continue
 		var/our_speed = parallax_layer.speed
@@ -186,7 +206,7 @@
 
 		var/new_pixel_w = parallax_layer.base_pixel_w + round(parallax_layer.offset_x, 1)
 		var/new_pixel_z = parallax_layer.base_pixel_z + round(parallax_layer.offset_y, 1)
-		if(run_parallax && (largest_change * our_speed > 1))
+		if(glide_rate && (largest_change * our_speed > 1))
 			animate(parallax_layer, pixel_w = new_pixel_w, pixel_z = new_pixel_z, time = glide_rate)
 		else
 			parallax_layer.pixel_w = new_pixel_w

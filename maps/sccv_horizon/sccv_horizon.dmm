@@ -1477,9 +1477,7 @@
 /area/horizon/rnd/xenobiology/xenoflora)
 "ahq" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/atmospherics/unary/freezer{
-	icon_state = "freezer"
-	},
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/industrial/warning,
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/medical/cryo)
@@ -3125,9 +3123,8 @@
 	dir = 6
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/atmospherics/unary/freezer{
-	dir = 8;
-	icon_state = "freezer"
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/engineering/reactor/supermatter/waste)
@@ -3526,17 +3523,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/command/bridge/meeting_room)
-"avt" = (
-/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
-	dir = 8;
-	frequency = 1380;
-	id_tag = "merc_shuttle_pump"
-	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/mercenary)
 "avu" = (
 /obj/effect/floor_decal/spline/fancy/wood/cee{
 	dir = 8
@@ -4047,7 +4033,7 @@
 /turf/simulated/floor/shuttle/black,
 /area/shuttle/distress)
 "azo" = (
-/obj/structure/machinery/atmospherics/unary/heater{
+/obj/structure/machinery/atmospherics/unary/temperature/heater{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/dark/full,
@@ -13029,6 +13015,7 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/machinery/firealarm/east,
 /turf/simulated/floor/tiled,
 /area/horizon/security/investigations_hallway)
 "bHB" = (
@@ -15900,17 +15887,6 @@
 	temperature = 278.15
 	},
 /area/horizon/medical/morgue)
-"ccn" = (
-/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
-	dir = 4;
-	frequency = 1380;
-	id_tag = "merc_shuttle_pump"
-	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/mercenary)
 "cct" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -44490,6 +44466,7 @@
 	},
 /turf/simulated/floor/wood,
 /area/horizon/command/bridge/meeting_room)
+<<<<<<< HEAD
 "fHt" = (
 /obj/effect/floor_decal/corner/mauve{
 	dir = 9
@@ -44500,6 +44477,33 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled,
 /area/horizon/rnd/hallway/secondary)
+=======
+"fHr" = (
+/obj/structure/machinery/door/airlock/external{
+	dir = 4;
+	name = "Ship External Access"
+	},
+/obj/structure/machinery/door/blast/regular{
+	density = 0;
+	icon_state = "pdoor0";
+	id = "smindicate";
+	name = "Outer Airlock";
+	opacity = 0
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/access_button{
+	dir = 1;
+	name = "exterior access button";
+	pixel_x = 1;
+	pixel_y = -20
+	},
+/obj/effect/map_effect/marker/airlock/shuttle/mercenary,
+/obj/effect/map_effect/marker_helper/airlock/exterior,
+/obj/effect/map_effect/marker/access/req_all/syndicate,
+/obj/effect/map_effect/marker_helper/airlock/exterior,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/mercenary)
+>>>>>>> master
 "fHu" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/lattice/catwalk/indoor/grate/dark,
@@ -46173,9 +46177,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/machinery/light/floor{
-	dir = 4
-	},
 /obj/structure/sign/radshield{
 	dir = 4
 	},
@@ -46852,6 +46853,16 @@
 	},
 /turf/simulated/wall/shuttle/scc_space_ship/cardinal,
 /area/horizon/security/firing_range)
+"fXv" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 8
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/airlock/shuttle/mercenary,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/mercenary)
 "fXw" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
@@ -46970,7 +46981,7 @@
 	},
 /area/centcom/holding)
 "fYm" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	icon_state = "freezer_1";
 	power_setting = 20;
 	set_temperature = 80;
@@ -47402,34 +47413,6 @@
 	icon_state = "dark_preview"
 	},
 /area/antag/mercenary)
-"gaP" = (
-/obj/structure/machinery/door/airlock/external{
-	dir = 4;
-	frequency = 1380;
-	id_tag = "merc_shuttle_inner";
-	name = "Ship External Access";
-	req_access = list(0)
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/access_button{
-	dir = 1;
-	command = "cycle_interior";
-	frequency = 1380;
-	master_tag = "merc_shuttle";
-	name = "interior access button";
-	pixel_x = -1;
-	pixel_y = -20;
-	req_access = list(150)
-	},
-/obj/structure/machinery/door/blast/regular{
-	density = 0;
-	icon_state = "pdoor0";
-	id = "smindicate2";
-	name = "Inner Airlock";
-	opacity = 0
-	},
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/mercenary)
 "gaR" = (
 /obj/structure/railing/mapped{
 	dir = 1
@@ -51250,7 +51233,7 @@
 /obj/effect/floor_decal/industrial/warning/cee{
 	dir = 4
 	},
-/obj/structure/machinery/atmospherics/unary/heater{
+/obj/structure/machinery/atmospherics/unary/temperature/heater{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark/full,
@@ -60527,6 +60510,30 @@
 	},
 /turf/unsimulated/floor/plating,
 /area/shuttle/transport1)
+"hKW" = (
+/obj/structure/machinery/door/airlock/external{
+	dir = 4;
+	name = "Ship External Access"
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 1;
+	id = "smindicate2";
+	name = "internal blast door";
+	pixel_y = 26
+	},
+/obj/structure/machinery/door/blast/regular{
+	density = 0;
+	icon_state = "pdoor0";
+	id = "smindicate2";
+	name = "Inner Airlock";
+	opacity = 0
+	},
+/obj/effect/map_effect/marker/access/req_all/syndicate,
+/obj/effect/map_effect/marker/airlock/shuttle/mercenary,
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/mercenary)
 "hLe" = (
 /obj/structure/machinery/shipsensors/weak/scc_shuttle{
 	density = 1;
@@ -63548,7 +63555,7 @@
 	network = list("Command","Security","Tcomsat");
 	c_tag = "Telecommunications - Control Room"
 	},
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 8;
 	icon_state = "freezer_1";
 	use_power = 1
@@ -65018,9 +65025,8 @@
 /turf/simulated/floor/plating,
 /area/horizon/engineering/atmos/air)
 "ipl" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
-	dir = 1;
-	icon_state = "freezer"
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
+	dir = 1
 	},
 /obj/effect/floor_decal/corner/yellow,
 /obj/effect/floor_decal/corner/dark_blue{
@@ -68239,9 +68245,7 @@
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_2/central)
 "iKv" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
-	icon_state = "freezer"
-	},
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/machinery/light/small{
 	brightness_power = 0.5;
@@ -86745,20 +86749,6 @@
 /obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
 /turf/simulated/floor/tiled/dark/full,
 /area/merchant_station)
-"lbG" = (
-/obj/structure/machinery/atmospherics/pipe/manifold/hidden{
-	dir = 1
-	},
-/obj/structure/machinery/airlock_sensor{
-	dir = 1;
-	frequency = 1380;
-	id_tag = "merc_shuttle_sensor";
-	pixel_x = 8;
-	pixel_y = 25
-	},
-/obj/structure/machinery/meter,
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/mercenary)
 "lbI" = (
 /obj/structure/machinery/door/airlock/glass_centcom{
 	dir = 4;
@@ -86985,7 +86975,7 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/shuttle/canary)
 "ldz" = (
-/obj/structure/machinery/atmospherics/unary/heater{
+/obj/structure/machinery/atmospherics/unary/temperature/heater{
 	dir = 1
 	},
 /obj/effect/floor_decal/corner/yellow,
@@ -90588,6 +90578,12 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_2/wing/starboard/near)
+"lCf" = (
+/obj/structure/machinery/atmospherics/pipe/manifold4w/hidden,
+/obj/structure/machinery/light/small,
+/obj/effect/map_effect/marker/airlock/shuttle/mercenary,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/mercenary)
 "lCm" = (
 /obj/structure/weightlifter,
 /obj/structure/sign/poster/lore/tcaf2{
@@ -108068,6 +108064,15 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/engineering/atmos/propulsion/starboard)
+"nML" = (
+/obj/effect/floor_decal/corner/dark_blue{
+	dir = 6
+	},
+/obj/structure/machinery/light/floor{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/security/investigations_hallway)
 "nMN" = (
 /obj/structure/sign/directions/security{
 	dir = 4
@@ -108892,9 +108897,8 @@
 /turf/simulated/floor/exoplanet/snow,
 /area/centcom/shared_dream)
 "nSp" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
-	dir = 8;
-	icon_state = "freezer"
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
+	dir = 8
 	},
 /obj/effect/floor_decal/corner/yellow/full{
 	dir = 1
@@ -111262,6 +111266,19 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/engineering/break_room)
+"ohV" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden{
+	dir = 1
+	},
+/obj/structure/machinery/airlock_sensor{
+	dir = 1;
+	pixel_x = 8;
+	pixel_y = 25
+	},
+/obj/structure/machinery/meter,
+/obj/effect/map_effect/marker/airlock/shuttle/mercenary,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/mercenary)
 "ohZ" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/bed/stool/chair,
@@ -120186,33 +120203,6 @@
 	},
 /turf/simulated/wall/shuttle/scc_space_ship/cardinal,
 /area/horizon/maintenance/deck_2/wing/starboard/nacelle)
-"prX" = (
-/obj/structure/machinery/door/airlock/external{
-	dir = 4;
-	frequency = 1380;
-	id_tag = "merc_shuttle_outer";
-	name = "Ship External Access"
-	},
-/obj/structure/machinery/door/blast/regular{
-	density = 0;
-	icon_state = "pdoor0";
-	id = "smindicate";
-	name = "Outer Airlock";
-	opacity = 0
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/access_button{
-	dir = 1;
-	command = "cycle_exterior";
-	frequency = 1380;
-	master_tag = "merc_shuttle";
-	name = "exterior access button";
-	pixel_x = 1;
-	pixel_y = -20
-	},
-/obj/effect/map_effect/marker/access/req_all/syndicate,
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/mercenary)
 "psh" = (
 /obj/structure/bed/stool/chair/office/bridge{
 	dir = 1
@@ -133542,6 +133532,31 @@
 /obj/structure/closet/secure_closet/freezer/meat,
 /turf/unsimulated/floor,
 /area/centcom/bar)
+"qZu" = (
+/obj/structure/machinery/door/airlock/external{
+	dir = 4;
+	name = "Ship External Access"
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/access_button{
+	dir = 1;
+	name = "interior access button";
+	pixel_x = -1;
+	pixel_y = -20
+	},
+/obj/structure/machinery/door/blast/regular{
+	density = 0;
+	icon_state = "pdoor0";
+	id = "smindicate2";
+	name = "Inner Airlock";
+	opacity = 0
+	},
+/obj/effect/map_effect/marker/airlock/shuttle/mercenary,
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/effect/map_effect/marker/access/req_all/syndicate,
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/mercenary)
 "qZy" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -136387,31 +136402,6 @@
 /obj/structure/lattice/catwalk/indoor/grate/smooth,
 /turf/simulated/floor/plating,
 /area/horizon/hallway/primary/deck_2/fore)
-"rsQ" = (
-/obj/structure/machinery/door/airlock/external{
-	dir = 4;
-	frequency = 1380;
-	id_tag = "merc_shuttle_inner";
-	name = "Ship External Access";
-	req_access = list(0)
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 1;
-	id = "smindicate2";
-	name = "internal blast door";
-	pixel_y = 26;
-	req_access = list(150)
-	},
-/obj/structure/machinery/door/blast/regular{
-	density = 0;
-	icon_state = "pdoor0";
-	id = "smindicate2";
-	name = "Inner Airlock";
-	opacity = 0
-	},
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/mercenary)
 "rsU" = (
 /obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
 /obj/structure/machinery/door/blast/shutters/open{
@@ -137886,30 +137876,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/horizon/rnd/conference)
-"rCu" = (
-/obj/structure/machinery/door/airlock/external{
-	dir = 4;
-	frequency = 1380;
-	id_tag = "merc_shuttle_outer";
-	name = "Ship External Access"
-	},
-/obj/structure/machinery/door/blast/regular{
-	density = 0;
-	icon_state = "pdoor0";
-	id = "smindicate";
-	name = "Outer Airlock";
-	opacity = 0
-	},
-/obj/effect/floor_decal/industrial/hatch/yellow,
-/obj/structure/machinery/button/remote/blast_door{
-	dir = 1;
-	id = "smindicate";
-	name = "external blast door";
-	pixel_y = 26
-	},
-/obj/effect/map_effect/marker/access/req_all/syndicate,
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/mercenary)
 "rCx" = (
 /obj/structure/cable/orange{
 	icon_state = "2-8"
@@ -139421,9 +139387,8 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/bar/backroom)
 "rMk" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
-	dir = 4;
-	icon_state = "freezer"
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/rnd/xenobiology/xenoflora)
@@ -139677,7 +139642,7 @@
 /turf/simulated/floor/tiled,
 /area/horizon/hangar/intrepid)
 "rOd" = (
-/obj/structure/machinery/atmospherics/unary/heater{
+/obj/structure/machinery/atmospherics/unary/temperature/heater{
 	dir = 8
 	},
 /obj/effect/floor_decal/industrial/warning{
@@ -145732,6 +145697,16 @@
 /obj/structure/machinery/hologram/holopad/long_range,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/shuttle/canary)
+"sAM" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 4
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 8
+	},
+/obj/effect/map_effect/marker/airlock/shuttle/mercenary,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/mercenary)
 "sAN" = (
 /obj/effect/floor_decal/corner/red/full,
 /turf/simulated/floor/marble/dark,
@@ -159515,6 +159490,21 @@
 /obj/effect/map_effect/marker/access/req_all/research,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/rnd/conference)
+"unS" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 8
+	},
+/obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
+	dir = 1;
+	pixel_x = -8;
+	pixel_y = 25
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/airlock/shuttle/mercenary,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/mercenary)
 "unU" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -162942,9 +162932,8 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/engineering/atmos/storage)
 "uJa" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
-	dir = 4;
-	icon_state = "freezer"
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
+	dir = 4
 	},
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
@@ -163807,7 +163796,7 @@
 /obj/effect/floor_decal/industrial/warning/cee{
 	dir = 1
 	},
-/obj/structure/machinery/atmospherics/unary/freezer,
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/hydroponics)
 "uOH" = (
@@ -165979,25 +165968,6 @@
 /obj/structure/lattice/catwalk/indoor/grate/dark,
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/operations/starboard/far)
-"vbT" = (
-/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
-	dir = 8;
-	frequency = 1380;
-	id_tag = "merc_shuttle_pump"
-	},
-/obj/structure/machinery/embedded_controller/radio/airlock/docking_port{
-	dir = 1;
-	frequency = 1380;
-	id_tag = "merc_shuttle";
-	pixel_x = -8;
-	pixel_y = 25
-	},
-/obj/effect/floor_decal/industrial/warning{
-	dir = 4
-	},
-/obj/effect/map_effect/marker/access/req_all/syndicate,
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/mercenary)
 "vbV" = (
 /obj/effect/floor_decal/spline/fancy/wood/cee{
 	dir = 8
@@ -169598,6 +169568,30 @@
 /obj/random/maintenance_junk_or_loot,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_1/operations/starboard)
+"vBW" = (
+/obj/structure/machinery/door/airlock/external{
+	dir = 4;
+	name = "Ship External Access"
+	},
+/obj/structure/machinery/door/blast/regular{
+	density = 0;
+	icon_state = "pdoor0";
+	id = "smindicate";
+	name = "Outer Airlock";
+	opacity = 0
+	},
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/structure/machinery/button/remote/blast_door{
+	dir = 1;
+	id = "smindicate";
+	name = "external blast door";
+	pixel_y = 26
+	},
+/obj/effect/map_effect/marker/access/req_all/syndicate,
+/obj/effect/map_effect/marker/airlock/shuttle/mercenary,
+/obj/effect/map_effect/marker_helper/airlock/exterior,
+/turf/simulated/floor/tiled/dark,
+/area/shuttle/mercenary)
 "vCe" = (
 /obj/structure/sign/nosmoking_2{
 	pixel_x = 32
@@ -173315,11 +173309,6 @@
 	},
 /turf/unsimulated/floor,
 /area/centcom/spawning)
-"waI" = (
-/obj/structure/machinery/atmospherics/pipe/manifold4w/hidden,
-/obj/structure/machinery/light/small,
-/turf/simulated/floor/tiled/dark,
-/area/shuttle/mercenary)
 "waL" = (
 /obj/effect/floor_decal/corner/lime/diagonal{
 	dir = 8
@@ -179504,7 +179493,6 @@
 /obj/structure/machinery/light{
 	dir = 4
 	},
-/obj/structure/machinery/firealarm/east,
 /obj/effect/floor_decal/corner/dark_blue/full{
 	dir = 4
 	},
@@ -363226,7 +363214,7 @@ hzo
 fSz
 aOw
 oxp
-ill
+nML
 ill
 aam
 kBn
@@ -432922,8 +432910,8 @@ fjh
 wiy
 ePz
 iMM
-rsQ
-gaP
+hKW
+qZu
 iMM
 mqp
 cDW
@@ -433179,8 +433167,8 @@ iMM
 iMM
 iMM
 iMM
-ccn
-ccn
+sAM
+sAM
 iMM
 wwL
 cDW
@@ -433436,8 +433424,8 @@ eSV
 eSV
 eSV
 iMM
-lbG
-waI
+ohV
+lCf
 ekF
 hKU
 nbG
@@ -433693,8 +433681,8 @@ vZj
 vZj
 eSV
 iMM
-vbT
-avt
+unS
+fXv
 iMM
 fZl
 qJE
@@ -433950,8 +433938,8 @@ gIk
 vZj
 eSV
 iMM
-rCu
-prX
+vBW
+fHr
 iMM
 iMM
 iMM

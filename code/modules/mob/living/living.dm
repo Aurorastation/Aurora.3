@@ -747,7 +747,7 @@ default behaviour is:
 		reset_plane_and_layer()
 
 /mob/living/Move(atom/newloc, direct)
-	if(buckled_to)
+	if(buckled_to && !moving_with_buckle)
 		return
 
 	. = ..()
@@ -977,7 +977,6 @@ default behaviour is:
 
 	register_init_signals()
 	RegisterSignals(src, list(
-		COMSIG_LIVING_SET_BUCKLED,
 		SIGNAL_ADDTRAIT(TRAIT_IGNORE_ELEVATION),
 		SIGNAL_REMOVETRAIT(TRAIT_IGNORE_ELEVATION),
 	), PROC_REF(on_surface_elevation_state_changed))

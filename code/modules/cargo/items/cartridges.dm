@@ -837,7 +837,7 @@
 /singleton/cargo_item/chemicalcartridge_dylovene
 	category = "cartridges"
 	name = "chemical cartridge - dylovene"
-	supplier = "iac"
+	supplier = "zeng_hu"
 	description = "A metal canister containing 500 units of dylovene. Mostly for use in liquid dispensers, though you can also pour it straight out of the can."
 	price = 1400
 	items = list(
@@ -851,7 +851,7 @@
 /singleton/cargo_item/chemicalcartridge_inaprovaline
 	category = "cartridges"
 	name = "chemical cartridge - inaprovaline"
-	supplier = "iac"
+	supplier = "zeng_hu"
 	description = "A metal canister containing 500 units of inaprovaline. Mostly for use in liquid dispensers, though you can also pour it straight out of the can."
 	price = 1600
 	items = list(
@@ -865,7 +865,7 @@
 /singleton/cargo_item/chemicalcartridge_thetamycin
 	category = "cartridges"
 	name = "chemical cartridge - thetamycin"
-	supplier = "iac"
+	supplier = "zeng_hu"
 	description = "A metal canister containing 500 units of thetamycin. Mostly for use in liquid dispensers, though you can also pour it straight out of the can."
 	price = 2500
 	items = list(
@@ -879,7 +879,7 @@
 /singleton/cargo_item/chemicalcartridge_perconol
 	category = "cartridges"
 	name = "chemical cartridge - perconol"
-	supplier = "iac"
+	supplier = "zeng_hu"
 	description = "A metal canister containing 500 units of perconol. Mostly for use in liquid dispensers, though you can also pour it straight out of the can."
 	price = 1800
 	items = list(
