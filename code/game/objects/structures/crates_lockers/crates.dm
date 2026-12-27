@@ -225,11 +225,13 @@
 		return FALSE
 
 	var/obj/item/package/carried_crate/carrier = new(get_turf(src))
+	if(!carrier.wield(user))
+		qdel(carrier)
+		return FALSE
 	carrier.store_crate(src)
 	if(!user.put_in_active_hand(carrier))
 		qdel(carrier)
 		return FALSE
-	carrier.wield(user)
 	user.visible_message(SPAN_NOTICE("\The [user] lifts \the [src]."), SPAN_NOTICE("You lift \the [src]."))
 	return TRUE
 
@@ -244,6 +246,10 @@
 	mass_based_slowdown = TRUE
 	slowdown = 0
 	var/obj/structure/closet/crate/stored_crate
+
+/// Crates always require a supporting hand, unlike strength-scaled delivery packages.
+/obj/item/package/carried_crate/requires_two_hands(mob/user)
+	return TRUE
 
 /obj/item/package/carried_crate/proc/store_crate(obj/structure/closet/crate/crate)
 	stored_crate = crate
