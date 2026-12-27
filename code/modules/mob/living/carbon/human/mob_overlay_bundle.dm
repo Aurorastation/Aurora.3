@@ -150,16 +150,41 @@
 			reoffset_mob_overlay_for_z(entry, H)
 		return
 
-	if(istype(source, /mutable_appearance))
-		var/mutable_appearance/appearance = source
-		if(appearance.plane != FLOAT_PLANE && !PLANE_IS_CRITICAL(PLANE_TO_TRUE(appearance.plane)))
-			SET_PLANE_EXPLICIT(appearance, PLANE_TO_TRUE(appearance.plane), H)
+	if(!istype(source, /image))
+		return
+	var/image/worn_overlay = source
+	if(worn_overlay.plane != FLOAT_PLANE && !PLANE_IS_CRITICAL(PLANE_TO_TRUE(worn_overlay.plane)))
+		SET_PLANE_EXPLICIT(worn_overlay, PLANE_TO_TRUE(worn_overlay.plane), H)
 
-	if(istype(source, /image))
-		var/image/I = source
-		if(LAZYLEN(I.plane_overlay_siblings))
-			for(var/sibling in I.plane_overlay_siblings)
-				reoffset_mob_overlay_for_z(sibling, H)
+	var/list/overlays = list()
+	for(var/overlay in worn_overlay.overlays)
+		overlays += reoffset_nested_mob_appearance(overlay, H)
+	worn_overlay.overlays = overlays
+	var/list/underlays = list()
+	for(var/underlay in worn_overlay.underlays)
+		underlays += reoffset_nested_mob_appearance(underlay, H)
+	worn_overlay.underlays = underlays
+
+	if(LAZYLEN(worn_overlay.plane_overlay_siblings))
+		for(var/sibling in worn_overlay.plane_overlay_siblings)
+			reoffset_mob_overlay_for_z(sibling, H)
+
+/// Copy nested immutable appearances onto the wearer's deck without modifying cached originals.
+/proc/reoffset_nested_mob_appearance(image/appearance, mob/living/carbon/human/wearer)
+	RETURN_TYPE(/mutable_appearance)
+	var/mutable_appearance/offset_appearance = new(appearance)
+	if(appearance.plane != FLOAT_PLANE && !PLANE_IS_CRITICAL(PLANE_TO_TRUE(appearance.plane)))
+		SET_PLANE_EXPLICIT(offset_appearance, PLANE_TO_TRUE(appearance.plane), wearer)
+
+	var/list/overlays = list()
+	for(var/overlay in appearance.overlays)
+		overlays += reoffset_nested_mob_appearance(overlay, wearer)
+	offset_appearance.overlays = overlays
+	var/list/underlays = list()
+	for(var/underlay in appearance.underlays)
+		underlays += reoffset_nested_mob_appearance(underlay, wearer)
+	offset_appearance.underlays = underlays
+	return offset_appearance
 
 /proc/overlay_bundle_first_image(sources)
 	RETURN_TYPE(/image)

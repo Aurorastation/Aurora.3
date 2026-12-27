@@ -683,6 +683,11 @@
 
 /// Rebuild the lid and its blockers on the same layer as the crate, including on shelves and tables.
 /obj/structure/closet/proc/update_closet_appearance(new_layer)
+	if(isturf(loc))
+		for(var/obj/vehicle/carrier in loc)
+			if(carrier.load == src)
+				new_layer = VEHICLE_LOAD_LAYER
+				break
 	layer = new_layer
 	if(!door_underlay)
 		ClearOverlays()
