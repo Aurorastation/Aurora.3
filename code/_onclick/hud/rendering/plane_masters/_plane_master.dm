@@ -4,7 +4,8 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/plane_master)
 /atom/movable/screen/plane_master
 	screen_loc = "CENTER"
 	icon_state = "blank"
-	appearance_flags = PLANE_MASTER
+	// Client color is applied once, after all planes and visible decks are composed.
+	appearance_flags = DEFAULT_RENDERER_APPEARANCE_FLAGS
 	blend_mode = BLEND_OVERLAY
 	plane = LOWEST_EVER_PLANE
 	/// Will be sent to the debug ui as a description for each plane

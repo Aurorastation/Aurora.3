@@ -449,7 +449,7 @@
 	name = "Roof"
 	documentation = "Plane master for roof visuals... right now just tents. Tents fade this whole plane per viewer when a mob is inside, so unrelated scenery should stay on their own planes."
 	plane = ROOF_PLANE
-	appearance_flags = PLANE_MASTER
+	appearance_flags = DEFAULT_RENDERER_APPEARANCE_FLAGS
 	blend_mode = BLEND_OVERLAY
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
@@ -457,7 +457,7 @@
 	name = "Tree canopy"
 	documentation = "Natural tree canopies draw above temporary roofs and remain visible when the roof plane fades."
 	plane = TREE_CANOPY_PLANE
-	appearance_flags = PLANE_MASTER
+	appearance_flags = DEFAULT_RENDERER_APPEARANCE_FLAGS
 	blend_mode = BLEND_OVERLAY
 	mouse_opacity = MOUSE_OPACITY_ICON
 
@@ -601,32 +601,41 @@
 	documentation = "Contains anything that want to be rendered on the hud. Typically is just screen elements."
 	plane = HUD_PLANE
 	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
-	render_relay_planes = list(RENDER_PLANE_NON_GAME)
-	offsetting_flags = BLOCKS_PLANE_OFFSETTING|OFFSET_RELAYS_MATCH_HIGHEST
+	render_relay_planes = list()
+	offsetting_flags = BLOCKS_PLANE_OFFSETTING
+
+/atom/movable/screen/plane_master/hud_items
+	name = "HUD items"
+	documentation = "Physical inventory icons receive client color once, while the surrounding interface keeps its original colors."
+	plane = HUD_ITEM_PLANE
+	appearance_flags = PLANE_MASTER
+	render_relay_planes = list()
+	offsetting_flags = BLOCKS_PLANE_OFFSETTING
+	multiz_scaled = FALSE
 
 /atom/movable/screen/plane_master/above_hud
 	name = "Above HUD"
 	documentation = "Anything that wants to be drawn ABOVE the rest of the hud. Typically close buttons and other elements that need to be always visible. Think preventing draggable action button memes."
 	plane = ABOVE_HUD_PLANE
 	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
-	render_relay_planes = list(RENDER_PLANE_NON_GAME)
-	offsetting_flags = BLOCKS_PLANE_OFFSETTING|OFFSET_RELAYS_MATCH_HIGHEST
+	render_relay_planes = list()
+	offsetting_flags = BLOCKS_PLANE_OFFSETTING
 
 /atom/movable/screen/plane_master/splashscreen
 	name = "Splashscreen"
 	documentation = "Cinematics and the splash screen."
 	plane = SPLASHSCREEN_PLANE
 	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
-	render_relay_planes = list(RENDER_PLANE_NON_GAME)
-	offsetting_flags = BLOCKS_PLANE_OFFSETTING|OFFSET_RELAYS_MATCH_HIGHEST
+	render_relay_planes = list()
+	offsetting_flags = BLOCKS_PLANE_OFFSETTING
 
 /atom/movable/screen/plane_master/escape_menu
 	name = "Escape Menu"
 	documentation = "Anything relating to the escape menu."
 	plane = ESCAPE_MENU_PLANE
 	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
-	render_relay_planes = list(RENDER_PLANE_MASTER)
-	offsetting_flags = BLOCKS_PLANE_OFFSETTING|OFFSET_RELAYS_MATCH_HIGHEST
+	render_relay_planes = list()
+	offsetting_flags = BLOCKS_PLANE_OFFSETTING
 
 /atom/movable/screen/plane_master/escape_menu/show_to(mob/mymob)
 	. = ..()
