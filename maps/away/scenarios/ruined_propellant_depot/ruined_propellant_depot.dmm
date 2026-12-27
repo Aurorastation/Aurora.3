@@ -7016,7 +7016,7 @@
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/hallways_north)
 "wv" = (
-/obj/structure/machinery/atmospherics/unary/heater{
+/obj/structure/machinery/atmospherics/unary/temperature/heater{
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,
@@ -15498,7 +15498,7 @@
 /turf/simulated/floor/plating,
 /area/ruined_propellant_depot/hallways_east)
 "Xi" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 4
 	},
 /obj/effect/floor_decal/industrial/hatch/yellow,

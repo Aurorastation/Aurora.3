@@ -89,7 +89,7 @@
 	var/datum/hud/our_hud = home?.our_hud
 	if(isnull(our_hud?.mymob))
 		return
-	if(our_hud.has_active_parallax())
+	if(our_hud.has_active_parallax(home.map))
 		// Gives parallax a fullwhite backdrop to multiply against
 		color = list(
 			0, 0, 0, 0,
@@ -124,7 +124,7 @@
 	offset_increase(0, SSmapping.max_plane_offset)
 
 /atom/movable/screen/plane_master/parallax/show_to(mob/mymob)
-	if(!home?.our_hud?.has_active_parallax())
+	if(!home?.our_hud?.has_active_parallax(home.map))
 		return FALSE
 	return ..()
 
@@ -147,7 +147,7 @@
 	var/datum/hud/our_hud = home?.our_hud
 	if(isnull(our_hud?.mymob))
 		return
-	if(our_hud.has_active_parallax())
+	if(our_hud.has_active_parallax(home.map))
 		show_to(our_hud.mymob)
 	else
 		hide_from(our_hud.mymob)
@@ -171,11 +171,11 @@
 		return
 	// If we can't render, and we aren't the bottom layer, don't render us
 	// This way we only multiply against stuff that's not fullwhite space
-	var/atom/movable/screen/plane_master/parent_parallax = home?.our_hud?.get_plane_master(PLANE_SPACE_PARALLAX)
+	var/atom/movable/screen/plane_master/parent_parallax = home?.get_plane(PLANE_SPACE_PARALLAX)
 	if(!parent_parallax)
 		return ..()
 	var/turf/viewing_turf = get_turf(relevant)
-	if(!viewing_turf || offset != GET_LOWEST_STACK_OFFSET(viewing_turf.z))
+	if(home.map || !viewing_turf || offset != GET_LOWEST_STACK_OFFSET(viewing_turf.z))
 		parent_parallax.remove_relay_from(plane)
 	else
 		parent_parallax.add_relay_to(plane, BLEND_OVERLAY)
@@ -187,7 +187,7 @@
 		is_outside_bounds = FALSE
 		return
 	// Always readd, just in case we lost it
-	var/atom/movable/screen/plane_master/parent_parallax = home?.our_hud?.get_plane_master(PLANE_SPACE_PARALLAX)
+	var/atom/movable/screen/plane_master/parent_parallax = home?.get_plane(PLANE_SPACE_PARALLAX)
 	parent_parallax?.add_relay_to(plane, BLEND_OVERLAY)
 	return ..()
 
