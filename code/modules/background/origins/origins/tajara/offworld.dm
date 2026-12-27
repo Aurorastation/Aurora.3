@@ -3,19 +3,22 @@
 	desc = "Due to its violent history, Adhomai is a large source of migrants to the rest of the galaxy. These Tajara, fleeing conflict or seeking better opportunities, have settled mainly on Tau Ceti. While notable communities existed in the Sol Alliance, they were dissolved following growing hostility against them. Due to the recent migrations and government influence, no major difference exists between the Adhomian and Off-World cultures. However, as the Tajaran communities grow, their peculiarities begin to take a more important role in their identity."
 	possible_origins = list(
 		/singleton/origin_item/origin/free_council,
-		/singleton/origin_item/origin/little_adhomai
+		/singleton/origin_item/origin/little_adhomai,
+		/singleton/origin_item/origin/new_gibson_tajara
 	)
 
 /singleton/origin_item/culture/offworld_tajara/zhan
 	possible_origins = list(
 		/singleton/origin_item/origin/free_council,
-		/singleton/origin_item/origin/little_adhomai/zhan
+		/singleton/origin_item/origin/little_adhomai/zhan,
+		/singleton/origin_item/origin/new_gibson_tajara/zhan
 	)
 
 /singleton/origin_item/culture/offworld_tajara/msai
 	possible_origins = list(
 		/singleton/origin_item/origin/free_council,
-		/singleton/origin_item/origin/little_adhomai/msai
+		/singleton/origin_item/origin/little_adhomai/msai,
+		/singleton/origin_item/origin/new_gibson_tajara/msai
 	)
 
 /singleton/origin_item/origin/free_council
@@ -39,4 +42,18 @@
 	possible_accents = list(ACCENT_REPUBICLANSIIK, ACCENT_NAZIRASIIK, ACCENT_CREVAN, ACCENT_DASNRRASIIK, ACCENT_HIGHHARRSIIK, ACCENT_LOWHARRSIIK, ACCENT_AMOHDASIIK, ACCENT_NORTHRASNRR, ACCENT_DINAKK, ACCENT_HARRNRRI, ACCENT_RURALDELVAHHI)
 
 /singleton/origin_item/origin/little_adhomai/msai
+	possible_accents = list(ACCENT_REPUBICLANSIIK, ACCENT_NAZIRASIIK, ACCENT_CREVAN, ACCENT_DASNRRASIIK, ACCENT_HIGHHARRSIIK, ACCENT_LOWHARRSIIK, ACCENT_AMOHDASIIK, ACCENT_NORTHRASNRR, ACCENT_DINAKK, ACCENT_HARRNRRI, ACCENT_ZARRJIRI)
+
+/singleton/origin_item/origin/new_gibson_tajara
+	name = "New Gibson Tajara"
+	desc = "Tajara have resided on New Gibson ever since the first immigrants arrived in 2435. At first, many were miners, factory workers and engineers, but these were followed up by those disillusioned with life in District Six. The Tajaran Gibsonite community is somewhat distant to the factions of Adhomai, with less conflicts relating to political beliefs compared to D6 or Adhomai."
+	important_information = "This origin is intended for tajara who were either born on New Gibson or immigrated there at a young age. Tajara with Republic of Biesel citizenship must ICly hold citizenship of one of the Adhomian nations as well. Failure to abide by this is a whitelist issue."
+	possible_accents = list(ACCENT_REPUBICLANSIIK, ACCENT_NAZIRASIIK, ACCENT_CREVAN, ACCENT_DASNRRASIIK, ACCENT_HIGHHARRSIIK, ACCENT_LOWHARRSIIK, ACCENT_AMOHDASIIK, ACCENT_NORTHRASNRR, ACCENT_DINAKK)
+	possible_citizenships = list(CITIZENSHIP_PRA, CITIZENSHIP_DPRA, CITIZENSHIP_BIESEL)
+	possible_religions = RELIGIONS_ADHOMAI
+
+/singleton/origin_item/origin/new_gibson_tajara/zhan
+	possible_accents = list(ACCENT_REPUBICLANSIIK, ACCENT_NAZIRASIIK, ACCENT_CREVAN, ACCENT_DASNRRASIIK, ACCENT_HIGHHARRSIIK, ACCENT_LOWHARRSIIK, ACCENT_AMOHDASIIK, ACCENT_NORTHRASNRR, ACCENT_DINAKK, ACCENT_HARRNRRI, ACCENT_RURALDELVAHHI)
+
+/singleton/origin_item/origin/new_gibson_tajara/msai
 	possible_accents = list(ACCENT_REPUBICLANSIIK, ACCENT_NAZIRASIIK, ACCENT_CREVAN, ACCENT_DASNRRASIIK, ACCENT_HIGHHARRSIIK, ACCENT_LOWHARRSIIK, ACCENT_AMOHDASIIK, ACCENT_NORTHRASNRR, ACCENT_DINAKK, ACCENT_HARRNRRI, ACCENT_ZARRJIRI)
