@@ -54,4 +54,5 @@ changes:
   - bugfix: "Tear gas and pepper spray are no longer guaranteed to cause a heart attack."
   - bugfix: "Hearts no longer heal when in tachycardia or fibrillation."
   - bugfix: "Prosthetic limbs no longer protect you from pepperspray."
-  - bugfix: ""
+  - bugfix: "Pepperspray plays its appropriate pain messages again."
+  - balance: "Heart attacks from shock (pain turns into shock at a rate of 1/s) now happen less frequently unless the heart is stressed by chemicals, damage or bloodloss."
