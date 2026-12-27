@@ -78,6 +78,7 @@
 			icon_state = "[initial(icon_state)]-closed"
 		else
 			icon_state = "[initial(icon_state)]-working"
+			AddOverlays(emissive_appearance(icon, "[icon_state]-e", src))
 		return
 	else
 		name = initial(name)
@@ -119,9 +120,8 @@
 	if (occupant)
 		to_chat(usr, SPAN_WARNING("The scanner is already occupied!"))
 		return
-	usr.pulling = null
 	usr.client.perspective = EYE_PERSPECTIVE
-	usr.client.eye = src
+	usr.client.set_eye(src)
 	usr.forceMove(src)
 	occupant = usr
 	update_use_power(POWER_USE_ACTIVE)
@@ -138,7 +138,7 @@
 
 	last_occupant_name = occupant.name
 	if (occupant.client)
-		occupant.client.eye = occupant.client.mob
+		occupant.client.set_eye(occupant.client.mob)
 		occupant.client.perspective = MOB_PERSPECTIVE
 	occupant.forceMove(loc)
 	occupant = null
@@ -146,32 +146,27 @@
 	update_icon()
 	return
 
-/obj/structure/machinery/bodyscanner/attackby(obj/item/attacking_item, mob/user)
-	var/obj/item/grab/G = attacking_item
-	if (!istype(G, /obj/item/grab) || !isliving(G.affecting) )
-		return
-	if (occupant)
-		to_chat(user, SPAN_WARNING("The scanner is already occupied!"))
+/obj/structure/machinery/bodyscanner/grab_attack(obj/item/grab/G, mob/user)
+	var/mob/living/victim = G.get_grabbed_mob()
+	if(istype(victim))
+		if(occupant)
+			to_chat(user, SPAN_WARNING("The scanner is already occupied!"))
+			return ..()
+		if(!victim.bucklecheck(user))
+			return ..()
+		user.visible_message(SPAN_NOTICE("\The [user] begins putting \the [victim] into \the [src]."), SPAN_NOTICE("You start putting \the [victim] into \the [src]."), vision_distance = 3)
+		if (do_mob(user, victim, 3 SECONDS, needhand = FALSE))
+			if (victim.client)
+				victim.client.perspective = EYE_PERSPECTIVE
+				victim.client.set_eye(src)
+			victim.forceMove(src)
+			occupant = victim
+			update_use_power(POWER_USE_ACTIVE)
+			update_icon()
+		add_fingerprint(user)
+		qdel(G)
 		return TRUE
-
-	var/mob/living/M = G.affecting
-	var/bucklestatus = M.bucklecheck(user)
-	if (!bucklestatus)
-		return TRUE
-
-	user.visible_message(SPAN_NOTICE("\The [user] starts putting \the [M] into \the [src]."), SPAN_NOTICE("You start putting \the [M] into \the [src]."), vision_distance = 3)
-	if (do_mob(user, G.affecting, 30, needhand = 0))
-		if (M.client)
-			M.client.perspective = EYE_PERSPECTIVE
-			M.client.eye = src
-
-		M.forceMove(src)
-		occupant = M
-		update_use_power(POWER_USE_ACTIVE)
-		update_icon()
-	add_fingerprint(user)
-	qdel(G)
-	return TRUE
+	return ..()
 
 /obj/structure/machinery/bodyscanner/mouse_drop_receive(atom/dropped, mob/user, params)
 	if(!istype(user))
@@ -200,7 +195,7 @@
 			LB.user_unbuckle(user)
 		if (L.client)
 			L.client.perspective = EYE_PERSPECTIVE
-			L.client.eye = src
+			L.client.set_eye(src)
 		L.forceMove(src)
 		occupant = L
 		update_use_power(POWER_USE_ACTIVE)
@@ -295,7 +290,7 @@
 	if(connected)
 		if(connected.stat & BROKEN || connected.stat & NOPOWER)
 			return
-		AddOverlays(emissive_appearance(icon, "[icon_state]_lights"))
+		AddOverlays(emissive_appearance(icon, "[icon_state]_lights", src))
 		AddOverlays("[icon_state]_lights")
 
 /obj/structure/machinery/body_scanconsole/Initialize()
@@ -397,6 +392,8 @@
 		"name" = null,
 		"species" = null,
 		"brain_activity" = null,
+		"hearing" = null,
+		"hearing_color" = null,
 		"pulse" = null,
 		"blood_pressure" = null,
 		"blood_pressure_level" = null,
@@ -469,6 +466,8 @@
 		data["name"] = occupant.name
 		data["species"] = occupant.get_species()
 		data["brain_activity"] = brain_result
+		data["hearing"] = occupant.get_hearing_scan_result()
+		data["hearing_color"] = occupant.get_hearing_scan_color()
 		data["pulse"] = text2num(pulse_result)
 		data["blood_pressure"] = occupant.get_blood_pressure()
 		data["blood_pressure_level"] = occupant.get_blood_pressure_alert()
@@ -626,7 +625,8 @@
 	for (var/obj/item/organ/internal/O in H.internal_organs)
 		var/list/data = list()
 		data["name"] = capitalize_first_letters(O.name)
-		data["location"] = capitalize_first_letters(parse_zone(O.parent_organ))
+		var/obj/item/organ/external/E = GET_EXTERNAL_ORGAN(H, O.parent_organ)
+		data["location"] = capitalize_first_letters(E?.name)
 		var/list/wounds = list()
 		var/internal_damage = get_internal_damage(O)
 		if(istype(O, /obj/item/organ/internal/brain))
@@ -773,6 +773,8 @@
 		"species" = H.get_species(),
 
 		"brain_activity" = H.get_brain_status(),
+		"hearing" = H.get_hearing_scan_result(),
+		"hearing_color" = H.get_hearing_scan_color(),
 		"pulse" = text2num(pulse_result),
 		"blood_volume" = H.get_blood_volume(),
 		"blood_oxygenation" = H.get_blood_oxygenation(),
@@ -841,7 +843,7 @@
 		dat += "Other:				[occ["other_amount"]] units<BR>"
 
 	dat += "<b><br>Symptom Status</b><br><HR>"
-	dat += "Radiation Level:  [round(occ["rads"])] Gy<br>"
+	dat += "Radiation Level:  [round(occ["rads"])] mGy<br>"
 	dat += "Genetic Damage:   [occ["cloneloss"]]<br>"
 	if(occ["paralysis"])
 		dat += "Est Paralysis Level:	[round(occ["paralysis"] / 4)] Seconds Left<br>"
@@ -853,6 +855,8 @@
 	dat += "Burn Severity:      [occ["fireloss"]]<br>"
 	dat += "Oxygen Deprivation: [occ["oxyloss"]]<br>"
 	dat += "Toxin Exposure:     [occ["toxloss"]]<br>"
+
+	dat += "Hearing: <font color='[occ["hearing_color"]]'>[occ["hearing"]]</font><br>"
 
 	dat += "<br><b>Body Status</b><HR>"
 

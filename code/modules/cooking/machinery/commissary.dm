@@ -217,6 +217,7 @@
 	qp_shop.interact_object(attacking_item, user)
 
 /obj/structure/machinery/commissary_wall_shop/attack_hand(mob/living/user)
+	. = ..()
 	if(!turned_on)
 		balloon_alert(user, "turned off")
 		return
@@ -250,7 +251,7 @@
 		set_light(FALSE)
 		return
 
-	var/mutable_appearance/screen_overlay = mutable_appearance(icon, "kitchenterminal-active", plane = ABOVE_LIGHTING_PLANE)
+	var/mutable_appearance/screen_overlay = mutable_appearance(icon, "kitchenterminal-active", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
 	AddOverlays(screen_overlay)
 	set_light(1.4, 1, COLOR_CYAN)
 

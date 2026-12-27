@@ -1,4 +1,0 @@
-author: TheGreyWolf
-delete-after: True
-changes:
-  - bugfix: "Fixed emission rotation when laying down."

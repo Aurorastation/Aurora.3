@@ -27,6 +27,7 @@
 /obj/item/clothing/head/hairnet
 	name = "hairnet"
 	desc = "A hairnet used to keep the hair out of the way and out of the food."
+	maxhealth = 75
 	icon_state = "hairnet"
 	item_state = "hairnet"
 	flags_inv = BLOCKHEADHAIR
@@ -34,8 +35,8 @@
 		"Tajara" = 'icons/mob/species/tajaran/helmet.dmi'
 		)
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand.dmi',
 		)
 
 /obj/item/clothing/head/caphat/xo

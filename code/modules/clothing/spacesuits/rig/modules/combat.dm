@@ -362,11 +362,12 @@
 				deactivate()
 
 /obj/item/rig_module/mounted/energy_blade/activate(mob/user)
-	..()
+	if(!..())
+		return
 
 	var/mob/living/M = holder.wearer
 
-	if(M.l_hand && M.r_hand)
+	if(!M || !M.can_fine_manipulate() || !M.get_empty_hand_slot(active_pair_only = TRUE))
 		if(M == user)
 			to_chat(M, SPAN_WARNING("Your hands are full."))
 		else
@@ -376,7 +377,10 @@
 
 	var/obj/item/melee/energy/blade/blade = new(M)
 	blade.creator = M
-	M.put_in_hands(blade)
+	if(!M.put_in_hands(blade))
+		qdel(blade)
+		deactivate()
+		return
 	blade_deployed = TRUE
 
 /obj/item/rig_module/mounted/energy_blade/deactivate()
@@ -420,15 +424,17 @@
 		holder.wearer.visible_message(SPAN_DANGER("[user] launches \a [firing]!"))
 		firing.throw_at(target, fire_force, fire_distance)
 	else
-		if(H.l_hand && H.r_hand)
+		if(!H || !H.can_fine_manipulate() || !H.get_empty_hand_slot(active_pair_only = TRUE))
 			if(H == user)
 				to_chat(H, SPAN_WARNING("Your hands are full."))
 			else
 				to_chat(user, SPAN_WARNING("[H]'s hands are full."))
 		else
 			var/obj/item/new_weapon = new fabrication_type(H)
+			if(!H.put_in_hands(new_weapon))
+				qdel(new_weapon)
+				return FALSE
 			message_user(user, SPAN_NOTICE("You quickly fabricate \a [new_weapon]."), SPAN_NOTICE("\The [user] fabricates \a [new_weapon]."))
-			H.put_in_hands(new_weapon)
 
 	return TRUE
 

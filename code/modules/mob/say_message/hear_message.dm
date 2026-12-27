@@ -1,6 +1,8 @@
 /// Resolves how clearly this listener perceives the message.
 /mob/proc/get_clarity(datum/say_message/msg, feedback = TRUE)
 	var/atom/movable/speaker = msg.speaker
+	if(msg.say_mode != SAYMODE_RADIO && !can_receive_local_speech(speaker))
+		return CLARITY_NONE
 
 	if(msg.say_mode == SAYMODE_SIGN)
 		if(isghost(src))
@@ -260,6 +262,9 @@
 	var/atom/movable/speaker = msg.speaker
 	if(msg.speech_sound && (get_dist(speaker, src) <= world.view && src.z == speaker?.z))
 		var/turf/source = speaker ? get_turf(speaker) : get_turf(src)
+		if(speaker?.get_local_speech_container())
+			playsound_local(source, msg.speech_sound, sound_vol, vary = TRUE, pressure_affected = FALSE)
+			return
 		playsound(source, msg.speech_sound, sound_vol, vary = TRUE)
 
 /proc/say_timestamp()

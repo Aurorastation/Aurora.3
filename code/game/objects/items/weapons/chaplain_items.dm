@@ -5,8 +5,8 @@
 	desc = "A rod of pure obsidian, its very presence disrupts and dampens the powers of paranormal phenomenae."
 	icon = 'icons/obj/weapons.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/weapons/lefthand_nullrod.dmi',
-		slot_r_hand_str = 'icons/mob/items/weapons/righthand_nullrod.dmi',
+		BP_L_HAND = 'icons/mob/items/weapons/lefthand_nullrod.dmi',
+		BP_R_HAND = 'icons/mob/items/weapons/righthand_nullrod.dmi',
 		)
 	icon_state = "nullrod"
 	item_state = "nullrod"
@@ -132,6 +132,7 @@
 	light_range = 3
 	light_power = 1
 	light_color = LIGHT_COLOR_FIRE
+	light_on = FALSE
 	var/lit = FALSE
 
 /obj/item/nullrod/azubarre/attack_self(mob/user)
@@ -143,8 +144,7 @@
 
 	set_light_on(lit)
 	update_icon()
-	user.update_inv_l_hand(FALSE)
-	user.update_inv_r_hand()
+	user.update_inv_hands()
 
 /obj/item/nullrod/azubarre/update_icon()
 	if(lit)
@@ -204,7 +204,7 @@
 	item_state = "anchor" //won't appear in-hand and looks suitably aut'akh spiritual
 	can_change_form = FALSE //this is integrated so we dont want anything silly with it
 
-/obj/item/nullrod/autakh/throw_at()
+/obj/item/nullrod/autakh/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	usr.drop_from_inventory(src)
 
 /obj/item/nullrod/autakh/dropped()

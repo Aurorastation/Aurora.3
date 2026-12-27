@@ -30,10 +30,7 @@
 	//Check if we're on fire
 	handle_fire(seconds_per_tick, environment)
 
-	update_pulling()
-
-	for(var/obj/item/grab/G in src)
-		INVOKE_ASYNC(G, TYPE_PROC_REF(/datum, process))
+	process_grabs()
 
 	handle_actions()
 
@@ -60,11 +57,6 @@
 
 /mob/living/proc/handle_random_events()
 	return
-
-/mob/living/proc/update_pulling()
-	if(pulling)
-		if(incapacitated())
-			stop_pulling()
 
 //This updates the health and status of the mob (conscious, unconscious, dead)
 /mob/living/proc/handle_regular_status_updates(seconds_per_tick)
@@ -173,7 +165,7 @@
 	var/list/vision = get_accumulated_vision_handlers()
 	set_sight(sight | vision[1])
 	set_see_invisible(max(vision[2], get_base_see_invisible()))
-	sync_lighting_plane_alpha()
+	sync_lighting_plane_cutoff()
 
 /mob/living/proc/update_living_sight()
 	var/set_sight_flags = is_ventcrawling ? (SEE_TURFS) : sight & ~(SEE_TURFS|SEE_MOBS|SEE_OBJS)
@@ -217,7 +209,7 @@
 	// Handle physical effects of weather.
 	var/singleton/state/weather/weather_state
 	var/obj/abstract/weather_system/weather = get_affecting_weather()
-	if(weather_cooldown_time <= world.time && weather)
+	if(weather_cooldown_time <= world.time && weather?.weather_system)
 		weather_cooldown_time = world.time + WEATHER_COOLDOWN_TIME
 		weather_state = weather.weather_system.current_state
 		if(istype(weather_state))
@@ -246,4 +238,3 @@
 		sound_to(src, sound(null, repeat = 0, wait = 0, volume = 0, channel = GLOB.sound_channels.weather_channel))
 		if(send_sound)
 			sound_to(src, sound(send_sound, repeat = TRUE, wait = 0, volume = 30, channel = GLOB.sound_channels.weather_channel))
-

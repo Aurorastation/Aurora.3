@@ -1,3 +1,71 @@
+/obj/item/material/snowball
+	name = "loosely packed snowball"
+	desc = "A handful of soft snow shaped into a ball."
+	icon = 'icons/obj/item/snowball.dmi'
+	icon_state = "snowball"
+	default_material = MATERIAL_SNOW
+	use_material_name = FALSE
+	use_material_sound = FALSE
+	force_divisor = 0.01
+	thrown_force_divisor = 0.10
+	w_class = WEIGHT_CLASS_SMALL
+	drops_debris = FALSE
+	attack_verb = list("splatted", "squashed")
+	drop_sound = 'sound/items/drop/gloves.ogg'
+	pickup_sound = 'sound/items/pickup/clothing.ogg'
+	hitsound = SFX_FOOTSTEP_SNOW
+
+/obj/item/material/snowball/Initialize(mapload, material_key)
+	. = ..()
+	health = 1
+	if(material)
+		matter = material.get_matter()
+
+/obj/item/material/snowball/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Use in your hand to compact it."
+	. += "Use in your hand with harm intent to crumble it back into loose snow."
+
+/obj/item/material/snowball/attack_self(mob/user)
+	if(..())
+		return TRUE
+	if(user.a_intent == I_HURT)
+		var/obj/item/stack/snow/pile = new(get_turf(user))
+		transfer_fingerprints_to(pile)
+		qdel(src)
+		user.put_in_hands(pile)
+		return TRUE
+	if(istype(src, /obj/item/material/snowball/reinforced))
+		balloon_alert(user, "already compacted")
+		return TRUE
+	balloon_alert_to_viewers("compacting snow...")
+	if(do_after(user, 2 SECONDS, src, DO_REPAIR_CONSTRUCT) && !QDELETED(src) && user.get_active_hand() == src && user.can_use_held_item(src))
+		var/obj/item/material/snowball/reinforced/ball = new(get_turf(user))
+		transfer_fingerprints_to(ball)
+		qdel(src)
+		user.put_in_hands(ball)
+	return TRUE
+
+/obj/item/material/snowball/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
+	. = ..()
+	if(!QDELETED(src) && !ismob(loc))
+		shatter(TRUE, get_turf(hit_atom))
+
+/obj/item/material/snowball/shatter(consumed, turf/impact_turf)
+	if(!impact_turf)
+		impact_turf = get_turf(src)
+	if(impact_turf)
+		new /obj/effect/temp_visual/snowball_impact(impact_turf)
+		playsound(impact_turf, SFX_FOOTSTEP_SNOW, 30, TRUE)
+	qdel(src)
+
+/obj/item/material/snowball/reinforced
+	name = "compacted snowball"
+	desc = "A firmly packed snowball."
+	icon_state = "snowball_re"
+	force_divisor = 0.20
+	thrown_force_divisor = 0.25
+
 /obj/item/material/harpoon
 	name = "harpoon"
 	sharp = 1
@@ -30,8 +98,8 @@
 	desc = "A very sharp axe blade upon a short fibremetal handle. It has a long history of chopping things, but now it is used for chopping wood."
 	icon = 'icons/obj/weapons.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_hydro.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_hydro.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_hydro.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_hydro.dmi',
 		)
 	icon_state = "hatchet"
 	item_state = "hatchet"
@@ -70,8 +138,8 @@
 	desc = "A length of leather-bound wood studded with razor-sharp teeth. How crude."
 	icon = 'icons/obj/weapons.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/weapons/lefthand_knives.dmi',
-		slot_r_hand_str = 'icons/mob/items/weapons/righthand_knives.dmi',
+		BP_L_HAND = 'icons/mob/items/weapons/lefthand_knives.dmi',
+		BP_R_HAND = 'icons/mob/items/weapons/righthand_knives.dmi',
 		)
 	icon_state = "unathiknife"
 	attack_verb = list("ripped", "torn", "cut")
@@ -84,8 +152,8 @@
 	desc = "A long, sturdy blade with a rugged handle. Leading the way to cursed treasures since before space travel."
 	icon = 'icons/obj/item/melee/machete.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/obj/item/melee/machete.dmi',
-		slot_r_hand_str = 'icons/obj/item/melee/machete.dmi',
+		BP_L_HAND = 'icons/obj/item/melee/machete.dmi',
+		BP_R_HAND = 'icons/obj/item/melee/machete.dmi',
 	)
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	contained_sprite = TRUE
@@ -143,8 +211,8 @@
 	desc = "It's used for removing weeds or scratching your back."
 	icon = 'icons/obj/weapons.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_hydro.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_hydro.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_hydro.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_hydro.dmi',
 	)
 	icon_state = "hoe"
 	item_state = "hoe"
@@ -159,8 +227,8 @@
 	desc = "A sharp and curved blade on a long fibremetal handle, this tool makes it easy to reap what you sow."
 	icon_state = "scythe"
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_hydro.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_hydro.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_hydro.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_hydro.dmi',
 	)
 	force_divisor = 0.275 // 16 with hardness 60 (steel)
 	thrown_force_divisor = 0.25 // 5 with weight 20 (steel)

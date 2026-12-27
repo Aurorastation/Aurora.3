@@ -278,7 +278,7 @@ pixel_x = 8;
 
 /obj/item/radio/intercom/department/medbay/Initialize()
 	. = ..()
-	set_frequency(MED_I_FREQ)
+	set_frequency(MED_FREQ)
 	internal_channels = default_medbay_channels.Copy()
 
 /obj/item/radio/intercom/department/security
@@ -298,10 +298,10 @@ pixel_x = 8;
 
 /obj/item/radio/intercom/department/security/Initialize()
 	. = ..()
-	set_frequency(SEC_I_FREQ)
+	set_frequency(SEC_FREQ)
 	internal_channels = list(
 		num2text(PUB_FREQ) = list(),
-		num2text(SEC_I_FREQ) = list(/datum/access/horizon/security::id)
+		num2text(SEC_FREQ) = list(/datum/access/horizon/security::id)
 	)
 
 /obj/item/radio/intercom/entertainment
@@ -385,6 +385,7 @@ pixel_x = 8;
 	INVOKE_ASYNC(src, TYPE_PROC_REF(/obj/item, attack_self), user)
 
 /obj/item/radio/intercom/attack_hand(mob/user as mob)
+	. = ..()
 	src.add_fingerprint(user)
 	INVOKE_ASYNC(src, TYPE_PROC_REF(/obj/item, attack_self), user)
 
@@ -441,7 +442,7 @@ pixel_x = 8;
 		return null
 	var/mutable_appearance/hologram = new(content)
 	var/mutable_appearance/additive = new(content)
-	var/mutable_appearance/emission = emissive_appearance(content.icon, content.icon_state)
+	var/mutable_appearance/emission = emissive_appearance(content.icon, content.icon_state, src)
 	emission.dir = content.dir
 	emission.pixel_x = content.pixel_x
 	emission.pixel_y = content.pixel_y

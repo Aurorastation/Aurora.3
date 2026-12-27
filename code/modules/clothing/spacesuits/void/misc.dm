@@ -169,6 +169,41 @@
 	species_restricted = list(BODYTYPE_HUMAN)
 	refittable = FALSE
 
+/obj/item/clothing/head/helmet/space/void/coalition/guardian
+	name = "trinary vulture voidsuit helmet"
+	desc = "An armored voidsuit helmet resembling an avian, purchased, scavenged, or otherwise procured by the Trinary Perfection's Order of Guardians. This one is painted blue-and-black for use by rank-and-file Guardians."
+	desc_extended = "The dNAXS-02 Vulture suit was designed by de Namur Defense Systems on Xanu in 2291 and modernized copies of the 200 year-old design are still produced and exported to this day. Although the Guardians have procured a wide range of \
+	voidsuit models through its network of followers, the Vulture has proven to be the most popular due to its ease of adaptation to IPC usage with the organization repeatedly attempting (and admittedly failing) to standardize on the model."
+	icon = 'icons/obj/item/clothing/voidsuit/trinary.dmi'
+	icon_state = "trinary_vulture_helm"
+	item_state = "trinary_vulture_helm"
+	species_restricted = list(BODYTYPE_HUMAN, BODYTYPE_IPC, BODYTYPE_IPC_INDUSTRIAL, BODYTYPE_IPC_ZENGHU, BODYTYPE_IPC_BISHOP)
+
+/obj/item/clothing/suit/space/void/coalition/guardian
+	name = "trinary vulture voidsuit"
+	desc = "An armored voidsuit purchased scavenged, or otherwise procured by the Trinary Perfection's Order of Guardians. This one is painted blue-and-red for use by rank-and-file Guardians."
+	desc_extended = "The dNAXS-02 Vulture suit was designed by de Namur Defense Systems on Xanu in 2291 and modernized copies of the 200 year-old design are still produced and exported to this day. Although the Guardians have procured a wide range of \
+	voidsuit models through its network of followers, the Vulture has proven to be the most popular due to its ease of adaptation to IPC usage with the organization repeatedly attempting (and admittedly failing) to standardize on the model."
+	icon = 'icons/obj/item/clothing/voidsuit/trinary.dmi'
+	icon_state = "trinary_vulture"
+	item_state = "trinary_vulture"
+	species_restricted = list(BODYTYPE_HUMAN, BODYTYPE_IPC, BODYTYPE_IPC_INDUSTRIAL, BODYTYPE_IPC_ZENGHU, BODYTYPE_IPC_BISHOP)
+
+/obj/item/clothing/head/helmet/space/void/coalition/guardian/red
+	name = "trinary guardian commander vulture helmet"
+	desc = "An armored voidsuit helmet resembling an avian, purchased, scavenged, or otherwise procured by the Trinary Perfection's Order of Guardians. \
+		This one is painted red for use by high ranking Guardians."
+	icon = 'icons/obj/item/clothing/voidsuit/trinary.dmi'
+	icon_state = "trinary_vulture_helm_red"
+	item_state = "trinary_vulture_helm_red"
+
+/obj/item/clothing/suit/space/void/coalition/guardian/red
+	name = "trinary guardian commander vulture voidsuit"
+	desc = "An armored voidsuit purchased scavenged, or otherwise procured by the Trinary Perfection's Order of Guardians. \
+		This one is painted red for use by high ranking Guardians."
+	icon = 'icons/obj/item/clothing/voidsuit/trinary.dmi'
+	icon_state = "trinary_vulture_red"
+	item_state = "trinary_vulture_red"
 
 /obj/item/clothing/head/helmet/space/void/cruiser
 	name = "cruiser voidsuit helmet"
@@ -765,8 +800,8 @@
 	icon_state = "himeo_helm"
 	item_state = "himeo_helm"
 	item_state_slots = list(
-		slot_l_hand_str = "mining_helm",
-		slot_r_hand_str = "mining_helm"
+		BP_L_HAND = "mining_helm",
+		BP_R_HAND = "mining_helm"
 		)
 
 	light_overlay = "helmet_light_dual"
@@ -780,8 +815,8 @@
 	item_state = "himeo"
 	icon_state = "himeo"
 	item_state_slots = list(
-		slot_l_hand_str = "mining",
-		slot_r_hand_str = "mining"
+		BP_L_HAND = "mining",
+		BP_R_HAND = "mining"
 		)
 
 /obj/item/clothing/head/helmet/space/void/engineering/himeo
@@ -793,8 +828,8 @@
 	icon_state = "himeo_helm"
 	light_overlay = "helmet_light_dual"
 	item_state_slots = list(
-		slot_l_hand_str = "engineering_helm",
-		slot_r_hand_str = "engineering_helm"
+		BP_L_HAND = "engineering_helm",
+		BP_R_HAND = "engineering_helm"
 		)
 
 /obj/item/clothing/suit/space/void/engineering/himeo
@@ -806,8 +841,8 @@
 	item_state = "himeo"
 	icon_state = "himeo"
 	item_state_slots = list(
-		slot_l_hand_str = "engineering",
-		slot_r_hand_str = "engineering"
+		BP_L_HAND = "engineering",
+		BP_R_HAND = "engineering"
 		)
 
 /obj/item/clothing/head/helmet/space/void/atmos/himeo
@@ -818,8 +853,8 @@
 	item_state = "himeo_helm"
 	icon_state = "himeo_helm"
 	item_state_slots = list(
-		slot_l_hand_str = "atmos_helm",
-		slot_r_hand_str = "atmos_helm"
+		BP_L_HAND = "atmos_helm",
+		BP_R_HAND = "atmos_helm"
 		)
 
 	light_overlay = "helmet_light_dual"
@@ -833,8 +868,8 @@
 	item_state = "himeo"
 	icon_state = "himeo"
 	item_state_slots = list(
-		slot_l_hand_str = "atmos",
-		slot_r_hand_str = "atmos"
+		BP_L_HAND = "atmos",
+		BP_R_HAND = "atmos"
 		)
 
 /obj/item/clothing/head/helmet/space/void/mining/himeo/tajara
@@ -847,8 +882,8 @@
 	icon_state = "rig0-himeotaj"
 	item_state = "rig0-himeotaj"
 	item_state_slots = list(
-		slot_l_hand_str = "mining_helm",
-		slot_r_hand_str = "mining_helm"
+		BP_L_HAND = "mining_helm",
+		BP_R_HAND = "mining_helm"
 		)
 	contained_sprite = TRUE
 	species_restricted = list(BODYTYPE_TAJARA)
@@ -864,8 +899,8 @@
 	item_state = "rig-himeotaj"
 	icon_state = "rig-himeotaj"
 	item_state_slots = list(
-		slot_l_hand_str = "mining_hardsuit",
-		slot_r_hand_str = "mining_hardsuit"
+		BP_L_HAND = "mining_hardsuit",
+		BP_R_HAND = "mining_hardsuit"
 	)
 	contained_sprite = TRUE
 	species_restricted = list(BODYTYPE_TAJARA)
@@ -880,8 +915,8 @@
 	icon_state = "rig0-himeotaj-engineering"
 	item_state = "rig0-himeotaj-engineering"
 	item_state_slots = list(
-		slot_l_hand_str = "engineering_helm",
-		slot_r_hand_str = "engineering_helm"
+		BP_L_HAND = "engineering_helm",
+		BP_R_HAND = "engineering_helm"
 		)
 
 	contained_sprite = TRUE
@@ -898,8 +933,8 @@
 	item_state = "rig-himeotaj-engineering"
 	icon_state = "rig-himeotaj-engineering"
 	item_state_slots = list(
-		slot_l_hand_str = "engineering_hardsuit",
-		slot_r_hand_str = "engineering_hardsuit"
+		BP_L_HAND = "engineering_hardsuit",
+		BP_R_HAND = "engineering_hardsuit"
 	)
 	contained_sprite = TRUE
 	species_restricted = list(BODYTYPE_TAJARA)
@@ -914,8 +949,8 @@
 	icon_state = "rig0-himeotaj-engineering"
 	item_state = "rig0-himeotaj-engineering"
 	item_state_slots = list(
-		slot_l_hand_str = "atmos_helm",
-		slot_r_hand_str = "atmos_helm"
+		BP_L_HAND = "atmos_helm",
+		BP_R_HAND = "atmos_helm"
 		)
 
 	contained_sprite = TRUE
@@ -932,8 +967,8 @@
 	item_state = "rig-himeotaj-engineering"
 	icon_state = "rig-himeotaj-engineering"
 	item_state_slots = list(
-		slot_l_hand_str = "atmos_hardsuit",
-		slot_r_hand_str = "atmos_hardsuit"
+		BP_L_HAND = "atmos_hardsuit",
+		BP_R_HAND = "atmos_hardsuit"
 	)
 	contained_sprite = TRUE
 	species_restricted = list(BODYTYPE_TAJARA)
@@ -1215,8 +1250,8 @@
 	icon_state = "newgibson_helm"
 	item_state = "newgibson_helm"
 	item_state_slots = list(
-		slot_l_hand_str = "mining_helm",
-		slot_r_hand_str = "mining_helm"
+		BP_L_HAND = "mining_helm",
+		BP_R_HAND = "mining_helm"
 		)
 
 	light_overlay = "helmet_light_dual"
@@ -1234,8 +1269,8 @@
 	item_state = "newgibson"
 	icon_state = "newgibson"
 	item_state_slots = list(
-		slot_l_hand_str = "mining",
-		slot_r_hand_str = "mining"
+		BP_L_HAND = "mining",
+		BP_R_HAND = "mining"
 		)
 	species_restricted = list(BODYTYPE_HUMAN)
 	icon_supported_species_tags = list("taj", "skr")
@@ -1251,8 +1286,8 @@
 	icon_state = "newgibson_helm"
 	light_overlay = "helmet_light_dual"
 	item_state_slots = list(
-		slot_l_hand_str = "engineering_helm",
-		slot_r_hand_str = "engineering_helm"
+		BP_L_HAND = "engineering_helm",
+		BP_R_HAND = "engineering_helm"
 		)
 	species_restricted = list(BODYTYPE_HUMAN)
 	icon_supported_species_tags = list("taj", "skr")
@@ -1267,8 +1302,8 @@
 	item_state = "newgibson"
 	icon_state = "newgibson"
 	item_state_slots = list(
-		slot_l_hand_str = "engineering",
-		slot_r_hand_str = "engineering"
+		BP_L_HAND = "engineering",
+		BP_R_HAND = "engineering"
 		)
 	species_restricted = list(BODYTYPE_HUMAN)
 	icon_supported_species_tags = list("taj", "skr")
@@ -1283,8 +1318,8 @@
 	item_state = "newgibson_helm"
 	icon_state = "newgibson_helm"
 	item_state_slots = list(
-		slot_l_hand_str = "atmos_helm",
-		slot_r_hand_str = "atmos_helm"
+		BP_L_HAND = "atmos_helm",
+		BP_R_HAND = "atmos_helm"
 		)
 
 	light_overlay = "helmet_light_dual"
@@ -1300,8 +1335,8 @@
 	item_state = "newgibson"
 	icon_state = "newgibson"
 	item_state_slots = list(
-		slot_l_hand_str = "atmos",
-		slot_r_hand_str = "atmos"
+		BP_L_HAND = "atmos",
+		BP_R_HAND = "atmos"
 		)
 
 	species_restricted = list(BODYTYPE_HUMAN)
@@ -1317,8 +1352,8 @@
 	item_state = "newgibson_helm"
 	icon_state = "newgibson_helm"
 	item_state_slots = list(
-		slot_l_hand_str = "hangartech_helm",
-		slot_r_hand_str = "hangartech_helm"
+		BP_L_HAND = "hangartech_helm",
+		BP_R_HAND = "hangartech_helm"
 		)
 
 	light_overlay = "helmet_light_dual"
@@ -1334,8 +1369,8 @@
 	item_state = "newgibson"
 	icon_state = "newgibson"
 	item_state_slots = list(
-		slot_l_hand_str = "hangartech",
-		slot_r_hand_str = "hangartech"
+		BP_L_HAND = "hangartech",
+		BP_R_HAND = "hangartech"
 		)
 
 	species_restricted = list(BODYTYPE_HUMAN)

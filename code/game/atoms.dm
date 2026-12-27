@@ -65,6 +65,16 @@
 /atom/proc/additional_see_invisible()
 	return 0
 
+/// Optional tg-plane-cube hook for Aurora-only vision handlers.
+/// Return null to avoid altering the viewer's numeric lighting cutoff.
+/atom/proc/additional_lighting_cutoff()
+	return null
+
+/// Optional tg-plane-cube hook for Aurora-only vision handlers.
+/// Return a 3-length tg-style color cutoff list, or null to avoid altering color cutoffs.
+/atom/proc/additional_lighting_color_cutoffs()
+	return null
+
 /atom/proc/on_reagent_change()
 	return
 
@@ -154,6 +164,11 @@
 		if (show_messages)
 			to_chat(user, SPAN_NOTICE("You cannot do that in your current state."))
 		return USE_FAIL_INCAPACITATED
+
+	if(!(use_flags & USE_ALLOW_NON_ADV_TOOL_USR) && !allow_restricted_hand_interaction && (!user.can_fine_manipulate() || (isitem(src) && !user.can_use_held_item(src))))
+		if(show_messages)
+			to_chat(user, SPAN_WARNING("You need a hand capable of fine manipulation to do that."))
+		return USE_FAIL_NON_ADV_TOOL_USR
 
 	if(!(use_flags & USE_ALLOW_NON_ADV_TOOL_USR) && !user.IsAdvancedToolUser())
 		if (show_messages)
@@ -532,7 +547,7 @@
 		if(ismob(AM))
 			var/mob/M = AM
 			if(M.client)
-				M.client.eye = M.client.mob
+				M.client.set_eye(M.client.mob)
 				M.client.perspective = MOB_PERSPECTIVE
 
 /atom/proc/check_add_to_late_firers()
@@ -593,3 +608,14 @@
 /atom/proc/clear_bulletholes()
 	for(var/obj/effect/overlay/bmark/bullet_mark in src)
 		qdel(bullet_mark)
+
+/**
+	Handle this atom being hit by a grab.
+
+	Called by resolve_attackby()
+
+	- `G`: The grab hitting this atom
+	- Return: `TRUE` to skip attackby() and afterattack() or `FALSE`
+*/
+/atom/proc/grab_attack(obj/item/grab/G, mob/user)
+	return FALSE

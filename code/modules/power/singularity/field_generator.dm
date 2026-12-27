@@ -53,7 +53,7 @@ field_generator power level display
 		if(state == 2)
 			AddOverlays("+welding")
 			var/image/lights_image = image(icon, null, "+lights")
-			lights_image.plane = ABOVE_LIGHTING_PLANE
+			SET_PLANE_EXPLICIT(lights_image, ABOVE_LIGHTING_PLANE, src)
 			AddOverlays(lights_image)
 
 /obj/structure/machinery/field_generator/process()
@@ -75,6 +75,7 @@ field_generator power level display
 
 
 /obj/structure/machinery/field_generator/attack_hand(mob/user as mob)
+	. = ..()
 	if(state == 2)
 		if(get_dist(src, user) <= 1)//Need to actually touch the thing to turn it on
 			if(src.active >= 1)

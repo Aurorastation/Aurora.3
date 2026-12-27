@@ -10,7 +10,6 @@ GLOBAL_LIST(global_huds)
 	var/atom/movable/screen/druggy
 	var/atom/movable/screen/blurry
 	var/list/vimpaired
-	var/list/darkMask
 	var/atom/movable/screen/nvg
 	var/atom/movable/screen/thermal
 	var/atom/movable/screen/meson
@@ -70,39 +69,9 @@ GLOBAL_LIST(global_huds)
 	O = vimpaired[4]
 	O.screen_loc = "11,1 to 15,15"
 
-	//welding mask overlay black/dither
-	darkMask = newlist(/atom/movable/screen, /atom/movable/screen, /atom/movable/screen, /atom/movable/screen, /atom/movable/screen, /atom/movable/screen, /atom/movable/screen, /atom/movable/screen)
-	O = darkMask[1]
-	O.screen_loc = "WEST+2,SOUTH+2 to WEST+4,NORTH-2"
-	O = darkMask[2]
-	O.screen_loc = "WEST+4,SOUTH+2 to EAST-5,SOUTH+4"
-	O = darkMask[3]
-	O.screen_loc = "WEST+5,NORTH-4 to EAST-5,NORTH-2"
-	O = darkMask[4]
-	O.screen_loc = "EAST-4,SOUTH+2 to EAST-2,NORTH-2"
-	O = darkMask[5]
-	O.screen_loc = "WEST,SOUTH to EAST,SOUTH+1"
-	O = darkMask[6]
-	O.screen_loc = "WEST,SOUTH+2 to WEST+1,NORTH"
-	O = darkMask[7]
-	O.screen_loc = "EAST-1,SOUTH+2 to EAST,NORTH"
-	O = darkMask[8]
-	O.screen_loc = "WEST+2,NORTH-1 to EAST-2,NORTH"
-
 	for(i = 1, i <= 4, i++)
 		O = vimpaired[i]
 		O.icon_state = "dither50"
-		O.layer = IMPAIRED_LAYER
-		O.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-
-		O = darkMask[i]
-		O.icon_state = "dither50"
-		O.layer = IMPAIRED_LAYER
-		O.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-
-	for(i = 5, i <= 8, i++)
-		O = darkMask[i]
-		O.icon_state = "black"
 		O.layer = IMPAIRED_LAYER
 		O.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
@@ -137,10 +106,9 @@ GLOBAL_LIST(global_huds)
 																														*/
 	var/atom/movable/screen/blobpwrdisplay
 	var/atom/movable/screen/blobhealthdisplay
-	var/atom/movable/screen/r_hand_hud_object
-	var/atom/movable/screen/l_hand_hud_object
 	var/atom/movable/screen/action_intent
 	var/atom/movable/screen/movement_intent/move_intent
+	var/list/hand_hud_objects
 	var/atom/movable/screen/grab_intent
 	var/atom/movable/screen/hurt_intent
 	var/atom/movable/screen/disarm_intent
@@ -150,8 +118,12 @@ GLOBAL_LIST(global_huds)
 	var/list/other
 	var/list/atom/movable/screen/hotkeybuttons
 
-	/// See "appearance_flags" in the ref, assoc list of "[plane]" = object
-	var/list/atom/movable/screen/plane_master/plane_masters = list()
+	/// Assoc list of key => plane master group.
+	var/list/datum/plane_master_group/master_groups = list()
+	/// The client eye currently registered for z-level changes.
+	var/atom/tracked_eye
+	/// Current tg plane-cube visual offset.
+	var/current_plane_offset = 0
 	///Assoc list of controller groups, associated with key string group name with value of the plane master controller ref
 	var/list/atom/movable/plane_master_controller/plane_master_controllers = list()
 
@@ -161,34 +133,39 @@ GLOBAL_LIST(global_huds)
 /datum/hud/New(mob/owner)
 	mymob = owner
 
-	for(var/mytype in subtypesof(/atom/movable/screen/plane_master) - /atom/movable/screen/plane_master/rendering_plate - /atom/movable/screen/plane_master/open_space)
-		var/atom/movable/screen/plane_master/instance = new mytype()
-		plane_masters["[instance.plane]"] = instance
-		if(owner.client)
-			instance.backdrop(mymob)
-
-	for(var/z_level in 0 to OPEN_SPACE_PLANE_END - OPEN_SPACE_PLANE_START) //aurora snowflake: our openspace system works bottom up, not top down like CM's
-		var/atom/movable/screen/plane_master/open_space/instance = new(null, z_level)
-		plane_masters["[instance.plane]"] = instance
-		if(owner.client)
-			instance.backdrop(mymob)
+	var/datum/plane_master_group/main/main_group = new(PLANE_GROUP_MAIN)
+	main_group.attach_to(src)
 
 	for(var/mytype in subtypesof(/atom/movable/plane_master_controller))
 		var/atom/movable/plane_master_controller/controller_instance = new mytype(null,src)
 		plane_master_controllers[controller_instance.name] = controller_instance
 
+	RegisterSignal(SSmapping, COMSIG_PLANE_OFFSET_INCREASE, PROC_REF(on_plane_increase))
+	RegisterSignal(mymob, COMSIG_MOB_LOGIN, PROC_REF(client_refresh))
+	RegisterSignal(mymob, COMSIG_MOB_LOGOUT, PROC_REF(clear_client))
+	RegisterSignal(mymob, COMSIG_MOB_SIGHT_CHANGE, PROC_REF(update_sightflags))
+	if(mymob.canon_client)
+		client_refresh()
+	update_sightflags(mymob, mymob.sight, NONE)
+
 	instantiate()
 	..()
 
 /datum/hud/Destroy()
+	clear_client()
+	UnregisterSignal(SSmapping, COMSIG_PLANE_OFFSET_INCREASE)
+	if(mymob)
+		UnregisterSignal(mymob, list(COMSIG_MOB_LOGIN, COMSIG_MOB_LOGOUT, COMSIG_MOB_SIGHT_CHANGE))
+		if(mymob.hud_used == src)
+			mymob.hud_used = null
 	if(mymob?.client)
 		mymob.client.screen -= gun_actions
 	QDEL_LIST(gun_actions)
-	mymob = null
+	if(mymob?.client)
+		mymob.client.screen -= hand_hud_objects
+	QDEL_NULL_LIST(hand_hud_objects)
 	QDEL_NULL(blobpwrdisplay)
 	QDEL_NULL(blobhealthdisplay)
-	QDEL_NULL(r_hand_hud_object)
-	QDEL_NULL(l_hand_hud_object)
 	QDEL_NULL(action_intent)
 	QDEL_NULL(move_intent)
 	QDEL_NULL(grab_intent)
@@ -200,10 +177,16 @@ GLOBAL_LIST(global_huds)
 	other?.Cut()
 	QDEL_LIST(hotkeybuttons)
 
-	QDEL_LIST_ASSOC_VAL(plane_masters)
+	for(var/group_key in master_groups.Copy())
+		var/datum/plane_master_group/group = master_groups[group_key]
+		if(QDELETED(group))
+			continue
+		qdel(group)
+	master_groups.Cut()
 	QDEL_LIST_ASSOC_VAL(plane_master_controllers)
 	QDEL_NULL(hide_actions_toggle)
 
+	mymob = null
 	return ..()
 
 /datum/hud/proc/hidden_inventory_update()
@@ -216,72 +199,72 @@ GLOBAL_LIST(global_huds)
 			var/list/hud_data = H.species.hud.gear[gear_slot]
 			if(inventory_shown && hud_shown)
 				switch(hud_data["slot"])
-					if(slot_head)
+					if(slot_head_str)
 						if(H.head)
 							H.head.screen_loc =	hud_data["loc"]
-					if(slot_shoes)
+					if(slot_shoes_str)
 						if(H.shoes)
 							H.shoes.screen_loc = hud_data["loc"]
-					if(slot_l_ear)
+					if(slot_l_ear_str)
 						if(H.l_ear)
 							H.l_ear.screen_loc = hud_data["loc"]
-					if(slot_r_ear)
+					if(slot_r_ear_str)
 						if(H.r_ear)
 							H.r_ear.screen_loc = hud_data["loc"]
-					if(slot_gloves)
+					if(slot_gloves_str)
 						if(H.gloves)
 							H.gloves.screen_loc = hud_data["loc"]
-					if(slot_glasses)
+					if(slot_glasses_str)
 						if(H.glasses)
 							H.glasses.screen_loc = hud_data["loc"]
-					if(slot_w_uniform)
+					if(slot_w_uniform_str)
 						if(H.w_uniform)
 							H.w_uniform.screen_loc = hud_data["loc"]
-					if(slot_wear_suit)
+					if(slot_wear_suit_str)
 						if(H.wear_suit)
 							H.wear_suit.screen_loc = hud_data["loc"]
-					if(slot_wear_mask)
+					if(slot_wear_mask_str)
 						if(H.wear_mask)
 							H.wear_mask.screen_loc = hud_data["loc"]
-					if(slot_wrists)
+					if(slot_wrists_str)
 						if(H.wrists)
 							H.wrists.screen_loc = hud_data["loc"]
-					if(slot_pants)
+					if(slot_pants_str)
 						if(H.pants)
 							H.pants.screen_loc = hud_data["loc"]
 			else
 				switch(hud_data["slot"])
-					if(slot_head)
+					if(slot_head_str)
 						if(H.head)
 							H.head.screen_loc =	null
-					if(slot_shoes)
+					if(slot_shoes_str)
 						if(H.shoes)
 							H.shoes.screen_loc = null
-					if(slot_l_ear)
+					if(slot_l_ear_str)
 						if(H.l_ear)
 							H.l_ear.screen_loc = null
-					if(slot_r_ear)
+					if(slot_r_ear_str)
 						if(H.r_ear)
 							H.r_ear.screen_loc = null
-					if(slot_gloves)
+					if(slot_gloves_str)
 						if(H.gloves)
 							H.gloves.screen_loc = null
-					if(slot_glasses)
+					if(slot_glasses_str)
 						if(H.glasses)
 							H.glasses.screen_loc = null
-					if(slot_w_uniform)
+					if(slot_w_uniform_str)
 						if(H.w_uniform)
 							H.w_uniform.screen_loc = null
-					if(slot_wear_suit)
+					if(slot_wear_suit_str)
 						if(H.wear_suit)
 							H.wear_suit.screen_loc = null
-					if(slot_wear_mask)
+					if(slot_wear_mask_str)
 						if(H.wear_mask)
 							H.wear_mask.screen_loc = null
-					if(slot_wrists)
+					if(slot_wrists_str)
 						if(H.wrists)
 							H.wrists.screen_loc = null
-					if(slot_pants)
+					if(slot_pants_str)
 						if(H.pants)
 							H.pants.screen_loc = null
 
@@ -296,42 +279,42 @@ GLOBAL_LIST(global_huds)
 			var/list/hud_data = H.species.hud.gear[gear_slot]
 			if(hud_shown)
 				switch(hud_data["slot"])
-					if(slot_s_store)
+					if(slot_s_store_str)
 						if(H.s_store)
 							H.s_store.screen_loc = hud_data["loc"]
-					if(slot_wear_id)
+					if(slot_wear_id_str)
 						if(H.wear_id)
 							H.wear_id.screen_loc = hud_data["loc"]
-					if(slot_belt)
+					if(slot_belt_str)
 						if(H.belt)
 							H.belt.screen_loc = hud_data["loc"]
-					if(slot_back)
+					if(slot_back_str)
 						if(H.back)
 							H.back.screen_loc = hud_data["loc"]
-					if(slot_l_store)
+					if(slot_l_store_str)
 						if(H.l_store)
 							H.l_store.screen_loc = hud_data["loc"]
-					if(slot_r_store)
+					if(slot_r_store_str)
 						if(H.r_store)
 							H.r_store.screen_loc = hud_data["loc"]
 			else
 				switch(hud_data["slot"])
-					if(slot_s_store)
+					if(slot_s_store_str)
 						if(H.s_store)
 							H.s_store.screen_loc = null
-					if(slot_wear_id)
+					if(slot_wear_id_str)
 						if(H.wear_id)
 							H.wear_id.screen_loc = null
-					if(slot_belt)
+					if(slot_belt_str)
 						if(H.belt)
 							H.belt.screen_loc =    null
-					if(slot_back)
+					if(slot_back_str)
 						if(H.back)
 							H.back.screen_loc =    null
-					if(slot_l_store)
+					if(slot_l_store_str)
 						if(H.l_store)
 							H.l_store.screen_loc = null
-					if(slot_r_store)
+					if(slot_r_store_str)
 						if(H.r_store)
 							H.r_store.screen_loc = null
 
@@ -356,14 +339,172 @@ GLOBAL_LIST(global_huds)
 
 	mymob.instantiate_hud(src, ui_style, ui_color, ui_alpha)
 
+	// Some HUDs replace client.screen. Restore the skybox before showing its planes.
+	check_parallax()
 	plane_masters_update()
 
 /datum/hud/proc/plane_masters_update()
-	// Plane masters are always shown to OUR mob, never to observers
-	for(var/thing in plane_masters)
-		var/atom/movable/screen/plane_master/PM = plane_masters[thing]
-		PM.backdrop(mymob)
-		mymob.client.add_to_screen(PM)
+	for(var/group_key in master_groups)
+		var/datum/plane_master_group/group = master_groups[group_key]
+		group.refresh_hud()
+	SEND_SIGNAL(mymob, COMSIG_MOB_HUD_REFRESHED)
+
+// what the fuck am i doing in this terrible place???
+
+/datum/hud/proc/client_refresh(datum/source)
+	SIGNAL_HANDLER
+	var/client/our_client = mymob?.canon_client
+	if(!our_client)
+		return
+	UnregisterSignal(our_client, COMSIG_CLIENT_SET_EYE)
+	RegisterSignal(our_client, COMSIG_CLIENT_SET_EYE, PROC_REF(on_eye_change))
+	on_eye_change(our_client, tracked_eye, our_client.eye)
+
+/datum/hud/proc/clear_client(datum/source)
+	SIGNAL_HANDLER
+	var/client/our_client = mymob?.canon_client
+	if(our_client)
+		UnregisterSignal(our_client, COMSIG_CLIENT_SET_EYE)
+	if(tracked_eye)
+		UnregisterSignal(tracked_eye, COMSIG_MOVABLE_Z_CHANGED)
+		tracked_eye = null
+
+/datum/hud/proc/on_eye_change(datum/source, atom/old_eye, atom/new_eye)
+	SIGNAL_HANDLER
+	var/atom/previous_eye = tracked_eye || old_eye
+	if(previous_eye && previous_eye != new_eye)
+		UnregisterSignal(previous_eye, COMSIG_MOVABLE_Z_CHANGED)
+	tracked_eye = new_eye
+	if(new_eye)
+		RegisterSignal(new_eye, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(eye_z_changed), override = TRUE)
+
+	SEND_SIGNAL(src, COMSIG_HUD_EYE_CHANGED, old_eye, new_eye)
+	eye_z_changed(new_eye)
+
+/datum/hud/proc/update_sightflags(datum/source, new_sight, old_sight)
+	SIGNAL_HANDLER
+	if(should_sight_scale(new_sight) == should_sight_scale(old_sight))
+		return
+
+	for(var/group_key in master_groups)
+		var/datum/plane_master_group/group = master_groups[group_key]
+		group.build_planes_offset(src, current_plane_offset)
+
+/datum/hud/proc/should_sight_scale(sight_flags)
+	return (sight_flags & (SEE_TURFS | SEE_OBJS)) != SEE_TURFS
+
+/datum/hud/proc/eye_z_changed(atom/eye)
+	SIGNAL_HANDLER
+	update_parallax_pref()
+	var/turf/eye_turf = get_turf(eye)
+	if(!eye_turf)
+		return
+
+	SEND_SIGNAL(src, COMSIG_HUD_Z_CHANGED, eye_turf.z)
+	var/new_offset = GET_TURF_PLANE_OFFSET(eye_turf)
+	if(current_plane_offset == new_offset)
+		return
+
+	var/old_offset = current_plane_offset
+	current_plane_offset = new_offset
+
+	SEND_SIGNAL(src, COMSIG_HUD_OFFSET_CHANGED, old_offset, new_offset)
+	for(var/group_key in master_groups)
+		var/datum/plane_master_group/group = master_groups[group_key]
+		group.build_planes_offset(src, new_offset, animate_transform = FALSE)
+
+/datum/hud/proc/on_plane_increase(datum/source, old_max_offset, new_max_offset)
+	SIGNAL_HANDLER
+	build_plane_groups(old_max_offset + 1, new_max_offset)
+
+/datum/hud/proc/build_plane_groups(starting_offset, ending_offset)
+	for(var/group_key in master_groups)
+		var/datum/plane_master_group/group = master_groups[group_key]
+		group.build_plane_masters(starting_offset, ending_offset)
+		group.refresh_hud()
+		group.build_planes_offset(src, current_plane_offset)
+
+/datum/hud/proc/get_plane_group(group_key)
+	return master_groups[group_key]
+
+/datum/hud/proc/get_plane_master(plane, group_key = PLANE_GROUP_MAIN)
+	var/datum/plane_master_group/group = master_groups[group_key]
+	return group?.plane_masters["[plane]"]
+
+/datum/hud/proc/get_true_plane_masters(true_plane, group_key = PLANE_GROUP_MAIN)
+	var/list/atom/movable/screen/plane_master/masters = list()
+	for(var/plane in TRUE_PLANE_TO_OFFSETS(true_plane))
+		var/atom/movable/screen/plane_master/master = get_plane_master(plane, group_key)
+		if(master)
+			masters += master
+	return masters
+
+/datum/hud/proc/get_plane_masters(group_key = PLANE_GROUP_MAIN)
+	var/datum/plane_master_group/group = master_groups[group_key]
+	return group?.plane_masters
+
+/datum/hud/proc/get_planes_from(group_key = PLANE_GROUP_MAIN)
+	return get_plane_masters(group_key)
+
+/datum/hud/proc/should_use_scale()
+	return should_sight_scale(mymob.sight)
+
+/datum/hud/proc/get_multiz_performance_boundary()
+	return MULTIZ_PERFORMANCE_DISABLE
+
+/datum/hud/proc/rebuild_hands(list/adding, list/removing, skip_client_update = FALSE)
+	if(isnull(removing))
+		if(!skip_client_update)
+			mymob?.client?.screen -= hand_hud_objects
+		QDEL_NULL_LIST(hand_hud_objects)
+	else
+		for(var/bp in removing)
+			for(var/atom/movable/screen/inventory/hand/inv_box in hand_hud_objects)
+				if(inv_box.slot_id == bp)
+					if(mymob.client)
+						mymob.client.screen -= inv_box
+					hand_hud_objects -= inv_box
+					qdel(inv_box)
+
+	var/mob/living/target = mymob
+	if(!istype(target))
+		return
+
+	if(isnull(adding))
+		adding = target.held_item_slots
+
+	var/ui_style = ui_style2icon(mymob.client?.prefs.UI_style)
+	var/ui_color = mymob.client?.prefs?.UI_style_color
+	var/ui_alpha = mymob.client?.prefs?.UI_style_alpha || 255
+	for(var/bp in adding)
+		var/datum/inventory_slot/inv_slot = target.held_item_slots[bp]
+		if(!inv_slot)
+			continue
+		var/atom/movable/screen/inventory/hand/inv_box
+		for(var/atom/movable/screen/inventory/hand/existing_box in hand_hud_objects)
+			if(existing_box.slot_id == bp)
+				inv_box = existing_box
+				break
+		if(!inv_box)
+			inv_box = new /atom/movable/screen/inventory/hand()
+			inv_box.hud = src
+
+		inv_box.name = inv_slot.display_name || parse_zone(bp)
+		inv_box.desc = target.can_fine_manipulate(bp) ? "" : "Can carry pocket-sized items and press buttons, but cannot use held items or perform fine manipulation."
+		inv_box.icon = ui_style
+		inv_box.icon_state = "hand_base"
+
+		inv_box.screen_loc = target.get_held_item_screen_loc(bp)
+		inv_box.slot_id = bp
+		inv_box.color = ui_color
+		inv_box.alpha = ui_alpha
+		inv_box.update_icon()
+		inv_box.appearance_flags |= KEEP_TOGETHER
+
+		LAZYDISTINCTADD(hand_hud_objects, inv_box)
+		if(!skip_client_update)
+			mymob.client?.screen |= inv_box
+	target.update_held_item_screen_locs()
 
 /mob/proc/instantiate_hud(datum/hud/HUD, ui_style, ui_color, ui_alpha)
 	SHOULD_NOT_SLEEP(TRUE)
@@ -402,8 +543,7 @@ GLOBAL_LIST(global_huds)
 		//Due to some poor coding some things need special treatment:
 		//These ones are a part of 'adding', 'other' or 'hotkeybuttons' but we want them to stay
 		if(!full)
-			src.client.screen += src.hud_used.l_hand_hud_object	//we want the hands to be visible
-			src.client.screen += src.hud_used.r_hand_hud_object	//we want the hands to be visible
+			src.client.screen += src.hud_used.hand_hud_objects	//we want the hands to be visible
 			src.client.screen += src.hud_used.action_intent		//we want the intent swticher visible
 			src.hud_used.action_intent.screen_loc = ui_acti_alt	//move this to the alternative position, where zone_select usually is.
 		else

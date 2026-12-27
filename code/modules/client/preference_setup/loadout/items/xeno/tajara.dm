@@ -201,6 +201,13 @@ ABSTRACT_TYPE(/datum/gear/shoes/tajara)
 	whitelisted = list(SPECIES_TAJARA, SPECIES_TAJARA_ZHAN, SPECIES_TAJARA_MSAI)
 	allowed_roles = list("Chief Medical Officer", "Physician", "Surgeon", "Xenobiologist", "Machinist", "Medical Intern", "Medical Personnel")
 
+/datum/gear/suit/tajaran_surgeon_messa
+	display_name = "Sun Sister surgeon garb"
+	path = /obj/item/clothing/suit/storage/hooded/tajaran/surgery/messa
+	whitelisted = list(SPECIES_TAJARA, SPECIES_TAJARA_ZHAN, SPECIES_TAJARA_MSAI)
+	allowed_roles = list("Physician", "Surgeon", "Medical Intern", "Medical Personnel")
+	religion = RELIGION_TWINSUNS
+
 // Cloaks
 
 /datum/gear/suit/colorable_tajara_cloak
@@ -651,7 +658,7 @@ ABSTRACT_TYPE(/datum/gear/shoes/tajara)
 	display_name = "adhomian watch selection"
 	description = "A selection of Adhomian watches."
 	path = /obj/item/clothing/wrists/watch/pocketwatch/adhomai
-	slot = slot_wrists
+	slot = slot_wrists_str
 	whitelisted = list(SPECIES_TAJARA, SPECIES_TAJARA_ZHAN, SPECIES_TAJARA_MSAI)
 	flags = GEAR_HAS_DESC_SELECTION
 

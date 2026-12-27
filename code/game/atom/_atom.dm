@@ -17,6 +17,8 @@
 	var/flags_1 = NONE
 	///Intearaction flags
 	var/interaction_flags_atom = NONE
+	/// Simple physical controls usable by tails and coarse graspers.
+	var/allow_restricted_hand_interaction = FALSE
 
 	var/update_icon_on_init	= FALSE // Default to 'no'.
 
@@ -40,6 +42,11 @@
 	/// Shows up under a UV light.
 	var/fluorescent
 
+	/// Images or atoms to re-offset when this atom changes z-level plane offsets.
+	var/list/image/update_on_z
+	/// Overlays attached to this atom that need to be cut, re-offset, and re-added when this atom changes z-level plane offsets.
+	var/list/image/update_overlays_on_z
+
 	var/explosion_resistance
 
 	/// Chemistry.
@@ -49,7 +56,7 @@
 
 	//light stuff
 
-	///Light systems, only one of the three should be active at the same time.
+	///Light systems, only one should be active at a time.
 	var/light_system = STATIC_LIGHT
 	///Range of the light in tiles. Zero means no light.
 	var/light_range = 0
@@ -61,14 +68,18 @@
 	var/light_on = FALSE
 	///Bitflags to determine lighting-related atom properties.
 	var/light_flags = NONE
-	///Our light source. Don't fuck with this directly unless you have a good reason!
+	/// Owned hybrid mask source.
 	var/tmp/datum/dynamic_light_source/light
-	///Any light sources that are "inside" of us, for example, if src here was a mob that's carrying a flashlight, that flashlight's light source would be part of this list.
+	/// Hybrid sources owned by or contained in this atom.
 	var/tmp/list/hybrid_light_sources
-	///The light source, datum. Dont fuck with this directly
+	/// Owned static source.
 	var/tmp/datum/static_light_source/static_light
-	///Static light sources currently attached to this atom, this includes ones owned by atoms inside this atom
+	/// Static sources owned by or contained in this atom.
 	var/tmp/list/static_light_sources
+	/// Optional hybrid mask subtype; null selects the normal mask.
+	var/light_mask_type
+	/// Batch aggregate setters so producer work runs once after all fields change.
+	var/tmp/light_update_in_progress = FALSE
 
 	//Values should avoid being close to -16, 16, -48, 48 etc.
 	//Best keep them within 10 units of a multiple of 32, as when the light is closer to a wall, the probability
@@ -78,8 +89,11 @@
 	var/light_pixel_x
 	///y offset for dynamic lights on this atom
 	var/light_pixel_y
-	///typepath for the lighting maskfor dynamic light sources
-	var/light_mask_type = null
+
+	var/tmp/default_pixel_x
+	var/tmp/default_pixel_y
+	var/tmp/default_pixel_z
+	var/tmp/default_pixel_w
 
 	/*
 	 * EXTRA DESCRIPTIONS
@@ -148,6 +162,8 @@
 
 	QDEL_NULL(light)
 	QDEL_NULL(static_light)
+	LAZYNULL(static_light_sources)
+	LAZYNULL(hybrid_light_sources)
 
 	if(smoothing_flags & SMOOTH_QUEUED)
 		SSicon_smooth.remove_from_queues(src)
@@ -157,8 +173,12 @@
 		SSicon_update.remove_from_queue(src)
 
 	LAZYNULL(atom_overlay_cache)
-	LAZYNULL(atom_protected_overlay_cache)
-
+	if(length(atom_protected_overlay_cache))
+		LAZYCLEARLIST(atom_protected_overlay_cache)
+	LAZYNULL(atom_colours)
+	LAZYNULL(cached_color_filter)
+	LAZYNULL(update_on_z)
+	LAZYNULL(update_overlays_on_z)
 
 	// The component is attached to us normaly and will be deleted elsewhere
 	orbiters = null
@@ -184,6 +204,12 @@
 	var/new_angle_s = SIMPLIFY_DEGREES(face_angle + incidence_s)
 	ricocheting_projectile.set_angle(new_angle_s)
 	return TRUE
+
+/atom/proc/CanMoveOnto(atom/movable/mover, turf/target, height=1.5, direction = 0)
+	//Purpose: Determines if the object can move through this
+	//Uses regular limitations plus whatever we think is an exception for the purpose of
+	//moving up and down z levles
+	return CanPass(mover, target, height, 0)
 
 /**
  * Purpose: Determines if the object (or airflow) can pass this atom.
@@ -211,8 +237,20 @@
 
 	return (!density || !height || air_group)
 
+/// Whether a dense object above this atom covers it on the same turf.
+/atom/proc/IsObscured(ignore_window_cover = FALSE)
+	if(!isturf(loc))
+		return FALSE
+	var/turf/target_turf = loc
+	for(var/atom/movable/cover as anything in target_turf.contents)
+		if(ignore_window_cover && istype(cover, /obj/structure/window))
+			continue
+		if(cover.density && (cover.atom_flags & ATOM_FLAG_OBSCURES_BELOW) && cover.layer > layer)
+			return TRUE
+	return FALSE
+
 /**
- * An atom we are buckled or is contained within us has tried to move.
+ * An atom we have buckled or is contained within us has tried to move.
  */
 /atom/proc/relaymove(mob/living/user, direction)
 	SHOULD_NOT_SLEEP(TRUE)

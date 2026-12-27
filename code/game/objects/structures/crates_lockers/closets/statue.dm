@@ -30,14 +30,13 @@
 /obj/structure/closet/statue/Initialize(mapload, mob/living/L)
 	if(isliving(L))
 		if(L.buckled_to)
-			L.buckled_to = 0
+			L.buckled_to.unbuckle()
 			L.anchored = 0
 		if(L.client)
 			L.client.perspective = EYE_PERSPECTIVE
-			L.client.eye = src
+			L.client.set_eye(src)
 
-		L.drop_r_hand()
-		L.drop_l_hand()
+		L.drop_held_items()
 
 		L.forceMove(src)
 		L.sdisabilities |= MUTE
@@ -104,7 +103,7 @@
 		M.frozen = FALSE
 		M.take_overall_damage((M.health - health - 100),0) //any new damage the statue incurred is transferred to the mob
 		if(M.client)
-			M.client.eye = M.client.mob
+			M.client.set_eye(M.client.mob)
 			M.client.perspective = MOB_PERSPECTIVE
 
 /obj/structure/closet/statue/open()
@@ -156,7 +155,7 @@
 	return
 
 /obj/structure/closet/statue/attack_hand()
-	return
+	SHOULD_CALL_PARENT(FALSE)
 
 /obj/structure/closet/statue/verb_toggleopen()
 	return

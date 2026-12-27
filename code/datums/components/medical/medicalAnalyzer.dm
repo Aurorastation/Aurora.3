@@ -46,7 +46,9 @@
 
 /datum/component/health_analyzer/vitals/ui_status(mob/user, datum/ui_state/state)
 	var/obj/item/vitals_monitor/monitor = owner
-	return (monitor?.bed && monitor.bed.Adjacent(user)) ? UI_INTERACTIVE : UI_CLOSE
+	if(!monitor?.bed || !monitor.bed.Adjacent(user))
+		return UI_CLOSE
+	return user.can_fine_manipulate() ? UI_INTERACTIVE : UI_UPDATE
 
 /datum/component/health_analyzer/vitals/ui_data(mob/user)
 	var/obj/item/vitals_monitor/monitor = owner
@@ -204,6 +206,15 @@
 	// Brain activity.
 	var/brain_status = H.get_brain_status()
 	dat += "Brain activity: [brain_status]"
+	var/hearing_result = H.get_hearing_scan_result()
+	switch(H.get_hearing_scan_color())
+		if("red")
+			hearing_result = SPAN_SCAN_RED(hearing_result)
+		if("orange")
+			hearing_result = SPAN_SCAN_ORANGE(hearing_result)
+		else
+			hearing_result = SPAN_SCAN_GREEN(hearing_result)
+	dat += "Hearing: [hearing_result]"
 	var/brain_result = H.get_brain_result()
 
 	if(sound_scan)

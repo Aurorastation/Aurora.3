@@ -88,7 +88,7 @@
 	return uses_device_cell ? power_supply?.cell : DEVICE_NO_CELL
 
 /obj/item/geiger/attack_hand(mob/user)
-	if(uses_device_cell && user.get_inactive_hand() == src && power_supply?.cell)
+	if(uses_device_cell && user.is_holding_offhand(src) && power_supply?.cell)
 		power_supply.eject_cell(user)
 		return
 	return ..()

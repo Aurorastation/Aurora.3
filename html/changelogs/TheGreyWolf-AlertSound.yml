@@ -1,4 +1,0 @@
-author: TheGreyWolf
-delete-after: True
-changes:
-  - bugfix: "Prevented overlapping security level changes from playing the red alert announcement more than once."

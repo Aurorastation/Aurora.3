@@ -98,7 +98,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/hooded)
 			var/mob/living/carbon/human/H = get_human(parent)
 			hooded = TRUE
 			update_icon(H)
-			H.equip_to_slot_if_possible(src,slot_head,0,0,1)
+			H.equip_to_slot_if_possible(src,slot_head_str,0,0,1)
 			usr.visible_message(SPAN_NOTICE("[usr] pulls up the hood on \the [src]."))
 	else
 		RemoveHood(parent)
@@ -263,12 +263,14 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/hooded)
 	desc = "A corgi costume made of legit corgi hide."
 	icon_state = "corgi"
 	item_state = "corgi"
+	default_material = MATERIAL_HIDE_CORGI
 	flags_inv = HIDEJUMPSUIT
 	hoodtype = /obj/item/clothing/head/winterhood/corgi
 	min_cold_protection_temperature = null
 
 /obj/item/clothing/head/winterhood/corgi
 	name = "corgi hood"
+	default_material = MATERIAL_HIDE_CORGI
 	desc = "A hood attached to a corgi costume."
 	min_cold_protection_temperature = null
 

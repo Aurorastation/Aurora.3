@@ -75,7 +75,6 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 
 	pain_mod = 0.5
 	grab_mod = 0.6 // Viney Tentacles and shit to cling onto
-	resist_mod = 1.5 // Reasonably stronk, not moreso than an Unathi or robot.
 
 	has_organ = list(BP_STOMACH = /obj/item/organ/internal/stomach/diona)
 
@@ -93,6 +92,7 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 		BP_R_FOOT = list("path" = /obj/item/organ/external/foot/right/diona)
 		)
 
+	hazard_high_pressure = INFINITY
 	warning_low_pressure = 50
 	hazard_low_pressure = -1
 
@@ -101,8 +101,9 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 	cold_level_3 = 173
 
 	heat_level_1 = 800 //Default 360 - Higher is better
-	heat_level_2 = 850 //Default 400
-	heat_level_3 = 1500 //Default 1000
+	heat_level_2 = INFINITY
+	heat_level_3 = INFINITY
+	takes_ambient_heat_damage = FALSE
 
 	body_temperature = T0C + 15		//make the plant people have a bit lower body temperature, why not
 

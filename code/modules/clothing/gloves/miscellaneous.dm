@@ -7,9 +7,11 @@
 
 /obj/item/clothing/gloves/swat
 	desc = "These tactical gloves are somewhat fire and impact-resistant."
+	maxhealth = 250
 	name = "\improper SWAT gloves"
 	icon_state = "black"
 	item_state = "black"
+	default_material = MATERIAL_LEATHER
 	siemens_coefficient = 0.50
 	permeability_coefficient = 0.05
 
@@ -17,6 +19,7 @@
 	min_cold_protection_temperature = GLOVES_MIN_COLD_PROTECTION_TEMPERATURE
 	heat_protection = HANDS
 	max_heat_protection_temperature = GLOVES_MAX_HEAT_PROTECTION_TEMPERATURE
+	fire_armor = 10
 
 /obj/item/clothing/gloves/swat/ert
 	species_restricted = null
@@ -33,12 +36,14 @@
 	name = "combat gloves"
 	icon_state = "black"
 	item_state = "black"
+	default_material = MATERIAL_LEATHER
 	siemens_coefficient = 0
 	permeability_coefficient = 0.05
 	cold_protection = HANDS
 	min_cold_protection_temperature = GLOVES_MIN_COLD_PROTECTION_TEMPERATURE
 	heat_protection = HANDS
 	max_heat_protection_temperature = GLOVES_MAX_HEAT_PROTECTION_TEMPERATURE
+	fire_armor = 10
 
 /obj/item/clothing/ring/ninja
 	desc = "A pair of plain black infiltration gloves. Too thin to protect anything, but can fit underneath a hardsuit gauntlet."
@@ -58,10 +63,12 @@
 /obj/item/clothing/gloves/latex
 	name = "latex gloves"
 	desc = "Sterile latex gloves."
+	maxhealth = 75
 	icon = 'icons/obj/item/clothing/gloves/latex.dmi'
 	icon_state = "latex"
 	item_state = "latex"
 	contained_sprite = TRUE
+	default_material = MATERIAL_RUBBER
 	siemens_coefficient = 1.0 //thin latex gloves, much more conductive than fabric gloves (basically a capacitor for AC)
 	permeability_coefficient = 0.01
 	germ_level = 0
@@ -147,6 +154,7 @@
 	icon_state = "leather"
 	item_state = "leather"
 	contained_sprite = TRUE
+	default_material = MATERIAL_LEATHER
 	permeability_coefficient = 0.05
 	siemens_coefficient = 0.50 //thick work gloves
 	drop_sound = 'sound/items/drop/leather.ogg'
@@ -171,6 +179,7 @@
 	icon_state = "janitor"
 	item_state = "janitor"
 	contained_sprite = TRUE
+	default_material = MATERIAL_RUBBER
 	permeability_coefficient = 0.01 //Prevents chemical seepage as well as latex, but without any of the sterility or protection
 	siemens_coefficient = 0.50
 	drop_sound = 'sound/items/drop/rubber.ogg'
@@ -213,6 +222,26 @@
 	var/active = 1 //i am actually too lazy to code an on/off switch so if you want it off, take them off for now.  yes.
 	var/amplification = 2
 
+/obj/item/clothing/gloves/force/proc/try_shove(mob/living/carbon/human/user, mob/living/carbon/human/target, chance = 25)
+	if(!prob(chance) || !istype(user) || !istype(target))
+		return FALSE
+
+	target.apply_effect(3 * amplification, WEAKEN)
+	playsound(target.loc, 'sound/weapons/push_connect.ogg', 50, 1, -1)
+	target.visible_message(SPAN_DANGER("[user] hurls [target] to the floor!"))
+	target.throw_at(get_edge_target_turf(user, user.dir), floor(1.5 * amplification), amplification / 2)
+	return TRUE
+
+/obj/item/clothing/gloves/force/proc/try_throw(mob/living/carbon/human/user, mob/living/carbon/human/target, chance = 60)
+	if(!prob(chance) || !istype(user) || !istype(target))
+		return FALSE
+
+	playsound(target.loc, 'sound/weapons/push_connect.ogg', 50, 1, -1)
+	target.visible_message(SPAN_DANGER("[user] shoves, sending [target] flying!"))
+	target.throw_at(get_edge_target_turf(user, user.dir), floor(2.5 * amplification), amplification)
+	target.apply_effect(floor(amplification / 2), WEAKEN, target.get_blocked_ratio(user.zone_sel.selecting, DAMAGE_BRUTE, damage = 10 * amplification) * 100)
+	return TRUE
+
 /obj/item/clothing/gloves/force/basic //dooo iiiitttttt
 	name = "basic force gloves" //do it skull do it give it to all sec the forums agree go
 	desc = "These gloves bend gravity and bluespace, providing a cheap boost to the effectiveness of your average security staff."
@@ -225,6 +254,19 @@
 /obj/item/clothing/gloves/force/syndicate  //for syndies.  pda, *maybe* nuke team or ert.  up to you.  maybe just use the amp 2 variant.
 	name = "enhanced force gloves"
 	amplification = 2.5 //because *2.5 is kind of scary okay.  sometimes you want the scary effect.  sometimes not.
+
+/obj/item/clothing/gloves/force/syndicate/equipped(mob/user, slot, assisted_equip)
+	. = ..()
+	if(slot == slot_gloves_str)
+		ADD_TRAIT(user, TRAIT_AGGRESSIVE_GRAB, REF(src))
+	else
+		REMOVE_TRAIT(user, TRAIT_AGGRESSIVE_GRAB, REF(src))
+
+/obj/item/clothing/gloves/force/syndicate/Destroy()
+	if(ismob(loc))
+		var/mob/wearer = loc
+		REMOVE_TRAIT(wearer, TRAIT_AGGRESSIVE_GRAB, REF(src))
+	. = ..()
 
 /obj/item/clothing/gloves/brassknuckles
 	name = "brass knuckles"
@@ -320,6 +362,7 @@
 /obj/item/clothing/gloves/ballistic
 	name = "ballistic gauntlet"
 	desc = "A metal gauntlet armed with a wrist-mounted shotgun."
+	maxhealth = 250
 	icon = 'icons/obj/item/clothing/gloves/ballisticfist.dmi'
 	icon_state = "ballisticfist"
 	item_state = "ballisticfist"

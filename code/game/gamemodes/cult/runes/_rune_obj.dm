@@ -6,6 +6,7 @@
 	color = COLOR_HUMAN_BLOOD
 	anchored = TRUE
 	unacidable = TRUE
+	plane = FLOOR_PLANE
 	layer = RUNE_LAYER
 	mouse_opacity = MOUSE_OPACITY_OPAQUE
 	var/datum/rune/rune
@@ -42,6 +43,7 @@
 		return TRUE
 
 /obj/effect/rune/attack_hand(mob/living/user)
+	. = ..()
 	if(!iscultist(user))
 		to_chat(user, SPAN_NOTICE("You can't mouth the arcane scratchings without fumbling over them."))
 		return

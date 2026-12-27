@@ -63,7 +63,7 @@
 		return
 
 
-	next_mecha_turn = world.time + max(legs.move_delay, delay_modifier + legs.turn_delay + (legs.damaged_delay * (legs.total_damage / legs.max_damage) * legs.damaged_delay_slope))
+	next_mecha_turn = world.time + max(legs.turn_delay, delay_modifier + legs.turn_delay + (legs.damaged_delay * (legs.total_damage / legs.max_damage) * legs.damaged_delay_slope))
 	return TRUE
 
 /mob/living/heavy_vehicle/proc/can_strafe(var/mob/user, delay_modifier)
@@ -190,7 +190,7 @@
 	return power_used
 
 /mob/living/heavy_vehicle/proc/checked_use_cell(var/power_to_drain)
-	var/can_use = get_cell()?.checked_use(0, 0, power_to_drain)
+	var/can_use = get_cell()?.checked_use(power_to_drain)
 	if(!get_cell()?.charge)
 		for(var/hardpoint in hardpoints)
 			var/obj/item/mecha_equipment/ME = hardpoints[hardpoint]
@@ -228,8 +228,8 @@
 			animate(src, time = 1 SECOND, alpha = initial(alpha), flags = ANIMATION_PARALLEL)
 			remove_filter("INCORPBLUR")
 
-/mob/living/heavy_vehicle/get_organ_name_from_zone(var/def_zone)
-	var/obj/item/mech_component/MC = zoneToComponent(def_zone)
-	if(MC)
-		return MC.name
-	return ..()
+/mob/living/heavy_vehicle/reset_offsets(anim_time = 2)
+	pixel_w = default_pixel_w
+	pixel_x = default_pixel_x
+	pixel_y = default_pixel_y
+	pixel_z = default_pixel_z

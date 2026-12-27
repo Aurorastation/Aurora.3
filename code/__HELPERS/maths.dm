@@ -38,6 +38,17 @@
 	else if(x < 0)
 		. += 360
 
+/// Used to blend together two tg-style lighting color cutoffs.
+/// Accepts two 3-length list(0-100, ...) arguments and returns a new cutoff list.
+/proc/blend_cutoff_colors(list/first_color, list/second_color)
+	ASSERT(first_color?.len == 3, "First color must be a 3 length list, received [json_encode(first_color)]")
+	ASSERT(second_color?.len == 3, "Second color must be a 3 length list, received [json_encode(second_color)]")
+
+	var/list/output = new /list(3)
+	for(var/i in 1 to 3)
+		output[i] = (1 - (1 - first_color[i] / 100) * (1 - second_color[i] / 100)) * 100
+	return output
+
 
 /**
  * Get a list of turfs in a line from `starting_atom` to `ending_atom`.
@@ -361,3 +372,35 @@
 #define BEARING_RELATIVE(observer_x, observer_y, target_x, target_y) (90 - Atan2(target_x - observer_x, target_y - observer_y))
 
 #define ISINTEGER(x) (round(x) == x)
+
+#define MODULATE_LIST(L, M) for(var/_idx in 1 to length(L)) { L[_idx] *= M; }
+
+/**
+ * Takes either a list of, or one, decimal number(s).
+ * If giving a list, all numbers need to be the same value.
+ * Rounds them up or down such that the "slope" of the values roughly matches the decimal value passed in.
+ * If given a single value, will round it up X% of the time, where X is the fractional component of the decimal value.
+ */
+/proc/error_correct_round(list/decimal)
+	if(!islist(decimal))
+		if(isnum(decimal))
+			decimal = list(decimal)
+		else
+			return 0
+
+	var/error = 0
+	for(var/i in 1 to length(decimal))
+		var/scaled = decimal[i]
+		var/base = floor(scaled)
+		var/frac = scaled - base
+		error += frac
+
+		if(error >= 1)
+			error--
+			base++
+		decimal[i] = base
+
+	if(length(decimal) == 1) // if we only have one value, we error correct on probability, and return the number rather than a 1-length list
+		return prob(error * 100) ? (decimal[1] + 1) : decimal[1]
+
+	return decimal

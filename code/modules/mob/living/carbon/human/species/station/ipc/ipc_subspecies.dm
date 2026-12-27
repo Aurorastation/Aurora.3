@@ -38,6 +38,9 @@
 	eyes = "eyes_s"
 	show_ssd = "completely quiescent"
 
+	warning_low_pressure = 60
+	hazard_low_pressure = 20
+
 	heat_level_1 = 500
 	heat_level_2 = 1000
 	heat_level_3 = 2000
@@ -132,7 +135,6 @@
 	name = SPECIES_IPC_G1
 	short_name = "ind"
 	name_plural = "Industrials"
-	bald = 1
 	bodytype = BODYTYPE_IPC_INDUSTRIAL
 	species_height = HEIGHT_CLASS_HUGE
 	height_min = 180
@@ -144,7 +146,6 @@
 	burn_mod = 1.1
 
 	grab_mod = 0.8 // Big, easy to grab onto
-	resist_mod = 10 // Good luck wrestling against this powerhouse.
 
 	slowdown = 2
 
@@ -172,12 +173,15 @@
 		)
 
 	flags = IS_IPC | ACCEPTS_COOLER
-	appearance_flags = HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
+	appearance_flags = HAS_HAIR_COLOR |HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
 
 	maneuvers = list(
 		/singleton/maneuver/leap/industrial,
 		/singleton/maneuver/kick
 	)
+
+	warning_low_pressure = 40
+	hazard_low_pressure = -1
 
 	heat_level_1 = 800
 	heat_level_2 = 1600
@@ -272,7 +276,6 @@
 	burn_mod = 0.5
 
 	grab_mod = 0.9
-	resist_mod = 10
 
 	flash_mod = 0
 	siemens_coefficient = 0
@@ -378,7 +381,6 @@
 	slowdown = 1
 	brute_mod = 0.9
 	grab_mod = 0.7 // Bulkier and bigger than the G1
-	resist_mod = 12 // Overall stronger than G1
 
 	heat_level_1 = 1000
 	heat_level_2 = 2000
@@ -529,7 +531,9 @@
 
 	brute_mod = 0.9
 	grab_mod = 0.9
-	resist_mod = 8
+
+	warning_low_pressure = -1
+	hazard_low_pressure = -1
 
 	cold_level_1 = -1 //RaceDefault 50 Default -1
 	cold_level_2 = -1 //RaceDefault -1 Default -1
@@ -624,9 +628,8 @@
 	standing_jump_range = 3
 
 	grab_mod = 1.1 // Smooth, fast
-	resist_mod = 4 // Not super strong, but still rather strong
 
-	appearance_flags = HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
+	appearance_flags = HAS_HAIR_COLOR | HAS_EYE_COLOR | HAS_UNDERWEAR | HAS_SOCKS
 	flags = IS_IPC | NO_SLIP
 
 	examine_color = "#ff00ff"
@@ -692,7 +695,6 @@
 
 	brute_mod = 1.2
 	grab_mod = 1.1
-	resist_mod = 4
 	num_alternate_languages = 3
 
 	appearance_flags = HAS_HAIR_COLOR | HAS_UNDERWEAR | HAS_SOCKS

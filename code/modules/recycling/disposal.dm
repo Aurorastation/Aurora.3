@@ -148,6 +148,10 @@
 	if(stat & BROKEN || !attacking_item || !user)
 		return
 
+	if(istype(attacking_item, /obj/item/grab))
+		grab_attack(attacking_item, user)
+		return TRUE
+
 	var/has_contents
 
 	src.add_fingerprint(user)
@@ -233,28 +237,6 @@
 			update()
 			return TRUE
 
-	var/obj/item/grab/G = attacking_item
-	// handle grabbed mob
-	if(istype(G))
-		if(ismob(G.affecting))
-			var/mob/GM = G.affecting
-			if(!check_mob_size(GM))
-				to_chat(user, SPAN_NOTICE("The opening is too narrow for [G.affecting] to fit!"))
-				return TRUE
-			for (var/mob/V in viewers(usr))
-				V.show_message("[usr] starts putting [GM.name] into the disposal.", 3)
-			if(do_after(usr, 20))
-				if (GM.client)
-					GM.client.perspective = EYE_PERSPECTIVE
-					GM.client.eye = src
-				GM.forceMove(src)
-				for (var/mob/C in viewers(src))
-					C.show_message(SPAN_WARNING("[GM.name] has been placed in the [src] by [user]."), 3)
-				qdel(G)
-				usr.attack_log += "\[[time_stamp()]\] <span class='warning'>Has placed [GM.name] ([GM.ckey]) in disposals.</span>"
-				GM.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been placed in disposals by [usr.name] ([usr.ckey])</font>"
-				msg_admin_attack("[key_name_admin(usr)] placed [key_name_admin(GM)] in a disposals unit. (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[usr.x];Y=[usr.y];Z=[usr.z]'>JMP</a>)",ckey=key_name(usr),ckey_target=key_name(GM))
-		return TRUE
 	if(!attacking_item.dropsafety())
 		return TRUE
 
@@ -265,6 +247,36 @@
 
 	user.visible_message("<b>[user]</b> places \the [attacking_item] into \the [src].", SPAN_NOTICE("You place \the [attacking_item] into \the [src]."), vision_distance = 3)
 	update()
+
+/obj/structure/machinery/disposal/grab_attack(obj/item/grab/G, mob/user)
+	if(QDELETED(G) || G.grabber != user || !G.validate_grab())
+		return TRUE
+	var/mob/living/victim = G.grabbed
+	if(!istype(victim))
+		return FALSE
+
+	if(!check_mob_size(victim))
+		to_chat(user, SPAN_NOTICE("\The [victim] won't fit in \the [src]!"))
+		return TRUE
+
+	visible_message("[user] starts putting [victim] into \the [src].", vision_distance = 3)
+
+	var/version = G.state_version
+	var/zone = G.target_zone
+	if(do_mob(user, victim, 2 SECONDS, needhand = FALSE))
+		if(QDELETED(src) || QDELETED(G) || !G.action_is_valid(user, victim, version, zone) || !Adjacent(user) || !check_mob_size(victim))
+			return TRUE
+		if(victim.client)
+			victim.client.perspective = EYE_PERSPECTIVE
+			victim.client.set_eye(src)
+		victim.forceMove(src)
+		visible_message(SPAN_WARNING("[victim] has been placed in \the [src] by [user]!"), vision_distance = 3)
+		qdel(G)
+		user.attack_log += "\[[time_stamp()]\] <span class='warning'>Has placed [victim.name] ([victim.ckey]) in disposals.</span>"
+		victim.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been placed in disposals by [user.name] ([user.ckey])</font>"
+		msg_admin_attack("[key_name_admin(user)] placed [key_name_admin(victim)] in a disposals unit. (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)",ckey=key_name(user),ckey_target=key_name(victim))
+		return TRUE
+	return TRUE
 
 /**
  * Handles mouse-dropping another mob or self onto disposal.
@@ -320,7 +332,7 @@
 		return
 	if (target.client)
 		target.client.perspective = EYE_PERSPECTIVE
-		target.client.eye = src
+		target.client.set_eye(src)
 
 	target.forceMove(src)
 
@@ -352,7 +364,7 @@
 /obj/structure/machinery/disposal/proc/go_out(mob/user)
 
 	if (user.client)
-		user.client.eye = user.client.mob
+		user.client.set_eye(user.client.mob)
 		user.client.perspective = MOB_PERSPECTIVE
 	user.forceMove(src.loc)
 	update()
@@ -371,6 +383,7 @@
  * Human interacts with machine.
  */
 /obj/structure/machinery/disposal/attack_hand(mob/user as mob)
+	. = ..()
 	if(stat & BROKEN)
 		return
 
@@ -470,14 +483,17 @@
 	// check for items in disposal - occupied light
 	if(has_contents)
 		AddOverlays("[icon_state]-full")
+		AddOverlays(emissive_appearance(icon, "[icon_state]-full", src))
 	showing_full = has_contents
 
 	// charging and ready light
 	if(mode == MODE_PRESSURIZING)
 		AddOverlays("[icon_state]-charge")
+		AddOverlays(emissive_appearance(icon, "[icon_state]-charge-e", src))
 		mode_icon = MODE_PRESSURIZING
 	else if(mode == MODE_READY)
 		AddOverlays("[icon_state]-ready")
+		AddOverlays(emissive_appearance(icon, "[icon_state]-ready", src))
 		mode_icon = MODE_READY
 
 /**
@@ -804,7 +820,7 @@
 			var/mob/M = AM
 			// if a client mob, update eye to follow this holder
 			if(M.client)
-				M.client.eye = src
+				M.client.set_eye(src)
 
 	qdel(other)
 
@@ -865,18 +881,22 @@
 
 	var/dpdir = 0		// bitmask of pipe directions
 	//dir = 0				// dir will contain dominant direction for junction pipes
-	layer = EXPOSED_DISPOSALS_PIPE_LAYER
+	plane = FLOOR_PLANE
+	layer = DISPOSAL_PIPE_LAYER
 	var/sortType = ""
 	var/subtype = 0
 	// new pipe, set the icon_state as on map
 
 /obj/structure/disposalpipe/Initialize(mapload)
 	. = ..()
+	AddElement(/datum/element/undertile, TRAIT_T_RAY_VISIBLE)
+	update_underfloor_from_turf()
 
 	if(mapload)
 		var/turf/T = loc
 		var/image/I = image(icon, T, icon_state, dir, pixel_x, pixel_y)
-		I.layer = ABOVE_TILE_LAYER
+		I.layer = DISPOSAL_PIPE_LAYER
+		SET_PLANE_EXPLICIT(I, FLOOR_PLANE, T)
 		I.alpha = 125
 		LAZYADD(T.blueprints, I)
 
@@ -935,19 +955,8 @@
 
 	return P
 
-/**
- * Update the icon_state to reflect hidden status
- */
 /obj/structure/disposalpipe/proc/update()
-	var/turf/T = src.loc
-	hide(!T.underfloor_accessible() && !istype(T,/turf/space))	// space never hides pipes
-
-/**
- * Hide called by levelupdate if turf intact status changes
- * Change visibility status and force update of icon
- */
-/obj/structure/disposalpipe/hide(var/intact)
-	set_invisibility(intact ? 101: 0)	// hide if floor is intact
+	update_underfloor_from_turf()
 
 /**
  * Expel the held objects into a turf
@@ -966,7 +975,7 @@
 		qdel(H)
 		return
 
-	if(!T.is_plating() && istype(T,/turf/simulated/floor)) //intact floor, pop the tile
+	if(T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE && istype(T,/turf/simulated/floor)) // covered floor, pop the tile
 		var/turf/simulated/floor/F = T
 		F.break_tile()
 		new /obj/item/stack/tile(H)	// add to holder so it will be thrown with other stuff
@@ -1060,8 +1069,8 @@
  */
 /obj/structure/disposalpipe/attackby(obj/item/attacking_item, mob/user)
 	var/turf/T = src.loc
-	if(!T.underfloor_accessible())
-		return		// prevent interaction with T-scanner revealed pipes
+	if(T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
+		return		// prevent interaction while underfloor cover is closed
 	src.add_fingerprint(user)
 	if(attacking_item.tool_behaviour == TOOL_WELDER)
 		var/obj/item/weldingtool/W = attacking_item
@@ -1121,8 +1130,14 @@
 
 	qdel(src)
 
-/obj/structure/disposalpipe/hides_under_flooring()
+/obj/structure/disposalpipe/uses_undertile()
 	return 1
+
+/obj/structure/disposalpipe/undertile_layer()
+	return DISPOSAL_PIPE_LAYER
+
+/obj/structure/disposalpipe/undertile_restored_layer()
+	return DISPOSAL_PIPE_LAYER
 
 // *** TEST verb
 //client/verb/dispstop()
@@ -1529,8 +1544,8 @@
 		return
 
 	var/turf/T = src.loc
-	if(!T.underfloor_accessible())
-		return		// prevent interaction with T-scanner revealed pipes
+	if(T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
+		return		// prevent interaction while underfloor cover is closed
 	src.add_fingerprint(user)
 	if(attacking_item.tool_behaviour == TOOL_WELDER)
 		var/obj/item/weldingtool/W = attacking_item
@@ -1733,7 +1748,7 @@
 /mob/pipe_eject(var/direction)
 	if (src.client)
 		src.client.perspective = MOB_PERSPECTIVE
-		src.client.eye = src
+		src.client.set_eye(src)
 
 	return
 

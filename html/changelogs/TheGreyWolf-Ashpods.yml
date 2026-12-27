@@ -1,5 +1,0 @@
-author: TheGreyWolf
-delete-after: True
-changes:
-  - bugfix: "Fixed ash terrain displaying placeholder textures at its edges."
-  - bugfix: "Fixed landing explosions damaging newly constructed drop pods."

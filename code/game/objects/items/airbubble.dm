@@ -121,7 +121,7 @@
 	for(var/mob/M in contents)
 		M.forceMove(loc)
 		if(M.client)
-			M.client.eye = M.client.mob
+			M.client.set_eye(M.client.mob)
 			M.client.perspective = MOB_PERSPECTIVE
 			M.set_fullscreen(FALSE, "closet_impaired", /atom/movable/screen/fullscreen/closet_impaired)
 
@@ -418,10 +418,6 @@
 			to_chat(user, SPAN_WARNING("[src] already has a tank attached."))
 		return TRUE
 	if(opened)
-		if(istype(attacking_item, /obj/item/grab))
-			var/obj/item/grab/G = attacking_item
-			mouse_drop_receive(G.affecting, user)
-			return FALSE
 		if(!attacking_item.dropsafety())
 			return FALSE
 		user.drop_item()

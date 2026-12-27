@@ -1,5 +1,7 @@
 /datum/component/armor
 	var/list/armor_values
+	/// Actual radiation armor supplied by the quirk, accounting for the armor cap.
+	var/quirk_radiation_bonus = 0
 	var/full_block_message = "Your armor absorbs the blow!"
 	var/partial_block_message = "Your armor softens the blow!"
 
@@ -101,6 +103,15 @@
 /datum/component/armor/proc/set_value(key, newval)
 	armor_values[key] = clamp(newval, 0, 100)
 
+/// Refresh or remove the quirk's bonus without stacking it or deleting natural armor.
+/datum/component/armor/proc/set_quirk_radiation_resistance(enabled)
+	set_value(RAD, get_value(RAD) - quirk_radiation_bonus)
+	quirk_radiation_bonus = 0
+	if(enabled)
+		var/base_rad_armor = get_value(RAD)
+		set_value(RAD, base_rad_armor + ARMOR_RAD_MINOR)
+		quirk_radiation_bonus = get_value(RAD) - base_rad_armor
+
 // There is a disconnect between legacy damage and armor code. This here helps bridge the gap.
 /proc/get_armor_key(damage_type, damage_flags)
 	var/key
@@ -117,6 +128,8 @@
 				key = LASER
 			else if(damage_flags & DAMAGE_FLAG_EXPLODE)
 				key = BOMB
+			else if(damage_flags & DAMAGE_FLAG_FIRE)
+				key = FIRE
 			else
 				key = ENERGY
 		if (DAMAGE_TOXIN)
@@ -158,7 +171,7 @@
 		FIRE = calculate_material_fire_armor(material, armor_modifier), //Too much to squeeze in one line, it gets its own proc.
 		ENERGY = calculate_material_armor((material.protectiveness * armor_modifier) * 0.4),
 		BOMB = calculate_material_armor((material.protectiveness * armor_modifier) * 0.5),
-		RAD = calculate_material_armor(((material.weight * armor_modifier) * 5) - 70) //Weight 15 (glass): 5%, Weight 23(steel): 45%, Weight 32 (lead): 90%. Material armour doesn't cover limbs, so 90% isn't as good as it seems.
+		RAD = calculate_material_armor(max((material.weight * armor_modifier * 5) - 70, 0)) // Weight 15 (glass): 5%, Weight 23(steel): 45%, Weight 32 (lead): 90%. Material armour doesn't cover limbs, so 90% isn't as good as it seems. Low-weight materials provide no radiation armor.
 	)
 
 	if(overwrite) //Prepare a fresh list

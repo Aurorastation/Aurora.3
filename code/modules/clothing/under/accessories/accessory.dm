@@ -7,6 +7,7 @@
 	overlay_state = null
 	slot_flags = SLOT_TIE
 	w_class = WEIGHT_CLASS_SMALL
+	siemens_coefficient = 1
 	sprite_sheets = list(
 		BODYTYPE_VAURCA_BULWARK = 'icons/mob/species/bulwark/accessories.dmi'
 	)
@@ -177,6 +178,7 @@
 
 /obj/item/clothing/accessory/tie
 	name = "red tie"
+	maxhealth = 150
 	examine_group = ACCESSORY_EX_GROUP_CLOTHING
 	icon = 'icons/obj/item/clothing/accessory/ties.dmi'
 	icon_state = "redtie"
@@ -1307,6 +1309,7 @@ ABSTRACT_TYPE(/obj/item/clothing/accessory/tie/ribbon)
 	desc = "For industrious employees hard at work, the Quick-E-Burger Food Technician Apron is the perfect protection! Supplied and manufactured in bulk by Quick-E-Burger's parent company, Orion Express, the Food Technician Apron is constructed from highly-resistant rubber with ergonomic quick-fastening security straps to ensure it can be made to fit any employee, of any species, anywhere!"
 	icon_state = "quickeburger_apron"
 	item_state = "quickeburger_apron"
+	default_material = MATERIAL_RUBBER
 	allowed = list(
 		/obj/item/reagent_containers/food/drinks/shaker,
 		/obj/item/material/kitchen/utensil,
@@ -1448,21 +1451,19 @@ ABSTRACT_TYPE(/obj/item/clothing/accessory/tie/ribbon)
 	item_state = "led_collar"
 	contained_sprite = TRUE
 	slot = ACCESSORY_SLOT_UTILITY_MINOR
-	var/mutable_appearance/inventory_emissive
 
 /obj/item/clothing/accessory/led_collar/Initialize()
 	. = ..()
 	color = pick("#00FFFF", "#FF0000", "#FF00FF", "#FF6600", "#CC00CC")
-	AddOverlays(emissive_appearance(icon, icon_state))
+	AddOverlays(emissive_appearance(icon, icon_state, src))
 	set_light_range_power_color(0.5, 0.4, color)
 	set_light_on(TRUE)
 
 /obj/item/clothing/accessory/led_collar/get_inv_overlay(mob/M, force = FALSE)
-	var/image/I = ..()
-	if(!inventory_emissive)
-		inventory_emissive = emissive_appearance(I.icon, I.icon_state)
-	I.AddOverlays(inventory_emissive)
-	return I
+	var/image/base = ..()
+	var/mutable_appearance/overlay = new(base)
+	overlay.overlays += emissive_appearance(base.icon, base.icon_state, src)
+	return overlay
 
 /// Update the light mode to one used by accessories when it gets attached.
 /obj/item/clothing/accessory/led_collar/on_attached(obj/item/clothing/S, mob/user)
@@ -1483,7 +1484,7 @@ ABSTRACT_TYPE(/obj/item/clothing/accessory/tie/ribbon)
 
 /obj/item/clothing/accessory/led_collar/get_accessory_mob_overlay(var/mob/living/carbon/human/H, var/force = FALSE)
 	var/image/I = ..()
-	I.AddOverlays(emissive_appearance(I.icon, I.icon_state))
+	I.AddOverlays(emissive_appearance(I.icon, I.icon_state, H))
 	return I
 
 /obj/item/clothing/accessory/newgibson_uraniumglass_necklace
@@ -1497,6 +1498,6 @@ ABSTRACT_TYPE(/obj/item/clothing/accessory/tie/ribbon)
 
 /obj/item/clothing/accessory/newgibson_uraniumglass_necklace/get_accessory_mob_overlay(var/mob/living/carbon/human/H, var/force = FALSE)
 	var/image/I = ..()
-	I.plane = ABOVE_LIGHTING_PLANE
+	SET_PLANE_EXPLICIT(I, ABOVE_LIGHTING_PLANE, H)
 	I.appearance_flags |= KEEP_APART
 	return I

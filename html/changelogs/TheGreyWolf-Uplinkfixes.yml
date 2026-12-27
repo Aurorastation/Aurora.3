@@ -1,9 +1,0 @@
-author: "TheGreyWolf"
-delete-after: True
-changes:
-  - bugfix: "Fixed paragraph spacing and special character display in uplink exploitable records."
-  - bugfix: "Restricted ninja module uplink purchases to operatives again."
-  - bugfix: "Uplink purchases now enforce category access restrictions."
-  - bugfix: "Fixed uplink contract pagination, open/closed filtering, and status display."
-  - bugfix: "New uplinks now open the gear category list instead of an empty category."
-  - bugfix: "Special uplinks now honor configured starting crystal amounts, including zero."

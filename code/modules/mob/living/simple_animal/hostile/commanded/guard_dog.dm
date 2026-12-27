@@ -28,7 +28,7 @@
 	harm_intent_damage = 5
 	melee_damage_lower = 15
 	melee_damage_upper = 15
-	resist_mod = 2
+	mob_strength = MOB_STRENGTH_STRONG
 
 	mob_size = 5
 
@@ -132,7 +132,7 @@
 	minbodytemp = 0
 	attack_emote = "nashes at"
 	flying = TRUE
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 
 /mob/living/simple_animal/hostile/commanded/dog/pug
 	name = "pug"
@@ -188,7 +188,8 @@
 
 	melee_damage_lower = 20
 	melee_damage_upper = 20
-	resist_mod = 4
+	mob_strength = MOB_STRENGTH_STRONG
+	mob_weight = MOB_WEIGHT_HEAVY
 
 	health = 100
 	maxhealth = 100

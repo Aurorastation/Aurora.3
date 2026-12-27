@@ -7,10 +7,10 @@
 	active_power_usage = 1000
 	fabricator_class = FABRICATOR_CLASS_MICRO
 	base_storage_capacity = list(
-		MATERIAL_ALUMINIUM = 5000,
-		MATERIAL_GLASS = 5000,
-		MATERIAL_PLASTIC = 5000,
-		MATERIAL_BAMBOO = 5000
+		MATERIAL_ALUMINIUM = 6000,
+		MATERIAL_GLASS = 6000,
+		MATERIAL_PLASTIC = 6000,
+		MATERIAL_BAMBOO = 6000
 	)
 	manufacturer = "idris"
 
@@ -40,3 +40,9 @@
 	. = ..()
 	stored_material[MATERIAL_PLASTIC] = storage_capacity[MATERIAL_PLASTIC]
 	stored_material[MATERIAL_BAMBOO] = storage_capacity[MATERIAL_BAMBOO]
+
+// Subtype for mapping, can print everything and it begins preloaded with glass and plastic!
+/obj/structure/machinery/fabricator/microlathe/preloaded/Initialize(mapload)
+	. = ..()
+	stored_material[MATERIAL_PLASTIC] = 0.25*storage_capacity[MATERIAL_PLASTIC]
+	stored_material[MATERIAL_GLASS] = 0.25*storage_capacity[MATERIAL_GLASS]

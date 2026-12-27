@@ -18,7 +18,7 @@
 	if(!aiming)
 		aiming = new(src)
 
-	face_atom(target)
+	face_atom(target, TRUE)
 	aiming.aim_at(target, with)
 	return TRUE
 

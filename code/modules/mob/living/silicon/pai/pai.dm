@@ -143,7 +143,7 @@
 	else
 		set_light(0)
 
-/mob/living/silicon/pai/set_light(l_range, l_power, l_color)
+/mob/living/silicon/pai/set_light(l_range, l_power, l_color = NONSENSICAL_VALUE)
 	..()
 	if(istype(loc, /obj/item/holder/pai))
 		var/obj/item/holder/pai/P = loc
@@ -342,7 +342,7 @@
 		holder.drop_from_inventory(card)
 
 	src.client.perspective = EYE_PERSPECTIVE
-	src.client.eye = src
+	src.client.set_eye(src)
 	src.forceMove(get_turf(card))
 
 	card.forceMove(src)
@@ -473,10 +473,9 @@
 		T.visible_message("<b>[src]</b> neatly folds inwards, compacting down to a rectangular card.", visible_message_flags = LOCAL_MESSAGE)
 		playsound(src, 'sound/items/rped.ogg', 40, TRUE)
 
-	src.stop_pulling()
 	if (client)
 		client.perspective = EYE_PERSPECTIVE
-		client.eye = src
+		client.set_eye(src)
 //Changed the client eye to follow the mob itself instead of the card that contains it. This makes examining work, and the camera still follows wherever the card goes
 
 	//stop resting
@@ -510,8 +509,7 @@
 	if(!istype(H))
 		return
 	H.icon_state = "pai-[icon_state]"
-	grabber.update_inv_l_hand()
-	grabber.update_inv_r_hand()
+	grabber.update_inv_hands()
 	post_scoop()
 	return H
 
@@ -521,18 +519,6 @@
 		return ..()
 
 	get_scooped(H, user)
-
-/mob/living/silicon/pai/start_pulling(var/atom/movable/AM)
-	if(istype(AM,/obj/item))
-		var/obj/item/O = AM
-		if(O.w_class > can_pull_size)
-			to_chat(src, SPAN_WARNING("You are too small to pull that."))
-			return
-		else
-			..()
-	else
-		to_chat(src, SPAN_WARNING("You are too small to pull that."))
-		return
 
 /mob/living/silicon/pai/UnarmedAttack(atom/A, proximity)
 	A.attack_pai(src)

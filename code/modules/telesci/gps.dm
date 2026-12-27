@@ -12,6 +12,7 @@ GLOBAL_LIST_EMPTY(gps_list)
 	origin_tech = list(TECH_DATA = 2, TECH_ENGINEERING = 2)
 	var/gps_prefix = "COM"
 	var/gpstag = "COM0"
+	var/auto_assign_gps_tag = TRUE
 	var/compass_color = "#193A7A"
 
 	var/emped = FALSE
@@ -49,8 +50,9 @@ GLOBAL_LIST_EMPTY(gps_list)
 	transmitting = starts_powered || always_powered
 	receiving = starts_powered || always_powered
 	compass = new(src)
-	gpstag = next_initial_tag()
-	name = "global positioning system ([gpstag])"
+	if(auto_assign_gps_tag)
+		gpstag = next_initial_tag()
+		name = "global positioning system ([gpstag])"
 	if(is_operational())
 		update_position()
 
@@ -110,7 +112,7 @@ GLOBAL_LIST_EMPTY(gps_list)
 	set_modes(enable_both, enable_both, user)
 
 /obj/item/gps/attack_hand(mob/user)
-	if(uses_device_cell && user.get_inactive_hand() == src && power_supply?.cell)
+	if(uses_device_cell && user.is_holding_offhand(src) && power_supply?.cell)
 		power_supply.eject_cell(user)
 		return
 	return ..()
@@ -234,12 +236,14 @@ GLOBAL_LIST_EMPTY(gps_list)
 
 /obj/item/gps/on_slotmove(mob/user, slot)
 	. = ..()
-	if(user.client && !(slot == slot_r_hand || slot == slot_l_hand))
+	var/mob/living/L = user
+	if(istype(L) && user.client && !(slot in L.held_item_slots))
 		user.client.screen -= compass
 
 /obj/item/gps/equipped(mob/user, slot)
 	. = ..()
-	if(user.client && (slot == slot_r_hand || slot == slot_l_hand))
+	var/mob/living/L = user
+	if(istype(L) && user.client && (slot in L.held_item_slots))
 		user.client.screen |= compass
 
 /obj/item/gps/on_module_activate(mob/living/silicon/robot/R)
@@ -447,7 +451,7 @@ GLOBAL_LIST_EMPTY(gps_list)
 	tracking |= gpstag
 	last_broadcast_position = TRUE
 	offline_since = null
-	if(check_held_by && held_by && (held_by.get_active_hand() == src || held_by.get_inactive_hand() == src))
+	if(check_held_by && held_by && held_by.is_holding(src))
 		update_compass(TRUE)
 
 /obj/item/gps/proc/update_compass(var/update_compass_icon)
@@ -536,51 +540,13 @@ GLOBAL_LIST_EMPTY(gps_list)
 	unacidable = TRUE
 	layer = BASE_ABOVE_OBJ_LAYER
 	gpstag = "STAT0"
+	auto_assign_gps_tag = FALSE
 	uses_device_cell = FALSE
 	starts_powered = TRUE
 	always_powered = TRUE
 
-/obj/item/gps/stationary/Initialize()
-	SHOULD_CALL_PARENT(FALSE)
-
-	if(flags_1 & INITIALIZED_1)
-		stack_trace("Warning: [src]([type]) initialized multiple times!")
-	flags_1 |= INITIALIZED_1
-
-	compass = new(src)
-	update_position()
-
-	if(ismob(loc))
-		if(ishuman(loc))
-			var/mob/living/carbon/human/H = loc
-			if(src in H.get_equipped_items())
-				held_by = H
-			else
-				implanted_into = loc
-		else if(issilicon(loc))
-			held_by = loc
-			implanted_into = loc
-	else if(istype(loc, /obj/item/robot_module))
-		held_by = loc.loc
-		implanted_into = loc.loc
-
-	update_icon()
-
-	if(held_by)
-		RegisterSignal(held_by, COMSIG_MOVABLE_MOVED, PROC_REF(update_position), TRUE)
-	if(implanted_into)
-		RegisterSignal(implanted_into, COMSIG_MOVABLE_MOVED, PROC_REF(update_position), TRUE)
-	RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(update_position))
-
-	for(var/gps in GLOB.gps_list)
-		tracking += GLOB.gps_list[gps]["tag"]
-
-	START_PROCESSING(SSprocessing, src)
-
-	return INITIALIZE_HINT_NORMAL
-
 /obj/item/gps/stationary/attack_hand() // Don't let users pick it up.
-	return
+	SHOULD_CALL_PARENT(FALSE)
 
 // Spark
 /obj/item/gps/stationary/mining_shuttle

@@ -313,7 +313,7 @@ ABSTRACT_TYPE(/datum/gear/accessory/skrell)
 	display_name = "star coat"
 	path = /obj/item/clothing/suit/storage/toggle/skrell/starcoat
 	whitelisted = list(SPECIES_SKRELL, SPECIES_SKRELL_AXIORI, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_BREEDER, SPECIES_VAURCA_BULWARK, SPECIES_DIONA, SPECIES_DIONA_COEUS)
-	slot = slot_wear_suit
+	slot = slot_wear_suit_str
 
 /datum/gear/accessory/skrell/poncho
 	display_name = "skrell poncho"

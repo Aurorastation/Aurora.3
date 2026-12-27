@@ -1,4 +1,0 @@
-author: TheGreyWolf
-delete-after: True
-changes:
-  - bugfix: "Fixed the captain and crew IDs on the wrecked Idris vault ship lacking ship access."

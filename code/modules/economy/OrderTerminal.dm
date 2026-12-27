@@ -43,7 +43,7 @@
 		set_light(FALSE)
 		return
 
-	var/mutable_appearance/screen_overlay = mutable_appearance(icon, "kitchenterminal-active", plane = ABOVE_LIGHTING_PLANE)
+	var/mutable_appearance/screen_overlay = mutable_appearance(icon, "kitchenterminal-active", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
 	AddOverlays(screen_overlay)
 	set_light(1.4, 1, COLOR_CYAN)
 
@@ -54,6 +54,7 @@
 		return
 
 /obj/structure/machinery/orderterminal/attack_hand(var/mob/user)
+	. = ..()
 	if(stat & NOPOWER)
 		balloon_alert(user, "no power")
 		return

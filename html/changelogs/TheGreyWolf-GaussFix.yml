@@ -1,6 +1,0 @@
-author: TheGreyWolf
-
-delete-after: True
-
-changes:
-  - bugfix: "Fixed various issues with the gauss cannon, including being able to blast back anchored objects."

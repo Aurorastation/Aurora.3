@@ -200,11 +200,13 @@
 	radio_connection = SSradio.add_object(src, frequency, RADIO_AIRLOCK)
 
 /obj/structure/machinery/airlock_sensor/update_icon()
+	ClearOverlays()
 	if(on && !panel_open)
 		if(alert)
 			icon_state = "airlock_sensor_alert"
 		else
 			icon_state = "airlock_sensor_standby"
+		AddOverlays(emissive_appearance(icon, "[icon_state]-e", src))
 	else
 		icon_state = "airlock_sensor_off"
 
@@ -282,6 +284,7 @@
 				return TRUE
 
 /obj/structure/machinery/airlock_sensor/attack_hand(mob/user)
+	. = ..()
 	add_fingerprint(usr)
 	if(!allowed(user))
 		to_chat(user, SPAN_WARNING("Access denied."))
@@ -293,7 +296,10 @@
 	signal.data["command"] = command
 
 	radio_connection.post_signal(src, signal, range = AIRLOCK_CONTROL_RANGE, filter = RADIO_AIRLOCK)
+	ClearOverlays()
 	flick("airlock_sensor_cycle", src)
+	AddOverlays(emissive_appearance(icon, "airlock_sensor_cycle-e", src))
+	SSicon_update.add_to_queue(src)
 
 /obj/structure/machinery/airlock_sensor/process()
 	if(on)
@@ -326,12 +332,13 @@
 // ------ Access button
 
 /obj/structure/machinery/access_button
+	allow_restricted_hand_interaction = TRUE
 	name = "access button"
 	icon = 'icons/obj/airlock_machines.dmi'
 	icon_state = "access_button_standby"
 	obj_flags = OBJ_FLAG_MOVES_UNSUPPORTED
 
-	anchored = 1
+	anchored = TRUE
 	power_channel = AREA_USAGE_ENVIRON
 
 	var/master_tag
@@ -392,14 +399,16 @@
 	radio_connection = SSradio.add_object(src, frequency, RADIO_AIRLOCK)
 
 /obj/structure/machinery/access_button/update_icon()
+	ClearOverlays()
 	if(on && !panel_open)
 		icon_state = "access_button_standby"
+		AddOverlays(emissive_appearance(icon, "[icon_state]-e", src))
 	else
 		icon_state = "access_button_off"
 
 /obj/structure/machinery/access_button/attackby(obj/item/attacking_item, mob/user)
 	//Swiping ID on the access button
-	if (attacking_item.GetID())
+	if(attacking_item.GetID())
 		attack_hand(user)
 		return TRUE
 
@@ -469,6 +478,7 @@
 				return TRUE
 
 /obj/structure/machinery/access_button/attack_hand(mob/user)
+	. = ..()
 	add_fingerprint(usr)
 	if(!allowed(user))
 		to_chat(user, SPAN_WARNING("Access denied"))
@@ -481,6 +491,26 @@
 
 		radio_connection.post_signal(src, signal, range = AIRLOCK_CONTROL_RANGE, filter = RADIO_AIRLOCK)
 	flick("access_button_cycle", src)
+	AddOverlays(emissive_appearance(icon, "access_button_cycle-e", src))
+	SSicon_update.add_to_queue(src)
+
+/obj/structure/machinery/access_button/proc/set_frequency(new_frequency)
+	SSradio.remove_object(src, frequency)
+	frequency = new_frequency
+	radio_connection = SSradio.add_object(src, frequency, RADIO_AIRLOCK)
+
+/obj/structure/machinery/access_button/Initialize()
+	. = ..()
+
+	if(SSradio)
+		set_frequency(frequency)
+
+	update_icon()
+
+/obj/structure/machinery/access_button/Destroy()
+	if(SSradio)
+		SSradio.remove_object(src, frequency)
+	return ..()
 
 // ------ Access button subtypes
 

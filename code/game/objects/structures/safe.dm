@@ -12,6 +12,8 @@ FLOOR SAFES
 	icon_state = "safe"
 	anchored = 1
 	density = 1
+	climbable = TRUE
+	surface_height = 22
 	var/broken = FALSE	//is the tumbler broken into
 	var/open = 0		//is the safe open?
 	var/tumbler_1_pos	//the tumbler position- from 0 to 71
@@ -105,6 +107,7 @@ FLOOR SAFES
 		AddOverlays(drill_overlay)
 
 /obj/structure/safe/attack_hand(mob/user as mob)
+	. = ..()
 	if(drill)
 		switch(tgui_alert(usr, "What would you like to do?", "Thermal Drill", list("Turn [(datum_flags & DF_ISPROCESSING) ? "Off" : "On"]", "Remove Drill", "Cancel")))
 			if("Turn On")
@@ -159,9 +162,7 @@ FLOOR SAFES
 	if(!ishuman(usr))	return
 	var/mob/living/carbon/human/user = usr
 
-	var/canhear = 0
-	if(istype(user.l_hand, /obj/item/clothing/accessory/stethoscope) || istype(user.r_hand, /obj/item/clothing/accessory/stethoscope))
-		canhear = 1
+	var/canhear = user.get_held_type(/obj/item/clothing/accessory/stethoscope)
 
 	if(href_list["open"])
 		if(drill)
@@ -265,20 +266,18 @@ FLOOR SAFES
 	density = 0
 	level = 1	//underfloor
 	layer = BELOW_OBJ_LAYER
+	climbable = FALSE
+	surface_height = 0
 	drill_x_offset = -1
 	drill_y_offset = 20
 
 /obj/structure/safe/floor/Initialize()
 	. = ..()
-	var/turf/T = loc
-	if(istype(T) && !T.is_plating())
-		hide(1)
+	AddElement(/datum/element/undertile, TRAIT_T_RAY_VISIBLE)
+	update_underfloor_from_turf()
 	update_icon()
 
-/obj/structure/safe/floor/hide(var/intact)
-	set_invisibility(intact ? 101 : 0)
-
-/obj/structure/safe/floor/hides_under_flooring()
+/obj/structure/safe/floor/uses_undertile()
 	return 1
 
 //random station safe, may come with some different loot

@@ -10,6 +10,7 @@
 	explosion_resistance = 1
 	layer = BELOW_WINDOW_LAYER
 	maxhealth = OBJECT_HEALTH_FRAGILE
+	uses_material_fire_damage = FALSE
 	supports_painting = TRUE
 	armor = list(
 		MELEE = ARMOR_MELEE_KNIVES,
@@ -112,6 +113,7 @@
 		shock(bumped_atom, 70)
 
 /obj/structure/grille/attack_hand(mob/user as mob)
+	. = ..()
 
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	playsound(loc, 'sound/effects/grillehit.ogg', 80, 1)
@@ -316,7 +318,7 @@
 /obj/structure/grille/fire_act(exposed_temperature, exposed_volume)
 	if(!destroyed)
 		if(exposed_temperature > T0C + 1500)
-			add_damage(1)
+			add_damage(1, DAMAGE_FLAG_FIRE, DAMAGE_BURN)
 	..()
 
 // Used in mapping to avoid
@@ -345,7 +347,7 @@
 	. = ..()
 
 /obj/structure/grille/crescent/attack_hand()
-	return
+	SHOULD_CALL_PARENT(FALSE)
 
 /obj/structure/grille/crescent/attackby()
 	return

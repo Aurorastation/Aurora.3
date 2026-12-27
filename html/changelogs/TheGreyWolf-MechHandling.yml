@@ -1,6 +1,0 @@
-author: "TheGreyWolf"
-delete-after: True
-changes:
-  - bugfix: "Mech vertical movement respects movement cooldowns, and Phazon movement cannot cross disconnected Z-levels."
-  - qol: "Admin GET offers a choice between moving a mech pilot alone or bringing their occupied mech."
-  - bugfix: "Pilots removed from mechs by teleportation have their cockpit controls and HUD cleaned up."

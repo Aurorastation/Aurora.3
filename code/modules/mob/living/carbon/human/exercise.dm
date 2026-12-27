@@ -7,10 +7,8 @@ Exercise Verbs
 	set desc = "Bench press someone you are carrying over your shoulders."
 	set category = "IC.Maneuver"
 
-	for(var/obj/item/grab/grab in list(l_hand, r_hand))
-		if(istype(grab, /obj/item/grab/offhand))
-			continue
-		if(grab.wielded && grab.affecting?.buckled_to == src)
+	for(var/obj/item/grab/grab in get_active_grabs())
+		if(grab.has_grab_flags(GRAB_WIELDED) && grab.grabbed?.buckled_to == src)
 			grab.bench_press_carried_person(src)
 			return
 	to_chat(src, SPAN_WARNING("You need to be fireman carrying someone before you can bench press them."))

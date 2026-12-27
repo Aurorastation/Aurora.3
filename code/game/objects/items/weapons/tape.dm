@@ -11,6 +11,12 @@
 /obj/item/tape_roll/attack(mob/living/target_mob, mob/living/user, target_zone)
 	var/mob/living/carbon/human/H = target_mob
 	if(istype(H))
+		if(target_zone == BP_CHEST || target_zone == BP_GROIN)
+			var/obj/item/clothing/suit/space/suit = H.wear_suit
+			if(istype(suit) && suit.can_breach)
+				suit.patch_breach(src, user)
+				return TRUE
+
 		if(target_zone == BP_EYES)
 
 			if(!H.organs_by_name[BP_HEAD])
@@ -36,7 +42,7 @@
 
 			playsound(src, SFX_RIP, 25)
 			user.visible_message(SPAN_DANGER("\The [user] has taped up \the [H]'s eyes!"))
-			H.equip_to_slot_or_del(new /obj/item/clothing/glasses/sunglasses/blindfold/tape(H), slot_glasses)
+			H.equip_to_slot_or_del(new /obj/item/clothing/glasses/sunglasses/blindfold/tape(H), slot_glasses_str)
 			H.update_inv_glasses()
 
 		else if(target_zone == BP_MOUTH || target_zone == BP_HEAD)
@@ -65,7 +71,7 @@
 
 			playsound(src, SFX_RIP,25)
 			user.visible_message(SPAN_DANGER("\The [user] has taped up \the [H]'s mouth!"))
-			H.equip_to_slot_or_del(new /obj/item/clothing/mask/muzzle/tape(H), slot_wear_mask)
+			H.equip_to_slot_or_del(new /obj/item/clothing/mask/muzzle/tape(H), slot_wear_mask_str)
 			H.update_inv_wear_mask()
 
 		else if(target_zone == BP_R_HAND || target_zone == BP_L_HAND)

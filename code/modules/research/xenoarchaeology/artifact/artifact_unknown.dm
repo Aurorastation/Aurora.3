@@ -9,9 +9,12 @@
 	var/datum/artifact_effect/my_effect
 	var/datum/artifact_effect/secondary_effect
 	var/being_used = 0
+	var/persisted_loaded = FALSE
 
 /obj/structure/machinery/artifact/Initialize()
 	. = ..()
+	if(persisted_loaded)
+		return
 
 	//setup primary effect - these are the main ones (mixed)
 	var/effecttype = pick(subtypesof(/datum/artifact_effect))
@@ -69,8 +72,8 @@
 	if(secondary_effect)
 		secondary_effect.process()
 
-	if(pulledby)
-		CollidedWith(pulledby)
+	for(var/obj/item/grab/G as anything in grabbed_by)
+		CollidedWith(G.grabber)
 
 	//if either of our effects rely on environmental factors, work that out
 	var/trigger_cold = 0
@@ -171,6 +174,7 @@
 			secondary_effect.ToggleActivate()
 
 /obj/structure/machinery/artifact/attack_hand(mob/user)
+	. = ..()
 	if(use_check_and_message(user, USE_ALLOW_NON_ADV_TOOL_USR))
 		return
 	if(ishuman(user))

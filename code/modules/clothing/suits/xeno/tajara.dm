@@ -214,6 +214,19 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 		BIO = ARMOR_BIO_RESISTANT
 	)
 
+/obj/item/clothing/suit/storage/hooded/tajaran/surgery/messa
+	name = "\improper Sun Sister's surgeon garb"
+	desc = "An utilitarian Adhomian surgeon's garb, with its design hardly changed from the First Revolution. The symbols of the Twin Suns are colored on this one, indicating it is used by a Sun Sister."
+	icon_state = "messascrubs"
+	item_state = "messascrubs"
+	hoodtype = /obj/item/clothing/head/winterhood/hoodie/taj_scrubs/messa
+
+/obj/item/clothing/head/winterhood/hoodie/taj_scrubs/messa
+	name = "\improper Sun Sister's surgeon mask"
+	desc = "A surgical mask attached to a surgeon garb."
+	icon_state = "messascrubs_hood"
+	item_state = "messascrubs_hood"
+
 /obj/item/clothing/suit/storage/hooded/tajaran/amohda
 	name = "\improper Amohdan cloak"
 	desc = "Originally used by the Amohdan swordsmen before the First Revolution, this cloak is now commonly worn by the island population."
@@ -486,6 +499,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/tajaran)
 	icon_state = "hunter_coat"
 	item_state = "hunter_coat"
 	contained_sprite = TRUE
+	default_material = MATERIAL_HIDE
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
 	cold_protection = UPPER_TORSO|LOWER_TORSO|ARMS
 	min_cold_protection_temperature = MODERATE_MIN_COLD_PROTECTION_TEMPERATURE

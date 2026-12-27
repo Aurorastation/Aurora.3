@@ -17,7 +17,10 @@ GLOBAL_LIST_INIT(loadout_unrestricted_tags, list(LOADOUT_TAG_NO_FACTION, LOADOUT
 			continue
 
 		var/use_name = initial(G.display_name)
-		GLOB.gear_datums[use_name] = new geartype
+		var/datum/gear/new_gear = new geartype
+		// Has to happen after New(), as subtypes add their path tweaks there
+		new_gear.add_thermal_insulation_tweak()
+		GLOB.gear_datums[use_name] = new_gear
 
 	sortTim(GLOB.gear_datums, GLOBAL_PROC_REF(cmp_text_asc), FALSE)
 
@@ -38,39 +41,39 @@ GLOBAL_LIST_INIT(loadout_unrestricted_tags, list(LOADOUT_TAG_NO_FACTION, LOADOUT
 	if(ispath(gear.path, /obj/item/clothing/accessory))
 		return "Accessory"
 	switch(gear.slot)
-		if(slot_w_uniform)
+		if(slot_w_uniform_str)
 			return "Uniform"
-		if(slot_wear_suit)
+		if(slot_wear_suit_str)
 			return "Suit"
-		if(slot_head)
+		if(slot_head_str)
 			return "Head"
-		if(slot_wear_mask)
+		if(slot_wear_mask_str)
 			return "Mask"
-		if(slot_glasses)
+		if(slot_glasses_str)
 			return "Glasses"
-		if(slot_gloves)
+		if(slot_gloves_str)
 			return "Gloves"
-		if(slot_shoes)
+		if(slot_shoes_str)
 			return "Shoes"
-		if(slot_belt, slot_in_belt)
+		if(slot_belt_str, slot_in_belt_str)
 			return "Belt"
-		if(slot_back)
+		if(slot_back_str)
 			return "Back"
-		if(slot_l_ear, slot_r_ear)
+		if(slot_l_ear_str, slot_r_ear_str)
 			return "Ears"
-		if(slot_wear_id)
+		if(slot_wear_id_str)
 			return "ID"
-		if(slot_wrists)
+		if(slot_wrists_str)
 			return "Wrists"
-		if(slot_pants)
+		if(slot_pants_str)
 			return "Pants"
-		if(slot_l_store, slot_r_store)
+		if(slot_l_store_str, slot_r_store_str)
 			return "Pocket"
-		if(slot_s_store)
+		if(slot_s_store_str)
 			return "Suit Storage"
-		if(slot_l_hand, slot_r_hand)
+		if(BP_L_HAND, BP_R_HAND, BP_L_HAND_UPPER, BP_R_HAND_UPPER, BP_M_HAND)
 			return "Hand"
-		if(slot_tie)
+		if(slot_tie_str)
 			return "Accessory"
 	// No slot set, the item is sent to the storage (eg. backpack)
 	return LOADOUT_TAG_SPAWNS_IN_STORAGE
@@ -256,8 +259,6 @@ GLOBAL_LIST_INIT(loadout_unrestricted_tags, list(LOADOUT_TAG_NO_FACTION, LOADOUT
 	if (sql_load)
 		gear_reset = FALSE
 
-		pref.gear_slot = text2num(pref.gear_slot)
-
 		if (istext(pref.gear_list))
 			try
 				pref.gear_list = json_decode(pref.gear_list)
@@ -270,18 +271,25 @@ GLOBAL_LIST_INIT(loadout_unrestricted_tags, list(LOADOUT_TAG_NO_FACTION, LOADOUT
 	if(!islist(pref.gear_list))
 		pref.gear_list = list()
 
-	if(!isnull(pref.gear_slot) && islist(pref.gear_list["[pref.gear_slot]"]))
-		pref.gear = pref.gear_list["[pref.gear_slot]"]
-	else
-	// old format, try to recover it.
-		if(!islist(pref.gear_list["1"]))
-			pref.gear = pref.gear_list.Copy()
-			pref.gear_list = list("1" = pref.gear)
-			pref.gear_slot = 1
-		else
-			pref.gear = list()
-			pref.gear_list = list("1" = pref.gear)
-			pref.gear_slot = 1
+	if(istext(pref.gear_slot))
+		pref.gear_slot = text2num(pref.gear_slot)
+	pref.gear_slot = sanitize_integer(pref.gear_slot, 1, GLOB.config.loadout_slots, 1)
+
+	// Empty SQL slots have no rows. A missing selected slot does not imply legacy data.
+	var/has_slot_format = FALSE
+	for(var/slot in pref.gear_list)
+		var/slot_number = istext(slot) ? text2num(slot) : null
+		if(isnum(slot_number) && slot_number >= 1 && slot == "[slot_number]")
+			has_slot_format = TRUE
+			break
+	if(length(pref.gear_list) && !has_slot_format)
+		// The legacy format stored gear names directly instead of numbered slots.
+		pref.gear_list = list("1" = pref.gear_list.Copy())
+		pref.gear_slot = 1
+
+	if(!islist(pref.gear_list["[pref.gear_slot]"]))
+		pref.gear_list["[pref.gear_slot]"] = list()
+	pref.gear = pref.gear_list["[pref.gear_slot]"]
 
 	for(var/gear_name in pref.gear)
 		if(!(gear_name in GLOB.gear_datums))
@@ -427,9 +435,17 @@ GLOBAL_VAR(loadout_ui_catalog)
 		var/list/tweaks = list()
 		for(var/datum/gear_tweak/tweak in G.gear_tweaks)
 			var/tweak_metadata = get_tweak_metadata(G, tweak)
+			var/is_insulation_tweak = istype(tweak, /datum/gear_tweak/thermal_insulation)
+			// Not every path option of a gear is necessarily insulated
+			if(is_insulation_tweak)
+				var/list/spawn_data = G.get_spawn_item_data(null, get_gear_metadata(G), null)
+				if(!G.is_path_thermally_insulated(spawn_data[1]))
+					continue
 			tweaks += list(list(
 				"label" = html_decode(strip_html(html_decode(tweak.get_contents(tweak_metadata)))) || "Customize",
 				"preview_color" = istype(tweak, /datum/gear_tweak/color) ? tweak_metadata : null,
+				"checkbox" = is_insulation_tweak,
+				"checked" = tweak_metadata == GEAR_TWEAK_INSULATION_REMOVED,
 				"topic" = list("gear" = G.display_name, "tweak" = REF(tweak))
 			))
 		chosen += list(list(
@@ -546,7 +562,7 @@ GLOBAL_VAR(loadout_ui_catalog)
 		var/datum/gear_tweak/tweak = locate(href_list["tweak"])
 		if(!tweak || !istype(gear) || !(tweak in gear.gear_tweaks))
 			return TOPIC_NOACTION
-		var/metadata = tweak.get_metadata(user, get_tweak_metadata(gear, tweak), null, gear.path)
+		var/metadata = tweak.get_metadata(user, get_tweak_metadata(gear, tweak), null, gear.path, get_gear_metadata(gear))
 		if(!metadata || !CanUseTopic(user))
 			return TOPIC_NOACTION
 		set_tweak_metadata(gear, tweak, metadata)
@@ -572,17 +588,17 @@ GLOBAL_VAR(loadout_ui_catalog)
 			if(pref.gear_slot < 1)
 				pref.gear_slot = GLOB.config.loadout_slots
 		// Set the currently selected gear to whatever's in the new slot
-		if(pref.gear_list["[pref.gear_slot]"])
-			pref.gear = pref.gear_list["[pref.gear_slot]"]
-		else
-			pref.gear = list()
+		if(!islist(pref.gear_list["[pref.gear_slot]"]))
 			pref.gear_list["[pref.gear_slot]"] = list()
+		pref.gear = pref.gear_list["[pref.gear_slot]"]
 		// Refresh?
 		return TOPIC_REFRESH_UPDATE_PREVIEW
 
 	else if(href_list["clear_loadout"])
 		pref.gear_modified = TRUE
-		pref.gear.Cut()
+		// Replace only this slot, even if old data shares a list with another slot.
+		pref.gear = list()
+		pref.gear_list["[pref.gear_slot]"] = pref.gear
 		return TOPIC_REFRESH_UPDATE_PREVIEW
 
 	else if(href_list["duplicate_loadout"])
@@ -741,6 +757,27 @@ GLOBAL_VAR(loadout_ui_catalog)
 	if(ispath(path, /obj/item/clothing/accessory))
 		gear_tweaks += list(GLOB.gear_tweak_accessory_slot)
 	fill_automatic_tags_on_item(src)
+
+/// Whether items of this path protect their wearer against the cold
+/datum/gear/proc/is_path_thermally_insulated(var/item_path)
+	if(!ispath(item_path, /obj/item))
+		return FALSE
+	var/obj/item/item_type = item_path
+	return initial(item_type.cold_protection) && !isnull(initial(item_type.min_cold_protection_temperature))
+
+/// Adds the tweak to remove thermal insulation, if the gear or any of its path options is insulated
+/datum/gear/proc/add_thermal_insulation_tweak()
+	var/list/possible_paths = list(path)
+	for(var/datum/gear_tweak/path/path_tweak in gear_tweaks)
+		for(var/option in path_tweak.valid_paths)
+			var/option_path = path_tweak.valid_paths[option]
+			// Faction path tweaks have a list of path and faction
+			possible_paths += islist(option_path) ? option_path[1] : option_path
+
+	for(var/possible_path in possible_paths)
+		if(is_path_thermally_insulated(possible_path))
+			gear_tweaks += GLOB.gear_tweak_thermal_insulation
+			return
 
 /datum/gear_data
 	var/path

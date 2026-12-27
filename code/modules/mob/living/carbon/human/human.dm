@@ -142,8 +142,6 @@
 	QDEL_NULL(wear_suit)
 	QDEL_NULL(wear_mask)
 	QDEL_NULL(back)
-	QDEL_NULL(l_hand)
-	QDEL_NULL(r_hand)
 	QDEL_NULL(wrists)
 	QDEL_NULL(pants)
 	// Do this last so the mob's stuff doesn't drop on del.
@@ -187,8 +185,8 @@
 			if(ishuman(victim) && !islesserform(M))
 				to_chat(src, SPAN_WARNING("You can't devour humanoids!"))
 				return FALSE
-			for(var/obj/item/grab/G in M.grabbed_by)
-				if(G && G.state < GRAB_NECK)
+			for(var/obj/item/grab/G as anything in M.grabbed_by)
+				if(!G.has_grab_flags(GRAB_RESTRAINS))
 					if(!silent)
 						to_chat(src, SPAN_WARNING("You need a tighter hold on \the [M]!"))
 					return FALSE
@@ -230,8 +228,9 @@
 
 	/// This needs to be updated to use signals.
 	var/holding_gps = FALSE
-	if(istype(src.get_active_hand(), /obj/item/gps) || istype(src.get_inactive_hand(), /obj/item/gps))
+	for(var/obj/item/device/gps in get_held_items())
 		holding_gps = TRUE
+		break
 
 	var/area/A = get_area(src)
 	var/area_name
@@ -239,7 +238,7 @@
 		area_name = get_area_display_name(A)
 		. += "[area_name]"
 		. += ""
-	if(A.area_blurb)
+	if(A?.area_blurb)
 		. += "[A.area_blurb]"
 		. += ""
 
@@ -268,7 +267,7 @@
 	var/obj/item/organ/internal/machine/internal_diagnostics/diagnostics = internal_organs_by_name[BP_DIAGNOSTICS_SUITE]
 	if(diagnostics)
 		if((diagnostics.get_integrity() < IPC_INTEGRITY_THRESHOLD_HIGH) || !diagnostics.is_broken())
-			. += "Temperature: [round(bodytemperature - T0C, 1)]°C"
+			. += "Temperature: [round(bodytemperature - T0C, 1)]Â°C"
 		else
 			. += "Temperature: E#RR"
 
@@ -378,7 +377,7 @@
 		return 1
 	if (istype(wear_suit, /obj/item/clothing/suit/straight_jacket))
 		return 1
-	return 0
+	return ..()
 
 /mob/living/carbon/human/show_inv(mob/user as mob)
 	if(!can_strip(user))
@@ -497,14 +496,14 @@
 	if(!(ground_zero in damage_areas))
 		damage_areas.Add(ground_zero) //sucks to suck, get more zappy time bitch
 
-	var/obj/item/organ/external/contact = get_organ(check_zone(ground_zero))
+	var/obj/item/organ/external/contact = get_organ(check_zone(ground_zero, src))
 	shock_damage *= get_siemens_coefficient_organ(contact)
 	// Stun severity depends on the insulated shock, before it decays along the arc.
 	var/effective_shock_damage = shock_damage
 
 	var/obj/item/organ/external/affecting
 	for (var/area in damage_areas)
-		affecting = get_organ(check_zone(area))
+		affecting = get_organ(check_zone(area, src))
 		var/emp_damage
 		switch(shock_damage)
 			if(-INFINITY to 5)
@@ -526,7 +525,7 @@
 		shock_damage *= 0.4
 		playsound(loc, SFX_SPARKS, 50, 1, -1)
 
-	if (effective_shock_damage > 15)
+	if (effective_shock_damage > 18)
 		visible_message(
 		SPAN_WARNING("[src] was shocked by the [source]!"),
 		SPAN_DANGER("You feel a powerful shock course through your body!"),
@@ -535,11 +534,18 @@
 		Stun(10)//This should work for now, more is really silly and makes you lay there forever
 		Weaken(10)
 
-	else
+	else if (effective_shock_damage > 1)
 		visible_message(
 		SPAN_WARNING("[src] was mildly shocked by the [source]."),
 		SPAN_WARNING("You feel a mild shock course through your body."),
 		SPAN_WARNING("You hear a light zapping.")
+		)
+
+	else
+		visible_message(
+		SPAN_WARNING("[src] resisted the shock from the [source]."),
+		SPAN_WARNING("You feel a tingle where the [source] touched your body."),
+		SPAN_WARNING("You hear a tiny spark.")
 		)
 
 	spark(loc, 5, GLOB.alldirs)
@@ -549,7 +555,7 @@
 /mob/living/carbon/human/Topic(href, href_list)
 	if (href_list["refresh"])
 		if((machine)&&(in_range(src, usr)))
-			show_inv(machine)
+			astype(machine, /mob).show_inv(usr)
 
 	if (href_list["mach_close"])
 		var/t1 = "window=[href_list["mach_close"]]"
@@ -630,7 +636,11 @@
 					read = 1
 					if(R.security.comments.len > 0)
 						for(var/comment in R.security.comments)
-							message += comment + "\n\n"
+							if(istype(comment, /datum/record/record_comment))
+								var/datum/record/record_comment/record_comment = comment
+								message += record_comment.as_html() + "\n\n"
+							else
+								message += comment + "\n\n"
 					else
 						message += "No comments found.\n"
 					message += "<a href='byond://?src=[REF(src)];secrecordadd=`'>\[Add Comment\]</a>"
@@ -654,10 +664,11 @@
 					return
 				if(istype(usr,/mob/living/carbon/human))
 					var/mob/living/carbon/human/U = usr
-					R.security.comments += "Made by [U.get_authentification_name()] ([U.get_assignment()]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOB.game_year]<BR>[t1]"
+					R.add_comment("security", t1, "[U.get_authentification_name()] ([U.get_assignment()])", U.ckey, get_id_card_character_id(U.GetIdCard()))
 				if(istype(usr,/mob/living/silicon/robot))
 					var/mob/living/silicon/robot/U = usr
-					R.security.comments += "Made by [U.name] ([U.mod_type] [U.braintype]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOB.game_year]<BR>[t1]"
+					R.add_comment("security", t1, "[U.name] ([U.mod_type] [U.braintype])", U.ckey)
+				SSrecords.onModify(R)
 
 	if (href_list["medical"])
 		if(hasHUD(usr,"medical"))
@@ -730,7 +741,11 @@
 					read = 1
 					if(R.medical.comments.len > 0)
 						for(var/comment in R.medical.comments)
-							message += comment + "\n\n"
+							if(istype(comment, /datum/record/record_comment))
+								var/datum/record/record_comment/record_comment = comment
+								message += record_comment.as_html() + "\n\n"
+							else
+								message += comment + "\n\n"
 					else
 						message += "No comments found.\n"
 					message += "<a href='byond://?src=[REF(src)];medrecordadd=`'>\[Add Comment\]</a>"
@@ -754,10 +769,11 @@
 					return
 				if(ishuman(usr))
 					var/mob/living/carbon/human/U = usr
-					R.medical.comments += "Made by [U.get_authentification_name()] ([U.get_assignment()]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOB.game_year]<BR>[t1]"
+					R.add_comment("medical", t1, "[U.get_authentification_name()] ([U.get_assignment()])", U.ckey, get_id_card_character_id(U.GetIdCard()))
 				if(isrobot(usr))
 					var/mob/living/silicon/robot/U = usr
-					R.medical.comments += "Made by [U.name] ([U.mod_type] [U.braintype]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOB.game_year]<BR>[t1]"
+					R.add_comment("medical", t1, "[U.name] ([U.mod_type] [U.braintype])", U.ckey)
+				SSrecords.onModify(R)
 
 	if(href_list["triagetag"])
 		if(hasHUD(usr, "medical"))
@@ -884,7 +900,7 @@
 
 	var/obj/item/organ/affecting = internal_organs_by_name[brain_tag]
 
-	target_zone = check_zone(target_zone)
+	target_zone = check_zone(target_zone, src)
 	if(!affecting || affecting.parent_organ != target_zone)
 		return 0
 
@@ -917,15 +933,14 @@
 
 	return TRUE
 
-/mob/living/carbon/human/abiotic(var/full_body = 0)
-	if(full_body && ((src.l_hand && !( src.l_hand.abstract )) || (src.r_hand && !( src.r_hand.abstract )) || (src.back || src.wear_mask || src.head || src.shoes || src.w_uniform || src.wear_suit || src.glasses || src.l_ear || src.r_ear || src.gloves)))
-		return 1
+/mob/living/carbon/human/abiotic(full_body = FALSE)
+	if (..())
+		return TRUE
 
-	if( (src.l_hand && !src.l_hand.abstract) || (src.r_hand && !src.r_hand.abstract) )
-		return 1
+	if(full_body && (head || shoes || w_uniform || wear_suit || glasses || l_ear || r_ear || gloves || pants || belt || s_store || wrists ))
+		return TRUE
 
-	return 0
-
+	return FALSE
 
 /mob/living/carbon/human/proc/check_dna()
 	dna.check_integrity(src)
@@ -946,20 +961,26 @@
 			xylophone=0
 	return
 
-/mob/living/carbon/human/proc/check_has_mouth()
+/mob/living/carbon/human/check_has_eyes()
+	var/obj/item/organ/internal/eyes = GET_INTERNAL_ORGAN(src, BP_EYES)
+	. = eyes?.is_usable()
+
+/mob/living/carbon/human/check_has_mouth()
 	// Look, it's not really a mouth, but you gotta do what you gotta do.
 	// Imagine the Bender shit from Futurama where he opens his stomach hatch and drops shit in there.
 	if(should_have_organ(BP_REACTOR))
 		var/obj/item/organ/internal/machine/reactor/reactor = internal_organs_by_name[BP_REACTOR]
 		if(reactor && (reactor.power_supply_type & POWER_SUPPLY_BIOLOGICAL))
 			return TRUE
-
-	// Todo, check stomach organ when implemented.
-	var/obj/item/organ/external/E = get_organ(BP_HEAD)
-	if(E && !E.is_stump())
-		var/obj/item/organ/external/head/H = E
-		if(!H.can_intake_reagents)
+		else
 			return FALSE
+	else
+		// Todo, check stomach organ when implemented.
+		var/obj/item/organ/external/E = get_organ(BP_HEAD)
+		if(E && !E.is_stump())
+			var/obj/item/organ/external/head/H = E
+			if(!H.can_intake_reagents)
+				return FALSE
 	return TRUE
 
 /mob/living/proc/empty_stomach()
@@ -1038,7 +1059,7 @@
 	if(!check_has_mouth() || isSynthetic() || !timevomit || !level || stat == DEAD || lastpuke)
 		return
 
-	if(chem_effects[CE_ANTIEMETIC])
+	if(chem_effects[CE_ANTIEMETIC] || (!deliberate && HAS_TRAIT(src, TRAIT_IRON_STOMACH)))
 		to_chat(src, SPAN_WARNING("You feel a very brief wave of nausea, but it quickly disapparates."))
 		return
 
@@ -1476,9 +1497,13 @@
 			remove_language(species.default_language)
 		// Clear out their species abilities.
 		species.remove_inherent_verbs(src)
+		if(species.name == SPECIES_REVENANT)
+			REMOVE_TRAIT(src, TRAIT_IGNORE_ELEVATION, SPECIES_REVENANT)
 		holder_type = null
 
 	species = GLOB.all_species[new_species]
+	if(!isipc(src))
+		ipc_custom_model = null
 
 	if(species.language)
 		add_language(species.language)
@@ -1542,7 +1567,7 @@
 	nutrition_loss = HUNGER_FACTOR * species.nutrition_loss_factor
 	hydration_loss = THIRST_FACTOR * species.hydration_loss_factor
 
-	default_lighting_alpha = species.default_lighting_alpha
+	default_lighting_cutoff = species.default_lighting_cutoff
 
 	speech_bubble_type = species.possible_speech_bubble_types[1]
 	if(typing_indicator)
@@ -1693,21 +1718,6 @@
 
 /mob/living/carbon/human/proc/get_bp_coverage(var/bp)
 	. = BASE_INJECTION_MOD
-	var/static/list/bp_to_coverage = list(
-		BP_HEAD = HEAD,
-		BP_EYES = EYES,
-		BP_MOUTH = FACE,
-		BP_CHEST = UPPER_TORSO,
-		BP_GROIN = LOWER_TORSO,
-		BP_L_ARM = (ARMS|ARM_LEFT),
-		BP_R_ARM = (ARMS|ARM_RIGHT),
-		BP_L_HAND = (HANDS|HAND_LEFT),
-		BP_R_HAND = (HANDS|HAND_RIGHT),
-		BP_L_LEG = (LEGS|LEG_LEFT),
-		BP_R_LEG = (LEGS|LEG_RIGHT),
-		BP_L_FOOT = (FEET|FOOT_LEFT),
-		BP_R_FOOT = (FEET|FOOT_RIGHT)
-	)
 	for(var/obj/item/C in list(wear_suit, head, wear_mask, w_uniform, gloves, shoes))
 		var/injection_modifier = BASE_INJECTION_MOD
 		if(C.item_flags & ITEM_FLAG_INJECTION_PORT)
@@ -1716,7 +1726,7 @@
 			injection_modifier = INJECTION_FAIL
 		if(. == SUIT_INJECTION_MOD && injection_modifier != INJECTION_FAIL) // don't reset it back to the base, unless it completely blocks
 			continue
-		if(C.body_parts_covered & bp_to_coverage[bp])
+		if(C.body_parts_covered & GLOB.bp_to_coverage[bp])
 			. = injection_modifier
 		if(. == INJECTION_FAIL)
 			return
@@ -2276,7 +2286,7 @@
 		if(was_looking_up)
 			return
 		var/turf/above = GET_TURF_ABOVE(T)
-		if(TURF_IS_MIMICING(above))
+		if(above?.can_look_through())
 			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_up(T, src, T)
 			if(QDELETED(observer))
 				return
@@ -2302,7 +2312,7 @@
 		clear_z_eye()
 		if(was_looking_down)
 			return
-		if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
+		if(T?.can_look_through() && GET_TURF_BELOW(T))
 			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
 			if(QDELETED(observer))
 				return
@@ -2313,7 +2323,7 @@
 			return
 		else
 			T = get_step(T, dir)
-			if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
+			if(T?.can_look_through() && GET_TURF_BELOW(T))
 				var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
 				if(QDELETED(observer))
 					return

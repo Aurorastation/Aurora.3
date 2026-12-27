@@ -144,7 +144,7 @@
 		if(QDELETED(thing) || !thing.simulated || (thing in exploded_atoms))
 			continue
 		var/obj/object = thing
-		if(istype(object) && object.hides_under_flooring() && !in_turf.is_plating())
+		if(istype(object) && object.uses_undertile() && in_turf.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 			continue
 		thing.ex_act(severity, direction)
 		log_explosion_hit(thing)
@@ -153,7 +153,7 @@
 				thing.explosion_throw(power, direction)
 			if(ismob(thing))
 				var/mob/affected_mob = thing
-				for(var/obj/item/held_item in list(affected_mob.l_hand, affected_mob.r_hand))
+				for(var/obj/item/held_item in affected_mob.get_held_items())
 					if(held_item && affected_mob.drop_from_inventory(held_item, in_turf))
 						held_item.explosion_throw(power, direction)
 
@@ -343,7 +343,7 @@
 			clamp(target.y + round(rand(-scatter, scatter)), 1, world.maxy),
 			target.z
 		)
-	throw_at(target, throw_distance, max(1, throw_distance * 2.5))
+	throw_at(target, throw_distance, max(1, throw_distance * 2.5), check_armor = BOMB)
 
 /mob/living/explosion_throw(power, direction)
 	if(anchored || !isturf(loc))

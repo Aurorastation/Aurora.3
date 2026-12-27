@@ -436,17 +436,19 @@
 	return ..()
 
 /obj/item/gun/energy/vaurca/typec/attack_hand(mob/user as mob)
-	if(loc != user)
-		var/mob/living/carbon/human/H = user
-		if(H.mob_size >= 30)
-			playsound(user, 'sound/weapons/saberon.ogg', 50, 1)
-			anchored = 1
-			to_chat(user, SPAN_NOTICE("\The [src] is now energised."))
-			icon_state = "megaglaive1"
-			..()
-			return
+	if(loc == user)
+		return ..()
+	var/mob/living/carbon/human/H = astype(user)
+	if(!H || H.mob_size < 30)
 		to_chat(user, SPAN_WARNING("\The [src] is far too large for you to pick up."))
 		return
+	. = ..()
+	// Energising anchors the lance, so only do it after a successful pickup.
+	if(user.is_holding(src))
+		playsound(user, 'sound/weapons/saberon.ogg', 50, 1)
+		anchored = TRUE
+		to_chat(user, SPAN_NOTICE("\The [src] is now energised."))
+		icon_state = "megaglaive1"
 
 /obj/item/gun/energy/vaurca/typec/dropped(mob/user)
 	..()
@@ -658,7 +660,7 @@
 
 /obj/item/laserpack/equipped(mob/user, slot)
 	..()
-	if(slot != slot_back) // if we're not wearing it, remove it
+	if(slot != slot_back_str) // if we're not wearing it, remove it
 		remove_gun()
 		user.update_inv_back()
 

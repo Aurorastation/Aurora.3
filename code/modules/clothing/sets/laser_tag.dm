@@ -75,6 +75,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/riot)
 /obj/item/clothing/head/helmet/riot/laser_tag
 	name = "laser tag helmet"
 	desc = "A helmet in the form of a riot helm, made for high-impact laser tag gameplay."
+	maxhealth = 200
 	icon = 'icons/obj/item/clothing/head/laser_tag.dmi'
 	icon_state = "helmet"
 	item_state = "helmet"

@@ -12,7 +12,7 @@
 	icon = 'icons/obj/holopad.dmi'
 	icon_state = "holopad0"
 	anchored = TRUE
-	layer = ABOVE_TILE_LAYER
+	layer = HIGH_TURF_LAYER
 
 	/// Have we been activated? If we have, we do not activate again.
 	var/activated = FALSE
@@ -138,6 +138,7 @@
 	activated = FALSE
 
 /obj/structure/environmental_storytelling_holopad/attack_hand(mob/user)
+	. = ..()
 	if(activated)
 		to_chat(user, SPAN_WARNING("\The [src] is already active!"))
 		return

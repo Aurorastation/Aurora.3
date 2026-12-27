@@ -37,7 +37,7 @@
 		var/obj/item/technomancer_core/core = new /obj/item/technomancer_core
 		if (core)
 			GLOB.technomancer_belongings.Add(core)
-			H.equip_or_collect(core, slot_in_backpack)
+			H.equip_or_collect(core, slot_in_backpack_str)
 		var/obj/item/technomancer_catalog/catalog = new /obj/item/technomancer_catalog
 		if (catalog)
 			catalog.bind_to_owner(H)

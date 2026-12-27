@@ -1,6 +1,7 @@
 /obj/item/clothing/head/helmet
 	name = "helmet"
 	desc = "Standard Security gear. Protects the head from impacts."
+	maxhealth = 250
 	icon_state = "helmet"
 	item_state = "helmet"
 	item_flags = ITEM_FLAG_THICK_MATERIAL
@@ -155,6 +156,7 @@
 /obj/item/clothing/head/helmet/formalcaptain
 	name = "parade hat"
 	desc = "No one in a commanding position should be without a perfect, white hat of ultimate authority."
+	maxhealth = 200
 	icon_state = "officercap"
 	has_storage = FALSE
 	flags_inv = 0
@@ -162,6 +164,7 @@
 /obj/item/clothing/head/helmet/riot
 	name = "riot helmet"
 	desc = "It's a helmet specifically designed to protect against close range attacks."
+	maxhealth = 300
 	icon = 'icons/obj/item/clothing/head/modular_armor_helmets.dmi'
 	contained_sprite = TRUE
 	icon_auto_adapt = TRUE
@@ -237,6 +240,7 @@
 /obj/item/clothing/head/helmet/ballistic
 	name = "ballistic helmet"
 	desc = "A helmet with reinforced plating to protect against ballistic projectiles."
+	maxhealth = 300
 	icon = 'icons/obj/item/clothing/head/modular_armor_helmets.dmi'
 	contained_sprite = TRUE
 	icon_state = "helm_ballistic"
@@ -274,6 +278,7 @@
 /obj/item/clothing/head/helmet/swat
 	name = "\improper SWAT helmet"
 	desc = "They're often used by highly trained Swat Members."
+	maxhealth = 300
 	icon_state = "swat"
 	item_state = "swat"
 	armor = list(
@@ -331,6 +336,7 @@
 /obj/item/clothing/head/helmet/gladiator
 	name = "gladiator helmet"
 	desc = "Ave, Imperator, morituri te salutant."
+	maxhealth = 200
 	icon_state = "gladiator"
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|BLOCKHAIR
 	body_parts_covered = HEAD|FACE
@@ -420,6 +426,7 @@
 /obj/item/clothing/head/helmet/tank
 	name = "padded cap"
 	desc = "A padded skullcap for those prone to bumping their heads against hard surfaces."
+	maxhealth = 200
 	icon_state = "tank"
 	flags_inv = BLOCKHEADHAIR
 	color = "#5f5f5f"

@@ -9,6 +9,8 @@
 	icon = 'icons/obj/containers/crate.dmi'
 	icon_state = "crate"
 	climbable = TRUE
+	climb_landing_stun = 0
+	surface_height = 14
 	build_amt = 10
 	slowdown = 0
 	open_sound = 'sound/machines/crate_open.ogg'
@@ -28,6 +30,13 @@
 	var/azimuth_angle_2 = 180 //in this context the azimuth angle for over 90 degree
 	var/radius_2 = 1.35
 	var/static/list/animation_math //assoc list with pre calculated values
+
+/obj/structure/closet/crate/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/climb_walkable)
+
+/obj/structure/closet/crate/get_climb_action_time()
+	return opened ? climb_action_time * 0.5 : climb_action_time
 
 /obj/structure/closet/crate/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -106,6 +115,8 @@
 ==========================
 */
 /obj/structure/closet/crate/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
+	if(can_walk_onto_surface(mover))
+		return TRUE
 	if(mover?.movement_type & PHASING)
 		return TRUE
 	if (istype(mover, /obj/structure/closet/crate))//Handle interaction with other crates
@@ -153,16 +164,20 @@
 		tablestatus = target
 
 	spawn(3)//Short spawn prevents things popping up where they shouldnt
-		switch (target)
-			if (ABOVE_TABLE)
-				layer = ABOVE_TABLE_LAYER
+		if(QDELETED(src) || tablestatus != target || istype(loc, /obj/structure/crate_shelf))
+			return
+		var/new_layer = initial(layer)
+		switch(target)
+			if(ABOVE_TABLE)
+				new_layer = ABOVE_TABLE_LAYER
 				pixel_y = 8
-			if (FALSE)
-				layer = initial(layer)
+			if(FALSE)
 				pixel_y = 0
-			if (UNDER_TABLE)
-				layer = BELOW_TABLE_LAYER
+			if(UNDER_TABLE)
+				new_layer = BELOW_TABLE_LAYER
 				pixel_y = -4
+		if(layer != new_layer)
+			update_closet_appearance(new_layer)
 
 //For putting on tables
 /obj/structure/closet/crate/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
@@ -190,7 +205,7 @@
 	if(anchored)
 		to_chat(user, SPAN_WARNING("\The [src] is secured in place."))
 		return FALSE
-	if(user.get_active_hand() || user.get_inactive_hand())
+	if(length(user.get_empty_hand_slots()) < 2)
 		to_chat(user, SPAN_WARNING("You need both hands free to lift \the [src]."))
 		return FALSE
 
@@ -199,10 +214,11 @@
 		to_chat(user, SPAN_WARNING("\The [src] is too heavy for you to lift."))
 		return FALSE
 
+	user.face_atom(src, TRUE)
 	user.visible_message(SPAN_NOTICE("\The [user] braces and starts lifting \the [src]..."), SPAN_NOTICE("You brace and start lifting \the [src]..."))
 	if(!do_after(user, 1 SECOND, src, DO_UNIQUE))
 		return FALSE
-	if(!user.Adjacent(src) || !isturf(loc) || opened || anchored || user.get_active_hand() || user.get_inactive_hand())
+	if(!user.Adjacent(src) || !isturf(loc) || opened || anchored || length(user.get_empty_hand_slots()) < 2)
 		return FALSE
 	if(user.get_lift_capacity() < get_effective_mass())
 		to_chat(user, SPAN_WARNING("\The [src] is now too heavy for you to lift."))
@@ -304,13 +320,13 @@
 	// possible to hoist, but take proportionally longer.
 	var/timeneeded = clamp(2 SECONDS * max(1, get_effective_mass() / user.get_lift_capacity()), 2 SECONDS, 15 SECONDS)
 
+	user.face_atom(table, TRUE)
 	if (tablestatus == ABOVE_TABLE && Adjacent(table))
 		//Sliding along a tabletop we're already on. Instant and silent
 		timeneeded = 0
 		return TRUE
 	if (timeneeded > 0)
 		user.visible_message("[user] starts hoisting \the [src] onto \the [table].", "You start hoisting \the [src] onto \the [table]. This will take about [timeneeded * 0.1] seconds.")
-		user.face_atom(src)
 		if (!do_after(user, timeneeded, src))
 			return FALSE
 		else
@@ -362,6 +378,9 @@
 	door_anim_time = 5
 	door_hinge_x = 5
 
+/obj/structure/closet/crate/coffin/get_surface_height()
+	return opened ? 0 : ..()
+
 /obj/structure/closet/crate/internals
 	name = "internals crate"
 	desc = "A internals crate."
@@ -382,12 +401,14 @@
 	desc = "A heavy, metal trashcart with wheels."
 	icon_state = "trashcart"
 	door_hinge_x = 2.5
+	movable_flags = MOVABLE_FLAG_WHEELED
 
 /obj/structure/closet/crate/miningcart
 	desc = "A mining cart. This one doesn't work on rails, but has to be dragged."
 	name = "mining cart"
 	icon_state = "miningcart"
 	door_hinge_x = 2.5
+	movable_flags = MOVABLE_FLAG_WHEELED
 
 /obj/structure/closet/crate/miningcart/ore/fill()
 	var/i_max = rand(3, 6)
@@ -558,11 +579,12 @@
 	new /obj/item/stack/material/aluminium/full(src)
 	new /obj/item/stack/material/aluminium/full(src)
 	new /obj/item/stack/material/plastic/full(src)
-	new /obj/item/stack/material/plasteel(src)
-	new /obj/item/stack/material/phoron(src)
-	new /obj/item/stack/material/plasteel(src)
-	new /obj/item/stack/material/uranium(src)
-	new /obj/item/stack/material/lead(src)
+	new /obj/item/stack/material/plasteel/ten(src)
+	new /obj/item/stack/material/phoron/ten(src)
+	new /obj/item/stack/material/phoron/ten(src)
+	new /obj/item/stack/material/plasteel/ten(src)
+	new /obj/item/stack/material/uranium/ten(src)
+	new /obj/item/stack/material/lead/ten(src)
 
 /obj/structure/closet/crate/tool
 	name = "tool crate"

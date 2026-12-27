@@ -20,8 +20,8 @@ ABSTRACT_TYPE(/obj/item/clothing/head/collectable)
 	desc = "Hiss hiss hiss!"
 	icon_state = "xenos"
 	item_state_slots = list(
-		slot_l_hand_str = "xenos_helm",
-		slot_r_hand_str = "xenos_helm"
+		BP_L_HAND = "xenos_helm",
+		BP_R_HAND = "xenos_helm"
 		)
 	body_parts_covered = HEAD|FACE|EYES
 
@@ -34,6 +34,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head/collectable)
 /obj/item/clothing/head/collectable/paper
 	name = "collectable paper hat"
 	desc = "What looks like an ordinary paper hat, is actually a rare and valuable collector's edition paper hat. Keep away from water, fire and Librarians."
+	default_material = MATERIAL_PAPER
 	icon_state = "paper"
 	item_state = "paper"
 	body_parts_covered = 0
@@ -87,8 +88,8 @@ ABSTRACT_TYPE(/obj/item/clothing/head/collectable)
 	contained_sprite = TRUE
 	icon_state = "flat_cap"
 	item_state_slots = list(
-		slot_l_hand_str = "detective",
-		slot_r_hand_str = "detective"
+		BP_L_HAND = "detective",
+		BP_R_HAND = "detective"
 		)
 
 /obj/item/clothing/head/collectable/pirate

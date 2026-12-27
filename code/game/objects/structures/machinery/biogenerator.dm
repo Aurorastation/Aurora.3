@@ -466,6 +466,11 @@ CONSTRUCTION
 	object = /obj/item/stack/material/cloth
 	cost = 50
 
+/singleton/biorecipe/construction/rubber
+	name = "Rubber"
+	object = /obj/item/stack/material/rubber
+	cost = 50
+
 /singleton/biorecipe/construction/cardboard
 	name = "Cardboard"
 	object = /obj/item/stack/material/cardboard
@@ -726,6 +731,7 @@ EMAG/ILLEGAL
 	biogen_win.open()
 
 /obj/structure/machinery/biogenerator/attack_hand(mob/user as mob)
+	. = ..()
 	interact(user)
 
 /obj/structure/machinery/biogenerator/proc/activate()

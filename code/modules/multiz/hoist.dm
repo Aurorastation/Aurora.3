@@ -2,13 +2,15 @@
 // Dost thou even hoist? //
 ///////////////////////////
 
-#define NORMAL_LAYER 3
-
 /obj/item/hoist_kit
 	name = "hoist kit"
 	desc = "A setup kit for a hoist that can be used to lift things. The hoist will deploy in the direction you're facing."
 	icon = 'icons/obj/hoists.dmi'
 	icon_state = "hoist_case"
+
+/obj/item/hoist_kit/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Use in hand to deploy the hoist in the direction you're facing."
 
 /obj/item/hoist_kit/attack_self(mob/user)
 	new /obj/structure/hoist (get_turf(user), user.dir)
@@ -20,13 +22,13 @@
 	desc = "A clamp used to safely lift (or lower) people or things."
 	icon = 'icons/obj/hoists.dmi'
 	icon_state = "hoist_hook"
+	mouse_opacity = MOUSE_OPACITY_ICON
 	var/obj/structure/hoist/source_hoist
-	can_buckle = TRUE
+	can_buckle = list(/mob/living)
 	anchored = TRUE
 
 /obj/effect/hoist_hook/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Use this on yourself to deploy the hoist in the direction you're facing."
 	. += "To load something onto the hook, click-drag the object you want to it to attach it."
 	. += "To remove something from the hook, click-drag the hook to a nearby turf."
 
@@ -35,6 +37,8 @@
 		return
 	if(source_hoist && source_hoist.hoistee)
 		source_hoist.check_consistency()
+		if(!source_hoist.hoistee)
+			return
 		source_hoist.hoistee.forceMove(get_turf(src))
 		user.visible_message(SPAN_NOTICE("[user] detaches \the [source_hoist.hoistee] from the hoist clamp."), SPAN_NOTICE("You detach \the [source_hoist.hoistee] from the hoist clamp."), SPAN_NOTICE("You hear something unclamp."))
 		source_hoist.release_hoistee()
@@ -53,7 +57,8 @@
 	if (source_hoist.hoistee)
 		to_chat(user, SPAN_NOTICE("\The [source_hoist.hoistee] is already attached to \the [src]!"))
 		return
-	source_hoist.attach_hoistee(AM, user)
+	if(!source_hoist.attach_hoistee(AM, user))
+		return
 	user.visible_message(SPAN_NOTICE("[user] attaches \the [AM] to \the [src]."), SPAN_NOTICE("You attach \the [AM] to \the [src]."), SPAN_NOTICE("You hear something clamp into place."))
 
 /obj/structure/hoist/proc/attach_hoistee(atom/movable/AM, mob/user)
@@ -61,12 +66,14 @@
 		user.drop_from_inventory(AM)
 	if (get_turf(AM) != get_turf(source_hook))
 		AM.forceMove(get_turf(source_hook))
-	hoistee = AM
 	if(ismob(AM))
-		source_hook.buckle(AM, user)
+		if(!source_hook.buckle(AM, user))
+			return FALSE
 		if(issilicon(AM))
 			AM.anchored = TRUE
+	hoistee = AM
 	source_hook.layer = AM.layer + 0.1
+	return TRUE
 
 /obj/effect/hoist_hook/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
 	..()
@@ -84,6 +91,8 @@
 		return
 
 	source_hoist.check_consistency()
+	if(!source_hoist.hoistee)
+		return
 
 	var/turf/desturf = over
 	source_hoist.hoistee.forceMove(desturf)
@@ -144,11 +153,14 @@
 		release_hoistee()
 
 /obj/structure/hoist/proc/release_hoistee()
-	if(ismob(hoistee))
-		source_hook.unbuckle(hoistee)
-	hoistee.anchored = initial(hoistee.anchored)
+	var/atom/movable/released = hoistee
+	if(!released)
+		return
+	if(ismob(released))
+		source_hook.unbuckle()
+	released.anchored = initial(released.anchored)
 	hoistee = null
-	layer = NORMAL_LAYER
+	source_hook.layer = initial(source_hook.layer)
 
 /obj/structure/hoist/proc/break_hoist()
 	if(broken)
@@ -190,6 +202,7 @@
 
 
 /obj/structure/hoist/attack_hand(mob/living/user)
+	. = ..()
 	if (!ishuman(user) || use_check_and_message(user, USE_DISALLOW_SILICONS))
 		return
 
@@ -273,5 +286,3 @@
 /atom/movable/proc/hoist_act(turf/dest)
 	forceMove(dest)
 	return TRUE
-
-#undef NORMAL_LAYER

@@ -33,8 +33,8 @@
 	name = "shield"
 	icon = 'icons/obj/weapons.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/weapons/lefthand_shield.dmi',
-		slot_r_hand_str = 'icons/mob/items/weapons/righthand_shield.dmi'
+		BP_L_HAND = 'icons/mob/items/weapons/lefthand_shield.dmi',
+		BP_R_HAND = 'icons/mob/items/weapons/righthand_shield.dmi'
 		)
 	var/base_block_chance = 50
 	recyclable = TRUE
@@ -177,8 +177,7 @@
 	if(istype(loc, /mob/living/carbon/human))
 		var/mob/living/carbon/human/H = loc
 		get_mob_overlay(H)
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
+		H.update_inv_hands()
 
 /obj/item/shield/energy/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot, main_call)
 	var/image/I = ..() //this will be the base icon
@@ -391,8 +390,7 @@
 
 	if(istype(user,/mob/living/carbon/human))
 		var/mob/living/carbon/human/H = user
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
+		H.update_inv_hands()
 
 	add_fingerprint(user)
 	return

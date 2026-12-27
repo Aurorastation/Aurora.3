@@ -102,7 +102,9 @@
 				var/mob/living/simple_animal/fauna = target
 				if(!fauna.sample_data)
 					return FALSE
-				vial.reagents.add_reagent(/singleton/reagent/biological_tissue, 10, fauna.sample_data)
+				var/sample_bonus = 0
+				SEND_SIGNAL(user, COMSIG_XENOBIO_FAUNA_HARVEST, fauna, null, &sample_bonus)
+				vial.reagents.add_reagent(/singleton/reagent/biological_tissue, 10 + sample_bonus, fauna.sample_data)
 				return TRUE
 			if(istype(target, /obj/structure/flora))
 				var/obj/structure/flora/flora = target
@@ -187,6 +189,7 @@
 		return
 
 /obj/structure/machinery/centrifuge/attack_hand(mob/user)
+	. = ..()
 
 	if(!LAZYLEN(samples))
 		to_chat(user, SPAN_WARNING("\The [src] has no samples to examine."))
@@ -304,6 +307,7 @@
 		return
 
 /obj/structure/machinery/spectrophotometer/attack_hand(mob/user)
+	. = ..()
 	if(open)
 		if(!sample)
 			to_chat(user, SPAN_WARNING("\The [src] has no samples to remove."))

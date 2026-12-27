@@ -1,4 +1,0 @@
-author: TheGreyWolf
-delete-after: True
-changes:
-  - bugfix: "Borgs can no longer bypass airlock access using shift-click or door control interfaces."
