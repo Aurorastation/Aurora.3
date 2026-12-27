@@ -128,15 +128,15 @@
 	tag_exterior_door = "[id_tag]_door_exterior"
 	tag_interior_door = "[id_tag]_door_interior"
 
-/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
-	. = ..()
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
 
 	if(distance > 1)
+		. += "You are too far away to get a better look."
 		return
 
-	if(!buildstage)
+	if(buildstage == 0)
 		. += "<br>There are no connected wires."
-		return
 
 	if(panel_open)
 		. += "<br>Maintenance panel is screwed open. You can use a multitool to link \the [src] into machinery buffer, which will let you \
@@ -148,7 +148,7 @@
 
 	if(deconstruction_protected)
 		to_chat(user, SPAN_WARNING("You cannot seem to get past the anti-tampering protections of this device!"))
-		return ..()
+		return
 
 	if(buildstage == 1 && default_deconstruction_screwdriver(user, attacking_item))
 		// default_deconstruction_screwdriver() handles the "panel_open" on/off
@@ -156,54 +156,76 @@
 		update_icon()
 		balloon_alert(user, "panel [panel_open ? "opened" : "closed"]")
 		SStgui.update_uis(src)
-		return TRUE
+		return
 
 	if(!panel_open)
-		balloon_alert(user, "you need the panel open first!")
-		return ..()
-
-	switch(buildstage)
-		if(1)
-
-			if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
-				var/obj/item/multitool/MT = attacking_item
-				MT.set_buffer(src)
-				to_chat(user, SPAN_NOTICE("You attach \the [src]'s linking node to \the [MT]'s machinery buffer."))
-				return TRUE
-
-			if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
-				if(program)
-					program.unset_master()
-					QDEL_NULL(program)
-				on = FALSE
-				update_icon()
-				balloon_alert(user, "cables removed")
-				new /obj/item/stack/cable_coil(get_turf(src), 5)
-				playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
-				buildstage = 0
-				SStgui.update_uis(src)
-				return TRUE
-
-		if(0)
-			if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
-				var/obj/item/stack/cable_coil/C = attacking_item
-				if(C.use(5))
-					balloon_alert(user, "cables inserted")
-					buildstage = 1
-					SStgui.update_uis(src)
-				else
-					balloon_alert(user, "insufficient cables, at least 5 needed")
-				return TRUE
-
-			else if(attacking_item.tool_behaviour == TOOL_WRENCH)
-				to_chat(user, "You remove the \the [src] assembly from the wall!")
-				var/turf/T = get_turf(src)
-				new /obj/item/frame/airlock_controller(T)
-				attacking_item.play_tool_sound(T, 50)
-				qdel(src)
-				return TRUE
+		balloon_alert(user, "open the panel first!")
+		return
 
 	return ..()
+
+// ------ Multitool act
+
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/multitool_act(mob/living/user, obj/item/tool)
+	if(buildstage != 1)
+		balloon_alert(user, "insert some cables first!")
+		return ITEM_INTERACT_SUCCESS
+
+	var/obj/item/multitool/MT = tool
+	MT.set_buffer(src)
+	to_chat(user, SPAN_NOTICE("You attach \the [src]'s linking node to \the [MT]'s machinery buffer."))
+	return ITEM_INTERACT_SUCCESS
+
+// ------ Wirecutter act
+
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/wirecutter_act(mob/living/user, obj/item/tool)
+	if(buildstage != 1)
+		balloon_alert(user, "there are no cables to cut!")
+		return ITEM_INTERACT_SUCCESS
+
+	if(program)
+		program.unset_master()
+		QDEL_NULL(program)
+
+	on = FALSE
+	update_icon()
+	balloon_alert(user, "cables removed")
+	new /obj/item/stack/cable_coil(get_turf(src), 5)
+	playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
+	buildstage = 0
+	SStgui.update_uis(src)
+
+	return ITEM_INTERACT_SUCCESS
+
+// ------ Cable act
+
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/cable_act(mob/living/user, obj/item/tool)
+	if(buildstage != 0)
+		balloon_alert(user, "the circuit is already wired!")
+		return ITEM_INTERACT_SUCCESS
+
+	var/obj/item/stack/cable_coil/C = tool
+	if(C.use(5))
+		balloon_alert(user, "cables inserted")
+		buildstage = 1
+		SStgui.update_uis(src)
+	else
+		balloon_alert(user, "insufficient cables, at least 5 needed")
+
+	return ITEM_INTERACT_SUCCESS
+
+// ------ Wrench act
+
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/wrench_act(mob/living/user, obj/item/tool)
+	if(buildstage != 0)
+		balloon_alert(user, "remove the wires first!")
+		return ITEM_INTERACT_SUCCESS
+
+	to_chat(user, "You remove the \the [src] assembly from the wall!")
+	var/turf/T = get_turf(src)
+	new /obj/item/frame/airlock_controller(T)
+	tool.play_tool_sound(T, 50)
+	qdel(src)
 
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/proc/get_linked_components()
 	var/list/links = list(

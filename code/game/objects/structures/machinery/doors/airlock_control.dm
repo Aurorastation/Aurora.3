@@ -181,15 +181,15 @@
 		SSradio.remove_object(src,frequency)
 	return ..()
 
-/obj/structure/machinery/airlock_sensor/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
-	. = ..()
+/obj/structure/machinery/airlock_sensor/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
 
 	if(distance > 1)
+		. += "You are too far away to get a better look."
 		return
 
-	if(!buildstage)
+	if(buildstage == 0)
 		. += "<br>There are no connected wires."
-		return
 
 	if(panel_open)
 		. += "<br>Maintenance panel is screwed open. You can use a multitool to link \the [src] to a device saved in machinery buffer."
@@ -218,7 +218,7 @@
 
 	if(deconstruction_protected)
 		to_chat(user, SPAN_WARNING("You cannot seem to get past the anti-tampering protections of this device!"))
-		return ..()
+		return
 
 	if(buildstage == 1 && default_deconstruction_screwdriver(user, attacking_item))
 		on = !on
@@ -226,62 +226,88 @@
 			previousPressure = null
 		update_icon()
 		balloon_alert(user, "panel [panel_open ? "opened" : "closed"]")
-		return TRUE
+		return
 
 	if(!panel_open)
-		balloon_alert(user, "you need the panel open first")
-		return ..()
+		balloon_alert(user, "open the panel first!")
+		return
 
-	switch(buildstage)
-		if(1)
-			if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
-				var/obj/item/multitool/MT = user.get_active_hand()
-				if(isrobot(user))
-					var/mob/living/silicon/robot/R = user
-					MT = R.return_multitool()
+	return ..()
 
-				var/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/AC = MT?.get_buffer()
-				if(!istype(AC))
-					to_chat(user, SPAN_WARNING("Current device in the buffer isn't a compatible for linking!"))
-					return
+// ------ Multitool act
 
-				var/selection = tgui_alert(user, "Select the side this sensor is located at.", "Airlock Sensor Configuration", list("Cancel", "Exterior", "Chamber"))
-				if(!selection || selection == "Cancel")
-					return
+/obj/structure/machinery/airlock_sensor/multitool_act(mob/living/user, obj/item/tool)
+	if(buildstage != 1)
+		balloon_alert(user, "insert some cables first!")
+		return ITEM_INTERACT_SUCCESS
 
-				if(selection == "Chamber")
-					id_tag = "[AC.id_tag]_sensor_chamber"
-				else
-					id_tag = "[AC.id_tag]_sensor_exterior"
+	var/obj/item/multitool/MT = user.get_active_hand()
+	if(isrobot(user))
+		var/mob/living/silicon/robot/R = user
+		MT = R.return_multitool()
 
-				balloon_alert(user, "airlock sensor linked")
-				set_frequency(AC.frequency)
-				master_tag = "[AC.id_tag]"
+	var/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/AC = MT?.get_buffer()
+	if(!istype(AC))
+		to_chat(user, SPAN_WARNING("Current device in the buffer isn't a compatible for linking!"))
+		return ITEM_INTERACT_SUCCESS
 
-			else if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
-				balloon_alert(user, "cables removed")
-				new/obj/item/stack/cable_coil(get_turf(src), 5)
-				playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
-				buildstage = 0
-				return
+	var/selection = tgui_alert(user, "Select the side this sensor is located at.", "Airlock Sensor Configuration", list("Cancel", "Exterior", "Chamber"))
+	if(!selection || selection == "Cancel")
+		return ITEM_INTERACT_SUCCESS
 
-		if(0)
-			if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
-				var/obj/item/stack/cable_coil/C = attacking_item
-				if (C.use(5))
-					balloon_alert(user, "cables inserted")
-					buildstage = 1
-				else
-					balloon_alert(user, "insufficient cables, at least 5 needed")
-				return TRUE
+	if(selection == "Chamber")
+		id_tag = "[AC.id_tag]_sensor_chamber"
+	else
+		id_tag = "[AC.id_tag]_sensor_exterior"
 
-			else if(attacking_item.tool_behaviour == TOOL_WRENCH)
-				to_chat(user, "You remove the \the [src] assembly from the wall!")
-				var/turf/T = get_turf(src)
-				new /obj/item/frame/airlock_sensor(T)
-				attacking_item.play_tool_sound(T, 50)
-				qdel(src)
-				return TRUE
+	balloon_alert(user, "airlock sensor linked")
+	set_frequency(AC.frequency)
+	master_tag = "[AC.id_tag]"
+
+	return ITEM_INTERACT_SUCCESS
+
+// ------ Wirecutter act
+
+/obj/structure/machinery/airlock_sensor/wirecutter_act(mob/living/user, obj/item/tool)
+	if(buildstage != 1)
+		balloon_alert(user, "there are no cables to cut!")
+		return ITEM_INTERACT_SUCCESS
+
+	balloon_alert(user, "cables removed")
+	new/obj/item/stack/cable_coil(get_turf(src), 5)
+	playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
+	buildstage = 0
+
+	return ITEM_INTERACT_SUCCESS
+
+// ------ Cable act
+
+/obj/structure/machinery/airlock_sensor/cable_act(mob/living/user, obj/item/tool)
+	if(buildstage != 0)
+		balloon_alert(user, "the circuit is already wired!")
+		return ITEM_INTERACT_SUCCESS
+
+	var/obj/item/stack/cable_coil/C = tool
+	if (C.use(5))
+		balloon_alert(user, "cables inserted")
+		buildstage = 1
+	else
+		balloon_alert(user, "insufficient cables, at least 5 needed")
+
+	return ITEM_INTERACT_SUCCESS
+
+// ------ Wrench act
+
+/obj/structure/machinery/airlock_sensor/wrench_act(mob/living/user, obj/item/tool)
+	if(buildstage != 0)
+		balloon_alert(user, "remove the wires first!")
+		return ITEM_INTERACT_SUCCESS
+
+	to_chat(user, "You remove the \the [src] assembly from the wall!")
+	var/turf/T = get_turf(src)
+	new /obj/item/frame/airlock_sensor(T)
+	tool.play_tool_sound(T, 50)
+	qdel(src)
 
 /obj/structure/machinery/airlock_sensor/attack_hand(mob/user)
 	. = ..()
@@ -380,23 +406,18 @@
 		SSradio.remove_object(src, frequency)
 	return ..()
 
-/obj/structure/machinery/access_button/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
-	. = ..()
+/obj/structure/machinery/access_button/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
 
 	if(distance > 1)
+		. += "You are too far away to get a better look."
 		return
 
-	if(!buildstage)
+	if(buildstage == 0)
 		. += "<br>There are no connected wires."
-		return
 
 	if(panel_open)
 		. += "<br>Maintenance panel is screwed open. You can use a multitool to link \the [src] to a device saved in machinery buffer."
-
-/obj/structure/machinery/access_button/proc/set_frequency(new_frequency)
-	SSradio.remove_object(src, frequency)
-	frequency = new_frequency
-	radio_connection = SSradio.add_object(src, frequency, RADIO_AIRLOCK)
 
 /obj/structure/machinery/access_button/update_icon()
 	ClearOverlays()
@@ -414,8 +435,9 @@
 
 	if(deconstruction_protected)
 		to_chat(user, SPAN_WARNING("You cannot seem to get past the anti-tampering protections of this device!"))
-		return ..()
+		return // cancels following tool_acts
 
+	// this isn't in screwdriver_act so we don't need to do panel check in every tool_act
 	if(buildstage == 1 && default_deconstruction_screwdriver(user, attacking_item))
 		on = !on
 		update_icon()
@@ -423,59 +445,85 @@
 		return
 
 	if(!panel_open)
-		balloon_alert(user, "you need the panel open first")
-		return ..()
+		balloon_alert(user, "open the panel first!")
+		return
 
-	switch(buildstage)
-		if(1)
-			if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
-				var/obj/item/multitool/MT = user.get_active_hand()
-				if(isrobot(user))
-					var/mob/living/silicon/robot/R = user
-					MT = R.return_multitool()
+	return ..()
 
-				var/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/AC = MT?.get_buffer()
-				if(!istype(AC))
-					to_chat(user, SPAN_WARNING("Current device in the buffer isn't a compatible for linking!"))
-					return
+// ------ Multitool act
 
-				var/selection = tgui_alert(user, "Select the side this button is located at.", "Access Button Configuration", list("Cancel", "Exterior", "Interior"))
-				if(!selection || selection == "Cancel")
-					return
+/obj/structure/machinery/access_button/multitool_act(mob/living/user, obj/item/tool)
+	if(buildstage != 1)
+		balloon_alert(user, "insert some cables first!")
+		return ITEM_INTERACT_SUCCESS
 
-				if(selection == "Interior")
-					command = "cycle_interior"
-				else
-					command = "cycle_exterior"
+	var/obj/item/multitool/MT = user.get_active_hand()
+	if(isrobot(user))
+		var/mob/living/silicon/robot/R = user
+		MT = R.return_multitool()
 
-				balloon_alert(user, "access button linked")
-				set_frequency(AC.frequency)
-				master_tag = "[AC.id_tag]"
+	var/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/AC = MT?.get_buffer()
+	if(!istype(AC))
+		to_chat(user, SPAN_WARNING("Current device in the buffer isn't a compatible for linking!"))
+		return ITEM_INTERACT_SUCCESS
 
-			else if(attacking_item.tool_behaviour == TOOL_WIRECUTTER)
-				balloon_alert(user, "cables removed")
-				new/obj/item/stack/cable_coil(get_turf(src), 5)
-				playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
-				buildstage = 0
-				return
+	var/selection = tgui_alert(user, "Select the side this button is located at.", "Access Button Configuration", list("Cancel", "Exterior", "Interior"))
+	if(!selection || selection == "Cancel")
+		return ITEM_INTERACT_SUCCESS
 
-		if(0)
-			if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
-				var/obj/item/stack/cable_coil/C = attacking_item
-				if (C.use(5))
-					balloon_alert(user, "cables inserted")
-					buildstage = 1
-				else
-					balloon_alert(user, "insufficient cables, at least 5 needed")
-				return TRUE
+	if(selection == "Interior")
+		command = "cycle_interior"
+	else
+		command = "cycle_exterior"
 
-			else if(attacking_item.tool_behaviour == TOOL_WRENCH)
-				to_chat(user, "You remove the \the [src] assembly from the wall!")
-				var/turf/T = get_turf(src)
-				new /obj/item/frame/access_button(T)
-				attacking_item.play_tool_sound(T, 50)
-				qdel(src)
-				return TRUE
+	balloon_alert(user, "access button linked")
+	set_frequency(AC.frequency)
+	master_tag = "[AC.id_tag]"
+
+	return ITEM_INTERACT_SUCCESS
+
+// ------ Wirecutter act
+
+/obj/structure/machinery/access_button/wirecutter_act(mob/living/user, obj/item/tool)
+	if(buildstage != 1)
+		balloon_alert(user, "there are no cables to cut!")
+		return ITEM_INTERACT_SUCCESS
+
+	balloon_alert(user, "cables removed")
+	new/obj/item/stack/cable_coil(get_turf(src), 5)
+	playsound(src.loc, 'sound/items/Wirecutter.ogg', 50, 1)
+	buildstage = 0
+
+	return ITEM_INTERACT_SUCCESS
+
+// ------ Cable act
+
+/obj/structure/machinery/access_button/cable_act(mob/living/user, obj/item/tool)
+	if(buildstage != 0)
+		balloon_alert(user, "the circuit is already wired!")
+		return ITEM_INTERACT_SUCCESS
+
+	var/obj/item/stack/cable_coil/C = tool
+	if (C.use(5))
+		balloon_alert(user, "cables inserted")
+		buildstage = 1
+	else
+		balloon_alert(user, "insufficient cables, at least 5 needed!")
+
+	return ITEM_INTERACT_SUCCESS
+
+// ------ Wrench act
+
+/obj/structure/machinery/access_button/wrench_act(mob/living/user, obj/item/tool)
+	if(buildstage != 0)
+		balloon_alert(user, "remove the wires first!")
+		return ITEM_INTERACT_SUCCESS
+
+	to_chat(user, "You remove the \the [src] assembly from the wall!")
+	var/turf/T = get_turf(src)
+	new /obj/item/frame/access_button(T)
+	tool.play_tool_sound(T, 50)
+	qdel(src)
 
 /obj/structure/machinery/access_button/attack_hand(mob/user)
 	. = ..()
@@ -498,14 +546,6 @@
 	SSradio.remove_object(src, frequency)
 	frequency = new_frequency
 	radio_connection = SSradio.add_object(src, frequency, RADIO_AIRLOCK)
-
-/obj/structure/machinery/access_button/Initialize()
-	. = ..()
-
-	if(SSradio)
-		set_frequency(frequency)
-
-	update_icon()
 
 /obj/structure/machinery/access_button/Destroy()
 	if(SSradio)
