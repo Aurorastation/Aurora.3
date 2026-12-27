@@ -1,3 +1,0 @@
-author: geeves
-changes:
-  - rscadd: "Cameras are now rendered in a TGUI picture-in-picture scene, instead of hijacking your main view."

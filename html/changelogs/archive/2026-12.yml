@@ -890,6 +890,21 @@
   - bugfix: Fixed some misc issues related to mechs, like hover thruster runtimes,
       power cell runtimes, burn and brute damage, etc
 2026-12-27:
+  DreamySkrell:
+  - refactor: Converted the mercenary shuttle's airlock to use the airlock map markers.
+  - bugfix: The mercenary shuttle's inner airlock doors now require syndicate access,
+      matching the outer ones.
+  Fenodyree:
+  - bugfix: Fixes scanner printout showing Grays instead of MilliGrays.
   GeneralCamo:
   - refactor: Gas heaters and freezers now use a delta-based process.
   - imageadd: Gas heaters and freezers now have panel sprites and emissives.
+  geeves:
+  - rscadd: Cameras are now rendered in a TGUI picture-in-picture scene, instead of
+      hijacking your main view.
+  kermit:
+  - rscdel: All cargo suppliers are now internal SCC suppliers. Removes or modifiers
+      various non-lore/external cargo suppliers.
+  rattydew:
+  - bugfix: Implemented several fixes for the Ecclesiastical Corvette off-ship.
+  - qol: Pants now layer below shirts by default.
