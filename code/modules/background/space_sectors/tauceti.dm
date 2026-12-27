@@ -7,8 +7,6 @@
 		"nanotrasen" = 0.8,
 		"orion" = 1,
 		"getmore" = 0.7,
-		"arizi" = 1.2,
-		"vysoka" = 1.2,
 		)
 
 	guaranteed_exoplanets = list(/obj/effect/overmap/visitable/sector/exoplanet/biesel)

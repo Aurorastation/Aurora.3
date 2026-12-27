@@ -285,8 +285,8 @@
 		qdel(P)
 		return 1
 
-	// Advance 0.5 IRL days: child loses 50% of its cost, parent loses 0
-	P.apply_decay(1000000 + (0.5 DAYS))
+	// Advance 18 IRL hours (half of 36h decay period): child loses 50% of its cost, parent loses 0
+	P.apply_decay(1000000 + (18 HOURS))
 	if(P.node_investments[parent.id] != parent.cost)
 		fail("Non-outermost parent node decayed unexpectedly")
 		qdel(P)
@@ -294,7 +294,7 @@
 
 	var/expected_half = child.cost - round(child.cost * 0.5)
 	if(P.node_investments[child.id] != expected_half)
-		fail("Expected child node to have [expected_half] pts after 0.5 days, got [P.node_investments[child.id]]")
+		fail("Expected child node to have [expected_half] pts after 18 hours, got [P.node_investments[child.id]]")
 		qdel(P)
 		return 1
 
@@ -314,8 +314,8 @@
 		return 1
 	qdel(R)
 
-	// Advance another 1.0 IRL day on P: child loses all remaining points and re-locks
-	P.apply_decay(P.last_decay_time + (1 DAYS))
+	// Advance another 36 IRL hours on P: child loses all remaining points and re-locks
+	P.apply_decay(P.last_decay_time + (36 HOURS))
 	if(child.id in P.node_investments)
 		fail("Child node should have been re-locked after losing all invested points")
 		qdel(P)

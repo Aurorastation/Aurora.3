@@ -132,7 +132,9 @@
 	if(!SSmapping.max_plane_offset)
 		return
 
-	active_offset = new_offset
+	if(active_offset != new_offset)
+		active_offset = new_offset
+		SEND_SIGNAL(src, COMSIG_GROUP_OFFSET_CHANGED, new_offset)
 
 	// Each time we go "down" a visual z level, we'll reduce the scale by this amount
 	// Chosen because mothblocks liked it, didn't cause motion sickness while also giving a sense of height
@@ -215,9 +217,11 @@
 /// This is because it's annoying to get turfs to position inside it correctly
 /// If you wanna try someday feel free, but I can't manage it
 /datum/plane_master_group/popup
+	/// The submap's deck stays fixed when the viewer's eye moves.
+	var/view_offset = 0
 
 /datum/plane_master_group/popup/build_planes_offset(datum/hud/source, new_offset, use_scale = TRUE, animate_transform = TRUE)
-	return ..(source, new_offset, FALSE, animate_transform)
+	return ..(source, view_offset, FALSE, animate_transform)
 
 /// Holds the main plane master
 /datum/plane_master_group/main

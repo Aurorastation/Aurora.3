@@ -1037,6 +1037,7 @@ By design, d1 is the smallest direction and d2 is the highest
 /obj/structure/noose/Initialize(mapload, param_color = null)
 	. = ..()
 	can_buckle = list(/mob/living/carbon/human)
+	AddElement(/datum/element/elevation, 8, affects_walkers = FALSE)
 	pixel_y += 16 //Noose looks like it's "hanging" in the air
 	over = image(icon, "noose_overlay")
 	over.layer = MOB_LAYER + 0.1
@@ -1068,7 +1069,6 @@ By design, d1 is the smallest direction and d2 is the highest
 		layer = MOB_LAYER
 		AddOverlays(over)
 		START_PROCESSING(SSprocessing, src)
-		M.pixel_y = initial(M.pixel_y) + 8 //rise them up a bit
 		M.dir = SOUTH
 	else
 		reset_plane_and_layer()
@@ -1076,7 +1076,6 @@ By design, d1 is the smallest direction and d2 is the highest
 		STOP_PROCESSING(SSprocessing, src)
 		pixel_x = initial(pixel_x)
 		M.pixel_x = initial(M.pixel_x)
-		M.pixel_y = initial(M.pixel_y)
 
 /obj/structure/noose/user_unbuckle(mob/living/user)
 
