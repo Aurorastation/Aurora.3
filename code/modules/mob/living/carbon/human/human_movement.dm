@@ -226,6 +226,8 @@
 	crawling_under_table = TRUE
 	table_crawl_old_layer = layer
 	layer = HIDING_MOB_LAYER
+	update_body_additional_images()
+	update_icon()
 
 /mob/living/carbon/human/proc/stop_crawling_under_table()
 	if(!crawling_under_table)
@@ -233,6 +235,8 @@
 	crawling_under_table = FALSE
 	layer = table_crawl_old_layer
 	table_crawl_old_layer = MOB_LAYER
+	update_body_additional_images()
+	update_icon()
 
 /mob/living/carbon/human/verb/search_nearby()
 	set name = "Search Nearby"

@@ -50,6 +50,7 @@
 	pickup_sound = 'sound/items/pickup/soda.ogg'
 	starts_with = list(/obj/item/reagent_containers/food/snacks/pineapple_ring = 6)
 	can_hold = list(/obj/item/reagent_containers/food/snacks/pineapple_ring)
+	color = null
 
 //cigarette papers
 /obj/item/storage/box/fancy/cigpaper

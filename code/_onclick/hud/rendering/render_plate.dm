@@ -275,12 +275,13 @@
 /atom/movable/screen/plane_master/rendering_plate/lighting/set_home(datum/plane_master_group/home)
 	. = ..()
 	if(home)
-		RegisterSignal(home, COMSIG_GROUP_HUD_CHANGED, PROC_REF(hud_changed))
-		hud_changed(null, null, home.our_hud)
+		RegisterSignal(home, COMSIG_GROUP_OFFSET_CHANGED, PROC_REF(on_offset_change))
+		offset_change(home.active_offset)
 
 /atom/movable/screen/plane_master/rendering_plate/lighting/show_to(mob/mymob)
 	. = ..()
-	if(!. || !mymob)
+	// Submaps supply their own lighting backdrops, sized to the map control.
+	if(!. || !mymob || home.map)
 		return
 	// This applies a backdrop to our lighting plane
 	// Why do plane masters need a backdrop sometimes? Read https://secure.byond.com/forum/?post=2141928
@@ -305,20 +306,12 @@
 
 /atom/movable/screen/plane_master/rendering_plate/lighting/hide_from(mob/oldmob)
 	. = ..()
-	if(!oldmob)
+	if(!oldmob || home.map)
 		return
 	oldmob.clear_fullscreen("lighting_backdrop_lit_[home.key]#[offset]")
 	oldmob.clear_fullscreen("lighting_backdrop_unlit_[home.key]#[offset]")
 
-/atom/movable/screen/plane_master/rendering_plate/lighting/proc/hud_changed(datum/source, datum/hud/old_hud, datum/hud/new_hud)
-	SIGNAL_HANDLER
-	if(old_hud)
-		UnregisterSignal(old_hud, COMSIG_HUD_OFFSET_CHANGED, PROC_REF(on_offset_change))
-	if(new_hud)
-		RegisterSignal(new_hud, COMSIG_HUD_OFFSET_CHANGED, PROC_REF(on_offset_change))
-	offset_change(new_hud?.current_plane_offset || 0)
-
-/atom/movable/screen/plane_master/rendering_plate/lighting/proc/on_offset_change(datum/source, old_offset, new_offset)
+/atom/movable/screen/plane_master/rendering_plate/lighting/proc/on_offset_change(datum/source, new_offset)
 	SIGNAL_HANDLER
 	offset_change(new_offset)
 
@@ -541,18 +534,10 @@
 	if(offset == 0)
 		return
 	if(home)
-		RegisterSignal(home, COMSIG_GROUP_HUD_CHANGED, PROC_REF(hud_changed))
-		hud_changed(null, null, home.our_hud)
+		RegisterSignal(home, COMSIG_GROUP_OFFSET_CHANGED, PROC_REF(on_offset_change))
+		offset_change(home.active_offset)
 
-/atom/movable/screen/plane_master/rendering_plate/master/proc/hud_changed(datum/source, datum/hud/old_hud, datum/hud/new_hud)
-	SIGNAL_HANDLER
-	if(old_hud)
-		UnregisterSignal(old_hud, COMSIG_HUD_OFFSET_CHANGED, PROC_REF(on_offset_change))
-	if(new_hud)
-		RegisterSignal(new_hud, COMSIG_HUD_OFFSET_CHANGED, PROC_REF(on_offset_change))
-	offset_change(new_hud?.current_plane_offset || 0)
-
-/atom/movable/screen/plane_master/rendering_plate/master/proc/on_offset_change(datum/source, old_offset, new_offset)
+/atom/movable/screen/plane_master/rendering_plate/master/proc/on_offset_change(datum/source, new_offset)
 	SIGNAL_HANDLER
 	offset_change(new_offset)
 
@@ -650,7 +635,7 @@
 	if(show_to)
 		show_to.screen += relay
 	if(offsetting_flags & OFFSET_RELAYS_MATCH_HIGHEST && home?.our_hud)
-		offset_relay(relay, home.our_hud.current_plane_offset)
+		offset_relay(relay, home.active_offset)
 	return relay
 
 /// Breaks a connection between this plane master, and the passed in place
