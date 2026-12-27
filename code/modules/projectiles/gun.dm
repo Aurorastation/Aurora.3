@@ -152,6 +152,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 	var/knife_x_offset = 0
 	var/knife_y_offset = 0
 
+	///The world time at which the gun can be fired again.
 	var/next_fire_time = 0
 
 	/// Index of the currently selected mode.
@@ -163,8 +164,11 @@ ABSTRACT_TYPE(/obj/item/gun)
 
 	// Wielding information
 	var/fire_delay_wielded
+	///How much the screen shakes when a gun is fired while wielded. Overwrites base recoil.
 	var/recoil_wielded
+	///The accuracy of a gun when held in two hands. Overwrites base accuracy.
 	var/accuracy_wielded
+	///If the gun is being held in two hands.
 	var/wielded = 0
 	/// Optional controller whose accuracy signals should be used when this gun is fired by a vehicle or other proxy mob.
 	var/tmp/mob/living/accuracy_user_override
@@ -1030,6 +1034,19 @@ ABSTRACT_TYPE(/obj/item/gun)
 /obj/item/offhand/dropped(mob/user)
 	. = ..()
 	unwield()
+
+/obj/item/offhand/resolve_attackby(atom/A, mob/user, click_parameters)
+	return TRUE
+
+/obj/item/offhand/forceMove(atom/destination)
+	if(QDELETED(src))
+		return FALSE
+	return ..()
+
+/obj/item/offhand/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(!QDELETED(src) && !reservation)
+		unwield()
 
 /obj/item/offhand/Destroy()
 	if(reservation)

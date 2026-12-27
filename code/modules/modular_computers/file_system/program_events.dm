@@ -11,6 +11,11 @@
 		return TRUE
 	return FALSE
 
+/// The computer keeps its TGUI window when switching programs. Release any foreground-only resources here.
+/datum/computer_file/program/proc/background_program()
+	SHOULD_CALL_PARENT(TRUE)
+	program_state = PROGRAM_STATE_BACKGROUND
+
 // Use this proc to kill the program. Designed to be implemented by each program if it requires on-quit logic, such as the NTNRC client.
 /datum/computer_file/program/proc/kill_program(var/forced = 0)
 	program_state = PROGRAM_STATE_KILLED
