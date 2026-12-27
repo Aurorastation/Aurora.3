@@ -32,7 +32,7 @@
 /mob/proc/equip_to_slot_if_possible(obj/item/item_to_equip, slot, delete_on_fail = FALSE, disable_warning = FALSE, redraw_mob = TRUE, bypass_blocked_check = FALSE, assisted_equip = FALSE)
 	SHOULD_NOT_SLEEP(TRUE)
 
-	if(!istype(item_to_equip) || !slot)
+	if(!istype(item_to_equip) || QDELETED(item_to_equip) || !slot)
 		return FALSE
 	if(item_to_equip.item_flags & ITEM_FLAG_NO_MOVE) //Cannot move ITEM_FLAG_NO_MOVE items from one inventory slot to another. Cannot do canremove here because then BSTs spawn naked.
 		return FALSE
@@ -47,7 +47,7 @@
 	var/obj/item/current_item_in_slot = get_equipped_item(slot)
 	if(bypass_blocked_check || canUnEquip(current_item_in_slot))
 		equip_to_slot(item_to_equip, slot, redraw_mob, assisted_equip) //This proc should not ever fail.
-		return TRUE
+		return !QDELETED(item_to_equip)
 
 //This is an UNSAFE proc. It merely handles the actual job of equipping. All the checks on whether you can or can't eqip need to be done before! Use mob_can_equip() for that task.
 //In most cases you will want to use equip_to_slot_if_possible()
@@ -324,7 +324,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 /mob/proc/drop_from_inventory(var/obj/item/W, var/atom/target, update_icons = TRUE, force = FALSE)
 	if(W)
 		remove_from_mob(W)
-		if(!(W && W.loc))
+		if(QDELETED(W) || !W.loc)
 			return TRUE
 		if(target)
 			W.forceMove(target)
@@ -442,10 +442,12 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 //This function is an unsafe proc used to prepare an item for being moved to a slot, or from a mob to a container
 //It should be equipped to a new slot or forcemoved somewhere immediately after this is called
 /mob/proc/prepare_for_slotmove(obj/item/I)
-	if(!canUnEquip(I))
+	if(QDELETED(I) || !canUnEquip(I))
 		return 0
 
 	src.u_equip(I)
+	if(QDELETED(I))
+		return FALSE
 	if (src.client)
 		src.client.screen -= I
 	I.reset_plane_and_layer()
@@ -453,7 +455,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 
 	I.on_slotmove(src)
 
-	return 1
+	return !QDELETED(I)
 
 
 ///Attemps to remove an object on a mob
@@ -465,14 +467,21 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 		src.client.screen -= O
 	O.reset_plane_and_layer()
 	O.screen_loc = null
+	// Unequipping can delete a supporting grip; destruction also calls this proc.
+	if(QDELETED(O))
+		return 1
 	if(istype(O, /obj/item))
 		var/obj/item/I = O
 		I.forceMove(src.loc)
-		I.dropped(src)
+		if(!QDELETED(I))
+			I.dropped(src)
 	return 1
 
 /mob/proc/drop_held_items()
-	for(var/thing in get_held_items())
+	for(var/obj/item/thing in get_held_items())
+		// Dropping the primary item can delete another entry in this snapshot.
+		if(QDELETED(thing) || !is_holding(thing))
+			continue
 		unEquip(thing)
 
 //Returns the item equipped to the specified slot, if any.
@@ -577,6 +586,8 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 		if(ishuman(target))
 			var/mob/living/carbon/human/H = target
 			if(H.in_throw_mode && H.a_intent == I_HELP && unEquip(I))
+				if(QDELETED(I))
+					return TRUE
 				I.on_give(src, target)
 				if(!QDELETED(I)) // if on_give deletes the item, we don't want runtimes below
 					H.put_in_hands(I) // If this fails it will just end up on the floor, but that's fitting for things like dionaea.
@@ -606,6 +617,8 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 			return TRUE
 
 	if(!unEquip(item) && !ismob(item)) //ismob override is here for grab throwing mobs
+		return TRUE
+	if(QDELETED(item))
 		return TRUE
 
 	if(is_pacified())

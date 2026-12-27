@@ -62,6 +62,7 @@
 	if(!full)
 		// Both horizontal panes must occlude people on their northern side.
 		layer = (dir == SOUTH || dir == NORTH) ? ABOVE_HUMAN_LAYER : initial(layer)
+		update_emissive_block()
 	QUEUE_SMOOTH(src)
 
 /obj/structure/window/on_death(damage, damage_flags, damage_type, armor_penetration, obj/weapon, message)

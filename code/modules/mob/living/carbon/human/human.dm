@@ -1502,6 +1502,8 @@
 		holder_type = null
 
 	species = GLOB.all_species[new_species]
+	if(!isipc(src))
+		ipc_custom_model = null
 
 	if(species.language)
 		add_language(species.language)
