@@ -878,11 +878,11 @@
 			dizziness = max(0, dizziness - 15)
 			jitteriness = max(0, jitteriness - 15)
 			drowsiness = max(0, drowsiness - 5)
-			adjustHalLoss(-0.3 * seconds_per_tick)
+			adjustHalLoss(-0.4 * seconds_per_tick)
 		else
 			dizziness = max(0, dizziness - 3)
 			jitteriness = max(0, jitteriness - 3)
-			adjustHalLoss(-0.1 * seconds_per_tick)
+			adjustHalLoss(-0.2 * seconds_per_tick)
 
 		//Other
 		handle_statuses()
@@ -1299,7 +1299,7 @@
 	if(traumatic_shock == 0 && shock_stage == 0) //If there is still no pain or shock after calculating it, return.
 		return
 
-	if(traumatic_shock >= min(30, shock_stage)) //If pain is over 30 and more than shock stage, increase shock stage.
+	if(traumatic_shock >= max(30, shock_stage)) //If pain is over 30 and more than shock stage, increase shock stage.
 		shock_stage += 1
 	else if (!is_asystole)
 		shock_stage = min(shock_stage, 160)
