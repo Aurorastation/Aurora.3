@@ -74,8 +74,8 @@
 
 
 /obj/effect/effect/water/Move(turf/newloc)
-	if(newloc.density)
-		return 0
+	if(!newloc || newloc.density)
+		return FALSE
 	. = ..()
 
 /obj/effect/effect/water/Collide(atom/A)

@@ -387,6 +387,43 @@
 	stack_origin_tech = list(TECH_BLUESPACE = 2, TECH_MATERIAL = 6, TECH_PHORON = 4)
 	stack_type = null
 
+/singleton/material/sand
+	name = "sand"
+	stack_type = /obj/item/stack/material/sand
+	icon_colour = "#e2dbb5"
+	icon_base = "stone"
+	door_icon_base = "stone"
+	shard_type = SHARD_NONE
+	shard_can_repair = FALSE
+	integrity = 10
+	hardness = 0
+	protectiveness = 0
+	conductive = FALSE
+	conductivity = 0
+	melting_point = T0C + 2000
+	value = 0.8
+	sheet_singular_name = "handful"
+	sheet_plural_name = "handfuls"
+	drop_sound = 'sound/items/drop/paper.ogg'
+	pickup_sound = 'sound/items/pickup/paper.ogg'
+
+/singleton/material/snow
+	name = "snow"
+	stack_type = /obj/item/stack/snow
+	icon_colour = COLOR_WHITE
+	shard_type = SHARD_NONE
+	shard_can_repair = FALSE
+	hardness = 0
+	protectiveness = 0
+	conductive = FALSE
+	conductivity = 0
+	melting_point = T0C
+	value = 0.2
+	sheet_singular_name = "pile"
+	sheet_plural_name = "piles"
+	drop_sound = 'sound/items/drop/paper.ogg'
+	pickup_sound = 'sound/items/pickup/paper.ogg'
+
 /singleton/material/stone
 	name = "sandstone"
 	stack_type = /obj/item/stack/material/sandstone

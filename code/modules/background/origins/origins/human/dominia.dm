@@ -81,11 +81,11 @@
 
 /singleton/origin_item/origin/caria/on_apply(mob/living/carbon/human/H)
 	. = ..()
-	H.default_lighting_alpha = LIGHTING_PLANE_ALPHA_VERY_VISIBLE
+	H.default_lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 
 /singleton/origin_item/origin/caria/on_remove(mob/living/carbon/human/H)
 	. = ..()
-	H.default_lighting_alpha = H.species.default_lighting_alpha
+	H.default_lighting_cutoff = H.species.default_lighting_cutoff
 
 /singleton/origin_item/origin/imperial_frontier
 	name = "Imperial Frontier"
