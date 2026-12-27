@@ -555,11 +555,6 @@
 	frequency = new_frequency
 	radio_connection = SSradio.add_object(src, frequency, RADIO_AIRLOCK)
 
-/obj/structure/machinery/access_button/Destroy()
-	if(SSradio)
-		SSradio.remove_object(src, frequency)
-	return ..()
-
 // ------ Access button subtypes
 
 /obj/structure/machinery/access_button/airlock_interior
