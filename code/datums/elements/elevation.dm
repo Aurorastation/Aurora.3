@@ -10,12 +10,16 @@
 	var/list/source_lower_heights = list()
 	var/list/source_surfaces = list()
 
-/// Sets the pixel_z shift for mobs on the anchor turf and, when supplied, on the rest of the footprint.
-/datum/element/elevation/Attach(datum/target, pixel_shift = 12, lower_pixel_shift = 0)
+/// Sets the support height and optionally contributes it to the anchor turf and the rest of the footprint.
+/datum/element/elevation/Attach(datum/target, pixel_shift = 12, lower_pixel_shift = 0, affects_walkers = TRUE)
 	var/obj/source = target
-	if(!istype(source) || !isnum(pixel_shift) || pixel_shift <= 0)
+	if(!istype(source) || !isnum(pixel_shift) || !pixel_shift || (affects_walkers && pixel_shift < 0))
 		return ELEMENT_INCOMPATIBLE
 	. = ..()
+	source.elevation_support_height = pixel_shift
+	if(!affects_walkers)
+		source.buckled?.update_surface_elevation()
+		return
 	source_heights[source] = pixel_shift
 	if(lower_pixel_shift > 0)
 		source_lower_heights[source] = lower_pixel_shift
@@ -24,10 +28,12 @@
 
 /datum/element/elevation/Detach(datum/target)
 	var/obj/source = target
+	source.elevation_support_height = 0
 	UnregisterSignal(source, COMSIG_MOVABLE_MOVED)
 	unregister_surfaces(source)
 	source_heights -= source
 	source_lower_heights -= source
+	source.buckled?.update_surface_elevation()
 	return ..()
 
 /datum/element/elevation/proc/on_source_moved(obj/source, atom/old_loc)
@@ -101,20 +107,47 @@
 /turf/proc/refresh_elevation()
 	for(var/mob/living/living in src)
 		living.update_surface_elevation()
+	for(var/obj/vehicle/vehicle in src)
+		vehicle.update_surface_elevation()
 
-/mob/living
-	/// Current contribution from the walking surface to pixel_z.
+/atom/movable
+	/// Current contribution from the walking surface or buckle support to pixel_z.
 	var/surface_elevation = 0
 
-/mob/living/proc/update_surface_elevation(animate_step = FALSE)
+/atom/movable/reset_offsets(anim_time = 2)
+	. = ..()
+	pixel_z += surface_elevation
+
+/atom/movable/proc/get_buckle_elevation()
+	return 0
+
+/obj
+	/// Occupant height supplied by an attached elevation element.
+	var/elevation_support_height = 0
+
+/obj/get_buckle_elevation()
+	return elevation_support_height
+
+/mob/living/get_buckle_elevation()
+	return surface_elevation
+
+/obj/vehicle/get_buckle_elevation()
+	return surface_elevation + ..()
+
+/obj/vehicle/update_surface_elevation(animate_step = FALSE)
 	var/turf/surface = loc
-	if(HAS_TRAIT(src, TRAIT_IGNORE_ELEVATION))
-		set_surface_elevation(0)
-		return
-	// Keep the mob aligned with its bed or other buckle object, even if another object raises the same turf.
-	if(buckled_to && !istype(buckled_to, /obj/vehicle))
-		set_surface_elevation(0)
-		return
+	set_surface_elevation(isturf(surface) ? surface.get_surface_elevation() : 0, animate_step)
+
+/atom/movable/proc/update_surface_elevation(animate_step = FALSE)
+	var/height = 0
+	if(isturf(loc) && buckled_to?.loc == loc && !HAS_TRAIT(src, TRAIT_IGNORE_ELEVATION))
+		height = buckled_to.get_buckle_elevation()
+	set_surface_elevation(height, animate_step)
+
+/mob/living/update_surface_elevation(animate_step = FALSE)
+	if(buckled_to || HAS_TRAIT(src, TRAIT_IGNORE_ELEVATION))
+		return ..()
+	var/turf/surface = loc
 	set_surface_elevation(isturf(surface) ? surface.get_surface_elevation() : 0, animate_step)
 
 /mob/living/proc/on_surface_elevation_state_changed()
@@ -122,7 +155,7 @@
 	update_surface_elevation()
 
 /// Applies or reverts the walking surface's contribution to pixel_z.
-/mob/living/proc/set_surface_elevation(height, animate_step = FALSE)
+/atom/movable/proc/set_surface_elevation(height, animate_step = FALSE)
 	if(height == surface_elevation)
 		return
 	var/height_change = height - surface_elevation
@@ -131,3 +164,5 @@
 		animate(src, pixel_z = height_change, time = 0.2 SECONDS, flags = ANIMATION_RELATIVE | ANIMATION_PARALLEL)
 	else
 		pixel_z += height_change
+	if(buckled?.buckled_to == src && buckled.loc == loc)
+		buckled.update_surface_elevation(animate_step)

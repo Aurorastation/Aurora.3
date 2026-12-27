@@ -1,0 +1,7 @@
+author: Fenodyree
+
+changes:
+  - bugfix: "Fixed burst fire increasing accuracy instead of decreasing it."
+  - bugfix: "Fixes ballistic wielded accuracy being 2 points higher than intended."
+  - bugfix: "Fixes lasers not being more accurate than ballistics."
+  - bugfix: "Fixes the Jingwa (security rifle) having a burst mode half the speed of all other rifles."
