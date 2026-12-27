@@ -424,15 +424,15 @@ ABSTRACT_TYPE(/obj/structure/machinery/power/apc)
 		if(!(stat & (BROKEN|MAINT)) && update_state & UPDATE_ALLGOOD)
 			AddOverlays(icon_overlays_lock[locked+1])
 			AddOverlays(icon_overlays_charging[charging+1])
-			AddOverlays(emissive_appearance(icon, "apc-cover-0"))
-			AddOverlays(emissive_appearance(icon, "apc-charge-0"))
+			AddOverlays(emissive_appearance(icon, "apc-cover-0", src))
+			AddOverlays(emissive_appearance(icon, "apc-charge-0", src))
 			if(operating)
 				AddOverlays(icon_overlays_equipment[equipment+1])
 				AddOverlays(icon_overlays_lighting[lighting+1])
 				AddOverlays(icon_overlays_environ[environ+1])
-				AddOverlays(emissive_appearance(icon, "apcoequip-0"))
-				AddOverlays(emissive_appearance(icon, "apcolight-0"))
-				AddOverlays(emissive_appearance(icon, "apcoenv-0"))
+				AddOverlays(emissive_appearance(icon, "apcoequip-0", src))
+				AddOverlays(emissive_appearance(icon, "apcolight-0", src))
+				AddOverlays(emissive_appearance(icon, "apcoenv-0", src))
 
 	if(update & 3)
 		if(update_state & UPDATE_BLUESCREEN)
@@ -640,7 +640,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/power/apc)
 		if(!T)
 			to_chat(user, SPAN_WARNING("There is no valid location for the APC power terminal."))
 			return
-		if(!T.is_plating())
+		if(T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 			to_chat(user, SPAN_WARNING("You must remove the floor plating in front of the APC first."))
 			return
 		var/obj/item/stack/cable_coil/C = attacking_item
@@ -669,7 +669,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/power/apc)
 		if(!T)
 			to_chat(user, SPAN_WARNING("The APC power terminal is not in a valid location."))
 			return
-		if(!T.is_plating())
+		if(T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 			to_chat(user, SPAN_WARNING("You must remove the floor plating in front of the APC first."))
 			return
 		user.visible_message(SPAN_WARNING("[user.name] dismantles the power terminal from [src]."), \

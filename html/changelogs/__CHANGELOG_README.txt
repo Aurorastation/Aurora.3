@@ -1,5 +1,7 @@
 Changelogs are included with commits as text .yml files created individually by the committer. If you want to create a changelog entry you create a .yml file in the /changelogs directory; nothing else needs to be touched unless you are a maintainer.
 
+After a changelog is successfully merged into the archive, its source .yml file is always removed. The example.yml template is not processed or removed.
+
 #######################################################
 
 TO MAKE A CHANGELOG .YML ENTRRY

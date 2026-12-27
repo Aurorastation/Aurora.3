@@ -42,7 +42,7 @@
 /// Raised on a human while calculating movement delay: (&movement_tally_modifier)
 #define COMSIG_GET_MOVEMENT_TALLY "get_movement_tally"
 
-/// Raised on a human while calculating their chance to slip: ()
+/// Raised on a human while calculating their chance to slip: (&prob_slip)
 #define COMSIG_GET_SLIP_MODIFIERS "get_slip_modifiers"
 	/// Prevents the human from slipping.
 	#define COMPONENT_PREVENT_SLIP (1<<0)
@@ -84,6 +84,15 @@
 
 /// Signal raised at the end of a mob's vision update to check if signals wish to supplement their own huds.
 #define COMSIG_MOB_UPDATE_VISION "mob_update_vision"
+
+/// Sent when a mob's sight flags change: (new_sight, old_sight)
+#define COMSIG_MOB_SIGHT_CHANGE "mob_sight_changed"
+
+/// Sent when a mob's see_invisible value changes: (new_see_invisible, old_see_invisible)
+#define COMSIG_MOB_SEE_INVIS_CHANGE "mob_see_invis_changed"
+
+/// Sent after a mob's HUD has rebuilt its screen contents.
+#define COMSIG_MOB_HUD_REFRESHED "mob_hud_refreshed"
 
 /// From /mob/reset_view(): (list/view_target). Replace view_target[1] to supply a remote eye.
 #define COMSIG_MOB_RESET_VIEW "mob_reset_view"

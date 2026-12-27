@@ -78,6 +78,7 @@
 			icon_state = "[initial(icon_state)]-closed"
 		else
 			icon_state = "[initial(icon_state)]-working"
+			AddOverlays(emissive_appearance(icon, "[icon_state]-e", src))
 		return
 	else
 		name = initial(name)
@@ -120,7 +121,7 @@
 		to_chat(usr, SPAN_WARNING("The scanner is already occupied!"))
 		return
 	usr.client.perspective = EYE_PERSPECTIVE
-	usr.client.eye = src
+	usr.client.set_eye(src)
 	usr.forceMove(src)
 	occupant = usr
 	update_use_power(POWER_USE_ACTIVE)
@@ -137,7 +138,7 @@
 
 	last_occupant_name = occupant.name
 	if (occupant.client)
-		occupant.client.eye = occupant.client.mob
+		occupant.client.set_eye(occupant.client.mob)
 		occupant.client.perspective = MOB_PERSPECTIVE
 	occupant.forceMove(loc)
 	occupant = null
@@ -157,7 +158,7 @@
 		if (do_mob(user, victim, 3 SECONDS, needhand = FALSE))
 			if (victim.client)
 				victim.client.perspective = EYE_PERSPECTIVE
-				victim.client.eye = src
+				victim.client.set_eye(src)
 			victim.forceMove(src)
 			occupant = victim
 			update_use_power(POWER_USE_ACTIVE)
@@ -194,7 +195,7 @@
 			LB.user_unbuckle(user)
 		if (L.client)
 			L.client.perspective = EYE_PERSPECTIVE
-			L.client.eye = src
+			L.client.set_eye(src)
 		L.forceMove(src)
 		occupant = L
 		update_use_power(POWER_USE_ACTIVE)
@@ -289,7 +290,7 @@
 	if(connected)
 		if(connected.stat & BROKEN || connected.stat & NOPOWER)
 			return
-		AddOverlays(emissive_appearance(icon, "[icon_state]_lights"))
+		AddOverlays(emissive_appearance(icon, "[icon_state]_lights", src))
 		AddOverlays("[icon_state]_lights")
 
 /obj/structure/machinery/body_scanconsole/Initialize()
@@ -391,6 +392,8 @@
 		"name" = null,
 		"species" = null,
 		"brain_activity" = null,
+		"hearing" = null,
+		"hearing_color" = null,
 		"pulse" = null,
 		"blood_pressure" = null,
 		"blood_pressure_level" = null,
@@ -463,6 +466,8 @@
 		data["name"] = occupant.name
 		data["species"] = occupant.get_species()
 		data["brain_activity"] = brain_result
+		data["hearing"] = occupant.get_hearing_scan_result()
+		data["hearing_color"] = occupant.get_hearing_scan_color()
 		data["pulse"] = text2num(pulse_result)
 		data["blood_pressure"] = occupant.get_blood_pressure()
 		data["blood_pressure_level"] = occupant.get_blood_pressure_alert()
@@ -768,6 +773,8 @@
 		"species" = H.get_species(),
 
 		"brain_activity" = H.get_brain_status(),
+		"hearing" = H.get_hearing_scan_result(),
+		"hearing_color" = H.get_hearing_scan_color(),
 		"pulse" = text2num(pulse_result),
 		"blood_volume" = H.get_blood_volume(),
 		"blood_oxygenation" = H.get_blood_oxygenation(),
@@ -848,6 +855,8 @@
 	dat += "Burn Severity:      [occ["fireloss"]]<br>"
 	dat += "Oxygen Deprivation: [occ["oxyloss"]]<br>"
 	dat += "Toxin Exposure:     [occ["toxloss"]]<br>"
+
+	dat += "Hearing: <font color='[occ["hearing_color"]]'>[occ["hearing"]]</font><br>"
 
 	dat += "<br><b>Body Status</b><HR>"
 

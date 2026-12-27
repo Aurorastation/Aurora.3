@@ -96,10 +96,15 @@
 	. = ..()
 
 
+/mob/living/carbon/human/handle_spaceslipping()
+	if(isoffworlder(src))
+		return FALSE
+	return ..()
+
 /mob/living/carbon/human/slip_chance(var/prob_slip = 5)
 	if(!..())
 		return 0
-	if(SEND_SIGNAL(src, COMSIG_GET_SLIP_MODIFIERS) & COMPONENT_PREVENT_SLIP)
+	if(SEND_SIGNAL(src, COMSIG_GET_SLIP_MODIFIERS, &prob_slip) & COMPONENT_PREVENT_SLIP)
 		return 0
 
 	prob_slip -= length(get_empty_hand_slots()) * 2
@@ -221,6 +226,8 @@
 	crawling_under_table = TRUE
 	table_crawl_old_layer = layer
 	layer = HIDING_MOB_LAYER
+	update_body_additional_images()
+	update_icon()
 
 /mob/living/carbon/human/proc/stop_crawling_under_table()
 	if(!crawling_under_table)
@@ -228,6 +235,8 @@
 	crawling_under_table = FALSE
 	layer = table_crawl_old_layer
 	table_crawl_old_layer = MOB_LAYER
+	update_body_additional_images()
+	update_icon()
 
 /mob/living/carbon/human/verb/search_nearby()
 	set name = "Search Nearby"

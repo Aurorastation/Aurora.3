@@ -26,7 +26,7 @@
 		var/cultist_free = TRUE
 		if(cultist.buckled_to)
 			cultist_free = FALSE
-			cultist.buckled_to = null
+			cultist.buckled_to.unbuckle()
 		if(cultist.handcuffed)
 			cultist_free = FALSE
 			cultist.drop_from_inventory(cultist.handcuffed)

@@ -52,7 +52,7 @@
 	var/obj/support = gun.loc
 	if(QDELETED(user) || !isobj(support) || QDELETED(gunner) || user == gunner || !gun.can_use_gun_action(gunner))
 		return FALSE
-	if(!user.client || user.lying || user.resting || support.use_check(user) || length(user.get_empty_hand_slots()) == 0)
+	if(!user.client || user.lying || user.resting || support.use_check(user) || length(user.get_held_items()) || length(user.get_empty_hand_slots()) < 2)
 		return FALSE
 	return user.loc == get_step(support, turn(support.dir, 90)) || user.loc == get_step(support, turn(support.dir, -90))
 

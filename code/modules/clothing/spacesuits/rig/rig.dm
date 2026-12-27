@@ -38,6 +38,8 @@
 	var/has_hidden_jumpsuit = FALSE
 	/// Modkit type that supplied the current finish.
 	var/appearance_modkit
+	/// The control module's description before its current finish was applied.
+	var/modkit_original_desc
 	/// Restore the stock appearance when the character who applied the modkit leaves the round.
 	var/reset_modkit_on_round_departure = FALSE
 	/// The departing character to watch for, tracked independently of the current wearer.
@@ -312,12 +314,21 @@
 	update_icon(1)
 
 /// Once started, the suit operates its own motors; neither person needs to keep acting.
-/obj/item/rig/proc/wait_for_adjustment(delay)
+/obj/item/rig/proc/wait_for_adjustment(delay, datum/progressbar/progress_bar)
 	var/mob/living/carbon/human/target = wearer
-	sleep(delay)
+	if(QDELETED(progress_bar))
+		sleep(delay)
+	else
+		var/initial_progress = progress_bar.last_progress
+		var/start_time = world.time
+		var/end_time = start_time + delay
+		while(world.time < end_time)
+			sleep(min(world.tick_lag, end_time - world.time))
+			if(!QDELETED(progress_bar))
+				progress_bar.update(initial_progress + min(delay, world.time - start_time))
 	return !QDELETED(src) && !QDELETED(target) && wearer == target && loc == target && target.back == src && cell && cell.charge > 0
 
-/obj/item/rig/proc/toggle_seals(var/mob/initiator,var/instant)
+/obj/item/rig/proc/toggle_seals(mob/initiator, instant, show_progress = FALSE, immediate_deploy = FALSE, interruptible = FALSE)
 
 	if(sealing) return
 
@@ -333,14 +344,28 @@
 		to_chat(initiator, SPAN_WARNING("The suit needs a charged cell to adjust its components."))
 		return FALSE
 
-	if(!deploy(wearer, instant))
+	if(!deploy(wearer, instant, immediate = immediate_deploy))
 		return FALSE
 
 	var/seal_target = !canremove
 	var/failed_to_seal
+	var/is_in_cycler = istype(initiator?.loc, /obj/structure/machinery/suit_cycler)
+	seal_delay = is_in_cycler ? 1 : initial(seal_delay)
+	var/adjustments = 1 + !!boot_type + !!glove_type + !!helm_type + !!chest_type
+	sealing = TRUE
+
+	// Keep the suit unsealed and unpowered until the wearer finishes the entry action.
+	if(interruptible && !instant && seal_delay)
+		to_chat(initiator, SPAN_NOTICE("The hardsuit begins to close. Hold still until it seals."))
+		var/flags = DO_BOTH_CAN_TURN | DO_PLACE_PROGRESSBAR_ON_USER
+		if(show_progress)
+			flags |= DO_SHOW_PROGRESS
+		if(!do_after(initiator, seal_delay * adjustments, target = src, do_flags = flags) || QDELETED(src) || wearer != initiator || loc != wearer || wearer.back != src || !suit_is_deployed() || !cell?.charge)
+			sealing = null
+			to_chat(initiator, SPAN_WARNING("The hardsuit stops closing. It remains unsealed."))
+			return FALSE
 
 	canremove = 0 // No removing the suit while unsealing.
-	sealing = 1
 
 	if(!seal_target && !suit_is_deployed())
 		wearer.visible_message(
@@ -350,8 +375,9 @@
 		playsound(src, 'sound/items/rfd_empty.ogg', 20, FALSE)
 		failed_to_seal = 1
 
-	var/is_in_cycler = istype(initiator?.loc, /obj/structure/machinery/suit_cycler)
-	seal_delay = is_in_cycler ? 1 : initial(seal_delay)
+	var/datum/progressbar/progress_bar
+	if(show_progress && !instant && !interruptible && !failed_to_seal && seal_delay && initiator?.client && (initiator.client.prefs.toggles_secondary & PROGRESS_BARS))
+		progress_bar = new /datum/progressbar/default(initiator, seal_delay * adjustments, wearer)
 
 	var/jumpsuit_was_hidden = FALSE
 	if(suit_is_deployed() && (wearer.wear_suit.flags_inv & HIDEJUMPSUIT) && !instant && has_hidden_jumpsuit)
@@ -361,11 +387,11 @@
 		jumpsuit_was_hidden = TRUE
 
 	if(!failed_to_seal)
-		if(!instant)
+		if(!instant && !interruptible)
 			wearer.visible_message(SPAN_NOTICE("[wearer]'s suit emits a quiet hum as it begins to adjust its seals."),
 									SPAN_NOTICE("With a quiet hum, the suit begins running checks and adjusting components."))
 
-			if(seal_delay && !wait_for_adjustment(seal_delay))
+			if(seal_delay && !wait_for_adjustment(seal_delay, progress_bar))
 				if(wearer) to_chat(wearer, SPAN_WARNING("The suit can no longer adjust its components."))
 				playsound(src, 'sound/items/rfd_empty.ogg', 20, FALSE)
 				failed_to_seal = 1
@@ -395,7 +421,7 @@
 
 				if(!failed_to_seal && wearer.back == src && piece == compare_piece)
 
-					if(seal_delay && !instant && !wait_for_adjustment(seal_delay))
+					if(seal_delay && !instant && !interruptible && !wait_for_adjustment(seal_delay, progress_bar))
 						failed_to_seal = 1
 						break
 
@@ -433,6 +459,8 @@
 		if((wearer && !(istype(wearer) && wearer.back == src)) || (!seal_target && !suit_is_deployed()))
 			failed_to_seal = 1
 
+	if(!QDELETED(progress_bar))
+		progress_bar.end_progress()
 	sealing = null
 
 	if(failed_to_seal)
@@ -470,7 +498,7 @@
 	update_icon(1)
 	if(is_in_cycler && initiator?.loc)
 		initiator.loc.update_icon()
-	if(initiator)
+	if(initiator?.client)
 		SSstatpanels.set_action_tabs(initiator.client, initiator)
 
 /// Sets the piece's icon and item state based on the seal target, can be overriden for custom functionality
@@ -633,8 +661,6 @@
 
 /obj/item/rig/get_mob_overlay(var/mob/living/carbon/human/H, var/mob_icon, var/mob_state, var/slot)
 	var/image/I = ..()
-	if(slot == slot_back_str)
-		add_emissive(I, mob_icon, mob_state)
 	if(length(installed_modules))
 		if((chest_type && (chest && wearer?.wear_suit == chest)))
 			for(var/obj/item/rig_module/module in installed_modules)
@@ -642,14 +668,18 @@
 					I.AddOverlays(image('icons/mob/rig_modules.dmi', null, module.suit_overlay))
 	return I
 
-/// Adds an emissive overlay if the worn sprite has a matching emissive state.
-/obj/item/rig/proc/add_emissive(image/worn_overlay, mob_icon, mob_state)
+/obj/item/rig/get_mob_emissive_overlays(mob/living/carbon/human/H, mob_icon, mob_state, slot)
+	if(slot == slot_back_str)
+		return get_worn_emissive(H, mob_icon, mob_state)
+
+/// Return the matching glow on the wearer's emissive plane for the pack, helmet or chestpiece.
+/obj/item/rig/proc/get_worn_emissive(mob/living/carbon/human/H, mob_icon, mob_state)
 	if(worn_emissives_require_power && offline)
 		return
 
 	var/emissive_state = "[mob_state]-emissive"
 	if(emissive_state in GLOB.mob_icon_icon_states[mob_icon])
-		worn_overlay.AddOverlays(emissive_appearance(mob_icon, emissive_state))
+		return emissive_appearance(mob_icon, emissive_state, H)
 
 /obj/item/rig/get_cell()
 	if(cell)
@@ -920,7 +950,7 @@
 		return TRUE
 	return TRUE
 
-/obj/item/rig/proc/toggle_piece(var/piece, var/mob/initiator, var/deploy_mode, automatic = FALSE)
+/obj/item/rig/proc/toggle_piece(var/piece, var/mob/initiator, var/deploy_mode, automatic = FALSE, immediate = FALSE)
 	if(piece_being_deployed)
 		return
 
@@ -979,7 +1009,7 @@
 			if(check_slot && check_slot == use_obj)
 				piece_being_deployed = FALSE
 				return TRUE
-			if(!wait_for_adjustment(8))
+			if(!immediate && !wait_for_adjustment(8))
 				if(wearer)
 					to_chat(wearer, SPAN_WARNING("The suit can no longer deploy its parts."))
 				piece_being_deployed = FALSE
@@ -1010,7 +1040,7 @@
 	piece_being_deployed = FALSE
 	return TRUE
 
-/obj/item/rig/proc/deploy(mob/M,var/sealed)
+/obj/item/rig/proc/deploy(mob/M, sealed, immediate = FALSE)
 	var/mob/living/carbon/human/H = M
 
 	if(!H || !istype(H)) return
@@ -1040,7 +1070,7 @@
 			qdel(garbage)
 
 	for(var/piece in list("helmet","gauntlets","boots",BP_CHEST))
-		if(!toggle_piece(piece, H, ONLY_DEPLOY, automatic = TRUE))
+		if(!toggle_piece(piece, H, ONLY_DEPLOY, automatic = TRUE, immediate = immediate))
 			return FALSE
 	return TRUE
 

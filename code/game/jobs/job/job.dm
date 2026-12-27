@@ -288,20 +288,20 @@
 		else if(left_hand_missing || right_hand_missing)
 			limbs = JOB_LIMBS_IMPAIRED
 
-	for(var/disability in prefs.disabilities)
-		var/datum/character_disabilities/trait = GLOB.chargen_disabilities_list[disability]
-		if(istype(trait, /datum/character_disabilities/broken))
-			var/datum/character_disabilities/broken/fracture = trait
+	for(var/quirk_type in prefs.quirks)
+		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+		if(istype(quirk, /singleton/quirk/broken))
+			var/singleton/quirk/broken/fracture = quirk
 			switch(fracture.affected_limb)
 				if(BP_L_LEG, BP_R_LEG, BP_L_FOOT, BP_R_FOOT)
 					mobility = max(mobility, JOB_MOBILITY_IMPAIRED)
 				if(BP_L_ARM, BP_R_ARM, BP_L_HAND, BP_R_HAND)
 					limbs = max(limbs, JOB_LIMBS_IMPAIRED)
-		else if(istype(trait, /datum/character_disabilities/deuteranomaly) || istype(trait, /datum/character_disabilities/protanopia) || istype(trait, /datum/character_disabilities/tritanopia) || istype(trait, /datum/character_disabilities/total_colorblind))
+		else if(istype(quirk, /singleton/quirk/deuteranopia) || istype(quirk, /singleton/quirk/protanopia) || istype(quirk, /singleton/quirk/tritanopia) || istype(quirk, /singleton/quirk/total_colorblind))
 			eyesight = max(eyesight, JOB_EYESIGHT_FLAWED)
-		else if(istype(trait, /datum/character_disabilities/stutter))
+		else if(istype(quirk, /singleton/quirk/stutter))
 			speech = JOB_SPEECH_IMPEDIMENT
-		else if(istype(trait, /datum/character_disabilities/deaf))
+		else if(istype(quirk, /singleton/quirk/deaf))
 			if(!("hearing aid selection" in prefs.gear) && !("cochlear implant" in prefs.gear))
 				hearing = JOB_HEARING_IMPAIRED
 
