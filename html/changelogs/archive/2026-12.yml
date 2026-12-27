@@ -889,3 +889,7 @@
   - bugfix: Mechs can now go up stairs again.
   - bugfix: Fixed some misc issues related to mechs, like hover thruster runtimes,
       power cell runtimes, burn and brute damage, etc
+2026-12-27:
+  GeneralCamo:
+  - refactor: Gas heaters and freezers now use a delta-based process.
+  - imageadd: Gas heaters and freezers now have panel sprites and emissives.
