@@ -122,12 +122,12 @@ default behaviour is:
 
 			var/atom/old_location = target_movable_atom.loc
 			step(target_movable_atom, target_direction)
-			if(!QDELETED(pushed_object) && pushed_object.loc != old_location)
+			if(!QDELETED(target_movable_atom) && target_movable_atom.loc != old_location)
 				// Spread the load cost across the step instead of spending a separate turn bumping.
 				if(client)
-					client.move_delay = max(client.move_delay, world.time) + get_push_movement_delay(pushed_object)
+					client.move_delay = max(client.move_delay, world.time) + get_push_movement_delay(target_movable_atom)
 					set_glide_size(DELAY_TO_GLIDE_SIZE(client.move_delay - world.time))
-				pushed_object.set_glide_size(glide_size)
+				target_movable_atom.set_glide_size(glide_size)
 				if(isturf(old_location))
 					push_follow_target = old_location
 			if(ishuman(target_movable_atom))

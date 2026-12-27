@@ -9,7 +9,7 @@
 /// This shouldn't be higher than the icon size, and generally you shouldn't be changing this, but it's here just in case.
 #define MAX_GLIDE_SIZE ICON_SIZE_ALL
 
-/// Minimum extra duration of a successful object-pushing step, even for light loads.
+/// Minimum extra duration of a successful pushing step, even for light targets.
 #define MINIMUM_PUSH_DELAY (0.2 SECONDS)
 
 /// Compensating for time dilation
