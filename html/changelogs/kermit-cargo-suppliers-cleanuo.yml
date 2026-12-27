@@ -1,0 +1,4 @@
+author: kermit
+delete-after: True
+changes:
+  - rscdel: "All cargo suppliers are now internal SCC suppliers. Removes or modifiers various non-lore/external cargo suppliers."
