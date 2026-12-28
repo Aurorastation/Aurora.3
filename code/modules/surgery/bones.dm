@@ -6,6 +6,7 @@
 /singleton/surgery_step/glue_bone
 	shock_level = 20
 	name = "Repair Broken Bone"
+	description = "Apply bone gel to prepare a fracture for setting."
 	allowed_tools = list(
 	/obj/item/surgery/bone_gel = 100,	\
 	/obj/item/tape_roll = 60
@@ -44,6 +45,7 @@
 /singleton/surgery_step/set_bone
 	shock_level = 40
 	name = "Set Broken Bone"
+	description = "Set a fractured bone in place so it can be mended."
 	allowed_tools = list(
 	TOOL_BONESET = 100,	\
 	TOOL_WRENCH = 75		\
@@ -83,6 +85,7 @@
 
 /singleton/surgery_step/mend_skull
 	name = "Repair Broken Skull"
+	description = "Set a fractured skull in place so it can be mended."
 	allowed_tools = list(
 	TOOL_BONESET = 100,	\
 	TOOL_WRENCH = 75		\
@@ -118,6 +121,7 @@
 /singleton/surgery_step/finish_bone
 	shock_level = 20
 	name = "Finish Repairing Broken Bone"
+	description = "Mend a fracture after the bone has been set."
 	allowed_tools = list(
 	/obj/item/surgery/bone_gel = 100,	\
 	/obj/item/tape_roll = 60

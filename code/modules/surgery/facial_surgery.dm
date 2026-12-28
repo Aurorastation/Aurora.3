@@ -18,6 +18,8 @@
 	return target_zone == BP_MOUTH
 
 /singleton/surgery_step/generic/prepare_face
+	name = "Retract Facial Incision"
+	description = "Retract the facial incision to prepare the face for reshaping."
 	shock_level = 20
 	allowed_tools = list(
 	TOOL_RETRACTOR = 100,
@@ -51,6 +53,7 @@
 /singleton/surgery_step/generic/alter_face
 	shock_level = 20
 	name = "Alter Face"
+	description = "Reshape or reconstruct a patient's face for cosmetic or functional purposes."
 	allowed_tools = list(
 	TOOL_HEMOSTAT = 100,
 	TOOL_CABLECOIL = 75,
@@ -97,6 +100,7 @@
 
 /singleton/surgery_step/face/cauterize
 	name = "Cauterize Face"
+	description = "Cauterize the facial incision to close it and stop bleeding."
 	allowed_tools = list(
 	TOOL_CAUTERY = 100,
 	TOOL_WLDER = 25,
@@ -140,6 +144,7 @@
 
 /singleton/surgery_step/robotics/face/reconstruct_chassis
 	name = "Reconstruct Faceplate"
+	description = "Rebuild a disfigured robotic faceplate using steel."
 	allowed_tools = list(
 		/obj/item/stack/material/steel = 100
 	)
@@ -187,6 +192,7 @@
 
 /singleton/surgery_step/robotics/face/synthskinopen
 	name = "Retract facial incisions"
+	description = "Open the patient's synthskin to prepare the face for retraction."
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
 	TOOL_KNIFE = 75,
@@ -216,6 +222,7 @@
 
 /singleton/surgery_step/robotics/face/prepare_face
 	name = "Prepare Face"
+	description = "Retract the synthskin incision to prepare the face for reshaping."
 	allowed_tools = list(
 	TOOL_RETRACTOR = 100,
 	/obj/item/material/knife/tacknife = 75
@@ -244,6 +251,7 @@
 
 /singleton/surgery_step/robotics/face/alter_synthface
 	name = "Alter Face"
+	description = "Reshape or reconstruct a patient's synthetic face."
 	allowed_tools = list(
 	TOOL_MULTITOOL = 100, 	\
 	TOOL_CABLECOIL = 75, 	\
@@ -288,6 +296,7 @@
 
 /singleton/surgery_step/robotics/face/seal_face
 	name = "Seal face"
+	description = "Seal the synthskin incision to finish facial reconstruction."
 	allowed_tools = list(
 	TOOL_CAUTERY = 100,			\
 	/obj/item/clothing/mask/smokable/cigarette = 75,	\

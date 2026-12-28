@@ -25,6 +25,7 @@
 
 /singleton/surgery_step/generic/keyhole
 	name = "Make Keyhole Incision"
+	description = "Make a small incision for procedures that require only limited access."
 	allowed_tools = list(
 	TOOL_SCALPEL = 100
 	)
@@ -82,6 +83,7 @@
 
 /singleton/surgery_step/generic/cut_with_laser
 	name = "Make Laser Incision"
+	description = "Make an incision with a laser scalpel and seal the bleeding vessels."
 	allowed_tools = list(
 	/obj/item/surgery/scalpel/laser = 100,
 	/obj/item/melee/energy/sword = 5
@@ -127,6 +129,7 @@
 
 /singleton/surgery_step/generic/incision_manager
 	name = "Make Managed Incision"
+	description = "Make, clamp, and retract an incision in one step."
 	allowed_tools = list(
 	/obj/item/surgery/scalpel/manager = 100
 	)
@@ -170,6 +173,7 @@
 
 /singleton/surgery_step/generic/cut_open
 	name = "Make Incision"
+	description = "Make an incision in the patient's skin to access internal organs."
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
 	TOOL_KNIFE = 75,
@@ -216,6 +220,7 @@
 
 /singleton/surgery_step/generic/cut_open_vaurca
 	name = "Cut Open Vaurca"
+	description = "Cut into a Vaurca patient's carapace to begin opening the surgical site."
 	allowed_tools = list(
 	TOOL_DRILL = 100,
 	TOOL_MINING = 15
@@ -261,6 +266,7 @@
 	surgery_candidate_flags = SURGERY_NEEDS_INCISION
 	strict_access_requirement = FALSE
 	name = "Clamp Bleeders"
+	description = "Clamp bleeding blood vessels in the patient's body to prevent blood loss."
 	allowed_tools = list(
 	TOOL_HEMOSTAT = 100,	\
 	TOOL_CABLECOIL = 75, 	\
@@ -302,6 +308,7 @@
 	surgery_candidate_flags = SURGERY_NEEDS_INCISION
 	strict_access_requirement = FALSE
 	name = "Widen Incision"
+	description = "Retract the patient's skin to access their internal organs."
 	allowed_tools = list(
 	TOOL_RETRACTOR = 100, 	\
 	TOOL_CROWBAR = 75,	\
@@ -357,6 +364,7 @@
 
 /singleton/surgery_step/generic/cauterize
 	name = "Cauterize Incision"
+	description = "Mend the incision in the patient's skin, closing it up."
 	allowed_tools = list(
 	TOOL_CAUTERY = 100,
 	TOOL_WELDER = 75,

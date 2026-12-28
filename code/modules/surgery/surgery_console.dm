@@ -506,16 +506,15 @@
 	if(metadata)
 		return metadata
 
-	var/display_name = get_surgery_step_display_name(S)
-	if(!display_name)
+	if(!S.name)
 		return null
 
 	metadata = list(
 		"id" = "[S.type]",
-		"name" = display_name,
+		"name" = S.name,
+		"description" = S.description,
 		"category" = get_surgery_step_category(S),
-		"tools" = get_surgery_tool_data(S.allowed_tools),
-		"tool_note" = get_surgery_tool_note(S)
+		"tools" = get_surgery_tool_data(S.allowed_tools)
 	)
 	surgery_planner_step_metadata[S.type] = metadata
 	return metadata
@@ -556,38 +555,6 @@
 		if(XENOBIOLOGY_SKILL_COMPONENT)
 			return "Xenobiology"
 	return "Unspecified skill"
-
-/datum/surgery_planner/proc/get_surgery_tool_note(singleton/surgery_step/S)
-	if(istype(S, /singleton/surgery_step/cavity/place_item))
-		return "The item must fit in the remaining cavity space."
-	if(istype(S, /singleton/surgery_step/limb/attach))
-		return "The donor limb and its parent connection must be compatible."
-	if(istype(S, /singleton/surgery_step/limb/mechanize))
-		return "The prosthetic assembly must contain the selected body part."
-	if(istype(S, /singleton/surgery_step/robotics/install_mmi))
-		return "The MMI must contain a living, client-controlled brain."
-	if(istype(S, /singleton/surgery_step/necrotic/regenerate))
-		return "The selected reagent container must contain at least 5 units of peridaxon."
-	if(istype(S, /singleton/surgery_step/sterilize))
-		return "The selected reagent container must contain sterilizine or ethanol."
-
-	return ""
-
-/datum/surgery_planner/proc/get_surgery_step_display_name(singleton/surgery_step/S)
-	if(S.name)
-		return S.name
-
-	// These current facial steps do not define names on their datums.
-	if(istype(S, /singleton/surgery_step/generic/cut_face))
-		return "Make Facial Incision"
-
-	if(istype(S, /singleton/surgery_step/generic/prepare_face))
-		return "Retract Facial Incision"
-
-	if(istype(S, /singleton/surgery_step/robotics/face/synthskin))
-		return "Make Synthskin Facial Incision"
-
-	return null
 
 /datum/surgery_planner/proc/get_surgery_step_category(singleton/surgery_step/S)
 	if(istype(S, /singleton/surgery_step/generic/cut_face) \

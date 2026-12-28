@@ -24,6 +24,12 @@ GLOBAL_LIST_EMPTY(radial_menus)
 	var/choice
 	var/next_page = FALSE
 	var/tooltips = FALSE
+	/// Info button for the choice currently displayed on this slice.
+	var/obj/effect/abstract/info/owned_info
+
+/atom/movable/screen/radial/slice/Destroy()
+	QDEL_NULL(owned_info)
+	return ..()
 
 /atom/movable/screen/radial/slice/set_parent(new_value)
 	. = ..()
@@ -208,6 +214,7 @@ GLOBAL_LIST_EMPTY(radial_menus)
 
 /datum/radial_menu/proc/HideElement(atom/movable/screen/radial/slice/E)
 	E.CutOverlays()
+	QDEL_NULL(E.owned_info)
 	E.vis_contents.Cut()
 	E.alpha = 0
 	E.name = "None"
@@ -239,6 +246,7 @@ GLOBAL_LIST_EMPTY(radial_menus)
 	//Visuals
 	E.mouse_opacity = MOUSE_OPACITY_ICON
 	E.CutOverlays()
+	QDEL_NULL(E.owned_info)
 	E.vis_contents.Cut()
 	if(choice_id == NEXT_PAGE_ID)
 		E.name = "Next Page"
@@ -267,6 +275,7 @@ GLOBAL_LIST_EMPTY(radial_menus)
 			var/obj/effect/abstract/info/info_button = new(E, choice_datum.info)
 			info_button.plane = HUD_PLANE
 			info_button.layer = RADIAL_CONTENT_LAYER
+			E.owned_info = info_button
 			E.vis_contents += info_button
 
 /datum/radial_menu/New(display_close_button)
@@ -393,6 +402,7 @@ GLOBAL_LIST_EMPTY(radial_menus)
 
 	for(var/atom/movable/screen/radial/slice/possibly_our_child in elements)
 		if(possibly_our_child.parent == src)
+			QDEL_NULL(possibly_our_child.owned_info)
 			possibly_our_child.parent = null
 
 	elements.Cut()

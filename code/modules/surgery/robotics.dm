@@ -72,6 +72,7 @@
 
 /singleton/surgery_step/robotics/prosthetic_detachment/disable_connection
 	name = "Disable Prosthetic Power and Neural Connection"
+	description = "Disconnect a prosthetic limb's power and neural feed before releasing its locks."
 	allowed_tools = list(
 		TOOL_MULTITOOL = 100,
 		TOOL_SCREWDRIVER = 75
@@ -102,6 +103,7 @@
 
 /singleton/surgery_step/robotics/prosthetic_detachment/disengage_safeties
 	name = "Disengage Prosthetic Safety Locks"
+	description = "Release the prosthetic's safety locks so its retention anchors can be disengaged."
 	allowed_tools = list(TOOL_SCREWDRIVER = 100)
 	base_surgery_time = 5 SECONDS
 
@@ -129,6 +131,7 @@
 
 /singleton/surgery_step/robotics/prosthetic_detachment/release_anchors
 	name = "Release Prosthetic Retention Anchors"
+	description = "Release the prosthetic's retention anchors so the limb can be removed by hand."
 	allowed_tools = list(
 		TOOL_WRENCH = 100,
 		TOOL_CROWBAR = 75
@@ -163,6 +166,7 @@
 
 /singleton/surgery_step/robotics/prosthetic_detachment/secure_anchors
 	name = "Secure Prosthetic Retention Anchors"
+	description = "Secure the retention anchors to hold a prosthetic limb in place."
 	allowed_tools = list(
 		TOOL_WRENCH = 100,
 		TOOL_CROWBAR = 75
@@ -191,6 +195,7 @@
 
 /singleton/surgery_step/robotics/prosthetic_detachment/engage_safeties
 	name = "Engage Prosthetic Safety Locks"
+	description = "Engage the safety locks after the prosthetic's retention anchors are secured."
 	allowed_tools = list(TOOL_SCREWDRIVER = 100)
 	base_surgery_time = 4 SECONDS
 
@@ -214,6 +219,7 @@
 
 /singleton/surgery_step/robotics/prosthetic_detachment/restore_connection
 	name = "Restore Prosthetic Power and Neural Connection"
+	description = "Restore the prosthetic's power and neural connection after securing it."
 	allowed_tools = list(
 		TOOL_MULTITOOL = 100,
 		TOOL_SCREWDRIVER = 75
@@ -240,6 +246,7 @@
 
 /singleton/surgery_step/robotics/unscrew_hatch
 	name = "Unscrew Hatch"
+	description = "Unscrew the maintenance hatch so it can be opened for internal repairs."
 	allowed_tools = list(
 		TOOL_SCREWDRIVER = 100,
 		/obj/item/coin = 50,
@@ -283,6 +290,7 @@
 
 /singleton/surgery_step/robotics/screw_hatch
 	name = "Screw Hatch"
+	description = "Fasten the closed maintenance hatch back into place."
 	allowed_tools = list(
 		TOOL_SCREWDRIVER = 100,
 		/obj/item/coin = 50,
@@ -329,6 +337,7 @@
 
 /singleton/surgery_step/robotics/open_hatch
 	name = "Open Hatch"
+	description = "Open the hatch of a mechanical patient to access its internals."
 	allowed_tools = list(
 		TOOL_RETRACTOR = 100,
 		TOOL_CROWBAR = 100,
@@ -368,6 +377,7 @@
 
 /singleton/surgery_step/robotics/close_hatch
 	name = "Close Hatch"
+	description = "Close the maintenance hatch so it can be screwed shut."
 	allowed_tools = list(
 		TOOL_RETRACTOR = 100,
 		TOOL_CROWBAR = 100,
@@ -409,6 +419,7 @@
 
 /singleton/surgery_step/robotics/repair_brute
 	name = "Repair Damage"
+	description = "Patch physical damage to a mechanical body part."
 	allowed_tools = list(
 		TOOL_WELDER = 100,
 		/obj/item/gun/energy/plasmacutter = 50
@@ -454,6 +465,7 @@
 
 /singleton/surgery_step/robotics/repair_burn
 	name = "Repair Burns"
+	description = "Splice in fresh cable to repair burn damage to a mechanical body part."
 	allowed_tools = list(
 		TOOL_CABLECOIL = 100
 	)
@@ -499,6 +511,7 @@
 	organ_radial_action = "Detach"
 	surgery_candidate_flags = SURGERY_NEEDS_ENCASEMENT
 	name = "Detach Robotic Organ"
+	description = "Disconnect a robotic organ so it can be removed."
 	allowed_tools = list(
 	TOOL_MULTITOOL = 100
 	)
@@ -533,6 +546,7 @@
 	organ_radial_action = "Attach"
 	surgery_candidate_flags = SURGERY_NEEDS_ENCASEMENT
 	name = "Attach Robotic Organ"
+	description = "Reconnect a robotic organ to the patient's systems."
 	allowed_tools = list(
 		TOOL_SCREWDRIVER = 100
 	)
@@ -567,6 +581,7 @@
 
 /singleton/surgery_step/robotics/install_mmi
 	name = "Install MMI"
+	description = "Install a man-machine interface in the patient's chassis. The MMI must contain a living, client-controlled brain."
 	allowed_tools = list(
 	/obj/item/mmi = 100
 	)
@@ -641,6 +656,7 @@
 
 /singleton/surgery_step/internal/fix_internal_wiring
 	name = "Repair Internal Wiring"
+	description = "Repair damaged wiring in the components of a mechanical body part."
 	allowed_tools = list(
 		TOOL_CABLECOIL = 100
 	)
@@ -690,6 +706,7 @@
 
 /singleton/surgery_step/internal/fix_internal_electronics
 	name = "Repair Internal Electronics"
+	description = "Repair damaged electronics inside a mechanical body part."
 	allowed_tools = list(
 		TOOL_MULTITOOL = 100,
 	)
@@ -730,6 +747,7 @@
 
 /singleton/surgery_step/internal/fix_internal_plating
 	name = "Repair Internal Plating"
+	description = "Mend damaged plating around internal components."
 	allowed_tools = list(
 		/obj/item/stack/material/steel = 100,
 	)
@@ -781,6 +799,7 @@
 
 /singleton/surgery_step/internal/replace_internal_plating
 	name = "Replace Internal Plating"
+	description = "Replace destroyed plating around internal components."
 	allowed_tools = list(
 		/obj/item/synth_plating = 100,
 	)
@@ -824,6 +843,7 @@
 
 /singleton/surgery_step/internal/replace_external_plating
 	name = "Replace External Plating"
+	description = "Replace damaged external armour plating to restore the chassis's protection."
 	allowed_tools = list(
 		/obj/item/synth_plating = 100,
 	)
@@ -865,6 +885,7 @@
 
 /singleton/surgery_step/internal/degunk
 	name = "Remove Bio-Reactor Waste"
+	description = "Drain accumulated waste from the biological reactor into a container."
 	allowed_tools = list(
 		/obj/item/reagent_containers/glass = 100,
 	)
@@ -874,6 +895,7 @@
 
 /singleton/surgery_step/internal/replace_external_plating/g2
 	name = "Replace G2 External Armour Plating"
+	description = "Replace damaged G2 armour plating to restore the chassis's protection."
 	base_surgery_time = 10 SECONDS
 	fast_repair = TRUE
 	skill_requirements = alist(ROBOTICS_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
@@ -961,6 +983,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/robotics/repair_endoskeleton/secure_suppor
 
 /singleton/surgery_step/robotics/repair_endoskeleton/secure_support/prepare_support
 	name = "Begin Structural Support Repair"
+	description = "Prepare a damaged endoskeleton support for realignment."
 
 /singleton/surgery_step/robotics/repair_endoskeleton/secure_support/prepare_support/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/datum/component/synthetic_endoskeleton/endoskeleton = get_repair_target(target, target_zone)
@@ -971,6 +994,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/robotics/repair_endoskeleton/secure_suppor
 
 /singleton/surgery_step/robotics/repair_endoskeleton/realign_support
 	name = "Realign Structural Support"
+	description = "Realign the prepared support in the damaged endoskeleton."
 	allowed_tools = list(
 		TOOL_DRILL = 100,
 		TOOL_WRENCH = 70,
@@ -989,6 +1013,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/robotics/repair_endoskeleton/secure_suppor
 
 /singleton/surgery_step/robotics/repair_endoskeleton/secure_support/finish
 	name = "Finish Structural Support Repair"
+	description = "Secure the realigned support to repair some of the endoskeleton's structural damage."
 	required_repair_stage = SUPPORT_REPAIR_REALIGNED
 
 /singleton/surgery_step/robotics/repair_endoskeleton/secure_support/finish/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)

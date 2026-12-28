@@ -11,6 +11,7 @@
 
 /singleton/surgery_step/slime/cut_flesh
 	name = "Open Slime"
+	description = "Cut open a dead slime to expose its innards."
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
 	/obj/item/material/knife = 75,
@@ -38,6 +39,7 @@
 
 /singleton/surgery_step/slime/cut_innards
 	name = "Cut Innards"
+	description = "Cut through the slime's innards to expose its cores."
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
 	/obj/item/material/knife = 75,
@@ -65,6 +67,7 @@
 
 /singleton/surgery_step/slime/saw_core
 	name = "Detach Core"
+	description = "Remove the core from a slime."
 	allowed_tools = list(
 	TOOL_SAW = 100, \
 	/obj/item/material/hatchet = 75

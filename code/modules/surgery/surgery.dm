@@ -2,6 +2,8 @@
 
 /singleton/surgery_step
 	var/name
+	/// Player-facing summary of what this step does and any special tool requirements.
+	var/description
 	var/surgery_candidate_flags = 0
 	var/strict_access_requirement = TRUE
 	var/shock_level = 0
@@ -362,16 +364,22 @@
 		var/can_use = S.can_use(user, M, zone, tool)
 		// SURGERY_FAILURE is negative and must not be treated as permission to operate.
 		if(can_use && can_use != SURGERY_FAILURE)
-			var/image/radial_button = image(icon = tool.icon, icon_state = tool.icon_state)
-			radial_button.name = S.name
-			LAZYSET(possible_surgeries, S, radial_button)
+			LAZYADD(possible_surgeries, S)
 
 	// Which surgery, if any, do we actually want to do?
 	var/singleton/surgery_step/S
 	if(LAZYLEN(possible_surgeries))
 		S = possible_surgeries[1]
 		if(user.client && length(possible_surgeries) > 1)
-			S = show_radial_menu(user, M, possible_surgeries, radius = 42, tooltips = TRUE, require_near = TRUE, use_labels = TRUE)
+			var/list/radial_choices = list()
+			for(var/singleton/surgery_step/step as anything in possible_surgeries)
+				var/datum/radial_menu_choice/choice = new
+				choice.image = image(icon = tool.icon, icon_state = tool.icon_state)
+				choice.name = step.name
+				choice.info = step.description
+				radial_choices[step] = choice
+			S = show_radial_menu(user, M, radial_choices, radius = 42, tooltips = TRUE, require_near = TRUE, use_labels = TRUE)
+			QDEL_LIST_ASSOC_VAL(radial_choices)
 			if(!S)
 				return TRUE
 

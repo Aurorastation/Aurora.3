@@ -4,6 +4,7 @@
 //////////////////////////////////////////////////////////////////
 /singleton/surgery_step/open_encased
 	name = "Saw Through Bone"
+	description = "Saw through the patient's bones to access their internal organs."
 	priority = 2
 	can_infect = TRUE
 	blood_level = 1
@@ -68,6 +69,7 @@
 
 /singleton/surgery_step/open_encased/retract
 	name = "Retract Sawed Bone"
+	description = "Retract the sawed bone to expose the organs underneath."
 	allowed_tools = list(
 	TOOL_RETRACTOR = 100, 	\
 	TOOL_CROWBAR = 75
@@ -121,6 +123,7 @@
 
 /singleton/surgery_step/open_encased/close
 	name = "Bend Sawed Bone Closed"
+	description = "Move the sawed bone back into place so it can be mended."
 	allowed_tools = list(
 	TOOL_RETRACTOR = 100, 	\
 	TOOL_CROWBAR = 75
@@ -178,6 +181,7 @@
 
 /singleton/surgery_step/open_encased/mend
 	name = "Repair Sawed Bone"
+	description = "Mend the saw cut and repair the fracture if it was caused solely by that cut."
 	allowed_tools = list(
 	/obj/item/surgery/bone_gel = 100,	\
 	/obj/item/tape_roll = 60

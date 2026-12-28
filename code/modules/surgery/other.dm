@@ -9,6 +9,7 @@
 	surgery_candidate_flags = SURGERY_NEEDS_RETRACTED
 	strict_access_requirement = FALSE
 	name = "Repair Arterial Bleeding"
+	description = "Repair a severed artery to stop internal bleeding."
 	priority = 3
 	allowed_tools = list(
 	/obj/item/surgery/fix_o_vein = 100, \
@@ -56,6 +57,7 @@
 
 /singleton/surgery_step/sterilize
 	name = "Sterilize Wound"
+	description = "Disinfect contaminated wounds. The selected reagent container must contain sterilizine or ethanol."
 	allowed_tools = list(
 		/obj/item/reagent_containers/spray = 100,
 		/obj/item/reagent_containers/dropper = 100,
@@ -129,6 +131,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/necrotic)
 /singleton/surgery_step/necrotic/debride
 	organ_radial_action = "Debride"
 	name = "Remove Necrotic Tissue"
+	description = "Remove dead tissue to prepare the affected body part for regeneration."
 	allowed_tools = list(
 		TOOL_SCALPEL = 90,
 		TOOL_KNIFE = 75,
@@ -157,6 +160,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/necrotic)
 /singleton/surgery_step/necrotic/regenerate
 	organ_radial_action = "Regenerate"
 	name = "Regenerate Tissue"
+	description = "Regenerate the affected body part after debridement. The selected reagent container must contain at least 5 units of peridaxon."
 	allowed_tools = list(
 		/obj/item/reagent_containers/spray = 100,
 		/obj/item/reagent_containers/dropper = 100,
@@ -201,6 +205,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/necrotic)
 	shock_level = 40
 	surgery_candidate_flags = SURGERY_NEEDS_RETRACTED
 	name = "Repair Tendons"
+	description = "Repair severed tendons in the affected body part."
 	priority = 2
 	allowed_tools = list(
 		/obj/item/surgery/fix_o_vein = 100, \
@@ -241,6 +246,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/necrotic)
 
 /singleton/surgery_step/hardsuit
 	name = "Remove Hardsuit"
+	description = "Cut through the hardsuit's support systems to release it from the patient."
 	allowed_tools = list(
 		TOOL_WELDER = 80,
 		TOOL_SAW = 60,
@@ -279,6 +285,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/necrotic)
 
 /singleton/surgery_step/amputate
 	name = "Amputate Limb"
+	description = "Sever a limb from a patient's body."
 	allowed_tools = list(
 	TOOL_SAW = 100,
 	/obj/item/melee/energy = 100,

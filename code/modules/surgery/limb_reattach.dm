@@ -21,6 +21,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/limb)
 
 /singleton/surgery_step/limb/attach
 	name = "Replace Limb"
+	description = "Attach a donor limb to the patient's body. The donor limb and its parent connection must be compatible."
 	allowed_tools = list(/obj/item/organ/external = 100)
 	base_surgery_time = 6 SECONDS
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
@@ -55,6 +56,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/limb)
 
 /singleton/surgery_step/limb/connect
 	name = "Connect Limb"
+	description = "Reconnect the tendons and muscles of a reattached limb to restore its function."
 	allowed_tools = list(
 	TOOL_HEMOSTAT = 100,	\
 	TOOL_CABLECOIL = 75, 	\
@@ -99,6 +101,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/limb)
 
 /singleton/surgery_step/limb/mechanize
 	name = "Attach Prosthetic Limb"
+	description = "Replace a missing body part with a prosthetic. The prosthetic assembly must contain the selected body part."
 	allowed_tools = list(/obj/item/robot_parts = 100)
 	base_surgery_time = 8 SECONDS
 	skill_requirements = alist(ROBOTICS_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)

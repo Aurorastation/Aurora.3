@@ -26,6 +26,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 //////////////////////////////////////////////////////////////////
 /singleton/surgery_step/internal/fix_organ
 	name = "Repair Internal Organs"
+	description = "Treat damaged organic organs exposed at the surgical site."
 	allowed_tools = list(
 	/obj/item/stack/medical/advanced/bruise_pack= 100,		\
 	/obj/item/stack/medical/bruise_pack = 20
@@ -112,6 +113,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 
 /singleton/surgery_step/internal/fix_organ_robotic //For artificial organs
 	name = "Repair Robotic Organ"
+	description = "Repair damaged robotic organs exposed at the surgical site."
 	allowed_tools = list(
 	/obj/item/stack/nanopaste = 100,
 	/obj/item/surgery/bone_gel = 30,
@@ -183,6 +185,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 /singleton/surgery_step/internal/detach_organ
 	organ_radial_action = "Detach"
 	name = "Separate Organ"
+	description = "Separate an organ from its connections so it can be removed."
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
 	/obj/item/material/knife = 75,
@@ -237,6 +240,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 /singleton/surgery_step/internal/remove_organ
 	organ_radial_action = "Remove"
 	name = "Remove Organ"
+	description = "Extract a disconnected organ from the patient's body."
 	allowed_tools = list(
 	TOOL_HEMOSTAT = 100,	\
 	TOOL_WIRECUTTER = 75,	\
@@ -313,6 +317,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 
 /singleton/surgery_step/internal/replace_organ
 	name = "Replace Organ"
+	description = "Insert a compatible organ into the patient's body so it can be connected."
 	allowed_tools = list(
 	/obj/item/organ = 100
 	)
@@ -420,6 +425,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 /singleton/surgery_step/internal/attach_organ
 	organ_radial_action = "Attach"
 	name = "Attach Organ"
+	description = "Reconnect an organ so it can function in the patient's body."
 	allowed_tools = list(
 	/obj/item/surgery/fix_o_vein = 100, \
 	TOOL_CABLECOIL = 75
@@ -471,6 +477,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 
 /singleton/surgery_step/internal/prepare
 	name = "Prepare Brain"
+	description = "Prepare the patient's brain for use in a man-machine interface."
 	allowed_tools = list(
 	/obj/item/surgery/scalpel/manager = 95,
 	TOOL_DRILL = 75,
