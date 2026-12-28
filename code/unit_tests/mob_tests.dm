@@ -383,9 +383,23 @@
 	TEST_ASSERT(patch_blocker.layer < patch_glow.layer && patch_glow.layer < helmet_blocker.layer, "The patch must light up under the helmet without blocking itself.")
 
 	wearer.mob_size = TABLE_CRAWL_MAX_MOB_SIZE - 1
+	var/obj/structure/table/crawl_table = new(site)
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, site.get_surface_elevation(), "A mob on top of a table did not inherit its elevation.")
+	// Moved() updates elevation before Move() finishes entering the crawl state.
+	wearer.attempting_table_crawl = TRUE
+	wearer.update_surface_elevation()
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, 0, "The crawl entry step applied the tabletop's elevation.")
+	wearer.attempting_table_crawl = FALSE
+	wearer.update_surface_elevation()
 	wearer.start_crawling_under_table()
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, 0, "Crawling underneath a table applied the tabletop's elevation.")
+	TEST_ASSERT_EQUAL(wearer.pixel_z, wearer.default_pixel_z, "The crawler retained the tabletop's pixel offset.")
+	site.refresh_elevation()
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, 0, "A surface refresh raised the crawler onto the tabletop.")
 	TEST_ASSERT(patch_glow.layer < TABLE_LAYER && helmet_light.layer < TABLE_LAYER, "The table must cover both worn lights.")
 	wearer.stop_crawling_under_table()
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, site.get_surface_elevation(), "Leaving the crawl state did not restore normal surface elevation.")
+	qdel(crawl_table)
 	TEST_ASSERT(patch_glow.layer > MOB_EMISSIVE_LAYER && helmet_light.layer > patch_glow.layer, "Leaving the table must restore the worn layers.")
 	patch.attack_self(wearer)
 	patch_image = wearer.overlays_raw[GLASSES_LAYER]
