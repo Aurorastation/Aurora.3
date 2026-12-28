@@ -5,7 +5,7 @@
 	item_state = "bl_suit"
 	worn_state = "syndicate"
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR
+		MELEE = ARMOR_MELEE_STEEL
 		)
 	siemens_coefficient = 0.75
 

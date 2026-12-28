@@ -16,7 +16,7 @@
 	return TRUE
 
 /mob/proc/changeling_armor()
-	AddComponent(/datum/component/armor, list(MELEE = ARMOR_MELEE_RESISTANT, BULLET = ARMOR_BALLISTIC_CARBINE, LASER = ARMOR_LASER_MEDIUM))
+	set_armor(src, list(MELEE = ARMOR_MELEE_PLASTEEL, BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER, LASER = ARMOR_LASER_MEDIUM_HEAT))
 	return TRUE
 
 //removes the need to breathe

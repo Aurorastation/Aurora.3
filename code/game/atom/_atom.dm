@@ -147,6 +147,13 @@
 	/// The mob currently interacting with the atom during a `do_after` timer. Used to validate `DO_TARGET_UNIQUE_ACT` flag checks.
 	var/mob/do_unique_target_user
 
+	/// The armor of this object, turned into an armor datum.
+	var/list/armor
+	/// The type of armor we should create whenever armor is made.
+	var/armor_type = /datum/armor
+	/// The armor datum. Contains all the armor-related goodies.
+	var/datum/armor/armor_datum
+
 /atom/Destroy(force)
 	if(opacity)
 		updateVisibility(src)
@@ -188,6 +195,7 @@
 			if(listener.client)
 				listener.client.images -= entry.bubble
 	langchat_images = null
+	QDEL_NULL(armor_datum)
 	return ..()
 
 /atom/proc/handle_ricochet(obj/projectile/ricocheting_projectile)
@@ -362,3 +370,25 @@
 	. = density
 	density = new_value
 	SEND_SIGNAL(src, COMSIG_ATOM_DENSITY_CHANGED)
+
+/**
+ * Generic wrapper for setting an atom's armor. Can be overridden if needed.
+ */
+/atom/proc/set_armor(list/armor_values, armor_flags, hidden, force_armor_type)
+	SHOULD_CALL_PARENT(TRUE)
+
+	if(force_armor_type)
+		armor_datum = new force_armor_type(src, armor_values, armor_flags, hidden)
+	else
+		armor_datum = new armor_type(src, armor_values, armor_flags, hidden)
+
+	if(istype(armor_datum))
+		return TRUE
+
+	return FALSE
+
+/**
+ * Generic wrapper to get an atom's armor. Mostly here to be overridden if needed.
+ */
+/atom/proc/get_armor()
+	return armor_datum

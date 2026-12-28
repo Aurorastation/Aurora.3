@@ -54,7 +54,7 @@
 		if(C.installed == 1) rval += C
 	return rval
 
-/mob/living/silicon/robot/proc/get_armor()
+/mob/living/silicon/robot/get_armor()
 	if(!length(components))
 		return FALSE
 	var/datum/robot_component/C = components["armor"]

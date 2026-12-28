@@ -345,10 +345,10 @@
 	bump_flag = HEAVY
 	species_height = HEIGHT_CLASS_TALL
 
-	natural_armor = list(
-		ballistic = ARMOR_BALLISTIC_MEDIUM,
-		MELEE = ARMOR_MELEE_MAJOR,
-		bomb = null,
+	armor = list(
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		MELEE = ARMOR_MELEE_PLASTEEL,
+		BOMB = null,
 		ENERGY = ARMOR_ENERGY_RESISTANT
 	)
 
@@ -425,12 +425,12 @@
 	mob_size = MOB_LARGE
 	grab_mod = 5
 
-	natural_armor = list(
-		ballistic = ARMOR_BALLISTIC_MINOR,
-		LASER = ARMOR_LASER_MINOR,
-		MELEE = ARMOR_MELEE_SMALL,
+	armor = list(
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT,
+		MELEE = ARMOR_MELEE_STEEL,
 		BOMB = ARMOR_BOMB_PADDED,
-		ENERGY = ARMOR_ENERGY_SMALL
+		ENERGY = ARMOR_ENERGY_MINOR
 	)
 
 	inherent_verbs = list(

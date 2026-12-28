@@ -3,9 +3,9 @@
 	desc = "A bulky armored voidsuit helmet, bristling with menacing spikes. It looks space proof."
 	icon_state = "cult_helmet"
 	armor = list(
-		MELEE = ARMOR_MELEE_VERY_HIGH,
-		BULLET = ARMOR_BALLISTIC_CARBINE,
-		LASER = ARMOR_LASER_RIFLE,
+		MELEE = ARMOR_MELEE_PLASTITANIUM,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
 		RAD = ARMOR_RAD_RESISTANT
@@ -28,9 +28,9 @@
 	allowed = list(/obj/item/book/tome, /obj/item/melee/cultblade, /obj/item/gun/energy/rifle/cult, /obj/item/tank, /obj/item/suit_cooling_unit)
 	slowdown = 0.5
 	armor = list(
-		MELEE = ARMOR_MELEE_VERY_HIGH,
-		BULLET = ARMOR_BALLISTIC_CARBINE,
-		LASER = ARMOR_LASER_RIFLE,
+		MELEE = ARMOR_MELEE_PLASTITANIUM,
+		BULLET = ARMOR_BALLISTIC_INTERMED_CALIBER,
+		LASER = ARMOR_LASER_MEDIUM_HEAT,
 		BOMB = ARMOR_BOMB_PADDED,
 		BIO = ARMOR_BIO_SHIELDED,
 		RAD = ARMOR_RAD_RESISTANT

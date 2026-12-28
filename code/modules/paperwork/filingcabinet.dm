@@ -51,7 +51,7 @@
 	density = 1
 	anchored = 1
 	maxhealth = OBJECT_HEALTH_VERY_LOW
-	armor = list(MELEE = ARMOR_MELEE_SMALL, BULLET = ARMOR_BALLISTIC_MINOR)
+	armor = list(MELEE = ARMOR_MELEE_STEEL, BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER)
 	/// Stable identity assigned to mapped Horizon cabinets for associating persistent papers.
 	var/tmp/persistent_storage_id
 

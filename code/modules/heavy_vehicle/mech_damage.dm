@@ -75,11 +75,11 @@
 	. = ..()
 	if(body)
 		if(body.mech_armor)
-			var/body_armor = body.mech_armor.GetComponent(/datum/component/armor)
+			var/body_armor = body.mech_armor.get_armor()
 			if(body_armor)
 				. += body_armor
 		else
-			var/chassis_armor = body.GetComponent(/datum/component/armor)
+			var/chassis_armor = body.get_armor()
 			if(chassis_armor)
 				. += chassis_armor
 

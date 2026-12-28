@@ -4,6 +4,7 @@ ABSTRACT_TYPE(/obj/item/clothing)
 	drop_sound = 'sound/items/drop/clothing.ogg'
 	pickup_sound = 'sound/items/pickup/clothing.ogg'
 	should_use_health = TRUE
+	armor_type = /datum/armor/integrity
 	var/flash_protection = FLASH_PROTECTION_NONE	// Sets the item's level of flash protection.
 	var/tint = TINT_NONE							// Sets the item's level of visual impairment tint.
 	var/list/species_restricted = null 				//Only these species can wear this kit.
@@ -66,15 +67,16 @@ ABSTRACT_TYPE(/obj/item/clothing)
 			maxhealth = get_material_maxhealth(clothing_material)
 	. = ..(mapload)
 	if(use_material_armor)
-		var/datum/component/armor/armor_component = LoadComponent(/datum/component/armor, list())
-		armor_component.calculate_material_armor_values(clothing_material, material_armor_modifer, TRUE)
-		armor_component.hidden = FALSE
+		set_armor(list())
+		armor_datum.calculate_material_armor_values(clothing_material, material_armor_modifer, TRUE)
+		armor_datum.hidden = FALSE
 	if(material_key)
 		set_material(material_key)
 	if(fire_armor)
-		var/datum/component/armor/armor_component = LoadComponent(/datum/component/armor, list())
-		armor_component.set_value(FIRE, fire_armor)
-		armor_component.hidden = FALSE
+		if(!istype(armor))
+			armor = set_armor(list())
+		armor_datum.set_value(FIRE, fire_armor)
+		armor_datum.hidden = FALSE
 	if(starting_accessories)
 		for(var/T in starting_accessories)
 			var/obj/item/clothing/accessory/tie = new T(src)
@@ -634,8 +636,8 @@ ABSTRACT_TYPE(/obj/item/clothing)
 
 /obj/item/clothing/proc/update_armor()
 	if(material)
-		var/datum/component/armor/armor_component = LoadComponent(/datum/component/armor, list())
-		armor_component.calculate_material_armor_values(material, material_armor_modifer, TRUE)
+		var/datum/armor/armor_datum = LoadComponent(/datum/armor, list())
+		armor_datum.calculate_material_armor_values(material, material_armor_modifer, TRUE)
 
 		if(!isnull(material.conductivity))
 			siemens_coefficient = between(0, material.conductivity / 10, 10)
@@ -663,6 +665,9 @@ ABSTRACT_TYPE(/obj/item/clothing)
 		remove_accessory_handler(user, TRUE)
 		return
 	return ..()
+
+/obj/item/clothing/proc/get_armor_datum()
+	return get_armor()
 
 ///////////////////////////////////////////////////////////////////////
 // Ears: headsets, earmuffs and tiny objects

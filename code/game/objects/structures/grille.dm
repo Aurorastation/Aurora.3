@@ -13,9 +13,9 @@
 	uses_material_fire_damage = FALSE
 	supports_painting = TRUE
 	armor = list(
-		MELEE = ARMOR_MELEE_KNIVES,
-		LASER = ARMOR_LASER_SMALL,
-		ENERGY = ARMOR_ENERGY_SMALL
+		MELEE = ARMOR_MELEE_STEEL,
+		LASER = ARMOR_LASER_LOW_HEAT,
+		ENERGY = ARMOR_ENERGY_MINOR
 	)
 	var/destroyed = 0
 

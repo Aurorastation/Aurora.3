@@ -762,7 +762,7 @@
 	if(fast_repair && !istype(target.species, /datum/species/machine/industrial/hephaestus))
 		return FALSE
 
-	var/datum/component/armor/synthetic/synth_armor = target.GetComponent(/datum/component/armor/synthetic)
+	var/datum/armor/synthetic/synth_armor = target.get_armor()
 	if(!synth_armor)
 		return FALSE
 

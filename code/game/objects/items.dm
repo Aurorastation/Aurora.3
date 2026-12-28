@@ -388,8 +388,8 @@
 	. = ..(user, distance, is_adjacent, get_extended = get_extended)
 	if(thermal_insulation_removed)
 		. += SPAN_NOTICE("It appears to have had its thermal insulation removed.")
-	var/datum/component/armor/armor_component = GetComponent(/datum/component/armor)
-	if((armor_component && !armor_component.hidden) || get_cold_protection_rating())
+	var/datum/armor/armor_datum = get_armor()
+	if((armor_datum && !armor_datum.hidden) || get_cold_protection_rating())
 		. += FONT_SMALL(SPAN_NOTICE("\[?\] This item has protection values. <a href='byond://?src=[REF(src)];examine_armor=1'>\[Show Protection Values\]</a>"))
 
 /// Removes the item's protection against the cold. Does nothing if it has none. Returns TRUE if the insulation was removed.
@@ -423,11 +423,11 @@
 
 /obj/item/Topic(href, href_list)
 	if(href_list["examine_armor"])
-		var/datum/component/armor/armor_component = GetComponent(/datum/component/armor)
+		var/datum/armor/armor_datum = get_armor()
 		var/list/armor_details = list()
-		if(armor_component && !armor_component.hidden)
-			for(var/armor_type in armor_component.armor_values)
-				armor_details[armor_type] = armor_component.armor_values[armor_type]
+		if(armor_datum && !armor_datum.hidden)
+			for(var/armor_type in armor_datum.armor_values)
+				armor_details[armor_type] = armor_datum.armor_values[armor_type]
 		var/datum/tgui_module/armor_values/AV = new /datum/tgui_module/armor_values(usr, capitalize_first_letters(name), armor_details, get_cold_protection_rating(), get_cold_protection_percentage())
 		AV.ui_interact(usr)
 	return ..()

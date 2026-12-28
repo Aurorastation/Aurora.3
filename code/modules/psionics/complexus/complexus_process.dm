@@ -95,7 +95,7 @@
 		else if(owner?.stat == UNCONSCIOUS)
 			stamina = min(max_stamina, stamina + rand(3,5))
 
-	if(armor_component)
+	if(istype(armor))
 		spend_power(1)
 
 	var/next_aura_size = max(0.1, ((stamina / max_stamina)*min(3, psionic_rank)) / 3)

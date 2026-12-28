@@ -2,7 +2,7 @@
 	var/list/armors = get_armors_by_zone(def_zone, damage_type, damage_flags, check_armor)
 	. = args.Copy(2)
 	for(var/armor in armors)
-		var/datum/component/armor/armor_datum = armor
+		var/datum/armor/armor_datum = armor
 		. = armor_datum.apply_damage_modifications(arglist(.))
 
 /mob/living/check_projectile_armor(def_zone, obj/projectile/impacting_projectile, is_silent)
@@ -15,17 +15,18 @@
 	var/list/armors = get_armors_by_zone(def_zone, damage_type, damage_flags, check_armor)
 	. = 0
 	for(var/armor in armors)
-		var/datum/component/armor/armor_datum = armor
+		var/datum/armor/armor_datum = armor
 		. = 1 - (1 - .) * (1 - armor_datum.get_blocked(damage_type, damage_flags, armor_pen, damage, check_armor)) // multiply the amount we let through
 	. = min(1, .)
 
 /mob/living/proc/get_armors_by_zone(def_zone, damage_type, damage_flags, check_armor)
 	. = list()
-	var/natural_armor = GetComponent(/datum/component/armor)
+	var/natural_armor = get_armor()
 	if(natural_armor)
 		. += natural_armor
+
 	if(psi)
-		var/armor = psi.GetComponent(/datum/component/armor/psionic)
+		var/armor = psi.armor
 		if(armor)
 			. += armor
 
@@ -87,7 +88,7 @@
 	##################################*/
 
 	//If the projectile has damage and it's not completely blocked, apply it
-	if(damage > 0 && blocked < 100)
+	if(damage > 0)
 		//Apply the damage to the living mob
 		var/damage_result = apply_damage(damage, hitting_projectile.damage_type, def_zone, used_weapon = hitting_projectile, damage_flags = hitting_projectile.damage_flags(), armor_pen = hitting_projectile.armor_penetration, check_armor = hitting_projectile.check_armor)
 		if(istype(damage_result, /datum/wound))
@@ -123,29 +124,18 @@
 			E = GET_EXTERNAL_ORGAN(H, def_zone)
 		var/impacted_organ = E ? E::name : "body"
 
-		//If the projectile was blocked and it's not at point blank range, then it missed
-		if(blocked >= 100 && !hitting_projectile.point_blank)
-			src.visible_message(SPAN_NOTICE("\The [hitting_projectile] misses [src] narrowly!"))
-			playsound(src, SFX_BULLET_MISS, 50, 1)
+		//If the projectile is suppressed, give a message only to the mob, and a smaller one
+		if(hitting_projectile.suppressed)
+			to_chat(src, SPAN_DANGER("You've been hit in the [impacted_organ] by \a [hitting_projectile]!"))
 
-		//Otherwise it hit
+		//Otherwise announce it as a visible message, and make it larger
 		else
-
-			//If the projectile is suppressed, give a message only to the mob, and a smaller one
-			if(hitting_projectile.suppressed)
-				to_chat(src, SPAN_DANGER("You've been hit in the [impacted_organ] by \a [hitting_projectile]!"))
-
-			//Otherwise announce it as a visible message, and make it larger
-			else
-				//X has fired Y is now given by the guns so you cant tell who shot you if you could not see the shooter
-				src.visible_message(SPAN_DANGER("\The [src] is hit by \a [hitting_projectile] in the [impacted_organ]!"),
-									SPAN_DANGER(FONT_LARGE("You are hit by \a [hitting_projectile] in the [impacted_organ]!")))
+			//X has fired Y is now given by the guns so you cant tell who shot you if you could not see the shooter
+			src.visible_message(SPAN_DANGER("\The [src] is hit by \a [hitting_projectile] in the [impacted_organ]!"),
+								SPAN_DANGER(FONT_LARGE("You are hit by \a [hitting_projectile] in the [impacted_organ]!")))
 
 
-	if(blocked < 100)
-		return BULLET_ACT_HIT
-	else
-		return BULLET_ACT_BLOCK
+	return BULLET_ACT_HIT
 
 /mob/living/proc/get_flash_protection(ignore_inherent = FALSE)
 	return FLASH_PROTECTION_NONE
@@ -228,7 +218,7 @@
 
 	for (var/def_zone in BP_ALL_LIMBS)
 		var/list/armors = get_armors_by_zone(def_zone, DAMAGE_BURN, null)
-		for(var/datum/component/armor/armor_datum in armors)
+		for(var/datum/armor/armor_datum in armors)
 			total_energy_armor += armor_datum.get_value(ENERGY) * GLOB.organ_rel_size[def_zone]
 		limb_size_weight += GLOB.organ_rel_size[def_zone]
 

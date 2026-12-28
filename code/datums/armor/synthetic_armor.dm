@@ -1,5 +1,5 @@
 // An edit of ablative armor, taken from Baystation12.
-/datum/component/armor/synthetic
+/datum/armor/synthetic
 	full_block_message = "Your external plating absorbs the blow!"
 	partial_block_message = "Your external plating dulls the blow!"
 
@@ -10,13 +10,13 @@
 	/// Wearer feedback.
 	var/list/last_reported_damage
 
-/datum/component/armor/synthetic/Initialize(list/armor, armor_type, _armor_degradation_speed)
-	. = ..()
+/datum/armor/synthetic/New(list/armor, armor_type, _armor_degradation_speed)
+	..()
 	max_armor_values = armor_values.Copy()
 	if(!isnull(_armor_degradation_speed))
 		armor_degradation_coef = _armor_degradation_speed
 
-/datum/component/armor/synthetic/on_blocking(damage, damage_type, damage_flags, armor_pen, blocked, mob/living/victim)
+/datum/armor/synthetic/on_blocking(damage, damage_type, damage_flags, armor_pen, blocked, mob/living/victim)
 	if (!(damage_type == DAMAGE_BRUTE || damage_type == DAMAGE_BURN))
 		return
 	if(armor_degradation_coef)
@@ -44,13 +44,13 @@
 					to_chat(M, SPAN_WARNING("Your external plating has suffered [visible[k]] damage!"))
 					playsound(M, 'sound/effects/synth_armor_break.ogg', 50)
 
-/datum/component/armor/synthetic/proc/get_damage()
+/datum/armor/synthetic/proc/get_damage()
 	for(var/key in armor_values)
 		var/damage = max_armor_values[key] - armor_values[key]
 		if(damage > 0)
 			LAZYSET(., key, damage)
 
-/datum/component/armor/synthetic/proc/get_visible_damage()
+/datum/armor/synthetic/proc/get_visible_damage()
 	var/list/damages = get_damage()
 	if(!LAZYLEN(damages))
 		return

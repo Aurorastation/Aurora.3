@@ -10,7 +10,7 @@
 	slowdown = 2.5
 	pass_flags_self = PASSSTRUCTURE | LETPASSCLICKS | PASSTRACE
 	maxhealth = OBJECT_HEALTH_MEDIUM
-	armor = list(MELEE = ARMOR_MELEE_RESISTANT, BULLET = ARMOR_BALLISTIC_PISTOL, LASER = ARMOR_LASER_KEVLAR)
+	armor = list(MELEE = ARMOR_MELEE_PLASTEEL, BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER, LASER = ARMOR_LASER_LOW_HEAT)
 
 	var/icon_door = null
 	/// Override to have open overlay use icon different to its base's

@@ -360,7 +360,7 @@
 			data["endoskeleton_damage"] = endoskeleton.damage
 			data["endoskeleton_max_damage"] = endoskeleton.max_damage
 
-		var/datum/component/armor/synthetic/synth_armor = patient.GetComponent(/datum/component/armor/synthetic)
+		var/datum/armor/synthetic/synth_armor = patient.get_armor()
 		if(synth_armor)
 			data["has_armor"] = TRUE
 			var/list/armor_damage = synth_armor.get_visible_damage()

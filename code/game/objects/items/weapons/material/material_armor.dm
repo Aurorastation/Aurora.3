@@ -32,7 +32,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 	item_state = "material_armor"
 	contained_sprite = 1
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR
+		MELEE = ARMOR_MELEE_STEEL
 	)
 	pocket_slots = 1
 
@@ -99,7 +99,7 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/armor/material)
 	icon_state = "bucket"
 	item_state = "bucket"
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR
+		MELEE = ARMOR_MELEE_STEEL
 	)
 	contained_sprite = 1
 

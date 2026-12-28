@@ -201,10 +201,6 @@
 
 	var/psi_pingable = TRUE
 
-	var/armor_type = /datum/component/armor
-	/// What armor animal has
-	var/list/natural_armor
-
 	//for simple animals that reflect damage when attacked in melee
 	var/return_damage_min
 	var/return_damage_max
@@ -241,8 +237,8 @@
 		udder = new(udder_size)
 		udder.my_atom = src
 
-	if(LAZYLEN(natural_armor))
-		AddComponent(armor_type, natural_armor)
+	if(LAZYLEN(armor))
+		set_armor(armor)
 
 	if(simple_default_language)
 		add_language(simple_default_language)

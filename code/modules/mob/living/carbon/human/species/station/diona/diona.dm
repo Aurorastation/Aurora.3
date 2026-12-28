@@ -69,8 +69,8 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 	pain_messages = list("We're in pain", "We hurt so much", "We can't stand the pain")
 	pain_item_drop_cry = list("creaks loudly and ", "rustles erratically and ", "twitches for a moment and ")
 
-	natural_armor = list(
-		MELEE = ARMOR_MELEE_MEDIUM
+	armor = list(
+		MELEE = ARMOR_MELEE_STEEL
 	)
 
 	pain_mod = 0.5

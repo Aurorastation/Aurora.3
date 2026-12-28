@@ -434,9 +434,9 @@
 
 	machine_ui_theme = "hephaestus"
 
-	natural_armor = list(
-		ballistic = ARMOR_BALLISTIC_PISTOL,
-		melee = ARMOR_MELEE_KEVLAR
+	armor = list(
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		MELEE = ARMOR_MELEE_STEEL
 	)
 
 	mass_modifier = REFERENCE_MASS_IPC_INDUSTRIAL / REFERENCE_MASS_HUMAN

@@ -157,10 +157,10 @@
 	snores = FALSE
 	indefinite_sleep = TRUE
 
-	natural_armor_type = /datum/component/armor/synthetic
-	natural_armor = list(
-		ballistic = ARMOR_BALLISTIC_MINOR,
-		melee = ARMOR_MELEE_KNIVES
+	natural_armor_type = /datum/armor/synthetic
+	armor = list(
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		MELEE = ARMOR_MELEE_STEEL
 	)
 
 	species_components = list(/datum/component/synthetic_endoskeleton)

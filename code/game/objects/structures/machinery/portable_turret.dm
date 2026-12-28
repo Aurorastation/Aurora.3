@@ -30,9 +30,9 @@
 	light_power = 1
 
 	armor = list(
-		MELEE = ARMOR_MELEE_KEVLAR,
-		BULLET = ARMOR_BALLISTIC_PISTOL,
-		LASER = ARMOR_LASER_KEVLAR
+		MELEE = ARMOR_MELEE_STEEL,
+		BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER,
+		LASER = ARMOR_LASER_LOW_HEAT
 	)
 
 	/// if the turret cover is "open" and the turret is raised

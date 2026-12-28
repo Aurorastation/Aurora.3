@@ -101,7 +101,7 @@ emp_act
 /mob/living/carbon/human/get_armors_by_zone(obj/item/organ/external/def_zone, damage_type, damage_flags)
 	. = ..()
 	// Synthetic chassis plating is the innermost armor layer and is reached after worn protection.
-	var/datum/component/armor/synthetic/chassis_plating = GetComponent(/datum/component/armor/synthetic)
+	var/datum/armor/synthetic/chassis_plating = get_armor()
 	if(chassis_plating)
 		. -= chassis_plating
 	if(!def_zone)
@@ -115,11 +115,11 @@ emp_act
 		if(gear.accessories && length(gear.accessories))
 			for(var/obj/item/clothing/accessory/bling in gear.accessories)
 				if(bling.damaged_clothes != CLOTHING_SHREDDED && (bling.body_parts_covered & def_zone.body_part))
-					var/armor = bling.GetComponent(/datum/component/armor)
+					var/armor = bling.get_armor()
 					if(armor)
 						. += armor
 		if(gear.damaged_clothes != CLOTHING_SHREDDED && (gear.body_parts_covered & def_zone.body_part))
-			var/armor = gear.GetComponent(/datum/component/armor)
+			var/armor = gear.get_armor()
 			if(armor)
 				. += armor
 	if(chassis_plating)

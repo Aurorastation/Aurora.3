@@ -148,7 +148,7 @@
 		material = SSmaterials.get_material_by_id(table_mat)
 	if(table_reinf)
 		reinforced = SSmaterials.get_material_by_id(table_reinf)
-		AddComponent(/datum/component/armor, list(MELEE = ARMOR_MELEE_KNIVES, BULLET = ARMOR_BALLISTIC_MINOR))
+		set_armor(list(MELEE = ARMOR_MELEE_STEEL, BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER))
 
 	. = ..()
 
@@ -211,7 +211,7 @@
 		update_desc()
 		queue_icon_update()
 		update_material()
-		AddComponent(/datum/component/armor, list(MELEE = ARMOR_MELEE_KNIVES, BULLET = ARMOR_BALLISTIC_MINOR))
+		set_armor(src, list(MELEE = ARMOR_MELEE_STEEL, BULLET = ARMOR_BALLISTIC_PISTOL_CALIBER))
 
 /obj/structure/table/proc/update_desc()
 	if(material)

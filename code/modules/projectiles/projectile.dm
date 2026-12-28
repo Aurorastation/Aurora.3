@@ -324,8 +324,8 @@
 			volume = 5
 		playsound(loc, hitsound_wall, volume, TRUE, -1)
 
-	if(blocked >= 100)	//Full block
-		return BULLET_ACT_BLOCK
+	//if(blocked >= 100)	//Full block todomatt: is this safe?
+		//return BULLET_ACT_BLOCK
 
 	if(!isliving(target))
 		if(impact_effect_type && !hitscan)

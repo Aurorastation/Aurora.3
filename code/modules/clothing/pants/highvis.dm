@@ -8,7 +8,7 @@
 	body_parts_covered = LOWER_TORSO|LEGS
 	siemens_coefficient = 0.8
 	armor = list(
-		MELEE = ARMOR_MELEE_MINOR,
+		MELEE = ARMOR_MELEE_STEEL,
 		BIO = ARMOR_BIO_MINOR
 	)
 
