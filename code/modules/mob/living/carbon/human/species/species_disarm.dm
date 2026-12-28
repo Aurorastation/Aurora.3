@@ -145,7 +145,7 @@
 		playsound(target.loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
 	else
 		playsound(target.loc, SFX_PUNCH_MISS, 25, 1, -1)
-		user.visible_message(SPAN_DANGER("[user] attempted to [attacker_skill_level == SKILL_LEVEL_UNFAMILIAR ? "[pick("inexpertly", "clumsily")] disarm" : "disarm"] [target]!"))
+		user.visible_message(SPAN_DANGER("[user] attempted to [attacker_skill_level <= SKILL_LEVEL_UNFAMILIAR ? "[pick("inexpertly", "clumsily")] disarm" : "disarm"] [target]!"))
 
 /datum/species/machine/before_disarm(mob/living/carbon/human/user, mob/living/carbon/human/target, skill_difference, disarm_cost)
 	var/obj/item/organ/internal/machine/power_core/cell = user.internal_organs_by_name[BP_CELL]

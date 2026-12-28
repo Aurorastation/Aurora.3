@@ -180,8 +180,8 @@
 			desc = "A small jar with money inside."
 			for(var/obj/item/currency/S in src)
 				var/image/money = image(S.icon, S.icon_state)
-				money.pixel_x = rand(-2, 3)
-				money.pixel_y = rand(-6, 6)
+				money.pixel_w = rand(-2, 3)
+				money.pixel_z = rand(-6, 6)
 				money.transform *= 0.6
 				underlays += money
 				for (var/A in S.overlays)

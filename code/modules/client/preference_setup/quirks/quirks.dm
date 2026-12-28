@@ -46,6 +46,7 @@
 	)
 
 /datum/category_item/player_setup_item/quirks/load_character_special(savefile/S)
+	SSquirks.ensure_quirks_loaded()
 	var/loaded_quirks = pref.quirks
 	if(istext(loaded_quirks))
 		try
@@ -78,6 +79,7 @@
 		pref.quirks[quirk.type] = length(quirk.selections) ? value : TRUE
 
 /datum/category_item/player_setup_item/quirks/sanitize_character(sql_load = FALSE)
+	SSquirks.ensure_quirks_loaded()
 	if(!islist(pref.quirks))
 		pref.quirks = list()
 

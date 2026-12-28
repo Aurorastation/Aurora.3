@@ -14799,8 +14799,7 @@
 /turf/simulated/floor/tiled/white,
 /area/quarantined_outpost/medbay)
 "kap" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
-	icon_state = "freezer";
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 4
 	},
 /turf/simulated/floor/plating,
@@ -16405,7 +16404,7 @@
 /turf/simulated/floor/tiled/dark/full/airless,
 /area/quarantined_outpost/security)
 "kVN" = (
-/obj/structure/machinery/atmospherics/unary/freezer,
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
 	},
@@ -24414,7 +24413,7 @@
 /turf/simulated/floor/exoplanet/abyss,
 /area/quarantined_outpost/entrance_maintenance)
 "qno" = (
-/obj/structure/machinery/atmospherics/unary/freezer,
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/industrial/warning{
 	dir = 6
 	},
@@ -30615,7 +30614,7 @@
 /turf/simulated/floor/tiled,
 /area/quarantined_outpost/dorm_hallway)
 "ugL" = (
-/obj/structure/machinery/atmospherics/unary/freezer,
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/industrial/warning,
 /turf/simulated/floor/carpet/rubber,
 /area/quarantined_outpost/engineering/atmospherics)
