@@ -311,19 +311,22 @@ GLOBAL_LIST_EMPTY(radial_menus)
 		var/datum/radial_menu_choice/choice = to_extract_from
 		to_extract_from = choice.image
 		label = choice.name
+	if(isnull(label) && istype(to_extract_from, /image))
+		var/image/choice_image = to_extract_from
+		label = choice_image.name
 
 	var/mutable_appearance/MA = new /mutable_appearance(to_extract_from)
 	if(MA)
 		MA.plane = HUD_PLANE
 		MA.layer = RADIAL_CONTENT_LAYER
 		MA.appearance_flags |= RESET_TRANSFORM
-		if(use_labels)
+		if(use_labels && label)
 			MA.maptext_width = 64
 			MA.maptext_height = 64
-			MA.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA
+			MA.appearance_flags |= APPEARANCE_UI_IGNORE_ALPHA
 			MA.maptext_x = -round(MA.maptext_width/2) + 16
-			MA.maptext_x = -round(MA.maptext_height/2) + 16
-			MA.maptext = STYLE_SMALLFONTS_OUTLINE("<center>[label]</center>", 7, COLOR_WHITE, COLOR_BLACK)
+			MA.maptext_y = -round(MA.maptext_height/2) + 16
+			MA.maptext = MAPTEXT_SPESSFONT("<center>[html_encode(label)]</center>")
 	return MA
 
 
@@ -354,9 +357,11 @@ GLOBAL_LIST_EMPTY(radial_menus)
 	if(current_user)
 		current_user.images -= menu_holder
 
-/datum/radial_menu/proc/wait(atom/user, atom/anchor, require_near = FALSE)
+/datum/radial_menu/proc/wait(atom/user, atom/anchor, require_near = FALSE, list/check_locs)
 	while (current_user && !finished && !selected_choice)
 		if(require_near && !in_range(anchor, user))
+			return
+		if(!locations_match(check_locs))
 			return
 		if(custom_check_callback && next_check < world.time)
 			if(!custom_check_callback.Invoke())
@@ -364,6 +369,13 @@ GLOBAL_LIST_EMPTY(radial_menus)
 			else
 				next_check = world.time + check_delay
 		stoplag(1)
+
+/// Checks the original locations of objects the caller requires for this menu.
+/datum/radial_menu/proc/locations_match(list/check_locs)
+	for(var/atom/movable/checked_object as anything in check_locs)
+		if(QDELETED(checked_object) || checked_object.loc != check_locs[checked_object])
+			return FALSE
+	return TRUE
 
 /datum/radial_menu/proc/remove_menu()
 	if(!(button_animation_flags & BUTTON_FADE_OUT))
@@ -411,8 +423,9 @@ GLOBAL_LIST_EMPTY(radial_menus)
  * * display_close_button - Boolean, display the close button or not. Defaults to TRUE.
  * * radial_menu_offset - List, to offset the radial menu by X, Y.
  * * use_labels - Boolean, whether to set the name of the radial HUD button directly onto the icon. Defaults to FALSE.
+ * * check_locs - Optional list of movable objects that must stay at their original locations.
  */
-/proc/show_radial_menu(mob/user, atom/anchor, list/choices, uniqueid, radius, datum/callback/custom_check, require_near = FALSE, tooltips = FALSE, no_repeat_close = FALSE, radial_slice_icon = "radial_slice", autopick_single_option = TRUE, button_animation_flags = BUTTON_SLIDE_IN, click_on_hover = FALSE, user_space = FALSE, check_delay = DEFAULT_CHECK_DELAY, display_close_button = TRUE, radial_menu_offset = list(0, 0), use_labels = FALSE)
+/proc/show_radial_menu(mob/user, atom/anchor, list/choices, uniqueid, radius, datum/callback/custom_check, require_near = FALSE, tooltips = FALSE, no_repeat_close = FALSE, radial_slice_icon = "radial_slice", autopick_single_option = TRUE, button_animation_flags = BUTTON_SLIDE_IN, click_on_hover = FALSE, user_space = FALSE, check_delay = DEFAULT_CHECK_DELAY, display_close_button = TRUE, radial_menu_offset = list(0, 0), use_labels = FALSE, list/check_locs)
 	if(!user || !anchor || !length(choices))
 		return
 
@@ -428,6 +441,14 @@ GLOBAL_LIST_EMPTY(radial_menus)
 			menu.finished = TRUE
 		return
 
+	var/list/original_locations
+	if(length(check_locs))
+		original_locations = list()
+		for(var/atom/movable/checked_object as anything in check_locs)
+			if(QDELETED(checked_object))
+				return
+			original_locations[checked_object] = checked_object.loc
+
 	var/datum/radial_menu/menu = new(display_close_button)
 	menu.button_animation_flags = button_animation_flags
 	menu.check_delay = check_delay
@@ -439,7 +460,7 @@ GLOBAL_LIST_EMPTY(radial_menus)
 	menu.anchor = user_space ? user : anchor
 	menu.radial_slice_icon = radial_slice_icon
 	menu.check_screen_border(user) //Do what's needed to make it look good near borders or on hud
-	menu.set_choices(choices, tooltips, click_on_hover, use_labels)
+	menu.set_choices(choices, tooltips, click_on_hover, use_labels = use_labels)
 	var/offset_x = 0
 	var/offset_y = 0
 	if (user_space)
@@ -450,10 +471,13 @@ GLOBAL_LIST_EMPTY(radial_menus)
 	offset_x += radial_menu_offset[1]
 	offset_y += radial_menu_offset[2]
 	menu.show_to(user, offset_x, offset_y)
-	menu.wait(user, anchor, require_near)
+	menu.wait(user, anchor, require_near, original_locations)
 	var/answer = menu.selected_choice
+	var/locations_match = menu.locations_match(original_locations)
 	menu.remove_menu()
 	GLOB.radial_menus -= uniqueid
+	if(!locations_match)
+		return
 	if(require_near && !in_range(anchor, user))
 		return
 	if(istype(custom_check))

@@ -5,6 +5,8 @@
 	var/surgery_candidate_flags = 0
 	var/strict_access_requirement = TRUE
 	var/shock_level = 0
+	/// Verb displayed before each organ name in the selection radial.
+	var/organ_radial_action
 	var/priority = 0	//steps with higher priority would be attempted first
 
 	/// type path referencing tools that can be used for this step, and how well are they suited for it
@@ -191,11 +193,23 @@
 /singleton/surgery_step/proc/get_organ_choices(mob/living/carbon/human/target, target_zone)
 	return null
 
+/singleton/surgery_step/proc/has_active_organ_selection_tool(mob/living/user, obj/item/tool)
+	if(QDELETED(user) || QDELETED(tool))
+		return FALSE
+	var/obj/item/active_item = user.get_active_hand()
+	if(active_item == tool)
+		return TRUE
+	var/obj/item/gripper/active_gripper = astype(active_item)
+	return active_gripper?.wrapped == tool && tool.loc == active_gripper
+
 /singleton/surgery_step/proc/prepare_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/list/choices = get_organ_choices(target, target_zone)
 	if(isnull(choices))
 		return TRUE
 	if(!length(choices))
+		return FALSE
+	if(!has_active_organ_selection_tool(user, tool))
+		FEEDBACK_FAILURE(user, "Keep the surgery tool in your active hand.")
 		return FALSE
 
 	var/obj/item/organ/selected_organ = choices[choices[1]]
@@ -203,8 +217,13 @@
 		var/list/radial_choices = list()
 		for(var/organ_tag in choices)
 			var/obj/item/organ/organ = choices[organ_tag]
-			radial_choices[organ] = image(icon = organ.icon, icon_state = organ.icon_state)
-		selected_organ = show_radial_menu(user, tool, radial_choices, radius = 42, require_near = TRUE, tooltips = TRUE)
+			var/image/radial_button = image(icon = organ.icon, icon_state = organ.icon_state)
+			radial_button.name = "[organ_radial_action] \the [organ.name]"
+			radial_choices[organ] = radial_button
+		selected_organ = show_radial_menu(user, tool, radial_choices, radius = 42, require_near = TRUE, tooltips = TRUE, use_labels = TRUE, check_locs = list(tool))
+		if(!has_active_organ_selection_tool(user, tool))
+			FEEDBACK_FAILURE(user, "Keep the surgery tool in your active hand.")
+			return FALSE
 	if(QDELETED(target) || QDELETED(selected_organ))
 		return FALSE
 

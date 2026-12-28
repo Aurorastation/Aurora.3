@@ -181,6 +181,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 			I.take_damage(rand(3,5),0)
 
 /singleton/surgery_step/internal/detach_organ
+	organ_radial_action = "Detach"
 	name = "Separate Organ"
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
@@ -234,6 +235,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 	target.apply_damage(rand(30, 50), DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
 
 /singleton/surgery_step/internal/remove_organ
+	organ_radial_action = "Remove"
 	name = "Remove Organ"
 	allowed_tools = list(
 	TOOL_HEMOSTAT = 100,	\
@@ -416,6 +418,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/internal)
 		I.take_damage(rand(3,5),0)
 
 /singleton/surgery_step/internal/attach_organ
+	organ_radial_action = "Attach"
 	name = "Attach Organ"
 	allowed_tools = list(
 	/obj/item/surgery/fix_o_vein = 100, \

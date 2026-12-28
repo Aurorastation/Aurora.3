@@ -127,6 +127,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/necrotic)
 	return !QDELETED(organ) && !BP_IS_ROBOTIC(organ) && (organ.status & ORGAN_DEAD) && !(organ.status & ORGAN_CUT_AWAY)
 
 /singleton/surgery_step/necrotic/debride
+	organ_radial_action = "Debride"
 	name = "Remove Necrotic Tissue"
 	allowed_tools = list(
 		TOOL_SCALPEL = 90,
@@ -154,6 +155,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/necrotic)
 	target.apply_damage(10, DAMAGE_BRUTE, target_zone, damage_flags = DAMAGE_FLAG_EDGE | DAMAGE_FLAG_SHARP)
 
 /singleton/surgery_step/necrotic/regenerate
+	organ_radial_action = "Regenerate"
 	name = "Regenerate Tissue"
 	allowed_tools = list(
 		/obj/item/reagent_containers/spray = 100,
