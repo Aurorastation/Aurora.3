@@ -1,3 +1,5 @@
+#define RELIGION_SOLARIAN_SKRELL
+
 /singleton/origin_item/culture/non_federation_sol
 	name = "Solarian Alliance Skrell"
 	desc = "With First Contact with humanity, the skrell saw the opportunity to explore and learn, and many decided to emigrate to human space. \
@@ -19,8 +21,8 @@
 	The Nralakk Federation and the Sol Alliance have been historic allies, and a large majority of skrell living outside of the Federation calls the Sol Alliance home."
 	important_information = "The Nralakk Federation is known to use its relationship with the Sol Alliance to step in when skrell citizens are deemed dangerous to its national security."
 	possible_accents = list(ACCENT_SKRELLSOL)
-	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
-	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
+	possible_citizenships = CITIZENSHIPS_SOLARIAN_SKRELL
+	possible_religions = RELIGIONS_NRALAKK
 
 /singleton/origin_item/origin/skrell_venus_c
 	name = "Venus, Cytherea"
@@ -30,10 +32,9 @@
 	This origin represents those who have embraced the loud and hedonistic noise of the Cytherean lifestyle."
 	important_information = "The Nralakk Federation is known to use its relationship with the Sol Alliance to step in when skrell citizens are deemed dangerous to its national security."
 	possible_accents = list(ACCENT_SKRELLSOL)
-	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
-	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
-	origin_traits = list(TRAIT_ORIGIN_ALCOHOL_RESISTANCE, TRAIT_ORIGIN_DRUG_RESISTANCE)
-	origin_traits_descriptions = list("have a higher alcoholic tolerance", "have a higher tolerance to recreative drugs")
+	possible_citizenships = CITIZENSHIPS_SOLARIAN_SKRELL
+	possible_religions = RELIGIONS_NRALAKK
+	free_quirks = list(/singleton/quirk/alcohol_resistance, /singleton/quirk/drug_resistance)
 
 /singleton/origin_item/origin/skrell_venus_j
 	name = "Venus, Jintaria"
@@ -43,21 +44,20 @@
 	This origin represents those who have embraced the stoic and labor-focused Jintarian lifestyle."
 	important_information = "The Nralakk Federation is known to use its relationship with the Sol Alliance to step in when skrell citizens are deemed dangerous to its national security."
 	possible_accents = list(ACCENT_SKRELLSOL)
-	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
-	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
+	possible_citizenships = CITIZENSHIPS_SOLARIAN_SKRELL
+	possible_religions = RELIGIONS_NRALAKK
 
 /singleton/origin_item/origin/skrell_europa
-	name = "Europa"
+	name = "Jupiter, Europa"
 	desc = "With first contact with Humanity, many skrell elected to move into human space. \
 	While Europa's frigid depths and cold exterior was unfavorable before, their psionic abilities to navigate the depths made them invaluable to its industry, \
 	and were drawn in to live on the icy moon by lucrative contracts to become psionic navigators. While far from luxurious, \
 	the dedicated crewmembers and adrenaline junkies laid their stakes here, and formed the local skrell population on Europa that remains to this day."
 	important_information = "The Nralakk Federation is known to use its relationship with the Sol Alliance to step in when skrell citizens are deemed dangerous to its national security."
 	possible_accents = list(ACCENT_SKRELLSOL)
-	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
-	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
-	origin_traits = list(TRAIT_ORIGIN_COLD_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the cold.", "are more sensitive to bright lights")
+	possible_citizenships = CITIZENSHIPS_SOLARIAN_SKRELL
+	possible_religions = RELIGIONS_NRALAKK
+	mandatory_quirks = list(/singleton/quirk/cold_resistance, /singleton/quirk/photosensitivity)
 
 /singleton/origin_item/origin/skrell_silversun
 	name = "Silversun"
@@ -69,10 +69,9 @@
 	with Yincheng a close second due to its growing technology industry."
 	important_information = "The Nralakk Federation is known to use its relationship with the Sol Alliance to step in when skrell citizens are deemed dangerous to its national security."
 	possible_accents = list(ACCENT_SKRELLSOL)
-	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
-	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
-	origin_traits = list(TRAIT_ORIGIN_HOT_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the heat")
+	possible_citizenships = CITIZENSHIPS_SOLARIAN_SKRELL
+	possible_religions = RELIGIONS_NRALAKK
+	mandatory_quirks = list(/singleton/quirk/heat_resistance)
 
 /singleton/origin_item/origin/skrell_mictlan
 	name = "Mictlan"
@@ -81,7 +80,6 @@
 	Whether still huddled in academic circles or integrated in the planet's broader, turbulent society, the skrell families on Mictlan are there to stay."
 	important_information = "Skrell living in the Republic of Biesel are protected from deportation to the Nralakk Federation if they renounce their Nralakk citizenship and join the Tau Ceti Foreign Legion."
 	possible_accents = list(ACCENT_SKRELLSOL, ACCENT_SKRELLCETI)
-	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
-	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
-	origin_traits = list(TRAIT_ORIGIN_IGNORE_CAPSAICIN)
-	origin_traits_descriptions = list("are not affected by spicy foods")
+	possible_citizenships = CITIZENSHIPS_SOLARIAN_SKRELL
+	possible_religions = RELIGIONS_NRALAKK
+	free_quirks = list(/singleton/quirk/ignore_capsaicin)
