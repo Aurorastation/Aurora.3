@@ -264,12 +264,11 @@
 	update_area_name()
 
 /mob/abstract/eye/blueprints/proc/update_area_name()
-	var/style = "font-family: 'Fixedsys'; -dm-text-outline: 1 black; font-size: 11px;"
 	var/area/A = get_area(src)
 	if(!A)
 		area_name_effect.maptext = null
 		return
-	area_name_effect.maptext = "<span style=\"[style]\">[area_prefix], [A.name]</span>"
+	area_name_effect.maptext = MAPTEXT_PIXELLARI("[area_prefix], [A.name]")
 
 /mob/abstract/eye/blueprints/additional_sight_flags()
 	return SEE_TURFS|BLIND
