@@ -73,6 +73,7 @@ type StagedMidi = {
 };
 
 const MIDI_CHUNK_SIZE = 350;
+const MAX_MIDI_FILE_BYTES = 1024 * 1024; // 1MB
 
 function formatDuration(ms: number): string {
   const totalSec = Math.max(0, Math.round(ms / 1000));
@@ -134,6 +135,12 @@ export const Synthesizer = (props) => {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) {
+      return;
+    }
+
+    if (file.size > MAX_MIDI_FILE_BYTES) {
+      setParseError('MIDI file is too large (max allowed size is 1MB).');
+      setStagedMidi(null);
       return;
     }
     setParseError(null);
