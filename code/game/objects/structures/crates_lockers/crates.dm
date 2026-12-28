@@ -275,6 +275,9 @@
 	var/obj/structure/closet/crate/crate = stored_crate
 	stored_crate = null
 	crate.forceMove(destination)
+	// Direct placement bypasses Move(), which normally updates the crate's table state.
+	var/obj/structure/table/table = locate() in destination
+	crate.set_tablestatus(table && table.get_surface_height() > 0 ? ABOVE_TABLE : FALSE)
 	qdel(src)
 	return TRUE
 

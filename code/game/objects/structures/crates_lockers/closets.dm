@@ -683,7 +683,12 @@
 
 /// Rebuild the lid and its blockers on the same layer as the crate, including on shelves and tables.
 /obj/structure/closet/proc/update_closet_appearance(new_layer)
-	if(isturf(loc))
+	if(istype(loc, /obj/structure/crate_shelf))
+		var/obj/structure/crate_shelf/shelf = loc
+		var/shelf_slot = LAZYFIND(shelf.shelf_contents, src)
+		if(shelf_slot)
+			new_layer = shelf.get_crate_layer(shelf_slot)
+	else if(isturf(loc))
 		for(var/obj/vehicle/carrier in loc)
 			if(carrier.load == src)
 				new_layer = VEHICLE_LOAD_LAYER
