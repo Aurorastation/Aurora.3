@@ -525,14 +525,14 @@
 		shock_damage *= 0.4
 		playsound(loc, SFX_SPARKS, 50, 1, -1)
 
-	if (effective_shock_damage > 18)
+sa	if (effective_shock_damage > 32) //32 because baton headshots deal extra damage, and IPCs take extra burn.
 		visible_message(
 		SPAN_WARNING("[src] was shocked by the [source]!"),
 		SPAN_DANGER("You feel a powerful shock course through your body!"),
 		SPAN_WARNING("You hear a heavy electrical crack.")
 		)
-		Stun(10)//This should work for now, more is really silly and makes you lay there forever
-		Weaken(10)
+		Stun(2) //Just long enough to stop you electrocuting yourself twice on a grille.
+		Weaken(2)
 
 	else if (effective_shock_damage > 1)
 		visible_message(
