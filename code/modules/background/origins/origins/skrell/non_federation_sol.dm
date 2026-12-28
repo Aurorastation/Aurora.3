@@ -28,7 +28,7 @@
 	some decided to settle down and form families here. The newer generations of Venusian skrell have integrated into either the more stoic and labor-focused Jintarian communities, \
 	or have embraced the loud and hedonistic noise of the Cytherean lifestyle."
 	important_information = "The Nralakk Federation is known to use its relationship with the Sol Alliance to step in when skrell citizens are deemed dangerous to its national security."
-	possible_accents = list(ACCENT_SKRELLSOL, ACCENT_SKRELLVENUS, ACCENT_SKRELLVENUSJIN)
+	possible_accents = list(ACCENT_SKRELLSOL)
 	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
 	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
 	origin_traits = list(TRAIT_ORIGIN_ALCOHOL_RESISTANCE, TRAIT_ORIGIN_DRUG_RESISTANCE)
@@ -41,7 +41,7 @@
 	and were drawn in to live on the icy moon by lucrative contracts to become psionic navigators. While far from luxurious, \
 	the dedicated crewmembers and adrenaline junkies laid their stakes here, and formed the local skrell population on Europa that remains to this day."
 	important_information = "The Nralakk Federation is known to use its relationship with the Sol Alliance to step in when skrell citizens are deemed dangerous to its national security."
-	possible_accents = list(ACCENT_SKRELLSOL, ACCENT_SKRELLEUROPA)
+	possible_accents = list(ACCENT_SKRELLSOL)
 	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
 	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
 
@@ -54,7 +54,7 @@
 	Helios City hosts a majority of the skrell on Silversun, being the beating heart of the planet's education and research, particularly The Helios City Institute of Botanical Sciences, \
 	with Yincheng a close second due to its growing technology industry."
 	important_information = "The Nralakk Federation is known to use its relationship with the Sol Alliance to step in when skrell citizens are deemed dangerous to its national security."
-	possible_accents = list(ACCENT_SKRELLSOL, ACCENT_SKRELLSILVERSUN)
+	possible_accents = list(ACCENT_SKRELLSOL)
 	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
 	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
 	origin_traits = list(TRAIT_ORIGIN_HOT_RESISTANCE)
@@ -66,7 +66,7 @@
 	Originally a wave of researchers monitoring the unique ecology of Mictlan, the descendents of these insular research groups who remained have adapted and involved themselves in Mictlan's energetic, communal culture. \
 	Whether still huddled in academic circles or integrated in the planet's broader, turbulent society, the skrell families on Mictlan are there to stay."
 	important_information = "Skrell living in the Republic of Biesel are protected from deportation to the Nralakk Federation if they renounce their Nralakk citizenship and join the Tau Ceti Foreign Legion."
-	possible_accents = list(ACCENT_SKRELLCETI, ACCENT_SKRELLMICTLAN)
+	possible_accents = list(ACCENT_SKRELLSOL, ACCENT_SKRELLCETI)
 	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
 	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
 	origin_traits = list(TRAIT_ORIGIN_IGNORE_CAPSAICIN)
