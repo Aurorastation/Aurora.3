@@ -88,6 +88,9 @@
 /// Sent when a mob's sight flags change: (new_sight, old_sight)
 #define COMSIG_MOB_SIGHT_CHANGE "mob_sight_changed"
 
+/// Sent when the mob's client-color effects are refreshed.
+#define COMSIG_MOB_CLIENT_COLORS_CHANGED "mob_client_colors_changed"
+
 /// Sent when a mob's see_invisible value changes: (new_see_invisible, old_see_invisible)
 #define COMSIG_MOB_SEE_INVIS_CHANGE "mob_see_invis_changed"
 
