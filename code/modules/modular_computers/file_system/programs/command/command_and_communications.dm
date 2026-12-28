@@ -58,7 +58,12 @@
 	data["def_SEC_LEVEL_GREEN"] = SEC_LEVEL_GREEN
 
 	var/datum/comm_message_listener/l = obtain_message_listener()
-	data["messages"] = l.messages
+	var/list/messages = list()
+	for(var/list/stored_message in l.messages)
+		var/list/message = stored_message.Copy()
+		message["contents"] = sanitize_ui_html(message["contents"])
+		messages += list(message)
+	data["messages"] = messages
 	data["message_deletion_allowed"] = l != GLOB.global_message_listener
 
 	var/list/processed_evac_options = list()
@@ -223,8 +228,16 @@
 				l.Remove(params["messageid"])
 		if("printmessage")
 			if(is_authenticated(user) && ntn_comm)
+				// Only print messages held by this listener, never client-supplied HTML.
+				var/list/message_to_print
+				for(var/list/stored_message in l.messages)
+					if(stored_message["id"] == params["messageid"])
+						message_to_print = stored_message
+						break
+				if(!message_to_print)
+					return FALSE
 				if(computer && computer.nano_printer)
-					if(!computer.nano_printer.print_text(params["contents"], params["title"]))
+					if(!computer.nano_printer.print_text(message_to_print["contents"], message_to_print["title"]))
 						to_chat(usr, SPAN_WARNING("Hardware error: Printer was unable to print the file. It may be out of paper."))
 					else
 						computer.visible_message(SPAN_NOTICE("\The [computer] prints out paper."), visible_message_flags = LOCAL_MESSAGE)
@@ -250,6 +263,7 @@ GLOBAL_VAR_INIT(last_message_id, 0)
 	return GLOB.last_message_id
 
 /proc/post_comm_message(var/message_title, var/message_text)
+	message_text = sanitize_ui_html(message_text)
 	var/list/message = list()
 	message["id"] = get_comm_message_id()
 	message["title"] = message_title
@@ -278,7 +292,9 @@ GLOBAL_VAR_INIT(last_message_id, 0)
 	. = ..()
 
 /datum/comm_message_listener/proc/Add(var/list/message)
-	messages[++messages.len] = message
+	var/list/stored_message = message.Copy()
+	stored_message["contents"] = sanitize_ui_html(stored_message["contents"])
+	messages[++messages.len] = stored_message
 
 /datum/comm_message_listener/proc/Remove(var/message)
 	if(isnum(message))

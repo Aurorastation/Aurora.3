@@ -121,8 +121,13 @@
 			data["file_data"] = file.stored_data
 			data["preview_context"] = get_pencode_preview_context(FALSE, FALSE, FALSE, TRUE, MAX_TEXTFILE_LENGTH, FALSE, TRUE)
 		else
-			data["file_data"] = pencode2html(file.stored_data)
+			data["file_data"] = sanitize_ui_html(pencode2html(prepare_file_pencode(file.stored_data)))
 	return data
+
+/// Preserve supported legacy HTML as pencode, then escape any remaining HTML.
+/// Convert before decoding entities so escaped HTML remains literal text.
+/datum/computer_file/program/filemanager/proc/prepare_file_pencode(contents)
+	return html_encode(html_decode(html2pencode(contents, TRUE)))
 
 /datum/computer_file/program/filemanager/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
@@ -261,7 +266,8 @@
 				// This is mostly intended to prevent people from losing texts they spent lot of time working on due to running out of space.
 				// They will be able to copy-paste the text from error screen and store it in notepad or something.
 				if(!HDD.store_file(F))
-					error = "I/O error: Unable to overwrite file. Hard drive is probably full. You may want to backup your changes before closing this window:<br><br>[html_decode(F.stored_data)]<br><br>"
+					// The UI renders this as React text. Preserve the exact contents for recovery.
+					error = "I/O error: Unable to overwrite file. Hard drive is probably full. You may want to backup your changes before closing this window:\n\n[F.stored_data]"
 					HDD.store_file(backup)
 
 		if("PRG_print_file")
@@ -284,12 +290,12 @@
 					return FALSE
 			else if(istype(F, /datum/computer_file/data))
 				var/datum/computer_file/data/data_file = F
-				if(!computer.nano_printer.print_text(data_file.stored_data, data_file.filename))
+				if(!computer.nano_printer.print_text(prepare_file_pencode(data_file.stored_data), data_file.filename))
 					error = "Hardware error: Printer was unable to print the file. It may be out of paper."
 					return FALSE
 			else if(istype(F, /datum/computer_file/script))
 				var/datum/computer_file/script/script_file = F
-				if(!computer.nano_printer.print_text(script_file.code, script_file.filename))
+				if(!computer.nano_printer.print_text(html_encode(script_file.code), script_file.filename))
 					error = "Hardware error: Printer was unable to print the file. It may be out of paper."
 					return FALSE
 

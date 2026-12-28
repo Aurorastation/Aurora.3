@@ -385,7 +385,7 @@
 			field_state += " data-report-type='checkbox' data-report-checkbox-value='[checkbox_value]'"
 		var/replacement = "<span data-report-field='[i]' [field_state]>[display_value]</span>"
 		rendered = replacetext(rendered, "REPORTEDITORTOKEN[i]END", replacement)
-	return rendered
+	return sanitize_ui_html(rendered)
 
 /// Renders player-entered pencode consistently with paper while encoding any raw HTML.
 /datum/computer_file/program/report_editor/proc/render_report_fragment(value)

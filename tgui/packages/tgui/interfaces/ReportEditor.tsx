@@ -267,8 +267,6 @@ const ReportDocument = (props) => {
         <Stack fill className="ReportEditor__columns">
           <Stack.Item grow basis="72%" className="ReportEditor__workspaceColumn">
             <Section fill scrollable className="ReportEditor__workspace">
-              {/** biome-ignore lint/a11y/useKeyWithClickEvents: Individual report fields are keyboard-editable in the side panel. */}
-              {/** biome-ignore lint/security/noDangerouslySetInnerHtml: Form HTML is purified before display. */}
               <Box
                 className="ReportEditor__preview"
                 onClick={selectClickedField}

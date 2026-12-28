@@ -285,7 +285,6 @@ const ContactDetailsSection = (act, data: SensorsData) => {
     }
     const contentHtml = { __html: report.body.innerHTML };
     const contact_details = (
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify.
       <div dangerouslySetInnerHTML={contentHtml} />
     );
     return (

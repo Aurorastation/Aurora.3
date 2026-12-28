@@ -4,7 +4,7 @@
 
 /datum/lore_console_entry/New(title_ = "", body_)
 	title = title_
-	body = body_
+	body = sanitize_ui_html(body_)
 
 /**
  * A useful object to convey the lore of your away_site maps, opposed to papers
@@ -69,7 +69,7 @@
 	var/list/data = list()
 	data["entries"] = list()
 	for(var/datum/lore_console_entry/entry as anything in entries)
-		data["entries"] += list(list("title" = entry.title, "body" = entry.body))
+		data["entries"] += list(list("title" = entry.title, "body" = sanitize_ui_html(entry.body)))
 
 	return data
 
@@ -117,7 +117,7 @@
 
 					var/raw_edited_body = tgui_input_text(user, "Enter the body of the entry", "Entry Body", default = html2pencode(edit_datum.body), multiline = TRUE, encode = FALSE, preview_context = get_pencode_preview_context(FALSE, TRUE, TRUE, TRUE, MAX_PAPER_MESSAGE_LEN))
 					if(!isnull(raw_edited_body))
-						edit_datum.body = pencode2html(sanitize(raw_edited_body, max_length = MAX_BOOK_MESSAGE_LEN, encode = 0, trim = 0, extra = 0))
+						edit_datum.body = sanitize_ui_html(pencode2html(sanitize(raw_edited_body, max_length = MAX_BOOK_MESSAGE_LEN, encode = 0, trim = 0, extra = 0)))
 
 					to_chat(user, SPAN_NOTICE("An entry has been edited."))
 					update_static_data_for_all_viewers()

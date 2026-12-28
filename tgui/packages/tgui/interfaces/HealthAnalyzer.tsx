@@ -1,6 +1,7 @@
 import { Box, Button, LabeledList, Section, Stack } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { sanitizeAnalyzerText } from '../sanitize';
 
 type HealthAnalyzerData = {
   can_clear: boolean;
@@ -35,11 +36,16 @@ export const HealthAnalyzer = (props) => {
         {/* Basic info, brain damage and such */}
         <Section
           title={scan_title || 'Health Analyzer'}
-          buttons={can_clear && (
-            <Button icon={'fa-notes-medical'} onClick={() => act('clear_list')}>
-              Clear scan
-            </Button>
-          )}
+          buttons={
+            can_clear && (
+              <Button
+                icon={'fa-notes-medical'}
+                onClick={() => act('clear_list')}
+              >
+                Clear scan
+              </Button>
+            )
+          }
         >
           {!status_results?.length ? (
             <Box color="label">No scan data.</Box>
@@ -49,8 +55,9 @@ export const HealthAnalyzer = (props) => {
                 <Stack.Item key={i}>
                   <Box
                     className="HealthAnalyzer__line"
-                    /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
-                    dangerouslySetInnerHTML={{ __html: line }}
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeAnalyzerText(line),
+                    }}
                   />
                 </Stack.Item>
               ))}
@@ -72,8 +79,9 @@ export const HealthAnalyzer = (props) => {
                       <Stack.Item key={i}>
                         <Box
                           className="HealthAnalyzer__line"
-                          /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
-                          dangerouslySetInnerHTML={{ __html: line }}
+                          dangerouslySetInnerHTML={{
+                            __html: sanitizeAnalyzerText(line),
+                          }}
                         />
                       </Stack.Item>
                     ))}
@@ -90,8 +98,9 @@ export const HealthAnalyzer = (props) => {
                           <LabeledList.Item key={i}>
                             <Box
                               className="HealthAnalyzer__line"
-                              /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
-                              dangerouslySetInnerHTML={{ __html: entry }}
+                              dangerouslySetInnerHTML={{
+                                __html: sanitizeAnalyzerText(entry),
+                              }}
                             />
                           </LabeledList.Item>
                         ) : (
@@ -101,18 +110,16 @@ export const HealthAnalyzer = (props) => {
                             label={
                               <Box
                                 bold
-                                /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
                                 dangerouslySetInnerHTML={{
-                                  __html: entry.label,
+                                  __html: sanitizeAnalyzerText(entry.label),
                                 }}
                               />
                             }
                           >
                             <Box
                               className="HealthAnalyzer__line"
-                              /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
                               dangerouslySetInnerHTML={{
-                                __html: entry.value,
+                                __html: sanitizeAnalyzerText(entry.value, true),
                               }}
                             />
                           </LabeledList.Item>
@@ -130,8 +137,9 @@ export const HealthAnalyzer = (props) => {
                       <Stack.Item key={i}>
                         <Box
                           className="HealthAnalyzer__line"
-                          /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
-                          dangerouslySetInnerHTML={{ __html: line }}
+                          dangerouslySetInnerHTML={{
+                            __html: sanitizeAnalyzerText(line),
+                          }}
                         />
                       </Stack.Item>
                     ))}
@@ -151,8 +159,9 @@ export const HealthAnalyzer = (props) => {
                 <Stack.Item key={i}>
                   <Box
                     className="HealthAnalyzer__line"
-                    /* biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify. */
-                    dangerouslySetInnerHTML={{ __html: line }}
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeAnalyzerText(line),
+                    }}
                   />
                 </Stack.Item>
               ))}

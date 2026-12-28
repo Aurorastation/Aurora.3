@@ -1,5 +1,5 @@
 import { Box, Button, Stack, TextArea } from 'tgui-core/components';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { type PaperCodeContext, renderPaperCode } from '../../papercode';
 import { sanitizePaperText } from '../../sanitize';

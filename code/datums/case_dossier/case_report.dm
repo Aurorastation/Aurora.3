@@ -47,7 +47,7 @@
 	data["collected_at"] = collected_at
 	data["scanned_by"] = scanned_by
 	data["scanned_at"] = scanned_at
-	data["content"] = content
+	data["content"] = sanitize_ui_html(content)
 	data["notes"] = notes
 
 	return data

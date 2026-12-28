@@ -128,17 +128,17 @@
 		"sections" = list(
 			list(
 				"title" = "Culture",
-				"description" = culture_description,
+				"description" = sanitize_ui_html(culture_description),
 				"description_html" = TRUE,
-				"warning" = CL.important_information,
+				"warning" = sanitize_ui_html(CL.important_information),
 				"warning_html" = TRUE,
 				"fields" = list(list("label" = "Selected Culture", "value" = CL.name, "action" = "open_culture_menu"))
 			),
 			list(
 				"title" = "Origin",
-				"description" = origin_description,
+				"description" = sanitize_ui_html(origin_description),
 				"description_html" = TRUE,
-				"warning" = OR.important_information,
+				"warning" = sanitize_ui_html(OR.important_information),
 				"warning_html" = TRUE,
 				"fields" = list(list("label" = "Selected Origin", "value" = OR.name, "action" = "open_origin_menu"))
 			),
