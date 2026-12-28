@@ -17,6 +17,36 @@ GLOBAL_DATUM_INIT(musical_config, /datum/musical_config, new())
 	var/max_events = 2400
 	var/song_editor_lines_per_page = 20
 
+	/// Maximum number of allowed individual notes per uploaded MIDI song.
+	var/max_midi_events = 8000
+
+	/// Maximum length of uploaded MIDI song, 10 minutes in milliseconds.
+	var/max_midi_duration_ms = DS2MS(10 MINUTES)
+
+	/// Maximum hold time for any single note before sustain fade-out begins, 10 seconds in milliseconds.
+	var/max_midi_note_duration_ms = DS2MS(10 SECONDS)
+
+	/// Maximum number of chunks allowed for a single MIDI upload.
+	var/max_midi_chunks = 64
+
+	/// Maximum string length of a single chunk, 8 KB.
+	var/max_midi_chunk_bytes = 8192
+
+	/// Maximum new notes played in a single server tick.
+	var/max_midi_notes_per_tick = 10
+
+	/// Maximum simultaneously ringing notes a MIDI song may use on the instrument.
+	var/max_midi_channels = 24
+
+	/// MIDI file upload cooldown, 1 minute by default.
+	var/midi_import_cooldown = 1 MINUTE
+
+	/// Minimum allowed playback speed multiplier, 25% speed.
+	var/min_midi_speed = 0.25
+
+	/// Maximum allowed playback speed multiplier, 200% speed.
+	var/max_midi_speed = 2.0
+
 	var/usage_info_channel_resolution = 1
 	var/usage_info_event_resolution = 8
 

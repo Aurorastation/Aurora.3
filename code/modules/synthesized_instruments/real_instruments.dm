@@ -10,6 +10,9 @@
 	var/obj/owner
 	var/datum/instrument_ui/env_editor/env_editor
 	var/datum/instrument_ui/echo_editor/echo_editor
+	var/list/pending_midi_upload = null
+	var/next_midi_import_time = 0
+	var/midi_commit_seq = 0
 
 /datum/real_instrument/New(obj/who, datum/sound_player/how, datum/instrument/what)
 	player = how
@@ -48,7 +51,7 @@
 			"soft_coeff" = src.player.song.soft_coeff
 		),
 		"show" = list(
-			"playback" = src.player.song.lines.len > 0,
+			"playback" = (src.player.song.lines.len > 0 || length(src.player.song.midi_events) > 0),
 			"custom_env_options" = GLOB.musical_config.is_custom_env(src.player.virtual_environment_selected),
 			"env_settings" = GLOB.musical_config.env_settings_available
 		),
@@ -57,6 +60,16 @@
 			"events" = src.player.event_manager.events.len,
 			"max_channels" = GLOB.musical_config.channels_per_instrument,
 			"max_events" = GLOB.musical_config.max_events
+		),
+		"midi" = list(
+			"loaded" = length(src.player.song.midi_events) > 0,
+			"name" = src.player.song.midi_name,
+			"note_count" = length(src.player.song.midi_events),
+			"duration_ms" = src.player.song.midi_duration_ms,
+			"max_events" = GLOB.musical_config.max_midi_events,
+			"max_duration_ms" = GLOB.musical_config.max_midi_duration_ms,
+			"speed" = src.player.song.midi_speed,
+			"cooldown_remaining_ds" = max(0, next_midi_import_time - world.time)
 		)
 	)
 
@@ -80,8 +93,27 @@
 				src.player.wait = null
 			return TRUE
 		if("newsong")
-			src.player.song.lines.Cut()
+			src.player.song.clear_song()
 			src.player.song.tempo = src.player.song.sanitize_tempo(5) // default 120 BPM
+			pending_midi_upload = null
+			return TRUE
+		if("midi_speed")
+			if(params["reset"])
+				src.player.song.midi_speed = 1
+			else if(isnum(value))
+				src.player.song.midi_speed = round(clamp(src.player.song.midi_speed + value, GLOB.musical_config.min_midi_speed, GLOB.musical_config.max_midi_speed), 0.05)
+			return TRUE
+		if("midi_cooldown_warn")
+			if(!user || !CanInteractWith(user, owner, GLOB.physical_state))
+				return TRUE
+			if(world.time < next_midi_import_time)
+				to_chat(user, SPAN_WARNING("You cannot upload another midi for [round((next_midi_import_time - world.time) / 10, 1)] seconds!"))
+			return TRUE
+		if("import_midi")
+			if(!user || !CanInteractWith(user, owner, GLOB.physical_state))
+				return TRUE
+
+			receive_midi_chunk(params["session"], params["index"], params["total"], params["name"], params["data"], user)
 			return TRUE
 		if("import")
 			var/t = ""
@@ -97,6 +129,8 @@
 						break
 			while(length(t) > 2 * src.maximum_lines * src.maximum_line_length)
 			if(length(t))
+				src.player.song.clear_song()
+				pending_midi_upload = null
 				src.player.song.lines = splittext(t, "\n")
 				if(copytext(src.player.song.lines[1], 1, 6) == "BPM: ")
 					if(text2num(copytext(src.player.song.lines[1], 6)) != 0)
@@ -118,6 +152,8 @@
 						linenum++
 			return TRUE
 		if("show_song_editor")
+			if(length(src.player.song.midi_events) > 0)
+				return TRUE
 			if(!src.song_editor)
 				src.song_editor = new(host = src.owner, song = src.player.song)
 			src.song_editor.ui_interact(user)
@@ -204,7 +240,110 @@
 			return TRUE
 	return FALSE
 
+/datum/real_instrument/proc/receive_midi_chunk(session, index, total, name, data, mob/user = null)
+	if(!istext(session) || !length(session) || length(session) > 64)
+		return FALSE
+
+	if(!isnum(total) || round(total) != total || total < 1 || total > GLOB.musical_config.max_midi_chunks)
+		return FALSE
+
+	if(!isnum(index) || round(index) != index || index < 0 || index >= total)
+		return FALSE
+
+	if(!istext(data) || length(data) > GLOB.musical_config.max_midi_chunk_bytes)
+		return FALSE
+
+	var/clean_name = istext(name) ? sanitize(name, 64, encode = 0) : "Imported MIDI"
+	if(!length(clean_name))
+		clean_name = "Imported MIDI"
+
+	if(!pending_midi_upload || pending_midi_upload["session"] != session || pending_midi_upload["total"] != total)
+		if(world.time < next_midi_import_time)
+			if(user && index == 0)
+				to_chat(user, SPAN_WARNING("You cannot upload another midi for [round((next_midi_import_time - world.time) / 10, 1)] seconds!"))
+			return FALSE
+
+		next_midi_import_time = world.time + GLOB.musical_config.midi_import_cooldown
+		pending_midi_upload = list(
+			"session" = session,
+			"name" = clean_name,
+			"total" = total,
+			"chunks" = new /list(total),
+			"received" = 0
+		)
+
+	var/list/chunks = pending_midi_upload["chunks"]
+	var/slot = index + 1
+	if(isnull(chunks[slot]))
+		pending_midi_upload["received"] += 1
+	chunks[slot] = data
+
+	if(pending_midi_upload["received"] >= total)
+		return commit_pending_midi()
+	return TRUE
+
+/datum/real_instrument/proc/commit_pending_midi()
+	if(!pending_midi_upload)
+		return FALSE
+	var/list/chunks = pending_midi_upload["chunks"]
+	var/midi_name = pending_midi_upload["name"]
+	pending_midi_upload = null
+	var/commit_seq = ++midi_commit_seq
+
+	var/list/parsed_events = list()
+	var/prev_start_ms = 0
+	var/max_end_ms = 0
+	var/max_events = GLOB.musical_config.max_midi_events
+	var/max_duration_ms = GLOB.musical_config.max_midi_duration_ms
+	var/max_note_ms = GLOB.musical_config.max_midi_note_duration_ms
+
+	for(var/chunk in chunks)
+		if(!istext(chunk) || !length(chunk))
+			continue
+		for(var/entry in splittext(chunk, ";"))
+			if(!length(entry))
+				continue
+			if(length(parsed_events) >= max_events)
+				break
+			var/list/parts = splittext(entry, ":")
+			if(length(parts) != 4)
+				continue
+			var/start_ms = text2num(parts[1])
+			var/note_num = text2num(parts[2])
+			var/duration_ms = text2num(parts[3])
+			var/velocity = text2num(parts[4])
+			if(!isnum(start_ms) || !isnum(note_num) || !isnum(duration_ms) || !isnum(velocity))
+				continue
+			start_ms = clamp(round(start_ms), 0, max_duration_ms)
+			if(start_ms < prev_start_ms)
+				start_ms = prev_start_ms
+			prev_start_ms = start_ms
+			note_num = round(note_num)
+			if(note_num < 0 || note_num > 127)
+				continue
+			duration_ms = clamp(round(duration_ms), 10, max_note_ms)
+			velocity = clamp(round(velocity), 1, 127)
+			parsed_events[++parsed_events.len] = list(start_ms, note_num, duration_ms, velocity)
+			var/end_ms = start_ms + duration_ms
+			if(end_ms > max_end_ms)
+				max_end_ms = end_ms
+			if((length(parsed_events) % 200) == 0)
+				CHECK_TICK
+		if(length(parsed_events) >= max_events)
+			break
+		CHECK_TICK
+
+	if(QDELETED(src) || QDELETED(src.player) || QDELETED(src.player.song) || commit_seq != midi_commit_seq)
+		return FALSE
+
+	if(!length(parsed_events))
+		return FALSE
+
+	src.player.song.set_midi_song(midi_name, parsed_events, max_end_ms)
+	return TRUE
+
 /datum/real_instrument/Destroy()
+	pending_midi_upload = null
 	if(islist(instruments))
 		var/list/aslist = instruments
 		QDEL_LIST_ASSOC_VAL(aslist)
