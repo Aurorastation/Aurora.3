@@ -54,7 +54,7 @@
 	and were drawn in to live on the icy moon by lucrative contracts to become psionic navigators. While far from luxurious, \
 	the dedicated crewmembers and adrenaline junkies laid their stakes here, and formed the local skrell population on Europa that remains to this day."
 	important_information = "The Nralakk Federation is known to use its relationship with the Sol Alliance to step in when skrell citizens are deemed dangerous to its national security."
-	possible_accents = list(ACCENT_SKRELLSOL)
+	possible_accents = list(ACCENT_EUROPA, ACCENT_SKRELLSOL)
 	possible_citizenships = CITIZENSHIPS_SOLARIAN_SKRELL
 	possible_religions = RELIGIONS_NRALAKK
 	mandatory_quirks = list(/singleton/quirk/cold_resistance, /singleton/quirk/photosensitivity)
@@ -79,7 +79,7 @@
 	Originally a wave of researchers monitoring the unique ecology of Mictlan, the descendents of these insular research groups who remained have adapted and involved themselves in Mictlan's energetic, communal culture. \
 	Whether still huddled in academic circles or integrated in the planet's broader, turbulent society, the skrell families on Mictlan are there to stay."
 	important_information = "Skrell living in the Republic of Biesel are protected from deportation to the Nralakk Federation if they renounce their Nralakk citizenship and join the Tau Ceti Foreign Legion."
-	possible_accents = list(ACCENT_SKRELLSOL, ACCENT_SKRELLCETI)
+	possible_accents = list(ACCENT_MICTLAN, ACCENT_SKRELLSOL, ACCENT_SKRELLCETI)
 	possible_citizenships = CITIZENSHIPS_SOLARIAN_SKRELL
 	possible_religions = RELIGIONS_NRALAKK
 	free_quirks = list(/singleton/quirk/ignore_capsaicin)
