@@ -195,6 +195,24 @@
 /// Trait is added from a character quirk.
 #define TRAIT_SOURCE_QUIRK "quirk"
 
+/// Lowers the blood alcohol thresholds for intoxication effects.
+#define TRAIT_ALCOHOL_WEAKNESS "alcohol_weakness"
+
+/// Increases the effective potency of recreational drugs.
+#define TRAIT_DRUG_WEAKNESS "drug_weakness"
+
+/// Increases pain gained by organic limbs.
+#define TRAIT_PAIN_WEAKNESS "pain_weakness"
+
+/// Lowers the damage threshold for fractures in organic limbs.
+#define TRAIT_BRITTLE_BONES "brittle_bones"
+
+/// Halves the ingested capsaicin dose needed for discomfort and doubles the resulting pain.
+#define TRAIT_SPICE_WEAKNESS "spice_weakness"
+
+/// Reduces organic heart pumping efficiency for characters with Gigantism.
+#define TRAIT_GIGANTISM "gigantism"
+
 /// Prevents involuntary vomiting from unpalatable or incompatible food and drink.
 #define TRAIT_IRON_STOMACH "iron_stomach"
 

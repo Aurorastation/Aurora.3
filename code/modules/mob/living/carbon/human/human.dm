@@ -106,6 +106,8 @@
 		set_default_attack(species.unarmed_attacks[1])
 
 /mob/living/carbon/human/Destroy(force)
+	invalidate_quirk_circulation_cache()
+	quirk_circulation_sources = null
 	QDEL_NULL(strip_menu)
 	ghost_spawner = null
 	QDEL_NULL(pending_skills_menu)

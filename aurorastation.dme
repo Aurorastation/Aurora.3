@@ -627,6 +627,7 @@
 #include "code\datums\elements\undertile.dm"
 #include "code\datums\elements\traits\butcher_instinct.dm"
 #include "code\datums\elements\traits\dark_afraid.dm"
+#include "code\datums\elements\traits\dwarfism.dm"
 #include "code\datums\elements\traits\frail.dm"
 #include "code\datums\elements\traits\green_thumb.dm"
 #include "code\datums\elements\traits\hemophilia.dm"
