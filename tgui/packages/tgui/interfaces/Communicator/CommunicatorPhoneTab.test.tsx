@@ -6,6 +6,7 @@ import { CommunicatorPhoneTab } from './CommunicatorPhoneTab';
 
 it('blocks dialing and new chats offline without clearing the dialed number', () => {
   const sendAct = spyOn(actions, 'sendAct');
+  sendAct.mockClear();
   const data = {
     allUsers: [],
     friendsList: { active: [], missing: [] },
