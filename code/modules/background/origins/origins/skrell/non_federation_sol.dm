@@ -9,7 +9,8 @@
 		/singleton/origin_item/origin/skrell_europa,
 		/singleton/origin_item/origin/skrell_mictlan,
 		/singleton/origin_item/origin/skrell_silversun,
-		/singleton/origin_item/origin/skrell_venus
+		/singleton/origin_item/origin/skrell_venus_c,
+		/singleton/origin_item/origin/skrell_venus_j
 	)
 
 /singleton/origin_item/origin/skrell_alliance
@@ -21,18 +22,29 @@
 	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
 	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
 
-/singleton/origin_item/origin/skrell_venus
-	name = "Venus"
+/singleton/origin_item/origin/skrell_venus_c
+	name = "Venus, Cytherea"
 	desc = "With first contact with Humanity, many skrell elected to move into human space. \
 	The aerostats of Venus are typically not a permanent home for skrell, but among the many Skrellian Stars and Washouts roosting in the entertainment capital, \
-	some decided to settle down and form families here. The newer generations of Venusian skrell have integrated into either the more stoic and labor-focused Jintarian communities, \
-	or have embraced the loud and hedonistic noise of the Cytherean lifestyle."
+	some decided to settle down and form families here. The newer generations of Venusian skrell have integrated into one of the Venusian communities. \
+	This origin represents those who have embraced the loud and hedonistic noise of the Cytherean lifestyle."
 	important_information = "The Nralakk Federation is known to use its relationship with the Sol Alliance to step in when skrell citizens are deemed dangerous to its national security."
 	possible_accents = list(ACCENT_SKRELLSOL)
 	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
 	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
 	origin_traits = list(TRAIT_ORIGIN_ALCOHOL_RESISTANCE, TRAIT_ORIGIN_DRUG_RESISTANCE)
 	origin_traits_descriptions = list("have a higher alcoholic tolerance", "have a higher tolerance to recreative drugs")
+
+/singleton/origin_item/origin/skrell_venus_j
+	name = "Venus, Jintaria"
+	desc = "With first contact with Humanity, many skrell elected to move into human space. \
+	The aerostats of Venus are typically not a permanent home for skrell, but among the many Skrellian Stars and Washouts roosting in the entertainment capital, \
+	some decided to settle down and form families here. The newer generations of Venusian skrell have integrated one of the Venusian communities. \
+	This origin represents those who have embraced the stoic and labor-focused Jintarian lifestyle."
+	important_information = "The Nralakk Federation is known to use its relationship with the Sol Alliance to step in when skrell citizens are deemed dangerous to its national security."
+	possible_accents = list(ACCENT_SKRELLSOL)
+	possible_citizenships = list(CITIZENSHIP_NRALAKK, CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
+	possible_religions = list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_OTHER, RELIGION_NONE)
 
 /singleton/origin_item/origin/skrell_europa
 	name = "Europa"
