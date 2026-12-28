@@ -10,6 +10,7 @@ export type CommunicatorData = {
   canReset: BooleanLike;
   currentTab: CommunicatorTab;
   silent: BooleanLike;
+  offline: BooleanLike;
 	observer: BooleanLike;
 	deviceTierName: string;
 	registeredIdName: string | null;

@@ -17,10 +17,12 @@
 
 /datum/computer_file/program/communicator/ui_data(mob/user)
 	var/alist/data = alist()
+	data["offline"] = !has_service
+	var/list/directory = has_service ? GLOB.active_communicator_apps : list()
 	var/list/active_friends = list()
 	var/list/missing_friends = list()
 	for(var/friend_address, friend_name in friends)
-		var/datum/computer_file/program/communicator/friend_comm = GLOB.active_communicator_apps[friend_address]
+		var/datum/computer_file/program/communicator/friend_comm = directory[friend_address]
 		if(friend_comm)
 			active_friends += list(COMM_DATA(friend_comm, friend_address, friend_comm.get_user_name()))
 		else
@@ -56,8 +58,8 @@
 
 	// Hidden numbers are only sent to clients that already know them through a contact, request, chat, or call.
 	var/list/all_users = list()
-	for(var/address in GLOB.active_communicator_apps)
-		var/datum/computer_file/program/communicator/communicator = GLOB.active_communicator_apps[address]
+	for(var/address in directory)
+		var/datum/computer_file/program/communicator/communicator = directory[address]
 		var/comm_username = communicator.get_user_name()
 		if(communicator == src || !comm_username || (!communicator.visible_on_network && !knows_address(address)))
 			continue
@@ -121,6 +123,8 @@
 		return select_chat(address)
 
 	if(params["target_address"])
+		if(!has_service)
+			return FALSE
 		return handle_ui_act_target(action, params, ui, state)
 
 	switch(action)
@@ -141,7 +145,7 @@
 			if(!validate_ntnet_address(address) || address == get_computer_address())
 				computer.output_error("ERROR: Invalid communicator number.")
 				return FALSE
-			var/datum/computer_file/program/communicator/contact_comm = GLOB.active_communicator_apps[address]
+			var/datum/computer_file/program/communicator/contact_comm = has_service ? GLOB.active_communicator_apps[address] : null
 			var/contact_name = contact_comm?.get_user_name()
 			if(!contact_name)
 				contact_name = sanitize(tgui_input_text(usr, "Enter a name for this offline contact.", "Contact Name", address, MAX_NAME_LEN), MAX_NAME_LEN)
@@ -173,6 +177,8 @@
 
 		if("set_username")
 			set_display_name(params["new_name"])
+			if(!has_service)
+				return TRUE
 			for(var/friend_address in friends)
 				var/datum/computer_file/program/communicator/friend_comm = GLOB.active_communicator_apps[friend_address]
 				var/source_address = get_computer_address()

@@ -7,13 +7,16 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	program_icon_state = "comm"
 	extended_desc = "A private NTNet client for direct calls, contacts, and text messages."
 	size = 16
-	requires_ntnet = TRUE
+	// NTNet is required for communication, not for local history and settings.
+	requires_ntnet = FALSE
 	requires_ntnet_feature = NTNET_COMMUNICATION
 	available_on_ntnet = FALSE
 	usage_flags = PROGRAM_COMMUNICATOR
 	network_destination = "NTNet Communicator Service"
 	tgui_id = "Communicator"
 
+	/// Communication service availability, independent of general NTNet reception.
+	var/has_service = FALSE
 	/// The phone call this device is currently connected to.
 	var/datum/comm_call/active_call
 	/// Separate from the holder's own typing bubble, so both can be visible.
@@ -76,12 +79,10 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	if(!get_computer_address())
 		computer.output_error("ERROR: Unable to locate network card.")
 		return FALSE
-	// Forced autorun and recovery bypass the normal NTOS network check.
-	if(!get_signal(requires_ntnet_feature))
-		return FALSE
 	. = ..()
 	if(!.)
 		return FALSE
+	has_service = !!get_signal(requires_ntnet_feature)
 	add_to_active()
 	refresh_icon_state()
 	incoming_feature_requests = alist(VIDEO_REQUESTS = list(), HOLOGRAM_REQUESTS = list())
@@ -91,6 +92,7 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 
 /datum/computer_file/program/communicator/kill_program(forced)
 	. = ..()
+	has_service = FALSE
 	remove_from_active()
 	clean_variables()
 	current_tab = initial(current_tab)
@@ -98,6 +100,14 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	return .
 
 /datum/computer_file/program/communicator/process_tick()
+	var/available = !!get_signal(requires_ntnet_feature)
+	if(available != has_service)
+		has_service = available
+		if(has_service)
+			add_to_active()
+		else
+			remove_from_active()
+			clean_variables()
 	if(video_call_on && !update_video_view())
 		stop_video_call()
 	return TRUE
@@ -115,22 +125,23 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 
 /datum/computer_file/program/communicator/proc/on_hw_installed(obj/item/modular_computer/source, mob/living/user, obj/item/computer_hardware/hardware)
 	SIGNAL_HANDLER
-	if(computer.registered_id && istype(hardware, /obj/item/computer_hardware/network_card))
-		var/obj/item/computer_hardware/network_card/network_card = hardware
-		add_to_active(network_card.identification_addr)
+	if(istype(hardware, /obj/item/computer_hardware/network_card))
+		has_service = !!get_signal(requires_ntnet_feature)
+		add_to_active()
 
 /datum/computer_file/program/communicator/proc/on_hw_uninstalled(obj/item/modular_computer/source, mob/living/user, obj/item/computer_hardware/hardware)
 	SIGNAL_HANDLER
 	if(!istype(hardware, /obj/item/computer_hardware/network_card))
 		return
 	var/obj/item/computer_hardware/network_card/network_card = hardware
+	has_service = FALSE
 	remove_from_active(network_card.identification_addr)
 	clean_variables()
 
 /// Registers the application without ever replacing a device already using the same number.
 /datum/computer_file/program/communicator/proc/add_to_active(address)
 	address ||= get_computer_address()
-	if(program_state != PROGRAM_STATE_ACTIVE || !address || !computer?.registered_id || !validate_ntnet_address(address))
+	if(!has_service || program_state != PROGRAM_STATE_ACTIVE || !address || !computer?.registered_id || !validate_ntnet_address(address))
 		return FALSE
 	address = lowertext(address)
 	var/datum/computer_file/program/communicator/existing = GLOB.active_communicator_apps[address]
@@ -144,6 +155,14 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	address ||= get_computer_address()
 	if(address && GLOB.active_communicator_apps[address] == src)
 		GLOB.active_communicator_apps -= address
+
+/// Recheck both endpoints for user actions that can arrive between device ticks.
+/datum/computer_file/program/communicator/proc/can_reach(datum/computer_file/program/communicator/target)
+	if(!target || target == src || !has_service || !target.has_service)
+		return FALSE
+	if(GLOB.active_communicator_apps[get_computer_address()] != src || GLOB.active_communicator_apps[target.get_computer_address()] != target)
+		return FALSE
+	return get_signal(requires_ntnet_feature) && target.get_signal(requires_ntnet_feature)
 
 /// Ends transient communications. Contacts and message history survive normal power/network loss.
 /datum/computer_file/program/communicator/proc/clean_variables(clear_chats = FALSE)
@@ -159,8 +178,8 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 			var/datum/computer_file/program/communicator/other_comm = GLOB.active_communicator_apps[address]
 			if(our_address && other_comm)
 				other_comm.cancel_comm_request(our_address, category)
-			else
-				comm_requests[INCOMING_REQUESTS][category] -= address
+			// Our address may already be absent from the directory.
+			comm_requests[INCOMING_REQUESTS][category] -= address
 
 	for(var/category in comm_requests[OUTGOING_REQUESTS])
 		var/list/outgoing_copy = comm_requests[OUTGOING_REQUESTS][category].Copy()
@@ -257,7 +276,7 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	target_address = lowertext(target_address)
 	var/source_address = get_computer_address()
 	var/datum/computer_file/program/communicator/target_comm = GLOB.active_communicator_apps[target_address]
-	if(!is_valid_request_category(category) || !source_address || !target_comm || target_comm == src || GLOB.active_communicator_apps[source_address] != src)
+	if(!is_valid_request_category(category) || !can_reach(target_comm))
 		return FALSE
 	if(target_address in comm_requests[OUTGOING_REQUESTS][category])
 		return FALSE
@@ -279,8 +298,16 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 	if(source_address && target_comm)
 		target_comm.comm_requests[INCOMING_REQUESTS][category] -= source_address
 		target_comm.refresh_icon_state()
+	if(category == CALL_REQUESTS)
+		leave_empty_call_tab()
+		target_comm?.leave_empty_call_tab()
 	refresh_icon_state()
 	return TRUE
+
+/// The peer may have gone offline while this device was ringing or dialing.
+/datum/computer_file/program/communicator/proc/leave_empty_call_tab()
+	if(current_tab == COMM_CALL_TAB && !active_call && !length(comm_requests[INCOMING_REQUESTS][CALL_REQUESTS]) && !length(comm_requests[OUTGOING_REQUESTS][CALL_REQUESTS]))
+		current_tab = initial(current_tab)
 
 /datum/computer_file/program/communicator/proc/receive_comm_request(source_address, category)
 	PRIVATE_PROC(TRUE)
@@ -328,7 +355,7 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 
 /datum/computer_file/program/communicator/proc/get_or_create_chat(datum/computer_file/program/communicator/target_comm)
 	RETURN_TYPE(/datum/comm_chat)
-	if(!target_comm || target_comm == src)
+	if(!can_reach(target_comm))
 		return
 	var/target_address = target_comm.get_computer_address()
 	var/our_address = get_computer_address()

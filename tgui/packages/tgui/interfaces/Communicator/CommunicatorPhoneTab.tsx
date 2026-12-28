@@ -29,6 +29,7 @@ export const CommunicatorPhoneTab = () => {
 
   // Whether or not the `targetAddress` fully matches a user in `data.allUsers`.
   const targetAddrIsValid = !!GetUserByAddress(data, targetAddress);
+  const actionsDisabled = !targetAddress || data.offline || data.observer;
 
   return (
     // TODO: Real styling to make this look better
@@ -61,7 +62,7 @@ export const CommunicatorPhoneTab = () => {
                 className="Button--wide"
                 icon="phone"
                 fluid
-                disabled={!targetAddress || data.observer}
+                disabled={actionsDisabled}
                 color={targetAddrIsValid && 'green'}
                 onClick={() => {
                   act('call_request', {
@@ -79,7 +80,7 @@ export const CommunicatorPhoneTab = () => {
                 className="Button--wide"
                 icon="comment-alt"
                 fluid
-                disabled={!targetAddress || data.observer}
+                disabled={actionsDisabled}
                 color={targetAddrIsValid && 'green'}
                 onClick={() => {
                   act('start_chat', { target_address: targetAddress });

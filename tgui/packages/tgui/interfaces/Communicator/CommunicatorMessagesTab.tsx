@@ -30,6 +30,7 @@ export const CommunicatorMessagesTab = () => {
           <Button
             icon="pen-to-square"
             iconPosition="right"
+            disabled={data.offline || data.observer}
             onClick={() =>
               act('switch_tab', { new_tab: CommunicatorTab.Contacts })
             }
@@ -53,6 +54,7 @@ const ChatView = ({ selectedChat }: { selectedChat: TextChat }) => {
   const targetOnline = data.allUsers.some(
     (user) => user.address === selectedChat.chatTarget,
   );
+  const canSend = !data.offline && targetOnline && !data.observer;
 
   return (
     <Flex direction="column" height="100%" justify="space-between">
@@ -95,12 +97,16 @@ const ChatView = ({ selectedChat }: { selectedChat: TextChat }) => {
           fluid
           selfClear
           maxLength={512}
-          disabled={!targetOnline || !!data.observer}
+          disabled={!canSend}
           placeholder={
-            targetOnline ? 'Type a message and press Enter' : 'Contact is offline'
+            data.offline
+              ? 'NTNet offline'
+              : targetOnline
+                ? 'Type a message and press Enter'
+                : 'Contact is offline'
           }
           onEnter={(message) => {
-            if (message.trim().length) {
+            if (canSend && message.trim().length) {
               act('send_message', {
                 target_address: selectedChat.chatTarget,
                 message,

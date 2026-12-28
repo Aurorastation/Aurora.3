@@ -1,6 +1,6 @@
 import { useBackend } from '../../backend';
 import { NtosWindow } from '../../layouts';
-import { Box, Button, Flex, Icon, Section, Stack } from 'tgui-core/components';
+import { Box, Button, Flex, Icon, NoticeBox, Section, Stack } from 'tgui-core/components';
 import { CommunicatorCallTab } from './CommunicatorCallTab';
 import { CommunicatorContactTab } from './CommunicatorContactTab';
 import { CommunicatorHomeTab } from './CommunicatorHomeTab';
@@ -43,6 +43,9 @@ const NormalScreen = () => {
       direction="column"
       justify="space-between"
     >
+      {!!data.offline && (
+        <NoticeBox>NTNet offline. Calls and messages are unavailable.</NoticeBox>
+      )}
       {!!data.featureRequests.length && (
         <Section title={`${data.featureRequests[0].feature === 'video' ? 'Video' : 'Hologram'} request`}>
           <Stack align="center">

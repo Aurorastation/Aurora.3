@@ -19,6 +19,9 @@ export const CommunicatorContactTab = () => {
   const { allUsers } = data;
 
   const [query, setQuery] = useLocalState('publicSearch', '');
+  if (data.offline) {
+    return <FriendsList />;
+  }
   const publicUsers = FilterContacts(
     SortUsersByName(allUsers.filter((user) => user.visible)),
     query,
@@ -110,7 +113,7 @@ export const FriendsList = () => {
               key={friend.address}
               contact={friend}
               text={
-                UserIsActive(friend) ? (
+                data.offline || UserIsActive(friend) ? (
                   friend.address
                 ) : (
                   <Tooltip
@@ -174,6 +177,7 @@ const ContactListing = ({ contact, text, ExtraButton }: ContactListingProps) => 
             tooltip="Send call request"
             tooltipPosition="bottom"
             disabled={
+              data.offline ||
               !UserIsActive(contact) ||
               data.observer ||
               data.activeCall?.connectedComms.includes(contact.address)
@@ -189,7 +193,7 @@ const ContactListing = ({ contact, text, ExtraButton }: ContactListingProps) => 
             icon="comment-alt"
             tooltip="Send instant message"
             tooltipPosition="bottom"
-            disabled={!UserIsActive(contact) || data.observer}
+            disabled={data.offline || !UserIsActive(contact) || data.observer}
             onClick={() => {
               act('start_chat', { target_address: contact.address });
             }}

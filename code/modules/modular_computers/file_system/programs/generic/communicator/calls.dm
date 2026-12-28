@@ -28,7 +28,7 @@
 		connecting_to_address = null
 		return FALSE
 	var/datum/computer_file/program/communicator/caller_comm = GLOB.active_communicator_apps[caller_address]
-	if(QDELETED(caller_comm) || GLOB.active_communicator_apps[get_computer_address()] != src)
+	if(QDELETED(caller_comm) || !can_reach(caller_comm))
 		computer.output_error("Connection to {[caller_address]} lost!")
 		connecting_to_address = null
 		return FALSE
