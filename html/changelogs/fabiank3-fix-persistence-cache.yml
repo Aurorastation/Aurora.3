@@ -1,0 +1,3 @@
+author: FabianK3
+changes:
+  - bugfix: "Fixed an issue with cache lookups in the persistence subsystem."
