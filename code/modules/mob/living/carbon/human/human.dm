@@ -525,7 +525,7 @@
 		shock_damage *= 0.4
 		playsound(loc, SFX_SPARKS, 50, 1, -1)
 
-sa	if (effective_shock_damage > 32) //32 because baton headshots deal extra damage, and IPCs take extra burn.
+	if (effective_shock_damage > 32) //32 because baton headshots deal extra damage, and IPCs take extra burn.
 		visible_message(
 		SPAN_WARNING("[src] was shocked by the [source]!"),
 		SPAN_DANGER("You feel a powerful shock course through your body!"),
