@@ -1,5 +1,3 @@
-#define RELIGION_SOLARIAN_SKRELL
-
 /singleton/origin_item/culture/non_federation_sol
 	name = "Solarian Alliance Skrell"
 	desc = "With First Contact with humanity, the skrell saw the opportunity to explore and learn, and many decided to emigrate to human space. \
