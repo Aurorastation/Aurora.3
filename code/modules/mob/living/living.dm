@@ -845,9 +845,10 @@ default behaviour is:
 	if(last_special + 1 SECOND > world.time)
 		to_chat(src, SPAN_WARNING("You're too tired to do this now!"))
 		return
-	if(incapacitated(INCAPACITATION_RESTRAINED))
-		to_chat(src, SPAN_WARNING("You are being restrained!"))
-		return
+	for(var/obj/item/grab/grip as anything in grabbed_by)
+		if(!QDELETED(grip) && grip.current_grab && grip.grabber != src && HAS_GRAB_FLAGS(grip, GRAB_RESTRAINS))
+			to_chat(src, SPAN_WARNING("You are being restrained!"))
+			return
 	last_special = world.time
 	resting = !resting
 	to_chat(src, SPAN_NOTICE("You are now [resting ? "resting" : "getting up"]."))
