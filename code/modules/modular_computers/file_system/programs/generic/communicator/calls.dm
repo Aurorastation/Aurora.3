@@ -67,6 +67,38 @@
 	caller_comm.refresh_icon_state()
 	return TRUE
 
+/datum/computer_file/program/communicator/proc/set_active_call(datum/comm_call/new_call)
+	active_call = new_call
+	var/static/list/holder_signals = list(COMSIG_ITEM_POST_EQUIPPED, COMSIG_ITEM_REMOVE, COMSIG_ITEM_DROPPED, COMSIG_MOVABLE_MOVED)
+	if(active_call)
+		RegisterSignals(computer, holder_signals, PROC_REF(update_call_indicator))
+	else
+		UnregisterSignal(computer, holder_signals)
+	update_call_indicator()
+
+/datum/computer_file/program/communicator/proc/update_call_indicator()
+	SIGNAL_HANDLER
+	var/mob/living/holder = computer?.loc
+	if(!active_call || !istype(holder) || QDELETED(holder) || !holder.is_holding(computer))
+		holder = null
+	if(call_indicator?.master == holder)
+		return
+	if(call_indicator)
+		LAZYREMOVE(call_indicator.master.update_on_z, call_indicator)
+		QDEL_NULL(call_indicator)
+	if(!holder)
+		return
+
+	// Face the tail toward the holder, to the left of the normal typing bubble.
+	call_indicator = new(null, holder)
+	call_indicator.icon_state = "default0"
+	call_indicator.appearance_flags = APPEARANCE_UI
+	call_indicator.transform = matrix().Scale(-1, 1)
+	// Mirror the 64px frame about the holder's 32px tile center.
+	call_indicator.pixel_x -= WORLD_ICON_SIZE
+	holder.add_vis_contents(call_indicator)
+	LAZYADD(holder.update_on_z, call_indicator)
+
 /datum/computer_file/program/communicator/proc/end_call(message)
 	if(!active_call)
 		return FALSE

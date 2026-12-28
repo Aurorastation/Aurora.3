@@ -15,6 +15,7 @@ export const CommunicatorMessagesTab = () => {
     <Section
       title="Messages"
       fill
+      scrollable={!selectedChat}
       buttons={
         selectedChat ? (
           <Button
@@ -133,7 +134,7 @@ const AllChatList = () => {
       'question';
 
     return (
-      <Flex.Item key={chat.chatTarget} my={1}>
+      <Flex.Item my={0.5}>
         <Button
           fluid
           color="transparent"
@@ -141,36 +142,32 @@ const AllChatList = () => {
           disabled={data.observer}
           onClick={() => act('select_chat', { target_address: chat.chatTarget })}
         >
-          <Flex>
-            <Flex.Item pr={0.5}>
-              <Icon name={iconName} size={4} m="auto" />
+          <Flex align="center">
+            <Flex.Item shrink={0} width={3.5} textAlign="center" mr={1}>
+              <Icon name={iconName} size={3} />
             </Flex.Item>
-            <Flex.Item grow>
-              <Flex
-                direction="column"
-                justify="space-between"
-                py="2px"
-                height="100%"
-              >
-                <Flex.Item>
-                  <Box inline bold color="white" fontSize={1.6}>
-                    {targetName || '[UNKNOWN]'}
-                  </Box>
-                  &nbsp;
-                  <Box inline position="absolute" fontSize={1.15} mt="1px">
-                    ({chat.chatTarget})
-                  </Box>
+            <Flex.Item grow minWidth={0}>
+              <Flex align="center">
+                <Flex.Item
+                  grow
+                  className="comm-chat-truncate"
+                  bold
+                  color="white"
+                  fontSize={1.25}
+                >
+                  {targetName || '[UNKNOWN]'}
                 </Flex.Item>
-                <Flex.Item fontSize={1.4}>
-                  {latestMessage ? (
-                    <Box color="white">{latestMessage.content}</Box>
-                  ) : (
-                    <Box>No messages</Box>
-                  )}
-                </Flex.Item>
+                {latestMessage && (
+                  <Flex.Item shrink={0} ml={1} color="label">
+                    {latestMessage.timeSent}
+                  </Flex.Item>
+                )}
               </Flex>
+              <Box color="label">{chat.chatTarget}</Box>
+              <Box className="comm-chat-truncate" color="white">
+                {latestMessage ? latestMessage.content : 'No messages'}
+              </Box>
             </Flex.Item>
-            <Flex.Item>{latestMessage && latestMessage.timeSent}</Flex.Item>
           </Flex>
         </Button>
       </Flex.Item>

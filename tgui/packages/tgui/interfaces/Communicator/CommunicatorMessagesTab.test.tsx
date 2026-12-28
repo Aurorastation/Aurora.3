@@ -1,0 +1,37 @@
+import { expect, it, spyOn } from 'bun:test';
+import { cleanup, fireEvent, render } from '@testing-library/react';
+import * as actions from '../../events/act';
+import { gameDataAtom, resetStore, store } from '../../events/store';
+import { CommunicatorMessagesTab } from './CommunicatorMessagesTab';
+
+it('keeps the landline address separate from the timestamp and opens the chat', () => {
+  const sendAct = spyOn(actions, 'sendAct');
+  const address = 'fc00:1234:5678:90ab';
+  const name = 'Engineering Department Landline';
+  const preview = 'Test'.repeat(128);
+  try {
+    store.set(gameDataAtom, {
+      allUsers: [],
+      activeChats: [
+        {
+          chatTarget: address,
+          targetName: name,
+          messages: [{ content: preview, timeSent: '02:24' }],
+        },
+      ],
+    });
+    const { getByText } = render(<CommunicatorMessagesTab />);
+    const heading = getByText(name).parentElement;
+    expect(heading?.contains(getByText('02:24'))).toBe(true);
+    expect(heading?.contains(getByText(address))).toBe(false);
+    expect(getByText(address).style.position).not.toBe('absolute');
+    fireEvent.click(getByText(preview));
+    expect(sendAct).toHaveBeenCalledWith('select_chat', {
+      target_address: address,
+    });
+  } finally {
+    cleanup();
+    sendAct.mockRestore();
+    resetStore();
+  }
+});

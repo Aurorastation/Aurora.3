@@ -21,7 +21,7 @@
 	if(!communicator || (communicator in connected_comms))
 		return FALSE
 	connected_comms += communicator
-	communicator.active_call = src
+	communicator.set_active_call(src)
 	communicator.microphone_on = TRUE
 	communicator.computer.become_hearing_sensitive()
 	RegisterSignal(communicator.computer, COMSIG_OBJ_HEAR_TALK, PROC_REF(on_hear_talk))
@@ -72,7 +72,7 @@
 		communicator.outgoing_feature_requests[feature].Cut()
 	communicator.computer?.lose_hearing_sensitivity()
 	UnregisterSignal(communicator.computer, COMSIG_OBJ_HEAR_TALK)
-	communicator.active_call = null
+	communicator.set_active_call(null)
 	communicator.speakerphone_on = FALSE
 	communicator.microphone_on = TRUE
 	if(communicator.current_tab == COMM_CALL_TAB)

@@ -16,6 +16,8 @@ GLOBAL_LIST_EMPTY(active_communicator_apps)
 
 	/// The phone call this device is currently connected to.
 	var/datum/comm_call/active_call
+	/// Separate from the holder's own typing bubble, so both can be visible.
+	var/atom/movable/typing_indicator/call_indicator
 	/// Associative list of the other party's address to a shared text conversation.
 	var/alist/active_chats = alist()
 	/// Local contact book: address to last-known display name.

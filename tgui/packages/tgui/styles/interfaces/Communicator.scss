@@ -2,6 +2,12 @@ $phone-button-width: 90px;
 $phone-button-height: 45px;
 $phone-button-spacing: 0.5rem;
 
+.comm-chat-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .comm-contact {
   height: 3.8rem;
 
