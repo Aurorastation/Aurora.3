@@ -441,6 +441,8 @@
 		post_buckle(.)
 		if(!MA.buckled_to)
 			MA.update_buckle_state()
+		if(anchored && !QDELETED(MA) && !MA.buckled_to && isopenturf(MA.loc))
+			ADD_FALLING_ATOM(MA)
 
 /atom/movable/proc/update_buckle_state()
 	if(QDELETED(src))
