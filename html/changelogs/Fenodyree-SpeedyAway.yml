@@ -52,4 +52,4 @@ author: Fenodyree
 # Please surround your changes in  double quotes ("). It works without them, but if you use certain characters it screws up compiling. The quotes will not show up in the changelog.
 changes:
   - qol: "Added a NT Net Field relay flatpack to the Intrepid."
-  - qol: "Added extra GPS units to the pod bay, Intrepid and Spark."
+  - qol: "Added extra GPS units to the Pod Bay, Intrepid and Spark."

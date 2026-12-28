@@ -53675,7 +53675,7 @@
 	dir = 8
 	},
 /obj/item/deployable_kit{
-	pixel_y = 4;
+	pixel_y = 14;
 	kit_product = /obj/structure/machinery/ntnet_relay/field;
 	name = "NTNet Field Relay Kit"
 	},
