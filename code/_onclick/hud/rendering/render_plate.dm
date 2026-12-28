@@ -38,7 +38,7 @@
 	documentation = "The master rendering plate from the offset below ours will be mirrored onto this plane. That way we achive a \"stack\" effect.\
 		<br>This plane exists to uplayer the master rendering plate to the correct spot in our z layer's rendering order"
 	plane = RENDER_PLANE_TRANSPARENT
-	appearance_flags = PLANE_MASTER
+	appearance_flags = DEFAULT_RENDERER_APPEARANCE_FLAGS
 
 /atom/movable/screen/plane_master/rendering_plate/transparent/Initialize(mapload, datum/hud/hud_owner, datum/plane_master_group/home, offset)
 	. = ..()
@@ -51,7 +51,7 @@
 	name = "Game world plate"
 	documentation = "Contains most of the objects in the world. Mobs, machines, etc. Note the drop shadow, it gives a very nice depth effect."
 	plane = RENDER_PLANE_GAME_WORLD
-	appearance_flags = PLANE_MASTER //should use client color
+	appearance_flags = DEFAULT_RENDERER_APPEARANCE_FLAGS
 	blend_mode = BLEND_OVERLAY
 
 /atom/movable/screen/plane_master/rendering_plate/game_world/show_to(mob/mymob)
@@ -530,9 +530,7 @@
 
 /atom/movable/screen/plane_master/rendering_plate/master/set_home(datum/plane_master_group/home)
 	. = ..()
-	// Non 0 offset render plates will relay up to the transparent plane above them, assuming they're not on the same z level as their target of course
-	if(offset == 0)
-		return
+	// Every master must track which deck is the final visible output.
 	if(home)
 		RegisterSignal(home, COMSIG_GROUP_OFFSET_CHANGED, PROC_REF(on_offset_change))
 		offset_change(home.active_offset)
@@ -553,8 +551,10 @@
 		remove_filter("multizblur")
 
 	if(new_offset == offset) // If we're on our own z layer, relay to nothing, just draw
+		appearance_flags &= ~NO_CLIENT_COLOR
 		remove_relay_from(GET_NEW_PLANE(RENDER_PLANE_TRANSPARENT, offset - 1))
 	else // Otherwise, regenerate the relay
+		appearance_flags |= NO_CLIENT_COLOR
 		add_relay_to(GET_NEW_PLANE(RENDER_PLANE_TRANSPARENT, offset - 1))
 
 /**
