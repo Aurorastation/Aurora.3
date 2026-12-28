@@ -220,16 +220,18 @@
 		return FALSE
 	if(length(user.get_empty_hand_slots()) < 2 || user.get_lift_capacity() < crate.get_effective_mass())
 		return FALSE
+	var/obj/item/package/carried_crate/carrier = new(get_turf(user))
+	if(!carrier.wield(user))
+		qdel(carrier)
+		return FALSE
 	shelf_contents[shelf_contents.Find(crate)] = null
 	crate.update_closet_appearance(initial(crate.layer))
 	crate.pixel_y = initial(crate.pixel_y)
-	var/obj/item/package/carried_crate/carrier = new(get_turf(user))
 	carrier.store_crate(crate)
 	if(!user.put_in_active_hand(carrier))
 		qdel(carrier)
 		handle_visuals()
 		return FALSE
-	carrier.wield(user)
 	handle_visuals()
 	visible_message("\The [user] lifts \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	return TRUE
