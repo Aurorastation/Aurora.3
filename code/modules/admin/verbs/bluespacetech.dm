@@ -40,7 +40,7 @@
 	//This whole section looks like a hack, I don't like it.
 	var/T = get_turf(usr)
 	var/mob/living/carbon/human/bst/bst = new(T)
-	if(istype(mob, /mob/living))
+	if(isliving(mob) || isstoryteller(mob))
 		bst.original_mob = WEAKREF(mob)
 
 	bst.anchored = 1
@@ -146,10 +146,6 @@
 	/// The BST's original mob. Moved here from /datum/holder to support storytellers.
 	var/datum/weakref/original_mob
 
-/mob/living/carbon/human/bst/Destroy(force)
-	QDEL_NULL(original_mob)
-	return ..()
-
 /mob/living/carbon/human/bst/can_inject(var/mob/user, var/error_msg, var/target_zone)
 	to_chat(user, SPAN_ALERT("The [src] disarms you before you can inject them."))
 	user.drop_item()
@@ -180,11 +176,11 @@
 	QDEL_IN(src, 10)
 	animate(src, alpha = 0, time = 9, easing = QUAD_EASING)
 	if(key)
-		var/mob/living/origin = original_mob?.resolve()
+		var/mob/origin = original_mob?.resolve()
 		if(origin)
 			client.transfer_key_to_mob(origin)
 			original_mob = null
-			client.init_verbs()
+			origin.client?.init_verbs()
 		else
 			var/mob/abstract/ghost/observer/ghost = new(src, src)	//Transfer safety to observer spawning proc.
 			ghost.key = key
@@ -334,14 +330,14 @@
 	set desc = "Jump into bluespace and continue wherever you left off. Deletes the BSTech and returns to your original mob if you have one."
 	set category = "BST"
 
-	var/mob/living/origin = original_mob?.resolve()
+	var/mob/origin = original_mob?.resolve()
 	if(origin)
-		if(origin.key)//Thanks for kicking Tish off the Server Meow, wouldn't have spotted this otherwise.
-			//suicide()
+		if(origin.key)
 			return
 
 		client.transfer_key_to_mob(origin)
 		original_mob = null
+		origin.client?.init_verbs()
 	suicide()
 
 /mob/living/carbon/human/bst/verb/tgm()
