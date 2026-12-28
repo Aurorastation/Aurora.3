@@ -84,6 +84,7 @@
 	new /obj/item/flash(src)
 	new /obj/item/radio(src)
 	new /obj/item/taperecorder(src)
+	new /obj/item/gps(src)
 
 /obj/structure/closet/secure_closet/hos
 	name = "head of security's locker"
@@ -112,7 +113,7 @@
 	new /obj/item/clothing/mask/gas/half(src)
 	//Tools
 	new /obj/item/radio/headset/heads/hos(src)
-	new /obj/item/radio/headset/heads/hos/alt(src)
+	new /obj/item/radio/headset/wrist/clip/hos(src)
 	new /obj/item/megaphone/sec(src)
 	new /obj/item/clothing/glasses/sunglasses/sechud(src)
 	new /obj/item/clothing/glasses/sunglasses/sechud/head(src)
@@ -185,7 +186,7 @@
 	new /obj/item/clothing/mask/gas/half(src)
 	//Tools
 	new /obj/item/radio/headset/headset_warden(src)
-	new /obj/item/radio/headset/headset_warden/alt(src)
+	new /obj/item/radio/headset/wrist/clip/sec/warden(src)
 	new /obj/item/clothing/glasses/sunglasses/sechud/aviator(src)
 	new /obj/item/clothing/glasses/sunglasses/sechud(src)
 	new /obj/item/taperoll/police(src)
@@ -201,10 +202,11 @@
 	new /obj/item/storage/belt/security/vestbelt(src)
 	// Utility
 	new /obj/item/radio/sec(src)
-	new /obj/item/crowbar(src)
+	new /obj/item/crowbar/rescue_axe/tactical(src)
 	new /obj/item/flashlight/maglight(src)
 	new /obj/item/wrench(src)
 	new /obj/item/multitool(src)
+	new /obj/item/screwdriver(src)
 
 
 /obj/structure/closet/secure_closet/security_cadet
@@ -224,7 +226,7 @@
 	new /obj/item/clothing/under/rank/cadet(src)
 	//Tools
 	new /obj/item/radio/headset/headset_sec(src)
-	new /obj/item/radio/headset/headset_sec/alt(src)
+	new /obj/item/radio/headset/wrist/clip/sec(src)
 	new /obj/item/flash(src)
 	new /obj/item/reagent_containers/spray/pepper(src)
 	new /obj/item/taperoll/police(src)
@@ -257,7 +259,7 @@
 	new /obj/item/clothing/mask/gas/half(src)
 	//Tools
 	new /obj/item/radio/headset/headset_sec(src)
-	new /obj/item/radio/headset/headset_sec/alt(src)
+	new /obj/item/radio/headset/wrist/clip/sec(src)
 	new /obj/item/clothing/glasses/sunglasses/sechud/aviator(src)
 	new /obj/item/clothing/glasses/sunglasses/sechud(src)
 	new /obj/item/gun/projectile/sec/unloaded(src)
