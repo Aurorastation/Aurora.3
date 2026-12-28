@@ -1,5 +1,6 @@
 // Note about emote messages:
-// - USER / TARGET will be replaced with the relevant name, in bold.
+// - Third-person messages contain only the action; chat delivery adds the user name.
+// - TARGET will be replaced with the relevant name, in bold.
 // - USER_THEM / TARGET_THEM / USER_THEIR / TARGET_THEIR will be replaced with a
 //   gender-appropriate version of the same.
 // - Impaired messages do not do any substitutions.
@@ -8,11 +9,11 @@
 
 	var/key                            // Command to use emote ie. '*[key]'
 	var/emote_message_1p               // First person message ('You do a flip!')
-	var/emote_message_3p               // Third person message ('Urist McShitter does a flip!')
+	var/emote_message_3p               // Third person message ('does a flip!')
 	var/emote_message_impaired         // Deaf/blind message ('You hear someone flipping out.', 'You see someone opening and closing their mouth')
 
 	var/emote_message_1p_target        // 'You do a flip at Urist McTarget!'
-	var/emote_message_3p_target        // 'Urist McShitter does a flip at Urist McTarget!'
+	var/emote_message_3p_target        // 'does a flip at Urist McTarget!'
 
 	var/message_type = VISIBLE_MESSAGE // Audible/visual flag
 	var/targetted_emote                // Whether or not this emote needs a target.
@@ -66,17 +67,16 @@
 	if(emote_message_3p)
 		if(target && emote_message_3p_target)
 			use_3p = get_emote_message_3p(user, target, extra_params)
-			use_3p = replacetext(use_3p, "TARGET_THEM", target.get_pronoun("him"))
-			use_3p = replacetext(use_3p, "TARGET_THEIR", target.get_pronoun("his"))
-			use_3p = replacetext(use_3p, "TARGET_SELF", target.get_pronoun("himself"))
-			use_3p = replacetext(use_3p, "TARGET", "<b>\the [target]</b>")
 		else
 			use_3p = get_emote_message_3p(user, null, extra_params)
 		use_3p = replacetext(use_3p, "USER_THEM", user.get_pronoun("him"))
 		use_3p = replacetext(use_3p, "USER_THEIR", user.get_pronoun("his"))
 		use_3p = replacetext(use_3p, "USER_SELF", user.get_pronoun("himself"))
-		use_3p = replacetext(use_3p, "USER", "<b>\the [user]</b>")
-		use_3p = capitalize(use_3p)
+		if(target)
+			use_3p = replacetext(use_3p, "TARGET_THEM", target.get_pronoun("him"))
+			use_3p = replacetext(use_3p, "TARGET_THEIR", target.get_pronoun("his"))
+			use_3p = replacetext(use_3p, "TARGET_SELF", target.get_pronoun("himself"))
+			use_3p = replacetext(use_3p, "TARGET", "<b>\the [target]</b>")
 
 	var/use_range = emote_range
 	if (!use_range)
@@ -89,9 +89,9 @@
 		var/mob/M = user
 		var/message_flags = EMOTE_MESSAGE | ALWAYS_SHOW_SELF_MESSAGE | BLOCK_SELF_HIGHLIGHT_MESSAGE
 		if(message_type == AUDIBLE_MESSAGE)
-			M.audible_message(use_3p, use_1p, deaf_message = emote_message_impaired, hearing_distance = use_range, audible_message_flags = message_flags | (M.client ? NONE : LOCAL_MESSAGE), emote_message = use_3p)
+			M.audible_message(use_3p, use_1p, deaf_message = emote_message_impaired, hearing_distance = use_range, audible_message_flags = message_flags | (M.client ? NONE : LOCAL_MESSAGE))
 		else
-			M.visible_message(use_3p, use_1p, blind_message = emote_message_impaired, vision_distance = use_range, visible_message_flags = message_flags | LOCAL_MESSAGE, emote_message = use_3p)
+			M.visible_message(use_3p, use_1p, blind_message = emote_message_impaired, vision_distance = use_range, visible_message_flags = message_flags | LOCAL_MESSAGE)
 
 	do_extra(user, target)
 
