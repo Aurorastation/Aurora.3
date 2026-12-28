@@ -60,7 +60,7 @@
 	spawn_flags = IS_RESTRICTED
 
 	vision_flags = DEFAULT_SIGHT | SEE_MOBS
-	default_lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
+	default_lighting_cutoff = LIGHTING_CUTOFF_HIGH
 
 	has_organ = list(
 		BP_EYES = /obj/item/organ/internal/eyes/night/revenant
@@ -123,6 +123,7 @@
 	H.gender = NEUTER
 	H.universal_understand = TRUE
 	H.add_language(LANGUAGE_REVENANT_RIFTSPEAK)
+	ADD_TRAIT(H, TRAIT_IGNORE_ELEVATION, SPECIES_REVENANT)
 	var/datum/martial_art/revenant/R = new /datum/martial_art/revenant()
 	R.teach(H)
 

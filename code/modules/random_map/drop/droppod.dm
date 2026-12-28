@@ -146,13 +146,13 @@
 			if(istype(drop))
 				drop.tag = null
 				if(drop.buckled_to)
-					drop.buckled_to = null
+					drop.buckled_to.unbuckle()
 				drop.forceMove(T)
 	else if(ispath(drop_type))
 		drop = new drop_type(T)
 		if(istype(drop))
 			if(drop.buckled_to)
-				drop.buckled_to = null
+				drop.buckled_to.unbuckle()
 			drop.forceMove(T)
 
 /datum/admins/proc/call_drop_pod()

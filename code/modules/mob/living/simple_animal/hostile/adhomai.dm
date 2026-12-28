@@ -32,6 +32,10 @@
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/adhomai
 	meat_amount = 5
 
+/mob/living/simple_animal/hostile/wind_devil/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /mob/living/simple_animal/hostile/harron
 	name = "ha'rron"
 	desc = "A carnivorous adhomian animal, known as a \"Tundra Hound\" in Basic. Some domesticated breeds make excellent hunting companions."
@@ -66,6 +70,10 @@
 	butchering_products = list(/obj/item/stack/material/animalhide = 1)
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/adhomai
 	meat_amount = 5
+
+/mob/living/simple_animal/hostile/harron/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 
 /mob/living/simple_animal/hostile/wriggler
 	name = "yaf'in"
@@ -103,8 +111,12 @@
 	environment_smash = 1
 
 	attack_emote = "wiggles toward"
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 	blood_type = "#281C2D"
+
+/mob/living/simple_animal/hostile/wriggler/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 
 
 /mob/living/simple_animal/hostile/plasmageist
@@ -133,7 +145,7 @@
 	mob_size = 5
 
 	attack_emote = "hums at"
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 
 	smart_ranged = TRUE
 
@@ -147,6 +159,10 @@
 	flying = TRUE
 
 	blood_overlay_icon = null
+
+/mob/living/simple_animal/hostile/plasmageist/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 
 /mob/living/simple_animal/hostile/plasmageist/attack_hand(mob/living/carbon/human/M as mob)
 	. = ..()

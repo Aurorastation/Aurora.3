@@ -1,4 +1,0 @@
-author: geeves
-delete-after: True
-changes:
-  - bugfix: "Fixed custom hardsuit modkit description not applying."

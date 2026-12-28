@@ -62,6 +62,7 @@
 	if(!full)
 		// Both horizontal panes must occlude people on their northern side.
 		layer = (dir == SOUTH || dir == NORTH) ? ABOVE_HUMAN_LAYER : initial(layer)
+		update_emissive_block()
 	QUEUE_SMOOTH(src)
 
 /obj/structure/window/on_death(damage, damage_flags, damage_type, armor_penetration, obj/weapon, message)
@@ -243,6 +244,9 @@
 	return
 
 /obj/structure/window/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
+	if(IsObscured())
+		return FALSE
+
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	if(damage >= 10)
 		visible_message(SPAN_DANGER("[visual_actor(user)] smashes into [src]!"), visible_message_flags = LOCAL_MESSAGE)
@@ -507,7 +511,16 @@
 	var/range = 16
 
 /obj/structure/machinery/button/switch/windowtint/update_icon()
-	icon_state = "light[active]"
+	ClearOverlays()
+	if(!(stat & NOPOWER))
+		var/switch_overlay = image(icon, "light[active]-overlay")
+		emissive_overlay = emissive_appearance(icon, "light[active]-overlay", src)
+		AddOverlays(switch_overlay)
+		AddOverlays(emissive_overlay)
+		if(!light_range || light_color != active ? "#82ff4c" : "#f86060")
+			set_light(2, 0.3, active ? "#82ff4c" : "#f86060")
+	else if(light_range)
+		set_light(FALSE)
 
 /obj/structure/machinery/button/switch/windowtint/attack_hand(mob/user as mob)
 	if(..())
@@ -640,7 +653,7 @@
 /obj/structure/window/full
 	name = "window"
 	desc = "You aren't supposed to see this."
-	atom_flags = 0
+	atom_flags = ATOM_FLAG_OBSCURES_BELOW
 	obj_flags = null
 	dir = 5
 	maxhealth = OBJECT_HEALTH_EXTREMELY_LOW

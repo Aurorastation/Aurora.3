@@ -86,6 +86,8 @@
 
 	/// The base rate at which this heart pumps blood regardless of pulse rate.
 	var/base_pump_rate = 1
+	/// Quirk changes are separate from anatomy, damage, medicine, and implant modifiers.
+	var/quirk_pump_multiplier = 1
 
 	/// The "base blood circulation" for if the heart is fully stopped. This can get floored later to as little as 0.075 on default settings.
 	var/none_pump_modifier = 0.25

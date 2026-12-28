@@ -1,5 +1,9 @@
 /obj/structure/machinery/portable_atmospherics
 	name = "atmoalter"
+	climbable = TRUE
+	climb_action_time = 3 SECONDS
+	climb_landing_stun = 2
+	surface_height = 8
 	use_power = POWER_USE_OFF
 	var/datum/gas_mixture/air_contents = new
 

@@ -47,9 +47,11 @@
 	var/flags
 	var/can_paint = FALSE
 	var/footstep_sound = SFX_FOOTSTEP_TILES
+	var/floor_layer = LOW_FLOOR_LAYER
+	var/underfloor_accessibility_override
 
 	//How we smooth with other flooring
-	var/decal_layer = DECAL_LAYER
+	var/decal_layer = TURF_DECAL_LAYER
 	var/floor_smooth = SMOOTH_ALL
 	/// Smooth with nothing except the contents of this list.
 	var/list/flooring_whitelist = list()
@@ -76,7 +78,7 @@
 	return icon_base
 
 /// Optional appearance under this flooring when there is no connected deck below.
-/singleton/flooring/proc/get_zmimic_backdrop(turf/simulated/floor/floor)
+/singleton/flooring/proc/get_transparency_backdrop(turf/simulated/floor/floor, area/floor_area)
 	return null
 
 /// Resolve the unpainted tint used by the installed floor and its previews.
@@ -129,7 +131,7 @@
 	if(build_time)
 		if(!do_after(user, build_time, target, DO_REPAIR_CONSTRUCT))
 			return TRUE
-		if(QDELETED(user) || QDELETED(material_stack) || QDELETED(target) || user.get_active_hand() != material_stack || !can_build_on(target))
+		if(QDELETED(user) || QDELETED(material_stack) || QDELETED(target) || user.get_active_hand() != material_stack || !user.can_use_held_item(material_stack) || !can_build_on(target))
 			return TRUE
 	var/obj/item/stack/tile/floor/bitile/bitile = material_stack
 	var/placement_dir = istype(bitile) ? bitile.turf_dir : null
@@ -177,6 +179,7 @@
 /singleton/flooring/snow
 	name = "snow"
 	desc = "Free snowmen, some assembly required."
+	force_material = MATERIAL_SNOW
 	icon = 'icons/turf/flooring/grass.dmi'
 	icon_base = "snow"
 	has_base_range = 2

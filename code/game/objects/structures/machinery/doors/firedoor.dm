@@ -8,6 +8,7 @@
 
 /obj/structure/machinery/door/firedoor
 	name = "emergency shutter"
+	atom_flags = ATOM_FLAG_OBSCURES_BELOW | ATOM_FLAG_ADJACENT_EXCEPTION
 	desc = "An airtight emergency shutter designed to seal off areas from hostile environments. It flashes a warning light if it detects an environmental hazard on any side."
 	icon = 'icons/obj/doors/basic/single/emergency/firedoor.dmi'
 	icon_state = "door_open"
@@ -15,10 +16,8 @@
 	opacity = 0
 	density = 0
 	layer = OPEN_DOOR_LAYER
-	/// Just below doors when open
 	open_layer = OPEN_DOOR_LAYER
-	/// Just above doors when closed
-	closed_layer = ABOVE_DOOR_LAYER
+	closed_layer = SHUTTER_ABOVE_PANE_LAYER
 
 	/*
 	 * These are frequently used with windows, so make sure zones can pass.
@@ -212,6 +211,10 @@
 	if(!density)
 		return ..()
 	return 0
+
+/// Glass draws above open firedoors, which can still be selected independently from the pane.
+/obj/structure/machinery/door/firedoor/IsObscured(ignore_window_cover = FALSE)
+	return ..(ignore_window_cover = ignore_window_cover || !density)
 
 /obj/structure/machinery/door/firedoor/attack_hand(mob/user as mob)
 	. = ..()
@@ -499,7 +502,7 @@
 		if(blocked)
 			AddOverlays("welded")
 		if(pdiff_alert)
-			AddOverlays(overlay_image(icon, icon_state = "palert", plane = ABOVE_LIGHTING_PLANE))
+			AddOverlays(overlay_image(icon, icon_state = "palert", plane = ABOVE_LIGHTING_PLANE, plane_context = src))
 			do_set_light = 1
 		if(dir_alerts)
 			for (var/d = 1; d <= 4; d++)
@@ -510,9 +513,9 @@
 				if (!dir_alerts[d])
 					continue
 				if (dir_alerts[d] & FIREDOOR_ALERT_COLD)
-					AddOverlays(overlay_image(icon, icon_state = "alert_cold", plane = ABOVE_LIGHTING_PLANE))
+					AddOverlays(overlay_image(icon, icon_state = "alert_cold", plane = ABOVE_LIGHTING_PLANE, plane_context = src))
 				if (dir_alerts[d] & FIREDOOR_ALERT_HOT)
-					AddOverlays(overlay_image(icon, icon_state = "alert_hot", plane = ABOVE_LIGHTING_PLANE))
+					AddOverlays(overlay_image(icon, icon_state = "alert_hot", plane = ABOVE_LIGHTING_PLANE, plane_context = src))
 
 				do_set_light = TRUE
 	else

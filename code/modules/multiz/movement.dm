@@ -348,6 +348,9 @@
 	// Anchored things don't fall.
 	if(anchored)
 		return FALSE
+	// An anchored restraint supports its occupant only while they are together.
+	if(buckled_to?.anchored && buckled_to.buckled == src && buckled_to.loc == loc)
+		return FALSE
 
 	if(is_supported_by_holder(dest))
 		return FALSE
@@ -432,11 +435,7 @@
 	return FALSE
 
 /mob/living/heavy_vehicle/can_fall(turf/below, turf/simulated/open/dest = src.loc)
-	// The var/climbers API is implemented here.
-	if (LAZYLEN(dest.climbers) && (src in dest.climbers))
-		return FALSE
-
-	if (!dest.is_hole)
+	if(!istype(dest) || !dest.is_hole)
 		return FALSE
 
 	// See if something prevents us from falling.
@@ -444,11 +443,9 @@
 		if(!A.CanPass(src, dest))
 			return FALSE
 
-	// Hover thrusters
-	if(legs)
-		if(legs.hover && legs.motivator.is_functional())
-			get_cell().use((legs.power_use * CELLRATE) / 2)
-			return FALSE
+	if(can_ztravel())
+		get_cell().use((legs.power_use * CELLRATE) / 2)
+		return FALSE
 
 	// True otherwise.
 	return TRUE
@@ -886,7 +883,7 @@
 /atom/movable/z_observer/z_up/update_position()
 	var/turf/current_turf = get_turf(owner)
 	var/turf/above = GET_TURF_ABOVE(current_turf)
-	if(!TURF_IS_MIMICING(above))
+	if(!above?.can_look_through())
 		return FALSE
 	// Follow with the same animation and speed as the mob instead of snapping between tiles.
 	animate_movement = owner.animate_movement
@@ -896,7 +893,7 @@
 
 /atom/movable/z_observer/z_down/update_position()
 	var/turf/down_step = GET_TURF_BELOW(target_turf)
-	if(down_step && TURF_IS_MIMICING(target_turf))
+	if(down_step && target_turf?.can_look_through())
 		if(get_turf(owner) == target_turf || (owner.Adjacent(target_turf) && (get_dir(owner, target_turf) & owner.dir)))
 			forceMove(down_step)
 			return TRUE

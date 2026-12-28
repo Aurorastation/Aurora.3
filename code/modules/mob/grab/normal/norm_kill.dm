@@ -18,7 +18,10 @@
 	var/mob/living/grabbed = G.get_grabbed_mob()
 	if(!istype(grabbed))
 		return
-	if(G.choking)
+	for(var/obj/item/grab/outgoing as anything in grabbed.get_active_grabs())
+		if(!QDELETED(outgoing))
+			qdel(outgoing)
+	if(QDELETED(G) || G.choking)
 		return
 
 	grabbed.drop_held_items()

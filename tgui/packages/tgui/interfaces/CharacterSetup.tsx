@@ -177,6 +177,7 @@ type QuirkEntry = {
   description: string;
   name: string;
   point_cost: number;
+  required: boolean;
   selected: boolean;
   selection?: string;
   selections?: string[];
@@ -1312,15 +1313,19 @@ export const CharacterSetup = () => {
               )}
               <Stack.Item>
                 <Button
-                  disabled={!quirk.available && !quirk.selected}
-                  icon={quirk.selected ? 'minus' : 'plus'}
+                  disabled={
+                    quirk.required || (!quirk.available && !quirk.selected)
+                  }
+                  icon={
+                    quirk.required ? 'lock' : quirk.selected ? 'minus' : 'plus'
+                  }
                   selected={quirk.selected}
                   tooltip={!quirk.available ? quirk.unavailable_reason : null}
                   onClick={() =>
                     sendPreferenceTopic(item, { toggle: quirk.type })
                   }
                 >
-                  {quirk.selected ? 'Remove' : 'Add'}
+                  {quirk.required ? 'Required' : quirk.selected ? 'Remove' : 'Add'}
                 </Button>
               </Stack.Item>
             </Stack>

@@ -10,6 +10,8 @@
 
 	if(HAS_TRAIT(src, TRAIT_ORIGIN_ALCOHOL_RESISTANCE))
 		SR = 1.5
+	else if(HAS_TRAIT(src, TRAIT_ALCOHOL_WEAKNESS))
+		SR /= 1.5
 
 	//Godmode messes some things up, so no more BSTs getting drunk unless they toggle it off
 	if (status_flags & GODMODE)

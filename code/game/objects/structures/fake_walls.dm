@@ -7,7 +7,8 @@
  */
 /obj/structure/fake_wall
 	name = "you're not supposed to see this!"
-	layer = TURF_DETAIL_LAYER
+	layer = CLOSED_TURF_LAYER
+	plane = WALL_PLANE
 	density = TRUE
 	opacity = TRUE
 	anchored = TRUE
@@ -46,7 +47,7 @@
 /obj/structure/fake_wall/proc/inherit_appearance(turf/simulated/wall/wall_to_inherit)
 	// appearance
 	appearance = wall_to_inherit.appearance
-	layer = TURF_DETAIL_LAYER // overriding whatever we got from the appearance
+	layer = CLOSED_TURF_LAYER // overriding whatever we got from the appearance
 
 	// material
 	material = wall_to_inherit.material

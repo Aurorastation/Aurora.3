@@ -7,6 +7,7 @@
 	anchored = TRUE
 	pass_flags_self = PASSTABLE | LETPASSTHROW
 	climbable = TRUE
+	surface_height = 12
 	supports_painting = TRUE
 	layer = TABLE_LAYER
 	build_amt = 1
@@ -150,6 +151,9 @@
 		AddComponent(/datum/component/armor, list(MELEE = ARMOR_MELEE_KNIVES, BULLET = ARMOR_BALLISTIC_MINOR))
 
 	. = ..()
+
+	if(flipped != 1 && !istype(src, /obj/structure/table/rack))
+		AddElement(/datum/element/climb_walkable)
 
 	// One table per turf.
 	for(var/obj/structure/table/T in loc)
@@ -332,11 +336,11 @@
 						I = fixed_direction_image(icon, "[material.icon_base]_[connections[i]]", 1<<(i-1))
 					if(material.icon_colour)
 						I.color = material.icon_colour
-				AddOverlays(I)
+				AddOverlaysWithEmissiveBlocker(I)
 		else // Table frame
 			for(var/i = 1 to 4)
 				I = fixed_direction_image(icon, "[connections[i]]", 1<<(i-1))
-				AddOverlays(I)
+				AddOverlaysWithEmissiveBlocker(I)
 
 		if(reinforced)	// Reinforcements.
 			for(var/i = 1 to 4)
@@ -346,12 +350,12 @@
 					I = fixed_direction_image('icons/obj/structure/tables/table_reinf.dmi', "[reinforced.reinf_icon]_[connections[i]]", 1<<(i-1)) // else use the generic recolorable one
 				if(reinforced.icon_colour && ("reinf_[reinforced.name]" == "[reinforced.reinf_icon]"))
 					I.color = reinforced.icon_colour
-				AddOverlays(I)
+				AddOverlaysWithEmissiveBlocker(I)
 
 		if(carpeted)
 			for(var/i = 1 to 4)
 				I = fixed_direction_image(icon, "carpet_[connections[i]]", 1<<(i-1))
-				AddOverlays(I)
+				AddOverlaysWithEmissiveBlocker(I)
 
 	else	// Flipped table
 		var/type = 0
@@ -382,7 +386,7 @@
 					I = image(icon, "[material.icon_base]_flip[type]")
 				if(material.icon_colour)
 					I.color = material.icon_colour
-			AddOverlays(I)
+			AddOverlaysWithEmissiveBlocker(I)
 			if(material.display_name)
 				if(material.display_name == "comfy")
 					name = "fancy table"
@@ -391,7 +395,7 @@
 		else
 			I = image(icon, "flip[type]")
 			name = "table frame"
-			AddOverlays(I)
+			AddOverlaysWithEmissiveBlocker(I)
 
 		if(reinforced)
 			if("reinf_[reinforced.name]_flip[type]" in icon_states('icons/obj/structure/tables/table_reinf.dmi')) // if it's got an existing purpose-made reinforced icon, and it isn't already a generic one, use it
@@ -400,10 +404,11 @@
 				I = image('icons/obj/structure/tables/table_reinf.dmi', "[reinforced.reinf_icon]_flip[type]") // else use the generic recolorable one
 			if(reinforced.icon_colour && ("reinf_[reinforced.name]" == "[reinforced.reinf_icon]"))
 				I.color = reinforced.icon_colour
-			AddOverlays(I)
+			AddOverlaysWithEmissiveBlocker(I)
 
 		if(carpeted)
-			AddOverlays("carpet_flip[type]")
+			AddOverlaysWithEmissiveBlocker("carpet_flip[type]")
+	update_emissive_block()
 
 // set propagate if you're updating a table that should update tables around it too, for example if it's a new table or something important has changed (like material).
 /obj/structure/table/proc/update_connections(propagate=0)
