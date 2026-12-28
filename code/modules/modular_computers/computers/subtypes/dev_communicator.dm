@@ -367,7 +367,7 @@
 	if(!landline_cradle || !ismob(loc))
 		return
 	QDEL_NULL(cord)
-	cord = landline_cradle.Beam(src, icon_state = "explore_beam", time = -1, maxdistance = 3, beam_sleep_time = 1, beam_datum_type = /datum/beam/communicator_cord)
+	cord = landline_cradle.Beam(src, icon_state = "cable", time = -1, maxdistance = 3, beam_sleep_time = 1, beam_datum_type = /datum/beam/communicator_cord)
 
 /obj/item/modular_computer/handheld/communicator/landline/proc/disconnect_cord()
 	QDEL_NULL(cord)
