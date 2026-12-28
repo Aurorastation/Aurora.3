@@ -32,7 +32,7 @@
 
 	if(reagents.total_volume)
 		if(!REAGENTS_FREE_SPACE(target.reagents))
-			to_chat(user, SPAN_NOTICE("[target] is full."))
+			to_chat(user, SPAN_NOTICE("[target.get_name_for(user)] is full."))
 			return
 
 		if(!target.is_open_container() && !ismob(target) && !istype(target, /obj/item/reagent_containers/food) && !istype(target, /obj/item/clothing/mask/smokable/cigarette)) //You can inject humans and food but you cant remove the shit.
@@ -50,7 +50,7 @@
 					time = 15
 				if(SKILL_LEVEL_PROFESSIONAL)
 					time = 10
-			user.visible_message(SPAN_WARNING("[visual_actor(user)] is trying to squirt something into [target]'s eyes!"))
+			user.visible_message(SPAN_WARNING("[visual_actor(user)] is trying to squirt something into [visual_actor(target)]'s eyes!"))
 
 			if(!do_mob(user, target, time))
 				return
@@ -74,14 +74,14 @@
 
 				if(safe_thing)
 					trans = reagents.trans_to_obj(safe_thing, amount_per_transfer_from_this)
-					user.visible_message(SPAN_WARNING("[visual_actor(user)] tries to squirt something into [target]'s eyes, but fails!"), SPAN_WARNING("You try to squirt something into [target]'s eyes, but fail!"))
+					user.visible_message(SPAN_WARNING("[visual_actor(user)] tries to squirt something into [visual_actor(target)]'s eyes, but fails!"), SPAN_WARNING("You try to squirt something into [visual_actor(target)]'s eyes, but fail!"))
 					return
 
 			var/mob/living/M = target
 			var/contained = reagentlist()
 			trans = reagents.trans_to_mob(target, amount_per_transfer_from_this, CHEM_BLOOD)
 			admin_inject_log(user, M, src, contained, reagents.get_temperature(), trans)
-			user.visible_message(SPAN_WARNING("[visual_actor(user)] squirts something into [target]'s eyes!"), SPAN_NOTICE("You transfer [trans] units of the solution. [reagents.total_volume] units remaining in \the [src]."))
+			user.visible_message(SPAN_WARNING("[visual_actor(user)] squirts something into [visual_actor(target)]'s eyes!"), SPAN_NOTICE("You transfer [trans] units of the solution. [reagents.total_volume] units remaining in \the [src]."))
 			return
 
 		else
@@ -90,11 +90,11 @@
 
 	else // Taking from something
 		if(!target.is_open_container() && !istype(target,/obj/structure/reagent_dispensers))
-			to_chat(user, SPAN_NOTICE("You cannot directly remove reagents from [target]."))
+			to_chat(user, SPAN_NOTICE("You cannot directly remove reagents from [target.get_name_for(user)]."))
 			return
 
 		if(!target.reagents || !target.reagents.total_volume)
-			to_chat(user, SPAN_NOTICE("[target] is empty."))
+			to_chat(user, SPAN_NOTICE("[target.get_name_for(user)] is empty."))
 			return
 
 		var/trans = target.reagents.trans_to_obj(src, amount_per_transfer_from_this)

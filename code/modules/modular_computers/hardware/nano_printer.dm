@@ -51,6 +51,8 @@
 	printed_photo.name = "photo ([image_file.filename])"
 	printed_photo.caption = image_file.filename
 	printed_photo.picture_desc = image_file.filedesc || "A digitally printed image."
+	// Automatic photo details stay anonymous; explicitly written descriptions remain readable.
+	printed_photo.anonymous_picture_desc = isnull(image_file.anonymous_filedesc) ? printed_photo.picture_desc : image_file.anonymous_filedesc
 	printed_photo.img = photo_image
 	printed_photo.icon = photo_icon
 	printed_photo.tiny = tiny_icon

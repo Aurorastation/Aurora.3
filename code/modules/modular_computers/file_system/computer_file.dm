@@ -52,6 +52,10 @@ GLOBAL_VAR_INIT(file_uid, 0)
 	temp.filetype = filetype
 	return temp
 
+/// Description shown to a particular viewer; written metadata is readable normally.
+/datum/computer_file/proc/get_file_description(mob/viewer)
+	return filedesc
+
 /datum/computer_file/proc/can_access_file(var/mob/user, input_password = "")
 	if(!password)
 		return TRUE

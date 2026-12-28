@@ -545,7 +545,7 @@
 
 	else
 		visible_message(
-		SPAN_WARNING("[src] resisted the shock from the [source]."),
+		SPAN_WARNING("[visual_actor(src)] resisted the shock from the [source]."),
 		SPAN_WARNING("You feel a tingle where the [source] touched your body."),
 		SPAN_WARNING("You hear a tiny spark.")
 		)

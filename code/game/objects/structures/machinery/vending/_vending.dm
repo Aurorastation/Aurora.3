@@ -561,7 +561,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/vending)
 	else if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 		if(attacking_item.use_tool(src, user, 20, volume = 50))
 			if(!src) return
-			user.visible_message(SPAN_NOTICE("<b>[usr]</b> [src.panel_open ? "closes" : "opens"] \the [src]'s \
+			user.visible_message(SPAN_NOTICE("<b>[visual_actor(user)]</b> [src.panel_open ? "closes" : "opens"] \the [src]'s \
 				maintenance panel with \the [attacking_item]."), SPAN_NOTICE("You [src.panel_open ? "close" : "open"] \
 				\the [src]'s maintenance panel with \the [attacking_item]."))
 			src.panel_open = !src.panel_open
