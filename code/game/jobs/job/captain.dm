@@ -30,11 +30,6 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
 	max_hearing_impairment = JOB_HEARING_HEALTHY
 	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
-
-	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_TRAINED
-	)
-
 /obj/outfit/job/captain
 	name = "Captain"
 	jobtype = /datum/job/captain
@@ -127,11 +122,6 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
 	max_hearing_impairment = JOB_HEARING_HEALTHY
 	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
-
-	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_PROFESSIONAL
-	)
-
 /obj/outfit/job/xo
 	name = "Executive Officer"
 	jobtype = /datum/job/xo
@@ -193,9 +183,7 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 	max_hearing_impairment = JOB_HEARING_HEALTHY
 	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
-	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_PROFESSIONAL
-	)
+	can_pilot_ships = TRUE
 
 /obj/outfit/job/bridge_crew
 	name = "Bridge Crew"
