@@ -845,3 +845,80 @@
       updates when changing glasses, night vision equipment, or organs.
   - rscadd: Updated glow effects on machinery and other objects, and refreshed the
       appearance of holopad holograms.
+2026-12-26:
+  ASmallCuteCat:
+  - bugfix: Separated a fire alarm from a light fixture in D2 security.
+  - bugfix: Moved a floor light out from beneath a Radiation Shelter decal in D3 security.
+  Fenodyree:
+  - balance: Increase the delay between shots in a burst by 1 tick for rifles. From
+      2 ticks to 3 ticks. This means SMGs now shoot faster than them.
+  - bugfix: Fixes portable generator part swapping with rapid part exchange devices.
+  - bugfix: Fixed burst fire increasing accuracy instead of decreasing it.
+  - bugfix: Fixes ballistic wielded accuracy being 2 points higher than intended.
+  - bugfix: Fixes lasers not being more accurate than ballistics.
+  - bugfix: Fixes the Jingwa (security rifle) having a burst mode half the speed of
+      all other rifles.
+  GeneralCamo:
+  - bugfix: Fixed operating tables not correctly allowing people to be buckled in.
+  - bugfix: Fixed several buggy interactions with buckling and elevation.
+  - bugfix: The machinist's chair no longer has an elevation.
+  - bugfix: Restored the buckled HUD alert.
+  - bugfix: Fixed several buggy interactions with buckling in vehicles, and elevation.
+  - bugfix: Handrails no longer elevate.
+  - admin: Editing surface height variables now directly refreshes occupants.
+  Hellfirejag:
+  - balance: Tweaked research persistence to decay 1 row of nodes per 36 hours (up
+      from 24 hours).
+  TheGreyWolf:
+  - bugfix: Fixed IPC sometimes not being able to be examined.
+  - bugfix: Fixed Xion coolers not working in space.
+  - bugfix: Positronics now keep their name when removed from the IPC chassis.
+  - bugfix: Fixed IPC/positronics being listed twice in the ghost follow menu.
+  - bugfix: Fixed positronic brains duplicating its examine text.
+  - bugfix: Fixed the off-hand from wielding sometimes being dropped on the floor.
+  - bugfix: Fixed grabs sometimes dropping on the floor or into disposal improperly.
+  - bugfix: Fixed dragging people in space.
+  - bugfix: Neck grabs/chokeholds should now properly make the other person drop their
+      grabs.
+  Tomixcomics:
+  - rscadd: Added 4 new food dishes.
+  - rscdel: Removed the requirement for triglyceride in making toast.
+  - bugfix: Corrected the bug that made pineapple ring cans show up too dark.
+  geeves:
+  - bugfix: Fixed a bunch of layering and blocking issues with emissives.
+  - bugfix: Mechs can now go up stairs again.
+  - bugfix: Fixed some misc issues related to mechs, like hover thruster runtimes,
+      power cell runtimes, burn and brute damage, etc
+2026-12-27:
+  DreamySkrell:
+  - refactor: Converted the mercenary shuttle's airlock to use the airlock map markers.
+  - bugfix: The mercenary shuttle's inner airlock doors now require syndicate access,
+      matching the outer ones.
+  Fenodyree:
+  - bugfix: Fixes scanner printout showing Grays instead of MilliGrays.
+  GeneralCamo:
+  - refactor: Gas heaters and freezers now use a delta-based process.
+  - imageadd: Gas heaters and freezers now have panel sprites and emissives.
+  geeves:
+  - rscadd: Cameras are now rendered in a TGUI picture-in-picture scene, instead of
+      hijacking your main view.
+  kermit:
+  - rscdel: All cargo suppliers are now internal SCC suppliers. Removes or modifiers
+      various non-lore/external cargo suppliers.
+  rattydew:
+  - bugfix: Implemented several fixes for the Ecclesiastical Corvette off-ship.
+  - qol: Pants now layer below shirts by default.
+2026-12-28:
+  FabianK3:
+  - bugfix: Fixed an issue with cache lookups in the persistence subsystem.
+  Fenodyree:
+  - bugfix: Fixes stun batons one hit stunning IPCs on head hits.
+  TheGreyWolf:
+  - bugfix: Opening a writing window, such as when writing on paper, now auto selects
+      the window.
+  - bugfix: Hoisted mobs and cargo no longer immediately fall down.
+  Wowzewow (Wezzy):
+  - rscadd: Adds a hakhma plushie.
+  rattydew:
+  - rscadd: Replaced the ghost sprite - presently only player-facing via the Storyteller
+      mob - with a more detailed variant which was already in the code.

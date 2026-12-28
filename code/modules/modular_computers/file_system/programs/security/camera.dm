@@ -42,56 +42,74 @@
 	color = LIGHT_COLOR_ORANGE
 	usage_flags = PROGRAM_CONSOLE | PROGRAM_LAPTOP
 	tgui_id = "CameraMonitoring"
-	var/obj/structure/machinery/camera/current_camera
-	var/current_network
-	/// Used for camera monitor consoles from which this interface can be launched. If it exists, only provide that console's "console_networks" networks.
-	var/list/monitored_networks = list()
-	/// Used by non-modular camera consoles that run this program - abstracts as modular comp w/ network card.
-	var/atom/ntnet_endpoint
-	var/ntnet_endpoint_ethernet = FALSE
-	var/ntnet_endpoint_long_range = FALSE
+	/// Each open TGUI has its own selection, including on shared consoles.
+	var/list/atom/movable/screen/map_view/camera/feeds = list()
+	/// Dedicated monitors are wired NTNet endpoints without a modular computer.
+	var/obj/structure/machinery/computer/security/console
+
+/datum/computer_file/program/camera_monitor/Destroy()
+	clear_feeds()
+	console = null
+	return ..()
 
 /datum/computer_file/program/camera_monitor/ui_host()
-	if(ntnet_endpoint)
-		return ntnet_endpoint
+	if(console)
+		return console
 	return ..()
+
+/datum/computer_file/program/camera_monitor/background_program()
+	. = ..()
+	clear_feeds()
+
+/datum/computer_file/program/camera_monitor/kill_program(forced)
+	. = ..()
+	clear_feeds()
+
+/datum/computer_file/program/camera_monitor/proc/clear_feeds()
+	for(var/datum/tgui/ui as anything in feeds.Copy())
+		close_feed(ui)
+
+/datum/computer_file/program/camera_monitor/proc/close_feed(datum/tgui/ui)
+	SIGNAL_HANDLER
+	UnregisterSignal(ui, list(COMSIG_QDELETING, COMSIG_TGUI_NOT_INTERACTIVE))
+	var/atom/movable/screen/map_view/camera/feed = feeds[ui]
+	feeds -= ui
+	qdel(feed)
 
 /datum/computer_file/program/camera_monitor/ui_data(mob/user)
 	var/list/data = initial_data()
+	var/list/networks = available_networks(user)
+	var/datum/tgui/ui = SStgui.get_open_ui(user, console || computer)
+	var/atom/movable/screen/map_view/camera/feed = feeds[ui]
+	if(feed && (feed.viewer != user || !(feed.network in networks)))
+		close_feed(ui)
+		feed = null
 
-	data["current_camera"] = current_camera ? current_camera.nano_structure() : null
-	data["current_network"] = current_network
+	if(feed?.camera)
+		if(!can_watch(ui, feed.camera, feed.network))
+			feed.set_camera(null)
+		else
+			feed.refresh(ui)
 
-	var/list/all_networks = list()
-	var/list/available_networks = list()
-
-	// If this UI was generated from a camera monitoring console, then only that console's networks will be available...
-	if(monitored_networks && (length(monitored_networks) >= 1))
-		available_networks = monitored_networks
-
-	// ...otherwise (if it was launched from a standard modular computer), get all networks to which the user has access.
-	else
-		available_networks = SSatlas.current_map.station_networks
-
-	for(var/network in available_networks)
-		all_networks += list(
-			list(
-				"tag" = network,
-				"has_access" = can_access_network(user, get_camera_access(network))
-			)
-		)
-
-	all_networks = modify_networks_list(all_networks)
-
-	data["networks"] = all_networks
-
-	if(current_network)
-		data["cameras"] = GLOB.camera_repository.cameras_in_network(current_network)
-
+	// TGUI merges partial updates, so explicitly clear stale selections.
+	data["networks"] = networks
+	data["current_network"] = feed?.network
+	data["cameras"] = feed ? GLOB.camera_repository.cameras_in_network(feed.network) : null
+	data["current_camera"] = feed?.camera?.nano_structure()
+	data["camera_map"] = feed?.camera ? feed.assigned_map : null
+	data["ai"] = isAI(user)
 	return data
 
-// Intended to be overriden by subtypes to manually add non-station networks to the list.
-/datum/computer_file/program/camera_monitor/proc/modify_networks_list(var/list/networks)
+/// Read the current circuit configuration, including networks set during reconstruction.
+/datum/computer_file/program/camera_monitor/proc/supported_networks()
+	return console ? console.console_networks : SSatlas.current_map.station_networks
+
+/// The menu and both selection actions must enforce the same network restrictions.
+/datum/computer_file/program/camera_monitor/proc/available_networks(mob/user)
+	var/list/networks = list()
+	for(var/network in supported_networks())
+		if(can_access_network(user, get_camera_access(network)))
+			networks += network
 	return networks
 
 /datum/computer_file/program/camera_monitor/proc/check_network_access(var/mob/user, var/access)
@@ -125,129 +143,77 @@
 
 	return (check_network_access(user, /datum/access/horizon/security::id) && GLOB.security_level >= SEC_LEVEL_BLUE) || check_network_access(user, network_access)
 
-/datum/computer_file/program/camera_monitor/proc/can_reach_camera(var/obj/structure/machinery/camera/C)
-	if(!C?.can_use())
+/// Callers must also check that the selected network is available to this viewer.
+/datum/computer_file/program/camera_monitor/proc/can_watch(datum/tgui/ui, obj/structure/machinery/camera/camera, network)
+	if(ui.status != UI_INTERACTIVE || !ui.user.client || ui.user.stat || ui.user.blinded)
+		return FALSE
+	if(QDELETED(camera) || !(camera in GLOB.cameranet.cameras) || !(network in camera.network) || !camera.can_use())
 		return FALSE
 
-	var/turf/camera_turf = get_turf(C)
+	var/turf/camera_turf = get_turf(camera)
 	if(!camera_turf || !GLOB.ntnet_global)
 		return FALSE
-
-	if(computer?.network_card)
-		return (camera_turf.z in GLOB.ntnet_global.get_reachable_z_levels(computer.network_card, requires_ntnet_feature))
-
-	return (camera_turf.z in GLOB.ntnet_global.get_reachable_z_levels_for_endpoint(ntnet_endpoint, requires_ntnet_feature, ntnet_endpoint_ethernet, ntnet_endpoint_long_range))
+	if(console)
+		return console.operable() && (camera_turf.z in GLOB.ntnet_global.get_reachable_z_levels_for_endpoint(console, requires_ntnet_feature, ethernet = TRUE))
+	if(computer?.active_program != src || !computer.network_card || program_state != PROGRAM_STATE_ACTIVE)
+		return FALSE
+	return (camera_turf.z in GLOB.ntnet_global.get_reachable_z_levels(computer.network_card, requires_ntnet_feature))
 
 /datum/computer_file/program/camera_monitor/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 	if(.)
 		return TRUE
 
+	var/atom/movable/screen/map_view/camera/feed = feeds[ui]
 	switch(action)
-		if("switch_camera")
-			var/obj/structure/machinery/camera/C = locate(params["switch_camera"]) in GLOB.cameranet.cameras
-			if(!C)
-				return
-			if(!(current_network in C.network))
-				return
-
-			var/access_granted = FALSE
-			for(var/network in C.network)
-				if(can_access_network(usr, get_camera_access(network)))
-					access_granted = TRUE //We only need access to one of the networks.
-			if(!access_granted)
-				to_chat(usr, SPAN_WARNING("Access unauthorized."))
-				return
-
-			switch_to_camera(usr, C)
-			return TRUE
-
 		if("switch_network")
-			// Either security access, or access to the specific camera network's department is required in order to access the network.
-			if(can_access_network(usr, get_camera_access(params["switch_network"])))
-				current_network = params["switch_network"]
-			else
-				to_chat(usr, SPAN_WARNING("\The [ui_host()] shows an \"Network access denied\" error message."))
+			var/network = params["switch_network"]
+			if(!(network in available_networks(ui.user)))
+				to_chat(ui.user, SPAN_WARNING("Network access denied."))
+				return TRUE
+			if(!feed)
+				feed = new
+				feeds[ui] = feed
+				feed.viewer = ui.user
+				RegisterSignals(ui, list(COMSIG_QDELETING, COMSIG_TGUI_NOT_INTERACTIVE), PROC_REF(close_feed))
+			if(feed.network != network)
+				feed.set_camera(null)
+				feed.network = network
 			return TRUE
+
+		if("switch_camera")
+			var/obj/structure/machinery/camera/camera = locate(params["switch_camera"]) in GLOB.cameranet.cameras
+			return switch_to_camera(ui, camera)
 
 		if("reset")
-			reset_current()
-			usr.reset_view(current_camera)
+			feed?.set_camera(null)
+			if(isAI(ui.user))
+				ui.user.reset_view(null)
 			return TRUE
 
-/datum/computer_file/program/camera_monitor/kill_program(forced)
-	reset_current()
-	return ..()
+/// Both the list and the console double-click shortcut select through this path.
+/datum/computer_file/program/camera_monitor/proc/switch_to_camera(datum/tgui/ui, obj/structure/machinery/camera/camera)
+	var/atom/movable/screen/map_view/camera/feed = feeds[ui]
+	if(!feed || feed.viewer != ui.user || !istype(camera) || QDELETED(camera))
+		return FALSE
+	if(!(camera in GLOB.cameranet.cameras) || !(feed.network in camera.network) || !(feed.network in available_networks(ui.user)))
+		to_chat(ui.user, SPAN_WARNING("Network access denied."))
+		return FALSE
 
-/datum/computer_file/program/camera_monitor/proc/switch_to_camera(var/mob/user, var/obj/structure/machinery/camera/C)
-	//don't need to check if the camera works for AI because the AI jumps to the camera location and doesn't actually look through cameras.
-	if(isAI(user))
-		var/mob/living/silicon/ai/A = user
-		// Only allow non-carded AIs to view because the interaction with the eye gets all wonky otherwise.
-		if(!A.is_in_chassis())
+	// The AI moves its own eye to the location instead of watching a feed.
+	if(isAI(ui.user))
+		var/mob/living/silicon/ai/ai = ui.user
+		if(!ai.is_in_chassis())
 			return FALSE
-
-		A.eyeobj.setLoc(get_turf(C))
-		A.client.set_eye(A.eyeobj)
+		ai.eyeobj.setLoc(get_turf(camera))
+		ai.client.set_eye(ai.eyeobj)
 		return TRUE
 
-	if(!can_reach_camera(C))
-		to_chat(user, SPAN_NOTICE("This camera is too far away to connect to!"))
+	if(!can_watch(ui, camera, feed.network))
+		to_chat(ui.user, SPAN_NOTICE("This camera is offline or out of range."))
 		return FALSE
-
-	set_current(C)
-	var/obj/host = ui_host()
-	if(host)
-		user.set_machine(host)
-	user.reset_view(current_camera)
-
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		H.handle_vision()
-
+	feed.set_camera(camera)
 	return TRUE
-
-/datum/computer_file/program/camera_monitor/check_eye(mob/user)
-	if(user.stat || user.blinded)
-		return -1
-	if(!current_camera)
-		return 0
-
-	if(!can_reach_camera(current_camera))
-		reset_current()
-		return -1
-
-	var/viewflag = current_camera.check_eye(user)
-	if(viewflag < 0)
-		reset_current()
-	return viewflag
-
-/datum/computer_file/program/camera_monitor/grants_equipment_vision(mob/user)
-	if(user.stat || user.blinded || !current_camera)
-		return FALSE
-	if(!can_reach_camera(current_camera))
-		return FALSE
-	return current_camera.grants_equipment_vision(user)
-
-/datum/computer_file/program/camera_monitor/proc/set_current(var/obj/structure/machinery/camera/C)
-	if(current_camera == C)
-		return
-
-	if(current_camera)
-		reset_current()
-
-	current_camera = C
-	if(current_camera)
-		var/mob/living/L = current_camera.loc
-		if(istype(L))
-			L.tracking_initiated()
-
-/datum/computer_file/program/camera_monitor/proc/reset_current()
-	if(current_camera)
-		var/mob/living/L = current_camera.loc
-		if(istype(L))
-			L.tracking_cancelled()
-	current_camera = null
 
 // ERT Variant of the program
 /datum/computer_file/program/camera_monitor/ert
@@ -258,11 +224,8 @@
 	available_on_ntnet = FALSE
 
 // The ERT variant has access to ERT and crescent cams, but still checks for accesses. ERT members should be able to use it.
-/datum/computer_file/program/camera_monitor/ert/modify_networks_list(var/list/networks)
-	..()
-	networks.Add(list(list("tag" = NETWORK_ERT, "has_access" = 1)))
-	networks.Add(list(list("tag" = NETWORK_CRESCENT, "has_access" = 1)))
-	return networks
+/datum/computer_file/program/camera_monitor/ert/supported_networks()
+	return ..() | list(NETWORK_ERT, NETWORK_CRESCENT)
 
 /datum/computer_file/program/camera_monitor/news
 	filename = "idcammon"
@@ -272,8 +235,5 @@
 	required_access_download = null
 	usage_flags = PROGRAM_ALL
 
-/datum/computer_file/program/camera_monitor/news/modify_networks_list(var/list/networks)
-	networks = list()
-	networks.Add(list(list("tag" = NETWORK_NEWS, "has_access" = 1)))
-	networks.Add(list(list("tag" = NETWORK_EXPEDITION, "has_access" = 1)))
-	return networks
+/datum/computer_file/program/camera_monitor/news/supported_networks()
+	return list(NETWORK_NEWS, NETWORK_EXPEDITION)

@@ -130,16 +130,19 @@
 
 //---------- HUD -------------
 
-#define HUD_PLANE 40
-#define ABOVE_HUD_PLANE 41
+// Draw the interface above the finished world so vision filters cannot recolor controls.
+#define HUD_PLANE 58
+/// Physical inventory icons receive client color separately from interface controls.
+#define HUD_ITEM_PLANE 59
+#define ABOVE_HUD_PLANE 60
 
 /// Plane of the splash icon used by the lobby screen.
-#define SPLASHSCREEN_PLANE 42
+#define SPLASHSCREEN_PLANE 61
 
 /// Source plane for temperature haze/fog visuals before the game plate samples them.
 #define HEAT_EFFECT_PLANE 43
 
-// The largest plane here must still be less than RENDER_PLANE_GAME.
+// World source planes must remain below RENDER_PLANE_GAME; HUD planes draw directly above the master.
 
 //---------- Rendering -------------
 
@@ -152,14 +155,14 @@
 #define RENDER_PLANE_NON_GAME 55
 
 /// Plane related to the menu when pressing Escape.
-#define ESCAPE_MENU_PLANE 56
+#define ESCAPE_MENU_PLANE 62
 
 #define RENDER_PLANE_MASTER 57
 
 // Lummox I swear to god.
 // NOTE: You can only ever have planes greater than -10000. Too many large
 // offsets will break multiz, as will large multiz maps.
-#define HIGHEST_EVER_PLANE RENDER_PLANE_MASTER
+#define HIGHEST_EVER_PLANE ESCAPE_MENU_PLANE
 /// The range unique planes can be in.
 #define PLANE_RANGE (HIGHEST_EVER_PLANE - LOWEST_EVER_PLANE)
 
@@ -388,7 +391,7 @@
 /image/appearance_flags = DEFAULT_APPEARANCE_FLAGS
 
 /atom/proc/hud_layerise()
-	plane = HUD_PLANE
+	plane = HUD_ITEM_PLANE
 	layer = HUD_ITEM_LAYER
 
 /image/proc/turf_decal_layerise()

@@ -1289,11 +1289,9 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 /mob/living/carbon/human/proc/equip_wheelchair()
 	var/obj/structure/bed/stool/chair/office/wheelchair/W = new(get_turf(src))
 	if(isturf(loc))
-		buckled_to = W
-		update_canmove()
 		W.set_dir(dir)
-		W.buckled = src
-		W.add_fingerprint(src)
+		if(W.buckle(src, src))
+			W.add_fingerprint(src)
 
 /mob/proc/set_intent(var/set_intent)
 	a_intent = set_intent
@@ -1466,10 +1464,7 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 
 	var/new_pixel_x = default_pixel_x + pixel_shift_x
 	var/new_pixel_y = default_pixel_y + pixel_shift_y
-	var/new_pixel_z = default_pixel_z
-	if(isliving(src))
-		var/mob/living/living = src
-		new_pixel_z += living.surface_elevation
+	var/new_pixel_z = default_pixel_z + surface_elevation
 
 	if(isturf(loc))
 		// One grip owns the pose: carry, then same-tile hold, then strongest shift.
