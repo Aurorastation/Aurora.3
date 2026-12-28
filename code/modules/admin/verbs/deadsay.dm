@@ -2,13 +2,12 @@
 	set category = "Admin.Chat"
 	set name = "Dsay" //Gave this shit a shorter name so you only have to time out "dsay" rather than "dead say" to use it --NeoFite
 	set hidden = 1
-	if(!src.holder)
+	if(!src.holder && !isstoryteller(src.mob))
 		to_chat(src, "Only administrators may use this command.")
 		return
 
 	if(!src.mob)
 		return
-
 
 	if(!(prefs.toggles & CHAT_DEAD))
 		to_chat(src, SPAN_WARNING("You have deadchat muted."))
@@ -17,7 +16,7 @@
 	if (src.handle_spam_prevention(msg,MUTE_DEADCHAT))
 		return
 
-	var/stafftype = uppertext(holder.rank)
+	var/stafftype = isstoryteller(src.mob) ? "STORYTELLER" : uppertext(holder.rank) // storytellers get the tag priority over staff rank
 
 	msg = sanitize(msg)
 	log_admin("DSAY: [key_name(src)] : [msg]")

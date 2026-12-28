@@ -38,7 +38,8 @@
 		name = "Storyteller ([client.ckey])"
 		SSodyssey.add_storyteller(src)
 		GLOB.storytellers.add_antagonist(mind)
-		C.add_storyteller_verbs()
+
+	C?.add_storyteller_verbs() // client is deleted upon disconnect, so this needs to run for each new client to not lose the verbs
 
 /mob/abstract/ghost/storyteller/ghostize(can_reenter_corpse, should_set_timer)
 	. = ..()
