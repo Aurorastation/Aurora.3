@@ -472,21 +472,16 @@
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return !affected.is_stump() \
+	return affected.open == ORGAN_ENCASED_RETRACTED \
+		&& !affected.is_stump() \
 		&& !affected.is_broken() \
 		&& (!affected.vital || affected.sabotaged)
-
-/singleton/surgery_step/robotics/prosthetic_detachment/access_hub/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
-	if(!..())
-		return FALSE
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected.prosthetic_detachment_stage == PROSTHETIC_DETACHMENT_SECURED
 
 /singleton/surgery_step/robotics/prosthetic_detachment/disable_connection/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
 	if(!..())
 		return FALSE
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected.prosthetic_detachment_stage == PROSTHETIC_DETACHMENT_HUB_OPEN
+	return affected.prosthetic_detachment_stage == PROSTHETIC_DETACHMENT_SECURED
 
 /singleton/surgery_step/robotics/prosthetic_detachment/disengage_safeties/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
 	if(!..())
@@ -517,12 +512,6 @@
 		return FALSE
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	return affected.prosthetic_detachment_stage == PROSTHETIC_DETACHMENT_CONNECTION_DISABLED
-
-/singleton/surgery_step/robotics/prosthetic_detachment/close_hub/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
-	if(!..())
-		return FALSE
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected.prosthetic_detachment_stage == PROSTHETIC_DETACHMENT_HUB_OPEN
 
 /singleton/surgery_step/robotics/unscrew_hatch/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
 	if(!..())
@@ -559,7 +548,8 @@
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && affected.open > ORGAN_OPEN_INCISION
+	return affected && affected.open > ORGAN_OPEN_INCISION \
+		&& affected.prosthetic_detachment_stage == PROSTHETIC_DETACHMENT_SECURED
 
 /singleton/surgery_step/robotics/repair_brute/can_show_in_surgery_planner(mob/user, mob/living/carbon/human/target, target_zone)
 	if(!..())

@@ -30,6 +30,7 @@
 //////////////////////////////////////////////////////////////////
 
 /singleton/surgery_step/robotics/prosthetic_detachment
+	surgery_candidate_flags = SURGERY_NEEDS_ENCASEMENT
 	standing_self_surgery = TRUE
 	requires_surgery_compatibility = FALSE
 	skill_requirements = null
@@ -69,36 +70,6 @@
 		return second_person ? "your" : user.get_pronoun("his")
 	return "[target]'s"
 
-/singleton/surgery_step/robotics/prosthetic_detachment/access_hub
-	name = "Access Prosthetic Interface Hub"
-	allowed_tools = list(
-		TOOL_MULTITOOL = 100,
-		TOOL_SCREWDRIVER = 100
-	)
-	base_surgery_time = 4 SECONDS
-
-/singleton/surgery_step/robotics/prosthetic_detachment/access_hub/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!..())
-		return FALSE
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected.prosthetic_detachment_stage == PROSTHETIC_DETACHMENT_SECURED
-
-/singleton/surgery_step/robotics/prosthetic_detachment/access_hub/begin_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	user.visible_message(SPAN_NOTICE("[user] starts opening the interface hub where [target_possessive(user, target)] [affected.name] meets [target_possessive(user, target)] body with \the [tool]."), \
-		SPAN_NOTICE("You start opening the interface hub where [target_possessive(user, target, TRUE)] [affected.name] meets [target_possessive(user, target, TRUE)] body with \the [tool]."))
-	..()
-
-/singleton/surgery_step/robotics/prosthetic_detachment/access_hub/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	affected.prosthetic_detachment_stage = PROSTHETIC_DETACHMENT_HUB_OPEN
-	user.visible_message(SPAN_NOTICE("[user] opens the interface hub for [target_possessive(user, target)] [affected.name]."), \
-		SPAN_NOTICE("You open [target_possessive(user, target, TRUE)] [affected.name]'s interface hub, exposing its power and neural connections."))
-
-/singleton/surgery_step/robotics/prosthetic_detachment/access_hub/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(SPAN_WARNING("[user]'s [tool.name] slips while opening [target_possessive(user, target)] prosthetic interface hub."), \
-		SPAN_WARNING("Your [tool.name] slips while opening [target_possessive(user, target, TRUE)] prosthetic interface hub."))
-
 /singleton/surgery_step/robotics/prosthetic_detachment/disable_connection
 	name = "Disable Prosthetic Power and Neural Connection"
 	allowed_tools = list(
@@ -111,7 +82,7 @@
 	if(!..())
 		return FALSE
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected.prosthetic_detachment_stage == PROSTHETIC_DETACHMENT_HUB_OPEN
+	return affected.prosthetic_detachment_stage == PROSTHETIC_DETACHMENT_SECURED
 
 /singleton/surgery_step/robotics/prosthetic_detachment/disable_connection/begin_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
@@ -265,35 +236,7 @@
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 	if(!affected)
 		return
-	affected.prosthetic_detachment_stage = PROSTHETIC_DETACHMENT_HUB_OPEN
-
-/singleton/surgery_step/robotics/prosthetic_detachment/close_hub
-	name = "Close Prosthetic Interface Hub"
-	allowed_tools = list(
-		TOOL_MULTITOOL = 100,
-		TOOL_SCREWDRIVER = 100
-	)
-	base_surgery_time = 4 SECONDS
-
-/singleton/surgery_step/robotics/prosthetic_detachment/close_hub/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!..())
-		return FALSE
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected.prosthetic_detachment_stage == PROSTHETIC_DETACHMENT_HUB_OPEN
-
-/singleton/surgery_step/robotics/prosthetic_detachment/close_hub/begin_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	user.visible_message(SPAN_NOTICE("[user] starts closing [target_possessive(user, target)] [affected.name]'s interface hub with \the [tool]."), \
-		SPAN_NOTICE("You start closing [target_possessive(user, target, TRUE)] [affected.name]'s interface hub with \the [tool]."))
-	..()
-
-/singleton/surgery_step/robotics/prosthetic_detachment/close_hub/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	if(!affected)
-		return
 	affected.prosthetic_detachment_stage = PROSTHETIC_DETACHMENT_SECURED
-	user.visible_message(SPAN_NOTICE("[user] closes [target_possessive(user, target)] [affected.name]'s interface hub, returning it to normal operation."), \
-		SPAN_NOTICE("You close [target_possessive(user, target, TRUE)] [affected.name]'s interface hub, returning it to normal operation."))
 
 /singleton/surgery_step/robotics/unscrew_hatch
 	name = "Unscrew Hatch"
@@ -304,8 +247,10 @@
 	)
 	base_surgery_time = 7 SECONDS
 	requires_surgery_compatibility = FALSE
-	// Basic surgery any novice roboticist can do
-	skill_requirements = alist(ROBOTICS_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR)
+	standing_self_surgery = TRUE
+	// Basic surgery anyone can do
+	skill_requirements = null
+	skill_diff_fail_modifier = SURGERY_DIFFICULTY_EASY
 
 /singleton/surgery_step/robotics/unscrew_hatch/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!..())
@@ -345,8 +290,10 @@
 	)
 	base_surgery_time = 7 SECONDS
 	requires_surgery_compatibility = FALSE
-	// Basic surgery any novice roboticist can do
-	skill_requirements = alist(ROBOTICS_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR)
+	standing_self_surgery = TRUE
+	// Basic surgery anyone can do
+	skill_requirements = null
+	skill_diff_fail_modifier = SURGERY_DIFFICULTY_EASY
 
 /singleton/surgery_step/robotics/screw_hatch/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!..())
@@ -388,8 +335,10 @@
 		/obj/item/material/kitchen/utensil = 50
 	)
 	base_surgery_time = 3 SECONDS
-	// Basic surgery any novice roboticist can do
-	skill_requirements = alist(ROBOTICS_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
+	standing_self_surgery = TRUE
+	// Basic surgery anyone can do
+	skill_requirements = null
+	skill_diff_fail_modifier = SURGERY_DIFFICULTY_TRIVIAL
 
 /singleton/surgery_step/robotics/open_hatch/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!..())
@@ -425,8 +374,10 @@
 		/obj/item/material/kitchen/utensil = 50
 	)
 	base_surgery_time = 8 SECONDS
-	// Basic surgery any novice roboticist can do
-	skill_requirements = alist(ROBOTICS_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
+	standing_self_surgery = TRUE
+	// Basic surgery anyone can do
+	skill_requirements = null
+	skill_diff_fail_modifier = SURGERY_DIFFICULTY_TRIVIAL
 
 /singleton/surgery_step/robotics/close_hatch/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!..())
@@ -436,9 +387,7 @@
 		return FALSE
 
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	if(affected?.open > ORGAN_OPEN_INCISION)
-		return TRUE
-	return FALSE
+	return affected && affected.open > ORGAN_OPEN_INCISION && affected.prosthetic_detachment_stage == PROSTHETIC_DETACHMENT_SECURED
 
 /singleton/surgery_step/robotics/close_hatch/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)

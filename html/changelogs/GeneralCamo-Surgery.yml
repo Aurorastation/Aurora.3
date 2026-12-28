@@ -61,3 +61,5 @@ changes:
   - bugfix: "All surgery steps now correctly define shock floors."
   - rscadd: "Laser swords are an acceptable alternative surgery tool for laser incisions, at 5% efficiency."
   - rscadd: "Extreme cut wounds allow bypassing incisions."
+  - rscadd: "Added wound sterilization surgery, and endoskeleton support repair surgery."
+  - balance: "Revamps prosthetic detachment to simplify it; removed the prosthetic hub step in favor of using the standard hatch."
