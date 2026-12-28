@@ -1,0 +1,4 @@
+author: kano
+delete-after: True
+changes:
+  - rscadd: "Added an option to upload midi files when playing instruments."

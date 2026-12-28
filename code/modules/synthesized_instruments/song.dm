@@ -245,7 +245,10 @@
 	var/tick_ms = world.tick_lag * 100
 	var/event_index = 1
 	var/total_events = length(events_copy)
+	var/song_end_ms = 0
 	while (event_index <= total_events)
+		if (QDELETED(src) || !src.player)
+			return
 		if (!src.playing || generation != src.midi_generation || src.player.shouldStopPlaying(user))
 			if (generation == src.midi_generation)
 				src.autorepeat = 0
@@ -263,6 +266,9 @@
 			var/list/event_data = events_copy[event_index]
 			if ((event_data[1] / speed) > song_time_ms)
 				break
+			var/note_end_ms = event_data[1] + event_data[3]
+			if (note_end_ms > song_end_ms)
+				song_end_ms = note_end_ms
 			var/used_channels = total_channels - src.available_channels
 			if (notes_this_tick < max_notes_per_tick && used_channels < max_midi_channels)
 				var/duration_ds = max(world.tick_lag, round((event_data[3] / speed) * 0.01, world.tick_lag))
@@ -276,6 +282,25 @@
 					return
 			event_index++
 		src.player.event_manager.suspended = 0
+		sleep(world.tick_lag)
+		song_time_ms += tick_ms
+	// Let the final notes finish their hold duration and sustain fade-out when not looping
+	// before deactivating the event manager or starting the next loop
+	while (TRUE)
+		if (QDELETED(src) || !src.player)
+			return
+		if (!src.playing || generation != src.midi_generation || src.player.shouldStopPlaying(user))
+			if (generation == src.midi_generation)
+				src.autorepeat = 0
+				src.playing = 0
+				src.current_line = 0
+				src.player.event_manager.deactivate()
+			return
+		var/speed = clamp(src.midi_speed, GLOB.musical_config.min_midi_speed, GLOB.musical_config.max_midi_speed)
+		var/holding_final_notes = (song_end_ms / speed) > song_time_ms
+		var/draining_decay = !src.autorepeat && src.player.event_manager.active && length(src.player.event_manager.events) > 0
+		if (!holding_final_notes && !draining_decay)
+			break
 		sleep(world.tick_lag)
 		song_time_ms += tick_ms
 	if (src.autorepeat && src.playing && generation == src.midi_generation && !src.player.shouldStopPlaying(user))
