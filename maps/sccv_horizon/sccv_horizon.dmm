@@ -10194,6 +10194,12 @@
 /obj/item/clothing/accessory/holster/utility/machete,
 /obj/item/tent/mining,
 /obj/structure/machinery/alarm/shuttle/west,
+/obj/item/gps/mining{
+	pixel_x = 12
+	},
+/obj/item/gps/mining{
+	pixel_x = 12
+	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/shuttle/mining)
 "boZ" = (
@@ -53668,6 +53674,11 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
+/obj/item/deployable_kit{
+	pixel_y = 4;
+	kit_product = /obj/structure/machinery/ntnet_relay/field;
+	name = "NTNet Field Relay Kit"
+	},
 /turf/simulated/floor/plating,
 /area/horizon/shuttle/intrepid/starboard_nacelle)
 "gQN" = (
@@ -92660,6 +92671,7 @@
 /obj/effect/floor_decal/spline/plain/black{
 	dir = 9
 	},
+/obj/item/circuitboard/ntnet_relay/field,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/tcommsat/entrance)
 "lOs" = (
@@ -94048,6 +94060,18 @@
 /obj/item/stack/material/steel/full{
 	pixel_x = 8;
 	pixel_y = 10
+	},
+/obj/item/gps/mining{
+	pixel_x = 12
+	},
+/obj/item/gps/mining{
+	pixel_x = 12
+	},
+/obj/item/gps/mining{
+	pixel_x = 12
+	},
+/obj/item/gps/mining{
+	pixel_x = 12
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/operations/office_aux)
@@ -150035,7 +150059,32 @@
 "tdw" = (
 /obj/structure/table/reinforced/steel,
 /obj/item/portable_whiteboard{
-	pixel_x = 4
+	pixel_x = 4;
+	pixel_y = 9
+	},
+/obj/item/gps{
+	pixel_x = -6
+	},
+/obj/item/gps{
+	pixel_x = -6
+	},
+/obj/item/gps/mining{
+	pixel_x = 12
+	},
+/obj/item/gps/mining{
+	pixel_x = 12
+	},
+/obj/item/gps/science{
+	pixel_x = 3
+	},
+/obj/item/gps/science{
+	pixel_x = 3
+	},
+/obj/item/gps/medical{
+	pixel_x = -14
+	},
+/obj/item/gps/medical{
+	pixel_x = -14
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/shuttle/intrepid/flight_deck)
