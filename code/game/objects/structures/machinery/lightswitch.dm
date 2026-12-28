@@ -256,7 +256,8 @@
 	light.update_icon()
 
 /obj/structure/machinery/light_switch/idris/proc/get_effective_light_color()
-	return BlendRGB(LIGHT_COLOR_OFFWHITE, current_light_color, current_brightness)
+	// BlendRGB loops back to off-white at 1; full brightness must keep the selected color.
+	return rgb_gradient(current_brightness, 0, LIGHT_COLOR_OFFWHITE, 1, current_light_color)
 
 // converts internal brightness value (0.0-1.0) to display value (0-100)
 /obj/structure/machinery/light_switch/idris/proc/convert_brightness_to_display(brightness)
