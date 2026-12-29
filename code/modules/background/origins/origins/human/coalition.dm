@@ -32,16 +32,7 @@
 	possible_accents = list(ACCENT_HIMEO)
 	possible_citizenships = CITIZENSHIPS_COALITION
 	possible_religions = RELIGIONS_COALITION
-	mandatory_quirks = list(/singleton/quirk/cold_resistance, /singleton/quirk/photosensitivity)
-	origin_traits_descriptions = list("can see slightly better in the dark")
-
-/singleton/origin_item/origin/himeo/on_apply(mob/living/carbon/human/H)
-	. = ..()
-	H.default_lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
-
-/singleton/origin_item/origin/himeo/on_remove(mob/living/carbon/human/H)
-	. = ..()
-	H.default_lighting_cutoff = H.species.default_lighting_cutoff
+	mandatory_quirks = list(/singleton/quirk/cold_resistance, /singleton/quirk/photosensitivity, /singleton/quirk/dark_vision)
 
 /singleton/origin_item/origin/vysoka
 	name = "Free System of Vysoka"
@@ -69,7 +60,7 @@
 /singleton/origin_item/origin/coa_spacer/scarab
 	name = "Scarab Fleet (Solarian Frontier Expedition 528)"
 	desc = "<p>A fleet that launched in 2268, quickly becoming lost in their travels due to extreme budget cuts in the design of the fleet, and the first Interstellar War knocking external navigation systems offline. Limping \
-	along they arrived in worlder space in 2418, all members of the fleet changed from rapid generations in microgravity. They developed a culture of many superstitions, of collectivism over individuals in entire, \
+	along, they arrived in the settled spur in 2418, all members of the fleet changed by multiple generations in microgravity. They developed a culture of many superstitions, of collectivism over individuals in entire, \
 	and of ultra utilitarianism. The Fleet is at a tipping point in history, the Conclave of Captains divided over staying in the Spur, or leaving it for good.</p>\
 	<p>Many Scarabs find trouble in fitting into worlder societies, as they have diverged so quickly over nearly their two hundred years of isolation in a desperate struggle to survive.</p>"
 	important_information = "<p><b>Scarabs traditionally have two surnames, with the first being a family name and the second being the vessel the Scarab originates upon. In terms of an on-server, your character should have a name \

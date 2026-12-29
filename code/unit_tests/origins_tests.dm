@@ -76,6 +76,35 @@
 		TEST_PASS("All origins are filled out properly.")
 	return TRUE
 
+/datum/unit_test/origin_dark_vision
+	name = "Origins - Caria and Himeo grant Dark Vision through background quirks"
+	groups = list("generic", "origins")
+
+/datum/unit_test/origin_dark_vision/start_test()
+	var/datum/preferences/preferences = new(null)
+	var/mob/living/carbon/human/character = new(locate(1, 1, 1), SPECIES_HUMAN)
+	var/singleton/origin_item/origin/xanu = GET_SINGLETON(/singleton/origin_item/origin/xanu_prime)
+	var/list/origin_cultures = list(
+		/singleton/origin_item/origin/caria = /singleton/origin_item/culture/dominia,
+		/singleton/origin_item/origin/himeo = /singleton/origin_item/culture/coalition
+	)
+	for(var/origin_type in origin_cultures)
+		var/singleton/origin_item/origin/origin = GET_SINGLETON(origin_type)
+		preferences.culture = "[origin_cultures[origin_type]]"
+		preferences.origin = "[origin_type]"
+		var/list/quirks = preferences.get_effective_quirks()
+		TEST_ASSERT(/singleton/quirk/dark_vision in quirks, "[origin.name] does not grant Dark Vision.")
+		TEST_ASSERT(/singleton/quirk/photosensitivity in quirks, "[origin.name] lost Photosensitivity.")
+		character.set_origin(origin)
+		character.update_sight()
+		TEST_ASSERT_EQUAL(character.lighting_cutoff, LIGHTING_CUTOFF_VERY_HIGH, "[origin.name] lost its low-light vision bonus.")
+		character.set_origin(xanu)
+		character.update_sight()
+		TEST_ASSERT_EQUAL(character.lighting_cutoff, character.species.default_lighting_cutoff, "Leaving [origin.name] did not restore normal vision.")
+	qdel(character)
+	qdel(preferences)
+	return TEST_PASS("Caria and Himeo grant and remove Dark Vision.")
+
 /datum/unit_test/scarab_fleet
 	name = "Scarab Fleet - Offworlder origin, vision and equipment"
 	groups = list("generic", "origins")
