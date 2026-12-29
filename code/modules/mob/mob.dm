@@ -280,6 +280,9 @@
 	if ((incapacitation_flags & INCAPACITATION_STUNNED) && stunned)
 		return 1
 
+	if ((incapacitation_flags & INCAPACITATION_WEAKENED) && weakened)
+		return 1
+
 	if ((incapacitation_flags & INCAPACITATION_FORCELYING) && (weakened || resting))
 		return 1
 

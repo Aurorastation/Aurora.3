@@ -146,8 +146,8 @@
 			return AI_TARGET_DEAD
 		if(living_target.stat == UNCONSCIOUS && !mauling)
 			return AI_TARGET_INVINCIBLE
-		if(living_target.incapacitated(INCAPACITATION_STUNNED) && ignore_incapacitated)
-			return AI_TARGET_INVINCIBLE
+		if(living_target.incapacitated(INCAPACITATION_DISRUPTED) && ignore_incapacitated)
+			return AI_TARGET_INVINCIBLE //Disrupted checks stun and weaken, but not resting, so you can't crawl up to melee in safety
 	if(vision_required && !can_see_target(the_target))
 		if(holder.see_invisible < the_target.invisibility || (respect_alpha && the_target.alpha <= alpha_vision_threshold))
 			return AI_TARGET_INVISIBLE

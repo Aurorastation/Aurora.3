@@ -171,6 +171,7 @@
 /mob/living/proc/AIShouldNeverFlee()
 	return is_berserk()
 
+///Used for mobs that strike from stealth, or attack only opportunistically.
 /mob/living/proc/AIShouldSpecialFlee(atom/target)
 	var/is_cloaked = invisibility > 0 || alpha < 255
 	if(is_cloaked)

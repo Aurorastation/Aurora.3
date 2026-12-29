@@ -489,6 +489,8 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	var/obj/projectile/round_type = projectiletype
 	var/pass_flags_for_shot = round ? round.pass_flags : (round_type ? initial(round_type.pass_flags) : NONE)
 	var/phasing_for_shot = round ? round.projectile_phasing : (round_type ? initial(round_type.projectile_phasing) : NONE)
+	var/piercing_for_shot = round ? round.projectile_piercing : (round_type ? initial(round_type.projectile_piercing) : NONE)
+	var/shot_penetration = round ? round.penetrating : (round_type ? initial(round_type.penetrating) : NONE)
 	var/shot_spread = abs(round ? round.spread : (round_type ? initial(round_type.spread) : 0)) + extra_spread
 	if(shot_spread && firing_cone_has_ally(origin, aim, shot_spread / 2))
 		return FALSE
@@ -496,7 +498,7 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 	var/list/lane = get_line(origin, aim)
 	for(var/index in 2 to length(lane))
 		var/turf/tile = lane[index]
-		if(firing_lane_has_ally(tile) || firing_lane_blocked(previous, tile, target, origin, pass_flags_for_shot, phasing_for_shot))
+		if(firing_lane_has_ally(tile) || firing_lane_blocked(previous, tile, target, origin, pass_flags_for_shot, phasing_for_shot, piercing_for_shot, shot_penetration))
 			return FALSE
 		// /tg/ checks both shoulders of a diagonal to account for shots clipping a corner.
 		var/direction = get_dir(previous, tile)
@@ -525,13 +527,17 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 			return TRUE
 	return FALSE
 
-/mob/living/simple_animal/hostile/proc/firing_lane_blocked(turf/previous_turf, turf/next_turf, atom/target, turf/origin, shot_pass_flags, shot_phasing)
+/mob/living/simple_animal/hostile/proc/firing_lane_blocked(turf/previous_turf, turf/next_turf, atom/target, turf/origin, shot_pass_flags, shot_phasing, shot_piercing_flags, shot_penetration)
 	if(next_turf.density && next_turf != target && !(shot_phasing & next_turf.pass_flags_self))
 		return TRUE
 	for(var/turf/side as anything in list(previous_turf, next_turf))
 		var/crossing_dir = get_dir(side, side == previous_turf ? next_turf : previous_turf)
+		var/obstacles_to_pierce = 0
+		var/obstacles_total_health = 0
 		for(var/obj/obstacle in side)
 			if(obstacle == target || (shot_phasing & obstacle.pass_flags_self))
+				continue
+			if(obstacle.pass_flags_self & shot_pass_flags) //If our shots ignore the obstacle.
 				continue
 			if(istype(obstacle, /obj/structure/barricade))
 				var/obj/structure/barricade/barricade = obstacle
@@ -551,6 +557,15 @@ ABSTRACT_TYPE(/mob/living/simple_animal/hostile)
 				continue
 			if(istype(obstacle, /obj/structure/machinery/door) && !obstacle.opacity && (shot_pass_flags & PASSGLASS) && !istype(obstacle, /obj/structure/machinery/door/window))
 				continue
+			if(obstacle.pass_flags_self & shot_piercing_flags) //If our shots can penetrate, and there aren't too many things in the way.
+				if(obstacles_to_pierce < shot_penetration)
+					obstacles_to_pierce++
+					continue
+			if(istype(obstacle, /obj/structure)) //If we can quickly destroy the things in our way, we don't need to try and path around.
+				if(obstacle.should_use_health && obstacle.health) //If the obstacle should use health, and if it actually has health.
+					obstacles_total_health += obstacle.health //Add up the total health of all the things in the way.
+					if(obstacles_total_health <= 100)
+						continue
 			if((obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) ? (obstacle.dir & crossing_dir) : (side == next_turf))
 				return TRUE
 	return FALSE

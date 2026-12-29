@@ -5,8 +5,6 @@
 		return TRUE
 	if(!can_flee || !target)
 		return FALSE
-	if(special_flee_check())
-		return TRUE
 	if(!hostile && !retaliate)
 		return TRUE
 	if(flee_when_dying && holder.health / holder.maxhealth <= dying_threshold)

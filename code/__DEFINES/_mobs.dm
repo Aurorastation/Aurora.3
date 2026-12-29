@@ -512,6 +512,7 @@
 #define INCAPACITATION_STUNNED 8
 #define INCAPACITATION_FORCELYING 16
 #define INCAPACITATION_KNOCKOUT 32
+#define INCAPACITATION_WEAKENED 64
 
 #define INCAPACITATION_UNRESISTING (INCAPACITATION_KNOCKOUT|INCAPACITATION_STUNNED)
 #define INCAPACITATION_DISRUPTED   (INCAPACITATION_UNRESISTING|INCAPACITATION_WEAKENED)
@@ -671,6 +672,7 @@
 #define MOB_IS_INCAPACITATED(incapacitation_flags)\
 (\
 	((incapacitation_flags & INCAPACITATION_STUNNED) && stunned) ||\
+	((incapacitation_flags & INCAPACITATION_WEAKENED && weakened)) ||\
 	((incapacitation_flags & INCAPACITATION_FORCELYING) && (weakened || resting)) ||\
 	((incapacitation_flags & INCAPACITATION_KNOCKOUT) && (stat || paralysis || sleeping || (status_flags & FAKEDEATH))) ||\
 	((incapacitation_flags & INCAPACITATION_RESTRAINED) && restrained())\

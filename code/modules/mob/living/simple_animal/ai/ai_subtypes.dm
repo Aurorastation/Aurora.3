@@ -278,6 +278,26 @@
 
 /datum/ai_holder/simple_animal/humanoid/android/hostile
 
+/datum/ai_holder/simple_animal/humanoid/soldier
+	hostile = FALSE
+	ignore_incapacitated = TRUE
+	pointblank = TRUE
+	conserve_ammo = FALSE //Allows blind fire at retreating targets. Slows down assaults.
+	can_flee = TRUE
+	say_list_type = /datum/ai_say_list/mercenary
+
+///Use this AI for attacking, it will not hesitate to attack, will chase targets and will not return to it's spawn.
+/datum/ai_holder/simple_animal/humanoid/solder/hostile
+	strategic_interval = 1 SECONDS
+	hostile = TRUE
+	threaten = FALSE
+	ignore_incapacitated = TRUE
+	pointblank = TRUE
+	conserve_ammo = TRUE
+	can_flee = TRUE
+	cooperative = TRUE
+	returns_home = FALSE
+
 /datum/ai_holder/simple_animal/hivebot
 	intelligence_level = AI_INTELLIGENCE_DUMB
 	hostile = TRUE

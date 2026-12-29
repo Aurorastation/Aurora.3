@@ -14,7 +14,7 @@
 				willfully_sleeping = FALSE
 			else
 				to_chat(H, SPAN_DANGER("You sense great disturbance to your physical body!"))
-		else if(!vr_mob)
+		else if(!vr_mob && !stat == DEAD)
 			visible_message(SPAN_DANGER("[src] is hit by [hitting_atom], but they do not respond... Maybe they have S.S.D?"))
 	else if(client && willfully_sleeping)
 		visible_message(SPAN_DANGER("[src] is hit by [hitting_atom] waking [get_pronoun("him")] up!"))
@@ -53,7 +53,7 @@
 					if(!hitting_projectile.do_not_log)
 						to_chat(H, SPAN_DANGER("You sense great disturbance to your physical body!"))
 
-			else if(!vr_mob)
+			else if(!vr_mob && !stat == DEAD)
 				if(!hitting_projectile.do_not_log)
 					visible_message(SPAN_DANGER("[hitting_projectile] hit [src], but they do not respond... Maybe they have S.S.D?"))
 
@@ -78,7 +78,7 @@
 				willfully_sleeping = FALSE
 			else
 				to_chat(H, SPAN_DANGER("You sense great disturbance to your physical body!"))
-		else if(!vr_mob)
+		else if(!vr_mob && !stat == DEAD)
 			user.visible_message(SPAN_DANGER("[user] attacks [src] with [I] waking [get_pronoun("him")] up!"), \
 									SPAN_DANGER("You attack [src] with [I], but they do not respond... Maybe they have S.S.D?"))
 	else if(client && willfully_sleeping)
