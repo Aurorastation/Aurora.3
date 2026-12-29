@@ -46,6 +46,7 @@
 	)
 
 /datum/category_item/player_setup_item/quirks/load_character_special(savefile/S)
+	SSquirks.ensure_quirks_loaded()
 	var/loaded_quirks = pref.quirks
 	if(istext(loaded_quirks))
 		try
@@ -78,6 +79,7 @@
 		pref.quirks[quirk.type] = length(quirk.selections) ? value : TRUE
 
 /datum/category_item/player_setup_item/quirks/sanitize_character(sql_load = FALSE)
+	SSquirks.ensure_quirks_loaded()
 	if(!islist(pref.quirks))
 		pref.quirks = list()
 
@@ -148,6 +150,8 @@
 	var/list/quirk_data = list()
 	var/list/effective_quirks = pref.get_effective_quirks()
 	for(var/singleton/quirk/quirk as anything in SSquirks.quirk_tree[selected_category])
+		if(!quirk.is_eligible(pref))
+			continue
 		var/selected = (quirk.type in effective_quirks)
 		var/available = quirk.can_select(pref)
 		quirk_data += list(list(
@@ -193,7 +197,7 @@
 	var/singleton/quirk/quirk = GET_SINGLETON(quirk_path)
 	if(!istype(quirk) || !(quirk in SSquirks.all_quirks))
 		return TOPIC_NOACTION
-	if(quirk.is_required_for_background(pref))
+	if(!quirk.is_eligible(pref) || quirk.is_required_for_background(pref))
 		return TOPIC_NOACTION
 
 	if(href_list["select"])
@@ -219,4 +223,5 @@
 		return TOPIC_NOACTION
 
 	pref.quirks = proposed_quirks
+	pref.sanitize_height()
 	return TOPIC_REFRESH_UPDATE_PREVIEW

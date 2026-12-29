@@ -100,6 +100,7 @@ export const TextInputModal = (props) => {
             <Stack.Item grow>
               {paper_preview ? (
                 <TextEditor
+                  autoFocus
                   height={paperEditorHeight}
                   initial_text={placeholder}
                   limited={preview_limited}

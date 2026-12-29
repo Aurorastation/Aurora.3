@@ -51,7 +51,8 @@
 	return 1
 
 /mob/living/proc/can_do_maneuver(var/singleton/maneuver/maneuver, var/silent = FALSE)
-	. = ((istype(maneuver) ? maneuver.type : maneuver) in available_maneuvers)
+	var/singleton/maneuver/available_maneuver = ispath(maneuver) ? GET_SINGLETON(maneuver) : maneuver
+	return available_maneuver?.is_granted_to(src)
 
 /mob/living/proc/get_jump_distance()
 	return 0

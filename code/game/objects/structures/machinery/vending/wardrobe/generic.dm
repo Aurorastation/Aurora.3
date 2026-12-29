@@ -5,8 +5,6 @@
 	desc = "Contains a large number of generic clothing items. Comes with hand-held dyers to dye its contents however the user wishes."
 	vend_id = "generic_clothing"
 	icon_state = "robotics"
-	icon_vend = "robotics-vend"
-	light_mask = "robotics-light-mask"
 	light_color = COLOR_GREEN
 	random_itemcount = FALSE
 	products = list (
