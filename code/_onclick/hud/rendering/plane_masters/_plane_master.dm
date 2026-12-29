@@ -4,7 +4,8 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/plane_master)
 /atom/movable/screen/plane_master
 	screen_loc = "CENTER"
 	icon_state = "blank"
-	appearance_flags = PLANE_MASTER
+	// Client color is applied once, after all planes and visible decks are composed.
+	appearance_flags = DEFAULT_RENDERER_APPEARANCE_FLAGS
 	blend_mode = BLEND_OVERLAY
 	plane = LOWEST_EVER_PLANE
 	/// Will be sent to the debug ui as a description for each plane
@@ -91,14 +92,13 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/plane_master)
 	if(old_hud)
 		UnregisterSignal(old_hud, list(
 			COMSIG_HUD_EYE_CHANGED,
-			COMSIG_HUD_OFFSET_CHANGED,
 			SIGNAL_ADDTRAIT(TRAIT_ESCAPE_MENU_OPEN),
 			SIGNAL_REMOVETRAIT(TRAIT_ESCAPE_MENU_OPEN),
 			SIGNAL_ADDTRAIT(TRAIT_PARALLAX_DISPLAYED),
 			SIGNAL_REMOVETRAIT(TRAIT_PARALLAX_DISPLAYED),
 		))
 	if(old_home)
-		UnregisterSignal(old_home, COMSIG_GROUP_HUD_CHANGED)
+		UnregisterSignal(old_home, list(COMSIG_GROUP_HUD_CHANGED, COMSIG_GROUP_OFFSET_CHANGED))
 		// NOTE! We do not clear ourselves from client screens
 		// We relay on whoever qdel'd us to reset our hud, and properly purge us
 		old_home.plane_masters -= "[plane]"
@@ -191,6 +191,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/plane_master)
 	if(oldmob)
 		UnregisterSignal(oldmob, list(
 			COMSIG_MOB_SIGHT_CHANGE,
+			COMSIG_MOB_CLIENT_COLORS_CHANGED,
 			SIGNAL_ADDTRAIT(TRAIT_FOV_APPLIED),
 			SIGNAL_REMOVETRAIT(TRAIT_FOV_APPLIED),
 		))
@@ -200,6 +201,22 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/plane_master)
 	their_client.screen -= src
 	their_client.screen -= relays
 
+
+/// Apply Noir before evidence is composited, and only once across a stack of visible decks.
+/atom/movable/screen/plane_master/proc/update_forensics_color(mob/source)
+	SIGNAL_HANDLER
+	var/datum/client_color/forensics_noir/noir
+	if(source && (real_plane != RENDER_PLANE_GAME || offset == home?.active_offset))
+		for(var/datum/client_color/effect as anything in source.client_colors)
+			if(istype(effect, /datum/client_color/forensics_noir))
+				noir = effect
+				break
+			if(effect.override)
+				break
+	if(noir)
+		add_filter("forensics_noir", 10, color_matrix_filter(noir.client_color))
+	else
+		remove_filter("forensics_noir")
 
 /// Forces this plane master to hide, until unhide_plane is called
 /// This allows us to disable unused PMs without breaking anything else

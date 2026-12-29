@@ -44,6 +44,10 @@
 
 	/// All vehicles can take a load, since they should all be a least drivable
 	var/atom/movable/load
+	/// Cargo's glide size before loading; null when the vehicle has not overridden it.
+	var/load_original_glide_size
+	/// Cargo's movement animation before loading; null when the vehicle has not overridden it.
+	var/load_original_animate_movement
 	/// Set if the loaded item should be overlayed on the vehicle sprite
 	var/load_item_visible = 1
 	/// Pixel_x offset for item overlay
@@ -68,8 +72,22 @@
 /obj/vehicle/Initialize()
 	. = ..()
 	setup_vehicle()
+	update_surface_elevation()
+
+/obj/vehicle/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(old_loc != loc)
+		update_surface_elevation()
+
+/// Keep cargo moving at the same visual speed as the vehicle carrying it.
+/obj/vehicle/set_glide_size(target = 8)
+	. = ..()
+	if(isobj(load))
+		load.set_glide_size(glide_size)
 
 /obj/vehicle/Destroy()
+	if(istype(load, /atom/movable))
+		UnregisterSignal(load, COMSIG_MOVABLE_Z_CHANGED)
 	QDEL_NULL(cell)
 	return ..()
 
@@ -96,18 +114,21 @@
 
 /obj/vehicle/Move()
 	if(world.time > l_move_time + move_delay)
-		var/old_loc = get_turf(src)
+		var/atom/old_loc = loc
 		if(on && powered && cell.charge < charge_use  && !organic)
 			turn_off()
 
 		var/init_anc = anchored
 		anchored = 0
-		if(!..())
+		. = ..()
+		// A stair collision can relocate us even though the attempted horizontal move failed.
+		if(!. && loc == old_loc)
 			anchored = init_anc
 			return 0
 
 		set_dir(get_dir(old_loc, loc))
 		anchored = init_anc
+		l_move_time = world.time
 
 		if(on && powered && !organic)
 			cell.use(charge_use)
@@ -411,27 +432,38 @@
 /obj/vehicle/proc/load(var/atom/movable/thing_to_load)
 	//This loads objects onto the vehicle so they can still be interacted with.
 	//Define allowed items for loading in specific vehicle definitions.
-	if(!isturf(thing_to_load.loc)) //To prevent loading things from someone's inventory, which wouldn't get handled properly.
+	if(QDELETED(src) || QDELETED(thing_to_load) || !isturf(thing_to_load.loc) || !isturf(loc))
 		return FALSE
-	if(load || thing_to_load.anchored)
+	if(load || thing_to_load.anchored || thing_to_load.buckled_to)
 		return FALSE
-	if(eject_prone_riders && isliving(thing_to_load))
-		var/mob/living/rider = thing_to_load
-		if(rider.lying)
-			return FALSE
+	var/mob/rider = ismob(thing_to_load) ? thing_to_load : null
+	if(eject_prone_riders && isliving(rider) && rider.lying)
+		return FALSE
+
+	var/turf/original_turf = thing_to_load.loc
+	var/original_dir = thing_to_load.dir
+	var/original_facing_dir = rider?.facing_dir
+	var/original_layer = thing_to_load.layer
+	var/original_pixel_x = thing_to_load.pixel_x
+	var/original_pixel_y = thing_to_load.pixel_y
+	var/original_move_delay = rider?.client?.move_delay
 
 	// if a crate/closet, close before loading
 	var/obj/structure/closet/closet = thing_to_load
 	if(istype(closet))
 		closet.close()
 
-	thing_to_load.forceMove(loc)
+	if(!thing_to_load.forceMove(loc) || QDELETED(thing_to_load) || QDELETED(src))
+		return FALSE
 	thing_to_load.set_dir(dir)
 	thing_to_load.anchored = TRUE
 
 	load = thing_to_load
 
-	thing_to_load.layer = VEHICLE_LOAD_LAYER
+	if(istype(closet))
+		closet.update_closet_appearance(VEHICLE_LOAD_LAYER)
+	else
+		thing_to_load.layer = VEHICLE_LOAD_LAYER
 	if(load_item_visible)
 		thing_to_load.pixel_x += load_offset_x
 		if(ismob(thing_to_load))
@@ -442,12 +474,51 @@
 			else
 				thing_to_load.pixel_y += 10
 
-	if(ismob(thing_to_load))
-		buckle(thing_to_load, thing_to_load)
-		if(eject_prone_riders)
-			RegisterSignal(thing_to_load, COMSIG_MOB_LYING_DOWN, PROC_REF(eject_lying_rider))
+	if(rider)
+		if(!buckle(rider, rider) || load != rider || rider.buckled_to != src)
+			if(load == rider)
+				load = null
+			if(QDELETED(rider))
+				return FALSE
+			if(rider.buckled_to == src)
+				unbuckle()
+			if(rider.buckled_to)
+				return FALSE
 
+			rider.anchored = FALSE
+			if(rider.loc != original_turf)
+				rider.forceMove(original_turf)
+			rider.facing_dir = null
+			rider.set_dir(original_dir)
+			rider.facing_dir = original_facing_dir
+			rider.layer = original_layer
+			rider.pixel_x = original_pixel_x
+			rider.pixel_y = original_pixel_y
+			if(!isnull(original_move_delay) && rider.client)
+				rider.client.move_delay = original_move_delay
+			return FALSE
+		if(eject_prone_riders)
+			RegisterSignal(rider, COMSIG_MOB_LYING_DOWN, PROC_REF(eject_lying_rider))
+
+	RegisterSignal(thing_to_load, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(restore_load_layer))
+	if(isobj(thing_to_load))
+		load_original_glide_size = thing_to_load.glide_size
+		load_original_animate_movement = thing_to_load.animate_movement
+		thing_to_load.set_glide_size(glide_size)
+		thing_to_load.animate_movement = animate_movement
+	update_surface_elevation()
 	return TRUE
+
+/// Icon updates during deck changes may reset a load's layer below its vehicle.
+/obj/vehicle/proc/restore_load_layer(atom/movable/source, turf/old_turf, turf/new_turf, same_z_layer)
+	SIGNAL_HANDLER
+	if(source != load || same_z_layer)
+		return
+	var/obj/structure/closet/closet = astype(source)
+	if(closet)
+		closet.update_closet_appearance(VEHICLE_LOAD_LAYER)
+	else
+		source.layer = VEHICLE_LOAD_LAYER
 
 /// Ejects a rider when something causes them to fall prone.
 /obj/vehicle/proc/eject_lying_rider(mob/living/rider)
@@ -508,12 +579,12 @@
 
 	if(eject_prone_riders && ismob(load))
 		UnregisterSignal(load, COMSIG_MOB_LYING_DOWN)
+	UnregisterSignal(load, COMSIG_MOVABLE_Z_CHANGED)
 	load.forceMove(dest)
 	load.set_dir(get_dir(loc, dest))
 	load.anchored = 0		//we can only load non-anchored items, so it makes sense to set this to false
 	load.pixel_x = initial(load.pixel_x)
 	load.pixel_y = initial(load.pixel_y)
-	load.layer = initial(load.layer)
 
 	if(ismob(load))
 		unbuckle(user)
@@ -521,7 +592,18 @@
 			var/mob/living/carbon/human/H = load
 			H.update_body()
 
+	load.layer = initial(load.layer)
+	if(isobj(load))
+		if(!isnull(load_original_glide_size))
+			load.set_glide_size(load_original_glide_size)
+		if(!isnull(load_original_animate_movement))
+			load.animate_movement = load_original_animate_movement
+	load_original_glide_size = null
+	load_original_animate_movement = null
+	load.update_surface_elevation()
+	var/obj/structure/closet/unloaded_closet = astype(load)
 	load = null
+	unloaded_closet?.update_icon()
 
 	return 1
 
@@ -550,13 +632,7 @@
 	return TRUE
 
 /obj/vehicle/can_fall(turf/below, turf/simulated/open/dest = src.loc)
-	if (flying)
-		return FALSE
-
-	if (LAZYLEN(dest.climbers) && (src in dest.climbers))
-		return FALSE
-
-	if (!dest.is_hole)
+	if(flying || !istype(dest) || !dest.is_hole)
 		return FALSE
 
 	// See if something prevents us from falling.

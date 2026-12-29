@@ -4493,7 +4493,7 @@
 /obj/structure/sign/securearea{
 	pixel_y = 32
 	},
-/obj/structure/machinery/atmospherics/unary/heater,
+/obj/structure/machinery/atmospherics/unary/temperature/heater,
 /turf/simulated/floor/tiled/dark,
 /area/ship/freebooter_ship/thruster1)
 "rzA" = (
@@ -5863,7 +5863,7 @@
 /turf/simulated/wall/shuttle/space_ship/mercenary,
 /area/ship/freebooter_ship/head)
 "wmT" = (
-/obj/structure/machinery/atmospherics/unary/heater,
+/obj/structure/machinery/atmospherics/unary/temperature/heater,
 /obj/effect/decal/cleanable/cobweb2,
 /obj/structure/machinery/light/small/emergency{
 	dir = 1

@@ -115,7 +115,7 @@
 
 	var/obj/item/organ/internal/eyes/eyes = H.get_eyes()
 	if(eyes?.eyes_closed)
-		return mob_overlays
+		return finalize_additional_images(H, mob_overlays)
 
 	if(eyes && BP_IS_ROBOTIC(eyes))
 		var/datum/robolimb/robolimb_data = GLOB.all_robolimbs[eyes.model]
@@ -125,7 +125,7 @@
 
 	var/datum/vampire/vampire = H.mind.antag_datums[MODE_VAMPIRE]
 	if(vampire && (vampire.status & VAMP_FRENZIED))
-		var/mutable_appearance/return_image = emissive_appearance(H.species.eyes_icons, "[H.species.eyes]_frenzy", H)
+		var/mutable_appearance/return_image = emissive_appearance(H.species.eyes_icons, "[H.species.eyes]_frenzy", H, MOB_EMISSIVE_LAYER)
 		bonus_overlays += return_image
 
 	var/list/all_overlays = list()
@@ -331,6 +331,10 @@
 
 		var/mutable_appearance/appearance = entry
 		if(PLANE_TO_TRUE(appearance.plane) == EMISSIVE_PLANE)
+			// Do not lower the cached standing appearance each time we rebuild under a table.
+			if(H.crawling_under_table && appearance.layer != EMISSIVE_LAYER_UNBLOCKABLE)
+				appearance = new /mutable_appearance(appearance)
+				appearance.layer = H.mob_emissive_layer(appearance.layer)
 			if(appearance.color == GLOB.em_block_color)
 				bundle.AddBlocker(appearance)
 			else

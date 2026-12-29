@@ -9,6 +9,19 @@
 		if(!istext(OC.name))
 			TEST_FAIL("Culture [OC.name] does not have a name!")
 			failures++
+		if(!islist(OC.free_quirks) || !islist(OC.mandatory_quirks))
+			TEST_FAIL("Background [OC.name] has invalid quirk lists!")
+			failures++
+		else
+			for(var/quirk_type in OC.free_quirks | OC.mandatory_quirks)
+				if(!ispath(quirk_type, /singleton/quirk) || quirk_type == /singleton/quirk)
+					TEST_FAIL("Background [OC.name] lists an invalid quirk: [quirk_type]!")
+					failures++
+					continue
+				var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+				if((quirk_type in OC.mandatory_quirks) && ((!quirk.background_trait && !quirk.track_sources) || length(quirk.selections)))
+					TEST_FAIL("Background [OC.name] requires quirk [quirk_type] without a reversible, selection-free background effect!")
+					failures++
 		if(!istext(OC.desc))
 			TEST_FAIL("Culture [OC.name] does not have a description!")
 			failures++
@@ -35,6 +48,19 @@
 		if(!istext(OI.name))
 			TEST_FAIL("Origin [OI.name] does not have a name!")
 			failures++
+		if(!islist(OI.free_quirks) || !islist(OI.mandatory_quirks))
+			TEST_FAIL("Background [OI.name] has invalid quirk lists!")
+			failures++
+		else
+			for(var/quirk_type in OI.free_quirks | OI.mandatory_quirks)
+				if(!ispath(quirk_type, /singleton/quirk) || quirk_type == /singleton/quirk)
+					TEST_FAIL("Background [OI.name] lists an invalid quirk: [quirk_type]!")
+					failures++
+					continue
+				var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+				if((quirk_type in OI.mandatory_quirks) && ((!quirk.background_trait && !quirk.track_sources) || length(quirk.selections)))
+					TEST_FAIL("Background [OI.name] requires quirk [quirk_type] without a reversible, selection-free background effect!")
+					failures++
 		if(!istext(OI.desc))
 			TEST_FAIL("Origin [OI.name] does not have a description!")
 			failures++

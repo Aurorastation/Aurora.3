@@ -66,6 +66,7 @@
 	name = "Tactical Express"
 	desc = "Everything you need to ensure corporate bureaucracy makes it another day."
 	icon_state = "tact"
+	light_mask = "tact-screen"
 	req_access = list(/datum/access/horizon/security::id)
 	vend_id = "tactical" // Refill cartridge DNE 2025/07
 	products = list(
