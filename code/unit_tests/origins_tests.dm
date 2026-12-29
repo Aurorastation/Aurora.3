@@ -120,7 +120,11 @@
 	preferences.species = SPECIES_HUMAN_OFFWORLD
 	preferences.culture = "[coalition.type]"
 	preferences.origin = "[scarab.type]"
-	TEST_ASSERT(/singleton/quirk/photosensitivity in preferences.get_effective_quirks(), "Scarab photosensitivity is optional.")
+	var/singleton/quirk/dark_vision = GET_SINGLETON(/singleton/quirk/dark_vision)
+	var/list/effective_quirks = preferences.get_effective_quirks()
+	TEST_ASSERT(/singleton/quirk/photosensitivity in effective_quirks, "Scarab photosensitivity is optional.")
+	TEST_ASSERT(dark_vision.type in effective_quirks, "Scarab dark vision is missing from the required quirks.")
+	TEST_ASSERT(dark_vision.is_eligible(preferences), "Dark Vision is hidden from Scarabs.")
 	preferences.apply_spawn_quirks(character)
 	TEST_ASSERT_EQUAL(character.get_flash_protection(), normal_protection - 1, "Scarab photosensitivity should apply exactly once.")
 
@@ -140,6 +144,11 @@
 	TEST_ASSERT_EQUAL(character.lighting_cutoff, character.species.default_lighting_cutoff, "Removing the origin left the low-light bonus.")
 	TEST_ASSERT_EQUAL(character.get_flash_protection(), normal_protection, "Removing the origin left photosensitivity.")
 	TEST_ASSERT(!(/singleton/quirk/photosensitivity in preferences.get_effective_quirks()), "Photosensitivity persisted in preferences.")
+	TEST_ASSERT(!(dark_vision.type in preferences.get_effective_quirks()), "Dark Vision persisted in preferences.")
+	TEST_ASSERT(!dark_vision.is_eligible(preferences), "Dark Vision is visible to other Coalition Offworlders.")
+	var/datum/category_group/player_setup_category/quirk_preferences/quirk_category = locate() in preferences.player_setup.categories
+	var/datum/category_item/player_setup_item/quirks/quirk_setup = locate() in quirk_category.items
+	TEST_ASSERT_EQUAL(quirk_setup.OnTopic(null, list("toggle" = "[dark_vision.type]"), character), TOPIC_NOACTION, "Other Coalition Offworlders can select Dark Vision.")
 	qdel(preferences)
 	qdel(character)
 	return TEST_PASS("Scarab Fleet eligibility, vision and equipment checks passed.")

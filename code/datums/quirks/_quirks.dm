@@ -390,6 +390,24 @@ BROKEN_QUIRK(right_foot, "Right Foot", BP_R_FOOT, /datum/element/limb_injury/low
 	element_type = /datum/element/light_sensitivity
 	legacy_names = list("Photosensitivity")
 
+/singleton/quirk/dark_vision
+	track_sources = TRUE
+	slot_cost = 0
+	name = "Dark Vision"
+	description = "You can see better in the dark."
+	category = /singleton/quirk_category/sensory
+
+/singleton/quirk/dark_vision/is_eligible(datum/preferences/preferences)
+	return is_required_for_background(preferences)
+
+/singleton/quirk/dark_vision/on_spawn(mob/living/carbon/human/character, selection)
+	..()
+	character.default_lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
+
+/singleton/quirk/dark_vision/on_remove(mob/living/carbon/human/character)
+	..()
+	character.default_lighting_cutoff = character.species.default_lighting_cutoff
+
 /singleton/quirk/nyctophobia
 	track_sources = TRUE
 	slot_cost = 0

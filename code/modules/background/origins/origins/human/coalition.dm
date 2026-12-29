@@ -77,16 +77,7 @@
 	All Scarabs grow up in the dimmest ships in space, their eyes over generations have adapted to dim lights, and are photosensitive to bright lights. Their bodies do not handle the gravity of planets \
 	well, and can make them ill.</b>"
 	possible_accents = list(ACCENT_SCARAB)
-	mandatory_quirks = list(/singleton/quirk/photosensitivity)
-	origin_traits_descriptions = list("can see slightly better in the dark")
-
-/singleton/origin_item/origin/coa_spacer/scarab/on_apply(mob/living/carbon/human/H)
-	. = ..()
-	H.default_lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
-
-/singleton/origin_item/origin/coa_spacer/scarab/on_remove(mob/living/carbon/human/H)
-	. = ..()
-	H.default_lighting_cutoff = H.species.default_lighting_cutoff
+	mandatory_quirks = list(/singleton/quirk/photosensitivity, /singleton/quirk/dark_vision)
 
 /singleton/origin_item/origin/gadpathur
 	name = "United Planetary Defense Council of Gadpathur"
