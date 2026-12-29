@@ -13,8 +13,12 @@
 	mob_thinks = FALSE
 	universal_speak = TRUE
 
+	/// Where a replacement storyteller slot opens when this one is vacated.
+	var/turf/storyteller_spawn_turf
+
 /mob/abstract/ghost/storyteller/Initialize()
 	. = ..()
+	storyteller_spawn_turf = get_turf(src)
 	SSghostroles.add_spawn_atom("storyteller", src)
 
 /mob/abstract/ghost/storyteller/Destroy()
@@ -29,6 +33,7 @@
 
 	// if there's no mind, the initial setup hasn't run
 	if(C && !mind)
+		SSghostroles.remove_spawn_atom("storyteller", src)
 
 		mind = new /datum/mind(key)
 		mind.active = TRUE
@@ -38,13 +43,41 @@
 		name = "Storyteller ([client.ckey])"
 		SSodyssey.add_storyteller(src)
 		GLOB.storytellers.add_antagonist(mind)
+		GLOB.storytellers.round_storyteller_ckeys |= C.ckey
 
-	C?.add_storyteller_verbs() // client is deleted upon disconnect, so this needs to run for each new client to not lose the verbs
+	C?.add_storyteller_verbs() // Restore the verbs for each new client after reconnecting.
+
+/mob/abstract/ghost/storyteller/Logout()
+	. = ..()
+	queue_slot_release()
+
+/// Wait for a client transfer to finish before deciding whether the slot is vacant.
+/mob/abstract/ghost/storyteller/proc/queue_slot_release()
+	if(mind)
+		addtimer(CALLBACK(src, PROC_REF(release_vacant_slot)), 1 TICKS, TIMER_UNIQUE)
+
+/mob/abstract/ghost/storyteller/proc/release_vacant_slot()
+	if(client || QDELETED(src) || !mind)
+		return
+
+	var/client/previous_client = GLOB.directory[ckey(mind.key)]
+	var/mob/living/carbon/human/bst/technician = previous_client?.mob
+	if(istype(technician) && technician.original_mob?.resolve() == src)
+		return
+
+	if(previous_client && !previous_client.holder && !isstoryteller(previous_client.mob))
+		remove_verb(previous_client, GLOB.admin_verbs_storyteller)
+		previous_client.init_verbs()
+
+	var/turf/spawn_turf = storyteller_spawn_turf || get_turf(src)
+	qdel(src)
+	SSrecords.reset_manifest()
+	if(spawn_turf)
+		new /mob/abstract/ghost/storyteller(spawn_turf)
+	SStgui.update_uis(SSghostroles)
 
 /mob/abstract/ghost/storyteller/ghostize(can_reenter_corpse, should_set_timer)
-	. = ..()
-	if(!can_reenter_corpse)
-		SSodyssey.remove_storyteller(src)
+	return ..(FALSE, should_set_timer)
 
 /mob/abstract/ghost/storyteller/say(text, datum/language/speaking = null, list/message_mods = null, ghost_hearing = GHOSTS_ALL_HEAR, whisper = FALSE, skip_edit = FALSE, message_range = null, list/spans = null, sanitize = TRUE)
 	if (!text)

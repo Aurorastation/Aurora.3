@@ -146,6 +146,26 @@
 	/// The BST's original mob. Moved here from /datum/holder to support storytellers.
 	var/datum/weakref/original_mob
 
+/mob/living/carbon/human/bst/LateLogin()
+	. = ..()
+	if(client)
+		RegisterSignal(client, COMSIG_CLIENT_DISCONNECT, PROC_REF(on_client_disconnect), override = TRUE)
+
+/mob/living/carbon/human/bst/Logout()
+	. = ..()
+	var/mob/abstract/ghost/storyteller/storyteller = original_mob?.resolve()
+	if(istype(storyteller))
+		storyteller.queue_slot_release()
+
+/mob/living/carbon/human/bst/proc/on_client_disconnect(client/disconnecting_client)
+	SIGNAL_HANDLER
+	if(disconnecting_client.mob == src)
+		addtimer(CALLBACK(src, PROC_REF(despawn_after_disconnect)), 1 TICKS)
+
+/mob/living/carbon/human/bst/proc/despawn_after_disconnect()
+	if(!client)
+		qdel(src)
+
 /mob/living/carbon/human/bst/can_inject(var/mob/user, var/error_msg, var/target_zone)
 	to_chat(user, SPAN_ALERT("The [src] disarms you before you can inject them."))
 	user.drop_item()

@@ -551,6 +551,8 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	return ..()
 
 /client/Destroy(force)
+	SEND_SIGNAL(src, COMSIG_CLIENT_DISCONNECT)
+
 	SScursor.unregister_client(src)
 	GLOB.ticket_panels -= src
 	GLOB.staff -= src
