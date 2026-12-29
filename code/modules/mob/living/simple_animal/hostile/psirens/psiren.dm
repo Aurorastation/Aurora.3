@@ -102,6 +102,10 @@
 	/// Weakrefs of players who have already received the one-time psionic hunt warning.
 	var/static/list/psi_hunt_warned = list()
 
+/mob/living/simple_animal/hostile/psiren/Initialize()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
+
 /**
  * Psirens have a unique ability to telepathically retaliate against anyone who tries to examine them.
  * It only works if the psiren is alive, and the target isn't mindshielded.

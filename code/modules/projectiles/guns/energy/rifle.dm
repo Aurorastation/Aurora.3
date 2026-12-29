@@ -12,7 +12,7 @@
 	max_shots = 25
 	fire_delay = 6
 	burst_delay = 3
-	accuracy = -1
+	accuracy = 0
 	can_turret = TRUE
 	secondary_projectile_type = /obj/projectile/beam
 	secondary_fire_sound = 'sound/weapons/laser1.ogg'

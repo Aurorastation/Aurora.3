@@ -38,6 +38,8 @@
 	///list of mutable appearance shadows
 	var/list/mutable_appearance/shadows
 	var/times_calculated = 0
+	/// A unique shadow target prevents both same-offset and cross-offset interference.
+	var/shadow_target
 
 	//Please dont change these
 	var/calculated_position_x
@@ -46,20 +48,13 @@
 /atom/movable/lighting_mask/Initialize(mapload, ...)
 	. = ..()
 	add_filter("pixel_smoother", 3, gauss_blur_filter(2))
-	add_filter("shadow_alpha_masking", 4, alpha_mask_filter(render_source = SHADOW_RENDER_TARGET, flags = MASK_INVERSE))
+	shadow_target = "*[SHADOW_RENDER_TARGET]_[REF(src)]"
+	add_filter("shadow_alpha_masking", 4, alpha_mask_filter(render_source = shadow_target, flags = MASK_INVERSE))
 
 /atom/movable/lighting_mask/Destroy()
 	//Make sure we werent destroyed in init
 	SSlighting.mask_queue -= src
-	//Remove from affecting turfs
-	if(affecting_turfs)
-		for(var/turf/thing as anything in affecting_turfs)
-			var/area/A = thing.loc
-			LAZYREMOVE(thing.hybrid_lights_affecting, src)
-			if(!A.base_lighting_alpha)
-				thing.luminosity -= 1
-		affecting_turfs = null
-	//Cut the shadows. Since they are overlays they will be deleted when cut from overlays.
+	clear_affected_turfs()
 	LAZYCLEARLIST(shadows)
 	mask_holder = null
 	attached_atom = null
@@ -94,8 +89,9 @@
 	// ^ ^ Future future me here, it totally shouldnt since the translation component of a matrix is independent to the scale component.
 	new_size_matrix.Translate(-128 + 16)
 	//Adjust for pixel offsets
-	var/invert_offsets = attached_atom.dir & (NORTH | EAST)
-	var/left_or_right = attached_atom.dir & (EAST | WEST)
+	var/atom/direction_source = get_atom_on_turf(attached_atom)
+	var/invert_offsets = direction_source.dir & (NORTH | EAST)
+	var/left_or_right = direction_source.dir & (EAST | WEST)
 	var/offset_x = (left_or_right ? attached_atom.light_pixel_y : attached_atom.light_pixel_x) * (invert_offsets ? -1 : 1)
 	var/offset_y = (left_or_right ? attached_atom.light_pixel_x : attached_atom.light_pixel_y) * (invert_offsets ? -1 : 1)
 	new_size_matrix.Translate(offset_x, offset_y)
