@@ -159,8 +159,13 @@
 
 /mob/living/carbon/human/bst/proc/on_client_disconnect(client/disconnecting_client)
 	SIGNAL_HANDLER
-	if(disconnecting_client.mob == src)
-		addtimer(CALLBACK(src, PROC_REF(despawn_after_disconnect)), 1 TICKS)
+	if(disconnecting_client.mob != src)
+		return
+
+	var/mob/abstract/ghost/storyteller/storyteller = original_mob?.resolve()
+	if(istype(storyteller))
+		storyteller.begin_disconnect_grace()
+	addtimer(CALLBACK(src, PROC_REF(despawn_after_disconnect)), 1 TICKS)
 
 /mob/living/carbon/human/bst/proc/despawn_after_disconnect()
 	if(!client)
