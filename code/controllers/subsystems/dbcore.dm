@@ -707,7 +707,7 @@ Ignore_errors instructes mysql to continue inserting rows if some of them have e
 
 /// Messages the admin on sync queries to ask if the server just hung
 /datum/db_query/proc/slow_query_check()
-	message_admins("HEY! A database query timed out. Did the server just hang? <a href='?_src_=holder;slowquery=yes'>\[YES\]</a>|<a href='?_src_=holder;slowquery=no'>\[NO\]</a>")
+	message_admins("HEY! A database query timed out. Did the server just hang? <a href='byond://?_src_=holder;slowquery=yes'>\[YES\]</a>|<a href='byond://?_src_=holder;slowquery=no'>\[NO\]</a>")
 
 /// Load the NextRow from the query data into the item variable of the /datum/db_query
 /datum/db_query/proc/NextRow(async = TRUE)
