@@ -47,6 +47,29 @@
 		TEST_PASS("All ships have a class and designation.")
 	return TRUE
 
+/datum/unit_test/overmap_asteroid_placement
+	name = "OVERMAP: Asteroids use separate tiles next to the main ship"
+	groups = list("map", "overmap")
+	map_path = list("runtime", "sccv_horizon")
+
+/datum/unit_test/overmap_asteroid_placement/start_test()
+	var/obj/effect/overmap/visitable/ship/ship = SSshuttle.ship_by_type(SSatlas.current_map.overmap_visitable_type)
+	TEST_ASSERT(istype(ship?.loc, /turf/unsimulated/map), "The main ship was placed before the overmap was ready.")
+
+	// At the northeast corner only west, south and southwest are playable.
+	var/edge = SSatlas.current_map.overmap_size - 1
+	var/turf/unsimulated/map/corner = locate(edge, edge, SSatlas.current_map.overmap_z)
+	var/obj/effect/overmap/visitable/unit_test_combat_target/west = new(get_step(corner, WEST))
+	var/turf/first = corner.find_asteroid_spawn()
+	var/obj/effect/overmap/visitable/unit_test_combat_target/south = new(get_step(corner, SOUTH))
+	var/turf/second = corner.find_asteroid_spawn()
+	qdel(west)
+	qdel(south)
+
+	TEST_ASSERT_EQUAL(first, get_step(corner, SOUTH), "The asteroid should prefer the remaining free cardinal tile.")
+	TEST_ASSERT_EQUAL(second, get_step(corner, SOUTHWEST), "The second asteroid should use the free diagonal instead of sharing a tile or crossing the map edge.")
+	return TEST_PASS("The main ship is on the overmap and adjacent asteroids avoid occupied tiles and map edges.")
+
 // Lightweight combat doubles: they exercise the overmap collision and payload
 // handoff without firing a real projectile across one of the live ship maps.
 /obj/effect/overmap/visitable/unit_test_combat_target/Initialize()

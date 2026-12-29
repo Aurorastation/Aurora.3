@@ -306,8 +306,8 @@ GLOBAL_DATUM(map_overmap, /area/overmap)
 /obj/effect/overmap/visitable/sector/proc/generate_magnet_survey_result()
 	magnet_survey_result = ""
 
+// initialize_sector() already runs asynchronously. Its first placement needs the finished overmap.
 /proc/build_overmap()
-	set waitfor = FALSE
 	if(!SSatlas.current_map.use_overmap)
 		return 1
 

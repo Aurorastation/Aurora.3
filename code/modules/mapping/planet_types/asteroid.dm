@@ -11,13 +11,40 @@
 	ruin_planet_type = PLANET_ASTEROID
 	ruin_allowed_tags = RUIN_AIRLESS|RUIN_LOWPOP|RUIN_MINING|RUIN_SCIENCE|RUIN_HOSTILE|RUIN_WRECK|RUIN_NATURAL
 
-	place_near_main = list(1, 1)
+	place_near_main = 1
 
 	unit_test_groups = list(2)
 
 	soil_data = list("Rich aluminium oxide layer", "Rich iron oxide layer", "Rich silver dust layer", "Rich gold dust layer", "Low density silicon dioxide layer", "Large rock particle layer")
 
 	tractorable = TRUE
+
+/obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/move_to_starting_location()
+	if(place_near_main == 1 && place_near_ship(SSshuttle.ship_by_type(SSatlas.current_map.overmap_visitable_type)))
+		return
+	return ..()
+
+/// Used both at initial placement and after the Horizon returns to its saved position.
+/obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/proc/place_near_ship(obj/effect/overmap/visitable/ship/ship)
+	var/turf/unsimulated/map/origin = ship?.loc
+	if(!istype(origin))
+		return FALSE
+
+	var/turf/destination = origin.find_asteroid_spawn()
+	if(!destination)
+		return FALSE
+
+	start_x = destination.x
+	start_y = destination.y
+	return forceMove(destination)
+
+/// Prefer a cardinal neighbor, then diagonals, then the next ring if the ship is surrounded.
+/turf/unsimulated/map/proc/find_asteroid_spawn()
+	var/list/candidates = shuffle(CardinalTurfs(FALSE)) | spiral_range_turfs(2, src, orange = TRUE)
+	for(var/turf/unsimulated/map/candidate in candidates)
+		if(candidate.density || (locate(/obj/effect/overmap/visitable) in candidate))
+			continue
+		return candidate
 
 /obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/update_icon()
 	icon_state = "asteroid[rand(1,3)]"
