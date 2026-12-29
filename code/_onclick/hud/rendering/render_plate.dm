@@ -414,6 +414,15 @@
 	if(HAS_TRAIT(GLOB, TRAIT_DISTORTION_IN_USE(offset)))
 		distortion_enabled()
 
+/atom/movable/screen/plane_master/rendering_plate/game_plate/set_home(datum/plane_master_group/home)
+	. = ..()
+	if(.)
+		RegisterSignal(home, COMSIG_GROUP_OFFSET_CHANGED, PROC_REF(forensics_offset_changed))
+
+/atom/movable/screen/plane_master/rendering_plate/game_plate/proc/forensics_offset_changed(datum/source, new_offset)
+	SIGNAL_HANDLER
+	update_forensics_color(home?.our_hud?.mymob)
+
 /atom/movable/screen/plane_master/rendering_plate/game_plate/proc/distortion_enabled(datum/source)
 	SIGNAL_HANDLER
 	add_filter("displacer", 1, displacement_map_filter(render_source = OFFSET_RENDER_TARGET(DISPLACEMENT_RENDER_TARGET, offset), size = 10))
@@ -426,6 +435,8 @@
 	. = ..()
 	if(!. || !mymob)
 		return .
+	RegisterSignal(mymob, COMSIG_MOB_CLIENT_COLORS_CHANGED, PROC_REF(update_forensics_color), override = TRUE)
+	update_forensics_color(mymob)
 	RegisterSignal(mymob, SIGNAL_ADDTRAIT(TRAIT_FOV_APPLIED), PROC_REF(fov_enabled), override = TRUE)
 	RegisterSignal(mymob, SIGNAL_REMOVETRAIT(TRAIT_FOV_APPLIED), PROC_REF(fov_disabled), override = TRUE)
 	if(HAS_TRAIT(mymob, TRAIT_FOV_APPLIED))

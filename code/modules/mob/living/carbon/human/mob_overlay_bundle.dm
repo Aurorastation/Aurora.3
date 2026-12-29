@@ -135,7 +135,7 @@
 			if(appearance.layer == FLOAT_LAYER)
 				appearance.layer = MOB_EMISSIVE_LAYER
 		else
-			if(appearance.plane != FLOAT_PLANE && !PLANE_IS_CRITICAL(PLANE_TO_TRUE(appearance.plane)))
+			if(appearance.plane != FLOAT_PLANE)
 				SET_PLANE_EXPLICIT(appearance, PLANE_TO_TRUE(appearance.plane), H)
 
 	if(category != "base")
@@ -153,7 +153,9 @@
 	if(!istype(source, /image))
 		return
 	var/image/worn_overlay = source
-	if(worn_overlay.plane != FLOAT_PLANE && !PLANE_IS_CRITICAL(PLANE_TO_TRUE(worn_overlay.plane)))
+	// Critical planes (including emissives) still have a separate plane for each deck.
+	// SET_PLANE_EXPLICIT already preserves planes that forbid offsetting.
+	if(worn_overlay.plane != FLOAT_PLANE)
 		SET_PLANE_EXPLICIT(worn_overlay, PLANE_TO_TRUE(worn_overlay.plane), H)
 
 	var/list/overlays = list()
@@ -173,7 +175,7 @@
 /proc/reoffset_nested_mob_appearance(image/appearance, mob/living/carbon/human/wearer)
 	RETURN_TYPE(/mutable_appearance)
 	var/mutable_appearance/offset_appearance = new(appearance)
-	if(appearance.plane != FLOAT_PLANE && !PLANE_IS_CRITICAL(PLANE_TO_TRUE(appearance.plane)))
+	if(appearance.plane != FLOAT_PLANE)
 		SET_PLANE_EXPLICIT(offset_appearance, PLANE_TO_TRUE(appearance.plane), wearer)
 
 	var/list/overlays = list()
