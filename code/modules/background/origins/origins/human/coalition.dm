@@ -68,15 +68,14 @@
 
 /singleton/origin_item/origin/coa_spacer/scarab
 	name = "Scarab Fleet (Solarian Frontier Expedition 528)"
-	desc = "Solarian Frontier Expedition 528 launched in 2268. Drastic cuts to the fleet's design budget and the loss of external navigation systems \
-	during the First Interstellar War soon left the expedition lost in space. By the time the fleet limped into worlder space in 2418, \
-	generations in microgravity had changed every member of the fleet. Nearly two centuries of isolation and a desperate struggle for survival had shaped the Scarabs into a deeply \
-	superstitious people who prize utility above all else and put the collective before the individual. Many Scarabs struggle to find a place in worlder societies. \
-	Today, the Conclave of Captains is divided over whether the fleet should stay in the Spur or leave it for good."
-	important_information = "<b>Scarabs traditionally have two surnames. The first is their family name and the second is the name of their ship of origin. \
-	Your character's name should follow the format \[Firstname\] \[Surname\]-\[Shipname\].<br> \
-	Scarabs grow up aboard some of the dimmest ships in space. Their eyes have adapted to low light over generations, and bright lights cause them discomfort. \
-	Planetary gravity can make them ill.</b>"
+	desc = "A fleet that launched in 2268, quickly becoming lost in their travels due to extreme budget cuts in the design of the fleet, and the first Interstellar War knocking external navigation systems offline. Limping \
+	along they arrived in worlder space in 2418, all members of the fleet changed from rapid generations in microgravity. They developed a culture of many superstitions, of collectivism over individuals in entire, \
+	and of ultra utilitarianism. The Fleet is at a tipping point in history, the Conclave of Captains divided over staying in the Spur, or leaving it for good. Many Scarabs find trouble in fitting into worlder societies, as \
+	they have diverged so quickly over nearly their two hundred years of isolation in a desperate struggle to survive."
+	important_information = "<b>Scarabs traditionally have two surnames, with the first being a family name and the second being the vessel the Scarab originates upon. In terms of an on-server, your character should have a name \
+	formatted like \[Firstname\] \[Surname\]-\[Shipname\]<br>\
+	All Scarabs grow up in the dimmest ships in space, their eyes over generations have adapted to dim lights, and are photosensitive to bright lights. Their bodies do not handle the gravity of planets \
+	well, and can make them ill.</b>"
 	possible_accents = list(ACCENT_SCARAB)
 	mandatory_quirks = list(/singleton/quirk/photosensitivity)
 	origin_traits_descriptions = list("can see slightly better in the dark")
