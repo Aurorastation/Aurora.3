@@ -5,6 +5,8 @@
 	icon_state = "sheater-off"
 	anchored = FALSE
 	density = TRUE
+	climbable = TRUE
+	surface_height = 24
 	use_power = POWER_USE_OFF
 	clicksound = SFX_SWITCH
 	movable_flags = MOVABLE_FLAG_WHEELED

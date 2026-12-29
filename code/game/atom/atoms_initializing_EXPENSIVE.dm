@@ -40,6 +40,11 @@
 	else if(!(A.flags_1 & INITIALIZED_1))
 		BadInitializeCalls[the_type] |= BAD_INIT_DIDNT_INIT
 	else
+		// Snapshot the finished sprite after subtype initializers choose their state, layer and blocking mode.
+		if(ismovable(A) && !QDELING(A))
+			var/atom/movable/movable = A
+			if(movable.blocks_emissive == EMISSIVE_BLOCK_GENERIC && !movable.generic_emissive_blocker)
+				movable.update_emissive_block()
 		SEND_SIGNAL(A, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE)
 		SEND_GLOBAL_SIGNAL(COMSIG_GLOB_ATOM_AFTER_POST_INIT, A)
 		var/atom/location = A.loc
@@ -146,7 +151,7 @@
 			reagents.maximum_volume += max(LAZYACCESS(reagents_to_add, v) - REAGENTS_FREE_SPACE(reagents), 0)
 			reagents.add_reagent(v, LAZYACCESS(reagents_to_add, v), LAZYACCESS(reagent_data, v))
 
-	if(light_system != MOVABLE_LIGHT && light_system != DIRECTIONAL_LIGHT && light_power && light_range)
+	if(!IS_OVERLAY_LIGHT_SYSTEM(light_system) && light_system != NO_LIGHT_SUPPORT && light_power && light_range)
 		update_light()
 
 	if(loc)

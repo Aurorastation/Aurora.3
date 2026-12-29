@@ -1108,31 +1108,31 @@ About the new airlock wires panel:
 		switch(state)
 			if(AIRLOCK_CLOSED)
 				if(lights && locked)
-					lights_overlay = overlay_image(bolts_file, plane = ABOVE_LIGHTING_PLANE)
+					lights_overlay = overlay_image(bolts_file, plane = ABOVE_LIGHTING_PLANE, plane_context = src)
 					set_light(1, 2, COLOR_RED_LIGHT)
 
 			if(AIRLOCK_DENY)
 				if(lights)
-					lights_overlay = overlay_image(deny_file, plane = ABOVE_LIGHTING_PLANE)
+					lights_overlay = overlay_image(deny_file, plane = ABOVE_LIGHTING_PLANE, plane_context = src)
 					set_light(1, 2, COLOR_RED_LIGHT)
 
 			if(AIRLOCK_EMAG)
-				sparks_overlay = overlay_image(emag_file, plane = ABOVE_LIGHTING_PLANE)
+				sparks_overlay = overlay_image(emag_file, plane = ABOVE_LIGHTING_PLANE, plane_context = src)
 
 			if(AIRLOCK_CLOSING)
 				if(lights)
-					lights_overlay = overlay_image(lights_file, plane = ABOVE_LIGHTING_PLANE)
+					lights_overlay = overlay_image(lights_file, plane = ABOVE_LIGHTING_PLANE, plane_context = src)
 					set_light(1, 2, COLOR_LIME)
 
 			if(AIRLOCK_OPENING)
 				if(lights)
-					lights_overlay = overlay_image(lights_file, plane = ABOVE_LIGHTING_PLANE)
+					lights_overlay = overlay_image(lights_file, plane = ABOVE_LIGHTING_PLANE, plane_context = src)
 					set_light(1, 2, COLOR_LIME)
 
 		if(stat & BROKEN)
-			damage_overlay = overlay_image(sparks_broken_file, plane = ABOVE_LIGHTING_PLANE)
+			damage_overlay = overlay_image(sparks_broken_file, plane = ABOVE_LIGHTING_PLANE, plane_context = src)
 		else if (health < maxhealth * 3/4 && !(stat & NOPOWER))
-			damage_overlay = overlay_image(sparks_damaged_file, plane = ABOVE_LIGHTING_PLANE)
+			damage_overlay = overlay_image(sparks_damaged_file, plane = ABOVE_LIGHTING_PLANE, plane_context = src)
 
 	if(welded)
 		weld_overlay = welded_file
@@ -1210,12 +1210,12 @@ About the new airlock wires panel:
 	data["doorArea"] = loc.loc?.name
 	data["doorName"] = name
 	data["open"] = !density
-	data["plu_main"] = main_power_lost_until
-	data["plua_main"] = main_power_lost_at
-	data["plu_back"] = backup_power_lost_until
-	data["plua_back"] = backup_power_lost_at
-	data["ele"] = electrified_until
-	data["elea"] = electrified_at
+	data["main_power_lost_until"] = main_power_lost_until
+	data["main_power_lost_at"] = main_power_lost_at
+	data["backup_power_lost_until"] = backup_power_lost_until
+	data["backup_power_lost_at"] = backup_power_lost_at
+	data["electrified_until"] = electrified_until
+	data["electrified_at"] = electrified_at
 	data["aiCanBolt"] = ai_bolting
 	data["idscan"] = !ai_disabled_id_scanner
 	data["bolts"] = !locked

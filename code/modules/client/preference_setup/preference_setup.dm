@@ -30,30 +30,35 @@
 	sort_order = 3
 	category_item_type = /datum/category_item/player_setup_item/skills
 
+/datum/category_group/player_setup_category/quirk_preferences
+	name = "Quirks"
+	sort_order = 4
+	category_item_type = /datum/category_item/player_setup_item/quirks
+
 /datum/category_group/player_setup_category/occupation_preferences
 	name = "Occupation"
-	sort_order = 4
+	sort_order = 5
 	category_item_type = /datum/category_item/player_setup_item/occupation
 
 /datum/category_group/player_setup_category/appearance_preferences
 	name = "Roles"
-	sort_order = 5
+	sort_order = 6
 	category_item_type = /datum/category_item/player_setup_item/antagonism
 
 /datum/category_group/player_setup_category/loadout_preferences
 	name = "Loadout"
-	sort_order = 6
+	sort_order = 7
 	category_item_type = /datum/category_item/player_setup_item/loadout
 
 /datum/category_group/player_setup_category/global_preferences
 	name = "Global"
-	sort_order = 7
+	sort_order = 8
 	category_item_type = /datum/category_item/player_setup_item/player_global
 	sql_role = SQL_PREFERENCES
 
 /datum/category_group/player_setup_category/other_preferences
 	name = "Other"
-	sort_order = 8
+	sort_order = 9
 	category_item_type = /datum/category_item/player_setup_item/other
 
 /****************************
@@ -77,12 +82,16 @@
 /datum/category_collection/player_setup_collection/proc/sanitize_setup(sql_load = FALSE)
 	for(var/datum/category_group/player_setup_category/PS in categories)
 		PS.sanitize_setup(sql_load)
+	preferences.sanitize_height()
 
 /datum/category_collection/player_setup_collection/proc/load_character(var/savefile/S)
 	for(var/datum/category_group/player_setup_category/PS in categories)
 		PS.load_character(S)
+	preferences.sanitize_height()
 
 /datum/category_collection/player_setup_collection/proc/save_character(var/savefile/S)
+	// Validate cross-category values before any category is written.
+	sanitize_setup()
 	for(var/datum/category_group/player_setup_category/PS in categories)
 		PS.save_character(S)
 
@@ -328,6 +337,6 @@
 		pref.update_preview_icon()
 	return TRUE
 
-/datum/category_item/player_setup_item/proc/preference_mob()
+/datum/category_item/player_setup_item/proc/preference_mob() as /mob
 	if(pref && pref.client && pref.client.mob)
 		return pref.client.mob
