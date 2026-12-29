@@ -1,0 +1,4 @@
+author: Fenodyree
+changes:
+  - balance: "Toughens voidsuits against punctures, security voidsuits are extra tough."
+  - bugfix: "Fixes voidsuits being made of cloth, and therefore burning when set on fire."
