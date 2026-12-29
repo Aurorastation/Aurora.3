@@ -164,16 +164,20 @@
 		tablestatus = target
 
 	spawn(3)//Short spawn prevents things popping up where they shouldnt
-		switch (target)
-			if (ABOVE_TABLE)
-				layer = ABOVE_TABLE_LAYER
+		if(QDELETED(src) || tablestatus != target || istype(loc, /obj/structure/crate_shelf))
+			return
+		var/new_layer = initial(layer)
+		switch(target)
+			if(ABOVE_TABLE)
+				new_layer = ABOVE_TABLE_LAYER
 				pixel_y = 8
-			if (FALSE)
-				layer = initial(layer)
+			if(FALSE)
 				pixel_y = 0
-			if (UNDER_TABLE)
-				layer = BELOW_TABLE_LAYER
+			if(UNDER_TABLE)
+				new_layer = BELOW_TABLE_LAYER
 				pixel_y = -4
+		if(layer != new_layer)
+			update_closet_appearance(new_layer)
 
 //For putting on tables
 /obj/structure/closet/crate/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
@@ -221,11 +225,13 @@
 		return FALSE
 
 	var/obj/item/package/carried_crate/carrier = new(get_turf(src))
+	if(!carrier.wield(user))
+		qdel(carrier)
+		return FALSE
 	carrier.store_crate(src)
 	if(!user.put_in_active_hand(carrier))
 		qdel(carrier)
 		return FALSE
-	carrier.wield(user)
 	user.visible_message(SPAN_NOTICE("\The [user] lifts \the [src]."), SPAN_NOTICE("You lift \the [src]."))
 	return TRUE
 
@@ -240,6 +246,10 @@
 	mass_based_slowdown = TRUE
 	slowdown = 0
 	var/obj/structure/closet/crate/stored_crate
+
+/// Crates always require a supporting hand, unlike strength-scaled delivery packages.
+/obj/item/package/carried_crate/requires_two_hands(mob/user)
+	return TRUE
 
 /obj/item/package/carried_crate/proc/store_crate(obj/structure/closet/crate/crate)
 	stored_crate = crate

@@ -185,6 +185,14 @@
 
 	. = ..()
 
+/obj/structure/closet/blocks_contained_overlay_light(atom/movable/contained_light_source)
+	return !opened
+
+/obj/structure/closet/proc/update_contained_overlay_lights()
+	for(var/atom/movable/contained as anything in contents)
+		var/datum/component/overlay_lighting/light_component = contained.GetComponent(/datum/component/overlay_lighting)
+		light_component?.check_holder()
+
 /obj/structure/closet/on_death(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
 	dump_contents()
 	. = ..()
@@ -239,7 +247,7 @@
 	for(var/mob/M in contents)
 		M.forceMove(loc)
 		if(M.client)
-			M.client.eye = M.client.mob
+			M.client.set_eye(M.client.mob)
 			M.client.perspective = MOB_PERSPECTIVE
 			M.set_fullscreen(FALSE, "closet_impaired", /atom/movable/screen/fullscreen/closet_impaired)
 
@@ -282,6 +290,7 @@
 		stored_units += store_structure(stored_units)
 	opened = FALSE
 	update_surface_height()
+	update_contained_overlay_lights()
 	animate_door(TRUE)
 	if(double_doors)
 		animate_door_alt(TRUE)
@@ -332,7 +341,7 @@
 			break
 		if(M.client)
 			M.client.perspective = EYE_PERSPECTIVE
-			M.client.eye = src
+			M.client.set_eye(src)
 			M.set_fullscreen(TRUE, "closet_impaired", /atom/movable/screen/fullscreen/closet_impaired)
 		M.forceMove(src)
 		added_units += M.mob_size
@@ -670,55 +679,51 @@
 		to_chat(usr, SPAN_WARNING("This mob type can't use this verb."))
 
 /obj/structure/closet/update_icon()
+	update_closet_appearance(opened ? BELOW_OBJ_LAYER : OBJ_LAYER)
+
+/// Rebuild the lid and its blockers on the same layer as the crate, including on shelves and tables.
+/obj/structure/closet/proc/update_closet_appearance(new_layer)
+	if(isturf(loc))
+		for(var/obj/vehicle/carrier in loc)
+			if(carrier.load == src)
+				new_layer = VEHICLE_LOAD_LAYER
+				break
+	layer = new_layer
 	if(!door_underlay)
 		ClearOverlays()
 
 	if(!opened)
-		layer = OBJ_LAYER
 		if(welded)
-			AddOverlays("[icon_door_overlay]welded")
+			AddOverlaysWithEmissiveBlocker("[icon_door_overlay]welded")
 		if(!is_animating_door)
 			if(icon_door)
-				AddOverlays("[icon_door]_door")
+				AddOverlaysWithEmissiveBlocker("[icon_door]_door")
 				if(double_doors)
-					AddOverlays("[icon_door]_door_alt")
+					AddOverlaysWithEmissiveBlocker("[icon_door]_door_alt")
 			if(!icon_door)
-				AddOverlays("[icon_state]_door")
+				AddOverlaysWithEmissiveBlocker("[icon_state]_door")
 				if(double_doors)
-					AddOverlays("[icon_state]_door_alt")
+					AddOverlaysWithEmissiveBlocker("[icon_state]_door_alt")
 			if(secure)
 				update_secure_overlays()
 		if(secure && secure_lights)
 			update_secure_overlays()
-	else if(opened)
-		layer = BELOW_OBJ_LAYER
+	else
 		if(!is_animating_door)
-			AddOverlays("[icon_door_override ? icon_door : icon_state]_open")
+			AddOverlaysWithEmissiveBlocker("[icon_door_override ? icon_door : icon_state]_open")
 		if(secure && secure_lights)
 			update_secure_overlays()
-
-	update_emissive_blocker()
-
-/obj/structure/closet/get_generic_emissive_blocker()
-	var/mutable_appearance/blocker = ..()
-	if(!is_animating_door)
-		if(opened)
-			blocker.overlays += emissive_blocker(icon, "[icon_door_override ? icon_door : icon_state]_open")
-		else
-			blocker.overlays += emissive_blocker(icon, "[icon_door || icon_state]_door")
-			if(double_doors)
-				blocker.overlays += emissive_blocker(icon, "[icon_door || icon_state]_door_alt")
-	return blocker
+	update_emissive_block()
 
 /obj/structure/closet/proc/update_secure_overlays()
-	AddOverlays("[icon_door_overlay]securitypanel")
+	AddOverlaysWithEmissiveBlocker("[icon_door_overlay]securitypanel")
 	if(broken)
-		AddOverlays("[icon_door_overlay]emag")
+		AddOverlaysWithEmissiveBlocker("[icon_door_overlay]emag")
 	else
 		if(locked)
-			AddOverlays("[icon_door_overlay]locked")
+			AddOverlaysWithEmissiveBlocker("[icon_door_overlay]locked")
 		else
-			AddOverlays("[icon_door_overlay]unlocked")
+			AddOverlaysWithEmissiveBlocker("[icon_door_overlay]unlocked")
 
 /obj/structure/closet/proc/animate_door(var/closing = FALSE)
 	if(!door_anim_time)

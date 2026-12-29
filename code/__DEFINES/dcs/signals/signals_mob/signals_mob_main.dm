@@ -64,6 +64,9 @@
 /// From /mob/living/verb/execute_resist(). Resisting.
 #define COMSIG_MOB_RESISTED "mob_resist"
 
+/// Raised on the grabbed mob after calculating its escape chance: (&break_chance)
+#define COMSIG_GRAB_RESIST_CHANCE "grab_resist_chance"
+
 /// Sent when a mob rests.
 #define COMSIG_MOB_RESTED "mob_rested"
 
@@ -84,6 +87,15 @@
 
 /// Signal raised at the end of a mob's vision update to check if signals wish to supplement their own huds.
 #define COMSIG_MOB_UPDATE_VISION "mob_update_vision"
+
+/// Sent when a mob's sight flags change: (new_sight, old_sight)
+#define COMSIG_MOB_SIGHT_CHANGE "mob_sight_changed"
+
+/// Sent when a mob's see_invisible value changes: (new_see_invisible, old_see_invisible)
+#define COMSIG_MOB_SEE_INVIS_CHANGE "mob_see_invis_changed"
+
+/// Sent after a mob's HUD has rebuilt its screen contents.
+#define COMSIG_MOB_HUD_REFRESHED "mob_hud_refreshed"
 
 /// From /mob/reset_view(): (list/view_target). Replace view_target[1] to supply a remote eye.
 #define COMSIG_MOB_RESET_VIEW "mob_reset_view"

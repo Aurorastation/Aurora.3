@@ -118,7 +118,9 @@
 	QDEL_IN(src, expires_at - world.time)
 
 	appearance = offered_item.appearance
-	reset_plane_and_layer()
+	// The offer is in the giver's vis_contents and has no turf of its own.
+	SET_PLANE_EXPLICIT(src, initial(plane), giver)
+	layer = initial(layer)
 	mouse_opacity = MOUSE_OPACITY_ICON
 	maptext = null
 	alpha = 210

@@ -878,8 +878,8 @@ const TechTree = ({
                           {Boolean(selectedNode.is_outermost) && (
                             <Box fontSize={0.8} italic color="grey">
                               Outermost node — decays at{' '}
-                              {selectedNode.cost.toLocaleString()} pts/day
-                              across rounds
+                              {selectedNode.cost.toLocaleString()} pts / 36
+                              hours across rounds
                             </Box>
                           )}
                         </Box>
