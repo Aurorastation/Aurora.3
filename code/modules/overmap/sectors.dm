@@ -137,15 +137,19 @@ GLOBAL_DATUM(map_overmap, /area/overmap)
 /obj/effect/overmap/visitable/proc/create_comms_groups()
 	return list("default" = new /datum/comms_group())// override this to modify your sector's comms
 
+/// Resolve a configured range once so later placements keep the same radius.
+/obj/effect/overmap/visitable/proc/get_placement_radius()
+	if(islist(place_near_main))
+		place_near_main = Roundm(Frand(place_near_main[1], place_near_main[2]), 0.1)
+	return abs(place_near_main)
+
 /obj/effect/overmap/visitable/proc/move_to_starting_location()
 	var/map_low = OVERMAP_EDGE
 	var/map_high = SSatlas.current_map.overmap_size - OVERMAP_EDGE
 	var/turf/home
 	if (place_near_main)
 		var/obj/effect/overmap/visitable/main = GLOB.map_sectors["1"] ? GLOB.map_sectors["1"] : GLOB.map_sectors[GLOB.map_sectors[1]]
-		if(islist(place_near_main))
-			place_near_main = Roundm(Frand(place_near_main[1], place_near_main[2]), 0.1)
-		home = CircularRandomTurfAround(main, abs(place_near_main), map_low, map_low, map_high, map_high)
+		home = CircularRandomTurfAround(main, get_placement_radius(), map_low, map_low, map_high, map_high)
 		start_x = home.x
 		start_y = home.y
 		LOG_DEBUG("place_near_main moving [src] near [main] ([main.x],[main.y]) with radius [place_near_main], got ([home.x],[home.y])")

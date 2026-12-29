@@ -61,14 +61,26 @@
 	var/turf/unsimulated/map/corner = locate(edge, edge, SSatlas.current_map.overmap_z)
 	var/obj/effect/overmap/visitable/unit_test_combat_target/west = new(get_step(corner, WEST))
 	var/turf/first = corner.find_asteroid_spawn()
+	west.place_near_main = list(2, 2)
+	var/turf/distant = corner.find_asteroid_spawn(west.get_placement_radius())
 	var/obj/effect/overmap/visitable/unit_test_combat_target/south = new(get_step(corner, SOUTH))
 	var/turf/second = corner.find_asteroid_spawn()
-	qdel(west)
-	qdel(south)
+
+	// Force a search beyond the two nearest rings.
+	var/list/blockers = list(west, south)
+	for(var/turf/unsimulated/map/nearby in spiral_range_turfs(2, corner, orange = TRUE))
+		if(!nearby.density && nearby != west.loc && nearby != south.loc)
+			blockers += new /obj/effect/overmap/visitable/unit_test_combat_target(nearby)
+	var/turf/fallback = corner.find_asteroid_spawn()
+	QDEL_LIST(blockers)
 
 	TEST_ASSERT_EQUAL(first, get_step(corner, SOUTH), "The asteroid should prefer the remaining free cardinal tile.")
+	TEST_ASSERT_NOTNULL(distant, "An asteroid with a configured radius should find a free tile.")
+	TEST_ASSERT_EQUAL(get_dist(corner, distant), 2, "Asteroids with a larger placement radius should keep their distance.")
 	TEST_ASSERT_EQUAL(second, get_step(corner, SOUTHWEST), "The second asteroid should use the free diagonal instead of sharing a tile or crossing the map edge.")
-	return TEST_PASS("The main ship is on the overmap and adjacent asteroids avoid occupied tiles and map edges.")
+	TEST_ASSERT_NOTNULL(fallback, "An asteroid should still find a free tile when the first two rings are occupied.")
+	TEST_ASSERT_EQUAL(get_dist(corner, fallback), 3, "The asteroid should use the nearest free ring instead of sharing an occupied tile.")
+	return TEST_PASS("Asteroids avoid occupied tiles and map edges even when the main ship is surrounded.")
 
 // Lightweight combat doubles: they exercise the overmap collision and payload
 // handoff without firing a real projectile across one of the live ship maps.
