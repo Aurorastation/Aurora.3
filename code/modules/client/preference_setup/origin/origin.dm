@@ -161,9 +161,7 @@
 		var/result = tgui_input_list(user, "Choose your character's culture.", "Culture", options)
 		var/singleton/origin_item/culture/chosen_culture = options[result]
 		if(chosen_culture)
-			var/culture_summary = html_decode(strip_html(chosen_culture.get_description()))
-			if(chosen_culture.important_information)
-				culture_summary += "\n\nImportant: [html_decode(strip_html(chosen_culture.important_information))]"
+			var/culture_summary = chosen_culture.get_description(for_confirmation = TRUE)
 			if(tgui_alert(user, culture_summary, chosen_culture.name, list("Select", "Cancel")) != "Select")
 				return TOPIC_NOACTION
 			pref.culture = "[chosen_culture.type]"
@@ -181,9 +179,7 @@
 		var/result = tgui_input_list(user, "Choose your character's origin.", "Origins", options)
 		var/singleton/origin_item/origin/chosen_origin = options[result]
 		if(chosen_origin)
-			var/origin_summary = html_decode(strip_html(chosen_origin.get_description()))
-			if(chosen_origin.important_information)
-				origin_summary += "\n\nImportant: [html_decode(strip_html(chosen_origin.important_information))]"
+			var/origin_summary = chosen_origin.get_description(for_confirmation = TRUE)
 			if(tgui_alert(user, origin_summary, chosen_origin.name, list("Select", "Cancel")) != "Select")
 				return TOPIC_NOACTION
 			pref.origin = "[chosen_origin.type]"

@@ -87,6 +87,11 @@
 	TEST_ASSERT(scarab.type in coalition.get_possible_origins(SPECIES_HUMAN_OFFWORLD), "Offworlders cannot select the Scarab Fleet.")
 	TEST_ASSERT(!(scarab.type in coalition.get_possible_origins(SPECIES_HUMAN)), "Baseline humans can select the Scarab Fleet.")
 
+	var/summary = scarab.get_description(for_confirmation = TRUE)
+	TEST_ASSERT(findtext(summary, "good.\n\nMany Scarabs"), "Scarab confirmation lost the lore paragraph break.")
+	TEST_ASSERT(findtext(summary, "\n\nMandatory quirks") && !findtext(summary, "/div"), "Scarab confirmation shows quirk markup.")
+	TEST_ASSERT(findtext(summary, "\n\nImportant: Scarabs") && findtext(summary, "\[Shipname\]\n\nAll Scarabs"), "Scarab confirmation lost the warning or its line break.")
+
 	var/mob/living/carbon/human/character = new(locate(1, 1, 1), SPECIES_HUMAN_OFFWORLD)
 	character.set_culture(coalition)
 	character.set_origin(spacer)

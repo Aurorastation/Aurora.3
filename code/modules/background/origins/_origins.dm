@@ -36,25 +36,33 @@
 	var/list/datum/religion/possible_religions = list()
 
 /// Builds character setup text from the lore description, remaining origin effects, and current quirk grants.
-/singleton/origin_item/proc/get_description()
+/singleton/origin_item/proc/get_description(for_confirmation = FALSE)
 	. = desc
 	if(length(origin_traits_descriptions))
 		var/background_kind = istype(src, /singleton/origin_item/culture) ? "culture" : "origin"
 		. += " Characters from this [background_kind] [english_list(origin_traits_descriptions)]."
 
+	// The confirmation alert displays plain text, while the character sheet renders HTML.
+	var/quirk_prefix = for_confirmation ? "\n\n" : " <div class='preference-form__quirks'>"
+	var/quirk_suffix = for_confirmation ? "" : "</div>"
 	var/list/mandatory_names = list()
 	for(var/quirk_type in mandatory_quirks)
 		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
 		mandatory_names += html_encode(quirk.name)
 	if(length(mandatory_names))
-		. += " <div class='preference-form__quirks'>Mandatory quirks (automatically applied at no cost): [english_list(mandatory_names)].</div>"
+		. += "[quirk_prefix]Mandatory quirks (automatically applied at no cost): [english_list(mandatory_names)].[quirk_suffix]"
 
 	var/list/free_names = list()
 	for(var/quirk_type in free_quirks - mandatory_quirks)
 		var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
 		free_names += html_encode(quirk.name)
 	if(length(free_names))
-		. += " <div class='preference-form__quirks'>Optional quirks available to select for free (no points or slots): [english_list(free_names)].</div>"
+		. += "[quirk_prefix]Optional quirks available to select for free (no points or slots): [english_list(free_names)].[quirk_suffix]"
+
+	if(for_confirmation)
+		if(important_information)
+			. += "\n\nImportant: [important_information]"
+		. = html_decode(strip_html_properly(replacetext(., "</p><p>", "\n\n")))
 
 /singleton/origin_item/proc/on_apply(var/mob/living/carbon/human/H)
 	for(var/quirk_type in mandatory_quirks)
