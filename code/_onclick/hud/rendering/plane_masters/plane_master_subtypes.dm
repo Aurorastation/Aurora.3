@@ -89,7 +89,7 @@
 	var/datum/hud/our_hud = home?.our_hud
 	if(isnull(our_hud?.mymob))
 		return
-	if(our_hud.has_active_parallax())
+	if(our_hud.has_active_parallax(home.map))
 		// Gives parallax a fullwhite backdrop to multiply against
 		color = list(
 			0, 0, 0, 0,
@@ -124,7 +124,7 @@
 	offset_increase(0, SSmapping.max_plane_offset)
 
 /atom/movable/screen/plane_master/parallax/show_to(mob/mymob)
-	if(!home?.our_hud?.has_active_parallax())
+	if(!home?.our_hud?.has_active_parallax(home.map))
 		return FALSE
 	return ..()
 
@@ -147,7 +147,7 @@
 	var/datum/hud/our_hud = home?.our_hud
 	if(isnull(our_hud?.mymob))
 		return
-	if(our_hud.has_active_parallax())
+	if(our_hud.has_active_parallax(home.map))
 		show_to(our_hud.mymob)
 	else
 		hide_from(our_hud.mymob)
@@ -171,11 +171,11 @@
 		return
 	// If we can't render, and we aren't the bottom layer, don't render us
 	// This way we only multiply against stuff that's not fullwhite space
-	var/atom/movable/screen/plane_master/parent_parallax = home?.our_hud?.get_plane_master(PLANE_SPACE_PARALLAX)
+	var/atom/movable/screen/plane_master/parent_parallax = home?.get_plane(PLANE_SPACE_PARALLAX)
 	if(!parent_parallax)
 		return ..()
 	var/turf/viewing_turf = get_turf(relevant)
-	if(!viewing_turf || offset != GET_LOWEST_STACK_OFFSET(viewing_turf.z))
+	if(home.map || !viewing_turf || offset != GET_LOWEST_STACK_OFFSET(viewing_turf.z))
 		parent_parallax.remove_relay_from(plane)
 	else
 		parent_parallax.add_relay_to(plane, BLEND_OVERLAY)
@@ -187,7 +187,7 @@
 		is_outside_bounds = FALSE
 		return
 	// Always readd, just in case we lost it
-	var/atom/movable/screen/plane_master/parent_parallax = home?.our_hud?.get_plane_master(PLANE_SPACE_PARALLAX)
+	var/atom/movable/screen/plane_master/parent_parallax = home?.get_plane(PLANE_SPACE_PARALLAX)
 	parent_parallax?.add_relay_to(plane, BLEND_OVERLAY)
 	return ..()
 
@@ -470,7 +470,7 @@
 	name = "Roof"
 	documentation = "Plane master for roof visuals... right now just tents. Tents fade this whole plane per viewer when a mob is inside, so unrelated scenery should stay on their own planes."
 	plane = ROOF_PLANE
-	appearance_flags = PLANE_MASTER
+	appearance_flags = DEFAULT_RENDERER_APPEARANCE_FLAGS
 	blend_mode = BLEND_OVERLAY
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
@@ -478,7 +478,7 @@
 	name = "Tree canopy"
 	documentation = "Natural tree canopies draw above temporary roofs and remain visible when the roof plane fades."
 	plane = TREE_CANOPY_PLANE
-	appearance_flags = PLANE_MASTER
+	appearance_flags = DEFAULT_RENDERER_APPEARANCE_FLAGS
 	blend_mode = BLEND_OVERLAY
 	mouse_opacity = MOUSE_OPACITY_ICON
 
@@ -617,37 +617,84 @@
 	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
 	render_relay_planes = list(RENDER_PLANE_NON_GAME)
 
+/// Evidence bypasses Noir desaturation but still passes through the normal FOV and fullscreen composition.
+/atom/movable/screen/plane_master/noir_highlights
+	name = "Noir evidence"
+	documentation = "Client-only evidence annotations retain their colors after Noir desaturates the world. The usual FOV masks and fullscreen overlays still apply."
+	plane = NOIR_HIGHLIGHT_PLANE
+	render_relay_planes = list(RENDER_PLANE_MASTER)
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
+/atom/movable/screen/plane_master/noir_highlights/show_to(mob/mymob)
+	. = ..()
+	if(!. || !mymob)
+		return .
+	RegisterSignal(mymob, SIGNAL_ADDTRAIT(TRAIT_FOV_APPLIED), PROC_REF(fov_enabled), override = TRUE)
+	RegisterSignal(mymob, SIGNAL_REMOVETRAIT(TRAIT_FOV_APPLIED), PROC_REF(fov_disabled), override = TRUE)
+	if(HAS_TRAIT(mymob, TRAIT_FOV_APPLIED))
+		fov_enabled(mymob)
+	else
+		fov_disabled(mymob)
+
+/atom/movable/screen/plane_master/noir_highlights/proc/fov_enabled(mob/source)
+	SIGNAL_HANDLER
+	add_relay_to(GET_NEW_PLANE(RENDER_PLANE_GAME_UNMASKED, offset))
+	add_relay_to(GET_NEW_PLANE(RENDER_PLANE_GAME_MASKED, offset))
+	remove_relay_from(GET_NEW_PLANE(RENDER_PLANE_MASTER, offset))
+
+/atom/movable/screen/plane_master/noir_highlights/proc/fov_disabled(mob/source)
+	SIGNAL_HANDLER
+	remove_relay_from(GET_NEW_PLANE(RENDER_PLANE_GAME_UNMASKED, offset))
+	remove_relay_from(GET_NEW_PLANE(RENDER_PLANE_GAME_MASKED, offset))
+	add_relay_to(GET_NEW_PLANE(RENDER_PLANE_MASTER, offset))
+
 /atom/movable/screen/plane_master/hud
 	name = "HUD"
 	documentation = "Contains anything that want to be rendered on the hud. Typically is just screen elements."
 	plane = HUD_PLANE
 	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
-	render_relay_planes = list(RENDER_PLANE_NON_GAME)
-	offsetting_flags = BLOCKS_PLANE_OFFSETTING|OFFSET_RELAYS_MATCH_HIGHEST
+	render_relay_planes = list()
+	offsetting_flags = BLOCKS_PLANE_OFFSETTING
+
+/atom/movable/screen/plane_master/hud_items
+	name = "HUD items"
+	documentation = "Physical inventory icons receive client color once, while the surrounding interface keeps its original colors."
+	plane = HUD_ITEM_PLANE
+	appearance_flags = PLANE_MASTER
+	render_relay_planes = list()
+	offsetting_flags = BLOCKS_PLANE_OFFSETTING
+	multiz_scaled = FALSE
+
+/atom/movable/screen/plane_master/hud_items/show_to(mob/mymob)
+	. = ..()
+	if(!. || !mymob)
+		return .
+	RegisterSignal(mymob, COMSIG_MOB_CLIENT_COLORS_CHANGED, PROC_REF(update_forensics_color), override = TRUE)
+	update_forensics_color(mymob)
 
 /atom/movable/screen/plane_master/above_hud
 	name = "Above HUD"
 	documentation = "Anything that wants to be drawn ABOVE the rest of the hud. Typically close buttons and other elements that need to be always visible. Think preventing draggable action button memes."
 	plane = ABOVE_HUD_PLANE
 	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
-	render_relay_planes = list(RENDER_PLANE_NON_GAME)
-	offsetting_flags = BLOCKS_PLANE_OFFSETTING|OFFSET_RELAYS_MATCH_HIGHEST
+	render_relay_planes = list()
+	offsetting_flags = BLOCKS_PLANE_OFFSETTING
 
 /atom/movable/screen/plane_master/splashscreen
 	name = "Splashscreen"
 	documentation = "Cinematics and the splash screen."
 	plane = SPLASHSCREEN_PLANE
 	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
-	render_relay_planes = list(RENDER_PLANE_NON_GAME)
-	offsetting_flags = BLOCKS_PLANE_OFFSETTING|OFFSET_RELAYS_MATCH_HIGHEST
+	render_relay_planes = list()
+	offsetting_flags = BLOCKS_PLANE_OFFSETTING
 
 /atom/movable/screen/plane_master/escape_menu
 	name = "Escape Menu"
 	documentation = "Anything relating to the escape menu."
 	plane = ESCAPE_MENU_PLANE
 	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
-	render_relay_planes = list(RENDER_PLANE_MASTER)
-	offsetting_flags = BLOCKS_PLANE_OFFSETTING|OFFSET_RELAYS_MATCH_HIGHEST
+	render_relay_planes = list()
+	offsetting_flags = BLOCKS_PLANE_OFFSETTING
 
 /atom/movable/screen/plane_master/escape_menu/show_to(mob/mymob)
 	. = ..()

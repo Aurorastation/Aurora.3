@@ -38,6 +38,10 @@
 	var/motor_heat = world.time < next_mecha_move + 2 SECONDS ? 20 : 0
 	set_thermal_signature(powered && !cloaked ? T20C + 12 + min(power_draw / 10, 70) + motor_heat : null)
 
+	// A hover that stopped a fall is no longer queued for gravity checks.
+	if(legs?.hover && isopenturf(loc) && !can_ztravel())
+		ADD_FALLING_ATOM(src)
+
 	if(!powered)
 		//Shut down all systems
 		if (!power && sound_looping) // This is stupid why is this a second var?

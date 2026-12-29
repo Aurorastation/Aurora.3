@@ -42,7 +42,7 @@
 /singleton/cargo_item/snowmobile
 	category = "operations"
 	name = "snowmobile"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A vehicle adapted to travel on snow."
 	price = 800
 	items = list(
@@ -55,7 +55,7 @@
 /singleton/cargo_item/cargosled
 	category = "operations"
 	name = "cargo sled"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A cargo sled that can be hitched to a snowmobile. Suitable for cargo."
 	price = 400
 	items = list(
@@ -68,7 +68,7 @@
 /singleton/cargo_item/monowheel
 	category = "operations"
 	name = "monowheel"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A one-wheeled vehicle, fairly popular with Little Adhomai's greasers."
 	price = 900
 	items = list(
@@ -107,7 +107,7 @@
 /singleton/cargo_item/zorasodaresupplycanister
 	category = "operations"
 	name = "zora soda resupply canister"
-	supplier = "zora"
+	supplier = "nanotrasen"
 	description = "A vending machine restock cart for refilling zora soda vending machines."
 	price = 1255
 	items = list(
@@ -159,7 +159,7 @@
 /singleton/cargo_item/robotoolsresupplycanister
 	category = "operations"
 	name = "robo-tools resupply canister"
-	supplier = "blam"
+	supplier = "orion"
 	description = "A vending machine restock cart for refilling robo-tools vending machines."
 	price = 2500
 	items = list(
@@ -172,7 +172,7 @@
 /singleton/cargo_item/securityresupplycanister
 	category = "operations"
 	name = "security resupply canister"
-	supplier = "blam"
+	supplier = "orion"
 	description = "A vending machine restock cart for refilling security vending machines."
 	price = 4500
 	items = list(

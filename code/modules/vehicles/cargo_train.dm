@@ -421,12 +421,11 @@
 	//if there are any items you don't want to be able to interact with, add them to this check
 	// ~no more shielded, emitter armed death trains
 	if(istype(C, /obj/structure/machinery))
+		if(load)
+			return FALSE
 		load_object(C)
-	else
-		..()
-
-	if(load)
-		return 1
+		return !isnull(load)
+	return ..()
 
 /obj/vehicle/train/cargo/engine/load(var/atom/movable/C)
 	if(!istype(C, /mob/living/carbon/human))
