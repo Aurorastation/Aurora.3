@@ -977,6 +977,9 @@
       your most severe injury.'
   - rscadd: 'Tenacity Capstone: Last Stand. Once per 30 minutes, refuse to collapse
       from pain for 15 seconds.'
+  MattAtlas:
+  - rscadd: Storytellers now spawn in all Limited Canon and Extended Canon rounds
+      (Secret, Extended).
   TheGreyWolf:
   - rscadd: Several quirks from origins are now mandatory.
   - rscadd: Changed how quirks from origins are displayed in the origin description.
@@ -1012,6 +1015,10 @@
       and configurable addresses to the loadout.
   - rscadd: Added communicator tiers, including video calls, holographic calls, and
       department landlines with physical handsets and cradles.
+  Tomixcomics:
+  - rscadd: Adds the ability to slice butter.
+  - qol: Changes a few recipes to require a slice of butter instead of an entire stick
+      of butter.
   Wowzewow (Wezzy):
   - bugfix: Fixes rig pieces not inheriting colors.
   geeves:
