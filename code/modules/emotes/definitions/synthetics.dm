@@ -9,7 +9,7 @@
 		return ..()
 	if(istype(user, /mob/living/carbon/human))
 		var/mob/living/carbon/human/human = user
-		if(human.has_functioning_augment(BP_AUG_CORDS) || human.has_functioning_augment(BP_AUG_ACC_CORDS))
+		if(human.has_functioning_augment(BP_AUG_LANGUAGE_EAL))
 			return ..()
 	return FALSE
 

@@ -1,0 +1,4 @@
+author: kermit
+delete-after: True
+changes:
+  - rscadd: "Adds an EAL language processing augment for Zeng-Hu Pharmaceuticals and specific origins (Axiom, Konyang, Eridani Dregs)."

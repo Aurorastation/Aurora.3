@@ -199,6 +199,7 @@
 #define BP_AUG_LANGUAGE_MIKUETZ   "mikuetz language processor"
 #define BP_AUG_LANGUAGE_TRADEBAND "tradeband language processor"
 #define BP_AUG_LANGUAGE_VEKATAK   "vekatak language processor"
+#define BP_AUG_LANGUAGE_EAL       "EAL language processing package"
 #define BP_AUG_LANGUAGE_ZENG      "zeng language processor"
 #define BP_AUG_LANGUAGE_ZINO      "zino language processor"
 #define BP_AUG_LIGHTER            "retractable lighter"

@@ -437,3 +437,26 @@
 	whitelisted = list(SPECIES_HUMAN, SPECIES_HUMAN_OFFWORLD, SPECIES_SKRELL, SPECIES_SKRELL_AXIORI, SPECIES_TAJARA, SPECIES_TAJARA_MSAI, SPECIES_TAJARA_ZHAN, SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI)
 	allowed_roles = list("Corporate Liaison", "Consular Officer", "Diplomatic Bodyguard")
 	origin_restriction = ORIGINS_BIESEL
+
+/datum/gear/augment/eal_language_zeng
+	display_name = "Encoded Audio Language processing package"
+	description = "A combination augment featuring a synthetic voice synthesiser and a language processing augment, all connected to a small brain-computer interface chip. \
+	The brain-computer chip is able to convert Encoded Audio Language into the appropriate neuronal impulses, and vice versa, permitting rudimentary understanding and formation of the language. \
+	A synthetic voice synthesiser is wired in to allow EAL vocalisations."
+	path = /obj/item/organ/internal/augment/language/eal
+	faction = "Zeng-Hu Pharmaceuticals"
+	cost = 3
+
+/datum/gear/augment/eal_language_origin
+	display_name = "Encoded Audio Language processing package"
+	description = "A combination augment featuring a synthetic voice synthesiser and a language processing augment, all connected to a small brain-computer interface chip. \
+	The brain-computer chip is able to convert Encoded Audio Language into the appropriate neuronal impulses, and vice versa, permitting rudimentary understanding and formation of the language. \
+	A synthetic voice synthesiser is wired in to allow EAL vocalisations."
+	path = /obj/item/organ/internal/augment/language/eal
+	origin_restriction = list(
+		/singleton/origin_item/origin/axiom,
+		/singleton/origin_item/origin/salamasian,
+		/singleton/origin_item/origin/konyang,
+		/singleton/origin_item/origin/eridani_dreg
+	)
+	cost = 2 // the ipc x human origins (and dregs) get it on a discount
