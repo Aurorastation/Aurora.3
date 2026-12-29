@@ -105,6 +105,11 @@
 	user.remove_from_mob(I)
 	I.forceMove(src)
 	auto_align(I, click_params)
+	// Keep the click position without sorting food behind the tray on SIDE_MAP.
+	I.pixel_w += I.pixel_x
+	I.pixel_z += I.pixel_y
+	I.pixel_x = 0
+	I.pixel_y = 0
 	current_weight += I.w_class
 	add_vis_contents(I)
 	I.vis_flags |= VIS_INHERIT_LAYER | VIS_INHERIT_PLANE
@@ -148,6 +153,12 @@
 /obj/item/tray/proc/unload_item(var/obj/item/contained, var/atom/dropspot = null)
 	UnregisterSignal(contained, COMSIG_ITEM_EQUIPPED)
 	UnregisterSignal(contained, COMSIG_QDELETING)
+	// Preserve placement on a table, but leave picked-up items centered.
+	if(isturf(dropspot))
+		contained.pixel_x = contained.pixel_w - contained.default_pixel_w
+		contained.pixel_y = contained.pixel_z - contained.default_pixel_z
+	contained.pixel_w = contained.default_pixel_w
+	contained.pixel_z = contained.default_pixel_z
 	if(dropspot)
 		contained.forceMove(dropspot)
 	vis_contents.Remove(contained)

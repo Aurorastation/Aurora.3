@@ -98,7 +98,7 @@
 		owner.last_special = world.time + 100
 
 /obj/item/organ/internal/eyes/night/proc/can_change_invisible()
-	if(owner.client && ((owner.client.view != world.view) || (owner.client.pixel_x != 0) || (owner.client.pixel_y != 0))) //using binoculars
+	if(owner.client && (!views_equal(owner.client.view, world.view) || (owner.client.pixel_x != 0) || (owner.client.pixel_y != 0))) //using binoculars
 		return FALSE
 	if(owner.machine && owner.machine.check_eye(owner) >= 0 && owner.client.eye != owner) //using cameras
 		return FALSE
@@ -118,8 +118,7 @@
 		owner.visible_message("[SPAN_BOLD("\The [owner]")][eye_emote]")
 
 	night_vision = TRUE
-	if(can_change_invisible())
-		owner.lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 	if(status & ORGAN_ROBOT)
 		if(vision_mechanical_color)
 			owner.add_client_color(vision_mechanical_color)
@@ -134,8 +133,7 @@
 	if(!night_vision)
 		return
 	night_vision = FALSE
-	if(can_change_invisible())
-		owner.lighting_alpha = LIGHTING_PLANE_ALPHA_VISIBLE
+	lighting_cutoff = initial(lighting_cutoff)
 	if(status & ORGAN_ROBOT)
 		if(vision_mechanical_color)
 			owner.remove_client_color(vision_mechanical_color)

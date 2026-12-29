@@ -9,6 +9,19 @@
 		if(!istext(OC.name))
 			TEST_FAIL("Culture [OC.name] does not have a name!")
 			failures++
+		if(!islist(OC.free_quirks) || !islist(OC.mandatory_quirks))
+			TEST_FAIL("Background [OC.name] has invalid quirk lists!")
+			failures++
+		else
+			for(var/quirk_type in OC.free_quirks | OC.mandatory_quirks)
+				if(!ispath(quirk_type, /singleton/quirk) || quirk_type == /singleton/quirk)
+					TEST_FAIL("Background [OC.name] lists an invalid quirk: [quirk_type]!")
+					failures++
+					continue
+				var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+				if((quirk_type in OC.mandatory_quirks) && ((!quirk.background_trait && !quirk.track_sources) || length(quirk.selections)))
+					TEST_FAIL("Background [OC.name] requires quirk [quirk_type] without a reversible, selection-free background effect!")
+					failures++
 		if(!istext(OC.desc))
 			TEST_FAIL("Culture [OC.name] does not have a description!")
 			failures++
@@ -35,6 +48,19 @@
 		if(!istext(OI.name))
 			TEST_FAIL("Origin [OI.name] does not have a name!")
 			failures++
+		if(!islist(OI.free_quirks) || !islist(OI.mandatory_quirks))
+			TEST_FAIL("Background [OI.name] has invalid quirk lists!")
+			failures++
+		else
+			for(var/quirk_type in OI.free_quirks | OI.mandatory_quirks)
+				if(!ispath(quirk_type, /singleton/quirk) || quirk_type == /singleton/quirk)
+					TEST_FAIL("Background [OI.name] lists an invalid quirk: [quirk_type]!")
+					failures++
+					continue
+				var/singleton/quirk/quirk = GET_SINGLETON(quirk_type)
+				if((quirk_type in OI.mandatory_quirks) && ((!quirk.background_trait && !quirk.track_sources) || length(quirk.selections)))
+					TEST_FAIL("Background [OI.name] requires quirk [quirk_type] without a reversible, selection-free background effect!")
+					failures++
 		if(!istext(OI.desc))
 			TEST_FAIL("Origin [OI.name] does not have a description!")
 			failures++
@@ -71,8 +97,8 @@
 		character.set_origin(spacer)
 		TEST_ASSERT(role.apply_background(character), "[role.name] did not assign a background.")
 		TEST_ASSERT_EQUAL(character.origin, scarab, "[role.name] did not assign the Scarab Fleet.")
-		character.update_equipment_vision()
-		TEST_ASSERT(character.lighting_alpha < character.species.default_lighting_alpha, "Scarabs have no low-light vision bonus.")
+		character.update_sight()
+		TEST_ASSERT_EQUAL(character.lighting_cutoff, LIGHTING_CUTOFF_VERY_HIGH, "Scarabs have no low-light vision bonus.")
 		TEST_ASSERT(character.get_flash_protection() < normal_protection, "Directly assigned Scarabs lack photosensitivity.")
 		var/datum/tgui_module/appearance_changer/editor = new(
 			character,
@@ -110,8 +136,8 @@
 
 	preferences.origin = "[spacer.type]"
 	character.set_origin(spacer)
-	character.update_equipment_vision()
-	TEST_ASSERT_EQUAL(character.lighting_alpha, character.species.default_lighting_alpha, "Removing the origin left the low-light bonus.")
+	character.update_sight()
+	TEST_ASSERT_EQUAL(character.lighting_cutoff, character.species.default_lighting_cutoff, "Removing the origin left the low-light bonus.")
 	TEST_ASSERT_EQUAL(character.get_flash_protection(), normal_protection, "Removing the origin left photosensitivity.")
 	TEST_ASSERT(!(/singleton/quirk/photosensitivity in preferences.get_effective_quirks()), "Photosensitivity persisted in preferences.")
 	qdel(preferences)

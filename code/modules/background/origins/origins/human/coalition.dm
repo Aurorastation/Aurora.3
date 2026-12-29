@@ -32,16 +32,16 @@
 	possible_accents = list(ACCENT_HIMEO)
 	possible_citizenships = CITIZENSHIPS_COALITION
 	possible_religions = RELIGIONS_COALITION
-	origin_traits = list(TRAIT_ORIGIN_COLD_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the cold", "are more sensitive to bright lights", "can see slightly better in the dark")
+	mandatory_quirks = list(/singleton/quirk/cold_resistance, /singleton/quirk/photosensitivity)
+	origin_traits_descriptions = list("can see slightly better in the dark")
 
 /singleton/origin_item/origin/himeo/on_apply(mob/living/carbon/human/H)
 	. = ..()
-	H.default_lighting_alpha = LIGHTING_PLANE_ALPHA_VERY_VISIBLE
+	H.default_lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 
 /singleton/origin_item/origin/himeo/on_remove(mob/living/carbon/human/H)
 	. = ..()
-	H.default_lighting_alpha = H.species.default_lighting_alpha
+	H.default_lighting_cutoff = H.species.default_lighting_cutoff
 
 /singleton/origin_item/origin/vysoka
 	name = "Free System of Vysoka"
@@ -78,18 +78,16 @@
 	Scarabs grow up aboard some of the dimmest ships in space. Their eyes have adapted to low light over generations, and bright lights cause them discomfort. \
 	Planetary gravity can make them ill.</b>"
 	possible_accents = list(ACCENT_SCARAB)
-	origin_traits_descriptions = list("are more sensitive to bright lights", "can see slightly better in the dark")
+	mandatory_quirks = list(/singleton/quirk/photosensitivity)
+	origin_traits_descriptions = list("can see slightly better in the dark")
 
 /singleton/origin_item/origin/coa_spacer/scarab/on_apply(mob/living/carbon/human/H)
 	. = ..()
-	H.default_lighting_alpha = LIGHTING_PLANE_ALPHA_VERY_VISIBLE
-	// Ghost roles receive their origin directly, without applying character preferences.
-	H.AddElement(/datum/element/light_sensitivity)
+	H.default_lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 
 /singleton/origin_item/origin/coa_spacer/scarab/on_remove(mob/living/carbon/human/H)
 	. = ..()
-	H.default_lighting_alpha = H.species.default_lighting_alpha
-	H.RemoveElement(/datum/element/light_sensitivity)
+	H.default_lighting_cutoff = H.species.default_lighting_cutoff
 
 /singleton/origin_item/origin/gadpathur
 	name = "United Planetary Defense Council of Gadpathur"
@@ -98,7 +96,7 @@
 	possible_accents = list(ACCENT_GADPATHUR)
 	possible_citizenships = list(CITIZENSHIP_COALITION)
 	possible_religions = list(RELIGION_NONE, RELIGION_CHRISTIANITY, RELIGION_ISLAM, RELIGION_BUDDHISM, RELIGION_HINDU, RELIGION_TAOISM, RELIGION_JUDAISM, RELIGION_SIKHISM, RELIGION_OTHER)
-	origin_traits_descriptions = list("have a small resistance to radiation")
+	free_quirks = list(/singleton/quirk/rad_resistance)
 
 /singleton/origin_item/origin/gadpathur_exile
 	name = "Gadpathurian Exile"
@@ -106,7 +104,7 @@
 	possible_accents = list(ACCENT_GADPATHUR)
 	possible_citizenships = list(CITIZENSHIP_COALITION, CITIZENSHIP_BIESEL)
 	possible_religions = RELIGIONS_COALITION
-	origin_traits_descriptions = list("have a small resistance to radiation")
+	free_quirks = list(/singleton/quirk/rad_resistance)
 
 /singleton/origin_item/origin/assunzione
 	name = "Republic of Assunzione"
@@ -115,7 +113,7 @@
 	possible_accents = list(ACCENT_ASSUNZIONE)
 	possible_citizenships = CITIZENSHIPS_COALITION
 	possible_religions = list(RELIGION_LUCEISM)
-	origin_traits_descriptions = list("tend to feel nervous in the dark")
+	mandatory_quirks = list(/singleton/quirk/nyctophobia)
 
 /singleton/origin_item/origin/ncf
 	name = "Non-Coalition Frontier"
