@@ -370,7 +370,7 @@
 /obj/item/gym_dumbbell/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot, main_call = TRUE)
 	var/image/held_overlay = ..()
 	if(held_overlay && H.is_holding(src))
-		held_overlay.pixel_y += held_lift_height
+		held_overlay.pixel_z += held_lift_height
 	return held_overlay
 
 /obj/item/gym_dumbbell/dropped(mob/user)
@@ -488,7 +488,7 @@
 		being_used = TRUE
 		playsound(src.loc, 'sound/effects/weightlifter.ogg', 50, 1)
 		user.set_dir(SOUTH)
-		start_lift_animation()
+		start_lift_animation(user)
 		var/completed_lift = do_after(user, (2 + weight) SECONDS, src, DO_DEFAULT | DO_BOTH_UNIQUE_ACT)
 		if(QDELETED(src))
 			return
@@ -520,9 +520,23 @@
 		stop_lift_animation()
 		being_used = FALSE
 
-/// Starts the visual feedback for one repetition, independently of its outcome.
-/obj/structure/weightlifter/proc/start_lift_animation()
-	flick("[icon_state]_[weight]", src)
+/**
+ * Selects an animation using the same strength margins as the lift's success messages.
+ * Successful animations run from easiest (1) to hardest (4); the next level (5) is too heavy.
+ */
+/obj/structure/weightlifter/proc/get_lift_animation_level(mob/living/carbon/human/user)
+	var/lift_capacity = user.get_lift_capacity()
+	var/selected_mass = weight * weight_per_level
+	var/overloaded_level = length(success_message) + 1
+	if(lift_capacity < selected_mass)
+		return overloaded_level
+	var/success_index = clamp(1 + round((lift_capacity - selected_mass) / weight_per_level), 1, length(success_message))
+	return overloaded_level - success_index
+
+/// Starts the visual feedback for one repetition at the user's effort level.
+/obj/structure/weightlifter/proc/start_lift_animation(mob/living/carbon/human/user)
+	var/animation_level = get_lift_animation_level(user)
+	flick("[initial(icon_state)]_[animation_level]", src)
 
 /obj/structure/weightlifter/proc/stop_lift_animation()
 	return
@@ -535,10 +549,11 @@
 	/// Foreground handles, drawn in front of the user while the rear weights animate behind them.
 	var/image/lift_overlay
 
-/obj/structure/weightlifter/stacklifter/start_lift_animation()
+/obj/structure/weightlifter/stacklifter/start_lift_animation(mob/living/carbon/human/user)
 	// The supplied animation loops for the duration of the repetition.
-	icon_state = "stacklifter-u"
-	lift_overlay = overlay_image(icon, "stacklifter-o", flags = KEEP_APART, layer = ABOVE_HUMAN_LAYER)
+	var/animation_level = get_lift_animation_level(user)
+	icon_state = "[initial(icon_state)]-u-[animation_level]"
+	lift_overlay = overlay_image(icon, "[initial(icon_state)]-o-[animation_level]", flags = KEEP_APART, layer = ABOVE_HUMAN_LAYER)
 	AddOverlays(lift_overlay)
 
 /obj/structure/weightlifter/stacklifter/stop_lift_animation()

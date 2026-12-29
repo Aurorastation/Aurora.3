@@ -1790,15 +1790,20 @@
 	TEST_ASSERT(first_overlay && second_overlay, "The held items have no individual images.")
 	var/first_y = first_overlay.pixel_y
 	var/second_y = second_overlay.pixel_y
+	var/first_z = first_overlay.pixel_z
+	var/second_z = second_overlay.pixel_z
 	TEST_ASSERT(first.set_lift_height(user, 8), "Could not raise the first dumbbell.")
 	user.update_inv_hands(FALSE)
 	first_overlay = user.held_item_overlays[BP_L_HAND]
 	second_overlay = user.held_item_overlays["test_hand_3"]
-	TEST_ASSERT_EQUAL(first_overlay.pixel_y, first_y + 8, "A sprite rebuild erased the lift height.")
+	TEST_ASSERT_EQUAL(first_overlay.pixel_z, first_z + 8, "A sprite rebuild erased the lift height.")
+	TEST_ASSERT_EQUAL(first_overlay.pixel_y, first_y, "Lifting a dumbbell changed its depth-sorting offset.")
+	TEST_ASSERT_EQUAL(second_overlay.pixel_z, second_z, "Lifting one dumbbell raised another hand's image.")
 	TEST_ASSERT_EQUAL(second_overlay.pixel_y, second_y, "Lifting one dumbbell moved another hand's image.")
 	first.finish_lift(user)
 	first_overlay = user.held_item_overlays[BP_L_HAND]
-	TEST_ASSERT_EQUAL(first_overlay.pixel_y, first_y, "Finishing the lift retained its offset.")
+	TEST_ASSERT_EQUAL(first_overlay.pixel_z, first_z, "Finishing the lift retained its elevation.")
+	TEST_ASSERT_EQUAL(first_overlay.pixel_y, first_y, "Finishing the lift changed its depth-sorting offset.")
 	first.animate_lift(user, 8, 2 SECONDS)
 	var/animation_id = first.lift_animation_id
 	TEST_ASSERT_EQUAL(first.held_lift_height, 0, "Starting an animation instantly raised the dumbbell.")
@@ -1806,6 +1811,7 @@
 	TEST_ASSERT_EQUAL(round(first.held_lift_height), 4, "The dumbbell did not reach an intermediate lift height.")
 	user.update_inv_hands(FALSE)
 	second_overlay = user.held_item_overlays["test_hand_3"]
+	TEST_ASSERT_EQUAL(second_overlay.pixel_z, second_z, "Animating one dumbbell raised another hand's image.")
 	TEST_ASSERT_EQUAL(second_overlay.pixel_y, second_y, "Animating one dumbbell moved another hand's image.")
 	first.update_lift_animation(user, 0, 8, world.time - 2 SECONDS, 2 SECONDS, animation_id)
 	TEST_ASSERT_EQUAL(first.held_lift_height, 8, "The upward animation did not reach its target.")
