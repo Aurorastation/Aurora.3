@@ -139,16 +139,16 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	// Try put it in their backpack
 	if(istype(src.back,/obj/item/storage))
 		var/obj/item/storage/backpack = src.back
-		if(backpack.can_be_inserted(newitem, 1))
-			newitem.forceMove(src.back)
-			return 1
+		if(backpack.can_be_inserted(newitem, TRUE) && backpack.handle_item_insertion(newitem, TRUE, src))
+			return TRUE
 
 	// Try to place it in any item that can store stuff, on the mob.
 	for(var/obj/item/storage/S in src.contents)
-		if(S.can_be_inserted(newitem, 1))
-			newitem.forceMove(S)
-			return 1
-	return 0
+		if(S == back)
+			continue
+		if(S.can_be_inserted(newitem, TRUE) && S.handle_item_insertion(newitem, TRUE, src))
+			return TRUE
+	return FALSE
 
 //These procs handle putting s tuff in your hand. It's probably best to use these rather than setting l_hand = ...etc
 //as they handle all relevant stuff like adding it to the player's screen and updating their overlays.
