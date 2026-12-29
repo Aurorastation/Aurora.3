@@ -222,7 +222,7 @@
 /singleton/cargo_item/pkus_exosuit_parts
 	category = "robotics"
 	name = "ADEPT P'kus-3 exosuit parts"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "Unprepared P'kus-3 parts discounted through ADEPT, the Hadii Institute's joint exosuit program with the SCC. A machinist must still install the internal components."
 	price = 3000
 	items = list(
@@ -239,7 +239,7 @@
 /singleton/cargo_item/pkus_exosuit_parts_heavy
 	category = "robotics"
 	name = "ADEPT armored P'kus-3 exosuit parts"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "Unprepared armored P'kus-3 parts discounted through ADEPT, the Hadii Institute's joint exosuit program with the SCC. A machinist must still install the internal components."
 	price = 5000
 	items = list(
