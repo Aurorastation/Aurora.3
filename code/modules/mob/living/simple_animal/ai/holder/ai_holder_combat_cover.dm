@@ -169,7 +169,7 @@
 		if(ally == holder || ally.client || !holder.AIIsAlly(ally))
 			continue
 		var/datum/ai_holder/shooter = ally.ai_holder
-aw		if(!shooter?.seeks_cover || shooter.target != target || shooter.cover_fire_order || shooter.combat_cover || shooter.commanding_spell)
+		if(!shooter?.seeks_cover || shooter.target != target || shooter.cover_fire_order || shooter.combat_cover || shooter.commanding_spell)
 			continue
 		if(shooter.stance != AI_STANCE_FIGHT && shooter.stance != AI_STANCE_APPROACH)
 			continue
