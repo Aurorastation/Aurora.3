@@ -185,12 +185,12 @@
 			//cooling is going to SUCK if you have heat-regulating clothes
 			temperature_change *= 0.5
 
-	// Check if there is somehow no air, or if we are in an ambient without enough air to properly cool us.
-	if((!ambient || (ambient && owner.calculate_affecting_pressure(XGM_PRESSURE(ambient)) < owner.species.warning_low_pressure)))
+	// Cooling depends on ambient pressure, even when the chassis or clothing protects against vacuum.
+	if(!ambient || XGM_PRESSURE(ambient) < WARNING_LOW_PRESSURE)
 		if(!spaceproof)
 			temperature_change *= 0
 		else
-			temperature_change = min(temperature_change * 3, 10) //give it a little boost to counteract temp gain in space
+			temperature_change = min(temperature_change * 3, 10 * seconds_per_tick) //give it a little boost to counteract temp gain in space
 
 	if(is_broken())
 		temperature_change *= 0.5 //uh oh

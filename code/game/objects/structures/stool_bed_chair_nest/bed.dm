@@ -281,12 +281,7 @@
 	if(buckled && !istype(src, /obj/structure/bed/roller))
 		var/mob/living/occupant = buckled
 		if(!driving)
-			var/footfall_trait_source = REF(src)
-			ADD_TRAIT(occupant, TRAIT_NO_FOOTFALL, footfall_trait_source)
-			occupant.buckled_to = null
-			occupant.Move(src.loc)
-			occupant.buckled_to = src
-			REMOVE_TRAIT(occupant, TRAIT_NO_FOOTFALL, footfall_trait_source)
+			occupant.move_with_buckle(src.loc)
 			if (occupant && (src.loc != occupant.loc))
 				if (propelled)
 					for (var/mob/O in src.loc)
@@ -363,22 +358,11 @@
 
 /obj/structure/bed/padded/bunk
 	pixel_y = 16
-	var/sleeby_shift = 16
+	surface_height = 16
 
-/obj/structure/bed/padded/bunk/post_buckle(atom/movable/MA)
+/obj/structure/bed/padded/bunk/post_buckle(atom/movable/occupant)
 	. = ..()
-	if(MA == buckled)
-		if(istype(MA, /mob/living))
-			var/mob/living/M = MA
-			M.old_y = sleeby_shift
-		buckled.pixel_y = sleeby_shift
-		update_icon()
-	else
-		if(istype(MA, /mob/living))
-			var/mob/living/M = MA
-			M.old_y = 0
-		MA.pixel_y = 0
-		update_icon()
+	update_icon()
 
 /obj/structure/bed/aqua
 	name = "aquabed"
@@ -424,7 +408,6 @@
 		/obj/item/reagent_containers/blood,
 		/obj/item/reagent_containers/glass/beaker,
 		/obj/item/reagent_containers/glass/bottle)
-	var/patient_shift = 9 //How much are mobs moved up when they are buckled_to.
 	/// Fraction of a buckled occupant's effective mass that counts toward pulling load.
 	var/buckled_mass_multiplier = 0.5
 	slowdown = 0
@@ -433,6 +416,7 @@
 
 /obj/structure/bed/roller/Initialize()
 	. = ..()
+	AddElement(/datum/element/elevation, 9, affects_walkers = FALSE)
 	LAZYADD(can_buckle, /obj/structure/closet/body_bag)
 
 /obj/structure/bed/roller/Destroy()
@@ -674,22 +658,14 @@
 /obj/structure/bed/roller/post_buckle(atom/movable/MA)
 	. = ..()
 	if(MA == buckled)
-		if(istype(MA, /mob/living))
-			var/mob/living/M = MA
-			M.old_y = patient_shift
 		density = TRUE
-		buckled.pixel_y = patient_shift
-		update_icon()
 	else
-		if(istype(MA, /mob/living))
+		if(iv_attached && istype(MA, /mob/living))
 			var/mob/living/M = MA
-			M.old_y = 0
-			if(iv_attached)
-				detach_iv(M, usr)
+			detach_iv(M, usr)
 		density = FALSE
 		anchored = FALSE
-		MA.pixel_y = 0
-		update_icon()
+	update_icon()
 
 
 /obj/structure/bed/roller/hover

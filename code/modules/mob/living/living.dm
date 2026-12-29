@@ -540,6 +540,10 @@ default behaviour is:
 	BITSET(hud_updateflag, LIFE_HUD)
 	ExtinguishMobCompletely()
 
+/// Apply personal action-cost modifiers for both stamina checks and expenditure.
+/mob/living/proc/get_stamina_cost(base_cost)
+	return HAS_TRAIT(src, TRAIT_GIGANTISM) ? base_cost * 1.05 : base_cost
+
 /mob/living/proc/rejuvenate()
 	if(!isnull(reagents))
 		reagents.clear_reagents()
@@ -754,7 +758,7 @@ default behaviour is:
 		reset_plane_and_layer()
 
 /mob/living/Move(atom/newloc, direct)
-	if(buckled_to)
+	if(buckled_to && !moving_with_buckle)
 		return
 
 	. = ..()
@@ -849,9 +853,10 @@ default behaviour is:
 	if(last_special + 1 SECOND > world.time)
 		to_chat(src, SPAN_WARNING("You're too tired to do this now!"))
 		return
-	if(incapacitated(INCAPACITATION_RESTRAINED))
-		to_chat(src, SPAN_WARNING("You are being restrained!"))
-		return
+	for(var/obj/item/grab/grip as anything in grabbed_by)
+		if(!QDELETED(grip) && grip.current_grab && grip.grabber != src && HAS_GRAB_FLAGS(grip, GRAB_RESTRAINS))
+			to_chat(src, SPAN_WARNING("You are being restrained!"))
+			return
 	last_special = world.time
 	resting = !resting
 	to_chat(src, SPAN_NOTICE("You are now [resting ? "resting" : "getting up"]."))
@@ -981,7 +986,6 @@ default behaviour is:
 
 	register_init_signals()
 	RegisterSignals(src, list(
-		COMSIG_LIVING_SET_BUCKLED,
 		SIGNAL_ADDTRAIT(TRAIT_IGNORE_ELEVATION),
 		SIGNAL_REMOVETRAIT(TRAIT_IGNORE_ELEVATION),
 	), PROC_REF(on_surface_elevation_state_changed))
@@ -1218,7 +1222,7 @@ default behaviour is:
 			if(!above_turf?.can_look_through())
 				continue
 			var/image/point_up = image(icon = 'icons/hud/mob/generic.dmi', icon_state = "arrow_up", loc = T)
-			SET_PLANE(point_up, GAME_PLANE, T)
+			SET_PLANE_EXPLICIT(point_up, ABOVE_LIGHTING_PLANE, T)
 			point_up.layer = POINTER_LAYER
 			viewer_client?.images += point_up
 			addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(remove_image_from_client), point_up, viewer_client), 3 SECONDS)

@@ -927,8 +927,10 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	set name = "Change View Range"
 	set desc = "Switches between 1x and custom views"
 
-	if(view == world.view)
-		var/view_assignment = tgui_input_list(usr, "Select view range:", "View Range", 7) in list(1,2,3,4,5,6,7,8,9,10,11,12,13,14,128)
+	if(views_equal(view, world.view))
+		var/view_assignment = tgui_input_list(src, "Select view range:", "View Range", list(1,2,3,4,5,6,7,8,9,10,11,12,13,14,128), 7)
+		if(isnull(view_assignment))
+			return
 		change_view(view_assignment)
 	else
 		change_view(world.view)

@@ -106,6 +106,8 @@
 		set_default_attack(species.unarmed_attacks[1])
 
 /mob/living/carbon/human/Destroy(force)
+	invalidate_quirk_circulation_cache()
+	quirk_circulation_sources = null
 	QDEL_NULL(strip_menu)
 	ghost_spawner = null
 	QDEL_NULL(pending_skills_menu)
@@ -525,14 +527,14 @@
 		shock_damage *= 0.4
 		playsound(loc, SFX_SPARKS, 50, 1, -1)
 
-	if (effective_shock_damage > 18)
+	if (effective_shock_damage > 32) //32 because baton headshots deal extra damage, and IPCs take extra burn.
 		visible_message(
 		SPAN_WARNING("[src] was shocked by the [source]!"),
 		SPAN_DANGER("You feel a powerful shock course through your body!"),
 		SPAN_WARNING("You hear a heavy electrical crack.")
 		)
-		Stun(10)//This should work for now, more is really silly and makes you lay there forever
-		Weaken(10)
+		Stun(2) //Just long enough to stop you electrocuting yourself twice on a grille.
+		Weaken(2)
 
 	else if (effective_shock_damage > 1)
 		visible_message(
@@ -1502,6 +1504,8 @@
 		holder_type = null
 
 	species = GLOB.all_species[new_species]
+	if(!isipc(src))
+		ipc_custom_model = null
 
 	if(species.language)
 		add_language(species.language)

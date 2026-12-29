@@ -252,6 +252,8 @@ This saves us from having to call add_fingerprint() any time something is put in
 	var/datum/inventory_slot/inv_slot = LAZYACCESS(held_item_slots, slot)
 	if(inv_slot && !inv_slot.holding)
 		W.forceMove(src)
+		if(QDELETED(W))
+			return FALSE
 		inv_slot.holding = W
 		W.screen_loc = get_held_item_screen_loc(slot)
 		W.hud_layerise()
@@ -269,6 +271,8 @@ This saves us from having to call add_fingerprint() any time something is put in
 		return
 
 	W.forceMove(src)
+	if(QDELETED(W))
+		return FALSE
 
 	switch(slot)
 		if(slot_back_str)

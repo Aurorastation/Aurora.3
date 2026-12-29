@@ -288,12 +288,17 @@
 	var/reciever = user
 	if(remote)
 		reciever = src
+	var/obj/item/cell/cell = get_cell(TRUE)
 	if(power == MECH_POWER_TRANSITION)
 		to_chat(reciever, SPAN_NOTICE("Power transition in progress. Please wait."))
 	else if(power == MECH_POWER_ON) //Turning it off is instant
 		power = MECH_POWER_OFF
 		update_emp_protection()
-	else if(get_cell(TRUE)?.check_charge(1000)) //Check if we have enough charge to power on
+	else if(!cell)
+		to_chat(reciever, SPAN_WARNING("Error: No power cell was detected."))
+	else if(!cell.check_charge(1000))
+		to_chat(reciever, SPAN_WARNING("Error: Insufficient charge to power on."))
+	else
 		//Start power up sequence
 		power = MECH_POWER_TRANSITION
 		playsound(src, 'sound/mecha/powerup.ogg', 50, 0)
@@ -306,9 +311,7 @@
 			to_chat(reciever, SPAN_WARNING("You abort the powerup sequence."))
 			power = MECH_POWER_OFF
 			update_emp_protection()
-		refresh_hud()
-	else
-		to_chat(reciever, SPAN_WARNING("Error: No power cell was detected."))
+	refresh_hud()
 
 /obj/item/radio/exosuit
 	uses_device_cell = FALSE
