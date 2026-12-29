@@ -147,7 +147,7 @@
 		if(organ_damage > 0)
 			issues += "[M.name] ([round(organ_damage)] dmg)"
 	if(length(issues))
-		to_chat(H, SPAN_MACHINE_WARNING("<b>System Diagnostic:</b> Damaged internals detected — [english_list(issues)]."))
+		to_chat(H, SPAN_MACHINE_WARNING("<b>System Diagnostic:</b> Damaged internals detected â€” [english_list(issues)]."))
 		if(skill_level >= SKILL_LEVEL_PROFESSIONAL && world.time >= next_emergency_reserve)
 			trigger_failsafe(H)
 	else
