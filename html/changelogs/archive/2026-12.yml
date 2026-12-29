@@ -922,3 +922,40 @@
   rattydew:
   - rscadd: Replaced the ghost sprite - presently only player-facing via the Storyteller
       mob - with a more detailed variant which was already in the code.
+2026-12-29:
+  Hellfirejag:
+  - balance: Tweaked the skills provided by all of the Science related educations
+      to provide a wider range of basic skills, plus guaranteeing basic shuttle piloting
+      for scientists.
+  - rscadd: All Command jobs and other roles that previously hard-required piloting
+      skills no longer do so. Characters that spawn as those roles can always operate
+      ship and shuttle consoles (poorly, if uninvested in the skill).
+  - rscadd: 'Pilot: Spacecraft now continuously scales combat maneuver startup delays
+      and cooldowns, thruster power efficiency, manual overmap steering accuracy,
+      active helm meteor wave evasion, and shuttle warmup times and fuel consumption.'
+  - rscdel: Removed the random 13-second lockout when unfamiliar characters open shuttle
+      consoles.
+  - bugfix: Fixed helm burns ignoring confusion checks.
+  TheGreyWolf:
+  - rscadd: Several quirks from origins are now mandatory.
+  - rscadd: Changed how quirks from origins are displayed in the origin description.
+  - rscadd: Added alcohol weakness, drug weakness, pain weakness, spice weakness and
+      brittle bones quirks.
+  - rscadd: Added gigantism and dwarfism quirks.
+  - bugfix: Prevented certain quirk combinations from slowly killing people.
+  - refactor: Changed how quirks from origins are handled.
+  - bugfix: Fixed some reversed checks with the athletic and frail quirks.
+  - rscadd: The frail quirk now gives a point.
+  - bugfix: Crawling no longer adjusts ones height offset.
+  - bugfix: Crates now take two hands to lift again.
+  - bugfix: Fixed emissives turning black when walking up and down stairs.
+  - bugfix: Fixed issues with crates and cargo on the cargo trolleys, including layers
+      and smoothing.
+  - bugfix: Crowbars and other crowbar-like tools will no longer pry floor grilles
+      open on harm intent.
+  - bugfix: Fixed colorblindness being applied several times.
+  - bugfix: Cuffs no longer stops people from trying to stand up.
+  Wowzewow (Wezzy):
+  - bugfix: Fixes rig pieces not inheriting colors.
+  kano:
+  - bugfix: Fixes being able to spam click with tools for certain actions.
