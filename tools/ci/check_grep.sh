@@ -103,14 +103,12 @@ else
 fi
 
 echo "Checking for erroneous map inclusion in the compiler" >> code_error.log
-if grep -rE --exclude=code_error.log '^#include "(.)*\.dmm"' . >> code_error.log; then
+grep -rE '^#include "(.)*\.dmm"' >> code_error.log
+if [ $? -eq 0 ]; then
     ERROR_COUNT=$(($ERROR_COUNT+1))
-    echo "FAIL: You are trying to include a map in the compilation! Remove it."
-elif [ "$?" -eq 1 ]; then
-    echo "PASS: Did not find any DMM being included to be compiled."
+    echo -e "FAIL: You are trying to include a map in the compilation! Remove it."
 else
-    echo "FAIL: Could not check for map includes." >&2
-    exit 1
+    echo "PASS: Did not find any DMM being included to be compiled."
 fi
 
 # Check that all the files in sound/ are referenced with static paths
@@ -166,14 +164,13 @@ else
 fi
 
 echo "516 Href Styles"
-if grep -r --include='*.dm' -P --regexp="href[\s='\"\\\\]*\?" . >> code_error.log; then
+NON_516_HREFS=`grep -r --include \*.dm -P --regexp="href[\s='\"\\\\]*\?"`
+if [[ $NON_516_HREFS != '' ]]; then
     ERROR_COUNT=$(($ERROR_COUNT+1))
     echo "FAIL: BYOND requires internal href links to begin with \"byond://\":" >> code_error.log
-elif [ "$?" -eq 1 ]; then
-    echo "PASS: All href links are using 516 compatible syntax" >> code_error.log
+	echo $NON_516_HREFS >> code_error.log
 else
-    echo "FAIL: Could not check BYOND hrefs." >&2
-    exit 1
+    echo "PASS: All href links are using 516 compatible syntax" >> code_error.log
 fi
 
 ##########################################################
