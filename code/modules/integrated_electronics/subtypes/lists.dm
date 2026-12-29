@@ -879,6 +879,13 @@
 	)
 	spawn_flags = IC_SPAWN_DEFAULT|IC_SPAWN_RESEARCH
 
+/proc/cmp_ic_numeric_asc(a, b)
+	if(isnull(a))
+		return isnull(b) ? 0 : 1
+	if(isnull(b))
+		return -1
+	return cmp_numeric_asc(a, b)
+
 /obj/item/integrated_circuit/list/list_sort/do_work()
 	var/list/input_list = get_pin_data(IC_INPUT, 1)
 	var/ascending = get_pin_data(IC_INPUT, 2)
@@ -887,7 +894,16 @@
 		input_list = list()
 
 	var/list/sorted_list = input_list.Copy()
-	sortTim(sorted_list, /proc/cmp_text_asc)
+	var/is_numeric_list = TRUE
+	for(var/value in sorted_list)
+		if(!isnull(value) && !isnum(value))
+			is_numeric_list = FALSE
+			break
+
+	if(is_numeric_list)
+		sortTim(sorted_list, /proc/cmp_ic_numeric_asc)
+	else
+		sortTim(sorted_list, /proc/cmp_text_asc)
 
 	if(!ascending)
 		sorted_list = reverseList(sorted_list)
