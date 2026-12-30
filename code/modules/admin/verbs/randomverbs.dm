@@ -1076,7 +1076,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	set name = "Toggle random events on/off"
 
 	set desc = "Toggles random events such as meteors, black holes, blob (but not space dust) on/off"
-	if(check_rights(R_SERVER) || isstoryteller(usr))
+	if(check_rights(R_SERVER) || usr.client?.has_storyteller_access())
 		if(!GLOB.config.allow_random_events)
 			GLOB.config.allow_random_events = 1
 			to_chat(usr, "Random events enabled")
@@ -1181,7 +1181,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	set category = "Special Verbs.Narration/Messaging"
 	set name = "Toggle Random Radio Transmissions & Lore Radios"
 
-	if(!check_rights(R_MOD) && !isstoryteller(usr))
+	if(!check_rights(R_MOD) && !usr.client?.has_storyteller_access())
 		to_chat("Only admins and storytellers can use this verb.")
 		return
 
@@ -1203,7 +1203,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	set name = "Send Radio Transmission"
 	set desc = "Sends a single radio transmission with a given frequency, speaker, and language."
 
-	if(!check_rights(R_MOD) && !isstoryteller(usr))
+	if(!check_rights(R_MOD) && !usr.client?.has_storyteller_access())
 		to_chat("Only admins and storytellers can use this verb.")
 		return
 

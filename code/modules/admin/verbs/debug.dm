@@ -204,6 +204,9 @@
 	set desc = "Direct intervention"
 
 	if(!check_rights(R_DEBUG|R_ADMIN|R_DEV|R_FUN))	return
+	if(isstoryteller(mob))
+		storyteller_take_control(M)
+		return
 	if(M.ckey)
 		if(tgui_alert(usr, "This mob is being controlled by [M.ckey]. Are you sure you wish to assume control of it? [M.ckey] will be made a ghost.", , list("Yes", "No")) != "Yes")
 			return

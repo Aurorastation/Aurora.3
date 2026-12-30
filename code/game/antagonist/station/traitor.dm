@@ -21,7 +21,7 @@ GLOBAL_DATUM(traitors, /datum/antagonist/traitor)
 /datum/antagonist/traitor/Topic(href, href_list)
 	if (..())
 		return
-	if(!check_rights(R_ADMIN))
+	if(!check_rights(R_ADMIN, FALSE) && !usr.client?.has_storyteller_access())
 		return
 
 	if(href_list["spawn_uplink"])

@@ -409,8 +409,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		src.InitPrefs()
 		src.InitUI()
 		mob.LateLogin()
-		if(isnewplayer(mob) || isobserver(mob))
-			SSodyssey?.restore_disconnected_storyteller(src)
+		SSodyssey?.restore_disconnected_storyteller(src)
 
 	send_resources()
 

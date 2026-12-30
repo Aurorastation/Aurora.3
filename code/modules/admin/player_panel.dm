@@ -56,7 +56,14 @@
 
 /datum/tgui_module/moderator/shared/check_antagonists
 
+/datum/tgui_module/moderator/shared/check_antagonists/ui_status(mob/user, datum/ui_state/state)
+	if(user.client?.holder || user.client?.has_storyteller_access())
+		return ..()
+	return UI_CLOSE
+
 /datum/tgui_module/moderator/shared/check_antagonists/ui_interact(mob/user, datum/tgui/ui)
+	if(ui_status(user, ui_state(user)) == UI_CLOSE)
+		return
 	if (!SSticker || SSticker.current_state < GAME_STATE_PLAYING)
 		tgui_alert(user, "The game hasn't started yet!")
 		return
@@ -68,6 +75,9 @@
 
 /datum/tgui_module/moderator/shared/check_antagonists/ui_data(mob/user)
 	var/list/data = list()
+	data["can_manage_players"] = !!user.client?.holder
+	data["can_manage_evacuation"] = check_rights(R_ADMIN, FALSE, user)
+	data["can_manage_antagonists"] = !!user.client?.has_storyteller_access()
 	data["gamemode"] = SSticker.mode.name
 	data["round_duration"] = get_round_duration_formatted()
 	data["evacuation_is_idle"] = GLOB.evacuation_controller.is_idle()
@@ -111,6 +121,11 @@
 		return
 
 	var/client/C = usr.client
+	if(action == "manage_antagonist" && C?.has_storyteller_access())
+		var/mob/target = locate(params["target"])
+		if(istype(target) && target.mind && player_is_antag(target.mind))
+			C.storyteller_edit_antagonist(target)
+			return TRUE
 	if(!C || !C.holder)
 		return
 

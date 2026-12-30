@@ -9,9 +9,6 @@
 // - SoundScopes
 */
 
-/client
-	var/bst_cooldown	// So people can't spam BSTs.
-
 /client/proc/bst_spawn_cooldown()
 	bst_cooldown = null
 
@@ -24,11 +21,13 @@
 		to_chat(src, "You've used this verb too recently, please wait a moment before trying again.")
 		return
 
-	if(!check_rights(R_DEV|R_ADMIN) && !isstoryteller(src.mob))
-		return
-
-	if(!holder && !isstoryteller(src.mob))
-		return //how did they get here?
+	var/mob/abstract/ghost/storyteller/storyteller = mob
+	if(!istype(storyteller))
+		if(has_storyteller_access())
+			to_chat(src, SPAN_WARNING("Return to your storyteller form before spawning a Bluespace Technician."))
+			return
+		if(!check_rights(R_DEV|R_ADMIN))
+			return
 
 	if(!ROUND_IS_STARTED)
 		to_chat(src, SPAN_ALERT("The game hasn't started yet!"))
@@ -36,15 +35,17 @@
 
 	bst_cooldown = TRUE
 
-	//I couldn't get the normal way to work so this works.
-	//This whole section looks like a hack, I don't like it.
-	var/T = get_turf(usr)
-	var/mob/living/carbon/human/bst/bst = new(T)
-	if(isliving(mob) || isstoryteller(mob))
-		bst.original_mob = WEAKREF(mob)
-
+	var/mob/living/carbon/human/bst/bst = new(get_turf(mob))
 	bst.anchored = 1
-	bst.ckey = usr.ckey
+	if(istype(storyteller))
+		if(!storyteller.take_control(bst))
+			bst_cooldown = null
+			qdel(bst)
+			return
+	else
+		if(isliving(mob))
+			bst.original_mob = WEAKREF(mob)
+		transfer_key_to_mob(bst)
 	bst.name = "Bluespace Technician"
 	bst.real_name = "Bluespace Technician"
 	bst.voice_name = "Bluespace Technician"
@@ -119,9 +120,7 @@
 	addtimer(CALLBACK(src, PROC_REF(bst_post_spawn), bst), 5)
 	addtimer(CALLBACK(src, PROC_REF(bst_spawn_cooldown)), 5 SECONDS)
 
-	bst.client.init_verbs()
-
-	bst.client.init_verbs()
+	init_verbs()
 
 	LOG_DEBUG("Bluespace Tech Spawned: X:[bst.x] Y:[bst.y] Z:[bst.z] User:[src]")
 
@@ -143,7 +142,7 @@
 	universal_understand = 1
 	status_flags = GODMODE|NOFALL
 
-	/// The BST's original mob. Moved here from /datum/holder to support storytellers.
+	/// The admin's original living mob, if they spawned this BST while alive.
 	var/datum/weakref/original_mob
 
 /mob/living/carbon/human/bst/LateLogin()
@@ -151,20 +150,11 @@
 	if(client)
 		RegisterSignal(client, COMSIG_CLIENT_DISCONNECT, PROC_REF(on_client_disconnect), override = TRUE)
 
-/mob/living/carbon/human/bst/Logout()
-	. = ..()
-	var/mob/abstract/ghost/storyteller/storyteller = original_mob?.resolve()
-	if(istype(storyteller))
-		storyteller.queue_slot_release()
-
 /mob/living/carbon/human/bst/proc/on_client_disconnect(client/disconnecting_client)
 	SIGNAL_HANDLER
 	if(disconnecting_client.mob != src)
 		return
 
-	var/mob/abstract/ghost/storyteller/storyteller = original_mob?.resolve()
-	if(istype(storyteller))
-		storyteller.begin_disconnect_grace()
 	addtimer(CALLBACK(src, PROC_REF(despawn_after_disconnect)), 1 TICKS)
 
 /mob/living/carbon/human/bst/proc/despawn_after_disconnect()
@@ -200,6 +190,8 @@
 	playsound(src, SFX_SPARKS, 100, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
 	QDEL_IN(src, 10)
 	animate(src, alpha = 0, time = 9, easing = QUAD_EASING)
+	if(client?.return_to_storyteller())
+		return
 	if(key)
 		var/mob/origin = original_mob?.resolve()
 		if(origin)
@@ -354,6 +346,10 @@
 	set name = "Teleport out"
 	set desc = "Jump into bluespace and continue wherever you left off. Deletes the BSTech and returns to your original mob if you have one."
 	set category = "BST"
+
+	if(client?.return_to_storyteller())
+		suicide()
+		return
 
 	var/mob/origin = original_mob?.resolve()
 	if(origin)

@@ -532,6 +532,12 @@ GLOBAL_LIST_INIT(admin_verbs_cciaa, list(
 ))
 
 GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
+	/client/proc/storyteller_take_control,
+	/client/proc/storyteller_return,
+	/client/proc/storyteller_odyssey_panel,
+	/client/proc/storyteller_event_manager_panel,
+	/client/proc/check_antagonists,
+	/client/proc/storyteller_edit_antagonist,
 	/client/proc/toggle_view_range,		/*changes how far we can see*/
 	/client/proc/jumptozlevel,
 	/client/proc/jumptoshuttle,
@@ -543,7 +549,6 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	/client/proc/jumptoturf,			/*allows us to jump to a specific turf*/
 	/client/proc/check_ai_laws,			//shows AI and borg laws,
 	/client/proc/manage_silicon_laws,
-	/client/proc/odyssey_panel,
 	/client/proc/damage_menu,
 	/client/proc/change_human_appearance_admin,	// Allows an admin to change the basic appearance of human-based mobs ,
 	/client/proc/change_security_level,
@@ -553,7 +558,6 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	/client/proc/clear_toxins,
 	/datum/admins/proc/call_supply_drop,
 	/datum/admins/proc/call_drop_pod,
-	/client/proc/event_manager_panel,
 	/client/proc/toggle_random_events,
 	/client/proc/toggle_random_radio_transmissions,
 	/client/proc/radio_transmission,
@@ -602,11 +606,70 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	remove_verb(src, GLOB.debug_verbs)
 	add_aooc_if_necessary()
 
+/// Checks whether this client is a storyteller or is controlling their assigned event mob.
+/client/proc/has_storyteller_access()
+	SHOULD_NOT_SLEEP(TRUE)
+
+	if(isstoryteller(mob))
+		return TRUE
+
+	var/mob/abstract/ghost/storyteller/storyteller = storyteller_slot?.resolve()
+	return storyteller && mob && storyteller.controlled_mob?.resolve() == mob && ckey(storyteller.mind?.key) == ckey
+
 /client/proc/add_storyteller_verbs()
 	SHOULD_NOT_SLEEP(TRUE)
 
-	if(isstoryteller(src.mob))
-		add_verb(src, GLOB.admin_verbs_storyteller)
+	if(!has_storyteller_access())
+		return
+
+	var/list/missing_verbs = GLOB.admin_verbs_storyteller - verbs
+	if(length(missing_verbs))
+		add_verb(src, missing_verbs)
+
+/client/proc/storyteller_take_control(mob/living/target in GLOB.mob_list)
+	set name = "Take Control of Mob"
+	set category = "Storyteller"
+
+	var/mob/abstract/ghost/storyteller/storyteller = mob
+	if(istype(storyteller) && usr == mob)
+		storyteller.take_control(target)
+
+/client/proc/storyteller_odyssey_panel()
+	set name = "Odyssey Panel"
+	set category = "Storyteller"
+
+	if(has_storyteller_access())
+		SSodyssey.ui_interact(mob)
+
+/client/proc/storyteller_return()
+	set name = "Return to Storyteller"
+	set category = "Storyteller"
+
+	if(usr != mob || !storyteller_slot || !has_storyteller_access())
+		return
+
+	var/mob/living/carbon/human/bst/technician = mob
+	if(istype(technician))
+		technician.bstquit()
+		return
+
+	var/mob/living/silicon/robot/bluespace/robot = mob
+	if(istype(robot))
+		robot.bstquit()
+		return
+
+	return_to_storyteller()
+
+/// Return from an event mob to this client's reserved storyteller slot.
+/client/proc/return_to_storyteller()
+	var/mob/abstract/ghost/storyteller/storyteller = storyteller_slot?.resolve()
+	if(!storyteller || storyteller.client || !has_storyteller_access())
+		return FALSE
+
+	log_admin("[key] released storyteller control of [mob] ([mob.type]).")
+	transfer_key_to_mob(storyteller)
+	init_verbs()
+	return TRUE
 
 /client/proc/hide_most_verbs()//Allows you to keep some functionality while hiding some verbs
 	set name = "Adminverbs - Hide Most"
@@ -697,11 +760,22 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 /client/proc/check_antagonists()
 	set name = "Check Antagonists"
 	set category = "Admin.Player Info"
-	if(holder)
+	if(holder || has_storyteller_access())
 		var/static/datum/tgui_module/moderator/shared/check_antagonists/global_check_antags = new()
 		global_check_antags.ui_interact(usr)
 	feedback_add_details("admin_verb","CHA") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 	return
+
+/client/proc/storyteller_edit_antagonist(mob/target in GLOB.mob_list)
+	set name = "Manage Antagonist"
+	set category = "Storyteller"
+
+	if(!has_storyteller_access() || usr != mob)
+		return
+	if(!istype(target) || QDELETED(target) || !target.mind)
+		to_chat(src, SPAN_WARNING("Choose a mob with a mind."))
+		return
+	target.mind.edit_memory()
 
 /client/proc/odyssey_panel()
 	set name = "View Odyssey Panel"
@@ -904,7 +978,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 /client/proc/check_ai_laws()
 	set name = "Check AI Laws"
 	set category = "Admin.Player Info"
-	if(holder || isstoryteller(src.mob))
+	if(holder || has_storyteller_access())
 		src.holder.output_ai_laws()
 
 /client/proc/rename_silicon()
@@ -926,7 +1000,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	set name = "Manage Silicon Laws"
 	set category = "Admin"
 
-	if(check_rights(R_ADMIN) || isstoryteller(src.mob))
+	if(check_rights(R_ADMIN) || has_storyteller_access())
 		var/mob/living/silicon/S = input("Select silicon.", "Manage Silicon Laws") as null|anything in GLOB.silicon_mob_list
 		if(!S) return
 
@@ -940,7 +1014,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	set desc = "Allows you to change the mob appearance"
 	set category = "Admin"
 
-	if(check_rights(R_FUN) || isstoryteller(src.mob))
+	if(check_rights(R_FUN) || has_storyteller_access())
 		var/mob/living/carbon/human/H = tgui_input_list(usr, "Select mob.", "Change Mob Appearance - Self", GLOB.human_mob_list)
 		if(!H) return
 
@@ -976,7 +1050,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	set desc = "Sets the station's security level"
 	set category = "Admin"
 
-	if(check_rights(R_ADMIN) || isstoryteller(src.mob))
+	if(check_rights(R_ADMIN) || has_storyteller_access())
 		var/sec_level = tgui_input_list(usr, "It's currently code [get_security_level()].", "Select Security Level", list("green", "blue", "red", "yellow", "delta") - get_security_level())
 		var/msg = tgui_alert(usr, "Switch from code [get_security_level()] to code [sec_level]?", "Security Level", list("Yes","No"))
 		if(msg == "Yes")
@@ -997,7 +1071,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	set name = "Edit Appearance"
 	set category = "Fun"
 
-	if(check_rights(R_FUN) || isstoryteller(src.mob))
+	if(check_rights(R_FUN) || has_storyteller_access())
 		var/mob/living/carbon/human/selected_human = input("Select mob.", "Edit Appearance") as null|anything in GLOB.human_mob_list
 
 		if(!istype(selected_human, /mob/living/carbon/human))

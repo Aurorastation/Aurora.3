@@ -10,6 +10,9 @@ export type RoundData = {
   time_left: number;
   waiting_to_leave: BooleanLike;
   round_delayed: BooleanLike;
+  can_manage_players: BooleanLike;
+  can_manage_evacuation: BooleanLike;
+  can_manage_antagonists: BooleanLike;
 
   antagonist_types: string[];
   antagonists: Antagonist[];
@@ -45,7 +48,9 @@ export const RoundStatus = (props) => {
               {data.round_duration}
             </LabeledList.Item>
             <LabeledList.Item label="Evacuation">
-              {data.evacuation_is_idle ? (
+              {!data.can_manage_evacuation ? (
+                data.evacuation_is_idle ? 'Idle' : 'In progress'
+              ) : data.evacuation_is_idle ? (
                 <Button
                   content="Call"
                   icon="exclamation-triangle"
@@ -96,25 +101,37 @@ export const Antagonists = (props) => {
                       ''
                     )}
                   </Table.Cell>
-                  <Table.Cell>
-                    <Button
-                      content="PM"
-                      onClick={() =>
-                        act('private_message', {
-                          private_message: antag.ref,
-                        })
-                      }
-                    />
-                    |{' '}
-                    <Button
-                      content="PP"
-                      onClick={() =>
-                        act('show_player_panel', {
-                          show_player_panel: antag.ref,
-                        })
-                      }
-                    />
-                  </Table.Cell>
+                  {!!data.can_manage_antagonists && (
+                    <Table.Cell>
+                      <Button
+                        content="Manage"
+                        onClick={() =>
+                          act('manage_antagonist', { target: antag.ref })
+                        }
+                      />
+                    </Table.Cell>
+                  )}
+                  {!!data.can_manage_players && (
+                    <Table.Cell>
+                      <Button
+                        content="PM"
+                        onClick={() =>
+                          act('private_message', {
+                            private_message: antag.ref,
+                          })
+                        }
+                      />
+                      |{' '}
+                      <Button
+                        content="PP"
+                        onClick={() =>
+                          act('show_player_panel', {
+                            show_player_panel: antag.ref,
+                          })
+                        }
+                      />
+                    </Table.Cell>
+                  )}
                 </Table.Row>
               ))}
           </Table>

@@ -160,7 +160,7 @@
 	set desc = "Call an immediate drop pod on your location."
 	set name = "Call Drop Pod"
 
-	if(check_rights(R_FUN) || isstoryteller(usr))
+	if(check_rights(R_FUN) || usr.client?.has_storyteller_access())
 		var/client/selected_player
 		var/mob/living/spawned_mob
 		var/list/spawned_mobs = list()

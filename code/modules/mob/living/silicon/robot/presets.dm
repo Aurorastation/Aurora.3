@@ -26,7 +26,7 @@
 	scrambled_codes = TRUE
 	status_flags = GODMODE|NOFALL
 
-	/// The BST's original mob. Moved here from /datum/holder to support storytellers.
+	/// The original mob to return to when leaving this shell.
 	var/mob/original_mob
 
 /mob/living/silicon/robot/bluespace/Destroy(force)
@@ -72,6 +72,9 @@
 	spark(src, 5, GLOB.alldirs)
 	QDEL_IN(src, 10)
 	animate(src, alpha = 0, time = 9, easing = QUAD_EASING)
+
+	if(client?.return_to_storyteller())
+		return
 
 	if(key)
 		if(original_mob)

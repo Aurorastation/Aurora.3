@@ -17,6 +17,8 @@
 	var/turf/storyteller_spawn_turf
 	/// Timer ID for releasing the slot after a disconnect.
 	var/disconnect_timer
+	/// The event mob currently controlled by this storyteller.
+	var/datum/weakref/controlled_mob
 
 /mob/abstract/ghost/storyteller/Initialize()
 	. = ..()
@@ -24,6 +26,7 @@
 	SSghostroles.add_spawn_atom("storyteller", src)
 
 /mob/abstract/ghost/storyteller/Destroy()
+	clear_controlled_mob()
 	SSodyssey.remove_storyteller(src)
 	GLOB.storytellers.remove_antagonist(mind)
 	SSghostroles.remove_spawn_atom("storyteller", src)
@@ -35,6 +38,8 @@
 	if(!C)
 		return
 
+	clear_controlled_mob()
+	C.storyteller_slot = null
 	if(disconnect_timer)
 		deltimer(disconnect_timer)
 		disconnect_timer = null
@@ -67,7 +72,7 @@
 
 /mob/abstract/ghost/storyteller/proc/on_client_disconnect(client/disconnecting_client)
 	SIGNAL_HANDLER
-	if(disconnecting_client.mob == src)
+	if(disconnecting_client.mob == src || disconnecting_client.mob == controlled_mob?.resolve())
 		begin_disconnect_grace()
 
 /// Reserve the slot for this account until the SSD grace period expires.
@@ -87,12 +92,13 @@
 		return
 
 	var/client/previous_client = GLOB.directory[ckey(mind.key)]
-	var/mob/living/carbon/human/bst/technician = previous_client?.mob
-	if(istype(technician) && technician.original_mob?.resolve() == src)
+	if(previous_client && previous_client.mob == controlled_mob?.resolve())
 		return
 
-	if(previous_client && !previous_client.holder && !isstoryteller(previous_client.mob))
+	if(previous_client && !previous_client.has_storyteller_access())
 		remove_verb(previous_client, GLOB.admin_verbs_storyteller)
+		previous_client.storyteller_slot = null
+		previous_client.add_admin_verbs()
 		previous_client.init_verbs()
 
 	var/turf/spawn_turf = storyteller_spawn_turf || get_turf(src)
@@ -196,11 +202,45 @@
 /mob/abstract/ghost/storyteller/can_ztravel(direction)
 	return TRUE
 
-/mob/abstract/ghost/storyteller/verb/odyssey_panel()
-	set name = "Odyssey Panel"
-	set category = "Storyteller"
+/// Transfer this storyteller's client into an unclaimed event mob.
+/mob/abstract/ghost/storyteller/proc/take_control(mob/living/target)
+	var/client/storyteller_client = client
+	if(!storyteller_client || !mind || QDELETED(src))
+		return FALSE
+	if(!isliving(target) || QDELETED(target) || target.stat == DEAD || target.client || target.key || target.mind?.key)
+		to_chat(storyteller_client, SPAN_WARNING("Choose a living mob without a player assigned to it."))
+		return FALSE
 
-	SSodyssey.ui_interact(src)
+	storyteller_client.storyteller_slot = WEAKREF(src)
+	controlled_mob = WEAKREF(target)
+	RegisterSignal(target, COMSIG_MOB_LOGOUT, PROC_REF(on_controlled_mob_logout))
+	log_admin("[storyteller_client.key] took storyteller control of [target] ([target.type]).")
+	message_admins("[storyteller_client.key] took storyteller control of [target] ([target.type]).")
+	storyteller_client.transfer_key_to_mob(target)
+	storyteller_client.add_storyteller_verbs()
+	storyteller_client.init_verbs()
+	return TRUE
+
+/mob/abstract/ghost/storyteller/proc/on_controlled_mob_logout()
+	SIGNAL_HANDLER
+	queue_slot_release()
+
+/// Release the event mob's temporary account association after the client has left it.
+/mob/abstract/ghost/storyteller/proc/clear_controlled_mob()
+	var/mob/living/target = controlled_mob?.resolve()
+	controlled_mob = null
+	if(!target)
+		return
+
+	UnregisterSignal(target, COMSIG_MOB_LOGOUT)
+	if(target.client)
+		return
+	var/storyteller_ckey = ckey(mind?.key)
+	if(storyteller_ckey && target.ckey == storyteller_ckey)
+		target.key = null
+	if(storyteller_ckey && ckey(target.mind?.key) == storyteller_ckey)
+		target.mind.key = null
+		target.mind.active = FALSE
 
 /**
  * Currently whitelisted in the config behind the head of staff whitelist.
