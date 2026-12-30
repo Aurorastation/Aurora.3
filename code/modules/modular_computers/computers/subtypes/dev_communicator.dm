@@ -72,7 +72,6 @@
 		return FALSE
 	active_program = communicator_app
 	update_icon()
-	update_worn_icon()
 	return TRUE
 
 /obj/item/modular_computer/handheld/communicator/try_install_component(mob/living/user, obj/item/computer_hardware/hardware, found = FALSE)
@@ -97,14 +96,12 @@
 	. = ..()
 	unread_notification = TRUE
 	update_icon()
-	update_worn_icon()
 
 /obj/item/modular_computer/handheld/communicator/ui_interact(mob/user, datum/tgui/ui)
 	. = ..()
 	if(unread_notification)
 		unread_notification = FALSE
 		update_icon()
-		update_worn_icon()
 
 /// Release the native map while retaining the approved video session.
 /obj/item/modular_computer/handheld/communicator/ui_close(mob/user)
@@ -141,7 +138,7 @@
 
 /obj/item/modular_computer/handheld/communicator/watch
 	name = "video commwatch"
-	desc = "A smartwatch sold by a consumer electronics subsidiary of NanoTrasen, it has a front-facing camera allowing for video calls."
+	desc = "A smartwatch sold by a consumer electronics subsidiary of NanoTrasen, it has a small camera allowing for video calls."
 	communicator_tier = COMMUNICATOR_TIER_VIDEO
 	slot_flags = SLOT_WRISTS
 	icon = 'icons/obj/modular_computers/communicator_watch.dmi'
@@ -174,10 +171,35 @@
 	user.equip_to_slot_if_possible(src, S.slot_id)
 	add_fingerprint(user)
 
+// Rendering overrides for the communicator watch subtype in PR #24024.
+/obj/item/modular_computer/handheld/communicator/watch/update_icon()
+    . = ..()
+    update_worn_icon()
+
+/obj/item/modular_computer/handheld/communicator/watch/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot, main_call = TRUE)
+    var/image/watch_overlay = ..()
+    if(!watch_overlay || slot != slot_wrists_str || !enabled || health <= broken_damage || !active_program?.program_icon_state)
+        return watch_overlay
+
+    var/screen_state = "[active_program.program_icon_state][WORN_WRISTS]"
+    if(!(screen_state in GLOB.mob_icon_icon_states[mob_icon]))
+        return watch_overlay
+
+    // Use the same species offsets and centering as the watch body.
+    var/image/screen_overlay = ..(H, mob_icon, screen_state, slot, FALSE)
+    if(screen_overlay)
+        // Paint should tint the watch body, not its display.
+        screen_overlay.color = null
+        watch_overlay.AddOverlays(screen_overlay)
+    return watch_overlay
+
 /obj/item/modular_computer/handheld/communicator/watch/holographic
 	name = "holographic commwatch"
 	desc = "An very high-end and expensive Elyran smartwatch with a holographic display. It also has an external projector, allowing holo-calls with other compatible devices."
 	communicator_tier = COMMUNICATOR_TIER_HOLOGRAPHIC
+	icon = 'icons/obj/modular_computers/communicator_watch_holo.dmi'
+	icon_state = "commwatch"
+	item_state = "commwatch"
 
 /// Portable cradle for a department landline. The handpiece holds the actual computer.
 /obj/item/communicator_landline

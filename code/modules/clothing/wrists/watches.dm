@@ -50,12 +50,6 @@
 	icon_state = "watch_gold"
 	item_state = "watch_gold"
 
-/obj/item/clothing/wrists/watch/holo
-	desc = "It's a GaussIo ZeitMeister with a holographic screen."
-	desc_extended = "The latest Elyran technology!"
-	icon_state = "watch_holo"
-	item_state = "watch_holo"
-
 /obj/item/clothing/wrists/watch/leather
 	desc = "It's a GaussIo ZeitMeister, a finely tuned wristwatch encased in leather."
 	desc_extended = "Made from real synth leather."
