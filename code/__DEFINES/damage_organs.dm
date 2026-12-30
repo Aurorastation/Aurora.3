@@ -103,6 +103,9 @@
 #define BLOOD_VOLUME_BAD     60
 #define BLOOD_VOLUME_SURVIVE 30
 
+/// Lowest healthy blood oxygenation that combined quirk modifiers may produce.
+#define QUIRK_MIN_OXYGENATION 86
+
 // These control the amount of blood lost from burns. The loss is calculated so
 // that dealing just enough burn damage to kill the player will cause the given
 // proportion of their max blood volume to be lost

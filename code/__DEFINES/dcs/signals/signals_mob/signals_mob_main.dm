@@ -38,11 +38,15 @@
 
 ///From base of mob/update_movespeed():area
 #define COMSIG_MOB_MOVESPEED_UPDATED "mob_update_movespeed"
+/// After applying or resetting a pixel shift.
+#define COMSIG_MOB_PIXEL_SHIFTED "mob_pixel_shifted"
+/// A public visual emote: bubble text, excluded viewers, formatted chat text and local recipients.
+#define COMSIG_MOB_VISIBLE_EMOTE "mob_visible_emote"
 
 /// Raised on a human while calculating movement delay: (&movement_tally_modifier)
 #define COMSIG_GET_MOVEMENT_TALLY "get_movement_tally"
 
-/// Raised on a human while calculating their chance to slip: ()
+/// Raised on a human while calculating their chance to slip: (&prob_slip)
 #define COMSIG_GET_SLIP_MODIFIERS "get_slip_modifiers"
 	/// Prevents the human from slipping.
 	#define COMPONENT_PREVENT_SLIP (1<<0)
@@ -64,6 +68,9 @@
 /// From /mob/living/verb/execute_resist(). Resisting.
 #define COMSIG_MOB_RESISTED "mob_resist"
 
+/// Raised on the grabbed mob after calculating its escape chance: (&break_chance)
+#define COMSIG_GRAB_RESIST_CHANCE "grab_resist_chance"
+
 /// Sent when a mob rests.
 #define COMSIG_MOB_RESTED "mob_rested"
 
@@ -84,6 +91,18 @@
 
 /// Signal raised at the end of a mob's vision update to check if signals wish to supplement their own huds.
 #define COMSIG_MOB_UPDATE_VISION "mob_update_vision"
+
+/// Sent when a mob's sight flags change: (new_sight, old_sight)
+#define COMSIG_MOB_SIGHT_CHANGE "mob_sight_changed"
+
+/// Sent when the mob's client-color effects are refreshed.
+#define COMSIG_MOB_CLIENT_COLORS_CHANGED "mob_client_colors_changed"
+
+/// Sent when a mob's see_invisible value changes: (new_see_invisible, old_see_invisible)
+#define COMSIG_MOB_SEE_INVIS_CHANGE "mob_see_invis_changed"
+
+/// Sent after a mob's HUD has rebuilt its screen contents.
+#define COMSIG_MOB_HUD_REFRESHED "mob_hud_refreshed"
 
 /// From /mob/reset_view(): (list/view_target). Replace view_target[1] to supply a remote eye.
 #define COMSIG_MOB_RESET_VIEW "mob_reset_view"

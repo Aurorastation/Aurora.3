@@ -1,10 +1,11 @@
+import { useEffect, useRef, useState } from 'react';
 import { Box, Button, Stack, TextArea } from 'tgui-core/components';
-import React, { useEffect, useRef, useState } from 'react';
 
 import { type PaperCodeContext, renderPaperCode } from '../../papercode';
 import { sanitizePaperText } from '../../sanitize';
 
 interface TextEditorProps {
+  autoFocus?: boolean;
   height?: number | string;
   placeholder?: string;
   initial_text?: string;
@@ -23,6 +24,7 @@ interface TextEditorProps {
  *
  */
 export default function TextEditor({
+  autoFocus = false,
   height = 30,
   placeholder = 'Type something here...',
   initial_text = '',
@@ -64,7 +66,8 @@ export default function TextEditor({
 
     const selectedText = text.substring(start, end);
     const replacement = `${prefix}${selectedText}${suffix}`;
-    const newText = text.substring(0, start) + replacement + text.substring(end);
+    const newText =
+      text.substring(0, start) + replacement + text.substring(end);
 
     setText(newText);
 
@@ -105,10 +108,7 @@ export default function TextEditor({
           />
           <Button
             onClick={() =>
-              applyFormatting(
-                '[table][row][cell]',
-                '[/cell][/row][/table]',
-              )
+              applyFormatting('[table][row][cell]', '[/cell][/row][/table]')
             }
             icon="table"
             tooltip="Table"
@@ -140,6 +140,7 @@ export default function TextEditor({
 
   const textArea = (
     <TextArea
+      autoFocus={autoFocus}
       fluid
       height={height}
       maxLength={maxLength}

@@ -15,6 +15,8 @@ SUBSYSTEM_DEF(odyssey)
 	var/list/mob/living/carbon/human/actors
 	/// A list of currently spawned storytellers for easy access.
 	var/list/mob/abstract/ghost/storyteller/storytellers
+	/// In case the gamemode is not odyssey, this is how we will spawn a storyteller.
+	var/obj/effect/landmark/normal_round_storyteller/non_odyssey_storyteller_landmark
 	/// Whether or not we've sent the odyssey's roundstart report yet.
 	var/has_sent_roundstart_announcement = FALSE
 	/// The current station map's overmap object. We keep it here for convenience.

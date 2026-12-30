@@ -22,7 +22,7 @@
 		return
 
 	RegisterSignal(owner, COMSIG_PSI_MIND_POWER, PROC_REF(cancel_power), override = TRUE)
-	RegisterSignal(owner, COMSIG_PSI_CHECK_SENSITIVITY, PROC_REF(modify_sensitivity), override = TRUE)
+	REGISTER_PSI_CHECK(owner, PROC_REF(modify_sensitivity))
 	RegisterSignal(owner, COMSIG_GET_MINISTRY_MODIFIERS, PROC_REF(modify_ministry_empathy), override = TRUE)
 	RegisterSignal(owner, COMSIG_RECEIVE_MINISTRY_MODIFIERS, PROC_REF(modify_ministry_receiving), override = TRUE)
 	RegisterSignal(owner, COMSIG_GET_LEADERSHIP_MODIFIERS, PROC_REF(modify_leadership_empathy), override = TRUE)
@@ -36,7 +36,7 @@
 		return
 
 	RegisterSignal(owner, COMSIG_PSI_MIND_POWER, PROC_REF(cancel_power), override = TRUE)
-	RegisterSignal(owner, COMSIG_PSI_CHECK_SENSITIVITY, PROC_REF(modify_sensitivity), override = TRUE)
+	REGISTER_PSI_CHECK(owner, PROC_REF(modify_sensitivity))
 	RegisterSignal(owner, COMSIG_GET_MINISTRY_MODIFIERS, PROC_REF(modify_ministry_empathy), override = TRUE)
 	RegisterSignal(owner, COMSIG_RECEIVE_MINISTRY_MODIFIERS, PROC_REF(modify_ministry_receiving), override = TRUE)
 	RegisterSignal(owner, COMSIG_GET_LEADERSHIP_MODIFIERS, PROC_REF(modify_leadership_empathy), override = TRUE)
@@ -46,7 +46,7 @@
 		return ..()
 
 	UnregisterSignal(owner, COMSIG_PSI_MIND_POWER)
-	UnregisterSignal(owner, COMSIG_PSI_CHECK_SENSITIVITY)
+	UNREGISTER_PSI_CHECK(owner)
 	UnregisterSignal(owner, COMSIG_GET_MINISTRY_MODIFIERS)
 	UnregisterSignal(owner, COMSIG_RECEIVE_MINISTRY_MODIFIERS)
 	UnregisterSignal(owner, COMSIG_GET_LEADERSHIP_MODIFIERS)
@@ -127,7 +127,7 @@
 		return
 
 	RegisterSignal(owner, COMSIG_PSI_MIND_POWER, PROC_REF(cancel_power_lethal), override = TRUE)
-	RegisterSignal(owner, COMSIG_PSI_CHECK_SENSITIVITY, PROC_REF(modify_sensitivity), override = TRUE)
+	REGISTER_PSI_CHECK(owner, PROC_REF(modify_sensitivity))
 
 	/// This lasts all round, so lets make it less frequent. Estimated frequency: every 2 min
 	next_message = REALTIMEOFDAY + (DRUG_MESSAGE_COOLDOWN * 4)
@@ -150,7 +150,7 @@
 		return
 
 	RegisterSignal(owner, COMSIG_PSI_MIND_POWER, PROC_REF(cancel_power_lethal), override = TRUE)
-	RegisterSignal(owner, COMSIG_PSI_CHECK_SENSITIVITY, PROC_REF(modify_sensitivity), override = TRUE)
+	REGISTER_PSI_CHECK(owner, PROC_REF(modify_sensitivity))
 
 /obj/item/organ/internal/augment/bioaug/mind_blanker_lethal/removed()
 	. = ..()
@@ -158,7 +158,7 @@
 		return
 
 	UnregisterSignal(owner, COMSIG_PSI_MIND_POWER)
-	UnregisterSignal(owner, COMSIG_PSI_CHECK_SENSITIVITY)
+	UNREGISTER_PSI_CHECK(owner)
 
 /obj/item/organ/internal/augment/bioaug/mind_blanker_lethal/proc/cancel_power_lethal(mob/living/carbon/human/implantee, caster, cancelled, cancel_return, wide_field)
 	SIGNAL_HANDLER
