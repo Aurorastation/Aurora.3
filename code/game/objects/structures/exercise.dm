@@ -133,18 +133,42 @@
 /obj/structure/weight_rack/attackby(obj/item/attacking_item, mob/user)
 	if(!istype(attacking_item, /obj/item/gym_dumbbell))
 		return ..()
-	if(!user.is_holding(attacking_item) || !user.canUnEquip(attacking_item))
+	if(!user.is_holding(attacking_item))
+		return FALSE
+	return store_weight(attacking_item, user)
+
+/obj/structure/weight_rack/mouse_drop_receive(atom/dropped, mob/user, params)
+	. = ..()
+	if(. || !istype(dropped, /obj/item/gym_dumbbell))
 		return
-	user.drop_from_inventory(attacking_item, src)
-	if(attacking_item.loc != src)
-		return
-	register_weight(attacking_item)
-	attacking_item.add_fingerprint(user)
+	return store_weight(dropped, user)
+
+/// Floor returns deliberately bypass strength and pickup checks.
+/obj/structure/weight_rack/proc/store_weight(obj/item/gym_dumbbell/weight, mob/user)
+	if(QDELETED(weight) || weight.anchored || !isturf(loc) || !isturf(user?.loc) || use_check_and_message(user))
+		return FALSE
+	if(user.is_holding(weight))
+		if(!user.canUnEquip(weight))
+			return FALSE
+		user.drop_from_inventory(weight, src)
+	else
+		// Only take loose weights within reach of both the user and the rack.
+		if(!isturf(weight.loc) || !weight.Adjacent(user) || !Adjacent(weight))
+			return FALSE
+		weight.forceMove(src)
+	if(weight.loc != src)
+		return FALSE
+	register_weight(weight)
+	weight.add_fingerprint(user)
 	add_fingerprint(user)
-	to_chat(user, SPAN_NOTICE("You place \the [attacking_item] on \the [src]."))
+	to_chat(user, SPAN_NOTICE("You place \the [weight] on \the [src]."))
 	update_static_data_for_all_viewers()
 	SStgui.update_uis(src)
 	return TRUE
+
+/obj/structure/weight_rack/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += "Drag a nearby dumbbell or barbell onto the rack to return it, even if it is too heavy for you to carry."
 
 /obj/structure/weight_rack/attack_hand(mob/user)
 	. = ..()
@@ -300,10 +324,49 @@
 /obj/item/gym_dumbbell/barbell/do_additional_pickup_checks(mob/user)
 	if(!..())
 		return FALSE
+	if(!ishuman(user) || length(user.get_empty_hand_slots()) < 2)
+		to_chat(user, SPAN_WARNING("You need two free, usable hands to lift \the [src]."))
+		return FALSE
 	if(user.get_lift_capacity() < mass && !(user.status_flags & GODMODE))
 		to_chat(user, SPAN_WARNING("\The [src] is too heavy for you to lift."))
 		return FALSE
-	return do_mass_based_pickup_delay(user)
+	if(!do_mass_based_pickup_delay(user))
+		return FALSE
+	if(!reserve_support_hand(user, allow_unheld = TRUE))
+		to_chat(user, SPAN_WARNING("You need two free, usable hands to lift \the [src]."))
+		return FALSE
+	return TRUE
+
+/obj/item/gym_dumbbell/barbell/attack_self(mob/living/carbon/human/user)
+	if(!istype(user) || !user.is_holding(src) || user.incapacitated())
+		return
+	// Also enforce the supporting grip for items placed directly into a hand.
+	if(!reserve_support_hand(user))
+		to_chat(user, SPAN_WARNING("You need two usable hands to lift \the [src]."))
+		return
+	return ..()
+
+/obj/item/gym_dumbbell/barbell/dropped(mob/user)
+	. = ..()
+	release_support_hand()
+
+/obj/item/gym_dumbbell/barbell/on_support_lost()
+	var/mob/living/carbon/human/user = astype(loc)
+	finish_lift(user)
+	if(user?.is_holding(src))
+		user.drop_from_inventory(src)
+
+/obj/item/gym_dumbbell/barbell/can_swap_hands(mob/user)
+	return !hand_reservation
+
+/// Use the same strength-scaled throwing limit as heavy ship ammunition.
+/obj/item/gym_dumbbell/barbell/too_heavy_to_throw(mob/user)
+	return !user || user.get_lift_capacity() < get_effective_mass()
+
+/obj/item/gym_dumbbell/barbell/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += "You need two free, usable hands to pick up a barbell. Releasing its supporting grip drops it."
+	. += "How far you can throw a barbell depends on your lifting capacity relative to its weight."
 
 /obj/item/gym_dumbbell/feedback_hints(mob/user, distance, is_adjacent)
 	. = ..()
@@ -424,6 +487,8 @@
 	var/max_weight = 5
 	/// The mass represented by each weight setting, in kilograms.
 	var/weight_per_level = 40
+	/// One complete repetition per effort variant, matching the frame delays in exercise.dmi.
+	var/list/lift_animation_durations = list(3 SECONDS, 4 SECONDS, 4.5 SECONDS, 5 SECONDS, 5.8 SECONDS)
 
 	var/list/success_message = list("with great effort",
 		"while straining hard",
@@ -488,8 +553,8 @@
 		being_used = TRUE
 		playsound(src.loc, 'sound/effects/weightlifter.ogg', 50, 1)
 		user.set_dir(SOUTH)
-		start_lift_animation(user)
-		var/completed_lift = do_after(user, (2 + weight) SECONDS, src, DO_DEFAULT | DO_BOTH_UNIQUE_ACT)
+		var/lift_duration = start_lift_animation(user)
+		var/completed_lift = do_after(user, lift_duration, src, DO_DEFAULT | DO_BOTH_UNIQUE_ACT)
 		if(QDELETED(src))
 			return
 		if(completed_lift)
@@ -533,28 +598,33 @@
 	var/success_index = clamp(1 + round((lift_capacity - selected_mass) / weight_per_level), 1, length(success_message))
 	return overloaded_level - success_index
 
-/// Starts the visual feedback for one repetition at the user's effort level.
+/// Starts one repetition and returns the duration of that exact animation variant.
 /obj/structure/weightlifter/proc/start_lift_animation(mob/living/carbon/human/user)
 	var/animation_level = get_lift_animation_level(user)
-	flick("[initial(icon_state)]_[animation_level]", src)
+	// These states play once; using icon_state also lets cancellation stop the animation.
+	icon_state = "[initial(icon_state)]_[animation_level]"
+	return lift_animation_durations[animation_level]
 
 /obj/structure/weightlifter/proc/stop_lift_animation()
-	return
+	icon_state = initial(icon_state)
 
 /** A seated chest press using the same resistance and strength checks as the weight bench. */
 /obj/structure/weightlifter/stacklifter
 	name = "chest press machine"
 	desc = "An adjustable chest press machine. Stand on its seat and click it to push the weights."
 	icon_state = "stacklifter"
+	// Rewinding states include the return frames, without repeating either endpoint.
+	lift_animation_durations = list(1.2 SECONDS, 2.4 SECONDS, 3.5 SECONDS, 4.7 SECONDS, 1.1 SECONDS)
 	/// Foreground handles, drawn in front of the user while the rear weights animate behind them.
 	var/image/lift_overlay
 
 /obj/structure/weightlifter/stacklifter/start_lift_animation(mob/living/carbon/human/user)
-	// The supplied animation loops for the duration of the repetition.
+	// Both halves use the same frame timing and stop after one complete repetition.
 	var/animation_level = get_lift_animation_level(user)
 	icon_state = "[initial(icon_state)]-u-[animation_level]"
 	lift_overlay = overlay_image(icon, "[initial(icon_state)]-o-[animation_level]", flags = KEEP_APART, layer = ABOVE_HUMAN_LAYER)
 	AddOverlays(lift_overlay)
+	return lift_animation_durations[animation_level]
 
 /obj/structure/weightlifter/stacklifter/stop_lift_animation()
 	icon_state = initial(icon_state)

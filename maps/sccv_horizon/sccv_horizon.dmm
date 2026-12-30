@@ -84281,14 +84281,11 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/maintenance/deck_2/wing/port/near)
 "kLl" = (
-/obj/effect/floor_decal/spline/plain/corner/black{
-	dir = 4
-	},
 /obj/effect/floor_decal/corner/dark_green,
 /obj/structure/cable/green{
 	icon_state = "1-8"
 	},
-/obj/effect/floor_decal/spline/plain/corner/black{
+/obj/effect/floor_decal/spline/plain/black{
 	dir = 1
 	},
 /turf/simulated/floor/tiled,
@@ -92516,9 +92513,6 @@
 /turf/simulated/floor/carpet,
 /area/horizon/command/heads/captain)
 "lNc" = (
-/obj/effect/floor_decal/spline/plain/black{
-	dir = 8
-	},
 /obj/structure/table/steel,
 /obj/structure/cable/green{
 	icon_state = "0-2"
@@ -92535,10 +92529,7 @@
 /obj/item/clothing/gloves/fingerless{
 	pixel_y = -6
 	},
-/obj/effect/floor_decal/spline/plain/black{
-	dir = 4
-	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/carpet/rubber,
 /area/horizon/crew/fitness/gym)
 "lNe" = (
 /obj/structure/machinery/power/apc/north,
@@ -167645,16 +167636,10 @@
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/operations/machinist)
 "vop" = (
-/obj/effect/floor_decal/spline/plain/black{
-	dir = 8
-	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/floor_decal/spline/plain/black{
-	dir = 4
-	},
-/turf/simulated/floor/tiled,
+/turf/simulated/floor/carpet/rubber,
 /area/horizon/crew/fitness/gym)
 "vou" = (
 /obj/structure/filingcabinet/chestdrawer{
