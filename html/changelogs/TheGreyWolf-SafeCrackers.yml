@@ -1,0 +1,6 @@
+author: TheGreyWolf
+
+changes:
+  - rscadd: "Updated the safecracking visuals."
+  - rscadd: "Safecracking now have bonuses for people with sensitive hearing."
+  - bugfix: "Fixed various bugs with safecracking."
