@@ -72,6 +72,7 @@
 		return FALSE
 	active_program = communicator_app
 	update_icon()
+	update_worn_icon()
 	return TRUE
 
 /obj/item/modular_computer/handheld/communicator/try_install_component(mob/living/user, obj/item/computer_hardware/hardware, found = FALSE)
@@ -96,12 +97,14 @@
 	. = ..()
 	unread_notification = TRUE
 	update_icon()
+	update_worn_icon()
 
 /obj/item/modular_computer/handheld/communicator/ui_interact(mob/user, datum/tgui/ui)
 	. = ..()
 	if(unread_notification)
 		unread_notification = FALSE
 		update_icon()
+		update_worn_icon()
 
 /// Release the native map while retaining the approved video session.
 /obj/item/modular_computer/handheld/communicator/ui_close(mob/user)
@@ -135,6 +138,46 @@
 	desc = "An expensive private communicator capable of projecting callers as holograms."
 	communicator_tier = COMMUNICATOR_TIER_HOLOGRAPHIC
 	color = "#ffe2a8"
+
+/obj/item/modular_computer/handheld/communicator/watch
+	name = "video commwatch"
+	desc = "A smartwatch sold by a consumer electronics subsidiary of NanoTrasen, it has a front-facing camera allowing for video calls."
+	communicator_tier = COMMUNICATOR_TIER_VIDEO
+	slot_flags = SLOT_WRISTS
+	icon = 'icons/obj/modular_computers/communicator_watch.dmi'
+	contained_sprite = TRUE
+	icon_state = "commwatch"
+	item_state = "commwatch"
+	icon_state_unpowered = "commwatch"
+
+/obj/item/modular_computer/handheld/communicator/watch/attack_hand(mob/user)
+	if(ishuman(user))
+		var/mob/living/carbon/human/H = user
+		if(H.wrists == src || H.wear_id == src)
+			return attack_self(user)
+	..()
+
+/obj/item/modular_computer/handheld/communicator/watch/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
+	var/mob/living/carbon/human/H = user
+	var/atom/movable/screen/inventory/S = over
+	if(!canremove || !istype(over) || over == src || !istype(H) || S.slot_id == equip_slot)
+		return
+
+	if(!(loc == user) || (loc && loc.loc == user))
+		return
+	if(use_check_and_message(user))
+		return
+	if(!user.unEquip(src))
+		return
+
+	user.u_equip(src)
+	user.equip_to_slot_if_possible(src, S.slot_id)
+	add_fingerprint(user)
+
+/obj/item/modular_computer/handheld/communicator/watch/holographic
+	name = "holographic commwatch"
+	desc = "An very high-end and expensive Elyran smartwatch with a holographic display. It also has an external projector, allowing holo-calls with other compatible devices."
+	communicator_tier = COMMUNICATOR_TIER_HOLOGRAPHIC
 
 /// Portable cradle for a department landline. The handpiece holds the actual computer.
 /obj/item/communicator_landline
