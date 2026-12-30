@@ -73,14 +73,14 @@
 	sound_to(owner, sound('sound/effects/psi/power_feedback.ogg'))
 	to_chat(owner, SPAN_DANGER("<font size=5>Wild energistic feedback blasts across your psyche!</font>"))
 	stunned(value * 2)
-	set_cooldown(value * 100)
+	set_cooldown(value * 10 SECONDS)
 
 	if(prob(value*10))
 		owner.emote("scream")
 
 	// Your head asplode.
 	owner.adjustBrainLoss(value)
-	owner.adjustHalLoss(value * 25) //Ouch.
+	owner.apply_damage(max(210, value * 10), DAMAGE_PAIN, BP_HEAD) //Hurt the head and only just enough to stun at maximum.
 	owner.psi.hide_auras()
 	if(ishuman(owner))
 		var/mob/living/carbon/human/pop = owner
