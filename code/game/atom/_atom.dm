@@ -245,6 +245,8 @@
 	for(var/atom/movable/cover as anything in target_turf.contents)
 		if(ignore_window_cover && istype(cover, /obj/structure/window))
 			continue
+		if(istype(src, /obj/structure/machinery/button) && istype(cover, /obj/structure/machinery/door/blast/shutters))
+			continue
 		if(cover.density && (cover.atom_flags & ATOM_FLAG_OBSCURES_BELOW) && cover.layer > layer)
 			return TRUE
 	return FALSE
