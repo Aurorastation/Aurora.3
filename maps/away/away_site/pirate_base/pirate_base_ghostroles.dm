@@ -2,6 +2,7 @@
 	short_name = "pirate"
 	name = "Pirate Gang Member"
 	tags = list("External")
+	antagonist_role = MODE_RAIDER
 	desc = "\
 		You are part of a pirate gang residing in your own base, having just scored a hit and captured a hostage, \
 		trying to wait out a bounty that was placed on your ship and its crew. \
@@ -127,6 +128,7 @@
 	short_name = "pirate_prisoner"
 	name = "Pirate Gang Captive"
 	tags = list("External")
+	antagonist_role = MODE_DEUTERAGONIST // Not a raider like the rest... maybe.
 	desc = "\
 		Life hasn't been kind to you lately, and now you find yourself a prisoner to a savage pirate gang. \
 		Maybe today will finally be the day where your luck turns?\

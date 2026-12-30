@@ -42,6 +42,10 @@
 		return 0
 	if(!can_become_antag(player, ignore_role))
 		return 0
+	if(src != GLOB.deuteragonists && GLOB.deuteragonists?.is_antagonist(player))
+		var/previous_ambitions = player.ambitions
+		GLOB.deuteragonists.remove_antagonist(player, show_message = FALSE)
+		player.ambitions = previous_ambitions
 	current_antagonists |= player
 
 	if(LAZYLEN(faction_verbs) && player.current)

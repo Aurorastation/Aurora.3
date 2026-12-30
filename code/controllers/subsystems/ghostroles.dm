@@ -200,6 +200,12 @@ SUBSYSTEM_DEF(ghostroles)
 			if(!S.post_spawn(M))
 				to_chat(usr, "Unable to spawn: post_spawn failed. Report this on GitHub")
 				return
+			if(S.antagonist_role && isliving(M) && M.mind && !player_is_antag(M.mind))
+				var/datum/antagonist/spawn_antagonist = GLOB.all_antag_types[S.antagonist_role]
+				if(spawn_antagonist)
+					spawn_antagonist.add_antagonist(M.mind, ignore_role = TRUE, do_not_equip = TRUE, do_not_announce = TRUE, preserve_appearance = TRUE)
+				else
+					log_subsystem_ghostroles_error("Spawner [S.type] specifies unknown antagonist ID '[S.antagonist_role]'.")
 			var/spawned_weakref = WEAKREF(M)
 			// Add the spawned mobs to this spawner's list.
 			LAZYADD(S.spawned_mobs, spawned_weakref)

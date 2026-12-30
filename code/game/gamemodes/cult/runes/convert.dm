@@ -87,7 +87,7 @@
 				waiting_for_input[target] = FALSE
 				switch(choice)
 					if("Submit")
-						GLOB.cult.add_antagonist(target.mind, do_not_equip)
+						GLOB.cult.add_antagonist(target.mind, do_not_equip = do_not_equip)
 						converting -= target
 						target.hallucination = 0 //sudden clarity
 						target.setBrainLoss(0) // nar'sie heals you
