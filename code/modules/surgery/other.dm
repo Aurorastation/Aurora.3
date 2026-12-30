@@ -160,7 +160,7 @@ ABSTRACT_TYPE(/singleton/surgery_step/necrotic)
 /singleton/surgery_step/necrotic/regenerate
 	organ_radial_action = "Regenerate"
 	name = "Regenerate Tissue"
-	description = "Regenerate the affected body part after debridement. The selected reagent container must contain at least 5 units of peridaxon."
+	description = "Regenerate necrotic tissue by applying peridaxon directly. The container must hold at least 5 units of peridaxon, and the applied dose must contain more than 1 unit. Larger doses heal more damage."
 	allowed_tools = list(
 		/obj/item/reagent_containers/spray = 100,
 		/obj/item/reagent_containers/dropper = 100,
@@ -184,22 +184,33 @@ ABSTRACT_TYPE(/singleton/surgery_step/necrotic)
 		SPAN_NOTICE("You start applying peridaxon to [target]'s [organ.name]."))
 	..()
 
-/singleton/surgery_step/necrotic/regenerate/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!tool.reagents.remove_reagent(/singleton/reagent/peridaxon, 5))
+/singleton/surgery_step/necrotic/regenerate/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/reagent_containers/tool)
+	var/datum/reagents/dose = new(tool.amount_per_transfer_from_this)
+	tool.reagents.trans_to_holder(dose, tool.amount_per_transfer_from_this)
+	var/peridaxon_amount = REAGENT_VOLUME(dose, /singleton/reagent/peridaxon)
+	// The peridaxon acts on the selected tissue. The rest of the dose enters the bloodstream.
+	if(peridaxon_amount)
+		dose.del_reagent(/singleton/reagent/peridaxon)
+	if(dose.total_volume)
+		dose.trans_to_mob(target, dose.total_volume, CHEM_BLOOD)
+	qdel(dose)
+	if(peridaxon_amount <= 1)
+		FEEDBACK_FAILURE(user, "The dose contained too little peridaxon to regenerate the tissue.")
 		return
 	var/obj/item/organ/organ = target.op_stage.selected_organs[target_zone]
 	organ.status &= ~ORGAN_DEAD
-	organ.heal_damage(organ.max_damage * 0.75)
+	organ.heal_damage(organ.max_damage * 0.75 * (peridaxon_amount / 5))
 	target.update_body()
 	target.updatehealth()
 	target.UpdateDamageIcon()
 	user.visible_message(SPAN_NOTICE("[user] finishes treating [target]'s [organ.name] with peridaxon."), \
 		SPAN_NOTICE("You finish treating [target]'s [organ.name] with peridaxon."))
 
-/singleton/surgery_step/necrotic/regenerate/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(tool.reagents?.has_reagent(/singleton/reagent/peridaxon, 5))
-		tool.reagents.remove_reagent(/singleton/reagent/peridaxon, 5)
-		FEEDBACK_FAILURE(user, "Your hand slips and you spill the peridaxon.")
+/singleton/surgery_step/necrotic/regenerate/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/reagent_containers/tool)
+	if(!tool.reagents)
+		return
+	tool.reagents.trans_to_mob(target, tool.amount_per_transfer_from_this, CHEM_BLOOD)
+	FEEDBACK_FAILURE(user, "Your hand slips and you apply the solution to the wrong place.")
 
 /singleton/surgery_step/fix_tendon
 	shock_level = 40
