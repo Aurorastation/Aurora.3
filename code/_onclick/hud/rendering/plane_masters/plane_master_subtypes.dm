@@ -596,6 +596,37 @@
 	appearance_flags = PLANE_MASTER|NO_CLIENT_COLOR
 	render_relay_planes = list(RENDER_PLANE_NON_GAME)
 
+/// Evidence bypasses Noir desaturation but still passes through the normal FOV and fullscreen composition.
+/atom/movable/screen/plane_master/noir_highlights
+	name = "Noir evidence"
+	documentation = "Client-only evidence annotations retain their colors after Noir desaturates the world. The usual FOV masks and fullscreen overlays still apply."
+	plane = NOIR_HIGHLIGHT_PLANE
+	render_relay_planes = list(RENDER_PLANE_MASTER)
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
+/atom/movable/screen/plane_master/noir_highlights/show_to(mob/mymob)
+	. = ..()
+	if(!. || !mymob)
+		return .
+	RegisterSignal(mymob, SIGNAL_ADDTRAIT(TRAIT_FOV_APPLIED), PROC_REF(fov_enabled), override = TRUE)
+	RegisterSignal(mymob, SIGNAL_REMOVETRAIT(TRAIT_FOV_APPLIED), PROC_REF(fov_disabled), override = TRUE)
+	if(HAS_TRAIT(mymob, TRAIT_FOV_APPLIED))
+		fov_enabled(mymob)
+	else
+		fov_disabled(mymob)
+
+/atom/movable/screen/plane_master/noir_highlights/proc/fov_enabled(mob/source)
+	SIGNAL_HANDLER
+	add_relay_to(GET_NEW_PLANE(RENDER_PLANE_GAME_UNMASKED, offset))
+	add_relay_to(GET_NEW_PLANE(RENDER_PLANE_GAME_MASKED, offset))
+	remove_relay_from(GET_NEW_PLANE(RENDER_PLANE_MASTER, offset))
+
+/atom/movable/screen/plane_master/noir_highlights/proc/fov_disabled(mob/source)
+	SIGNAL_HANDLER
+	remove_relay_from(GET_NEW_PLANE(RENDER_PLANE_GAME_UNMASKED, offset))
+	remove_relay_from(GET_NEW_PLANE(RENDER_PLANE_GAME_MASKED, offset))
+	add_relay_to(GET_NEW_PLANE(RENDER_PLANE_MASTER, offset))
+
 /atom/movable/screen/plane_master/hud
 	name = "HUD"
 	documentation = "Contains anything that want to be rendered on the hud. Typically is just screen elements."
@@ -612,6 +643,13 @@
 	render_relay_planes = list()
 	offsetting_flags = BLOCKS_PLANE_OFFSETTING
 	multiz_scaled = FALSE
+
+/atom/movable/screen/plane_master/hud_items/show_to(mob/mymob)
+	. = ..()
+	if(!. || !mymob)
+		return .
+	RegisterSignal(mymob, COMSIG_MOB_CLIENT_COLORS_CHANGED, PROC_REF(update_forensics_color), override = TRUE)
+	update_forensics_color(mymob)
 
 /atom/movable/screen/plane_master/above_hud
 	name = "Above HUD"

@@ -1,3 +1,10 @@
+/// Compare view dimensions, accepting both a numeric radius and a WIDTHxHEIGHT string.
+/proc/views_equal(first_view, second_view)
+	SHOULD_BE_PURE(TRUE)
+	var/list/first_size = getviewsize(first_view)
+	var/list/second_size = getviewsize(second_view)
+	return first_size[1] == second_size[1] && first_size[2] == second_size[2]
+
 /proc/getviewsize(view)
 	SHOULD_BE_PURE(TRUE)
 

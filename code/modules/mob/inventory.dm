@@ -139,16 +139,16 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	// Try put it in their backpack
 	if(istype(src.back,/obj/item/storage))
 		var/obj/item/storage/backpack = src.back
-		if(backpack.can_be_inserted(newitem, 1))
-			newitem.forceMove(src.back)
-			return 1
+		if(backpack.can_be_inserted(newitem, TRUE) && backpack.handle_item_insertion(newitem, TRUE, src))
+			return TRUE
 
 	// Try to place it in any item that can store stuff, on the mob.
 	for(var/obj/item/storage/S in src.contents)
-		if(S.can_be_inserted(newitem, 1))
-			newitem.forceMove(S)
-			return 1
-	return 0
+		if(S == back)
+			continue
+		if(S.can_be_inserted(newitem, TRUE) && S.handle_item_insertion(newitem, TRUE, src))
+			return TRUE
+	return FALSE
 
 //These procs handle putting s tuff in your hand. It's probably best to use these rather than setting l_hand = ...etc
 //as they handle all relevant stuff like adding it to the player's screen and updating their overlays.
@@ -584,17 +584,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	if(a_intent == I_HELP && Adjacent(target) && isitem(item))
 		var/obj/item/I = item
 		if(ishuman(target))
-			var/mob/living/carbon/human/H = target
-			if(H.in_throw_mode && H.a_intent == I_HELP && unEquip(I))
-				if(QDELETED(I))
-					return TRUE
-				I.on_give(src, target)
-				if(!QDELETED(I)) // if on_give deletes the item, we don't want runtimes below
-					H.put_in_hands(I) // If this fails it will just end up on the floor, but that's fitting for things like dionaea.
-					visible_message("<b>[visual_actor(src)]</b> hands \the [visual_actor(H)] \a [I].", SPAN_NOTICE("You give \the [visual_actor(target)] \a [I]."))
-			else
-				to_chat(src, SPAN_NOTICE("You offer \the [I] to \the [target.get_name_for(src)]."))
-				do_give(H)
+			do_give(target, from_throw = TRUE)
 			return TRUE
 
 		var/turf/T = get_turf(target)

@@ -38,6 +38,10 @@
 
 ///From base of mob/update_movespeed():area
 #define COMSIG_MOB_MOVESPEED_UPDATED "mob_update_movespeed"
+/// After applying or resetting a pixel shift.
+#define COMSIG_MOB_PIXEL_SHIFTED "mob_pixel_shifted"
+/// A public visual emote: bubble text, excluded viewers, formatted chat text and local recipients.
+#define COMSIG_MOB_VISIBLE_EMOTE "mob_visible_emote"
 
 /// Raised on a human while calculating movement delay: (&movement_tally_modifier)
 #define COMSIG_GET_MOVEMENT_TALLY "get_movement_tally"
@@ -90,6 +94,9 @@
 
 /// Sent when a mob's sight flags change: (new_sight, old_sight)
 #define COMSIG_MOB_SIGHT_CHANGE "mob_sight_changed"
+
+/// Sent when the mob's client-color effects are refreshed.
+#define COMSIG_MOB_CLIENT_COLORS_CHANGED "mob_client_colors_changed"
 
 /// Sent when a mob's see_invisible value changes: (new_see_invisible, old_see_invisible)
 #define COMSIG_MOB_SEE_INVIS_CHANGE "mob_see_invis_changed"

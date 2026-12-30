@@ -191,6 +191,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/plane_master)
 	if(oldmob)
 		UnregisterSignal(oldmob, list(
 			COMSIG_MOB_SIGHT_CHANGE,
+			COMSIG_MOB_CLIENT_COLORS_CHANGED,
 			SIGNAL_ADDTRAIT(TRAIT_FOV_APPLIED),
 			SIGNAL_REMOVETRAIT(TRAIT_FOV_APPLIED),
 		))
@@ -200,6 +201,22 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/plane_master)
 	their_client.screen -= src
 	their_client.screen -= relays
 
+
+/// Apply Noir before evidence is composited, and only once across a stack of visible decks.
+/atom/movable/screen/plane_master/proc/update_forensics_color(mob/source)
+	SIGNAL_HANDLER
+	var/datum/client_color/forensics_noir/noir
+	if(source && (real_plane != RENDER_PLANE_GAME || offset == home?.active_offset))
+		for(var/datum/client_color/effect as anything in source.client_colors)
+			if(istype(effect, /datum/client_color/forensics_noir))
+				noir = effect
+				break
+			if(effect.override)
+				break
+	if(noir)
+		add_filter("forensics_noir", 10, color_matrix_filter(noir.client_color))
+	else
+		remove_filter("forensics_noir")
 
 /// Forces this plane master to hide, until unhide_plane is called
 /// This allows us to disable unused PMs without breaking anything else

@@ -152,6 +152,9 @@
 /// The bit of the game plane that is left alone is sent here.
 #define RENDER_PLANE_GAME_UNMASKED 52
 
+/// Client-only evidence annotations join the world after Noir desaturation, before FOV and fullscreen effects.
+#define NOIR_HIGHLIGHT_PLANE 53
+
 #define RENDER_PLANE_NON_GAME 55
 
 /// Plane related to the menu when pressing Escape.
