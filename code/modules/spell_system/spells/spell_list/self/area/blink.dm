@@ -23,7 +23,7 @@
 	var/turf/starting = get_turf(user)
 	if(T)
 		if(user.buckled_to)
-			user.buckled_to = null
+			user.buckled_to.unbuckle()
 		user.forceMove(T)
 
 		var/datum/effect/effect/system/smoke_spread/smoke = new /datum/effect/effect/system/smoke_spread()

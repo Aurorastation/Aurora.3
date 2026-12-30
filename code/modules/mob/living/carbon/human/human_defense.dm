@@ -136,6 +136,9 @@ emp_act
 	for(var/obj/item/clothing/C in clothing_items)
 		if(istype(C) && (C.body_parts_covered & def_zone.body_part)) // Is that body part being targeted covered?
 			siemens_coefficient *= C.siemens_coefficient
+		for(var/obj/item/clothing/accessory/accessory in C.accessories)
+			if(accessory.body_parts_covered & def_zone.body_part)
+				siemens_coefficient *= accessory.siemens_coefficient
 
 	return siemens_coefficient
 
@@ -234,6 +237,12 @@ emp_act
 
 	if(check_shields(I.force, I, user, target_zone, "the [I.name]") != BULLET_ACT_HIT)
 		return
+
+	if(I.force > 0 && !istype(I, /obj/item/gun))
+		var/parried = FALSE
+		SEND_SIGNAL(src, COMSIG_HUMAN_MELEE_PARRY_CHECK, I, user, &parried)
+		if(parried)
+			return
 
 	var/obj/item/organ/external/affecting = get_organ(hit_zone)
 	if (!affecting || affecting.is_stump())
@@ -399,7 +408,7 @@ emp_act
 
 		src.visible_message(SPAN_WARNING("[src] has been hit in the [hit_area] by [O]."),
 							SPAN_WARNING("<font size=2>You're hit in the [hit_area] by [O]!</font>"))
-		apply_damage(throw_damage, dtype, zone, used_weapon = O, damage_flags = O.damage_flags(), armor_pen = O.armor_penetration)
+		apply_damage(throw_damage, dtype, zone, used_weapon = O, damage_flags = O.damage_flags(), armor_pen = O.armor_penetration, check_armor = throwingdatum?.check_armor)
 
 		if(ismob(O.throwing?.thrower?.resolve()))
 			var/mob/M = O.throwing?.thrower?.resolve()
@@ -416,7 +425,7 @@ emp_act
 			if (!is_robot_module(I))
 				var/sharp = is_sharp(I)
 				var/damage = throw_damage
-				damage *= (1 - get_blocked_ratio(zone, DAMAGE_BRUTE, O.damage_flags(), O.armor_penetration, damage))
+				damage *= (1 - get_blocked_ratio(zone, DAMAGE_BRUTE, O.damage_flags(), O.armor_penetration, damage, throwingdatum?.check_armor))
 
 				//blunt objects should really not be embedding in things unless a huge amount of force is involved
 				var/embed_chance = sharp ? damage/I.w_class : damage/(I.w_class*3)

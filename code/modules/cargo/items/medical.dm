@@ -1,7 +1,7 @@
 /singleton/cargo_item/medicalaidset
 	category = "medical"
 	name = "medical aid set"
-	supplier = "iac"
+	supplier = "zeng_hu"
 	description = "A set of medical first aid kits."
 	price = 2000
 	items = list(
@@ -738,7 +738,7 @@
 /singleton/cargo_item/tajaranlatexgloves
 	category = "medical"
 	name = "tajaran latex gloves"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "Sterile latex gloves. Designed for Tajara use."
 	price = 8
 	items = list(
@@ -752,7 +752,7 @@
 /singleton/cargo_item/unathilatexgloves
 	category = "medical"
 	name = "unathi latex gloves"
-	supplier = "arizi"
+	supplier = "nanotrasen"
 	description = "Sterile latex gloves. Designed for Unathi use."
 	price = 8
 	items = list(
@@ -948,6 +948,18 @@
 		/obj/item/autopsy_scanner
 	)
 	access = list(/datum/access/horizon/security::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/organophoronic_fang_applicator
+	category = "medical"
+	name = "Organophoronic Fang Applicator"
+	supplier = "zeng_hu"
+	description = "A single-use refill for the Organophoronic Fangs bioaugment."
+	price = 2000
+	items = list(/obj/item/phoronic_fang_applicator)
+	access = list(/datum/access/horizon/medical::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1

@@ -214,11 +214,11 @@
 				I_holographic.blend_mode = BLEND_MULTIPLY
 				I.blend_mode = BLEND_ADD
 				AddOverlays(I_holographic)
-			var/mutable_appearance/E = emissive_appearance(src.icon, icon_state_screensaver)
+			var/mutable_appearance/E = emissive_appearance(src.icon, icon_state_screensaver, src)
 			AddOverlays(I)
 			AddOverlays(E)
 		if(icon_state_screensaver_key && working)
-			var/image/EK = emissive_appearance(src.icon, icon_state_screensaver_key)
+			var/image/EK = emissive_appearance(src.icon, icon_state_screensaver_key, src)
 			var/image/IK = computer_overlay(icon_state_screensaver_key)
 			AddOverlays(EK)
 			AddOverlays(IK)
@@ -250,8 +250,8 @@
 			state_holographic.blend_mode = BLEND_MULTIPLY
 			AddOverlays(state_holographic)
 		AddOverlays(list(state, computer_overlay(state_key)))
-		var/emissive_image = emissive_appearance(src.icon, state_program)
-		var/emissive_image_key = emissive_appearance(src.icon, "[state_key]_mask")
+		var/emissive_image = emissive_appearance(src.icon, state_program, src)
+		var/emissive_image_key = emissive_appearance(src.icon, "[state_key]_mask", src)
 		AddOverlays(list(emissive_image, emissive_image_key))
 		if(!flashlight)
 			set_light(light_range, light_power, l_color = active_program.color)
@@ -275,8 +275,8 @@
 			holographic_menu.blend_mode = BLEND_MULTIPLY
 			AddOverlays(holographic_menu)
 		AddOverlays(list(menu, computer_overlay(icon_state_menu_key)))
-		var/emissive_menu = emissive_appearance(src.icon, icon_state_menu)
-		var/emissive_menu_key = emissive_appearance(src.icon, "[icon_state_menu_key]_mask")
+		var/emissive_menu = emissive_appearance(src.icon, icon_state_menu, src)
+		var/emissive_menu_key = emissive_appearance(src.icon, "[icon_state_menu_key]_mask", src)
 		AddOverlays(emissive_menu)
 		AddOverlays(emissive_menu_key)
 		if(!flashlight)
@@ -396,20 +396,18 @@
 		return
 
 	idle_threads.Add(active_program)
-	active_program.program_state = PROGRAM_STATE_BACKGROUND // Should close any existing UIs
+	active_program.background_program()
 	active_program = null
 	update_icon()
 	if(istype(user))
 		ui_interact(user) // Re-open the UI on this computer. It should show the main screen now.
 
 
-/obj/item/modular_computer/proc/run_program(prog, mob/user, var/forced=FALSE)
+/obj/item/modular_computer/proc/run_program(prog, mob/user, forced = FALSE)
 	if(QDELETED(src))
 		return
 
 	var/datum/computer_file/program/P = null
-	if(!istype(user))
-		user = usr
 	if(hard_drive)
 		P = hard_drive.find_file_by_name(prog)
 
@@ -573,15 +571,15 @@
 	message = "[icon2html(src, viewers(message_range, get_turf(src)))] [src]: " + message
 	output_message(SPAN_WARNING(message), message_range)
 
-/obj/item/modular_computer/proc/get_notification(var/message, var/message_range = 1, var/atom/source)
+/obj/item/modular_computer/proc/get_notification(message, message_range = 1, source)
 	if(silent)
 		return
-	playsound(get_turf(src), 'sound/machines/twobeep.ogg', 20, 1)
+	playsound(get_turf(src), 'sound/machines/twobeep.ogg', 20, TRUE)
 	message = "[icon2html(src, viewers(message_range, get_turf(src)))] [src]: [SPAN_DANGER("-!-")] Notification from [source]: " + message
 	output_message(FONT_SMALL(SPAN_BOLD(message)), message_range)
 
-/obj/item/modular_computer/proc/register_account(var/datum/computer_file/program/PRG = null, var/quiet = FALSE)
-	var/obj/item/card/id/id = GetID()
+/obj/item/modular_computer/proc/register_account(datum/computer_file/program/PRG = null, obj/item/card/id/id = null, quiet = FALSE)
+	id ||= GetID()
 	if(PRG && !quiet)
 		output_notice("[PRG.filedesc] requires a registered NTNRC account. Registering automatically...")
 	if(!istype(id))
@@ -600,15 +598,15 @@
 		playsound(get_turf(src), 'sound/machines/ping.ogg', 10, falloff_distance = SHORT_RANGE_SOUND_EXTRARANGE, ignore_walls = FALSE)
 	return registered_id
 
-/obj/item/modular_computer/proc/unregister_account(var/quiet = FALSE)
+/obj/item/modular_computer/proc/unregister_account(quiet = FALSE)
 	if(!registered_id)
 		return FALSE
+
+	registered_id = null
 
 	if(hard_drive)
 		for(var/datum/computer_file/program/P in hard_drive.stored_files)
 			P.event_unregistered()
-
-	registered_id = null
 
 	if(!quiet)
 		output_message(SPAN_NOTICE("\The [src] beeps: \"Successfully unregistered ID!\""))

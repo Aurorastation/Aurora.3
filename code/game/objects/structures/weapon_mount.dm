@@ -25,7 +25,9 @@
 	icon_state = "stand"
 	anchored = TRUE
 	density = TRUE
-	maxhealth = OBJECT_HEALTH_LOW
+	pass_flags_self = PASSSTRUCTURE | PASSTABLE | PASSRAILING //This should not block bullets.
+	maxhealth = OBJECT_HEALTH_HIGH
+	material = MATERIAL_PLASTEEL
 	/// Gun spawned already attached and secured, if this is a populated mount preset.
 	var/initial_weapon_type
 

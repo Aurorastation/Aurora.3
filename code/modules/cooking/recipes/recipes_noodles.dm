@@ -211,7 +211,7 @@
 	reagents = list(/singleton/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_containers/food/snacks/spaghetti,
-		/obj/item/reagent_containers/food/snacks/spreads/butter,
+		/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter,
 		/obj/item/reagent_containers/food/snacks/cheesewedge
 		)
 	result = /obj/item/reagent_containers/food/snacks/fettuccine_alfredo
@@ -222,8 +222,28 @@
 	fruit = list("garlic" = 1)
 	items = list(
 		/obj/item/reagent_containers/food/snacks/boiledspaghetti,
-		/obj/item/reagent_containers/food/snacks/spreads/butter,
+		/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter,
 		/obj/item/reagent_containers/food/snacks/cheesewedge
 		)
 	result = /obj/item/reagent_containers/food/snacks/fettuccine_alfredo
 	reagent_mix = RECIPE_REAGENT_REPLACE
+
+/singleton/recipe/spicy_garlic_noodles
+	appliance = SAUCEPAN | POT | MICROWAVE
+	reagents = list(/singleton/reagent/water = 5, /singleton/reagent/nutriment/soysauce = 5)
+	fruit = list("chili" = 1, "garlic" = 1)
+	items = list(
+		/obj/item/reagent_containers/food/snacks/spaghetti
+	)
+	reagent_mix = RECIPE_REAGENT_REPLACE //Simplify end product
+	result = /obj/item/reagent_containers/food/snacks/spicy_garlic_noodles
+
+/singleton/recipe/spaghetti_puttanesca
+	appliance = SAUCEPAN | POT | MICROWAVE
+	reagents = list(/singleton/reagent/water = 5)
+	fruit = list("tomato" = 1, "chili" = 1, "garlic" = 1)
+	items = list(
+		/obj/item/reagent_containers/food/snacks/spaghetti
+	)
+	reagent_mix = RECIPE_REAGENT_REPLACE //Simplify end product
+	result = /obj/item/reagent_containers/food/snacks/spaghetti_puttanesca
