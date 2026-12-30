@@ -345,6 +345,7 @@
 		/obj/item/surgery/hemostat,
 		/obj/item/surgery/retractor,
 		/obj/item/surgery/scalpel,
+		/obj/item/surgery/surgicaldrill,
 		/obj/item/surgery/bone_gel,
 		/obj/item/stack/nanopaste
 		)
@@ -355,5 +356,6 @@
 		/obj/item/surgery/hemostat = 1,
 		/obj/item/surgery/retractor = 1,
 		/obj/item/surgery/scalpel = 1,
+		/obj/item/surgery/surgicaldrill = 1,
 		/obj/item/surgery/bone_gel = 1
 	)
