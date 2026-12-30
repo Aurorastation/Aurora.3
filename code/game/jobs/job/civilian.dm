@@ -394,11 +394,6 @@
 	max_speech_impairment = JOB_SPEECH_IMPEDIMENT
 	max_hearing_impairment = JOB_HEARING_HEALTHY
 	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
-
-	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
-	)
-
 /obj/outfit/job/operations_manager
 	name = "Operations Manager"
 	jobtype = /datum/job/operations_manager
@@ -520,9 +515,7 @@
 	max_hearing_impairment = JOB_HEARING_HEALTHY
 	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
-	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
-	)
+	can_pilot_ships = TRUE
 
 /obj/outfit/job/mining
 	name = "Shaft Miner"

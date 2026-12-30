@@ -106,6 +106,8 @@
 			if(observer.client.prefs.toggles & CHAT_GHOSTSIGHT && message)
 				to_chat(observer, "[ghost_follow_link(src, observer)] [message]")
 	if(visible_message_flags & EMOTE_MESSAGE)
+		if(source_mob && loc == T && !(visible_message_flags & NO_REMOTE_EMOTE))
+			SEND_SIGNAL(src, COMSIG_MOB_VISIBLE_EMOTE, raw_msg, ignored_mobs, message, delivered_mobs)
 		addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, langchat_drop_images)), 4 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)
 	if(intent_message && T)
 		intent_message(intent_message, intent_range, local_hearers)

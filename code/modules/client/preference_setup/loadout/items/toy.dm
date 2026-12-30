@@ -110,6 +110,7 @@
 	plushies["plushie, Norinori"] = /obj/item/toy/plushie/norinori
 	plushies["plushie, space carp"] = /obj/item/toy/plushie/carp
 	plushies["plushie, Domadice"] = /obj/item/toy/plushie/domadice
+	plushies["plushie, hakhma"] = /obj/item/toy/plushie/hakhma
 	gear_tweaks += new /datum/gear_tweak/path(plushies)
 
 /datum/gear/toy/mecha

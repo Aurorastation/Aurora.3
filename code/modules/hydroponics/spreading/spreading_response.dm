@@ -33,16 +33,6 @@
 	seed.do_thorns(victim,src)
 	seed.do_sting(victim,src,pick(BP_R_FOOT,BP_L_FOOT,BP_R_LEG,BP_L_LEG))
 
-/obj/effect/plant/unbuckle()
-	if(istype(buckled, /mob/living))
-		var/mob/living/M = buckled
-		if(M.buckled_to == src)
-			M.buckled_to = null
-			M.anchored = initial(buckled.anchored)
-			M.update_canmove()
-		buckled = null
-	return
-
 /obj/effect/plant/proc/manual_unbuckle(mob/user as mob)
 	if(buckled)
 		var/escape_chance = seed ? min(max(0, 100 - GET_SEED_TRAIT(seed, TRAIT_POTENCY)/2), 100) : 50

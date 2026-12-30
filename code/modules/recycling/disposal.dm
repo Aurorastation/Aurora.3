@@ -148,6 +148,10 @@
 	if(stat & BROKEN || !attacking_item || !user)
 		return
 
+	if(istype(attacking_item, /obj/item/grab))
+		grab_attack(attacking_item, user)
+		return TRUE
+
 	var/has_contents
 
 	src.add_fingerprint(user)
@@ -245,13 +249,15 @@
 	update()
 
 /obj/structure/machinery/disposal/grab_attack(obj/item/grab/G, mob/user)
+	if(QDELETED(G) || G.grabber != user || !G.validate_grab())
+		return TRUE
 	var/mob/living/victim = G.grabbed
 	if(!istype(victim))
 		return FALSE
 
 	if(!check_mob_size(victim))
 		to_chat(user, SPAN_NOTICE("\The [victim] won't fit in \the [src]!"))
-		return FALSE
+		return TRUE
 
 	visible_message("[user] starts putting [victim] into \the [src].", vision_distance = 3)
 
@@ -259,7 +265,7 @@
 	var/zone = G.target_zone
 	if(do_mob(user, victim, 2 SECONDS, needhand = FALSE))
 		if(QDELETED(src) || QDELETED(G) || !G.action_is_valid(user, victim, version, zone) || !Adjacent(user) || !check_mob_size(victim))
-			return FALSE
+			return TRUE
 		if(victim.client)
 			victim.client.perspective = EYE_PERSPECTIVE
 			victim.client.set_eye(src)
@@ -270,7 +276,7 @@
 		victim.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been placed in disposals by [user.name] ([user.ckey])</font>"
 		msg_admin_attack("[key_name_admin(user)] placed [key_name_admin(victim)] in a disposals unit. (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[user.x];Y=[user.y];Z=[user.z]'>JMP</a>)",ckey=key_name(user),ckey_target=key_name(victim))
 		return TRUE
-	return FALSE
+	return TRUE
 
 /**
  * Handles mouse-dropping another mob or self onto disposal.

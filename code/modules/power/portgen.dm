@@ -11,7 +11,6 @@
 
 	var/active = FALSE
 	var/power_gen = 5000
-	var/open = FALSE
 	var/power_output = 1
 	var/portgen_lightcolour = "#000000"
 	var/datum/looping_sound/generator/soundloop
@@ -282,6 +281,9 @@
 		return TRUE
 
 /obj/structure/machinery/power/portgen/basic/attackby(obj/item/attacking_item, mob/user)
+	if(!active && default_part_replacement(user, attacking_item))
+		return TRUE
+
 	if(istype(attacking_item, sheet_path))
 		var/obj/item/stack/addstack = attacking_item
 		var/amount = min((max_sheets - sheets), addstack.amount)
@@ -306,13 +308,13 @@
 			anchored = !anchored
 
 		else if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
-			open = !open
+			panel_open = !panel_open
 			attacking_item.play_tool_sound(get_turf(src), 50)
-			if(open)
+			if(panel_open)
 				to_chat(user, SPAN_NOTICE("You open the access panel."))
 			else
 				to_chat(user, SPAN_NOTICE("You close the access panel."))
-		else if(open && attacking_item.tool_behaviour == TOOL_CROWBAR)
+		else if(panel_open && attacking_item.tool_behaviour == TOOL_CROWBAR)
 			var/obj/structure/machinery/constructable_frame/machine_frame/new_frame = new /obj/structure/machinery/constructable_frame/machine_frame(loc)
 			for(var/obj/item/I in component_parts)
 				I.forceMove(loc)

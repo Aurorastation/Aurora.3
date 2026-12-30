@@ -332,7 +332,7 @@
 		new /obj/structure/lattice(surface)
 
 /obj/structure/lattice/catwalk/indoor/grate/attackby(obj/item/attacking_item, mob/user, params)
-	if(attacking_item.tool_behaviour == TOOL_CROWBAR)
+	if(attacking_item.tool_behaviour == TOOL_CROWBAR && user.a_intent != I_HURT)
 		var/was_open = cover_open
 		if(attacking_item.use_tool(src, user, 5, volume = 50) && !QDELETED(src) && cover_open == was_open)
 			cover_open = !cover_open
