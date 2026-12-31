@@ -274,7 +274,7 @@
 	for(var/dir in GLOB.cardinals)
 		var/turf/simulated/T=get_turf(get_step(loc,dir))
 		var/cp=0
-		if(T && istype(T) && T.zone)
+		if(istype(T) && !(T.blocks_air & AIR_BLOCKED))
 			var/datum/gas_mixture/environment = T.return_air()
 			cp = XGM_PRESSURE(environment)
 		else
@@ -305,7 +305,7 @@
 				direction = 4
 		var/turf/simulated/T=get_turf(get_step(loc,dir))
 		var/list/rstats = new /list(stats.len)
-		if(T && istype(T) && T.zone)
+		if(istype(T) && !(T.blocks_air & AIR_BLOCKED))
 			var/datum/gas_mixture/environment = T.return_air()
 			for(var/i=1;i<=stats.len;i++)
 				if(stats[i] == "pressure")

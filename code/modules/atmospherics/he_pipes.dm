@@ -84,7 +84,7 @@
 			if(simulated_turf.blocks_air)
 				environment_temperature = simulated_turf.temperature
 			else
-				var/datum/gas_mixture/environment = loc.return_air()
+				var/datum/gas_mixture/environment = loc.return_air_for_machinery()
 				environment_temperature = environment.temperature
 			if(abs(environment_temperature-pipe_air.temperature) > minimum_temperature_difference)
 				parent.temperature_interact(loc, volume, thermal_conductivity)

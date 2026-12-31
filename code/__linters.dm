@@ -13,7 +13,7 @@ Nothing should ever be included before this file.
 #define TIMER_DEBUG
 #define TESTING
 #define UNIT_TEST
-#define ZASDBG
+#define MILLA_DEBUG
 #define DO_NOT_DEFER_ASSETS
 #define SQL_PREF_DEBUG
 #define REFERENCE_TRACKING
@@ -35,7 +35,7 @@ Nothing should ever be included before this file.
 #define TIMER_DEBUG
 #define TESTING
 #define UNIT_TEST
-#define ZASDBG
+#define MILLA_DEBUG
 #define DO_NOT_DEFER_ASSETS
 #define SQL_PREF_DEBUG
 #define REFERENCE_TRACKING

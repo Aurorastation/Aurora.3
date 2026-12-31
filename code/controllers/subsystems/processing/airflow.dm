@@ -40,7 +40,7 @@ PROCESSING_SUBSYSTEM_DEF(airflow)
 			target.airflow_process_delay = 0
 
 		target.airflow_speed = min(target.airflow_speed, 15)
-		target.airflow_speed -= GLOB.vsc.airflow_speed_decay
+		target.airflow_speed -= MILLA_AIRFLOW_SPEED_DECAY
 		if (!target.airflow_skip_speedcheck)
 			if (target.airflow_speed > 7)
 				if (target.airflow_time++ >= target.airflow_speed - 7)
@@ -85,7 +85,7 @@ PROCESSING_SUBSYSTEM_DEF(airflow)
 		if(ismob(target))
 			var/mob/target_mob = target
 			if(target_mob.client)
-				target_mob:setMoveCooldown(GLOB.vsc.airflow_mob_slowdown)
+				target_mob:setMoveCooldown(MILLA_AIRFLOW_MOB_SLOWDOWN)
 
 		if (MC_TICK_CHECK)
 			return
@@ -93,7 +93,7 @@ PROCESSING_SUBSYSTEM_DEF(airflow)
 #undef CLEAR_OBJECT
 
 /atom/movable/proc/prepare_airflow(n)
-	if (!airflow_dest || airflow_speed < 0 || last_airflow > world.time - GLOB.vsc.airflow_delay)
+	if (!airflow_dest || airflow_speed < 0 || last_airflow > world.time - MILLA_AIRFLOW_RETRIGGER_DELAY)
 		return FALSE
 	if (airflow_speed)
 		airflow_speed = n / max(get_dist(src, airflow_dest), 1)

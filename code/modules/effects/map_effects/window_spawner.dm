@@ -24,7 +24,7 @@
 
 	var/activated
 
-/obj/effect/map_effect/window_spawner/CanPass() // Stops ZAS expanding zones past us, the windows will block the zone anyway.
+/obj/effect/map_effect/window_spawner/CanPass() // Blocks passage until the windows spawn.
 	return FALSE
 
 /obj/effect/map_effect/window_spawner/attack_hand()

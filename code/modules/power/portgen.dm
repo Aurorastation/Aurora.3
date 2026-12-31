@@ -221,7 +221,7 @@
 		cooling in order to get more power out.
 	*/
 	if(!loc) return
-	var/datum/gas_mixture/environment = loc.return_air()
+	var/datum/gas_mixture/environment = loc.return_air_for_machinery()
 	if (environment)
 		var/ratio = min(XGM_PRESSURE(environment)/ONE_ATMOSPHERE, 1)
 		var/ambient = environment.temperature - T20C
@@ -253,7 +253,7 @@
 
 	var/turf/T = get_turf(src)
 	if(T)
-		var/datum/gas_mixture/environment = T.return_air()
+		var/datum/gas_mixture/environment = T.return_air_for_machinery()
 		if (environment)
 			var/ratio = min(XGM_PRESSURE(environment)/ONE_ATMOSPHERE, 1)
 			var/ambient = environment.temperature - T20C
@@ -348,7 +348,7 @@
 	data["temperature_overheat"] = overheating
 
 	if(loc)
-		var/datum/gas_mixture/environment = loc.return_air()
+		var/datum/gas_mixture/environment = loc.return_air_for_machinery()
 		if(environment)
 			data["temperature_min"] = FLOOR(environment.temperature - T0C, 1)
 

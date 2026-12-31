@@ -6,39 +6,7 @@
 		tgui_alert(usr, "Master_controller or SSair not found.", "Air Report")
 		return
 
-	var/active_groups = SSair.active_zones
-	var/inactive_groups = SSair.zones.len - active_groups
-
-	var/hotspots = 0
-	for(var/obj/hotspot/hotspot in world)
-		hotspots++
-
-	var/active_on_main_station = 0
-	var/inactive_on_main_station = 0
-	for(var/zone/zone in SSair.zones)
-		var/turf/simulated/turf = locate() in zone.contents
-		if(turf && is_station_level(turf.z))
-			if(zone.needs_update)
-				active_on_main_station++
-			else
-				inactive_on_main_station++
-
-	var/output = {"<B>AIR SYSTEMS REPORT</B><HR>
-<B>General Processing Data</B><BR>
-	Cycle: [SSair.times_fired]<br>
-	Groups: [SSair.zones.len]<BR>
----- <I>Active:</I> [active_groups]<BR>
----- <I>Inactive:</I> [inactive_groups]<BR><br>
----- <I>Active on station:</i> [active_on_main_station]<br>
----- <i>Inactive on station:</i> [inactive_on_main_station]<br>
-<BR>
-<B>Special Processing Data</B><BR>
-	Hotspot Processing: [hotspots]<BR>
-<br>
-<B>Geometry Processing Data</B><BR>
-	Tile Update: [SSair.tiles_to_update.len]<BR>
-"}
-
+	var/output = "<b>MILLA air report</b><br>Air tick: [SSair.times_fired]<br>Changed tiles: [SSair.milla_changed]<br>Geometry updates: [length(SSair.tiles_to_update)]<br>Hotspots: [length(SSair.active_hotspots)]"
 	usr << browse(HTML_SKELETON(output), "window=airreport")
 
 /client/proc/toggle_nonhorizon_temperature_graphics()

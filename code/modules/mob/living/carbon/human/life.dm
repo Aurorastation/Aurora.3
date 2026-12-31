@@ -703,37 +703,36 @@
 		stamina_recovery = species.stamina_recovery
 		sprint_cost_factor = species.sprint_cost_factor
 
-		var/protection = get_heat_protection_flags(T0C + 45) // find stuff with good insulation
-
-		if(gloves && (gloves.heat_protection & HANDS))
-			protection = TRUE
+		var/hand_protection = get_heat_protection_flags(T0C + 45) & HANDS
+		if(gloves)
+			hand_protection |= gloves.heat_protection & HANDS
 
 		if(!(species.flags & PHORON_IMMUNE))
 			for(var/obj/item/held_item in get_equipped_items(INCLUDE_HELD|INCLUDE_POCKETS))
 				if(held_item.contaminated)
 					if(held_item.body_parts_covered & HEAD)
-						apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS, DAMAGE_BURN, BP_HEAD, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
+						apply_damage(PHORON_CONTAMINATION_DAMAGE, DAMAGE_BURN, BP_HEAD, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
 					if (held_item.body_parts_covered & UPPER_TORSO)
-						apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS, DAMAGE_BURN, BP_CHEST, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
+						apply_damage(PHORON_CONTAMINATION_DAMAGE, DAMAGE_BURN, BP_CHEST, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
 					if (held_item.body_parts_covered & LOWER_TORSO)
-						apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS, DAMAGE_BURN, BP_GROIN, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
+						apply_damage(PHORON_CONTAMINATION_DAMAGE, DAMAGE_BURN, BP_GROIN, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
 					if (held_item.body_parts_covered & LEG_LEFT)
-						apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS, DAMAGE_BURN, BP_L_LEG, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
+						apply_damage(PHORON_CONTAMINATION_DAMAGE, DAMAGE_BURN, BP_L_LEG, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
 					if (held_item.body_parts_covered & LEG_RIGHT)
-						apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS, DAMAGE_BURN, BP_R_LEG, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
+						apply_damage(PHORON_CONTAMINATION_DAMAGE, DAMAGE_BURN, BP_R_LEG, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
 					if (held_item.body_parts_covered & ARM_LEFT)
-						apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS, DAMAGE_BURN, BP_L_ARM, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
+						apply_damage(PHORON_CONTAMINATION_DAMAGE, DAMAGE_BURN, BP_L_ARM, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
 					if (held_item.body_parts_covered & ARM_RIGHT)
-						apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS, DAMAGE_BURN, BP_R_ARM, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
+						apply_damage(PHORON_CONTAMINATION_DAMAGE, DAMAGE_BURN, BP_R_ARM, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
 					if (held_item.body_parts_covered & HAND_LEFT)
-						apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS, DAMAGE_BURN, BP_L_HAND, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
+						apply_damage(PHORON_CONTAMINATION_DAMAGE, DAMAGE_BURN, BP_L_HAND, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
 					if (held_item.body_parts_covered & HAND_RIGHT)
-						apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS, DAMAGE_BURN, BP_R_HAND, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
-					if(!protection)
-						if(held_item == get_active_hand())
-							apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS * gloves.permeability_coefficient, DAMAGE_BURN, BP_R_HAND, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
-						else if(held_item in get_inactive_held_items())
-							apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS * gloves.permeability_coefficient, DAMAGE_BURN, BP_L_HAND, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
+						apply_damage(PHORON_CONTAMINATION_DAMAGE, DAMAGE_BURN, BP_R_HAND, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
+					if(!hand_protection)
+						var/holding_limb = get_bp_holding(held_item)
+						if(holding_limb)
+							var/permeability = gloves ? gloves.permeability_coefficient : 1
+							apply_damage(PHORON_CONTAMINATION_DAMAGE * permeability, DAMAGE_BURN, holding_limb, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
 
 	if (intoxication)
 		handle_intoxication()
