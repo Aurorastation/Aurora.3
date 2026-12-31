@@ -1,0 +1,4 @@
+author: TheGreyWolf
+
+changes:
+  - bugfix: "Implemented a theoretical fix to stop poking people you want to accept an item from."
