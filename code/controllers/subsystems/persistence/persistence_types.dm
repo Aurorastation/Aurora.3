@@ -173,7 +173,8 @@
 
 /datum/controller/subsystem/persistence/proc/typesGetCacheName(var/singleton/persistent_type/target_type, var/attribute)
 	PRIVATE_PROC(TRUE)
-	if(attribute && length(attribute) > 0)
+	// Numeric character IDs have no length; use the same text representation as attribute normalization
+	if(length("[attribute]") > 0)
 		return "[target_type]+[attribute]"
 	else
 		return "[target_type]"

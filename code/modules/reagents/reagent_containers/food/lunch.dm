@@ -110,6 +110,8 @@ GLOBAL_LIST_INIT(lunchables_drinks_, list(
 	/obj/item/reagent_containers/food/drinks/cans/adhomai_milk,
 	/obj/item/reagent_containers/food/drinks/cans/beetle_milk,
 	/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda,
+	/obj/item/reagent_containers/food/drinks/cans/arclight,
+	/obj/item/reagent_containers/food/drinks/nirmel_tincture,
 	/obj/item/reagent_containers/food/drinks/bottle/small/midynhr_water,
 	/obj/item/reagent_containers/food/drinks/bottle/small/khlibnyz,
 	/obj/item/reagent_containers/food/drinks/carton/small/milk,

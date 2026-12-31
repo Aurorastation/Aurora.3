@@ -441,6 +441,8 @@
 		post_buckle(.)
 		if(!MA.buckled_to)
 			MA.update_buckle_state()
+		if(anchored && !QDELETED(MA) && !MA.buckled_to && isopenturf(MA.loc))
+			ADD_FALLING_ATOM(MA)
 
 /atom/movable/proc/update_buckle_state()
 	if(QDELETED(src))
@@ -1428,6 +1430,8 @@
 
 	if(!direction)
 		direction = get_dir(src, newloc)
+
+	SEND_SIGNAL(src, COMSIG_MOVABLE_PRE_MOVE_DIRECTION, newloc, direction, update_dir)
 
 	// TEMPORARY OFF because i remember this giving some issues on something i don't quite remember
 	if(set_dir_on_move && dir != direction && update_dir)

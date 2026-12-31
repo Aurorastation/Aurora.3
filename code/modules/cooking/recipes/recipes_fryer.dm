@@ -238,6 +238,6 @@
 /singleton/recipe/fried_butter
 	appliance = FRYER
 	items = list(
-		/obj/item/reagent_containers/food/snacks/spreads/butter
+		/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter
 	)
 	result = /obj/item/reagent_containers/food/snacks/fried_butter

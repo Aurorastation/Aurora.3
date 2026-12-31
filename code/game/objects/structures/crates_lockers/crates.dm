@@ -225,11 +225,13 @@
 		return FALSE
 
 	var/obj/item/package/carried_crate/carrier = new(get_turf(src))
+	if(!carrier.wield(user))
+		qdel(carrier)
+		return FALSE
 	carrier.store_crate(src)
 	if(!user.put_in_active_hand(carrier))
 		qdel(carrier)
 		return FALSE
-	carrier.wield(user)
 	user.visible_message(SPAN_NOTICE("\The [user] lifts \the [src]."), SPAN_NOTICE("You lift \the [src]."))
 	return TRUE
 
@@ -244,6 +246,10 @@
 	mass_based_slowdown = TRUE
 	slowdown = 0
 	var/obj/structure/closet/crate/stored_crate
+
+/// Crates always require a supporting hand, unlike strength-scaled delivery packages.
+/obj/item/package/carried_crate/requires_two_hands(mob/user)
+	return TRUE
 
 /obj/item/package/carried_crate/proc/store_crate(obj/structure/closet/crate/crate)
 	stored_crate = crate
@@ -275,6 +281,9 @@
 	var/obj/structure/closet/crate/crate = stored_crate
 	stored_crate = null
 	crate.forceMove(destination)
+	// Direct placement bypasses Move(), which normally updates the crate's table state.
+	var/obj/structure/table/table = locate() in destination
+	crate.set_tablestatus(table && table.get_surface_height() > 0 ? ABOVE_TABLE : FALSE)
 	qdel(src)
 	return TRUE
 
@@ -947,6 +956,9 @@
 	new /obj/item/storage/box/skrellbeerdyn(src)
 	new /obj/item/storage/box/khlibnyz(src)
 	new /obj/item/storage/box/hrozamal_soda(src)
+	new /obj/item/storage/box/fancy/yoke/arclight(src)
+	new /obj/item/reagent_containers/food/drinks/nirmel_tincture(src)
+	new /obj/item/reagent_containers/food/drinks/nirmel_tincture(src)
 	new /obj/item/storage/box/xuizijuice(src)
 	new /obj/item/storage/box/midynhr_water(src)
 	new /obj/item/storage/box/fancy/yoke/grape_juice(src)

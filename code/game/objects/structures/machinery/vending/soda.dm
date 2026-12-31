@@ -35,6 +35,8 @@
 		/obj/item/reagent_containers/food/drinks/cans/peach_soda = 10,
 		/obj/item/reagent_containers/food/drinks/cans/beetle_milk = 10,
 		/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda = 10,
+		/obj/item/reagent_containers/food/drinks/cans/arclight = 10,
+		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 3,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk = 10,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk/choco = 10,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk/strawberry = 10,
@@ -66,6 +68,8 @@
 		/obj/item/reagent_containers/food/drinks/cans/koispunch = 5.00,
 		/obj/item/reagent_containers/food/drinks/cans/beetle_milk = 2.25,
 		/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda = 3.00,
+		/obj/item/reagent_containers/food/drinks/cans/arclight = 4.00,
+		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 3.00,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk = 1.80,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk/choco = 1.80,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk/strawberry = 1.80,
@@ -91,7 +95,9 @@
 		/obj/item/reagent_containers/food/drinks/cans/dyn = 1,
 		/obj/item/reagent_containers/food/drinks/cans/space_up = 2,
 		/obj/item/reagent_containers/food/drinks/cans/beetle_milk = 8,
-		/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda = 2
+		/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda = 2,
+		/obj/item/reagent_containers/food/drinks/cans/arclight = 2,
+		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 2
 	)
 
 /obj/structure/machinery/vending/cola/konyang

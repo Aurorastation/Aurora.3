@@ -24,8 +24,7 @@
 	possible_accents = list(ACCENT_DOMINIA_HIGH)
 	possible_citizenships = list(CITIZENSHIP_DOMINIA)
 	possible_religions = list(RELIGION_MOROZ)
-	origin_traits = list(TRAIT_ORIGIN_COLD_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the cold.")
+	mandatory_quirks = list(/singleton/quirk/cold_resistance)
 
 /singleton/origin_item/origin/moroz
 	name = "Moroz"
@@ -33,8 +32,7 @@
 	possible_accents = list(ACCENT_DOMINIA_VULGAR, ACCENT_FISANDUH, ACCENT_DOMINIA_LYODII)
 	possible_citizenships = CITIZENSHIPS_DOMINIA
 	possible_religions = list(RELIGION_MOROZ)
-	origin_traits = list(TRAIT_ORIGIN_COLD_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the cold.")
+	mandatory_quirks = list(/singleton/quirk/cold_resistance)
 
 /singleton/origin_item/origin/fisanduh
 	name = "Fisanduh"
@@ -42,8 +40,7 @@
 	possible_accents = list(ACCENT_FISANDUH)
 	possible_citizenships = list(CITIZENSHIP_DOMINIA, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION, CITIZENSHIP_SOL)
 	possible_religions = list(RELIGION_MOROZ, RELIGION_NONE, RELIGION_CHRISTIANITY, RELIGION_ISLAM, RELIGION_BUDDHISM, RELIGION_HINDU, RELIGION_TAOISM, RELIGION_JUDAISM, RELIGION_SHINTO, RELIGION_SIKHISM, RELIGION_OTHER)
-	origin_traits = list(TRAIT_ORIGIN_COLD_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the cold.")
+	mandatory_quirks = list(/singleton/quirk/cold_resistance)
 
 /singleton/origin_item/origin/core_worlds
 	name = "Imperial Core Worlds"
@@ -58,8 +55,7 @@
 	possible_accents = list(ACCENT_DOMINIA_NOVIJADRAN)
 	possible_citizenships = CITIZENSHIPS_DOMINIA
 	possible_religions = list(RELIGION_MOROZ)
-	origin_traits = list(TRAIT_ORIGIN_COLD_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the cold.")
+	mandatory_quirks = list(/singleton/quirk/cold_resistance)
 
 /singleton/origin_item/origin/sun_reach
 	name = "Sun Reach"
@@ -67,8 +63,7 @@
 	possible_accents = list(ACCENT_DOMINIA_SUNREACH)
 	possible_citizenships = CITIZENSHIPS_DOMINIA
 	possible_religions = list(RELIGION_MOROZ)
-	origin_traits = list(TRAIT_ORIGIN_HOT_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the heat.")
+	mandatory_quirks = list(/singleton/quirk/heat_resistance)
 
 /singleton/origin_item/origin/caria
 	name = "Caria"
@@ -77,7 +72,8 @@
 	possible_accents = list(ACCENT_DOMINIA_CARIA)
 	possible_citizenships = CITIZENSHIPS_DOMINIA
 	possible_religions = list(RELIGION_MOROZ)
-	origin_traits_descriptions = list("are able to see slightly better in the dark.", "are more sensitive to bright lights")
+	origin_traits_descriptions = list("are able to see slightly better in the dark.")
+	mandatory_quirks = list(/singleton/quirk/photosensitivity)
 
 /singleton/origin_item/origin/caria/on_apply(mob/living/carbon/human/H)
 	. = ..()
@@ -101,5 +97,4 @@
 	possible_accents = list(ACCENT_DOMINIA_VULGAR, ACCENT_DOMINIA_NOVIJADRAN, ACCENT_DOMINIA_LYODII, ACCENT_DOMINIA_SUNREACH, ACCENT_DOMINIA_ZHURONG, ACCENT_DOMINIA_CARIA, ACCENT_DOMINIA_FRONTIER)
 	possible_citizenships = list(CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION)
 	possible_religions = list(RELIGION_MOROZ, RELIGION_NONE, RELIGION_CHRISTIANITY, RELIGION_ISLAM, RELIGION_BUDDHISM, RELIGION_HINDU, RELIGION_TAOISM, RELIGION_JUDAISM, RELIGION_SHINTO, RELIGION_SIKHISM, RELIGION_OTHER)
-	origin_traits = list(TRAIT_ORIGIN_COLD_RESISTANCE) //they're all Morozi anyway
-	origin_traits_descriptions = list("are more acclimatised to the cold.")
+	mandatory_quirks = list(/singleton/quirk/cold_resistance) //they're all Morozi anyway

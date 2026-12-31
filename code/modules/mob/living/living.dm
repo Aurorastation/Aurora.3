@@ -122,8 +122,14 @@ default behaviour is:
 
 			var/atom/old_location = target_movable_atom.loc
 			step(target_movable_atom, target_direction)
-			if(pushed_object && pushed_object.loc != old_location)
-				setMoveCooldown(get_load_movement_delay(pushed_object))
+			if(!QDELETED(target_movable_atom) && target_movable_atom.loc != old_location)
+				// Spread the load cost across the step instead of spending a separate turn bumping.
+				if(client)
+					client.move_delay = max(client.move_delay, world.time) + get_push_movement_delay(target_movable_atom)
+					set_glide_size(DELAY_TO_GLIDE_SIZE(client.move_delay - world.time))
+				target_movable_atom.set_glide_size(glide_size)
+				if(isturf(old_location))
+					push_follow_target = old_location
 			if(ishuman(target_movable_atom))
 				var/mob/living/carbon/human/target_human = target_movable_atom
 				for(var/obj/item/grab/G as anything in target_human.grabbed_by)
@@ -533,6 +539,10 @@ default behaviour is:
 	BITSET(hud_updateflag, LIFE_HUD)
 	ExtinguishMobCompletely()
 
+/// Apply personal action-cost modifiers for both stamina checks and expenditure.
+/mob/living/proc/get_stamina_cost(base_cost)
+	return HAS_TRAIT(src, TRAIT_GIGANTISM) ? base_cost * 1.05 : base_cost
+
 /mob/living/proc/rejuvenate()
 	if(!isnull(reagents))
 		reagents.clear_reagents()
@@ -750,7 +760,17 @@ default behaviour is:
 	if(buckled_to && !moving_with_buckle)
 		return
 
+	var/atom/old_loc = loc
+	push_follow_target = null
 	. = ..()
+	var/turf/follow_target = push_follow_target
+	push_follow_target = null
+	if(!. && follow_target && loc == old_loc && newloc == follow_target && (!buckled_to || moving_with_buckle))
+		// Recheck the vacated tile normally, without pushing a second obstacle during this step.
+		var/was_pushing = now_pushing
+		now_pushing = TRUE
+		. = ..()
+		now_pushing = was_pushing
 	if(.)
 		if (s_active && !s_active.Adjacent(src))	//check !( s_active in contents ) first so we hopefully don't have to call get_turf() so much.
 			s_active.close(src)
@@ -845,9 +865,10 @@ default behaviour is:
 	if(last_special + 1 SECOND > world.time)
 		to_chat(src, SPAN_WARNING("You're too tired to do this now!"))
 		return
-	if(incapacitated(INCAPACITATION_RESTRAINED))
-		to_chat(src, SPAN_WARNING("You are being restrained!"))
-		return
+	for(var/obj/item/grab/grip as anything in grabbed_by)
+		if(!QDELETED(grip) && grip.current_grab && grip.grabber != src && HAS_GRAB_FLAGS(grip, GRAB_RESTRAINS))
+			to_chat(src, SPAN_WARNING("You are being restrained!"))
+			return
 	last_special = world.time
 	resting = !resting
 	to_chat(src, SPAN_NOTICE("You are now [resting ? "resting" : "getting up"]."))

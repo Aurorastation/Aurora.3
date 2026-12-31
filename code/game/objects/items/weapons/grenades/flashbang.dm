@@ -42,7 +42,7 @@
 	var/bang_intensity = 1 - (9 * distance_to_grenade / 70)
 
 	var/ear_damage = 10 * bang_intensity
-	var/deafen_damage = 15 * (1 - bang_intensity)
+	var/deafen_damage = 15 * bang_intensity
 
 
 	// we only stun if they've got sensitive ears and got it active as well as if it is close enough.
