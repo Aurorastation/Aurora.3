@@ -1,0 +1,4 @@
+author: TheGreyWolf
+
+changes:
+  - bugfix: "Fixed in-chat explosion feedback messages, directional cues, various hearing pain related things and flashbangs deafening now decrease with distance."
