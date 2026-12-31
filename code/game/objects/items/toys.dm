@@ -1031,6 +1031,8 @@
 	drop_sound = 'sound/items/drop/plushie.ogg'
 	pickup_sound = 'sound/items/pickup/plushie.ogg'
 	var/phrase = "Hewwo!"
+	/// Optional bank of sayings. If set, one is picked at random instead of `phrase`.
+	var/list/phrases
 	/// defines what sound is played when poking the plushie (using it inhand on disarm intent).
 	var/poke_sound = 'sound/items/drop/plushie.ogg'
 	///A cooldown to stop the poke sound being spammed.
@@ -1053,7 +1055,7 @@
 								SPAN_NOTICE("You poke the [src]."))
 
 		playsound(src, poke_sound, 25, 0)
-		visible_message("[src] says, \"[phrase]\"", visible_message_flags = LOCAL_MESSAGE)
+		visible_message("[src] says, \"[length(phrases) ? pick(phrases) : phrase]\"", visible_message_flags = LOCAL_MESSAGE)
 
 //Large plushies.
 
@@ -1334,7 +1336,7 @@
 			SPAN_NOTICE("You poke \the [src].")
 		)
 		playsound(src, 'sound/items/plushies/herring_gull/alarm_call.ogg', 75, FALSE)
-		visible_message("<b>\The [src]</b> says, \"[phrase]\"", visible_message_flags = LOCAL_MESSAGE)
+		visible_message("<b>\The [src]</b> says, \"[length(phrases) ? pick(phrases) : phrase]\"", visible_message_flags = LOCAL_MESSAGE)
 
 /obj/item/toy/plushie/herring_gull/AltClick(mob/user)
 	if(lying)
@@ -1374,6 +1376,25 @@
 	desc = "This is an adorable plushie of a hakhma, a species of arthropod livestock originating from Arusha! It is a familiar sight throughout the spacer communities of the known universe, having been bred from their wild stock by the geneticists of the Sansryn Khölög, a major vessel in the Scarab Fleet. They aren't actually purple, mind - but it suits them, doesn't it?"
 	icon_state = "hakhma"
 	phrase = "Click click click!"
+
+//Hazel plushie
+/obj/item/toy/plushie/hazel
+	name = "\improper Hazel plushie"
+	desc = "It's your friend, Hazel! This is a plushie depicting a standard Hazel android in their blue and black signature outfit."
+	icon_state = "hazelplushie"
+	phrases = list(
+		"It's your friend, Hazel!",
+		"Happy to be of service!",
+		"Made in Tau Ceti!",
+		"Manufactured by Hazel Limited and Hazel Electromotive!",
+		"Customer satisfaction is our company's guarantee!",
+		"You deserve better than a Jack!",
+		"Sponsored by NanoTrasen!",
+		"Now featuring superior firewalls!",
+		"The cutting edge of domestic robotics!",
+		"Novel purchases may qualify for a ten year warranty!",
+		"Hazel is happy if her customers are happy!"
+	)
 
 //Toy cult sword
 /obj/item/toy/cultsword
