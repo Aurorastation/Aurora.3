@@ -1041,6 +1041,16 @@
   - balance: Space vines now appear more infrequently.
   - balance: Severe infestations now take longer to be announced to the crew.
 2026-12-31:
+  GeneralCamo:
+  - bugfix: Bluespace Technicians now correctly allow returning as a storyteller if
+      their original owner is a storyteller.
+  - bugfix: Storytellers no longer show as deceased on the manifest.
+  - bugfix: Fixed the round-end summary to correctly show storytellers as their own
+      thing, instead of having died during the round.
+  - qol: The round-end summary now shows all storytellers throughout the round, if
+      there were multiple.
+  - rscadd: If a storyteller disconnects, the slot opens to allow a different player
+      to take over.
   Greenjoe:
   - rscadd: Adds a New Gibson Tajara origin.
   TheGreyWolf:
@@ -1051,6 +1061,10 @@
       an item from.
   - bugfix: Fixed in-chat explosion feedback messages, directional cues, various hearing
       pain related things and flashbangs deafening now decrease with distance.
+  - bugfix: Buttons by shutters now work once more.
+  - rscadd: Added Nirmel tincture and ArcLight. They can be found in the idris refresh,
+      the commmissary and the bar among other places.
+  - rscadd: Added more drink options to the idris refresh by the galley.
   kano:
   - rscadd: Added dsay verb to storyteller mobs, so they can speak in dchat.
   - bugfix: Fixed an issue where reconnecting removed the storyteller verbs.
