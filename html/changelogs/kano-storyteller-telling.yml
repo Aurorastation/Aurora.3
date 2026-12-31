@@ -1,0 +1,4 @@
+author: kano
+changes:
+  - rscadd: "Added dsay verb to storyteller mobs, so they can speak in dchat."
+  - bugfix: "Fixed an issue where reconnecting removed the storyteller verbs."
