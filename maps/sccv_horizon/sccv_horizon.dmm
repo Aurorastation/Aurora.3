@@ -10403,6 +10403,7 @@
 /obj/structure/cable/green{
 	icon_state = "2-4"
 	},
+/obj/structure/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/tiled,
 /area/horizon/crew/fitness/gym)
 "bqm" = (
@@ -28069,13 +28070,6 @@
 /obj/effect/floor_decal/industrial/warning,
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/maintenance/deck_2/aft)
-"dzz" = (
-/obj/effect/floor_decal/corner/dark_green/diagonal,
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 8
-	},
-/turf/simulated/floor/tiled,
-/area/horizon/crew/fitness/gym)
 "dzE" = (
 /obj/structure/machinery/button/remote/airlock{
 	dir = 8;
@@ -36268,9 +36262,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 1
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 6
-	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled,
 /area/horizon/crew/fitness/gym)
 "eBU" = (
@@ -97351,6 +97343,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled,
 /area/horizon/crew/fitness/gym)
 "mtp" = (
@@ -132576,9 +132569,6 @@
 	pixel_x = -2;
 	pixel_y = 3
 	},
-/obj/structure/machinery/atmospherics/unary/vent_pump/on{
-	dir = 8
-	},
 /obj/structure/table/steel,
 /turf/simulated/floor/tiled,
 /area/horizon/crew/fitness/gym)
@@ -164452,14 +164442,6 @@
 /obj/structure/machinery/alarm/west,
 /turf/simulated/floor/tiled,
 /area/horizon/stairwell/starboard/deck_1)
-"uTL" = (
-/obj/effect/floor_decal/spline/plain/black{
-	dir = 1
-	},
-/obj/effect/floor_decal/corner/dark_green,
-/obj/structure/machinery/firealarm/east,
-/turf/simulated/floor/tiled,
-/area/horizon/crew/fitness/gym)
 "uTR" = (
 /obj/structure/bed/stool/chair{
 	dir = 1
@@ -357941,7 +357923,7 @@ mOo
 xDE
 vjb
 wTv
-dzz
+joW
 kwC
 wGH
 uBh
@@ -359738,7 +359720,7 @@ esv
 pmE
 vZN
 xDE
-uTL
+yaZ
 naz
 sph
 wVt
