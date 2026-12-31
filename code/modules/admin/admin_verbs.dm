@@ -535,6 +535,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	/client/proc/storyteller_take_control,
 	/client/proc/storyteller_return,
 	/client/proc/storyteller_odyssey_panel,
+	/client/proc/storyteller_open_actor_slot,
 	/client/proc/storyteller_event_manager_panel,
 	/client/proc/check_antagonists,
 	/client/proc/storyteller_edit_antagonist,
@@ -640,6 +641,30 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 
 	if(has_storyteller_access())
 		SSodyssey.ui_interact(mob)
+
+/client/proc/storyteller_open_actor_slot()
+	set name = "Open Actor Slot"
+	set category = "Storyteller"
+
+	if(usr != mob || !has_storyteller_access())
+		return
+	if(!ROUND_IS_STARTED)
+		to_chat(src, SPAN_WARNING("Actor slots are available once the round starts."))
+		return
+
+	var/turf/spawn_turf = get_turf(mob)
+	if(!spawn_turf)
+		return
+
+	var/datum/ghostspawner/actor_spawner = SSghostroles.get_spawner(MODE_ACTOR)
+	if(!actor_spawner?.enabled || (SSatlas.current_sector && !SSatlas.current_sector.ghostroles_enabled))
+		to_chat(src, SPAN_WARNING("Actor ghost roles are unavailable."))
+		return
+
+	new /obj/item/antag_spawner/ody_actor(spawn_turf)
+	SStgui.update_uis(SSghostroles)
+	log_and_message_admins("opened an Actor slot at [AREACOORD(spawn_turf)].", mob)
+	to_chat(src, SPAN_NOTICE("An Actor slot is available in Ghost Roles. The actor will spawn here when a ghost claims it."))
 
 /client/proc/storyteller_return()
 	set name = "Return to Storyteller"

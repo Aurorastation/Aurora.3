@@ -23,6 +23,7 @@
 		<A href='byond://?src=[REF(src)];create_object=1'>Create Object</A><br>
 		<A href='byond://?src=[REF(src)];create_turf=1'>Create Turf</A><br>
 		<A href='byond://?src=[REF(src)]];create_mob=1'>Create Mob</A><br>
+		<A href='byond://?src=[REF(src)];open_actor_slot=1'>Open Actor Slot</A><br>
 		"}
 
 	usr << browse(HTML_SKELETON(dat), "window=storytellerpanel;size=210x280")
@@ -43,6 +44,11 @@
 		if(usr != src)
 			return
 		return create_mob(usr)
+
+	else if(href_list["open_actor_slot"])
+		if(usr == src)
+			client?.storyteller_open_actor_slot()
+		return
 
 	else if(href_list["storyteller_jump_to"])
 		if(usr != src)
