@@ -1104,7 +1104,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 		if(src.scribble_page == src.curr_page)
 			to_chat(user, SPAN_NOTICE("There's already a scribble in this page... You wouldn't want to make things too cluttered, would you?"))
 		else
-			var/s = sanitize( tgui_input_text(user, "Write something", "Newspaper", "") )
+			var/s = tgui_input_text(user, "Write something", "Newspaper", "")
 			if (!s)
 				return
 			if (!in_range(src, usr) && src.loc != usr)

@@ -66,7 +66,7 @@
 									auto_generate = FALSE
 
 							if(serial_selection == "Manual Input")
-								var/new_serial = tgui_input_text(user, "What do you wish for the new serial number to be? (Limit of 12 characters)", "Serial Number Modification", serial_number, 12)
+								var/new_serial = tgui_input_text(user, "What do you wish for the new serial number to be? (Limit of 12 characters)", "Serial Number Modification", html_decode(serial_number), 12)
 								new_serial = uppertext(dd_limittext(new_serial, 12))
 								if(new_serial)
 									serial_number = new_serial

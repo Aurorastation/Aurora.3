@@ -48,7 +48,7 @@
 	if(..())
 		return 1
 	if(href_list["channel"])
-		var/nc = tgui_input_text(usr, "Select new channel name", "Channel Name", channel)
+		var/nc = tgui_input_text(usr, "Select new channel name", "Channel Name", html_decode(channel))
 		if(nc)
 			channel = nc
 			camera.c_tag = channel

@@ -696,7 +696,7 @@ Most of these values are calculated from information configured at authortime in
 	if(!memory_drain || memory_drain == "")
 		to_chat(user, SPAN_WARNING("\The [donor] had nothing swimming around in their brain."))
 	else
-		memory_drain = capitalize(sanitize(memory_drain))
+		memory_drain = capitalize(memory_drain)
 		to_chat(user, SPAN_NOTICE("You gather the following knowledge from \the [donor]: [memory_drain]"))
 
 /datum/dionastats/proc/update_languages(var/mob/user)

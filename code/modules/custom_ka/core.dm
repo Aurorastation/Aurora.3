@@ -399,7 +399,7 @@
 	. = ..()
 
 	if(istype(attacking_item, /obj/item/pen))
-		custom_name = sanitize( tgui_input_text(user, "Enter a custom name for your [name]", "Set Name") )
+		custom_name = tgui_input_text(user, "Enter a custom name for your [name]", "Set Name")
 		to_chat(user,"You label \the [name] as \"[custom_name]\"")
 		update_icon()
 		return TRUE

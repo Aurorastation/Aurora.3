@@ -418,9 +418,9 @@
 		return TOPIC_REFRESH
 
 	else if(href_list["custom_model"]) // Same max length as tags
-		var/custom_model = tgui_input_text(user, "Enter a custom model that will display on examine. This is purely flavor.", "IPC Custom Model", default = pref.machine_custom_model, max_length = 20)
+		var/custom_model = tgui_input_text(user, "Enter a custom model that will display on examine. This is purely flavor.", "IPC Custom Model", default = html_decode(pref.machine_custom_model), max_length = 20)
 		if(!isnull(custom_model) && CanUseTopic(user))
-			pref.machine_custom_model = sanitize(custom_model)
+			pref.machine_custom_model = custom_model
 			return TOPIC_REFRESH
 
 	else if(href_list["ipc_tag"])

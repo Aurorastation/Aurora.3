@@ -80,8 +80,8 @@
 			if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 				attacking_item.play_tool_sound(get_turf(src), 50)
 
-				var/input = sanitize( tgui_input_text(user, "Which networks would you like to connect this camera to? Separate networks with a comma. No Spaces!\nFor example: Station,Security,Secret",
-											"Set Network", (camera_network ? camera_network : NETWORK_STATION)) )
+				var/input = tgui_input_text(user, "Which networks would you like to connect this camera to? Separate networks with a comma. No Spaces!\nFor example: Station,Security,Secret",
+											"Set Network", html_decode(camera_network ? camera_network : NETWORK_STATION))
 				if(!input)
 					to_chat(usr, "No input found please hang up and try your call again.")
 					return TRUE

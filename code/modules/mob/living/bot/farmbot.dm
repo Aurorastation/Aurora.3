@@ -447,8 +447,7 @@
 		qdel(src)
 		return TRUE
 	else if(attacking_item.tool_behaviour == TOOL_PEN)
-		var/t = tgui_input_text(user, "Enter new robot name", name, created_name)
-		t = sanitize(t, MAX_NAME_LEN)
+		var/t = tgui_input_text(user, "Enter new robot name", name, html_decode(created_name), MAX_NAME_LEN)
 		if(!t)
 			return
 		if(!in_range(src, usr) && loc != usr)

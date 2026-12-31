@@ -1391,16 +1391,12 @@ var/global/enabled_spooking = 0
 	if(!check_rights(R_FUN))
 		return
 
-	var/title = tgui_input_text(usr, "Input the announcement's title.", "Custom Announcement")
+	var/title = tgui_input_text(usr, "Input the announcement's title.", "Custom Announcement", max_length = check_rights(R_SERVER, 0) ? MAX_MESSAGE_LEN : 255)
 	if(!title)
 		return
-	if(!check_rights(R_SERVER,0))
-		title = sanitize(title, 255, extra = 0)
-	var/message = tgui_input_text("Input the announcement's content.", "CAnnounce", multiline = TRUE)
+	var/message = tgui_input_text(usr, "Input the announcement's content.", "CAnnounce", max_length = check_rights(R_SERVER, 0) ? MAX_MESSAGE_LEN : 500, multiline = TRUE)
 	if(!message)
 		return
-	if(!check_rights(R_SERVER,0))
-		message = sanitize(message, 500, extra = 0)
 
 
 	var/list/sounds = file2list('sound/serversound_list.txt');
@@ -1417,7 +1413,7 @@ var/global/enabled_spooking = 0
 		if(!melody)
 			return
 
-	command_announcement.Announce(message, title, new_sound = melody)
+	command_announcement.Announce(message, title, new_sound = melody, msg_sanitized = TRUE)
 	log_and_message_admins("made custom announcement with custom sound", usr)
 	feedback_add_details("admin_verb","ACS") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 

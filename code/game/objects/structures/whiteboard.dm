@@ -94,7 +94,7 @@ GLOBAL_LIST_EMPTY(whiteboard_overlay_cache)
 /obj/structure/whiteboard/proc/handle_drawing(mob/user)
 	busy = TRUE
 	// Text input
-	var/new_written_contents = tgui_input_text(user, "Write your text here", "Whiteboard Contents", default = written_contents, multiline = TRUE)
+	var/new_written_contents = tgui_input_text(user, "Write your text here", "Whiteboard Contents", default = html_decode(written_contents), multiline = TRUE)
 	if(new_written_contents == written_contents) // if untouched, cancel it
 		to_chat(user, SPAN_WARNING("You withdraw your pen in thought, [src] remains untouched."))
 		busy = FALSE

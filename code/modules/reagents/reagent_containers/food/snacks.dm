@@ -166,13 +166,13 @@
 
 		var/selection = tgui_input_list(user, "Which attribute do you wish to edit?", "Food Editor", list("Name","Description","Cancel"), "Cancel")
 		if(selection == "Name")
-			var/input_clean_name = sanitize( tgui_input_text(user, "What is the name of this food?", "Set Food Name", max_length = MAX_LNAME_LEN), MAX_LNAME_LEN )
+			var/input_clean_name = tgui_input_text(user, "What is the name of this food?", "Set Food Name", max_length = MAX_LNAME_LEN)
 			if(input_clean_name)
 				name = input_clean_name
 			else
 				name = initial(name)
 		else if(selection == "Description")
-			var/input_clean_desc = sanitize( tgui_input_text(user, "What is the description of this food?", "Set Food Description", max_length = MAX_MESSAGE_LEN), MAX_MESSAGE_LEN )
+			var/input_clean_desc = tgui_input_text(user, "What is the description of this food?", "Set Food Description", max_length = MAX_MESSAGE_LEN)
 			if(input_clean_desc)
 				desc = input_clean_desc
 			else
