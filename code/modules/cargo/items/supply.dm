@@ -625,7 +625,7 @@
 	name = "whiteboard"
 	supplier = "orion"
 	description = "A standard whiteboard."
-	price = 100
+	price = 30
 	items = list(
 		/obj/structure/whiteboard
 	)
@@ -638,7 +638,7 @@
 	name = "portable whiteboard"
 	supplier = "orion"
 	description = "A portable whiteboard, smaller than the standard alternatives."
-	price = 75
+	price = 15
 	items = list(
 		/obj/item/portable_whiteboard
 	)

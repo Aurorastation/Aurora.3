@@ -181,7 +181,9 @@
 			new /datum/stack_recipe("reagent dispenser cartridge (small)", /obj/item/reagent_containers/chem_disp_cartridge/small,  1, on_floor=0), // 100u
 			new /datum/stack_recipe("white floor tile", /obj/item/stack/tile/floor_white, 1, 4, 20),
 			new /datum/stack_recipe("freezer floor tile", /obj/item/stack/tile/floor_freezer, 1, 4, 20),
-			new /datum/stack_recipe("plastic flaps", /obj/structure/plasticflaps, BUILD_AMT, 1, 1)
+			new /datum/stack_recipe("plastic flaps", /obj/structure/plasticflaps, BUILD_AMT, 1, 1),
+			new /datum/stack_recipe("whiteboard", /obj/structure/whiteboard, BUILD_AMT, time = 2 SECONDS, one_per_turf = TRUE, on_floor = TRUE),
+			new /datum/stack_recipe("portable whiteboard", /obj/structure/whiteboard/portable, BUILD_AMT, time = 2 SECONDS, one_per_turf = TRUE, on_floor = TRUE)
 		))
 
 /singleton/material/wood/generate_recipes()
