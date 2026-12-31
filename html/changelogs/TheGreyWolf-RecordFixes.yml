@@ -1,0 +1,4 @@
+author: TheGreyWolf
+
+changes:
+  - bugfix: "Fixed some potential issues with loading record comments."
