@@ -130,6 +130,14 @@ SUBSYSTEM_DEF(odyssey)
 /datum/controller/subsystem/odyssey/proc/add_storyteller(mob/abstract/ghost/storyteller/S)
 	LAZYDISTINCTADD(storytellers, S)
 
+/// Restore a reserved slot when the player reconnects through the lobby or as an observer.
+/datum/controller/subsystem/odyssey/proc/restore_disconnected_storyteller(client/reconnecting_client)
+	for(var/mob/abstract/ghost/storyteller/storyteller as anything in storytellers)
+		if(storyteller.disconnect_timer && !storyteller.client && ckey(storyteller.mind?.key) == reconnecting_client.ckey)
+			reconnecting_client.transfer_key_to_mob(storyteller)
+			reconnecting_client.init_verbs()
+			return
+
 /**
  * Removes an actor from the subsystem actor list.
  */

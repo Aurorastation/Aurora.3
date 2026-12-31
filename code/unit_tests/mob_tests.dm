@@ -987,7 +987,9 @@
 	var/image/highlight = offer.create_highlight()
 	TEST_ASSERT_EQUAL(highlight.plane, offer.plane, "The hover glow was on a different plane from the offer.")
 	TEST_ASSERT(!highlight.maptext && length(highlight.filters) > length(item.filters), "Hovering should show a glow without text.")
-	TEST_ASSERT(highlight.loc == giver && highlight.mouse_opacity == MOUSE_OPACITY_TRANSPARENT, "The hover could block the offer click or appear off the giver.")
+	TEST_ASSERT_EQUAL(highlight.loc, offer, "The hover redirected clicks to the giver instead of the offer.")
+	TEST_ASSERT_EQUAL(highlight.pixel_x, 0, "The hover applied the offer's horizontal offset twice.")
+	TEST_ASSERT_EQUAL(highlight.pixel_y, 0, "The hover applied the offer's vertical offset twice.")
 	var/offer_glow = offer.filters[length(offer.filters)]
 	var/hover_glow = highlight.filters[length(highlight.filters)]
 	TEST_ASSERT_EQUAL(offer_glow:color, "[COLOR_RED]cc", "The offer lost its soft red glow.")
@@ -2427,7 +2429,7 @@
 	return TRUE
 
 /datum/unit_test/grab_load_accounting
-	name = "MOB: Several grips count each physical load once"
+	name = "MOB: Physical loads count once and successful pushes allow following"
 	groups = list("mob")
 
 /datum/unit_test/grab_load_accounting/start_test()
@@ -2457,7 +2459,101 @@
 	qdel(user)
 	qdel(first_target)
 	qdel(second_target)
-	TEST_PASS("Mass delay counts distinct targets once, ignores self-grips, and handles zero lift capacity.")
+	if(!check_push_following(T))
+		return FALSE
+	TEST_PASS("Mass delay counts distinct loads once and successful pushes let the pusher follow safely.")
+	return TRUE
+
+/datum/unit_test/grab_load_accounting/proc/check_push_following(turf/site)
+	var/list/lane
+	for(var/turf/simulated/floor/candidate in range(5, site))
+		var/list/candidate_lane = list(candidate)
+		var/turf/next_tile = candidate
+		for(var/step_index in 1 to 3)
+			next_tile = get_step(next_tile, EAST)
+			if(!next_tile)
+				break
+			candidate_lane += next_tile
+		if(length(candidate_lane) != 4)
+			continue
+		var/clear = TRUE
+		for(var/turf/tile as anything in candidate_lane)
+			if(!istype(tile, /turf/simulated/floor) || tile.density || tile.contains_dense_objects() || (locate(/mob) in tile))
+				clear = FALSE
+				break
+		if(clear)
+			lane = candidate_lane
+			break
+	TEST_ASSERT(lane, "No clear four-tile lane is available for pushing.")
+	var/mob/living/carbon/human/pusher = new(lane[1])
+	var/obj/item/pushed = new(lane[2])
+	pushed.density = TRUE
+	pushed.mass = pusher.get_lift_capacity() / 2
+	var/light_push_delay = pusher.get_push_movement_delay(pushed)
+	TEST_ASSERT(light_push_delay > 0, "Pushing a light object did not impose any movement penalty.")
+	TEST_ASSERT_EQUAL(pusher.get_load_movement_delay(pushed), 0, "The pushing penalty changed ordinary carrying rules.")
+	pushed.mass = pusher.get_lift_capacity() * 3
+	var/heavy_push_delay = pusher.get_push_movement_delay(pushed)
+	TEST_ASSERT(heavy_push_delay > light_push_delay, "A heavy object was no slower to push than a light one.")
+	pusher.mob_strength *= 2
+	TEST_ASSERT(pusher.get_push_movement_delay(pushed) < heavy_push_delay, "Greater strength did not reduce the heavy object's pushing penalty.")
+	pusher.mob_strength /= 2
+	pushed.mass = pusher.get_lift_capacity() * 2
+	pusher.set_glide_size(initial(pusher.glide_size) / 2)
+	TEST_ASSERT(pusher.Move(lane[2], EAST), "A successful object push still blocked the walking step.")
+	TEST_ASSERT(pusher.loc == lane[2] && pushed.loc == lane[3], "The pusher did not follow into the vacated tile.")
+	TEST_ASSERT_EQUAL(pushed.glide_size, pusher.glide_size, "The pushed object did not share the pusher's glide speed.")
+	TEST_ASSERT(pusher.Move(lane[3], EAST), "A second push required a separate walking step.")
+	TEST_ASSERT(pusher.loc == lane[3] && pushed.loc == lane[4], "Continuous pushing did not advance both objects once per step.")
+
+	pusher.forceMove(lane[1])
+	pushed.forceMove(lane[2])
+	var/obj/grab_movement_blocker/blocker = new(lane[3])
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The pusher advanced through an object that could not move.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed.loc == lane[2], "A blocked push moved the pusher or object.")
+	qdel(blocker)
+	pushed.anchored = TRUE
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The pusher advanced through an anchored object.")
+	pushed.anchored = FALSE
+	blocker = new(lane[2])
+	blocker.layer = BELOW_OBJ_LAYER
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "Following a push bypassed a second obstacle on the tile.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed.loc == lane[3], "The blocked follow-up did not leave the successful push intact.")
+	TEST_ASSERT(!pusher.now_pushing && !pusher.push_follow_target, "A failed follow-up left stale pushing state.")
+	qdel(blocker)
+	TEST_ASSERT(pusher.Move(lane[2], EAST), "A blocked follow-up prevented the next ordinary walking step.")
+	qdel(pushed)
+
+	pusher.forceMove(lane[1])
+	pusher.set_intent(I_HURT)
+	var/mob/living/carbon/human/pushed_person = new(lane[2])
+	pushed_person.set_intent(I_HURT)
+	TEST_ASSERT(!pusher.can_swap_with(pushed_person), "The shove fixture would swap instead of pushing.")
+	TEST_ASSERT(pusher.get_push_movement_delay(pushed_person) >= MINIMUM_PUSH_DELAY, "Pushing a person did not impose the minimum movement penalty.")
+	TEST_ASSERT(pusher.Move(lane[2], EAST), "A successful shove did not let the pusher follow.")
+	TEST_ASSERT(pusher.loc == lane[2] && pushed_person.loc == lane[3], "The pusher did not follow into the person's vacated tile.")
+	TEST_ASSERT_EQUAL(pushed_person.glide_size, pusher.glide_size, "The pushed person did not share the pusher's glide speed.")
+	TEST_ASSERT(pusher.Move(lane[3], EAST), "A second shove required a separate walking step.")
+	TEST_ASSERT(pusher.loc == lane[3] && pushed_person.loc == lane[4], "Continuous shoving did not advance both people once per step.")
+
+	pusher.forceMove(lane[1])
+	pushed_person.forceMove(lane[2])
+	blocker = new(lane[3])
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The pusher advanced through a person whose movement was blocked.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed_person.loc == lane[2], "A blocked shove moved either person.")
+	qdel(blocker)
+	pushed_person.status_flags &= ~CANPUSH
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The follow-up movement bypassed the target's push immunity.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed_person.loc == lane[2], "An immune target or its pusher changed tiles.")
+	pushed_person.status_flags |= CANPUSH
+	pusher.set_intent(I_HELP)
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "Help intent shoved a person who was not willing to swap.")
+	pushed_person.set_intent(I_HELP)
+	pusher.Move(lane[2], EAST)
+	TEST_ASSERT(pusher.loc == lane[2] && pushed_person.loc == lane[1], "An ordinary help-intent swap became a shove.")
+	TEST_ASSERT(!pusher.now_pushing && !pusher.push_follow_target, "Shoving or swapping left stale pushing state.")
+	qdel(pushed_person)
+	qdel(pusher)
 	return TRUE
 
 /datum/unit_test/prosthetic_hand_selection

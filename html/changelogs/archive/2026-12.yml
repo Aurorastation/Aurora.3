@@ -1040,3 +1040,21 @@
       than before.
   - balance: Space vines now appear more infrequently.
   - balance: Severe infestations now take longer to be announced to the crew.
+2026-12-31:
+  Greenjoe:
+  - rscadd: Adds a New Gibson Tajara origin.
+  TheGreyWolf:
+  - bugfix: Fixed some issues that would cause ruins to be overwritten by landing
+      zones.
+  - rscadd: When pushing an object or a person you now automatically follow with it.
+  - bugfix: Implemented a theoretical fix to stop poking people you want to accept
+      an item from.
+  - bugfix: Fixed in-chat explosion feedback messages, directional cues, various hearing
+      pain related things and flashbangs deafening now decrease with distance.
+  kano:
+  - rscadd: Added dsay verb to storyteller mobs, so they can speak in dchat.
+  - bugfix: Fixed an issue where reconnecting removed the storyteller verbs.
+  steviii, GeneralCamo:
+  - rscadd: Adds a Solarian Skrell origin, with associated cultures, and associated
+      item restrictions.
+  - qol: Earthers can now take the non la conical hat.

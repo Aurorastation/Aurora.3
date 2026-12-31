@@ -371,6 +371,10 @@ GLOBAL_LIST_EMPTY(additional_antag_types)
 		sleep(10)
 		print_ownerless_uplinks()
 
+	if(GLOB.storytellers && (!is_antag_mode || !(GLOB.storytellers in antag_templates)))
+		GLOB.storytellers.print_player_summary()
+		antag_text += GLOB.storytellers.print_player_summary_discord()
+
 	var/clients = 0
 	var/surviving_total = 0
 	var/escaped_total = 0

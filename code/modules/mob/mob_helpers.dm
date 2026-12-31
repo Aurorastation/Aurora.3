@@ -1509,3 +1509,9 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 	if(load_mass <= lift_capacity)
 		return 0
 	return load_mass / max(lift_capacity, 1)
+
+/// Pushing always costs movement time, with heavier loads retaining their mass-based penalty.
+/mob/proc/get_push_movement_delay(atom/movable/load)
+	if(!load)
+		return 0
+	return max(MINIMUM_PUSH_DELAY, get_load_movement_delay(load))
