@@ -7,6 +7,7 @@ GLOBAL_DATUM(actors, /datum/antagonist/actor)
 	welcome_text = "You are an actor. Your role is to provide an interesting roleplay scenario for the crew. You may use your scenario's guidelines, or \
 					agree with everyone else to play something different. Your creativity is the limit! Remember that you are an antagonist, and so you have \
 					all the freedoms an antagonist does."
+	antag_sound = 'sound/effects/antag_notice/actor_alert.ogg'
 	faction = "actor"
 	landmark_id = "ActorSpawnLandmark"
 	flags = ANTAG_OVERRIDE_JOB | ANTAG_CLEAR_EQUIPMENT | ANTAG_CHOOSE_NAME | ANTAG_HAS_NUKE | ANTAG_SET_APPEARANCE | ANTAG_NO_FLAVORTEXT
