@@ -352,7 +352,7 @@ GLOBAL_LIST_INIT_TYPED(allConsoles, /obj/structure/machinery/requests_console, l
 		"assist_dept" = GLOB.req_console_assistance,
 		"supply_dept" = GLOB.req_console_supplies,
 		"info_dept" = GLOB.req_console_information,
-		"message" = message,
+		"message" = html_decode(message),
 		"recipient" = recipient,
 		"priority" = priority,
 		"msgStamped" = msgStamped,
