@@ -211,7 +211,7 @@
 	reagents = list(/singleton/reagent/water = 5)
 	items = list(
 		/obj/item/reagent_containers/food/snacks/spaghetti,
-		/obj/item/reagent_containers/food/snacks/spreads/butter,
+		/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter,
 		/obj/item/reagent_containers/food/snacks/cheesewedge
 		)
 	result = /obj/item/reagent_containers/food/snacks/fettuccine_alfredo
@@ -222,7 +222,7 @@
 	fruit = list("garlic" = 1)
 	items = list(
 		/obj/item/reagent_containers/food/snacks/boiledspaghetti,
-		/obj/item/reagent_containers/food/snacks/spreads/butter,
+		/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter,
 		/obj/item/reagent_containers/food/snacks/cheesewedge
 		)
 	result = /obj/item/reagent_containers/food/snacks/fettuccine_alfredo
