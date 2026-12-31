@@ -13,8 +13,14 @@
 	mob_thinks = FALSE
 	universal_speak = TRUE
 
+	/// Where a replacement storyteller slot opens when this one is vacated.
+	var/turf/storyteller_spawn_turf
+	/// Timer ID for releasing the slot after a disconnect.
+	var/disconnect_timer
+
 /mob/abstract/ghost/storyteller/Initialize()
 	. = ..()
+	storyteller_spawn_turf = get_turf(src)
 	SSghostroles.add_spawn_atom("storyteller", src)
 
 /mob/abstract/ghost/storyteller/Destroy()
@@ -26,9 +32,17 @@
 /mob/abstract/ghost/storyteller/LateLogin()
 	. = ..()
 	var/client/C = client
+	if(!C)
+		return
+
+	if(disconnect_timer)
+		deltimer(disconnect_timer)
+		disconnect_timer = null
+	RegisterSignal(C, COMSIG_CLIENT_DISCONNECT, PROC_REF(on_client_disconnect), override = TRUE)
 
 	// if there's no mind, the initial setup hasn't run
-	if(C && !mind)
+	if(!mind)
+		SSghostroles.remove_spawn_atom("storyteller", src)
 
 		mind = new /datum/mind(key)
 		mind.active = TRUE
@@ -38,13 +52,60 @@
 		name = "Storyteller ([client.ckey])"
 		SSodyssey.add_storyteller(src)
 		GLOB.storytellers.add_antagonist(mind)
+		GLOB.storytellers.round_storyteller_ckeys |= C.ckey
+	// A reconnect creates a new client that needs its storyteller verbs restored.
+	C.add_storyteller_verbs()
 
-	C?.add_storyteller_verbs() // client is deleted upon disconnect, so this needs to run for each new client to not lose the verbs
+/mob/abstract/ghost/storyteller/Logout()
+	. = ..()
+	queue_slot_release()
+
+/// Wait for a client transfer to finish before deciding whether the slot is vacant.
+/mob/abstract/ghost/storyteller/proc/queue_slot_release()
+	if(mind)
+		addtimer(CALLBACK(src, PROC_REF(release_vacant_slot)), 1 TICKS, TIMER_UNIQUE)
+
+/mob/abstract/ghost/storyteller/proc/on_client_disconnect(client/disconnecting_client)
+	SIGNAL_HANDLER
+	if(disconnecting_client.mob == src)
+		begin_disconnect_grace()
+
+/// Reserve the slot for this account until the SSD grace period expires.
+/mob/abstract/ghost/storyteller/proc/begin_disconnect_grace()
+	if(!mind || disconnect_timer || QDELETED(src))
+		return
+
+	disconnect_timer = addtimer(CALLBACK(src, PROC_REF(expire_disconnect_grace)), SSD_GRACE_PERIOD, TIMER_STOPPABLE)
+	message_admins("[ckey(mind.key)] disconnected as a Storyteller. Their slot is reserved for [SSD_GRACE_PERIOD / (1 MINUTES)] minutes.")
+
+/mob/abstract/ghost/storyteller/proc/expire_disconnect_grace()
+	disconnect_timer = null
+	release_vacant_slot()
+
+/mob/abstract/ghost/storyteller/proc/release_vacant_slot()
+	if(client || disconnect_timer || QDELETED(src) || !mind)
+		return
+
+	var/client/previous_client = GLOB.directory[ckey(mind.key)]
+	var/mob/living/carbon/human/bst/technician = previous_client?.mob
+	if(istype(technician) && technician.original_mob?.resolve() == src)
+		return
+
+	if(previous_client && !previous_client.holder && !isstoryteller(previous_client.mob))
+		remove_verb(previous_client, GLOB.admin_verbs_storyteller)
+		previous_client.init_verbs()
+
+	var/turf/spawn_turf = storyteller_spawn_turf || get_turf(src)
+	qdel(src)
+	SSrecords.reset_manifest()
+	if(spawn_turf)
+		new /mob/abstract/ghost/storyteller(spawn_turf)
+	SStgui.update_uis(SSghostroles)
 
 /mob/abstract/ghost/storyteller/ghostize(can_reenter_corpse, should_set_timer)
-	. = ..()
-	if(!can_reenter_corpse)
-		SSodyssey.remove_storyteller(src)
+	. = ..(FALSE, should_set_timer)
+	if(.)
+		release_vacant_slot()
 
 /mob/abstract/ghost/storyteller/say(text, datum/language/speaking = null, list/message_mods = null, ghost_hearing = GHOSTS_ALL_HEAR, whisper = FALSE, skip_edit = FALSE, message_range = null, list/spans = null, sanitize = TRUE)
 	if (!text)
