@@ -173,7 +173,7 @@
 	else if(attacking_item.tool_behaviour == TOOL_PEN)
 		switch(tgui_input_list(user, "What would you like to alter?", null, list("Title", "Description"), "Cancel"))
 			if("Title")
-				var/str = sanitizeSafe( tgui_input_text(usr, "Label text?", "Set label", "", MAX_NAME_LEN), MAX_NAME_LEN )
+				var/str = sanitizeSafe( tgui_input_text(usr, "Label text?", "Set label", "", MAX_NAME_LEN, encode = FALSE), MAX_NAME_LEN )
 				if(!str || !length(str))
 					to_chat(usr, SPAN_WARNING("Invalid text."))
 					return
@@ -189,7 +189,7 @@
 					nameset = 1
 
 			if("Description")
-				var/str = sanitize(tgui_input_text(usr, "Label text?", "Set label", ""))
+				var/str = sanitize(tgui_input_text(usr, "Label text?", "Set label", "", encode = FALSE))
 				if(!str || !length(str))
 					to_chat(usr, SPAN_WARNING("Invalid text."))
 					return

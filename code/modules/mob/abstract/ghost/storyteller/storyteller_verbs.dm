@@ -281,10 +281,10 @@
 	set name = "Create Command Report"
 	set category = "Storyteller"
 
-	var/reporttitle = sanitizeSafe(tgui_input_text(usr, "Pick a title for the report.", "Title"))
+	var/reporttitle = sanitizeSafe(tgui_input_text(usr, "Pick a title for the report.", "Title", encode = FALSE))
 	if(!reporttitle)
 		reporttitle = "NanoTrasen Update"
-	var/reportbody = sanitize(tgui_input_text(usr, "Please enter anything you want. Anything. Serious.", "Body", multiline = TRUE), extra = FALSE)
+	var/reportbody = sanitize(tgui_input_text(usr, "Please enter anything you want. Anything. Serious.", "Body", multiline = TRUE, encode = FALSE), extra = FALSE)
 	if(!reportbody)
 		return
 
@@ -310,10 +310,10 @@
 		to_chat(src, SPAN_WARNING("Site landing is already unrestricted!"))
 		return
 
-	var/reporttitle = sanitizeSafe(tgui_input_text(usr, "Pick a title for the message the Horizon will get.", "Title"))
+	var/reporttitle = sanitizeSafe(tgui_input_text(usr, "Pick a title for the message the Horizon will get.", "Title", encode = FALSE))
 	if(!reporttitle)
 		reporttitle = "SCC Sensors Report"
-	var/reportbody = sanitize(tgui_input_text(usr, "Enter the message the Horizon will get. It should at least describe what they're doing here in a general sense, along with the reason why they can land now.", "Body", multiline = TRUE), extra = FALSE)
+	var/reportbody = sanitize(tgui_input_text(usr, "Enter the message the Horizon will get. It should at least describe what they're doing here in a general sense, along with the reason why they can land now.", "Body", multiline = TRUE, encode = FALSE), extra = FALSE)
 	if(!reportbody)
 		return
 

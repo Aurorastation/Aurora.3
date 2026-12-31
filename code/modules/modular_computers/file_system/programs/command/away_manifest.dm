@@ -17,7 +17,7 @@
 
 	if(active_record)
 		data["active_record"] = list(
-			"name" = active_record.name,
+			"name" = html_decode(active_record.name),
 			"id" = active_record.id,
 			"shuttle" = active_record.shuttle,
 			"pilot" = active_record.pilot,
@@ -28,7 +28,7 @@
 		var/list/allassignments = list()
 		for (var/datum/record/shuttle_manifest/m in SSrecords.shuttle_manifests)
 			allshuttles += list(list(
-				"name" = m.name,
+				"name" = html_decode(m.name),
 				"id" = m.id,
 				"shuttle" = m.shuttle,
 				"pilot" = m.pilot,
@@ -41,11 +41,11 @@
 				a.return_time = worldtime2text(world.time + 1 HOUR)
 			allassignments += list(list(
 				"shuttle" = a.shuttle,
-				"destination" = a.destination,
+				"destination" = html_decode(a.destination),
 				"heading" = a.heading,
 				"mission" = a.mission,
-				"departure_time" = a.departure_time,
-				"return_time" = a.return_time
+				"departure_time" = html_decode(a.departure_time),
+				"return_time" = html_decode(a.return_time)
 			))
 		data["shuttles"] = SSatlas.current_map.shuttle_manifests
 		data["shuttle_manifest"] = allshuttles
@@ -115,7 +115,7 @@
 
 		if("editentrynamecustom")
 			. = TRUE
-			var/newname = sanitize(tgui_input_text(usr, "Please enter name.", "Name entry", active_record.name))
+			var/newname = sanitize(tgui_input_text(usr, "Please enter name.", "Name entry", html_decode(active_record.name), encode = FALSE))
 			if(!newname)
 				return
 			active_record.name = newname
@@ -130,7 +130,7 @@
 		if("editdestination")
 			for(var/datum/record/shuttle_assignment/a in SSrecords.shuttle_assignments)
 				if(a.shuttle == params["editdestination"])
-					var/new_dest = sanitize(tgui_input_text(usr, "Please enter destination.", "Destination entry", a.destination))
+					var/new_dest = sanitize(tgui_input_text(usr, "Please enter destination.", "Destination entry", html_decode(a.destination), encode = FALSE))
 					if(!new_dest)
 						return
 					a.destination = new_dest
@@ -154,7 +154,7 @@
 		if("editdeparturetime")
 			for(var/datum/record/shuttle_assignment/a in SSrecords.shuttle_assignments)
 				if(a.shuttle == params["editdeparturetime"])
-					var/new_depart = sanitize(tgui_input_text(usr, "Please enter new departure time.", "Departure time entry", a.departure_time))
+					var/new_depart = sanitize(tgui_input_text(usr, "Please enter new departure time.", "Departure time entry", html_decode(a.departure_time), encode = FALSE))
 					if(!new_depart)
 						return
 					a.departure_time = new_depart
@@ -162,7 +162,7 @@
 		if("editreturntime")
 			for(var/datum/record/shuttle_assignment/a in SSrecords.shuttle_assignments)
 				if(a.shuttle == params["editreturntime"])
-					var/new_return = sanitize(tgui_input_text(usr, "Please enter new return time.", "Return time entry", a.departure_time))
+					var/new_return = sanitize(tgui_input_text(usr, "Please enter new return time.", "Return time entry", html_decode(a.return_time), encode = FALSE))
 					if(!new_return)
 						return
 					a.return_time = new_return

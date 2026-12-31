@@ -80,7 +80,7 @@
 									to_chat(owner, SPAN_MACHINE_WARNING("[connected_ipc.real_name]'s Virtual Communication ports are not open."))
 									return
 
-								var/message = sanitize_tg(tgui_input_text(owner, "Enter a peer-to-peer message to send to [connected_ipc.real_name].", "Virtual Communication", max_length = MAX_MESSAGE_LEN))
+								var/message = sanitize_tg(tgui_input_text(owner, "Enter a peer-to-peer message to send to [connected_ipc.real_name].", "Virtual Communication", max_length = MAX_MESSAGE_LEN, encode = FALSE))
 								// re-do all the checks just in case. bit ass but oh well
 								var/mob/target_owner
 								if(istype(port.access_cable.target, /obj/item/organ/internal/machine/access_port))

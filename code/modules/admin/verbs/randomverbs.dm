@@ -643,15 +643,15 @@ Traitors and the like can also be revived with the previous role mostly intact.
 			reportbody = templates[reporttitle]
 
 		if("Custom")
-			reporttitle = sanitizeSafe(tgui_input_text(usr, "Pick a title for the report.", "Title"))
+			reporttitle = sanitizeSafe(tgui_input_text(usr, "Pick a title for the report.", "Title", encode = FALSE))
 			if(!reporttitle)
 				reporttitle = "NanoTrasen Update"
-			reportbody = sanitize(tgui_input_text(usr, "Please enter anything you want. Anything. Serious.", "Body", multiline = TRUE), extra = FALSE)
+			reportbody = sanitize(tgui_input_text(usr, "Please enter anything you want. Anything. Serious.", "Body", multiline = TRUE, encode = FALSE), extra = FALSE)
 			if(!reportbody)
 				return
 
 	if (reporttype == "Template")
-		reporter = sanitizeSafe(tgui_input_text(usr, "Please enter your CCIA name. (blank for CCIAAMS)", "Name"))
+		reporter = sanitizeSafe(tgui_input_text(usr, "Please enter your CCIA name. (blank for CCIAAMS)", "Name", encode = FALSE))
 		if (reporter)
 			reportbody += "\n\n- [reporter], Central Command Internal Affairs Agent, [commstation_name()]"
 		else
