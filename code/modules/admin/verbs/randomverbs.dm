@@ -646,7 +646,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 			reporttitle = sanitizeSafe(tgui_input_text(usr, "Pick a title for the report.", "Title", encode = FALSE))
 			if(!reporttitle)
 				reporttitle = "NanoTrasen Update"
-			reportbody = sanitize(tgui_input_text(usr, "Please enter anything you want. Anything. Serious.", "Body", multiline = TRUE, encode = FALSE), extra = FALSE)
+			reportbody = tgui_input_text(usr, "Please enter anything you want. Anything. Serious.", "Body", multiline = TRUE)
 			if(!reportbody)
 				return
 

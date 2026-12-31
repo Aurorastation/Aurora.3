@@ -189,7 +189,7 @@
 					nameset = 1
 
 			if("Description")
-				var/str = sanitize(tgui_input_text(usr, "Label text?", "Set label", "", encode = FALSE))
+				var/str = tgui_input_text(usr, "Label text?", "Set label", "")
 				if(!str || !length(str))
 					to_chat(usr, SPAN_WARNING("Invalid text."))
 					return
