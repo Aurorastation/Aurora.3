@@ -987,7 +987,9 @@
 	var/image/highlight = offer.create_highlight()
 	TEST_ASSERT_EQUAL(highlight.plane, offer.plane, "The hover glow was on a different plane from the offer.")
 	TEST_ASSERT(!highlight.maptext && length(highlight.filters) > length(item.filters), "Hovering should show a glow without text.")
-	TEST_ASSERT(highlight.loc == giver && highlight.mouse_opacity == MOUSE_OPACITY_TRANSPARENT, "The hover could block the offer click or appear off the giver.")
+	TEST_ASSERT_EQUAL(highlight.loc, offer, "The hover redirected clicks to the giver instead of the offer.")
+	TEST_ASSERT_EQUAL(highlight.pixel_x, 0, "The hover applied the offer's horizontal offset twice.")
+	TEST_ASSERT_EQUAL(highlight.pixel_y, 0, "The hover applied the offer's vertical offset twice.")
 	var/offer_glow = offer.filters[length(offer.filters)]
 	var/hover_glow = highlight.filters[length(highlight.filters)]
 	TEST_ASSERT_EQUAL(offer_glow:color, "[COLOR_RED]cc", "The offer lost its soft red glow.")
