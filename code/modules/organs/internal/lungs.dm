@@ -56,14 +56,14 @@
 	if(is_broken() || (is_bruised() && !rescued) && !owner.is_asystole()) // a thoracostomy can only help with a collapsed lung, not a mangled one
 		if(prob(2))
 			owner.visible_message(
-				"<B>\The [owner]</B> coughs up blood!",
+				"<B>\The [visual_actor(owner)]</B> coughs up blood!",
 				SPAN_WARNING("You cough up blood!"),
 				"You hear someone coughing!",
 				)
 			owner.drip(10)
 		if(prob(4))
 			owner.visible_message(
-				"<B>\The [owner]</B> gasps for air!",
+				"<B>\The [visual_actor(owner)]</B> gasps for air!",
 				SPAN_DANGER("You can't breathe!"),
 				"You hear someone gasp for air!",
 			)

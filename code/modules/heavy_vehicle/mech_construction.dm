@@ -129,7 +129,7 @@
 		return FALSE
 
 	if(user)
-		user.visible_message(SPAN_NOTICE("\The [user] begins trying to install \the [system] into \the [src]."))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins trying to install \the [system] into \the [visual_actor(src)]."))
 		if(!do_after(user, 3 SECONDS, src) || user.get_active_hand() != system)
 			return FALSE
 		// The slot, lock or software may have changed during installation.
@@ -163,7 +163,7 @@
 
 	var/obj/item/system = hardpoints[system_hardpoint]
 	if(user)
-		user.visible_message(SPAN_NOTICE("\The [user] begins trying to remove \the [system] from \the [src]."))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins trying to remove \the [system] from \the [visual_actor(src)]."))
 		if(!do_after(user, 3 SECONDS, src) || hardpoints[system_hardpoint] != system)
 			return FALSE
 

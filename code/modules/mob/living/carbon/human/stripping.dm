@@ -10,7 +10,7 @@
 			var/obj/item/clothing/mask/M = wear_mask
 			if(!istype(M) || !M.adjustable || is_strip_slot_obscured(slot_wear_mask_str))
 				return FALSE
-			visible_message(SPAN_WARNING("\The [user] is trying to adjust \the [src]'s mask!"))
+			visible_message(SPAN_WARNING("\The [visual_actor(user)] is trying to adjust \the [visual_actor(src)]'s mask!"))
 			if(do_after(user, HUMAN_STRIP_DELAY, src, do_flags = DO_EQUIP))
 				if(can_strip(user) && wear_mask == M && M.adjustable && !is_strip_slot_obscured(slot_wear_mask_str))
 					M.adjust_mask(user, FALSE)
@@ -19,7 +19,7 @@
 			var/obj/item/tank/T = internal
 			if(!istype(T))
 				return FALSE
-			visible_message(SPAN_WARNING("\The [user] is taking a look at \the [src]'s air tank."))
+			visible_message(SPAN_WARNING("\The [visual_actor(user)] is taking a look at \the [visual_actor(src)]'s air tank."))
 			if(do_after(user, HUMAN_STRIP_DELAY, src, do_flags = DO_EQUIP))
 				if(!can_strip(user) || QDELETED(T) || internal != T)
 					return FALSE
@@ -31,7 +31,7 @@
 		if("splints")
 			if(!can_remove_strip_splints())
 				return FALSE
-			visible_message(SPAN_DANGER("\The [user] is trying to remove \the [src]'s splints!"))
+			visible_message(SPAN_DANGER("\The [visual_actor(user)] is trying to remove \the [visual_actor(src)]'s splints!"))
 			if(do_after(user, HUMAN_STRIP_DELAY, src, do_flags = DO_EQUIP) && can_strip(user) && can_remove_strip_splints())
 				remove_splints(user)
 			return 1
@@ -39,7 +39,7 @@
 			var/obj/item/clothing/under/suit = w_uniform
 			if(!istype(suit) || suit.has_sensor != 1 || is_strip_slot_obscured(slot_w_uniform_str))
 				return FALSE
-			visible_message(SPAN_DANGER("\The [user] is trying to set \the [src]'s sensors!"))
+			visible_message(SPAN_DANGER("\The [visual_actor(user)] is trying to set \the [visual_actor(src)]'s sensors!"))
 			if(do_after(user, HUMAN_STRIP_DELAY, src, do_flags = DO_EQUIP))
 				if(can_strip(user) && w_uniform == suit && suit.has_sensor == 1 && !is_strip_slot_obscured(slot_w_uniform_str))
 					toggle_sensors(user)
@@ -48,7 +48,7 @@
 			if(!can_toggle_strip_internals())
 				return FALSE
 			var/obj/item/tank/previous_internal = internal
-			visible_message(SPAN_DANGER("\The [usr] is trying to set \the [src]'s internals!"))
+			visible_message(SPAN_DANGER("\The [visual_actor(usr)] is trying to set \the [visual_actor(src)]'s internals!"))
 			if(do_after(user, HUMAN_STRIP_DELAY, src, do_flags = DO_EQUIP))
 				if(can_strip(user) && internal == previous_internal && can_toggle_strip_internals())
 					toggle_internals(user)
@@ -65,7 +65,7 @@
 
 			if(!istype(A) || !can_strip(user) || w_uniform != suit || !(A in suit.accessories) || is_strip_slot_obscured(slot_w_uniform_str))
 				return FALSE
-			visible_message(SPAN_DANGER("\The [usr] is trying to remove \the [src]'s [A.name]!"))
+			visible_message(SPAN_DANGER("\The [visual_actor(usr)] is trying to remove \the [visual_actor(src)]'s [A.name]!"))
 
 			if(!do_after(user, HUMAN_STRIP_DELAY, src, do_flags = DO_EQUIP))
 				return 0
@@ -74,7 +74,7 @@
 				return 0
 
 			if(istype(A, /obj/item/clothing/accessory/badge) || istype(A, /obj/item/clothing/accessory/medal))
-				user.visible_message(SPAN_DANGER("\The [user] tears off \the [A] from [src]'s [suit.name]!"))
+				user.visible_message(SPAN_DANGER("\The [visual_actor(user)] tears off \the [A] from [visual_actor(src)]'s [suit.name]!"))
 			attack_log += "\[[time_stamp()]\] <font color='orange'>Has had \the [A] removed by [user.name] ([user.ckey])</font>"
 			user.attack_log += "\[[time_stamp()]\] <span class='warning'>Attempted to remove [name]'s ([ckey]) [A.name]</span>"
 			suit.remove_accessory(src, A)
@@ -91,12 +91,12 @@
 
 	if(stripping)
 		if(!target_slot.canremove)
-			to_chat(user, SPAN_WARNING("You cannot remove \the [src]'s [target_slot.name]."))
+			to_chat(user, SPAN_WARNING("You cannot remove \the [src.get_name_for(user)]'s [target_slot.name]."))
 			return 0
 		else
-			visible_message(SPAN_DANGER("\The [user] is trying to remove \the [src]'s [target_slot.name]!"))
+			visible_message(SPAN_DANGER("\The [visual_actor(user)] is trying to remove \the [visual_actor(src)]'s [target_slot.name]!"))
 	else
-		visible_message(SPAN_DANGER("\The [user] is trying to put \a [held] on \the [src]!"))
+		visible_message(SPAN_DANGER("\The [visual_actor(user)] is trying to put \a [held] on \the [visual_actor(src)]!"))
 	if(!do_mob(user,src,HUMAN_STRIP_DELAY))
 		return 0
 	if(!can_strip(user) || is_strip_slot_obscured(slot_to_strip) || get_strip_item(slot_to_strip) != target_slot || (stripping && (QDELETED(target_slot) || !target_slot.canremove)))
@@ -123,22 +123,22 @@
 // Empty out everything in the target's pockets.
 /mob/living/carbon/human/proc/empty_pockets(var/mob/living/user)
 	if(!r_store && !l_store)
-		to_chat(user, SPAN_WARNING("\The [src] has nothing in their pockets."))
+		to_chat(user, SPAN_WARNING("\The [src.get_name_for(user)] has nothing in their pockets."))
 		return
 	if(r_store)
 		unEquip(r_store)
 	if(l_store)
 		unEquip(l_store)
-	visible_message(SPAN_DANGER("\The [user] empties \the [src]'s pockets!"))
+	visible_message(SPAN_DANGER("\The [visual_actor(user)] empties \the [visual_actor(src)]'s pockets!"))
 
 // Modify the current target sensor level.
 /mob/living/carbon/human/proc/toggle_sensors(var/mob/living/user)
 	var/obj/item/clothing/under/suit = w_uniform
 	if(!suit)
-		to_chat(user, SPAN_WARNING("\The [src] is not wearing a suit with sensors."))
+		to_chat(user, SPAN_WARNING("\The [src.get_name_for(user)] is not wearing a suit with sensors."))
 		return
 	if (suit.has_sensor >= 2)
-		to_chat(user, SPAN_WARNING("\The [src]'s suit sensor controls are locked."))
+		to_chat(user, SPAN_WARNING("\The [src.get_name_for(user)]'s suit sensor controls are locked."))
 		return
 	attack_log += "\[[time_stamp()]\] <font color='orange'>Has had their sensors toggled by [user.name] ([user.ckey])</font>"
 	user.attack_log += "\[[time_stamp()]\] <span class='warning'>Attempted to toggle [name]'s ([ckey]) sensors</span>"
@@ -151,7 +151,7 @@
 	if(istype(wear_suit,/obj/item/clothing/suit/space))
 		var/obj/item/clothing/suit/space/suit = wear_suit
 		if(suit.supporting_limbs && suit.supporting_limbs.len)
-			to_chat(user, SPAN_WARNING("You cannot remove the splints - [src]'s [suit] is supporting some of the breaks."))
+			to_chat(user, SPAN_WARNING("You cannot remove the splints - [src.get_name_for(user)]'s [suit] is supporting some of the breaks."))
 			can_reach_splints = 0
 
 	if(can_reach_splints)
@@ -164,9 +164,9 @@
 				W.add_fingerprint(user)
 				removed_splint = 1
 		if(removed_splint)
-			visible_message(SPAN_DANGER("\The [user] removes \the [src]'s splints!"))
+			visible_message(SPAN_DANGER("\The [visual_actor(user)] removes \the [visual_actor(src)]'s splints!"))
 		else
-			to_chat(user, SPAN_WARNING("\The [src] has no splints to remove."))
+			to_chat(user, SPAN_WARNING("\The [src.get_name_for(user)] has no splints to remove."))
 
 // Set internals on or off.
 /mob/living/carbon/human/proc/toggle_internals(var/mob/living/user)
@@ -187,9 +187,9 @@
 			internal = belt
 
 	if(internal)
-		visible_message(SPAN_WARNING("\The [src] is now running on internals!"))
+		visible_message(SPAN_WARNING("\The [visual_actor(src)] is now running on internals!"))
 		internal.add_fingerprint(user)
 		if (internals)
 			internals.icon_state = "internal1"
 	else
-		visible_message(SPAN_DANGER("\The [user] disables \the [src]'s internals!"))
+		visible_message(SPAN_DANGER("\The [visual_actor(user)] disables \the [visual_actor(src)]'s internals!"))

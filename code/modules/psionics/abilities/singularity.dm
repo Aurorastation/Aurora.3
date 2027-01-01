@@ -31,7 +31,7 @@
 	S.creator = user
 	singularity = S
 	playsound(get_turf(user), 'sound/effects/fingersnap.ogg', 40)
-	user.visible_message(SPAN_DANGER(FONT_HUGE("[user] snaps [user.get_pronoun("his")] fingers and generates a hole of psionic energy!")),
+	user.visible_message(SPAN_DANGER(FONT_HUGE("[visual_actor(user)] snaps [user.get_pronoun("his")] fingers and generates a hole of psionic energy!")),
 						SPAN_DANGER("You snap your fingers and generate a vortex of psionic energy."))
 
 /obj/effect/singularity

@@ -337,14 +337,14 @@
 
 	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 		panel_open = !panel_open
-		user.visible_message("\The [user] [panel_open ? "opens" : "closes"] the maintenance panel of \the [src].",
+		user.visible_message("\The [visual_actor(user)] [panel_open ? "opens" : "closes"] the maintenance panel of \the [src].",
 							"You [panel_open ? "open" : "close"] the maintenance panel of \the [src].")
 		update_icon()
 		return
 
 	if(attacking_item.tool_behaviour == TOOL_WRENCH)
 		anchored = !anchored
-		user.visible_message("\The [user] [anchored ? "secures" : "unsecures"] the bolts holding \the [src] to the floor.",
+		user.visible_message("\The [visual_actor(user)] [anchored ? "secures" : "unsecures"] the bolts holding \the [src] to the floor.",
 								"You [anchored ? "secure" : "unsecure"] the bolts holding \the [src] to the floor.")
 		attacking_item.play_tool_sound(get_turf(src), 50)
 		power_change()
@@ -398,7 +398,7 @@
 		item_quants[attacking_item.name]++
 		if(item_quants[attacking_item.name] == 1)
 			update_static_data_for_all_viewers()
-		user.visible_message("<b>[user]</b> adds \a [attacking_item] to [src].", SPAN_NOTICE("You add [attacking_item] to [src]."))
+		user.visible_message("<b>[visual_actor(user)]</b> adds \a [attacking_item] to [src].", SPAN_NOTICE("You add [attacking_item] to [src]."))
 		update_overlays()
 		return TRUE
 
@@ -416,7 +416,7 @@
 					update_static_data = TRUE
 				plants_loaded++
 		if(plants_loaded)
-			user.visible_message("<b>[user]</b> loads [src] with [P].", SPAN_NOTICE("You load [src] with [P]."))
+			user.visible_message("<b>[visual_actor(user)]</b> loads [src] with [P].", SPAN_NOTICE("You load [src] with [P]."))
 			if(length(P.contents) > 0)
 				to_chat(user, SPAN_NOTICE("Some items are refused."))
 			update_overlays()
@@ -552,7 +552,7 @@
 						user.put_in_hands(O)
 						if(visible_takeout)
 							user.visible_message(
-								"[SPAN_BOLD("[user]")] takes \a [O] from \the [src].",
+								"[SPAN_BOLD("[visual_actor(user)]")] takes \a [O] from \the [src].",
 								SPAN_NOTICE("You take \a [O] from \the [src]."))
 					else
 						O.forceMove(loc)
@@ -594,7 +594,7 @@
 	if(!throw_item)
 		return FALSE
 	throw_item.throw_at(target,16,3,src)
-	visible_message(SPAN_DANGER("[src] launches [throw_item.name] at [target.name]!"), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_DANGER("[src] launches [throw_item.name] at [visual_actor(target, target.name)]!"), visible_message_flags = LOCAL_MESSAGE)
 	return TRUE
 
 /************************

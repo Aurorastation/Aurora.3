@@ -54,7 +54,7 @@
 
 /obj/item/paper/business_card/proc/card_flash(var/mob/user, var/quality = pick("the tasteful thickness of it", "that subtle off-white coloring", "the carefully curated font", "that watermark", "that bold, contemporary serif"), var/complement = pick("Oh my god.", "Impressive.", "Very nice.", "Nice.", "Jesus.", "Cool.", "How'd they get so tasteful?"))
 	var/list/card_viewers = viewers(3, user) // or some other distance - this distance could be defined as a var on the ID
-	var/message = "<b>[user]</b> flashes [user.get_pronoun("his")] [icon2html(src, card_viewers)] [src.name]."
+	var/message = "<b>[visual_actor(user)]</b> flashes [user.get_pronoun("his")] [icon2html(src, card_viewers)] [src.name]."
 	var/blind_message = "You flash your [icon2html(src, card_viewers)] [src.name]."
 	var/add_text = "Look at [quality]. [complement]"
 	var/blind_add_text = "You show off [quality]."

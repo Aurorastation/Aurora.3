@@ -102,7 +102,7 @@ ABSTRACT_TYPE(/singleton/grab)
 
 /singleton/grab/proc/let_go(obj/item/grab/G)
 	if(G.grabber && G.grabbed)
-		to_chat(G.grabber, SPAN_NOTICE("You release \the [G.grabbed]."))
+		to_chat(G.grabber, SPAN_NOTICE("You release \the [G.grabbed.get_name_for(G.grabber)]."))
 	let_go_effect(G)
 	G.force_drop()
 
@@ -127,7 +127,7 @@ ABSTRACT_TYPE(/singleton/grab)
 		return FALSE
 
 	if(!G.check_action_cooldown())
-		to_chat(G.grabber, SPAN_WARNING("You have to wait before manipulating \the [G.grabbed] again!"))
+		to_chat(G.grabber, SPAN_WARNING("You have to wait before manipulating \the [G.grabbed.get_name_for(G.grabber)] again!"))
 		return FALSE
 
 	var/version = G.state_version
@@ -237,10 +237,10 @@ ABSTRACT_TYPE(/singleton/grab)
 
 	if(prob(break_chance))
 		if(!(grab_flags & GRAB_BLOCK_RESIST) && !prob((break_chance + 100) / 2))
-			grabbed.visible_message(SPAN_WARNING("\The [grabbed] has loosened \the [grabber]'s grip!"))
+			grabbed.visible_message(SPAN_WARNING("\The [visual_actor(grabbed)] has loosened \the [visual_actor(grabber)]'s grip!"))
 			G.downgrade()
 			return
-		grabbed.visible_message(SPAN_WARNING("\The [grabbed] has broken free of \the [grabber]'s grip!"))
+		grabbed.visible_message(SPAN_WARNING("\The [visual_actor(grabbed)] has broken free of \the [visual_actor(grabber)]'s grip!"))
 		let_go(G)
 
 /// Lifting uses kilograms; resisting uses mob strength, size and the state's chance table.

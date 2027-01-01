@@ -80,7 +80,7 @@ This calls [atom/proc/tool_act], among others.
 				SEND_SIGNAL(user, COMSIG_ATTACK_STRUCTURE, src, &damage)
 			user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 			user.do_attack_animation(src)
-			visible_message(SPAN_DANGER("[user] [pick(attacking_item.attack_verb)] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_DANGER("[visual_actor(user)] [pick(attacking_item.attack_verb)] \the [visual_actor(src)]!"), visible_message_flags = LOCAL_MESSAGE)
 			add_damage(damage, attacking_item.damage_flags(), attacking_item.damtype, attacking_item.armor_penetration, attacking_item)
 			if(hitsound)
 				playsound(src, hitsound, attacking_item.get_clamped_volume(), 1, falloff_distance = 0)

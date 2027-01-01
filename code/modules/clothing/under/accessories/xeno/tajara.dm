@@ -398,11 +398,11 @@
 /obj/item/clothing/accessory/tajaran/charm/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if(user.a_intent != I_HURT && target_mob != user)
 		if(target_zone == BP_HEAD | target_mob.lying)
-			user.visible_message("<b>\The [user]</b> holds \the [src] above <b>\the [target_mob]</b>")
+			user.visible_message("<b>\The [visual_actor(user)]</b> holds \the [src] above <b>\the [visual_actor(target_mob)]</b>")
 		else if(target_zone == BP_CHEST)
-			user.visible_message("<b>\The [user]</b> holds \the [src] out in front of <b>\the [target_mob]</b>")
+			user.visible_message("<b>\The [visual_actor(user)]</b> holds \the [src] out in front of <b>\the [visual_actor(target_mob)]</b>")
 		else
-			user.visible_message("<b>\The [user]</b> holds \the [src] up near <b>\the [target_mob]</b>")
+			user.visible_message("<b>\The [visual_actor(user)]</b> holds \the [src] up near <b>\the [visual_actor(target_mob)]</b>")
 	else
 		return ..()
 
@@ -411,7 +411,7 @@
 		return
 	if(!ishuman(M))
 		return
-	user.visible_message("<b>\The [user]</b> points \the [src] at <b>\the [M]</b>")
+	user.visible_message("<b>\The [visual_actor(user)]</b> points \the [src] at <b>\the [visual_actor(M)]</b>")
 
 /obj/item/clothing/accessory/tajaran/charm/stone
 	name = "stone charm"

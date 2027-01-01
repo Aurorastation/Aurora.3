@@ -207,7 +207,7 @@
 				to_chat(user, SPAN_WARNING("You can't empty \the [secured_storage] into \the [src]. It is locked."))
 				return TRUE
 
-		user.visible_message("<b>[user]</b> empties \the [S] into \the [src].", SPAN_NOTICE("You empty \the [S] into \the [src]."), vision_distance = 3)
+		user.visible_message("<b>[visual_actor(user)]</b> empties \the [S] into \the [src].", SPAN_NOTICE("You empty \the [S] into \the [src]."), vision_distance = 3)
 		for(var/obj/item/O in S.contents)
 			S.remove_from_storage(O, src)
 		S.update_icon()
@@ -217,7 +217,7 @@
 	else if(istype(attacking_item, /obj/item/material/ashtray) && user.a_intent != I_HURT) // If attacked with ashtray on harm intent.
 		var/obj/item/material/ashtray/A = attacking_item
 		if(A.emptyout(src)) // Ashtray has contents.
-			user.visible_message("<b>[user]</b> pours \the [attacking_item] out into \the [src].", SPAN_NOTICE("You pour \the [attacking_item] out into \the [src]."))
+			user.visible_message("<b>[visual_actor(user)]</b> pours \the [attacking_item] out into \the [src].", SPAN_NOTICE("You pour \the [attacking_item] out into \the [src]."))
 		else // Ashtray has no contents.
 			to_chat(user, SPAN_NOTICE("\The [attacking_item] is empty."))
 		return TRUE
@@ -245,7 +245,7 @@
 
 	user.drop_from_inventory(attacking_item, src)
 
-	user.visible_message("<b>[user]</b> places \the [attacking_item] into \the [src].", SPAN_NOTICE("You place \the [attacking_item] into \the [src]."), vision_distance = 3)
+	user.visible_message("<b>[visual_actor(user)]</b> places \the [attacking_item] into \the [src].", SPAN_NOTICE("You place \the [attacking_item] into \the [src]."), vision_distance = 3)
 	update()
 
 /obj/structure/machinery/disposal/grab_attack(obj/item/grab/G, mob/user)
@@ -256,10 +256,10 @@
 		return FALSE
 
 	if(!check_mob_size(victim))
-		to_chat(user, SPAN_NOTICE("\The [victim] won't fit in \the [src]!"))
+		to_chat(user, SPAN_NOTICE("\The [victim.get_name_for(user)] won't fit in \the [src]!"))
 		return TRUE
 
-	visible_message("[user] starts putting [victim] into \the [src].", vision_distance = 3)
+	visible_message("[visual_actor(user)] starts putting [visual_actor(victim)] into \the [src].", vision_distance = 3)
 
 	var/version = G.state_version
 	var/zone = G.target_zone
@@ -270,7 +270,7 @@
 			victim.client.perspective = EYE_PERSPECTIVE
 			victim.client.set_eye(src)
 		victim.forceMove(src)
-		visible_message(SPAN_WARNING("[victim] has been placed in \the [src] by [user]!"), vision_distance = 3)
+		visible_message(SPAN_WARNING("[visual_actor(victim)] has been placed in \the [src] by [visual_actor(user)]!"), vision_distance = 3)
 		qdel(G)
 		user.attack_log += "\[[time_stamp()]\] <span class='warning'>Has placed [victim.name] ([victim.ckey]) in disposals.</span>"
 		victim.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been placed in disposals by [user.name] ([user.ckey])</font>"
@@ -663,9 +663,9 @@
 	if(isitem(hitting_atom))
 		if(prob(75))
 			hitting_atom.forceMove(src)
-			visible_message(SPAN_NOTICE("[hitting_atom] lands in [src]."), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_NOTICE("[visual_actor(hitting_atom)] lands in [src]."), visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message(SPAN_NOTICE("[hitting_atom] bounces off of [src]'s rim!"), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_NOTICE("[visual_actor(hitting_atom)] bounces off of [src]'s rim!"), visible_message_flags = LOCAL_MESSAGE)
 			return ..()
 	else
 		return ..()

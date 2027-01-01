@@ -102,7 +102,7 @@
 	if(!istype(H))
 		return
 
-	user.visible_message(SPAN_WARNING("[user] begins to mesmerizingly wave [src] like a pendulum before [H]'s very eyes!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)] begins to mesmerizingly wave [src] like a pendulum before [visual_actor(H)]'s very eyes!"))
 
 	if(!do_mob(user, H, 10 SECONDS))
 		return
@@ -113,7 +113,7 @@
 	var/response = tgui_alert(H, "Do you believe in hypnosis?", "Willpower", list("Yes", "No"))
 
 	if(response == "Yes")
-		H.visible_message(SPAN_WARNING("[H] falls into a deep slumber!</span>"), SPAN_DANGER("You fall into a deep slumber!"))
+		H.visible_message(SPAN_WARNING("[visual_actor(H)] falls into a deep slumber!</span>"), SPAN_DANGER("You fall into a deep slumber!"))
 
 		H.sleeping = max(H.sleeping, 40)
 		H.drowsiness = max(H.drowsiness, 60)

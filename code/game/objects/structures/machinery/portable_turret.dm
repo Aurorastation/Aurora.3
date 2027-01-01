@@ -395,7 +395,7 @@
 			return TRUE
 
 		user.visible_message( \
-				SPAN_WARNING("[user] begins [anchored ? "un" : ""]securing the turret."), \
+				SPAN_WARNING("[visual_actor(user)] begins [anchored ? "un" : ""]securing the turret."), \
 				SPAN_NOTICE("You begin [anchored ? "un" : ""]securing the turret.") \
 			)
 

@@ -73,8 +73,8 @@
 		if (application_in_progress == FALSE)
 			application_in_progress = TRUE
 			user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-			user.visible_message(SPAN_NOTICE("\The [user] begins to apply some [src] to \the [target_mob]."),\
-									SPAN_NOTICE("You begin to apply some [src] to \the [target_mob]."))
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins to apply some [src] to \the [visual_actor(target_mob)]."),\
+									SPAN_NOTICE("You begin to apply some [src] to \the [visual_actor(target_mob)]."))
 			if(do_mob(user, target_mob, application_time))
 				if(isrobot(target_mob))
 					var/mob/living/silicon/robot/R = target_mob
@@ -87,8 +87,8 @@
 					A.adjustFireLoss(-15)
 					A.updatehealth()
 				use(1)
-				user.visible_message(SPAN_NOTICE("\The [user] successfully applies some [src] on [target_mob]'s damaged areas."),\
-										SPAN_NOTICE("You successfully apply some [src] on [target_mob]'s damaged areas."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] successfully applies some [src] on [visual_actor(target_mob)]'s damaged areas."),\
+										SPAN_NOTICE("You successfully apply some [src] on [visual_actor(target_mob)]'s damaged areas."))
 			application_in_progress = FALSE
 		else
 			to_chat(user, SPAN_WARNING("You are too focused applying \the [src] to do it multiple times simultaneously!"))
@@ -109,12 +109,12 @@
 
 				if (application_in_progress == FALSE)
 					application_in_progress = TRUE
-					user.visible_message(SPAN_NOTICE("\The [user] begins to apply nanite past to the broken support systems of [user != target_mob ? " \the [target_mob]'s" : "\the [user]'s"] endoskeleton..."), \
-						SPAN_NOTICE("You begin to apply nanite paste to the broken support systems of [user != target_mob ? " \the [target_mob]'s" : "your"] endoskeleton..."))
+					user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins to apply nanite past to the broken support systems of [user != target_mob ? " \the [visual_actor(target_mob)]'s" : "\the [visual_actor(user)]'s"] endoskeleton..."), \
+						SPAN_NOTICE("You begin to apply nanite paste to the broken support systems of [user != target_mob ? " \the [visual_actor(target_mob)]'s" : "your"] endoskeleton..."))
 					if(do_mob(user, target_mob, application_time))
 						SEND_SIGNAL(target_mob, COMSIG_SYNTH_ENDOSKELETON_REPAIR, rand(15, 30))
-						user.visible_message(SPAN_NOTICE("\The [user] mends the broken links in [user != target_mob ? " \the [target_mob]'s" : "\the [user]'s"] endoskeleton with \the [src]."),\
-												SPAN_NOTICE("You successfully mend the broken links in [user == target_mob ? "your" : "[target_mob]'s"] endoskeleton with \the [src]."))
+						user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] mends the broken links in [user != target_mob ? " \the [visual_actor(target_mob)]'s" : "\the [visual_actor(user)]'s"] endoskeleton with \the [src]."),\
+												SPAN_NOTICE("You successfully mend the broken links in [user == target_mob ? "your" : "[visual_actor(target_mob)]'s"] endoskeleton with \the [src]."))
 						use(1)
 					application_in_progress = FALSE
 
@@ -134,14 +134,14 @@
 
 				if (application_in_progress == FALSE)
 					application_in_progress = TRUE
-					user.visible_message(SPAN_NOTICE("\The [user] begins to apply some nanite paste at[user != target_mob ? " \the [target_mob]'s" : " \the [user]"] [S.name] with \the [src]."),\
-											SPAN_NOTICE("You begin to apply some nanite paste at[user != target_mob ? " \the [target_mob]'s" : " \the [user]"] [S.name] with \the [src]."))
+					user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins to apply some nanite paste at[user != target_mob ? " \the [visual_actor(target_mob)]'s" : " \the [visual_actor(user)]"] [S.name] with \the [src]."),\
+											SPAN_NOTICE("You begin to apply some nanite paste at[user != target_mob ? " \the [visual_actor(target_mob)]'s" : " \the [visual_actor(user)]"] [S.name] with \the [src]."))
 					if(do_mob(user, target_mob, application_time))
 						S.heal_damage(15, 15, robo_repair = 1)
 						H.updatehealth()
 						use(1)
-						user.visible_message(SPAN_NOTICE("\The [user] successfully applies some nanite paste at[user != target_mob ? " \the [target_mob]'s" : " \the [user]"] [S.name] with \the [src]."),\
-												SPAN_NOTICE("You successfully apply some nanite paste at [user == target_mob ? "your" : "[target_mob]'s"] [S.name]."))
+						user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] successfully applies some nanite paste at[user != target_mob ? " \the [visual_actor(target_mob)]'s" : " \the [visual_actor(user)]"] [S.name] with \the [src]."),\
+												SPAN_NOTICE("You successfully apply some nanite paste at [user == target_mob ? "your" : "[visual_actor(target_mob)]'s"] [S.name]."))
 					application_in_progress = FALSE
 				else
 					to_chat(user, SPAN_WARNING("You are too focused applying \the [src] to do it multiple times simultaneously!"))
@@ -165,7 +165,7 @@
 	if(target == user)
 		application_time *= application_multiplier
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-	user.visible_message(SPAN_NOTICE("\The [user] begins applying a full tube of nanopaste to recharge [target]'s surge protector."), SPAN_NOTICE("You begin applying a full tube of nanopaste to recharge [target]'s surge protector."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins applying a full tube of nanopaste to recharge [visual_actor(target)]'s surge protector."), SPAN_NOTICE("You begin applying a full tube of nanopaste to recharge [visual_actor(target)]'s surge protector."))
 	if(!do_mob(user, target, application_time))
 		return FALSE
 	// The tube, organ, or charge count may have changed during the application.
@@ -175,7 +175,7 @@
 		to_chat(user, SPAN_WARNING("The surge protector has more than two charges or is no longer installed. No nanopaste was consumed."))
 		return FALSE
 	surge.recharge()
-	user.visible_message(SPAN_NOTICE("\The [user] uses a full tube of nanopaste to recharge [target]'s surge protector."), SPAN_NOTICE("You use a full tube of nanopaste to recharge [target]'s surge protector."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] uses a full tube of nanopaste to recharge [visual_actor(target)]'s surge protector."), SPAN_NOTICE("You use a full tube of nanopaste to recharge [visual_actor(target)]'s surge protector."))
 	to_chat(target, SPAN_NOTICE("Your surge prevention module has been recharged to [surge.surge_left] charges."))
 	use(initial(amount))
 	return TRUE
@@ -209,7 +209,7 @@
 		var/obj/item/organ/internal/machine/surge/s = M.internal_organs_by_name[BP_SURGE_PROTECTOR]
 		if(isnull(s))
 			user.visible_message(
-			SPAN_NOTICE("[user] is trying to apply [src] to [(M == user) ? ("itself") : (M)]!"),
+			SPAN_NOTICE("[visual_actor(user)] is trying to apply [src] to [(M == user) ? ("itself") : (M)]!"),
 			SPAN_NOTICE("You start applying [src] to [(M == user) ? ("yourself") : (M)]!")
 			)
 
@@ -222,7 +222,7 @@
 			s = new /obj/item/organ/internal/machine/surge(M)
 			s.replaced(M, M.get_organ(BP_CHEST))
 			user.visible_message(
-			SPAN_NOTICE("[user] applies some nanite paste to [(M == user) ? ("itself") : (M)]!"),
+			SPAN_NOTICE("[visual_actor(user)] applies some nanite paste to [(M == user) ? ("itself") : (M)]!"),
 			SPAN_NOTICE("You apply [src] to [(M == user) ? ("youself") : (M)].")
 			)
 			to_chat(M, SPAN_NOTICE("You can feel nanites inside you creating something new. An internal OS voice states \"Warning: surge prevention module has been installed, it has [s.surge_left] preventions left!\""))
@@ -232,7 +232,7 @@
 		else
 			if(s.surge_left <= 2)
 				user.visible_message(
-				SPAN_NOTICE("[user] is trying to apply [src] to [(M == user) ? ("itself") : (M)]!"),
+				SPAN_NOTICE("[visual_actor(user)] is trying to apply [src] to [(M == user) ? ("itself") : (M)]!"),
 				SPAN_NOTICE("You start applying [src] to [(M == user) ? ("yourself") : (M)]!")
 				)
 
@@ -247,7 +247,7 @@
 				s.recharge()
 
 				user.visible_message(
-				SPAN_NOTICE("[user] applies some nanite paste to [(M == user) ? ("itself") : (M)]!"),
+				SPAN_NOTICE("[visual_actor(user)] applies some nanite paste to [(M == user) ? ("itself") : (M)]!"),
 				SPAN_NOTICE("You apply [src] to [(M == user) ? ("yourself") : (M)].")
 				)
 				to_chat(M,  SPAN_NOTICE("You can feel nanites inside you regenerating your surge prevention module. An internal OS voice states \"Warning: surge prevention module repaired, it has [s.surge_left] preventions left!\""))
@@ -255,8 +255,8 @@
 				used = TRUE
 				return TRUE
 
-			to_chat(user, SPAN_WARNING("[(M == user) ? ("Your") : ("[M]'s")] surge prevention module has more than two charges remaining."))
+			to_chat(user, SPAN_WARNING("[(M == user) ? ("Your") : ("[M.get_name_for(user)]'s")] surge prevention module has more than two charges remaining."))
 			return FALSE
 	else
-		to_chat(user, SPAN_WARNING("[src]'s nanites refuse to work on [(M == user) ? ("you") : (M)]."))
+		to_chat(user, SPAN_WARNING("[src]'s nanites refuse to work on [(M == user) ? ("you") : M.get_name_for(user)]."))
 		return FALSE

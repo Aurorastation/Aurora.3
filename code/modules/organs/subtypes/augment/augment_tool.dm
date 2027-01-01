@@ -20,7 +20,7 @@
 		owner.drop_from_inventory(slot_item)
 		qdel(slot_item)
 		owner.visible_message(
-			SPAN_NOTICE("\The [slot_item] slides back into \the [owner]'s [owner.organs_by_name[parent_organ]]."),
+			SPAN_NOTICE("\The [slot_item] slides back into \the [visual_actor(owner)]'s [owner.organs_by_name[parent_organ]]."),
 			SPAN_NOTICE("You retract \the [slot_item]!")
 		)
 		return
@@ -48,6 +48,6 @@
 	//If we have found it, print the message, otherwise don't bother, it would just runtime
 	if(O)
 		owner.visible_message(
-			SPAN_NOTICE("\The [M] slides out of \the [owner]'s [O.name]."),
+			SPAN_NOTICE("\The [M] slides out of \the [visual_actor(owner)]'s [O.name]."),
 			SPAN_NOTICE("You deploy \the [M]!")
 		)

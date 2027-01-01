@@ -202,7 +202,7 @@
 		to_chat(user, SPAN_NOTICE("You begin to [anchored ? "un" : ""]fasten [src]."))
 		if(attacking_item.use_tool(src, user, 20, volume = 50))
 			user.visible_message(
-				SPAN_NOTICE("[user] [anchored ? "un" : ""]fastens [src]."),
+				SPAN_NOTICE("[visual_actor(user)] [anchored ? "un" : ""]fastens [src]."),
 				SPAN_NOTICE("You have [anchored ? "un" : ""]fastened [src]."),
 				"You hear a ratchet.")
 			anchored = !anchored

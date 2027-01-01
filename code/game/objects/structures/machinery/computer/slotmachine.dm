@@ -208,7 +208,7 @@
 	var/the_name
 	if(user)
 		the_name = user.real_name
-		visible_message(SPAN_NOTICE("[user] pulls the lever and the slot machine starts spinning!"), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_NOTICE("[visual_actor(user)] pulls the lever and the slot machine starts spinning!"), visible_message_flags = LOCAL_MESSAGE)
 		playsound(loc, 'sound/arcade/sloto_lever.ogg', 10, 0, extrarange = -3, falloff_distance = 10, required_asfx_toggles = ASFX_ARCADE)
 		flick("slots_pull", src)
 	else

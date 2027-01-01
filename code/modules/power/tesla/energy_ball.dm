@@ -317,7 +317,7 @@
 			var/obj/singularity/energy_ball/B = source
 			if(!E.active)
 				return
-			B.visible_message("\The [B] discharges entirely at [A] until it dissapears and [A] melts down", visible_message_flags = LOCAL_MESSAGE)
+			B.visible_message("\The [B] discharges entirely at [visual_actor(A)] until it dissapears and [visual_actor(A)] melts down", visible_message_flags = LOCAL_MESSAGE)
 			B.Beam(E, icon_state="lightning[rand(1,12)]", icon = 'icons/effects/effects.dmi', time=2, maxdistance=beam_range)
 			E.tesla_act(0, TRUE)
 			qdel(B)

@@ -84,7 +84,7 @@
 /obj/item/assembly/mousetrap/proc/clumsy_check(var/mob/living/user)
 	if((user.is_clumsy() || (user.mutations & DUMB)) && prob(50))
 		triggered(user, user.get_active_held_item_slot())
-		user.visible_message(SPAN_WARNING("[user] accidentally sets off \the [src]!"), SPAN_WARNING("You accidentally trigger \the [src]!"))
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] accidentally sets off \the [src]!"), SPAN_WARNING("You accidentally trigger \the [src]!"))
 		return TRUE
 	return FALSE
 
@@ -96,16 +96,16 @@
 			var/mob/living/carbon/human/H = arrived
 			if(!(H.shoes?.item_flags & ITEM_FLAG_LIGHT_STEP))
 				triggered(H)
-				H.visible_message(SPAN_WARNING("\The [H] accidentally steps on \the [src]."), SPAN_WARNING("You accidentally step on \the [src]."))
+				H.visible_message(SPAN_WARNING("\The [visual_actor(H)] accidentally steps on \the [src]."), SPAN_WARNING("You accidentally step on \the [src]."))
 		else if(isliving(arrived))
 			var/mob/living/L = arrived
 			triggered(L)
-			L.visible_message(SPAN_WARNING("\The [L] accidentally steps on \the [src]."), SPAN_WARNING("You accidentally step on \the [src]."))
+			L.visible_message(SPAN_WARNING("\The [visual_actor(L)] accidentally steps on \the [src]."), SPAN_WARNING("You accidentally step on \the [src]."))
 
 
 /obj/item/assembly/mousetrap/on_found(mob/finder)
 	if(armed)
-		finder.visible_message(SPAN_WARNING("[finder] accidentally sets off \the [src]!"), SPAN_WARNING("You accidentally trigger \the [src]!"))
+		finder.visible_message(SPAN_WARNING("[visual_actor(finder)] accidentally sets off \the [src]!"), SPAN_WARNING("You accidentally trigger \the [src]!"))
 		triggered(finder, finder.get_active_held_item_slot())
 		return TRUE
 	return FALSE
@@ -113,7 +113,7 @@
 /obj/item/assembly/mousetrap/hitby(atom/movable/hitting_atom, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	if(!armed)
 		return ..()
-	visible_message(SPAN_WARNING("\The [src] is triggered by \the [hitting_atom]."), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_WARNING("\The [src] is triggered by \the [visual_actor(hitting_atom)]."), visible_message_flags = LOCAL_MESSAGE)
 	triggered(null)
 
 /obj/item/assembly/mousetrap/armed

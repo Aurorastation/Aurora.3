@@ -69,7 +69,7 @@
 
 /datum/rune/apparition/proc/apparition_check()
 	if(apparition)
-		apparition.visible_message(FONT_LARGE(SPAN_WARNING("\The [apparition] slowly dissipates into dust and bones.")), \
+		apparition.visible_message(FONT_LARGE(SPAN_WARNING("\The [visual_actor(apparition)] slowly dissipates into dust and bones.")), \
 		FONT_LARGE(SPAN_WARNING("You feel pain, as bonds formed between your soul and this homunculus break.")), \
 		SPAN_WARNING("You hear a faint rustling."))
 		apparition.dust()

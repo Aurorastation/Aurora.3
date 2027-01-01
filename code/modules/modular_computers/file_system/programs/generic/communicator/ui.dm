@@ -228,7 +228,7 @@
 			switch(params["action"])
 				if("send")
 					if(request_voice_call(target_comm, target_address))
-						usr.visible_message("[SPAN_BOLD("\The [usr]")] taps on [usr.get_pronoun("his")] communicator to place a call.", visible_message_flags = LOCAL_MESSAGE)
+						usr.visible_message("[SPAN_BOLD("\The [visual_actor(usr)]")] taps on [usr.get_pronoun("his")] communicator to place a call.", visible_message_flags = LOCAL_MESSAGE)
 				if("cancel")
 					cancel_voice_call(target_comm, target_address)
 				if("accept")

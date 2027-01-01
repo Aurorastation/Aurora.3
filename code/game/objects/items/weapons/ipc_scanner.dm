@@ -34,10 +34,10 @@
 	if(!powered)
 		to_chat(user, SPAN_WARNING("\The [src] reads, \"Scanning failure, please submit scanner for repairs.\""))
 		return
-	user.visible_message(SPAN_NOTICE("\The [user] starts analyzing \the [target_mob] with \the [src]..."), SPAN_NOTICE("You start analyzing \the [target_mob] with \the [src]..."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts analyzing \the [visual_actor(target_mob)] with \the [src]..."), SPAN_NOTICE("You start analyzing \the [visual_actor(target_mob)] with \the [src]..."))
 	if(do_after(user, 5 SECONDS, src, DO_UNIQUE))
 		if(!isipc(target_mob))
-			to_chat(user, SPAN_WARNING("You analyze \the [target_mob], but find that they're not an IPC at all!"))
+			to_chat(user, SPAN_WARNING("You analyze \the [target_mob.get_name_for(user)], but find that they're not an IPC at all!"))
 			return
 		var/mob/living/carbon/human/IPC = target_mob
 		var/obj/item/organ/internal/machine/ipc_tag/tag = IPC.internal_organs_by_name[BP_IPCTAG]
@@ -52,7 +52,7 @@
 /obj/item/ipc_tag_scanner/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 		wires_exposed = !wires_exposed
-		user.visible_message(SPAN_WARNING("\The [user] [wires_exposed ? "exposes the wiring" : "closes the panel"] on \the [src]."), SPAN_WARNING("You [wires_exposed ? "expose the wiring" : "close the panel"] on \the [src]."), 3)
+		user.visible_message(SPAN_WARNING("\The [visual_actor(user)] [wires_exposed ? "exposes the wiring" : "closes the panel"] on \the [src]."), SPAN_WARNING("You [wires_exposed ? "expose the wiring" : "close the panel"] on \the [src]."), 3)
 	else if(wires_exposed)
 		wires.interact(user)
 	else

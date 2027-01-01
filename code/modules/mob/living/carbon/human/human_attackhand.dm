@@ -28,7 +28,7 @@
 		anim(get_turf(user), user, 'icons/effects/effects.dmi', "electricity",null,20,null)
 
 		for(var/mob/O in oviewers(user))
-			O.show_message("[user.name] appears from thin air!",1)
+			O.show_message("[visual_actor(user, user.name)] appears from thin air!",1)
 		playsound(get_turf(user), 'sound/effects/stealthoff.ogg', 75, 1)
 
 
@@ -235,7 +235,7 @@
 
 
 	if(H.resting && src.help_up_offer)
-		H.visible_message(SPAN_WARNING("[H] slaps away [src]'s hand!"))
+		H.visible_message(SPAN_WARNING("[visual_actor(H)] slaps away [visual_actor(src)]'s hand!"))
 		src.help_up_offer = 0
 
 	return TRUE
@@ -249,7 +249,7 @@
 		return
 	if(!(cpr && H.Adjacent(src) && (is_asystole() || (status_flags & FAKEDEATH) || failed_last_breath))) //Keeps doing CPR unless cancelled, or the target recovers
 		cpr = FALSE
-		to_chat(H, SPAN_NOTICE("You stop performing [cpr_mode] on \the [src]."))
+		to_chat(H, SPAN_NOTICE("You stop performing [cpr_mode] on \the [get_name_for(H)]."))
 		return
 	else if (starting)
 		var/list/options = list(
@@ -262,9 +262,9 @@
 			cpr = FALSE
 			return
 
-		var/cpr_attempt_message = SPAN_DANGER("You have no idea how to perform CPR on \the [src]... but you're going to try your best!")
+		var/cpr_attempt_message = SPAN_DANGER("You have no idea how to perform CPR on \the [get_name_for(H)]... but you're going to try your best!")
 		if(medicine_skill > SKILL_LEVEL_UNFAMILIAR)
-			cpr_attempt_message = SPAN_NOTICE("You begin performing [cpr_mode] on \the [src].")
+			cpr_attempt_message = SPAN_NOTICE("You begin performing [cpr_mode] on \the [get_name_for(H)].")
 
 		to_chat(H, cpr_attempt_message)
 
@@ -274,7 +274,7 @@
 	animate(src, pixel_y = starting_pixel_y, time = 2)
 
 	if(!do_after(H, 8, do_flags = DO_DEFAULT | DO_USER_UNIQUE_ACT)) //Chest compressions are fast, need to wait for the loading bar to do mouth to mouth
-		to_chat(H, SPAN_NOTICE("You stop performing [cpr_mode] on \the [src]."))
+		to_chat(H, SPAN_NOTICE("You stop performing [cpr_mode] on \the [get_name_for(H)]."))
 		cpr = FALSE //If it cancelled, cancel it. Simple.
 
 	if(cpr_mode == "Full CPR")
@@ -322,7 +322,7 @@
 		to_chat(H, SPAN_WARNING("You need to remove your mouth covering for mouth-to-mouth resuscitation!"))
 		return 0
 	if((head && (head.body_parts_covered & FACE)) || (wear_mask && (wear_mask.body_parts_covered & FACE)))
-		to_chat(H, SPAN_WARNING("You need to remove \the [src]'s mouth covering for mouth-to-mouth resuscitation!"))
+		to_chat(H, SPAN_WARNING("You need to remove \the [get_name_for(H)]'s mouth covering for mouth-to-mouth resuscitation!"))
 		return 0
 	if (!H.internal_organs_by_name[H.species.breathing_organ])
 		to_chat(H, SPAN_DANGER("You need lungs for mouth-to-mouth resuscitation!"))
@@ -357,7 +357,7 @@
 	if(damage < 15 && (check_shields(damage, null, user, null, "\the [user]") != BULLET_ACT_HIT))
 		return
 
-	visible_message(SPAN_DANGER("[user] has [attack_message] [src]!"))
+	visible_message(SPAN_DANGER("[visual_actor(user)] has [attack_message] [visual_actor(src)]!"))
 
 	var/dam_zone = user.zone_sel?.selecting
 	var/obj/item/organ/external/affecting = dam_zone ? get_organ(dam_zone) : pick(organs)
@@ -373,16 +373,16 @@
 		return 0
 
 	if(organ.applied_pressure)
-		var/message = SPAN_WARNING("[ismob(organ.applied_pressure)? "Someone" : "\A [organ.applied_pressure]"] is already applying pressure to [user == src? "your [organ.name]" : "[src]'s [organ.name]"].")
-		to_chat(user, message)
+		var/message = SPAN_WARNING("[ismob(organ.applied_pressure)? "Someone" : "\A [organ.applied_pressure]"] is already applying pressure to [user == src? "your [organ.name]" : "[visual_actor(src)]'s [organ.name]"].")
+		to_chat(user, user.obscure_visible_message(message))
 		return 0
 
 	if(user == src)
-		user.visible_message(SPAN_NOTICE("\The [user] starts applying pressure to [user.get_pronoun("his")] [organ.name]!"),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts applying pressure to [user.get_pronoun("his")] [organ.name]!"),
 								SPAN_NOTICE("You start applying pressure to your [organ.name]!"))
 	else
-		user.visible_message(SPAN_NOTICE("\The [user] starts applying pressure to [src]'s [organ.name]!"),
-								SPAN_NOTICE("You start applying pressure to [src]'s [organ.name]!"))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts applying pressure to [visual_actor(src)]'s [organ.name]!"),
+								SPAN_NOTICE("You start applying pressure to [visual_actor(src)]'s [organ.name]!"))
 	spawn(0)
 		organ.applied_pressure = user
 
@@ -392,11 +392,11 @@
 		organ.applied_pressure = null
 
 		if(user == src)
-			user.visible_message(SPAN_NOTICE("\The [user] stops applying pressure to [user.get_pronoun("his")] [organ.name]!"),
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] stops applying pressure to [user.get_pronoun("his")] [organ.name]!"),
 									SPAN_NOTICE("You stop applying pressure to your [organ.name]!"))
 		else
-			user.visible_message(SPAN_NOTICE("\The [user] stops applying pressure to [src]'s [organ.name]!"),
-									SPAN_NOTICE("You stop applying pressure to [src]'s [organ.name]!"))
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] stops applying pressure to [visual_actor(src)]'s [organ.name]!"),
+									SPAN_NOTICE("You stop applying pressure to [visual_actor(src)]'s [organ.name]!"))
 
 	return 1
 
@@ -440,7 +440,7 @@
 /mob/living/carbon/human/proc/check_self_injuries(include_pain = TRUE, include_visible = TRUE)
 	if (!is_asystole())
 		src.visible_message(
-			SPAN_NOTICE("[src] examines [src.get_pronoun("himself")]."), \
+			SPAN_NOTICE("[visual_actor(src)] examines [src.get_pronoun("himself")]."), \
 			SPAN_NOTICE("You start checking yourself for injuries.") \
 			)
 

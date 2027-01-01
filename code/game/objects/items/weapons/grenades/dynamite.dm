@@ -34,7 +34,7 @@
 
 /obj/item/grenade/dynamite/activate(mob/user)
 	..()
-	user.visible_message(SPAN_DANGER("\The [user] lights \the [src]!"))
+	user.visible_message(SPAN_DANGER("\The [visual_actor(user)] lights \the [src]!"))
 	if(iscarbon(user))
 		user.swap_hand()
 		var/mob/living/carbon/C = user

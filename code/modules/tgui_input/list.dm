@@ -9,8 +9,9 @@
  * * items - The options that can be chosen by the user, each string is assigned a button on the UI.
  * * default - If an option is already preselected on the UI. Current values, etc.
  * * timeout - The timeout of the input box, after which the menu will close and qdel itself. Set to zero for no timeout.
+ * * use_face_recognition - Use the viewer's visual recognition for atom labels. Disable for identities supplied by a nonvisual source, such as Hivenet.
  */
-/proc/tgui_input_list(mob/user, message, title = "Select", list/items, default, timeout = 0, ui_state = GLOB.always_state)
+/proc/tgui_input_list(mob/user, message, title = "Select", list/items, default, timeout = 0, ui_state = GLOB.always_state, use_face_recognition = TRUE)
 	if (!user)
 		user = usr
 	if(!length(items))
@@ -26,11 +27,17 @@
 		return null
 
 	/// Client does NOT have tgui_input on: Returns regular input
-	if(!user.client.prefs.tgui_inputs)
+	if(!user.client.prefs.tgui_inputs && (!use_face_recognition || !user.GetComponent(/datum/component/face_blindness)))
 		return input(user, message, title, default) as null|anything in items
-	var/datum/tgui_list_input/input = new(user, message, title, items, default, timeout, ui_state)
+	var/datum/tgui_list_input/input = new(user, message, title, items, default, timeout, ui_state, use_face_recognition)
 	if(input.invalid)
 		qdel(input)
+		return
+	if(!user.client.prefs.tgui_inputs)
+		var/selected = input(user, message, title, input.default) as null|anything in input.items
+		if(input)
+			. = input.items_map[selected]
+			qdel(input)
 		return
 	input.ui_interact(user)
 	input.wait()
@@ -68,7 +75,7 @@
 	/// Whether the tgui list input is invalid or not (i.e. due to all list entries being null)
 	var/invalid = FALSE
 
-/datum/tgui_list_input/New(mob/user, message, title, list/items, default, timeout, ui_state)
+/datum/tgui_list_input/New(mob/user, message, title, list/items, default, timeout, ui_state, use_face_recognition = TRUE)
 	src.title = title
 	src.message = message
 	src.items = list()
@@ -81,11 +88,17 @@
 	for(var/i in items)
 		if(!i)
 			continue
-		var/string_key = whitelistedWords.Replace("[i]", "")
+		var/display_name = "[i]"
+		if(use_face_recognition && isatom(i))
+			var/atom/option = i
+			display_name = option.get_name_for(user)
+		var/string_key = whitelistedWords.Replace(display_name, "")
 		//avoids duplicated keys E.g: when areas have the same name
 		string_key = avoid_assoc_duplicate_keys(string_key, repeat_items)
 		src.items += string_key
 		src.items_map[string_key] = i
+		if(i == default)
+			src.default = string_key
 
 	if(length(src.items) == 0)
 		invalid = TRUE

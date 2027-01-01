@@ -47,7 +47,7 @@
 			files.Add(list(list(
 				"name" = F.filename,
 				"type" = F.filetype,
-				"desc" = F.filedesc,
+				"desc" = F.get_file_description(user),
 				"size" = F.size,
 				"undeletable" = F.undeletable,
 				"password" = !!F.password
@@ -60,7 +60,7 @@
 				usb_files.Add(list(list(
 					"name" = F.filename,
 					"type" = F.filetype,
-					"desc" = F.filedesc,
+					"desc" = F.get_file_description(user),
 					"size" = F.size,
 					"undeletable" = F.undeletable,
 					"password" = !!F.password
@@ -101,7 +101,7 @@
 		script = file
 		data["file_name"] = "[file.filename]"
 		data["file_type"] = "[file.filetype]"
-		data["file_desc"] = "[file.filedesc]"
+		data["file_desc"] = "[file.get_file_description(user)]"
 		data["file_editable"] = istype(file, /datum/computer_file/data) && !istype(file, /datum/computer_file/data/paint_project)
 		if(istype(file, /datum/computer_file/image))
 			var/datum/computer_file/image/image_file = file

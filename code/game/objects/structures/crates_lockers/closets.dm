@@ -429,9 +429,9 @@
 			to_chat(user, SPAN_WARNING("\The [src] already has a linked teleporter!"))
 			return
 		var/obj/item/closet_teleporter/CT = attacking_item
-		user.visible_message(SPAN_NOTICE("\The [user] starts attaching \the [CT] to \the [src]..."), SPAN_NOTICE("You begin attaching \the [CT] to \the [src]..."), vision_distance = 3)
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts attaching \the [CT] to \the [src]..."), SPAN_NOTICE("You begin attaching \the [CT] to \the [src]..."), vision_distance = 3)
 		if(do_after(user, 30, src, DO_REPAIR_CONSTRUCT))
-			user.visible_message(SPAN_NOTICE("\The [user] attaches \the [CT] to \the [src]."), SPAN_NOTICE("You attach \the [CT] to \the [src]."), vision_distance = 3)
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] attaches \the [CT] to \the [src]."), SPAN_NOTICE("You attach \the [CT] to \the [src]."), vision_distance = 3)
 			linked_teleporter = CT
 			CT.attached_closet = src
 			user.drop_from_inventory(CT, src)
@@ -439,9 +439,9 @@
 	if(opened)
 		if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER) // Moved here so you can only detach linked teleporters when the door is open. So you can like unscrew and bolt the locker normally in most circumstances.
 			if(linked_teleporter)
-				user.visible_message(SPAN_NOTICE("\The [user] starts detaching \the [linked_teleporter] from \the [src]..."), SPAN_NOTICE("You begin detaching \the [linked_teleporter] from \the [src]..."), vision_distance = 3)
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts detaching \the [linked_teleporter] from \the [src]..."), SPAN_NOTICE("You begin detaching \the [linked_teleporter] from \the [src]..."), vision_distance = 3)
 				if(do_after(user, 30, src, DO_REPAIR_CONSTRUCT))
-					user.visible_message(SPAN_NOTICE("\The [user] detaches \the [linked_teleporter] from \the [src]."), SPAN_NOTICE("You detach \the [linked_teleporter] from \the [src]."), vision_distance = 3)
+					user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] detaches \the [linked_teleporter] from \the [src]."), SPAN_NOTICE("You detach \the [linked_teleporter] from \the [src]."), vision_distance = 3)
 					linked_teleporter.attached_closet = null
 					user.put_in_hands(linked_teleporter)
 					linked_teleporter = null
@@ -450,7 +450,7 @@
 			var/obj/item/weldingtool/WT = attacking_item
 			if(WT.isOn())
 				user.visible_message(
-					SPAN_WARNING("[user] begins cutting [src] apart."),
+					SPAN_WARNING("[visual_actor(user)] begins cutting [src] apart."),
 					SPAN_NOTICE("You begin cutting [src] apart."),
 					"You hear a welding torch on metal."
 				)
@@ -462,7 +462,7 @@
 					return
 				else
 					user.visible_message(
-						SPAN_NOTICE("[src] has been cut apart by [user] with [WT]."),
+						SPAN_NOTICE("[src] has been cut apart by [visual_actor(user)] with [WT]."),
 						SPAN_NOTICE("You cut apart [src] with [WT].")
 					)
 					if(linked_teleporter)
@@ -476,7 +476,7 @@
 			for(var/obj/item/I in LB.contents)
 				LB.remove_from_storage(I, T)
 			user.visible_message(
-				SPAN_NOTICE("[user] empties \the [LB] into \the [src]."),
+				SPAN_NOTICE("[visual_actor(user)] empties \the [LB] into \the [src]."),
 				SPAN_NOTICE("You empty \the [LB] into \the [src]."),
 				SPAN_NOTICE("You hear rustling of clothes.")
 			)
@@ -507,7 +507,7 @@
 		var/obj/item/weldingtool/WT = attacking_item
 		if(WT.isOn())
 			user.visible_message(
-				SPAN_WARNING("[user] begins welding [src] [welded ? "open" : "shut"]."),
+				SPAN_WARNING("[visual_actor(user)] begins welding [src] [welded ? "open" : "shut"]."),
 				SPAN_NOTICE("You begin welding [src] [welded ? "open" : "shut"]."),
 				"You hear a welding torch on metal."
 			)
@@ -520,7 +520,7 @@
 			welded = !welded
 			update_icon()
 			user.visible_message(
-				SPAN_WARNING("[src] has been [welded ? "welded shut" : "unwelded"] by [user]."),
+				SPAN_WARNING("[src] has been [welded ? "welded shut" : "unwelded"] by [visual_actor(user)]."),
 				SPAN_NOTICE("You weld [src] [!welded ? "open" : "shut"].")
 			)
 		else
@@ -574,13 +574,13 @@
 			var/obj/item/material/twohanded/chainsaw/ChainSawVar = attacking_item
 			ChainSawVar.cutting = 1
 			user.visible_message(\
-				SPAN_DANGER("[user.name] starts cutting \the [src] with the [attacking_item]!"),\
+				SPAN_DANGER("[visual_actor(user, user.name)] starts cutting \the [src] with the [attacking_item]!"),\
 				SPAN_WARNING("You start cutting the [src]..."),\
 				SPAN_NOTICE("You hear a loud buzzing sound and metal grinding on metal...")\
 			)
 			if(do_after(user, ChainSawVar.opendelay SECONDS, user, DO_REPAIR_CONSTRUCT))
 				user.visible_message(\
-					SPAN_WARNING("[user.name] finishes cutting open \the [src] with the [attacking_item]."),\
+					SPAN_WARNING("[visual_actor(user, user.name)] finishes cutting open \the [src] with the [attacking_item]."),\
 					SPAN_WARNING("You finish cutting open the [src]."),\
 					SPAN_NOTICE("You hear a metal clank and some sparks.")\
 				)
@@ -632,7 +632,7 @@
 		var/turf/T = get_turf(src)
 		if(ismob(O))
 			if(large)
-				user.visible_message(SPAN_DANGER("<b>[user]</b> stuffs \the [O] into \the [src]!"), SPAN_NOTICE("You stuff \the [O] into \the [src]."), vision_distance = 3)
+				user.visible_message(SPAN_DANGER("<b>[visual_actor(user)]</b> stuffs \the [visual_actor(O)] into \the [src]!"), SPAN_NOTICE("You stuff \the [visual_actor(O)] into \the [src]."), vision_distance = 3)
 				O.forceMove(T)
 				close()
 			else
@@ -830,7 +830,7 @@
 	if(!damage || !environment_smash)
 		return
 	user.do_attack_animation(src)
-	visible_message(SPAN_DANGER("[user] [attack_message] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_DANGER("[visual_actor(user)] [attack_message] \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 	damage(damage)
 	return TRUE
 

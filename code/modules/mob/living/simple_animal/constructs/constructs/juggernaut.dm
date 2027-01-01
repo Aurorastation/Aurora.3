@@ -38,8 +38,8 @@
 		var/reflectchance = 80 - round(hitting_projectile.damage / 3)
 		if(prob(reflectchance))
 			adjustBruteLoss(hitting_projectile.damage * 0.3)
-			visible_message(SPAN_DANGER("\The [hitting_projectile.name] gets reflected by \the [src]'s shell!"), \
-							SPAN_DANGER("\The [hitting_projectile.name] gets reflected by \the [src]'s shell!"))
+			visible_message(SPAN_DANGER("\The [hitting_projectile.name] gets reflected by \the [visual_actor(src)]'s shell!"), \
+							SPAN_DANGER("\The [hitting_projectile.name] gets reflected by \the [visual_actor(src)]'s shell!"))
 
 			// Find a turf near or on the original location to bounce to
 			if(hitting_projectile.starting)

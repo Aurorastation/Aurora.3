@@ -20,7 +20,7 @@
 			if (do_after(user, 2 SECONDS, src, DO_REPAIR_CONSTRUCT))
 				if(!anchored && !isinspace())
 					user.visible_message( \
-						"[user] tightens \the [src]'s casters.", \
+						"[visual_actor(user)] tightens \the [src]'s casters.", \
 						SPAN_NOTICE(" You tighten \the [src]'s casters. Now it can be played again."), \
 						span("italics", "You hear ratchet."))
 					src.anchored = TRUE
@@ -30,7 +30,7 @@
 			if (do_after(user, 4 SECONDS, src, DO_REPAIR_CONSTRUCT))
 				if(anchored)
 					user.visible_message( \
-						"[user] loosens \the [src]'s casters.", \
+						"[visual_actor(user)] loosens \the [src]'s casters.", \
 						SPAN_NOTICE(" You loosen \the [src]. Now it can be pulled somewhere else."), \
 						span("italics", "You hear ratchet."))
 					src.anchored = FALSE

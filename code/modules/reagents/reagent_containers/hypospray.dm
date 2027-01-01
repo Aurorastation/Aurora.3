@@ -72,7 +72,7 @@
 			inj_time = (1 SECOND) * mod_time
 		else
 			inj_time *= mod_time
-		user.visible_message(SPAN_WARNING("\The [user] is trying to inject \the [L] with \the [src]!"), SPAN_NOTICE("You are trying to inject \the [L] with \the [src]."))
+		user.visible_message(SPAN_WARNING("\The [visual_actor(user)] is trying to inject \the [visual_actor(L)] with \the [src]!"), SPAN_NOTICE("You are trying to inject \the [visual_actor(L)] with \the [src]."))
 		if(do_mob(user, L, inj_time))
 			inject(target_mob, user, target_mob.Adjacent(user))
 
@@ -100,7 +100,7 @@
 
 	user.setClickCooldown(DEFAULT_QUICK_COOLDOWN)
 	user.do_attack_animation(M)
-	to_chat(user, SPAN_NOTICE("You inject \the [M] with \the [src]."))
+	to_chat(user, SPAN_NOTICE("You inject \the [M.get_name_for(user)] with \the [src]."))
 	to_chat(M, SPAN_NOTICE("You feel a tiny prick!"))
 	playsound(src, 'sound/items/hypospray.ogg',25)
 

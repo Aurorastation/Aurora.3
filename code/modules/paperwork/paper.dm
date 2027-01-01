@@ -273,7 +273,7 @@
 		if (icon_state == "paper_plane")
 			user.show_message(SPAN_ALERT("The paper is already folded into a plane."))
 			return
-		user.visible_message(SPAN_NOTICE("\The [user] carefully folds \the [src] into a plane."),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] carefully folds \the [src] into a plane."),
 			SPAN_NOTICE("You carefully fold \the [src] into a plane."), "\The [user] folds \the [src] into a plane.")
 		playsound(src, 'sound/items/bureaucracy/paperfold.ogg', 50, 1)
 		icon_state = "paper_plane"
@@ -287,7 +287,7 @@
 		if (icon_state == "paper_swan")
 			user.show_message(SPAN_ALERT("The paper is already folded into a swan."))
 			return
-		user.visible_message(SPAN_NOTICE("\The [user] carefully folds \the [src] into an origami swan."),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] carefully folds \the [src] into an origami swan."),
 			SPAN_NOTICE("You carefully fold \the [src] into a swan."), "\The [user] folds \the [src] into a swan.")
 		playsound(src, 'sound/items/bureaucracy/paperfold.ogg', 50, 1)
 		icon_state = "paper_swan"
@@ -297,7 +297,7 @@
 		return
 
 	if (user.a_intent == I_HELP && old_name && (icon_state == "paper_plane" || icon_state == "paper_swan"))
-		user.visible_message(SPAN_NOTICE("\The [user] unfolds \the [src]."), SPAN_NOTICE("You unfold \the [src]."), "You hear paper rustling.")
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] unfolds \the [src]."), SPAN_NOTICE("You unfold \the [src]."), "You hear paper rustling.")
 		playsound(src, 'sound/items/bureaucracy/paperfold.ogg', 50, 1)
 		icon_state = base_state
 		throw_range = initial(throw_range)
@@ -320,7 +320,7 @@
 /obj/item/paper/proc/crumple(mob/user)
 	info = stars(info,85)
 	if(user)
-		user.visible_message("\The [user] crumples \the [src] into a ball!", "You crumple \the [src] into a ball.")
+		user.visible_message("\The [visual_actor(user)] crumples \the [src] into a ball!", "You crumple \the [src] into a ball.")
 		playsound(src, 'sound/items/bureaucracy/papercrumple.ogg', 50, 1)
 	icon_state = "scrap"
 	throw_range = 4
@@ -334,8 +334,8 @@
 		return ..()
 
 	if(target_zone == BP_EYES)
-		user.visible_message(SPAN_NOTICE("You show \the [src] to [M]."), \
-			SPAN_NOTICE("[user] holds up \the [src] and shows it to [M]."))
+		user.visible_message(SPAN_NOTICE("You show \the [src] to [visual_actor(M)]."), \
+			SPAN_NOTICE("[visual_actor(user)] holds up \the [src] and shows it to [visual_actor(M)]."))
 		examinate(M, src)
 
 	else if(target_zone == BP_MOUTH && paper_like) // lipstick wiping
@@ -346,11 +346,11 @@
 				H.lipstick_color = null
 				H.update_body()
 			else
-				user.visible_message(SPAN_WARNING("[user] begins to wipe [H]'s lipstick off with \the [src]."), \
-										SPAN_NOTICE("You begin to wipe off [H]'s lipstick."))
+				user.visible_message(SPAN_WARNING("[visual_actor(user)] begins to wipe [visual_actor(H)]'s lipstick off with \the [src]."), \
+										SPAN_NOTICE("You begin to wipe off [visual_actor(H)]'s lipstick."))
 				if(do_after(user, 1 SECOND, H, do_flags = (DO_DEFAULT | DO_USER_UNIQUE_ACT) & ~DO_BOTH_CAN_TURN))
-					user.visible_message(SPAN_NOTICE("[user] wipes [H]'s lipstick off with \the [src]."), \
-											SPAN_NOTICE("You wipe off [H]'s lipstick."))
+					user.visible_message(SPAN_NOTICE("[visual_actor(user)] wipes [visual_actor(H)]'s lipstick off with \the [src]."), \
+											SPAN_NOTICE("You wipe off [visual_actor(H)]'s lipstick."))
 					H.lipstick_color = null
 					H.update_body()
 
@@ -511,7 +511,7 @@
 		if(istype(P, /obj/item/flame/lighter/zippo))
 			class = "rose"
 
-		user.visible_message("<span class='[class]'>[user] holds \the [P] up to \the [src], it looks like [user.get_pronoun("he")]'s trying to burn it!</span>", \
+		user.visible_message("<span class='[class]'>[visual_actor(user)] holds \the [P] up to \the [src], it looks like [user.get_pronoun("he")]'s trying to burn it!</span>", \
 		"<span class='[class]'>You hold \the [P] up to \the [src], burning it slowly.</span>")
 		playsound(src.loc, 'sound/items/bureaucracy/paperburn.ogg', 50, 1)
 		if(icon_state == "scrap")
@@ -528,7 +528,7 @@
 		return
 
 	if(get_dist(src, user) < 2 && user.get_active_hand() == P)
-		user.visible_message("<span class='[class]'>[user] burns right through \the [src], turning it to ash. It flutters through the air before settling on the floor in a heap.</span>", \
+		user.visible_message("<span class='[class]'>[visual_actor(user)] burns right through \the [src], turning it to ash. It flutters through the air before settling on the floor in a heap.</span>", \
 		"<span class='[class]'>You burn right through \the [src], turning it to ash. It flutters through the air before settling on the floor in a heap.</span>")
 
 		if(user.is_holding_offhand(src))
@@ -730,7 +730,7 @@
 			playsound(src, ('sound/machines/typewriter.ogg'), 40)
 		else
 			if(istype(src, /obj/item/paper/stickynotes))
-				usr.visible_message(SPAN_NOTICE("\The [usr] jots a note down on \the [src]."))
+				usr.visible_message(SPAN_NOTICE("\The [visual_actor(usr)] jots a note down on \the [src]."))
 			playsound(src, pick('sound/items/bureaucracy/pen1.ogg','sound/items/bureaucracy/pen2.ogg'), 20)
 
 		update_icon()

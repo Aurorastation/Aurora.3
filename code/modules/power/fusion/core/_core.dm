@@ -97,7 +97,7 @@
 /obj/structure/machinery/power/fusion_core/attack_hand(mob/user)
 	. = ..()
 	if(ishuman(user))
-		visible_message(SPAN_NOTICE("\The [user] hugs \the [src] to make it feel better!"), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_NOTICE("\The [visual_actor(user)] hugs \the [src] to make it feel better!"), visible_message_flags = LOCAL_MESSAGE)
 		if(owned_field)
 			Shutdown()
 	return TRUE
@@ -117,11 +117,11 @@
 		anchored = !anchored
 		playsound(src.loc, 'sound/items/Ratchet.ogg', 75, 1)
 		if(anchored)
-			user.visible_message("[user.name] secures [src.name] to the floor.", \
+			user.visible_message("[visual_actor(user, user.name)] secures [src.name] to the floor.", \
 				"You secure the [src.name] to the floor.", \
 				"You hear a ratchet")
 		else
-			user.visible_message("[user.name] unsecures [src.name] from the floor.", \
+			user.visible_message("[visual_actor(user, user.name)] unsecures [src.name] from the floor.", \
 				"You unsecure the [src.name] from the floor.", \
 				"You hear a ratchet")
 		return

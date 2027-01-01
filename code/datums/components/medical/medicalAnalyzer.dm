@@ -132,7 +132,7 @@
 /datum/component/health_analyzer/proc/attack(mob/living/target_mob, mob/living/user, target_zone)
 	sound_scan = TRUE
 
-	user.visible_message("\The [user] starts scanning [user == target_mob ? "themself" : "\the [target_mob]"] with \the [owner].")
+	user.visible_message("\The [visual_actor(user)] starts scanning [user == target_mob ? "themself" : "\the [visual_actor(target_mob)]"] with \the [owner].")
 	var/anatomy = GET_SKILL_LEVEL(user, ANATOMY_SKILL_COMPONENT)
 
 	// each device level and anatomy rank reduces the time by half a second. Get that skill up
@@ -148,7 +148,7 @@
 
 		owner.add_fingerprint(user)
 	else
-		user.visible_message("\The [user] stops scanning \the [target_mob].")
+		user.visible_message("\The [visual_actor(user)] stops scanning \the [visual_actor(target_mob)].")
 
 /datum/component/health_analyzer/proc/attack_self(mob/user)
 	if(scan_title == "" || scan_title == null)
@@ -164,7 +164,7 @@
 
 	if(!just_scan)
 		if (((user.is_clumsy()) || (user.mutations & DUMB)) && prob(50))
-			user.visible_message("<b>[user]</b> runs the scanner over the floor.",
+			user.visible_message("<b>[visual_actor(user)]</b> runs the scanner over the floor.",
 									SPAN_NOTICE("You run the scanner over the floor."),
 									SPAN_NOTICE("You hear metal repeatedly clunking against the floor."))
 
@@ -177,7 +177,7 @@
 			to_chat(user, SPAN_WARNING("You don't have the dexterity to do this!"))
 			return
 
-		user.visible_message("<b>[user]</b> runs a scanner over [M].",SPAN_NOTICE("You run the scanner over [M]."))
+		user.visible_message("<b>[visual_actor(user)]</b> runs a scanner over [visual_actor(M)].",SPAN_NOTICE("You run the scanner over [visual_actor(M)]."))
 
 	if(!istype(M, /mob/living/carbon/human))
 		scan_title = "Scan failed"

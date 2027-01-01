@@ -230,7 +230,7 @@
 			return
 	if(src.dat)
 		user << browse(HTML_SKELETON("<TT><I>Penned by [author].</I></TT> <BR>" + "[dat]"), "window=book")
-		user.visible_message("[user] opens a book titled \"[src.title]\" and begins reading intently.")
+		user.visible_message("[visual_actor(user)] opens a book titled \"[src.title]\" and begins reading intently.")
 		playsound(loc, 'sound/items/bureaucracy/bookopen.ogg', 50, TRUE)
 		onclose(user, "book")
 	else
@@ -325,8 +325,8 @@
 
 /obj/item/book/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if(target_zone == BP_EYES)
-		user.visible_message(SPAN_NOTICE("You open up the book and show it to [target_mob]. "), \
-			SPAN_NOTICE(" [user] opens up a book and shows it to [target_mob]. "))
+		user.visible_message(SPAN_NOTICE("You open up the book and show it to [visual_actor(target_mob)]. "), \
+			SPAN_NOTICE(" [visual_actor(user)] opens up a book and shows it to [visual_actor(target_mob)]. "))
 		target_mob << browse(HTML_SKELETON("<TT><I>Penned by [author].</I></TT> <BR>" + "[dat]"), "window=book")
 		user.setClickCooldown(DEFAULT_QUICK_COOLDOWN) //to prevent spam
 

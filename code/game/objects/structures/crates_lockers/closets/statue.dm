@@ -143,7 +143,7 @@
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	health -= attacking_item.force
 	user.do_attack_animation(src)
-	visible_message(SPAN_DANGER("[user] strikes [src] with [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_DANGER("[visual_actor(user)] strikes [src] with [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
 	check_health()
 
 /obj/structure/closet/statue/mouse_drop_receive(atom/dropped, mob/user, params)

@@ -97,7 +97,7 @@
 
 	vampire.status |= VAMP_DRAINING
 
-	visible_message(SPAN_DANGER("[src] bites \the [T]'s neck!"), SPAN_DANGER("You bite \the [T]'s neck and begin to drain their blood."), SPAN_NOTICE("You hear a soft puncture and a wet sucking noise."))
+	visible_message(SPAN_DANGER("[visual_actor(src)] bites \the [visual_actor(T)]'s neck!"), SPAN_DANGER("You bite \the [visual_actor(T)]'s neck and begin to drain their blood."), SPAN_NOTICE("You hear a soft puncture and a wet sucking noise."))
 	if(T.mind?.assigned_role == "Chaplain" && !(vampire.status & VAMP_FULLPOWER))
 		to_chat(src, SPAN_DANGER("\The [T]'s blood burns like venom in your throat! Your stomach churns with sickness, and you fall to the ground, retching in disgust!"))
 		to_chat(T, SPAN_DANGER("[src] sinks [src.get_pronoun("his")] fangs into your neck, and you feel your blood draining - before [src.get_pronoun("he")] collapses, gagging and choking!"))
@@ -180,10 +180,10 @@
 
 	vampire.status &= ~VAMP_DRAINING
 
-	var/endsuckmsg = "You extract your fangs from \the [T]'s neck and stop draining them of blood."
+	var/endsuckmsg = "You extract your fangs from \the [visual_actor(T)]'s neck and stop draining them of blood."
 	if(vampire.stealth)
 		endsuckmsg += " They will only remember about this encounter by what you tell them now. If you don't tell them anything, then they will forget the previous few minutes entirely, provided they survived."
-	visible_message(SPAN_DANGER("[src] stops biting \the [T]'s neck!"), SPAN_NOTICE(endsuckmsg))
+	visible_message(SPAN_DANGER("[visual_actor(src)] stops biting \the [visual_actor(T)]'s neck!"), SPAN_NOTICE(endsuckmsg))
 	if(target_aware)
 		T.paralysis = 0
 		T.stunned = 0
@@ -214,7 +214,7 @@
 		to_chat(src, SPAN_WARNING("You're blindfolded!"))
 		return
 
-	visible_message(SPAN_DANGER("[src.name]'s eyes emit a blinding flash!"))
+	visible_message(SPAN_DANGER("[visual_actor(src, src.name)]'s eyes emit a blinding flash!"))
 	var/list/victims = list()
 	for(var/mob/living/L in viewers(2) - src)
 		if(ishuman(L))
@@ -382,7 +382,7 @@
 	if(!vampire)
 		return
 
-	visible_message(SPAN_DANGER("[src] lets out an ear piercing shriek!"), SPAN_DANGER("You let out an ear-shattering shriek!"), SPAN_DANGER("You hear a painfully loud shriek!"))
+	visible_message(SPAN_DANGER("[visual_actor(src)] lets out an ear piercing shriek!"), SPAN_DANGER("You let out an ear-shattering shriek!"), SPAN_DANGER("You hear a painfully loud shriek!"))
 
 	var/list/victims = list()
 	for(var/mob/living/carbon/human/T in hearers(4, src) - src)
@@ -780,11 +780,11 @@
 		to_chat(src, SPAN_WARNING("Your fangs are already sunk into a victim's neck!"))
 		return
 
-	visible_message(SPAN_DANGER("[src] tears the flesh on their wrist, and holds it up to [T]. In a gruesome display, [T] starts lapping up the blood that's oozing from the fresh wound."), SPAN_WARNING("You inflict a wound upon yourself, and force them to drink your blood, thus starting the conversion process."))
+	visible_message(SPAN_DANGER("[visual_actor(src)] tears the flesh on their wrist, and holds it up to [visual_actor(T)]. In a gruesome display, [visual_actor(T)] starts lapping up the blood that's oozing from the fresh wound."), SPAN_WARNING("You inflict a wound upon yourself, and force them to drink your blood, thus starting the conversion process."))
 	to_chat(T, SPAN_WARNING("You feel an irresistible desire to drink the blood pooling out of [src]'s wound. Against your better judgement, you give in and start doing so."))
 
 	if(!do_mob(src, T, 20 SECONDS))
-		visible_message(SPAN_DANGER("[src] yanks away their hand from [T]'s mouth as they're interrupted, the wound quickly sealing itself!"), SPAN_DANGER("You are interrupted!"))
+		visible_message(SPAN_DANGER("[visual_actor(src)] yanks away their hand from [visual_actor(T)]'s mouth as they're interrupted, the wound quickly sealing itself!"), SPAN_DANGER("You are interrupted!"))
 		return
 
 	to_chat(T, SPAN_DANGER("Your mind blanks as you finish feeding from [src]'s wrist."))
@@ -883,7 +883,7 @@
 		to_chat(src, SPAN_WARNING("[T] has no blood and can not be affected by your powers!"))
 		return
 
-	visible_message("<b>[src]</b> gently touches [T].")
+	visible_message("<b>[visual_actor(src)]</b> gently touches [visual_actor(T)].")
 	to_chat(T, SPAN_NOTICE("You feel pure bliss as [src] touches you."))
 	vampire.use_blood(50)
 
@@ -951,7 +951,7 @@
 
 	vampire.status |= VAMP_DRAINING
 
-	visible_message(SPAN_DANGER("[src] bites [T]'s neck!"), SPAN_DANGER("You bite [T]'s neck and begin to drain their blood, as the first step of introducing the corruption of the Veil to them."), SPAN_NOTICE("You hear a soft puncture and a wet sucking noise."))
+	visible_message(SPAN_DANGER("[visual_actor(src)] bites [visual_actor(T)]'s neck!"), SPAN_DANGER("You bite [visual_actor(T)]'s neck and begin to drain their blood, as the first step of introducing the corruption of the Veil to them."), SPAN_NOTICE("You hear a soft puncture and a wet sucking noise."))
 
 	to_chat(T, SPAN_NOTICE("<br>You are currently being turned into a vampire. You will die in the course of this, but you will be revived by the end. Please do not ghost out of your body until the process is complete."))
 
@@ -1021,7 +1021,7 @@
 
 	var/mob/living/carbon/human/T = pick(targets)
 
-	visible_message(SPAN_DANGER("[src] leaps at [T]!"))
+	visible_message(SPAN_DANGER("[visual_actor(src)] leaps at [visual_actor(T)]!"))
 	throw_at(get_step(get_turf(T), get_turf(src)), 4, 1, src)
 
 	status_flags |= LEAPING
@@ -1042,7 +1042,7 @@
 		to_chat(src, SPAN_DANGER("You need to have one hand free to grab someone."))
 		return
 
-	visible_message(SPAN_WARNING("<b>[src]</b> seizes [T] aggressively!"))
+	visible_message(SPAN_WARNING("<b>[visual_actor(src)]</b> seizes [visual_actor(T)] aggressively!"))
 
 	make_grab(T, /singleton/grab/normal/aggressive, TRUE)
 

@@ -19,13 +19,13 @@
 	if(H.has_stethoscope_active())
 		var/obj/item/organ/organ = src.get_organ(user.zone_sel.selecting)
 		if(organ && do_mob(user, src, 1.5 SECONDS))
-			user.visible_message("<b>[user]</b> checks [src] with a stethoscope.", "You check [src] with the stethoscope on your person.")
-			to_chat(user, EXAMINE_BLOCK("You place the stethoscope against [src]'s [organ.name]. You hear <b>[english_list(organ.listen())]</b>."))
+			user.visible_message("<b>[visual_actor(user)]</b> checks [visual_actor(src)] with a stethoscope.", "You check [visual_actor(src)] with the stethoscope on your person.")
+			to_chat(user, EXAMINE_BLOCK("You place the stethoscope against [get_name_for(user)]'s [organ.name]. You hear <b>[english_list(organ.listen())]</b>."))
 		else
-			to_chat(user, SPAN_WARNING("[src] is missing that limb!"))
+			to_chat(user, SPAN_WARNING("[get_name_for(user)] is missing that limb!"))
 
 	else if(src.stat && !(src.species.flags & NO_BLOOD))
-		user.visible_message("<b>[user]</b> checks [src]'s pulse.", "You check [src]'s pulse.")
+		user.visible_message("<b>[visual_actor(user)]</b> checks [visual_actor(src)]'s pulse.", "You check [visual_actor(src)]'s pulse.")
 		if(do_mob(user, src, 2 SECONDS))
 			if(pulse() == PULSE_NONE || (status_flags & FAKEDEATH))
 				to_chat(user, "<span class='deadsay'>[get_pronoun("He")] [get_pronoun("has")] no pulse.</span>")
@@ -76,7 +76,7 @@
 	if(icon)
 		msg += icon2html(icon, user)
 
-	msg += "<EM>[src.name]</EM>"
+	msg += "<EM>[get_name_for(user, include_id = TRUE)]</EM>"
 
 	var/ipcmodel = isipc(src) ? ipc_custom_model : null
 	if(!species.hide_name || ipcmodel)
@@ -361,7 +361,7 @@
 	for(var/obj/item/organ/external/organ in src.organs)
 		for(var/obj/item/O in organ.implants)
 			if(!istype(O,/obj/item/implant) && !istype(O,/obj/item/material/shard/shrapnel))
-				msg += SPAN_DANGER("[src] [get_pronoun("has")] \a [O] sticking out of [get_pronoun("his")] [organ.name]!\n")
+				msg += SPAN_DANGER("[get_name_for(user)] [get_pronoun("has")] \a [O] sticking out of [get_pronoun("his")] [organ.name]!\n")
 	if(digitalcamo)
 		msg += "[get_pronoun("He")] [get_pronoun("is")] a little difficult to identify.\n"
 
@@ -421,7 +421,7 @@
 	var/datum/vampire/V = get_antag_datum(MODE_VAMPIRE)
 	if(V && (V.status & VAMP_DRAINING))
 		var/obj/item/grab/G = get_active_hand()
-		msg += SPAN_ALERT(FONT_LARGE("\n[get_pronoun("He")] is biting [G.grabbed]'[G.grabbed.get_pronoun("end")] neck!"))
+		msg += SPAN_ALERT(FONT_LARGE("\n[get_pronoun("He")] is biting [G.grabbed.get_name_for(user)]'[G.grabbed.get_pronoun("end")] neck!"))
 
 	// recognition message for ghostroles, so they can recongize one another
 	if(isliving(user) && user != src && mind?.recognition_group && mind.recognition_group == user.mind?.recognition_group && mind.recognition_message)

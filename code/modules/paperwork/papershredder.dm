@@ -104,8 +104,8 @@
 		attacking_item.play_tool_sound(get_turf(src), 50)
 		anchored = !anchored
 		user.visible_message(
-			SPAN_NOTICE("[anchored ? "\The [user] fastens \the [src] to \the [loc]." : "\The unfastens \the [src] from \the [loc]."]"),
-			SPAN_NOTICE("[anchored ? "You fasten \the [src] to \the [loc]." : "You unfasten \the [src] from \the [loc]."]"),
+			SPAN_NOTICE("[anchored ? "\The [visual_actor(user)] fastens \the [src] to \the [visual_actor(loc)]." : "\The unfastens \the [src] from \the [visual_actor(loc)]."]"),
+			SPAN_NOTICE("[anchored ? "You fasten \the [src] to \the [visual_actor(loc)]." : "You unfasten \the [src] from \the [visual_actor(loc)]."]"),
 			"You hear a ratchet."
 		)
 		return
@@ -235,13 +235,13 @@
 		if(istype(P, /obj/item/flame/lighter/zippo))
 			class = "rose"
 
-		user.visible_message(span("[class]", "[user] holds \the [P] up to \the [src], trying to burn it!"), \
+		user.visible_message(span("[class]", "[visual_actor(user)] holds \the [P] up to \the [src], trying to burn it!"), \
 		span("[class]", "You hold \the [P] up to \the [src], burning it slowly."))
 		playsound(src.loc, 'sound/items/bureaucracy/paperburn.ogg', 50, 1)
 		flick("shredp_onfire", src)
 
 		if (do_after(user, 2 SECONDS, src, DO_UNIQUE | DO_USER_CAN_MOVE))
-			user.visible_message(span("[class]", "[user] burns right through \the [src], turning it to ash. It flutters through the air before settling on the floor in a heap."), \
+			user.visible_message(span("[class]", "[visual_actor(user)] burns right through \the [src], turning it to ash. It flutters through the air before settling on the floor in a heap."), \
 			span("[class]", "You burn right through \the [src], turning it to ash. It flutters through the air before settling on the floor in a heap."))
 			new /obj/effect/decal/cleanable/ash(src.loc)
 			qdel(src)

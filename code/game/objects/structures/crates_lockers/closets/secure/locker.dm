@@ -51,7 +51,7 @@
 			if(iscarbon(user))
 				add_fingerprint(user)
 			locked = !locked
-			user.visible_message(SPAN_NOTICE("[user] [locked ? null : "un"]locks \the [src]."),
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] [locked ? null : "un"]locks \the [src]."),
 									SPAN_NOTICE("You [locked ? null : "un"]lock \the [src]."))
 			update_icon()
 			return TRUE
@@ -79,7 +79,7 @@
 		if(visual_feedback)
 			visible_message(visual_feedback, blind_message = audible_feedback, visible_message_flags = LOCAL_MESSAGE)
 		else if(user && emag_source)
-			visible_message(SPAN_WARNING("\The [src] has been broken by \the [user] with \an [emag_source]!"), blind_message = "You hear a faint electrical spark.", visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_WARNING("\The [src] has been broken by \the [visual_actor(user)] with \an [emag_source]!"), blind_message = "You hear a faint electrical spark.", visible_message_flags = LOCAL_MESSAGE)
 		else
 			visible_message(SPAN_WARNING("\The [src] sparks and breaks open!"), blind_message = "You hear a faint electrical spark.", visible_message_flags = LOCAL_MESSAGE)
 		return 1

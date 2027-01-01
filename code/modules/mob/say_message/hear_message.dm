@@ -18,7 +18,7 @@
 			var/pressure = SAFE_XGM_PRESSURE(air)
 			if(pressure < SOUND_MINIMUM_PRESSURE && get_dist(speaker, src) > 1)
 				if(feedback && get_dist(speaker, src) <= 4 && !msg.italics)
-					to_chat(src, SPAN_NOTICE("[speaker?.name] talks, but you're in a vacuum. Maybe if you were close enough for the sound to transmit through touch..."))
+					to_chat(src, SPAN_NOTICE("[speaker?.get_name_for(src)] talks, but you're in a vacuum. Maybe if you were close enough for the sound to transmit through touch..."))
 				return CLARITY_NONE
 
 	// vr_mob is a Psionic mob in the dream. They hear clearly even when not conscious.
@@ -36,7 +36,7 @@
 			else if(speaker == src)
 				to_chat(src, SPAN_WARNING("You cannot hear yourself speak!"))
 			else
-				to_chat(src, "<span class='name'>[speaker?.name]</span>[msg.message_mods[SAY_MOD_NAME_SUFFIX]] talks but you cannot hear them.")
+				to_chat(src, "<span class='name'>[speaker?.get_name_for(src)]</span>[msg.message_mods[SAY_MOD_NAME_SUFFIX]] talks but you cannot hear them.")
 			return CLARITY_NONE
 		return msg.base_clarity
 
@@ -187,8 +187,9 @@
 
 /mob/proc/format_envelope_sign(datum/say_message/msg, body)
 	var/atom/movable/speaker = msg.speaker
+	var/speaker_name = speaker?.get_name_for(src)
 	if(say_understands(speaker, msg.single_language))
-		return "<B>[speaker]</B> [msg.message_mods[SAY_MOD_VERB]], \"[body]\""
+		return "<B>[speaker_name]</B> [msg.message_mods[SAY_MOD_VERB]], \"[body]\""
 	var/list/sign_adv_length = msg.single_language?.sign_adv_length
 	if(length(sign_adv_length) <= 4)
 		sign_adv_length = list(" briefly", " a short message", " a message", " a lengthy message", " a very lengthy message")
@@ -200,7 +201,7 @@
 		if(30 to 48)	adverb = sign_adv_length[3]
 		if(48 to 90)	adverb = sign_adv_length[4]
 		else			adverb = sign_adv_length[5]
-	return "<B>[speaker]</B> [msg.message_mods[SAY_MOD_VERB]][adverb]."
+	return "<B>[speaker_name]</B> [msg.message_mods[SAY_MOD_VERB]][adverb]."
 
 /// Handles a mob receiving a say.
 /mob/proc/hear_message(datum/say_message/msg)

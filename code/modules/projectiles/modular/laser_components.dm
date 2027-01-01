@@ -136,7 +136,7 @@
 
 /obj/item/laser_components/capacitor/phoron/small_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
 	if (user)
-		visible_message(SPAN_WARNING("\The [src] powering \the [prototype] sparks in \the [user]'s hand and briefly glows a sickly yellow."), vision_distance = 4, visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_WARNING("\The [src] powering \the [prototype] sparks in \the [visual_actor(user)]'s hand and briefly glows a sickly yellow."), vision_distance = 4, visible_message_flags = LOCAL_MESSAGE)
 		user.apply_damage(rand(50,100)*max(prototype.criticality, 1), DAMAGE_RADIATION)
 	else
 		visible_message(SPAN_WARNING("\The [src] powering \the [prototype] sparks and briefly glows a sickly yellow."), vision_distance = 4, visible_message_flags = LOCAL_MESSAGE)
@@ -145,7 +145,7 @@
 
 /obj/item/laser_components/capacitor/phoron/medium_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
 	if (user)
-		visible_message(SPAN_WARNING("\The [src] powering \the [prototype] hisses in \the [user]'s hand and explosively vents hot phoron!"), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_WARNING("\The [src] powering \the [prototype] hisses in \the [visual_actor(user)]'s hand and explosively vents hot phoron!"), visible_message_flags = LOCAL_MESSAGE)
 		var/holding_hand = user.get_bp_holding(prototype)
 		if(holding_hand)
 			user.apply_damage(25*max(prototype.criticality, 1), DAMAGE_BRUTE, holding_hand, prototype, DAMAGE_FLAG_EXPLODE)
@@ -156,7 +156,7 @@
 
 /obj/item/laser_components/capacitor/phoron/critical_fail(var/mob/living/user, var/obj/item/gun/energy/laser/prototype/prototype)
 	if (user)
-		visible_message(SPAN_DANGER("\The [src] powering \the [prototype] goes critical in \the [user]'s hand causing a massive explosion!"), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_DANGER("\The [src] powering \the [prototype] goes critical in \the [visual_actor(user)]'s hand causing a massive explosion!"), visible_message_flags = LOCAL_MESSAGE)
 		var/holding_hand = user.get_bp_holding(prototype)
 		if(holding_hand)
 			user.apply_damage(40*max(prototype.criticality, 1), DAMAGE_BRUTE, holding_hand, prototype, DAMAGE_FLAG_EXPLODE)

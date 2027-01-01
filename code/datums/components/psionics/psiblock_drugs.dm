@@ -202,7 +202,7 @@
 	. = ..()
 	if(REALTIMEOFDAY >= next_tremor_time && REALTIMEOFDAY >= next_message)
 		owner.visible_message(
-			SPAN_NOTICE("[owner]'s hand shakes..."),
+			SPAN_NOTICE("[visual_actor(owner)]'s hand shakes..."),
 			SPAN_NOTICE("Your hand shakes...")
 		)
 		next_tremor_time = REALTIMEOFDAY + rand(min_tremor_time, max_tremor_time)

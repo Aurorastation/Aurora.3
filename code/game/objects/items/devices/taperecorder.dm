@@ -93,7 +93,7 @@
 
 	if(use_check_and_message(usr))
 		return
-	usr.visible_message("[SPAN_BOLD("\The [usr]")] presses a button on \the [src].")
+	usr.visible_message("[SPAN_BOLD("\The [visual_actor(usr)]")] presses a button on \the [src].")
 	if(emagged)
 		src.audible_message(SPAN_WARNING("\The [src] makes a scratchy noise."), hearing_distance = 3, audible_message_flags = LOCAL_MESSAGE)
 		return
@@ -121,7 +121,7 @@
 
 	if(use_check_and_message(usr))
 		return
-	usr.visible_message("[SPAN_BOLD("\The [usr]")] presses a button on \the [src].")
+	usr.visible_message("[SPAN_BOLD("\The [visual_actor(usr)]")] presses a button on \the [src].")
 	if(emagged)
 		src.audible_message(SPAN_WARNING("\The [src] makes a scratchy noise."), hearing_distance = 3, audible_message_flags = LOCAL_MESSAGE)
 		return
@@ -145,7 +145,7 @@
 
 	if(use_check_and_message(usr))
 		return
-	usr.visible_message("[SPAN_BOLD("\The [usr]")] presses a button on \the [src].")
+	usr.visible_message("[SPAN_BOLD("\The [visual_actor(usr)]")] presses a button on \the [src].")
 	if(emagged)
 		src.audible_message(SPAN_WARNING("\The [src] makes a scratchy noise."), hearing_distance = 3, audible_message_flags = LOCAL_MESSAGE)
 		return
@@ -219,7 +219,7 @@
 
 	if(use_check_and_message(usr))
 		return
-	usr.visible_message("[SPAN_BOLD("\The [usr]")] presses a button on \the [src].")
+	usr.visible_message("[SPAN_BOLD("\The [visual_actor(usr)]")] presses a button on \the [src].")
 	if(emagged)
 		src.audible_message(SPAN_WARNING("\The [src] makes a scratchy noise."), hearing_distance = 3, audible_message_flags = LOCAL_MESSAGE)
 		return
@@ -280,7 +280,7 @@
 	if(!recording && !playing)
 		if(use_check_and_message(usr))
 			return
-		usr.visible_message("[SPAN_BOLD("\The [usr]")] presses a button on \the [src].")
+		usr.visible_message("[SPAN_BOLD("\The [visual_actor(usr)]")] presses a button on \the [src].")
 		if(emagged)
 			src.audible_message(SPAN_WARNING("\The [src] makes a scratchy noise."), hearing_distance = 3, audible_message_flags = LOCAL_MESSAGE)
 			return
@@ -303,7 +303,7 @@
 	else
 		if(use_check_and_message(usr))
 			return
-		usr.visible_message("[SPAN_BOLD("\The [usr]")] presses a button on \the [src].")
+		usr.visible_message("[SPAN_BOLD("\The [visual_actor(usr)]")] presses a button on \the [src].")
 		if(recording)
 			recording = FALSE
 			timestamp += time_recorded

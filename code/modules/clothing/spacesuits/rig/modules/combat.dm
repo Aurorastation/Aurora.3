@@ -84,7 +84,7 @@
 
 	charge.charges--
 	var/obj/item/grenade/new_grenade = new charge.product_type(get_turf(holder.wearer))
-	holder.wearer.visible_message(SPAN_DANGER("[user] launches \a [new_grenade]!"))
+	holder.wearer.visible_message(SPAN_DANGER("[visual_actor(user)] launches \a [new_grenade]!"))
 	new_grenade.activate(user)
 	new_grenade.throw_at(target, fire_force, fire_distance)
 	return TRUE
@@ -371,7 +371,7 @@
 		if(M == user)
 			to_chat(M, SPAN_WARNING("Your hands are full."))
 		else
-			to_chat(user, SPAN_WARNING("[M]'s hands are full."))
+			to_chat(user, SPAN_WARNING("[M.get_name_for(user)]'s hands are full."))
 		deactivate()
 		return
 
@@ -421,14 +421,14 @@
 
 	if(target && target != H)
 		var/obj/item/firing = new fabrication_type(get_turf(src))
-		holder.wearer.visible_message(SPAN_DANGER("[user] launches \a [firing]!"))
+		holder.wearer.visible_message(SPAN_DANGER("[visual_actor(user)] launches \a [firing]!"))
 		firing.throw_at(target, fire_force, fire_distance)
 	else
 		if(!H || !H.can_fine_manipulate() || !H.get_empty_hand_slot(active_pair_only = TRUE))
 			if(H == user)
 				to_chat(H, SPAN_WARNING("Your hands are full."))
 			else
-				to_chat(user, SPAN_WARNING("[H]'s hands are full."))
+				to_chat(user, SPAN_WARNING("[H.get_name_for(user)]'s hands are full."))
 		else
 			var/obj/item/new_weapon = new fabrication_type(H)
 			if(!H.put_in_hands(new_weapon))
@@ -467,7 +467,7 @@
 
 	var/mob/living/carbon/human/H = holder.wearer
 
-	H.visible_message(SPAN_DANGER("\The [H] crackles with energy!"))
+	H.visible_message(SPAN_DANGER("\The [visual_actor(H)] crackles with energy!"))
 	playsound(H, 'sound/magic/LightningShock.ogg', 75, 1)
 	tesla_zap(H, 5, 5000)
 	return TRUE

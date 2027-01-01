@@ -85,7 +85,7 @@ Contains helper procs for airflow, handled in /connection_group.
 
 /mob/airflow_hit(atom/A)
 	for(var/mob/M in hearers(src))
-		M.show_message(SPAN_DANGER("\The [src] slams into \a [A]!"),1,
+		M.show_message(SPAN_DANGER("\The [visual_actor(src)] slams into \a [visual_actor(A)]!"),1,
 						SPAN_DANGER("You hear a loud slam!"),2)
 
 	playsound(src.loc, 'sound/weapons/smash.ogg', 25, 1, -1)
@@ -100,7 +100,7 @@ Contains helper procs for airflow, handled in /connection_group.
 
 /obj/airflow_hit(atom/A)
 	for(var/mob/M in hearers(src))
-		M.show_message(SPAN_DANGER("\The [src] slams into \a [A]!"),1,
+		M.show_message(SPAN_DANGER("\The [src] slams into \a [visual_actor(A)]!"),1,
 						SPAN_DANGER("You hear a loud slam!"),2)
 
 	playsound(src.loc, 'sound/weapons/smash.ogg', 25, 1, -1)

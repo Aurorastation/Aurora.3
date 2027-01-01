@@ -115,7 +115,7 @@
 	else if(istype(hit_atom, /obj/item/photo) && !object)
 		psiphoto = hit_atom
 		object = "[hit_atom.name]"
-		note = ("[hit_atom.desc]" + " [psiphoto.picture_desc]")
+		note = ("[hit_atom.desc]" + " [psiphoto.get_picture_description(user)]")
 		savedscribble = "[psiphoto.scribble]" //To later compare & prevent displaying a new scribble the psion never saved
 		image = icon2html(psiphoto, user)
 		popup = TRUE

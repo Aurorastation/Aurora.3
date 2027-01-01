@@ -59,8 +59,8 @@
 		to_chat(user, psi_blocked)
 		return
 
-	user.visible_message(SPAN_NOTICE("[user] lays both [user.get_pronoun("his")] palms on [target]'s temples..."),
-						SPAN_NOTICE("You lay your palms on [target]'s temples and begin tracing their Nlom signature..."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] lays both [user.get_pronoun("his")] palms on [visual_actor(target)]'s temples..."),
+						SPAN_NOTICE("You lay your palms on [visual_actor(target)]'s temples and begin tracing their Nlom signature..."))
 	if(do_mob(user, target, 4 SECONDS))
 		var/target_psi_sensitivity = target.check_psi_sensitivity()
 

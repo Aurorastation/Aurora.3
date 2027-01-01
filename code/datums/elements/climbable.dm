@@ -39,7 +39,7 @@
 /datum/element/climbable/proc/on_attack_hand(obj/structure/source, mob/user)
 	SIGNAL_HANDLER
 	if(LAZYLEN(source.climbers) && !(user in source.climbers))
-		user.visible_message(SPAN_WARNING("[user] shakes \the [source]."), SPAN_NOTICE("You shake \the [source]."))
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] shakes \the [source]."), SPAN_NOTICE("You shake \the [source]."))
 		source.structure_shaken()
 
 ///Checks if user can climb parent
@@ -93,9 +93,9 @@
 	var/turf/start_turf = user.loc
 	source.add_fingerprint(actor)
 	if(helper)
-		user.visible_message(SPAN_NOTICE("[helper] starts helping [user] climb [crossing_border ? "over" : "onto"] \the [source]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(helper)] starts helping [visual_actor(user)] climb [crossing_border ? "over" : "onto"] \the [source]."))
 	else
-		user.visible_message(SPAN_NOTICE("[user] starts climbing [crossing_border ? "over" : "onto"] \the [source]."), SPAN_NOTICE("You start climbing [crossing_border ? "over" : "onto"] \the [source]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts climbing [crossing_border ? "over" : "onto"] \the [source]."), SPAN_NOTICE("You start climbing [crossing_border ? "over" : "onto"] \the [source]."))
 	LAZYADD(source.climbers, user)
 	// Conditioning decreases time to climb
 	var/climb_delay = actor.get_conditioning_action_delay(source.get_climb_action_time())
@@ -145,9 +145,9 @@
 		if(held && !QDELETED(held) && !held.anchored && !held.buckled_to && held.loc == origin)
 			held.forceMove(destination)
 	if(helper)
-		user.visible_message(SPAN_NOTICE("[helper] helps [user] climb [crossing_border ? "over" : "onto"] \the [source]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(helper)] helps [visual_actor(user)] climb [crossing_border ? "over" : "onto"] \the [source]."))
 	else
-		user.visible_message(SPAN_NOTICE("[user] climbs [crossing_border ? "over" : "onto"] \the [source]."), SPAN_NOTICE("You climb [crossing_border ? "over" : "onto"] \the [source]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] climbs [crossing_border ? "over" : "onto"] \the [source]."), SPAN_NOTICE("You climb [crossing_border ? "over" : "onto"] \the [source]."))
 	if(!QDELETED(source))
 		log_combat(user, source, "climbed")
 		if(source.climb_landing_stun)

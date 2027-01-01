@@ -27,7 +27,7 @@ Contains:
 
 /obj/item/stack/medical/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if (!istype(target_mob) || istype(target_mob, /mob/living/silicon) || istype(target_mob, /mob/living/simple_animal/spiderbot))
-		to_chat(user, SPAN_WARNING("\The [src] cannot be applied to [target_mob]!"))
+		to_chat(user, SPAN_WARNING("\The [src] cannot be applied to [target_mob.get_name_for(user)]!"))
 		return 1
 
 	if ( ! (istype(user, /mob/living/carbon/human) || \
@@ -54,17 +54,17 @@ Contains:
 
 		if(affecting.status & ORGAN_LIFELIKE)
 			if(!(LIMB_GET_BRUTE_DAMAGE(affecting) || LIMB_GET_BURN_DAMAGE(affecting)))
-				to_chat(user, SPAN_NOTICE("\The [target_mob] seems healthy, there are no wounds to treat! "))
+				to_chat(user, SPAN_NOTICE("\The [target_mob.get_name_for(user)] seems healthy, there are no wounds to treat! "))
 				return 1
 
 			user.visible_message( \
-					SPAN_NOTICE("[user] starts applying \the [src] to \the [target_mob]."), \
-					SPAN_NOTICE("You start applying \the [src] to \the [target_mob].")
+					SPAN_NOTICE("[visual_actor(user)] starts applying \the [src] to \the [visual_actor(target_mob)]."), \
+					SPAN_NOTICE("You start applying \the [src] to \the [visual_actor(target_mob)].")
 				)
 			if (do_mob(user, target_mob, 30))
 				user.visible_message( \
-					SPAN_NOTICE("[target_mob] has been applied with \the [src] by [user]."), \
-					SPAN_NOTICE("You apply \the [src] to [target_mob].")
+					SPAN_NOTICE("[visual_actor(target_mob)] has been applied with \the [src] by [visual_actor(user)]."), \
+					SPAN_NOTICE("You apply \the [src] to [visual_actor(target_mob)].")
 				)
 				use(1)
 			return 1
@@ -73,18 +73,18 @@ Contains:
 
 	else
 		if (!target_mob.getBruteLoss() && !target_mob.getFireLoss())
-			to_chat(user, SPAN_NOTICE("\The [target_mob] seems healthy, there are no wounds to treat! "))
+			to_chat(user, SPAN_NOTICE("\The [target_mob.get_name_for(user)] seems healthy, there are no wounds to treat! "))
 			return 1
 
 		user.visible_message( \
-				SPAN_NOTICE("\The [user] starts applying \the [src] to \the [target_mob]."), \
-				SPAN_NOTICE("You start applying \the [src] to \the [target_mob].")
+				SPAN_NOTICE("\The [visual_actor(user)] starts applying \the [src] to \the [visual_actor(target_mob)]."), \
+				SPAN_NOTICE("You start applying \the [src] to \the [visual_actor(target_mob)].")
 			)
 		if (do_mob(user, target_mob, 30))
 			target_mob.heal_organ_damage((src.heal_brute/2), (src.heal_burn/2))
 			user.visible_message( \
-				SPAN_NOTICE("\The [target_mob] has been applied with \the [src] by \the [user]."), \
-				SPAN_NOTICE("You apply \the [src] to \the [target_mob].")
+				SPAN_NOTICE("\The [visual_actor(target_mob)] has been applied with \the [src] by \the [visual_actor(user)]."), \
+				SPAN_NOTICE("You apply \the [src] to \the [visual_actor(target_mob)].")
 			)
 			use(1)
 
@@ -141,12 +141,12 @@ Contains:
 
 		if(affecting.open == 0)
 			if(affecting.is_bandaged())
-				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been bandaged."))
+				to_chat(user, SPAN_WARNING("The wounds on [target_mob.get_name_for(user)]'s [affecting.name] have already been bandaged."))
 				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-				user.visible_message(SPAN_NOTICE("\The [user] starts treating [target_mob]'s [affecting.name]."), \
-										SPAN_NOTICE("You start treating [target_mob]'s [affecting.name]."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts treating [visual_actor(target_mob)]'s [affecting.name]."), \
+										SPAN_NOTICE("You start treating [visual_actor(target_mob)]'s [affecting.name]."))
 				var/used = 0
 				var/medicine_skill = user.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level
 				for (var/datum/wound/W in affecting.wounds)
@@ -158,15 +158,15 @@ Contains:
 						to_chat(user, SPAN_NOTICE("You must stand still to bandage wounds."))
 						break
 					if (W.current_stage <= W.max_bleeding_stage)
-						user.visible_message(SPAN_NOTICE("\The [user] bandages \a [W.desc] on [target_mob]'s [affecting.name]."), \
-															SPAN_NOTICE("You bandage \a [W.desc] on [target_mob]'s [affecting.name]."))
+						user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] bandages \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name]."), \
+															SPAN_NOTICE("You bandage \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name]."))
 						//H.add_side_effect("Itch")
 					else if (W.damage_type == INJURY_TYPE_BRUISE)
-						user.visible_message(SPAN_NOTICE("\The [user] places a bruise patch over \a [W.desc] on [target_mob]'s [affecting.name]."), \
-															SPAN_NOTICE("You place a bruise patch over \a [W.desc] on [target_mob]'s [affecting.name]."))
+						user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] places a bruise patch over \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name]."), \
+															SPAN_NOTICE("You place a bruise patch over \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name]."))
 					else
-						user.visible_message(SPAN_NOTICE("\The [user] places a bandaid over \a [W.desc] on [target_mob]'s [affecting.name]."), \
-															SPAN_NOTICE("You place a bandaid over \a [W.desc] on [target_mob]'s [affecting.name]."))
+						user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] places a bandaid over \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name]."), \
+															SPAN_NOTICE("You place a bandaid over \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name]."))
 					W.bandage()
 					playsound(src, apply_sounds, 25)
 					used++
@@ -218,19 +218,19 @@ Contains:
 
 		if(affecting.open == 0)
 			if(affecting.is_salved())
-				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been salved."))
+				to_chat(user, SPAN_WARNING("The wounds on [target_mob.get_name_for(user)]'s [affecting.name] have already been salved."))
 				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-				user.visible_message(SPAN_NOTICE("\The [user] starts salving wounds on [target_mob]'s [affecting.name]."), \
-										SPAN_NOTICE("You start salving the wounds on [target_mob]'s [affecting.name]."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts salving wounds on [visual_actor(target_mob)]'s [affecting.name]."), \
+										SPAN_NOTICE("You start salving the wounds on [visual_actor(target_mob)]'s [affecting.name]."))
 				playsound(src, pick(apply_sounds), 25)
 				var/medicine_skill = user.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level
 				if(!do_mob(user, target_mob, 10 + (medicine_skill ? 5 * (SKILL_LEVEL_TRAINED - medicine_skill) : 0)))
 					to_chat(user, SPAN_NOTICE("You must stand still to salve wounds."))
 					return 1
-				user.visible_message(SPAN_NOTICE("[user] salved wounds on [target_mob]'s [affecting.name]."), \
-										SPAN_NOTICE("You salved wounds on [target_mob]'s [affecting.name]."))
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] salved wounds on [visual_actor(target_mob)]'s [affecting.name]."), \
+										SPAN_NOTICE("You salved wounds on [visual_actor(target_mob)]'s [affecting.name]."))
 				use(1)
 				affecting.salve()
 		else
@@ -270,12 +270,12 @@ Contains:
 
 		if(affecting.open == 0)
 			if(affecting.is_bandaged() && affecting.is_disinfected())
-				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been treated."))
+				to_chat(user, SPAN_WARNING("The wounds on [target_mob.get_name_for(user)]'s [affecting.name] have already been treated."))
 				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-				user.visible_message(SPAN_NOTICE("\The [user] starts treating [target_mob]'s [affecting.name]."), \
-										SPAN_NOTICE("You start treating [target_mob]'s [affecting.name]."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts treating [visual_actor(target_mob)]'s [affecting.name]."), \
+										SPAN_NOTICE("You start treating [visual_actor(target_mob)]'s [affecting.name]."))
 				var/used = 0
 				for (var/datum/wound/W in affecting.wounds)
 					if (W.bandaged && W.disinfected)
@@ -287,15 +287,15 @@ Contains:
 						to_chat(user, SPAN_NOTICE("You must stand still to bandage wounds."))
 						break
 					if (W.current_stage <= W.max_bleeding_stage)
-						user.visible_message(SPAN_NOTICE("\The [user] cleans \a [W.desc] on [target_mob]'s [affecting.name] and seals the edges with bioglue."), \
-												SPAN_NOTICE("You clean and seal \a [W.desc] on [target_mob]'s [affecting.name]."))
+						user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] cleans \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name] and seals the edges with bioglue."), \
+												SPAN_NOTICE("You clean and seal \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name]."))
 						//H.add_side_effect("Itch")
 					else if (W.damage_type == INJURY_TYPE_BRUISE)
-						user.visible_message(SPAN_NOTICE("\The [user] places a medical patch over \a [W.desc] on [target_mob]'s [affecting.name]."), \
-												SPAN_NOTICE("You place a medical patch over \a [W.desc] on [target_mob]'s [affecting.name]."))
+						user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] places a medical patch over \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name]."), \
+												SPAN_NOTICE("You place a medical patch over \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name]."))
 					else
-						user.visible_message(SPAN_NOTICE("\The [user] smears some bioglue over \a [W.desc] on [target_mob]'s [affecting.name]."), \
-												SPAN_NOTICE("You smear some bioglue over \a [W.desc] on [target_mob]'s [affecting.name]."))
+						user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] smears some bioglue over \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name]."), \
+												SPAN_NOTICE("You smear some bioglue over \a [W.desc] on [visual_actor(target_mob)]'s [affecting.name]."))
 					playsound(src, pick(apply_sounds), 25)
 					W.bandage()
 					W.disinfect()
@@ -344,19 +344,19 @@ Contains:
 
 		if(affecting.open == 0)
 			if(affecting.is_salved())
-				to_chat(user, SPAN_WARNING("The wounds on [target_mob]'s [affecting.name] have already been salved."))
+				to_chat(user, SPAN_WARNING("The wounds on [target_mob.get_name_for(user)]'s [affecting.name] have already been salved."))
 				return 1
 			else
 				user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-				user.visible_message(SPAN_NOTICE("\The [user] starts salving wounds on [target_mob]'s [affecting.name]."), \
-										SPAN_NOTICE("You start salving the wounds on [target_mob]'s [affecting.name]."))
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts salving wounds on [visual_actor(target_mob)]'s [affecting.name]."), \
+										SPAN_NOTICE("You start salving the wounds on [visual_actor(target_mob)]'s [affecting.name]."))
 				playsound(src, pick(apply_sounds), 25)
 				var/medicine_skill = user.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level
 				if(!do_mob(user, target_mob, 10 + (medicine_skill ? 5 * (SKILL_LEVEL_TRAINED - medicine_skill) : 0)))
 					to_chat(user, SPAN_NOTICE("You must stand still to salve wounds."))
 					return 1
-				user.visible_message(SPAN_NOTICE("[user] covers wounds on [target_mob]'s [affecting.name] with regenerative membrane."), \
-										SPAN_NOTICE("You cover wounds on [target_mob]'s [affecting.name] with regenerative membrane."))
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] covers wounds on [visual_actor(target_mob)]'s [affecting.name] with regenerative membrane."), \
+										SPAN_NOTICE("You cover wounds on [visual_actor(target_mob)]'s [affecting.name] with regenerative membrane."))
 				affecting.heal_damage(0,heal_burn)
 				use(1)
 				affecting.salve()
@@ -399,24 +399,24 @@ Contains:
 			to_chat(user, SPAN_DANGER("You can't apply a splint there!"))
 			return
 		if(affecting.status & ORGAN_SPLINTED)
-			to_chat(user, SPAN_DANGER("[target_mob]'s [limb] is already splinted!"))
+			to_chat(user, SPAN_DANGER("[target_mob.get_name_for(user)]'s [limb] is already splinted!"))
 			return
 		if (target_mob != user)
-			user.visible_message(SPAN_DANGER("[user] starts to apply \the [src] to [target_mob]'s [limb]."), SPAN_DANGER("You start to apply \the [src] to [target_mob]'s [limb]."), SPAN_DANGER("You hear something being wrapped."))
+			user.visible_message(SPAN_DANGER("[visual_actor(user)] starts to apply \the [src] to [visual_actor(target_mob)]'s [limb]."), SPAN_DANGER("You start to apply \the [src] to [visual_actor(target_mob)]'s [limb]."), SPAN_DANGER("You hear something being wrapped."))
 		else
 			if(affecting == human_user?.get_active_hand_organ())
 				to_chat(user, SPAN_DANGER("You can't apply a splint to the arm you're using!"))
 				return
-			user.visible_message(SPAN_DANGER("[user] starts to apply \the [src] to their [limb]."), SPAN_DANGER("You start to apply \the [src] to your [limb]."), SPAN_DANGER("You hear something being wrapped."))
+			user.visible_message(SPAN_DANGER("[visual_actor(user)] starts to apply \the [src] to their [limb]."), SPAN_DANGER("You start to apply \the [src] to your [limb]."), SPAN_DANGER("You hear something being wrapped."))
 		var/medicine_skill = user.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level
 		if(do_after(user, 5 SECONDS + 25 * (medicine_skill ? SKILL_LEVEL_TRAINED - medicine_skill : 0), target_mob))
 			if (target_mob != user)
-				user.visible_message(SPAN_DANGER("[user] finishes applying \the [src] to [target_mob]'s [limb]."), SPAN_DANGER("You finish applying \the [src] to [target_mob]'s [limb]."), SPAN_DANGER("You hear something being wrapped."))
+				user.visible_message(SPAN_DANGER("[visual_actor(user)] finishes applying \the [src] to [visual_actor(target_mob)]'s [limb]."), SPAN_DANGER("You finish applying \the [src] to [visual_actor(target_mob)]'s [limb]."), SPAN_DANGER("You hear something being wrapped."))
 			else
 				if(prob(25))
-					user.visible_message(SPAN_DANGER("[user] successfully applies \the [src] to their [limb]."), SPAN_DANGER("You successfully apply \the [src] to your [limb]."), SPAN_DANGER("You hear something being wrapped."))
+					user.visible_message(SPAN_DANGER("[visual_actor(user)] successfully applies \the [src] to their [limb]."), SPAN_DANGER("You successfully apply \the [src] to your [limb]."), SPAN_DANGER("You hear something being wrapped."))
 				else
-					user.visible_message(SPAN_DANGER("[user] fumbles \the [src]."), SPAN_DANGER("You fumble \the [src]."), SPAN_DANGER("You hear something being wrapped."))
+					user.visible_message(SPAN_DANGER("[visual_actor(user)] fumbles \the [src]."), SPAN_DANGER("You fumble \the [src]."), SPAN_DANGER("You hear something being wrapped."))
 					return
 			affecting.status |= ORGAN_SPLINTED
 			use(1)

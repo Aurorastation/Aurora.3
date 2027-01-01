@@ -32,13 +32,13 @@
 	if(!.)
 		return
 
-	user.visible_message(SPAN_DANGER("[user] grabs [L]'s head..."), SPAN_DANGER("You grab [L]'s head..."))
+	user.visible_message(SPAN_DANGER("[visual_actor(user)] grabs [visual_actor(L)]'s head..."), SPAN_DANGER("You grab [visual_actor(L)]'s head..."))
 	if(do_mob(user, L, 5 SECONDS))
 		L.flash_pain(20)
 		L.adjustHalLoss(20)
 		playsound(get_turf(L), 'sound/effects/psi/power_feedback.ogg', 100)
-		user.visible_message(SPAN_DANGER("[user] absorbs tendrils of psionic energy from [L]!"),
-							SPAN_DANGER("You absorb psionic energy from [L], granting you an extra Psionic Point Shop point."))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] absorbs tendrils of psionic energy from [visual_actor(L)]!"),
+							SPAN_DANGER("You absorb psionic energy from [visual_actor(L)], granting you an extra Psionic Point Shop point."))
 		var/mob/living/M = user
 		M.psi.psi_points++
 		to_chat(L, SPAN_DANGER("A splitting headache courses through your mind! Your head feels a bit lighter..."))

@@ -96,7 +96,7 @@
 	if (can_self_heat)
 		if (feeder)
 			feeder.visible_message(
-				SPAN_ITALIC("\The [feeder] tears open \a [src], destroying the self-heating packaging."),
+				SPAN_ITALIC("\The [visual_actor(feeder)] tears open \a [src], destroying the self-heating packaging."),
 				SPAN_ITALIC("You tear open \the [src], destroying the self-heating packaging."),
 				SPAN_ITALIC("You hear plastic packaging crinkling."),
 				vision_distance = 3

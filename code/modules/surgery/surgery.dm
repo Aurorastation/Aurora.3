@@ -236,7 +236,7 @@
 			can_repair_externally = affected?.status & ORGAN_ASSISTED
 		var/normal_attack_is_harmful = tool.force && !(tool.item_flags & ITEM_FLAG_NO_BLUDGEON) && !can_repair_externally
 		if((is_surgery_tool && normal_attack_is_harmful) || (tool.item_flags & ITEM_FLAG_SURGERY)) //Is this supposed to be used for surgery?
-			to_chat(user, SPAN_WARNING("You aren't sure what you could do to \the [M] with \the [tool]."))
+			to_chat(user, SPAN_WARNING("You aren't sure what you could do to \the [M.get_name_for(user)] with \the [tool]."))
 			return TRUE
 		return FALSE //Just do the normal use for the tool instead
 	// Otherwise we can make a start on surgery!

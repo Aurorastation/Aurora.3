@@ -22,13 +22,13 @@
 		return
 
 	user.visible_message(
-		SPAN_WARNING("[user] begins deploying \the [src]."),
+		SPAN_WARNING("[visual_actor(user)] begins deploying \the [src]."),
 		SPAN_NOTICE("You begin deplyoing \the [src].")
 	)
 	if (!do_after(user, 0.45 SECONDS))
 		return
 	user.visible_message(
-		SPAN_WARNING("[user] deployed \the [src].") ,
+		SPAN_WARNING("[visual_actor(user)] deployed \the [src].") ,
 		SPAN_NOTICE("You deploy \the [src].")
 	)
 	var/obj/structure/closet/airbubble/R
@@ -194,13 +194,13 @@
 			to_chat(user, SPAN_WARNING("[src] can not be folded with [cell] attached to it."))
 			return
 		user.visible_message(
-		SPAN_WARNING("[user] begins folding up the [src.name]."),
+		SPAN_WARNING("[visual_actor(user)] begins folding up the [src.name]."),
 		SPAN_NOTICE("You begin folding up the [src.name].")
 		)
 		if (!do_after(user, 0.45 SECONDS))
 			return
 		user.visible_message(
-		SPAN_WARNING("[user] folds up the [src.name].") ,
+		SPAN_WARNING("[visual_actor(user)] folds up the [src.name].") ,
 		SPAN_NOTICE("You fold up the [src.name].")
 		)
 		var/obj/item/airbubble/bag
@@ -275,7 +275,7 @@
 
 	breakout = FALSE
 	to_chat(escapee, SPAN_WARNING("You successfully break out! Tearing the bubble's walls!")) // holy shit this is hilarious
-	visible_message(SPAN_DANGER("\the [escapee] successfully broke out of \the [src]! Tearing the bubble's walls!"), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_DANGER("\the [visual_actor(escapee)] successfully broke out of \the [src]! Tearing the bubble's walls!"), visible_message_flags = LOCAL_MESSAGE)
 	var/sound_to_play = pick(list('sound/items/rip1.ogg', 'sound/items/rip2.ogg'))
 	playsound(loc, sound_to_play, 100, 1)
 	break_open()
@@ -314,13 +314,13 @@
 
 	if(!isnull(internal_tank))
 		usr.visible_message(
-		SPAN_WARNING("[usr] is setting [src] internals."),
+		SPAN_WARNING("[visual_actor(usr)] is setting [src] internals."),
 		SPAN_NOTICE("You are settting [src] internals.")
 		)
 		if (!do_after(usr, 2 SECONDS, src))
 			return
 		usr.visible_message(
-		SPAN_WARNING("[usr] has set [src] internals.") ,
+		SPAN_WARNING("[visual_actor(usr)] has set [src] internals.") ,
 		SPAN_NOTICE("You set [src] internals.")
 		)
 		if(use_internal_tank)
@@ -347,13 +347,13 @@
 
 	if(!isnull(internal_tank))
 		usr.visible_message(
-		SPAN_WARNING("[usr] is removing [internal_tank] from [src]."),
+		SPAN_WARNING("[visual_actor(usr)] is removing [internal_tank] from [src]."),
 		SPAN_NOTICE("You are removing [internal_tank] from [src].")
 		)
 		if (!do_after(usr, 2 SECONDS, src))
 			return
 		usr.visible_message(
-		SPAN_WARNING("[usr] has removed [internal_tank] from [src]."),
+		SPAN_WARNING("[visual_actor(usr)] has removed [internal_tank] from [src]."),
 		SPAN_NOTICE("You removed [internal_tank] from [src].")
 		)
 		for(var/obj/I in src)
@@ -380,13 +380,13 @@
 
 	if(!isnull(cell))
 		usr.visible_message(
-		SPAN_WARNING("[usr] is removing [cell] from [src]."),
+		SPAN_WARNING("[visual_actor(usr)] is removing [cell] from [src]."),
 		SPAN_NOTICE("You are removing [cell] from [src].")
 		)
 		if (!do_after(usr, 2 SECONDS, src))
 			return
 		usr.visible_message(
-		SPAN_WARNING("[usr] has removed [cell] from [src]."),
+		SPAN_WARNING("[visual_actor(usr)] has removed [cell] from [src]."),
 		SPAN_NOTICE("You removed [cell] from [src].")
 		)
 		cell.forceMove(usr.loc)
@@ -401,13 +401,13 @@
 	if(istype(attacking_item, /obj/item/tank))
 		if(!isnull(use_internal_tank))
 			user.visible_message(
-			SPAN_WARNING("[user] is attaching [attacking_item] to [src]."),
+			SPAN_WARNING("[visual_actor(user)] is attaching [attacking_item] to [src]."),
 			SPAN_NOTICE("You are attaching [attacking_item] to [src].")
 			)
 			if (!do_after(user, 2 SECONDS, src))
 				return
 			user.visible_message(
-			SPAN_WARNING("[user] has attached [attacking_item] to [src]."),
+			SPAN_WARNING("[visual_actor(user)] has attached [attacking_item] to [src]."),
 			SPAN_NOTICE("You attached [attacking_item] to [src].")
 			)
 			internal_tank = attacking_item
@@ -427,7 +427,7 @@
 			to_chat(user, SPAN_WARNING("[src]'s zipper is already restrained."))
 			return TRUE
 		user.visible_message(
-		SPAN_WARNING("[user] begins putting cable restrains on zipper of [src]."),
+		SPAN_WARNING("[visual_actor(user)] begins putting cable restrains on zipper of [src]."),
 		SPAN_NOTICE("You begin putting cable restrains on zipper of [src].")
 		)
 		playsound(loc, 'sound/weapons/cablecuff.ogg', 50, 1)
@@ -436,7 +436,7 @@
 		zipped = !zipped
 		update_icon()
 		user.visible_message(
-		SPAN_WARNING("[src]'s zipper have been zipped by [user]."),
+		SPAN_WARNING("[src]'s zipper have been zipped by [visual_actor(user)]."),
 		SPAN_NOTICE("You put restrains on [src]'s zipper.")
 		)
 
@@ -449,7 +449,7 @@
 			attack_hand(user)
 			return TRUE
 		user.visible_message(
-		SPAN_WARNING("[user] begins cutting cable restrains on zipper of [src]."),
+		SPAN_WARNING("[visual_actor(user)] begins cutting cable restrains on zipper of [src]."),
 		SPAN_NOTICE("You begin cutting cable restrains on zipper of [src].")
 		)
 		playsound(loc, 'sound/items/Wirecutter.ogg', 50, 1)
@@ -458,7 +458,7 @@
 		zipped = !zipped
 		update_icon()
 		user.visible_message(
-		SPAN_WARNING("[src] zipper's cable restrains has been cut by [user]."),
+		SPAN_WARNING("[src] zipper's cable restrains has been cut by [visual_actor(user)]."),
 		SPAN_NOTICE("You cut cable restrains on [src]'s zipper.")
 		)
 		new/obj/item/handcuffs/cable(src.loc)
@@ -470,13 +470,13 @@
 			attack_hand(user)
 			return TRUE
 		user.visible_message(
-		SPAN_WARNING("[user] is attaching [attacking_item] to [src]."),
+		SPAN_WARNING("[visual_actor(user)] is attaching [attacking_item] to [src]."),
 		SPAN_NOTICE("You are attaching [attacking_item] to [src].")
 		)
 		if (!do_after(user, 2 SECONDS, src))
 			return TRUE
 		user.visible_message(
-		SPAN_WARNING("[user] has attached [attacking_item] to [src]."),
+		SPAN_WARNING("[visual_actor(user)] has attached [attacking_item] to [src]."),
 		SPAN_NOTICE("You attached [attacking_item] to [src].")
 		)
 		cell = attacking_item

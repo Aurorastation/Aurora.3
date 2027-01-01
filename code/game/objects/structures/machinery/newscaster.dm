@@ -975,12 +975,12 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 /obj/item/newspaper/attack_self(mob/user as mob)
 	if(user.a_intent == I_GRAB)
 		if(!rolled)
-			user.visible_message(SPAN_NOTICE("\The [user] rolls up \the [src]."),\
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] rolls up \the [src]."),\
 									SPAN_NOTICE("You roll up \the [src]."))
 			rolled(user)
 		return
 	if(rolled)
-		user.visible_message(SPAN_NOTICE("\The [user] unrolls \the [src] to read it."),\
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] unrolls \the [src] to read it."),\
 								SPAN_NOTICE("You unroll \the [src] to read it."))
 		rolled(user)
 	if(ishuman(user))
@@ -1098,7 +1098,7 @@ GLOBAL_LIST_INIT_TYPED(allCasters, /obj/structure/machinery/newscaster, list())
 /obj/item/newspaper/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.tool_behaviour == TOOL_PEN)
 		if(rolled)
-			user.visible_message(SPAN_NOTICE("\The [user] unrolls \the [src] to write on it."),\
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] unrolls \the [src] to write on it."),\
 									SPAN_NOTICE("You unroll \the [src] to write on it."))
 			rolled()
 		if(src.scribble_page == src.curr_page)

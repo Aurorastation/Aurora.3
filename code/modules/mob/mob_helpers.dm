@@ -1043,7 +1043,7 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 	if (justmoved)
 		reportto.contained_visible_message(H, SPAN_NOTICE("[H] [action3] [reportto] [preposition] their [newlocation]."), SPAN_NOTICE("You are [action] [preposition] [H]'s [newlocation]."), "", 1)
 	else
-		to_chat(reportto, SPAN_NOTICE("You are [action] [preposition] [H]'s [newlocation]."))
+		to_chat(reportto, SPAN_NOTICE("You are [action] [preposition] [H.get_name_for(reportto)]'s [newlocation]."))
 
 /atom/proc/get_holding_mob()
 	//This function will return the mob which is holding this holder, or null if it's not held

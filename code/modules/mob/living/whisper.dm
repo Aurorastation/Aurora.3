@@ -142,9 +142,9 @@
 			M.hear_message(faint)
 
 	if(length(watching))
-		var/rendered = "<span class='game say'><span class='name'>[src.name]</span> [not_heard].</span>"
 		for(var/mob/M in watching)
-			M.show_message(rendered, 2)
+			var/rendered = "<span class='game say'><span class='name'>[get_name_for(M)]</span> [not_heard].</span>"
+			M.show_message(rendered, VISIBLE_MESSAGE)
 
 	show_speech_bubble(msg, msg.to_string(), heard_mobs)
 	langchat_say_message(msg, get_hearers_in_view(msg.message_range, src) & heard_mobs, additional_styles = list("langchat_italic"))

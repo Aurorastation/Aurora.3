@@ -90,11 +90,11 @@
 
 	busy = 1
 	for(var/mob/O in viewers(user))
-		O.show_message(SPAN_WARNING("[user] started reprogramming [src]!"), 1)
+		O.show_message(SPAN_WARNING("[visual_actor(user)] started reprogramming [src]!"), 1)
 
 	if(do_after(user, 50))
 		set_state(!on)
-		user.visible_message(SPAN_NOTICE("[user.name] [on ? "enabled" : "disabled"] the breaker box!"), \
+		user.visible_message(SPAN_NOTICE("[visual_actor(user, user.name)] [on ? "enabled" : "disabled"] the breaker box!"), \
 								SPAN_NOTICE("You [on ? "enabled" : "disabled"] the breaker box!"))
 		update_locked = 1
 		addtimer(CALLBACK(src, PROC_REF(reset_locked)), 600)

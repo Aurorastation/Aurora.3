@@ -11,7 +11,7 @@
 		if(user.is_drowsy())
 			disarm_cost *= 1.25
 		if(user.stamina <= user.get_stamina_cost(disarm_cost))
-			to_chat(user, SPAN_DANGER("You're too tired to disarm [target]!"))
+			to_chat(user, SPAN_DANGER("You're too tired to disarm [target.get_name_for(user)]!"))
 			return FALSE
 		// Skill difference will be negative if the opponent is stronger than us.
 		if(skill_difference < 0)
@@ -21,7 +21,7 @@
 	else
 		disarm_cost = user.max_nutrition / 6
 		if(user.nutrition <= disarm_cost)
-			to_chat(user, SPAN_DANGER("You don't have enough power to disarm [target]"))
+			to_chat(user, SPAN_DANGER("You don't have enough power to disarm [target.get_name_for(user)]"))
 			return FALSE
 		user.nutrition = clamp(user.nutrition - disarm_cost, 0, user.max_nutrition)
 
@@ -30,7 +30,7 @@
 		return FALSE
 
 	if(user.is_pacified())
-		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target]!"))
+		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target.get_name_for(user)]!"))
 		return FALSE
 
 	var/attacker_skill_level = SKILL_LEVEL_UNFAMILIAR
@@ -68,7 +68,7 @@
 				var/obj/item/grab/grab = W
 				var/obj/item/gun/gun = W
 				if(istype(grab) && grab.has_grab_flags(GRAB_SHIELDS_YOU) && grab.grabbed != user && grab.grabbed != target)
-					target.visible_message(SPAN_WARNING("[target] repositions \the [grab.grabbed] to block \the [user]'s disarm attempt!"), SPAN_NOTICE("You reposition \the [grab.grabbed] to block \the [user]'s disarm attempt!"))
+					target.visible_message(SPAN_WARNING("[visual_actor(target)] repositions \the [visual_actor(grab.grabbed)] to block \the [visual_actor(user)]'s disarm attempt!"), SPAN_NOTICE("You reposition \the [visual_actor(grab.grabbed)] to block \the [visual_actor(user)]'s disarm attempt!"))
 					grab.grabbed.attack_hand(user)
 					return TRUE
 				if(istype(gun))
@@ -77,10 +77,10 @@
 						turfs += T
 					if(turfs.len)
 						var/turf/TT = pick(turfs)
-						target.visible_message(SPAN_DANGER("[target]'s [gun] goes off during the struggle!"))
+						target.visible_message(SPAN_DANGER("[visual_actor(target)]'s [gun] goes off during the struggle!"))
 						return gun.afterattack(TT, target)
 				if(user.Adjacent(target))
-					target.visible_message(SPAN_DANGER("[target] retaliates against [user]'s disarm attempt with \a [W]!"))
+					target.visible_message(SPAN_DANGER("[visual_actor(target)] retaliates against [visual_actor(user)]'s disarm attempt with \a [W]!"))
 					return user.attackby(W, target)
 
 	if(target.z_eye) // Looking down from a railing
@@ -97,7 +97,7 @@
 				same_loc = TRUE
 				break
 		if(!problem_railing)
-			target.visible_message(SPAN_DANGER("[user] pushes [target] forward!"), SPAN_DANGER("[user] pushes you forward!"))
+			target.visible_message(SPAN_DANGER("[visual_actor(user)] pushes [visual_actor(target)] forward!"), SPAN_DANGER("[visual_actor(user)] pushes you forward!"))
 			target.apply_effect(5, WEAKEN)
 			var/turf/current_turf = get_turf(target.z_eye)
 			target.forceMove(GET_TURF_ABOVE(current_turf))
@@ -107,7 +107,7 @@
 			to_chat(user, SPAN_NOTICE("It's too crowded, you can't push \the [src] off the railing!"))
 			// do not return
 		else
-			target.visible_message(SPAN_DANGER("[user] shoves [target] over the railing!"), SPAN_DANGER("[user] shoves you over the railing!"))
+			target.visible_message(SPAN_DANGER("[visual_actor(user)] shoves [visual_actor(target)] over the railing!"), SPAN_DANGER("[visual_actor(user)] shoves you over the railing!"))
 			target.apply_effect(5, WEAKEN)
 			target.forceMove(same_loc ? problem_railing.loc : problem_railing.get_climb_destination(target))
 			return TRUE
@@ -123,10 +123,10 @@
 		var/armor_check = 100 * target.get_blocked_ratio(limb, DAMAGE_BRUTE, damage = 20)
 		target.apply_effect(3, WEAKEN, armor_check)
 		if(armor_check < 100)
-			target.visible_message(SPAN_DANGER("[user] has pushed [target]!"))
+			target.visible_message(SPAN_DANGER("[visual_actor(user)] has pushed [visual_actor(target)]!"))
 			playsound(target.loc, 'sound/weapons/push_connect.ogg', 50, 1, -1)
 		else
-			target.visible_message(SPAN_DANGER("[user] attempted to push [target]!"))
+			target.visible_message(SPAN_DANGER("[visual_actor(user)] attempted to push [visual_actor(target)]!"))
 			playsound(target.loc, 'sound/weapons/push.ogg', 50, 1, -1)
 		return TRUE
 
@@ -139,14 +139,14 @@
 	for(var/obj/item/I in holding)
 		if(!QDELETED(I)) //already in nullspace
 			if(target.unEquip(I))
-				target.visible_message(SPAN_DANGER("\The [user] knocks \the [I] from \the [target]'s grasp!"))
+				target.visible_message(SPAN_DANGER("\The [visual_actor(user)] knocks \the [I] from \the [visual_actor(target)]'s grasp!"))
 				break
 
 	if(.)
 		playsound(target.loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
 	else
 		playsound(target.loc, SFX_PUNCH_MISS, 25, 1, -1)
-		user.visible_message(SPAN_DANGER("[user] attempted to [attacker_skill_level <= SKILL_LEVEL_UNFAMILIAR ? "[pick("inexpertly", "clumsily")] disarm" : "disarm"] [target]!"))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] attempted to [attacker_skill_level <= SKILL_LEVEL_UNFAMILIAR ? "[pick("inexpertly", "clumsily")] disarm" : "disarm"] [visual_actor(target)]!"))
 
 /datum/species/machine/before_disarm(mob/living/carbon/human/user, mob/living/carbon/human/target, skill_difference, disarm_cost)
 	var/obj/item/organ/internal/machine/power_core/cell = user.internal_organs_by_name[BP_CELL]

@@ -45,7 +45,7 @@
 /obj/item/flashlight/flare/glowstick/activate(mob/user)
 	if(istype(user))
 		user.visible_message(
-			SPAN_NOTICE("\The [user] cracks and shakes \the [src]."),
+			SPAN_NOTICE("\The [visual_actor(user)] cracks and shakes \the [src]."),
 			SPAN_NOTICE("You crack and shake \the [src], turning it on!"),
 			SPAN_NOTICE("You hear someone crack and shake a glowstick.")
 		)

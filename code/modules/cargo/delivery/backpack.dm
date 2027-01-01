@@ -101,14 +101,14 @@
 		to_chat(user, SPAN_WARNING("You need a free hand!"))
 		return
 
-	user.visible_message("<b>[user]</b> starts unloading a package from \the [src]...", SPAN_NOTICE("You start unloading a package from \the [src]..."))
+	user.visible_message("<b>[visual_actor(user)]</b> starts unloading a package from \the [src]...", SPAN_NOTICE("You start unloading a package from \the [src]..."))
 	if(do_after(user, 1 SECONDS, src, DO_UNIQUE))
 		if(QDELETED(package) || !(package in contained_packages))
 			return
 		if(length(user.get_empty_hand_slots()) < (package.requires_two_hands(user) ? 2 : 1))
 			to_chat(user, SPAN_WARNING("You need a free hand!"))
 			return
-		user.visible_message("<b>[user]</b> unloads a package from \the [src]!", SPAN_NOTICE("You unload a package from \the [src]!"))
+		user.visible_message("<b>[visual_actor(user)]</b> unloads a package from \the [src]!", SPAN_NOTICE("You unload a package from \the [src]!"))
 		user.put_in_hands(package)
 		package.configure_carry(user)
 		LAZYREMOVE(contained_packages, package)
@@ -129,9 +129,9 @@
 		to_chat(user, SPAN_WARNING("\The [src] is already fully loaded!"))
 		return
 
-	user.visible_message("<b>[user]</b> starts loading \the [attacking_item] onto \the [src]...", SPAN_NOTICE("You start loading \the [attacking_item] onto \the [src]..."))
+	user.visible_message("<b>[visual_actor(user)]</b> starts loading \the [attacking_item] onto \the [src]...", SPAN_NOTICE("You start loading \the [attacking_item] onto \the [src]..."))
 	if(do_after(user, 1 SECONDS, src, DO_UNIQUE))
-		user.visible_message("<b>[user]</b> loads \the [attacking_item] onto \the [src]!", SPAN_NOTICE("You load \the [attacking_item] onto \the [src]!"))
+		user.visible_message("<b>[visual_actor(user)]</b> loads \the [attacking_item] onto \the [src]!", SPAN_NOTICE("You load \the [attacking_item] onto \the [src]!"))
 		user.drop_from_inventory(attacking_item, src)
 		LAZYADD(contained_packages, attacking_item)
 		update_state(user)

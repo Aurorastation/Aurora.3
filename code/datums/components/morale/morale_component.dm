@@ -403,7 +403,7 @@
 
 	*cancelled = TRUE
 	shooter.visible_message(
-		SPAN_DANGER("\The [shooter] fumbles with \the [shoota] in a blind panic!"),
+		SPAN_DANGER("\The [visual_actor(shooter)] fumbles with \the [shoota] in a blind panic!"),
 		SPAN_DANGER("You fumble with \the [shoota] in a blind panic!"))
 
 /// Positive morale slightly improves unarmed hit/block chances. Psi-panic from negative morale reduces it instead.
@@ -442,7 +442,7 @@
 
 	if (morale_points < 0 && !is_panic_suppressed() && prob(floor(panic_chance_ceiling * -morale_ratio)))
 		user.visible_message(
-			SPAN_DANGER("\The [user] fumbles with their mech's controls in a blind panic!"),
+			SPAN_DANGER("\The [visual_actor(user)] fumbles with their mech's controls in a blind panic!"),
 			SPAN_DANGER("You fumble with your mech's controls in a blind panic!"))
 		*direction = pick(GLOB.cardinals)
 
@@ -465,7 +465,7 @@
 
 	if (morale_points < 0 && !is_panic_suppressed() && prob(floor(panic_chance_ceiling * -morale_ratio)))
 		user.visible_message(
-			SPAN_DANGER("\The [user] fumbles with their mech's controls in a blind panic!"),
+			SPAN_DANGER("\The [visual_actor(user)] fumbles with their mech's controls in a blind panic!"),
 			SPAN_DANGER("You fumble with your mech's controls in a blind panic!"))
 		*direction = angle2dir(dir2angle(direction) + 180)
 

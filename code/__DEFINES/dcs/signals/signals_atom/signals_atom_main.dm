@@ -22,6 +22,8 @@
 	#define COMPONENT_HANDLED_EXAMINE_TOPIC (1<<0)
 /// From atom/get_visible_name(): (add_id_name, force_real_name, &visible_name).
 #define COMSIG_ATOM_GET_VISIBLE_NAME "atom_get_visible_name"
+/// From atom/UpdateOverlays(), after applying the completed overlays.
+#define COMSIG_ATOM_OVERLAYS_UPDATED "atom_overlays_updated"
 /// From atom/assembly_hints(): (mob/user, distance, is_adjacent, list/hints).
 #define COMSIG_ATOM_ASSEMBLY_HINTS "atom_assembly_hints"
 /// From atom/disassembly_hints(): (mob/user, distance, is_adjacent, list/hints).

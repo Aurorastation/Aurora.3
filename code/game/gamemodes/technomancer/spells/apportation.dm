@@ -42,7 +42,7 @@
 			user.drop_item(src)
 			src.loc = null
 			user.put_in_hands(I)
-			user.visible_message(SPAN_NOTICE("\A [I] appears in \the [user]'s hand!"))
+			user.visible_message(SPAN_NOTICE("\A [I] appears in \the [visual_actor(user)]'s hand!"))
 			log_and_message_admins("has stolen [I] with [src].")
 			qdel(src)
 		//Now let's try to teleport a living mob.
@@ -63,7 +63,7 @@
 
 	L.Weaken(3)
 
-	user.visible_message(SPAN_WARNING("<b>\The [user]</b> seizes [L]!"))
+	user.visible_message(SPAN_WARNING("<b>\The [visual_actor(user)]</b> seizes [visual_actor(L)]!"))
 	user.drop_item(src)
 	living_user.make_grab(L, defer_hand = TRUE)
 

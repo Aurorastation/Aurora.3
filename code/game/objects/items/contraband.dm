@@ -168,7 +168,7 @@
 			return TRUE
 
 		user.visible_message(
-			SPAN_WARNING("\The [user] starts to snort some of \the [src] with \a [attacking_item]!"),
+			SPAN_WARNING("\The [visual_actor(user)] starts to snort some of \the [src] with \a [attacking_item]!"),
 			SPAN_NOTICE("You start to snort some of \the [src] with \the [attacking_item]!")
 		)
 		playsound(loc, 'sound/effects/snort.ogg', 50, 1)
@@ -176,7 +176,7 @@
 			return TRUE
 
 		user.visible_message(
-			SPAN_WARNING("\The [user] snorts some of \the [src] with \a [attacking_item]!"),
+			SPAN_WARNING("\The [visual_actor(user)] snorts some of \the [src] with \a [attacking_item]!"),
 			SPAN_NOTICE("You snort \the [src] with \the [attacking_item]!")
 		)
 		playsound(loc, 'sound/effects/snort.ogg', 50, 1)

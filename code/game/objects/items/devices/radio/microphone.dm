@@ -59,10 +59,10 @@
 
 	if(get_dist(target, get_turf(src)) < MICROPHONE_LISTEN_RANGE)
 		if(!(target in listeners))
-			to_chat(user, SPAN_NOTICE("You angle the microphone to allow [target] to speak into it."))
+			to_chat(user, SPAN_NOTICE("You angle the microphone to allow [target.get_name_for(user)] to speak into it."))
 			add_listener(target)
 		else
-			to_chat(user, SPAN_NOTICE("You angle the microphone away from [target]."))
+			to_chat(user, SPAN_NOTICE("You angle the microphone away from [target.get_name_for(user)]."))
 			remove_listener(target)
 
 /**

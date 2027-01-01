@@ -196,6 +196,8 @@
 	if(stat == UNCONSCIOUS || sleeping > 0)
 		msg = "<I>... You can almost hear someone talking ...</I>"
 		type = 0
+	if(type & VISIBLE_MESSAGE)
+		msg = obscure_visible_message(msg)
 	to_chat(src, msg, avoid_highlighting = avoid_highlighting)
 	// Aurora's overhead renderer needs the perceived sense to avoid revealing the primary text.
 	return list(msg, type)
@@ -1020,7 +1022,7 @@
 		if(self)
 			to_chat(src, "You have nothing stuck in your body that is large enough to remove.")
 		else
-			to_chat(U, "[src] has nothing stuck in their wounds that is large enough to remove.")
+			to_chat(U, "[src.get_name_for(U)] has nothing stuck in their wounds that is large enough to remove.")
 		return
 
 	var/obj/item/selection = input("What do you want to yank out?", "Embedded objects") in valid_objects
@@ -1036,12 +1038,12 @@
 		return
 
 	if(self)
-		visible_message(SPAN_WARNING("<b>[src] rips [selection] out of their body!</b>"),
+		visible_message(SPAN_WARNING("<b>[visual_actor(src)] rips [selection] out of their body!</b>"),
 						SPAN_WARNING("<b>You rip [selection] out of your body!</b>"))
 
 	else
-		visible_message(SPAN_WARNING("<b>[usr] rips [selection] out of [src]'s body!</b>"),
-						SPAN_WARNING("<b>[usr] rips [selection] out of your body!</b>"))
+		visible_message(SPAN_WARNING("<b>[visual_actor(usr)] rips [selection] out of [visual_actor(src)]'s body!</b>"),
+						SPAN_WARNING("<b>[visual_actor(usr)] rips [selection] out of your body!</b>"))
 
 	valid_objects = get_visible_implants(0)
 
@@ -1238,7 +1240,7 @@
 		return
 
 	SetWeakened(200)
-	visible_message("<span class='info'><b>OOC Information:</b></span> <span class='warning'>[src] has been winded by a member of staff! Please freeze all roleplay involving their character until the matter is resolved! Adminhelp if you have further questions.</span>", SPAN_WARNING("<b>You have been winded by a member of staff! Please stand by until they contact you!</b>"))
+	visible_message("<span class='info'><b>OOC Information:</b></span> <span class='warning'>[visual_actor(src)] has been winded by a member of staff! Please freeze all roleplay involving their character until the matter is resolved! Adminhelp if you have further questions.</span>", SPAN_WARNING("<b>You have been winded by a member of staff! Please stand by until they contact you!</b>"))
 	log_admin("[key_name(admin)] winded [key_name(src)]!")
 	message_admins("[key_name_admin(admin)] winded [key_name_admin(src)]!", 1)
 
@@ -1254,7 +1256,7 @@
 		return
 
 	SetWeakened(0)
-	visible_message("<span class='info'><b>OOC Information:</b></span> <span class='good'>[src] has been unwinded by a member of staff!</span>", SPAN_WARNING("<b>You have been unwinded by a member of staff!</b>"))
+	visible_message("<span class='info'><b>OOC Information:</b></span> <span class='good'>[visual_actor(src)] has been unwinded by a member of staff!</span>", SPAN_WARNING("<b>You have been unwinded by a member of staff!</b>"))
 	log_admin("[key_name(admin)] unwinded [key_name(src)]!")
 	message_admins("[key_name_admin(admin)] unwinded [key_name_admin(src)]!", 1)
 

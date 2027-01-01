@@ -287,7 +287,7 @@
 	if(GET_SEED_TRAIT(src, TRAIT_JUICY) && splatted)
 		splatter(origin_turf,thrown)
 		if(origin_turf)
-			origin_turf.visible_message(SPAN_DANGER("The [thrown.name] splatters against [target]!"), visible_message_flags = LOCAL_MESSAGE)
+			origin_turf.visible_message(SPAN_DANGER("The [thrown.name] splatters against [visual_actor(target)]!"), visible_message_flags = LOCAL_MESSAGE)
 		qdel(thrown)
 
 	if(GET_SEED_TRAIT(src, TRAIT_TELEPORTING))
@@ -803,7 +803,7 @@
 	if (cancelled)
 		return FALSE
 
-	user.visible_message(SPAN_WARNING("[user] starts harvesting \the [display_name]"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)] starts harvesting \the [display_name]"))
 	if (doafter > 0 && !do_after(user, doafter, do_flags = DO_BOTH_UNIQUE_ACT | DO_USER_SAME_HAND | DO_SHOW_PROGRESS))
 		to_chat(user, SPAN_DANGER("You were interrupted while trying to harvest \the [display_name]"))
 		return FALSE

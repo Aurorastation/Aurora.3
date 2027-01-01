@@ -99,7 +99,7 @@
 		H.stamina = clamp(H.stamina + 15, 0, H.max_stamina)
 		H.hud_used?.move_intent?.update_move_icon(H)
 	H.visible_message(
-		SPAN_WARNING("[H] grits [H.get_pronoun("his")] teeth, refusing to go down just yet!"),
+		SPAN_WARNING("[visual_actor(H)] grits [H.get_pronoun("his")] teeth, refusing to go down just yet!"),
 		SPAN_GOOD("You grit your teeth through the agony, clinging to consciousness!")
 	)
 	H.balloon_alert(H, "Last stand!")
@@ -114,7 +114,7 @@
 	if(istype(brain))
 		brain.last_patch_time = 0
 	H.visible_message(
-		SPAN_WARNING("[H]'s chassis chimes softly as emergency fail-safe protocols engage."),
+		SPAN_WARNING("[visual_actor(H)]'s chassis chimes softly as emergency fail-safe protocols engage."),
 		SPAN_GOOD("Fail-safe kernel engaged: cascading internal failures locked out for 20 seconds!")
 	)
 	H.balloon_alert(H, "Fail-safe active!")

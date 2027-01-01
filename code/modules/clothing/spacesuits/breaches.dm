@@ -86,7 +86,7 @@
 			amount_left = 0
 			B.update_descriptor()
 
-	user.visible_message("<b>[user]</b> patches some of the damage on \the [src].")
+	user.visible_message("<b>[visual_actor(user)]</b> patches some of the damage on \the [src].")
 	calc_breach_damage()
 
 /obj/item/clothing/suit/space/proc/create_breaches(var/damtype, var/amount)
@@ -276,7 +276,7 @@
 	if(QDELETED(largest) || !(largest in breaches) || largest.patched || largest.class != size)
 		return
 
-	user.visible_message(SPAN_NOTICE("\The [user] seals \the [largest.descriptor] on \the [src] with tape."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] seals \the [largest.descriptor] on \the [src] with tape."))
 	largest.patched = TRUE
 	largest.update_descriptor()
 	calc_breach_damage()

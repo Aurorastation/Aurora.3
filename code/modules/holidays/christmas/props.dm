@@ -10,8 +10,8 @@
 
 /obj/item/toy/xmas_cracker/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if( !cracked && istype(target_mob,/mob/living/carbon/human) && (target_mob.stat == CONSCIOUS) && !target_mob.get_active_hand() )
-		target_mob.visible_message(SPAN_NOTICE("[user] and [target_mob] pop \an [src]! *pop*"),
-								SPAN_NOTICE("You pull \an [src] with [target_mob]! *pop*"),
+		target_mob.visible_message(SPAN_NOTICE("[visual_actor(user)] and [visual_actor(target_mob)] pop \an [src]! *pop*"),
+								SPAN_NOTICE("You pull \an [src] with [visual_actor(target_mob)]! *pop*"),
 								SPAN_NOTICE("You hear a *pop*."))
 
 		var/obj/item/paper/Joke = new /obj/item/paper(user.loc)

@@ -7,7 +7,7 @@
 	. = ..()
 
 	if(.)
-		visible_message("<b>\The [src]</b> points to \the [pointing_at].")
+		visible_message("<b>\The [visual_actor(src)]</b> points to \the [visual_actor(pointing_at)].")
 
 /mob/living/drop_from_inventory(var/obj/item/item, var/atom/target, update_icons = TRUE, force = FALSE)
 	. = ..()
@@ -58,7 +58,7 @@ default behaviour is:
 		for(var/mob/living/M in range(target_mob, 1))
 			if(target_mob.pinned.len || locate(/obj/item/grab, LAZYLEN(target_mob.grabbed_by)))
 				if (last_push_notif + 0.5 SECONDS <= world.time)
-					to_chat(src, SPAN_WARNING("[target_mob] is restrained, you cannot push past."))
+					to_chat(src, SPAN_WARNING("[target_mob.get_name_for(src)] is restrained, you cannot push past."))
 					last_push_notif = world.time
 
 				now_pushing = FALSE
@@ -676,12 +676,12 @@ default behaviour is:
 	if(!destination)
 		return FALSE
 	if(!start.CanZPass(target, direction))
-		to_chat(src, SPAN_WARNING("\The [start.GetZPassBlocker()] blocks you from pulling [target]!"))
+		to_chat(src, SPAN_WARNING("\The [start.GetZPassBlocker()] blocks you from pulling [target.get_name_for(src)]!"))
 		return FALSE
 	if(!crossing)
 		crossing = destination
 	if(!crossing.CanZPass(target, direction) || !crossing.CanMoveOnto(target, start, 1.5, direction) || !destination.CanMoveOnto(target, start, 1.5, direction))
-		to_chat(src, SPAN_WARNING("\The [crossing.GetZPassBlocker()] blocks you from pulling [target]!"))
+		to_chat(src, SPAN_WARNING("\The [crossing.GetZPassBlocker()] blocks you from pulling [target.get_name_for(src)]!"))
 		return FALSE
 	var/list/path = list(crossing)
 	path |= destination
@@ -689,7 +689,7 @@ default behaviour is:
 		for(var/atom/A in path_turf)
 			// A stair exit shares the holder's tile, just as a same-tile grip does.
 			if(A != target && A != src && !A.CanMoveOnto(target, start, 1.5, direction))
-				to_chat(src, SPAN_WARNING("\The [A] blocks you from pulling [target]!"))
+				to_chat(src, SPAN_WARNING("\The [A] blocks you from pulling [target.get_name_for(src)]!"))
 				return FALSE
 	target.forceMove(destination)
 	return !QDELETED(target) && target.loc == destination
@@ -826,8 +826,8 @@ default behaviour is:
 
 	if(istype(M))
 		M.drop_from_inventory(H)
-		to_chat(M, SPAN_WARNING("\The [H] wriggles out of your grip!"))
-		to_chat(src, SPAN_WARNING("You wriggle out of \the [M]'s grip!"))
+		to_chat(M, SPAN_WARNING("\The [H.get_name_for(M)] wriggles out of your grip!"))
+		to_chat(src, SPAN_WARNING("You wriggle out of \the [M.get_name_for(src)]'s grip!"))
 
 		// Update whether or not this mob needs to pass emotes to contents.
 		for(var/atom/A in M.contents)
@@ -855,7 +855,7 @@ default behaviour is:
 		resisting = TRUE
 		G.handle_resist()
 	if(resisting)
-		visible_message(SPAN_WARNING("[src] resists!"))
+		visible_message(SPAN_WARNING("[visual_actor(src)] resists!"))
 		setClickCooldown(2.5 SECONDS)
 
 /mob/living/verb/lay_down()
@@ -1086,7 +1086,7 @@ default behaviour is:
 
 /mob/living/proc/seizure(var/severity_multiplier = 1)
 	if(!paralysis && stat == CONSCIOUS)
-		visible_message(SPAN_HIGHDANGER("\The [src] starts having a seizure!"))
+		visible_message(SPAN_HIGHDANGER("\The [visual_actor(src)] starts having a seizure!"))
 		Paralyse(24*severity_multiplier)
 		make_jittery(200*severity_multiplier)
 		adjustHalLoss(60*severity_multiplier)

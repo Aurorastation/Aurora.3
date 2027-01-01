@@ -9,7 +9,9 @@
  *
  * Use for atoms performing visible actions
  *
- * message is output to anyone who can see, e.g. `"The [src] does something!"`
+ * message is output to anyone who can see, e.g. `"[visual_actor(src)] does something!"`
+ * Mark actor references with visual_actor() so each viewer's facial recognition
+ * can resolve them. Leave written names and other literal text unmarked.
  *
  * Vars:
  * * message is the message output to anyone who can see.
@@ -51,7 +53,7 @@
 			emote_message = process_chat_markup(emote_message)
 	if(visible_message_flags & EMOTE_MESSAGE)
 		langchat_drop_images()
-		message = span("emote", (isnull(emote_message) ? "<b>[src]</b> [message]" : emote_message))
+		message = span("emote", (isnull(emote_message) ? "<b>[visual_actor(src)]</b> [message]" : emote_message))
 
 	var/list/delivered_mobs = list()
 	var/list/objects = list()
@@ -90,6 +92,8 @@
 		delivered_mobs |= hearing_mob
 		if(visible_message_flags & EMOTE_MESSAGE && perceived[2] && runechat_prefs_check(hearing_mob))
 			var/bubble_text = perceived[2] == VISIBLE_MESSAGE ? raw_msg : blind_message
+			if(perceived[2] == VISIBLE_MESSAGE)
+				bubble_text = hearing_mob.obscure_visible_message(bubble_text)
 			if(bubble_text)
 				INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, langchat_build_image), bubble_text, list(hearing_mob), additional_styles = list("emote", "langchat_small"))
 
@@ -104,7 +108,7 @@
 			if(!isghost(observer) || !observer.client || (observer in delivered_mobs) || (observer in ignored_mobs) || (self_message && observer == src))
 				continue
 			if(observer.client.prefs.toggles & CHAT_GHOSTSIGHT && message)
-				to_chat(observer, "[ghost_follow_link(src, observer)] [message]")
+				to_chat(observer, "[ghost_follow_link(src, observer)] [render_visual_actors(message, observer)]")
 	if(visible_message_flags & EMOTE_MESSAGE)
 		if(source_mob && loc == T && !(visible_message_flags & NO_REMOTE_EMOTE))
 			SEND_SIGNAL(src, COMSIG_MOB_VISIBLE_EMOTE, raw_msg, ignored_mobs, message, delivered_mobs)
@@ -126,12 +130,15 @@
 		self_message = span("emote", self_message)
 	var/list/perceived
 	if(visible_message_flags & ALWAYS_SHOW_SELF_MESSAGE)
+		self_message = obscure_visible_message(self_message)
 		to_chat(src, self_message, avoid_highlighting = block_self_highlight)
 		perceived = list(self_message, VISIBLE_MESSAGE)
 	else
 		perceived = show_message(self_message, VISIBLE_MESSAGE, blind_message, AUDIBLE_MESSAGE, block_self_highlight)
 	if(perceived && perceived[2] && (visible_message_flags & EMOTE_MESSAGE) && runechat_prefs_check(src))
 		var/bubble_text = perceived[2] == VISIBLE_MESSAGE ? raw_self_message : blind_message
+		if(perceived[2] == VISIBLE_MESSAGE)
+			bubble_text = obscure_visible_message(bubble_text)
 		if(bubble_text)
 			// Append self's bubble without clearing the audience bubbles created by the parent.
 			INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, langchat_build_image), bubble_text, list(src), additional_styles = list("emote", "langchat_small"))
@@ -198,6 +205,8 @@
 		delivered_mobs |= hearing_mob
 		if(audible_message_flags & EMOTE_MESSAGE && perceived[2] && runechat_prefs_check(hearing_mob))
 			var/bubble_text = perceived[2] == AUDIBLE_MESSAGE ? raw_msg : deaf_message
+			if(perceived[2] == VISIBLE_MESSAGE)
+				bubble_text = hearing_mob.obscure_visible_message(bubble_text)
 			if(bubble_text)
 				INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, langchat_build_image), bubble_text, list(hearing_mob), additional_styles = list("emote", "langchat_small"))
 
@@ -233,6 +242,8 @@
 		perceived = show_message(self_message, AUDIBLE_MESSAGE, deaf_message, VISIBLE_MESSAGE, block_self_highlight)
 	if(perceived && perceived[2] && (audible_message_flags & EMOTE_MESSAGE) && runechat_prefs_check(src))
 		var/bubble_text = perceived[2] == AUDIBLE_MESSAGE ? raw_self_message : deaf_message
+		if(perceived[2] == VISIBLE_MESSAGE)
+			bubble_text = obscure_visible_message(bubble_text)
 		if(bubble_text)
 			INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, langchat_build_image), bubble_text, list(src), additional_styles = list("emote", "langchat_small"))
 			addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, langchat_drop_images)), 4 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)

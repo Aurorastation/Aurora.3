@@ -79,12 +79,12 @@
 		if(length(extract_slimes) >= slime_limit)
 			to_chat(user, SPAN_WARNING("\The [src] is fully loaded!"))
 			return
-		user.visible_message(SPAN_NOTICE("\The [user] starts loading \the [slimey] into \the [src]..."), SPAN_NOTICE("You start loading \the [slimey] into \the [src]..."))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts loading \the [visual_actor(slimey)] into \the [src]..."), SPAN_NOTICE("You start loading \the [visual_actor(slimey)] into \the [src]..."))
 		var/speed_mult = 1
 		var/bonus_core_chance = 0
 		SEND_SIGNAL(user, COMSIG_XENOBIO_SLIME_EXTRACT, src, &speed_mult, &bonus_core_chance, null)
 		if(do_after(user, max(5, round(20 * speed_mult))))
-			user.visible_message(SPAN_NOTICE("\The [user] loads \the [slimey] into \the [src]."), SPAN_NOTICE("You load \the [slimey] into \the [src]."))
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] loads \the [visual_actor(slimey)] into \the [src]."), SPAN_NOTICE("You load \the [visual_actor(slimey)] into \the [src]."))
 			slimey.forceMove(src)
 			extract_slimes[slimey] = slimey
 			var/bonus_core = bonus_core_chance && prob(bonus_core_chance)

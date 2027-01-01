@@ -252,7 +252,7 @@
 				walk_to(sacrifice, 0) //If we're not in a valid situation, cancel walking to prevent bugginess
 
 /obj/structure/cult/pylon/proc/finalize_sacrifice()
-	sacrifice.visible_message(SPAN_DANGER("\The [sacrifice]'s physical form unwinds as its soul is extracted from the remains, and drawn into the pylon!"))
+	sacrifice.visible_message(SPAN_DANGER("\The [visual_actor(sacrifice)]'s physical form unwinds as its soul is extracted from the remains, and drawn into the pylon!"))
 	if(istype(sacrifice.loc, /obj/item/holder))
 		var/obj/item/holder/H = sacrifice.loc
 		H.release_to_floor()

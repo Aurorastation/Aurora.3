@@ -110,13 +110,13 @@
 				var/obj/item/held_item = arm_entry[1]
 				var/obj/item/organ/external/arm = arm_entry[2]
 				victim.visible_message(
-					SPAN_DANGER("[victim] drops \the [held_item] as their [arm.name] spasms from the electrical surge!"),
+					SPAN_DANGER("[visual_actor(victim)] drops \the [held_item] as their [arm.name] spasms from the electrical surge!"),
 					SPAN_DANGER("Your [arm.name] spasms from the electrical surge, making you drop \the [held_item]!")
 				)
 				victim.drop_from_inventory(held_item)
 			if("leg")
 				victim.visible_message(
-					SPAN_DANGER("[victim]'s [affected_leg.name] gives out, sending them crashing to the floor!"),
+					SPAN_DANGER("[visual_actor(victim)]'s [affected_leg.name] gives out, sending them crashing to the floor!"),
 					SPAN_DANGER("Your [affected_leg.name] locks up from the electrical surge, sending you crashing to the floor!")
 				)
 				victim.Weaken(rand(severity * 2, severity * 4))

@@ -30,23 +30,23 @@
 		return
 
 	if(!ishuman(L))
-		to_chat(user, SPAN_WARNING("\The [src] has no effect on \the [L]."))
+		to_chat(user, SPAN_WARNING("\The [src] has no effect on \the [L.get_name_for(user)]."))
 		return
 
 	var/mob/living/carbon/human/H = L
 
 	if(!(H.species.name in augment_type.species_restricted))
-		to_chat(user, SPAN_WARNING("\The [augment_type] is not compatible with \the [H]'s body."))
+		to_chat(user, SPAN_WARNING("\The [augment_type] is not compatible with \the [H.get_name_for(user)]'s body."))
 		return
 
 	if(H.internal_organs_by_name[augment_type.organ_tag])
-		to_chat(user, SPAN_WARNING("\The [H] already has a [augment_type]."))
+		to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)] already has a [augment_type]."))
 		return
 
 	var/obj/item/organ/implant = augment_type
 	var/obj/item/organ/external/affected = H.get_organ(implant.parent_organ)
 	if(!affected || affected.is_stump())
-		to_chat(user, SPAN_WARNING("\The [H] is missing the body part needed to install \the [implant]."))
+		to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)] is missing the body part needed to install \the [implant]."))
 		return
 
 	if(!do_mob(user, H, 4 SECONDS))
@@ -63,7 +63,7 @@
 	H.UpdateDamageIcon()
 	H.update_action_buttons()
 
-	user.visible_message(SPAN_WARNING("\The [user] thrusts \the [src] deep into \the [H], injecting something!"))
+	user.visible_message(SPAN_WARNING("\The [visual_actor(user)] thrusts \the [src] deep into \the [visual_actor(H)], injecting something!"))
 
 /obj/item/augment_implanter/advanced_tesla
 	new_augment = /obj/item/organ/internal/augment/tesla/advanced

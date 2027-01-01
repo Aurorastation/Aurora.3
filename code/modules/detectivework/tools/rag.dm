@@ -39,7 +39,7 @@
 
 /obj/item/reagent_containers/glass/rag/attack_self(mob/user)
 	if(on_fire)
-		user.visible_message(SPAN_WARNING("\The [user] stamps out \the [src]."), SPAN_WARNING("You stamp out \the [src]."))
+		user.visible_message(SPAN_WARNING("\The [visual_actor(user)] stamps out \the [src]."), SPAN_WARNING("You stamp out \the [src]."))
 		user.unEquip(src)
 		extinguish()
 	else
@@ -49,7 +49,7 @@
 	if(!on_fire && attacking_item.isFlameSource())
 		ignite()
 		if(on_fire)
-			visible_message(SPAN_WARNING("\The [user] lights \the [src] with \the [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_WARNING("\The [visual_actor(user)] lights \the [src] with \the [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
 		else
 			to_chat(user, SPAN_WARNING("You manage to singe \the [src], but fail to light it."))
 		return TRUE
@@ -88,14 +88,14 @@
 
 	if(reagents.total_volume)
 		var/target_text = trans_dest? "\the [trans_dest]" : "\the [user.loc]"
-		user.visible_message(SPAN_DANGER("\The [user] begins to wring out \the [src] over \the [target_text]."), SPAN_NOTICE("You begin to wring out \the [src] over \the [target_text]."))
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] begins to wring out \the [src] over \the [target_text]."), SPAN_NOTICE("You begin to wring out \the [src] over \the [target_text]."))
 
 		if(do_after(user, reagents.total_volume*5)) //50 for a fully soaked rag
 			if(trans_dest)
 				reagents.trans_to(trans_dest, reagents.total_volume)
 			else
 				reagents.splash(user.loc, reagents.total_volume)
-			user.visible_message(SPAN_DANGER("\The [user] wrings out \the [src] over \the [target_text]."), SPAN_NOTICE("You finish wringing out \the [src]."))
+			user.visible_message(SPAN_DANGER("\The [visual_actor(user)] wrings out \the [src] over \the [target_text]."), SPAN_NOTICE("You finish wringing out \the [src]."))
 			update_name()
 			update_icon()
 
@@ -104,7 +104,7 @@
 		to_chat(user, SPAN_WARNING("\The [name] is dry!"))
 	else
 		if (!(last_clean && world.time < last_clean + 120) )
-			user.visible_message("<b>[user]</b> starts to wipe [A] with [src].")
+			user.visible_message("<b>[visual_actor(user)]</b> starts to wipe [visual_actor(A)] with [src].")
 			clean_msg = TRUE
 			last_clean = world.time
 		else
@@ -114,14 +114,14 @@
 		update_icon()
 		if(do_after(user,cleantime))
 			if(clean_msg)
-				user.visible_message("<b>[user]</b> finishes wiping [A].")
+				user.visible_message("<b>[visual_actor(user)]</b> finishes wiping [visual_actor(A)].")
 		A.on_rag_wipe(src)
 
 /obj/item/reagent_containers/glass/rag/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if(isliving(target_mob))
 		var/mob/living/M = target_mob
 		if(on_fire)
-			user.visible_message(SPAN_DANGER("\The [user] hits \the [target_mob] with \the [src]!"))
+			user.visible_message(SPAN_DANGER("\The [visual_actor(user)] hits \the [visual_actor(target_mob)] with \the [src]!"))
 			user.do_attack_animation(src)
 			M.IgniteMob()
 		else if(ishuman(M))
@@ -147,8 +147,8 @@
 							break
 					reagents.trans_to_mob(H, reagents.total_volume*0.75, CHEM_TOUCH) // most of it gets on the skin
 					reagents.trans_to_mob(H, reagents.total_volume*0.25, CHEM_BLOOD) // some gets in the wound
-					user.visible_message(SPAN_NOTICE("\The [user] bandages \a [W.desc] on [M]'s [affecting.name] with [src], tying it in place."), \
-											SPAN_NOTICE("You bandage \a [W.desc] on [M]'s [affecting.name] with [src], tying it in place."))
+					user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] bandages \a [W.desc] on [visual_actor(M)]'s [affecting.name] with [src], tying it in place."), \
+											SPAN_NOTICE("You bandage \a [W.desc] on [visual_actor(M)]'s [affecting.name] with [src], tying it in place."))
 					W.bandage()
 					qdel(src) // the rag is used up, it'll be all bloody and useless after
 					return // we can only do one at a time
@@ -156,8 +156,8 @@
 				if(user.zone_sel.selecting == BP_MOUTH && !(M.wear_mask && M.wear_mask.item_flags & ITEM_FLAG_AIRTIGHT))
 					user.do_attack_animation(src)
 					user.visible_message(
-						SPAN_DANGER("\The [user] smothers [target_mob] with [src]!"),
-						SPAN_WARNING("You smother [target_mob] with [src]!"),
+						SPAN_DANGER("\The [visual_actor(user)] smothers [visual_actor(target_mob)] with [src]!"),
+						SPAN_WARNING("You smother [visual_actor(target_mob)] with [src]!"),
 						"You hear some struggling and muffled cries of surprise."
 						)
 
@@ -186,7 +186,7 @@
 
 		if(A.reagents && A.reagents.trans_to_obj(src, reagents.maximum_volume))
 			playsound(loc, 'sound/effects/slosh.ogg', 25, 1)
-			user.visible_message(SPAN_NOTICE("\The [user] soaks \the [src] using \the [A]."), SPAN_NOTICE("You soak \the [src] using \the [A]."))
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] soaks \the [src] using \the [visual_actor(A)]."), SPAN_NOTICE("You soak \the [src] using \the [visual_actor(A)]."))
 			update_name()
 			update_icon()
 		return

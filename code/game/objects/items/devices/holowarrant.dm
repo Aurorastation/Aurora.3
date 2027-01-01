@@ -101,11 +101,11 @@
 			to_chat(user, SPAN_WARNING("There is no warrant loaded."))
 			return
 
-		user.visible_message("<b>[user]</b> holds \the [src] up to \the [target_mob].", SPAN_NOTICE("You hold up \the [src] to \the [target_mob]."))
+		user.visible_message("<b>[visual_actor(user)]</b> holds \the [src] up to \the [visual_actor(target_mob)].", SPAN_NOTICE("You hold up \the [src] to \the [visual_actor(target_mob)]."))
 		show_content(target_mob)
 
 	if(awaiting_payment && fine_incident)
-		user.visible_message("<b>[user]</b> holds \the [src] up to \the [target_mob].", SPAN_NOTICE("You show the pending fine on \the [src] to \the [target_mob]."))
+		user.visible_message("<b>[visual_actor(user)]</b> holds \the [src] up to \the [visual_actor(target_mob)].", SPAN_NOTICE("You show the pending fine on \the [src] to \the [visual_actor(target_mob)]."))
 		show_fine_content(target_mob)
 		return
 
@@ -116,7 +116,7 @@
 			set_fine_target(human_target, target_id)
 			to_chat(user, SPAN_NOTICE("Fine recipient set to [target_id.registered_name]."))
 		else
-			to_chat(user, SPAN_WARNING("Unable to locate a registered ID on [human_target]."))
+			to_chat(user, SPAN_WARNING("Unable to locate a registered ID on [human_target.get_name_for(user)]."))
 	else
 		to_chat(user, SPAN_WARNING("Only a person wearing a registered ID can be selected as a fine recipient."))
 

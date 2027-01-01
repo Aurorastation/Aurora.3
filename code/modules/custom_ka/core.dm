@@ -572,8 +572,8 @@
 /obj/item/kinetic_analyzer/afterattack(var/atom/target, var/mob/living/user, proximity, params)
 
 	user.visible_message(
-		SPAN_WARNING("\The [user] scans \the [target] with \the [src]."),
-		SPAN_ALERT("You scan \the [target] with \the [src]."))
+		SPAN_WARNING("\The [visual_actor(user)] scans \the [visual_actor(target)] with \the [src]."),
+		SPAN_ALERT("You scan \the [visual_actor(target)] with \the [src]."))
 
 	flick("kinetic_analyzer_scan", src)
 	if(istype(target,/obj/item/gun/custom_ka))

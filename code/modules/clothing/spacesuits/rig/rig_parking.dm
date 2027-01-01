@@ -45,7 +45,7 @@
 		qdel(frame)
 		return FALSE
 
-	user.visible_message(SPAN_NOTICE("[user] steps out of \the [frame] as its chassis swings open."), SPAN_NOTICE("You step out of \the [frame] as its chassis swings open."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] steps out of \the [frame] as its chassis swings open."), SPAN_NOTICE("You step out of \the [frame] as its chassis swings open."))
 	playsound(frame, 'sound/machines/rig/rig_retract.ogg', 40, FALSE)
 	return TRUE
 
@@ -128,7 +128,7 @@
 	if(dropped != user || !can_enter(user))
 		return
 	var/obj/item/rig/parked_suit = rig
-	user.visible_message(SPAN_NOTICE("[user] starts climbing into \the [src]."), SPAN_NOTICE("You start climbing into \the [src]."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts climbing into \the [src]."), SPAN_NOTICE("You start climbing into \the [src]."))
 	if(!do_after(user, 2 SECONDS, target = src, do_flags = DO_DEFAULT | DO_TARGET_UNIQUE_ACT) || !can_enter(user))
 		return
 
@@ -169,6 +169,6 @@
 	if(!can_reach_rig(user))
 		return ..()
 
-	user.visible_message(SPAN_NOTICE("[user] folds \the [src] back into its pack."), SPAN_NOTICE("You fold \the [src] back into its pack."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] folds \the [src] back into its pack."), SPAN_NOTICE("You fold \the [src] back into its pack."))
 	playsound(src, 'sound/machines/rig/rig_retract.ogg', 40, FALSE)
 	qdel(src)

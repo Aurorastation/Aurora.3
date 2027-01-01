@@ -84,7 +84,7 @@ GLOBAL_LIST_EMPTY(whiteboard_overlay_cache)
 		anchored = !anchored
 		attacking_item.play_tool_sound(get_turf(src), 75)
 		balloon_alert(user, "[anchored ? "secure" : "unsecure"]")
-		user.visible_message("[user] [anchored ? "locks" : "unlocks"] [src]'s wheels.", \
+		user.visible_message("[visual_actor(user)] [anchored ? "locks" : "unlocks"] [src]'s wheels.", \
 					"You [anchored ? "locked" : "unlocked"] [src]'s wheels.", \
 					"You hear a click.")
 

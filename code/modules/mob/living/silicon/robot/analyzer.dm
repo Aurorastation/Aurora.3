@@ -156,7 +156,7 @@
 	if(!owner.consume_analyzer_power(user))
 		return
 	clear_scan()
-	user.visible_message(SPAN_NOTICE("\The [user] has analyzed \the [mech]'s components."), SPAN_NOTICE("You have analyzed \the [mech]'s components."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] has analyzed \the [visual_actor(mech)]'s components."), SPAN_NOTICE("You have analyzed \the [visual_actor(mech)]'s components."))
 	scan_title = "Diagnostic report for [mech]"
 	var/component_count = 0
 	for(var/obj/item/mech_component/component in list(mech.head, mech.body, mech.arms, mech.legs))
@@ -189,7 +189,7 @@
 /datum/component/robotics_analyzer/proc/robotics_scan_mob(mob/living/target_mob, mob/living/user, just_scan = FALSE)
 	clear_scan()
 	if(!just_scan)
-		user.visible_message(SPAN_NOTICE("\The [user] has analyzed \the [target_mob]'s components."), SPAN_NOTICE("You have analyzed \the [target_mob]'s components."))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] has analyzed \the [visual_actor(target_mob)]'s components."), SPAN_NOTICE("You have analyzed \the [visual_actor(target_mob)]'s components."))
 
 	if(isrobot(target_mob))
 		robot_scan(target_mob)
@@ -269,7 +269,7 @@
 
 /proc/robotic_analyze_mob(var/mob/living/M, var/mob/living/user, var/just_scan = FALSE)
 	if(!just_scan)
-		user.visible_message(SPAN_NOTICE("\The [user] has analyzed \the [M]'s components."), SPAN_NOTICE("You have analyzed \the [M]'s components."))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] has analyzed \the [visual_actor(M)]'s components."), SPAN_NOTICE("You have analyzed \the [visual_actor(M)]'s components."))
 
 	var/scan_type
 	if(isrobot(M))

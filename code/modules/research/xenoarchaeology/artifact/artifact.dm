@@ -70,7 +70,7 @@
 
 	if (istype(attacking_item, /obj/item/measuring_tape))
 		var/obj/item/measuring_tape/P = attacking_item
-		user.visible_message(SPAN_NOTICE("[user] extends [P] towards [src]."),
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] extends [P] towards [src]."),
 								SPAN_NOTICE("You extend [P] towards [src]."))
 
 		if(do_after(user, 40 * get_xenoarch_dig_multiplier(user)))

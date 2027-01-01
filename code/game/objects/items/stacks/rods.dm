@@ -97,7 +97,7 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 		var/obj/item/stack/medical/splint/makeshift/new_splint = new(user.loc)
 		new_splint.add_fingerprint(user)
 
-		user.visible_message(SPAN_NOTICE("\The [user] constructs \a [new_splint] out of a [singular_name]."), \
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] constructs \a [new_splint] out of a [singular_name]."), \
 				SPAN_NOTICE("You use make \a [new_splint] out of a [singular_name]."))
 		use(1)
 		return
@@ -154,7 +154,7 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 		return
 
 	user.visible_message(
-		SPAN_NOTICE("[user] starts unrolling and setting up a section of chainlink fencing."),
+		SPAN_NOTICE("[visual_actor(user)] starts unrolling and setting up a section of chainlink fencing."),
 		SPAN_NOTICE("You start unrolling and setting up a section of chainlink fencing.")
 	)
 
@@ -174,7 +174,7 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 	fence.add_fingerprint(user)
 	playsound(fence, 'sound/effects/barbed_wire_movement.ogg', 40, TRUE)
 	user.visible_message(
-		SPAN_NOTICE("[user] finishes setting up a section of chainlink fencing."),
+		SPAN_NOTICE("[visual_actor(user)] finishes setting up a section of chainlink fencing."),
 		SPAN_NOTICE("You finish setting up a section of chainlink fencing.")
 	)
 	use(1)

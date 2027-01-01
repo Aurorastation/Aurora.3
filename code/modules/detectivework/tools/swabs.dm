@@ -37,7 +37,7 @@
 		return
 
 	if(user != H && H.a_intent != "help" && !H.lying)
-		user.visible_message(SPAN_DANGER("\The [user] tries to take a swab sample from \the [H], but they move away."))
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] tries to take a swab sample from \the [visual_actor(H)], but they move away."))
 		return
 
 	var/delay = 1.5 SECONDS
@@ -56,7 +56,7 @@
 			return
 		if(delay > 0 && !do_after(user, delay, H))
 			return
-		user.visible_message("[user] swabs \the [H]'s mouth for a saliva sample.")
+		user.visible_message("[visual_actor(user)] swabs \the [visual_actor(H)]'s mouth for a saliva sample.")
 		dna = list(H.dna.unique_enzymes)
 		if(botch_sample && ishuman(user))
 			var/mob/living/carbon/human/human_user = user
@@ -84,7 +84,7 @@
 			if(!LAZYLEN(B.gunshot_residue))
 				to_chat(user, SPAN_WARNING("There is no residue on [H]'s [B]."))
 				return
-			user.visible_message("[user] swabs [H]'s [B] for a sample.")
+			user.visible_message("[visual_actor(user)] swabs [visual_actor(H)]'s [B] for a sample.")
 			if(!botch_sample)
 				LAZYADD(gsr, B.gunshot_residue)
 			else
@@ -93,7 +93,7 @@
 			if(!LAZYLEN(H.gunshot_residue))
 				to_chat(user, SPAN_WARNING("There is no residue on [H]'s palms."))
 				return
-			user.visible_message("[user] swabs [H]'s palm for a sample.")
+			user.visible_message("[visual_actor(user)] swabs [visual_actor(H)]'s palm for a sample.")
 			if(!botch_sample)
 				LAZYADD(gsr, H.gunshot_residue)
 			else
@@ -188,7 +188,7 @@
 			else if(LAZYLEN(gsr))
 				to_chat(user, SPAN_WARNING("You clumsily rub the swab too hard, failing to pick up a clean residue sample!"))
 				gsr.Cut()
-		user.visible_message("\The [user] swabs \the [A] for a sample.", sample_message || "You swab \the [A] for a sample.")
+		user.visible_message("\The [visual_actor(user)] swabs \the [visual_actor(A)] for a sample.", sample_message || "You swab \the [visual_actor(A)] for a sample.")
 		set_used(sample_type, A)
 
 /obj/item/forensics/swab/proc/set_used(var/sample_str, var/atom/source)

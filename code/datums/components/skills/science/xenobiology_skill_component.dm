@@ -69,7 +69,7 @@
 			to_chat(owner, SPAN_WARNING("You must subdue, net, or docile \the [target] before you can safely bond with it!"))
 			return
 
-	owner.visible_message(SPAN_NOTICE("\The [owner] begins calming and bonding with \the [target]..."), SPAN_NOTICE("You begin calming and bonding with \the [target]..."))
+	owner.visible_message(SPAN_NOTICE("\The [visual_actor(owner)] begins calming and bonding with \the [visual_actor(target)]..."), SPAN_NOTICE("You begin calming and bonding with \the [visual_actor(target)]..."))
 	if(!do_after(owner, 4 SECONDS, target))
 		return
 	if(QDELETED(target) || target.stat == DEAD || xenobio.get_bonded_pet())
@@ -77,7 +77,7 @@
 
 	target.AddComponent(/datum/component/tamed_xenofauna, owner)
 	xenobio.set_bonded_pet(target)
-	owner.visible_message(SPAN_NOTICE("\The [target] settles down, bonding with \the [owner]!"), SPAN_NOTICE("\The [target] bonds with you as a defensive companion! Point at threats on harm intent or use your ability to command it."))
+	owner.visible_message(SPAN_NOTICE("\The [visual_actor(target)] settles down, bonding with \the [visual_actor(owner)]!"), SPAN_NOTICE("\The [visual_actor(target)] bonds with you as a defensive companion! Point at threats on harm intent or use your ability to command it."))
 
 /**
  * Component attached to a xenofauna mob bonded to a Professional Xenobiologist.
@@ -145,7 +145,7 @@
 		if(H && !(L in H.friends))
 			H.set_last_found_target(L)
 			H.change_stance(HOSTILE_STANCE_ATTACK)
-			pet.visible_message(SPAN_WARNING("\The [pet] turns defensively toward [L]!"))
+			pet.visible_message(SPAN_WARNING("\The [visual_actor(pet)] turns defensively toward [visual_actor(L)]!"))
 
 /datum/component/tamed_xenofauna/process()
 	var/mob/living/simple_animal/pet = parent

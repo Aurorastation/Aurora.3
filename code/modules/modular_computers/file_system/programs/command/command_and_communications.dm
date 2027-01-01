@@ -131,11 +131,11 @@
 					speaker.send_speech(message.copy(), list(), GHOSTS_ALL_HEAR)
 				else
 					user.visible_message(
-						SPAN_NOTICE("\The [user] holds down \the [computer]'s announcement button, leaving the microphone on in an awkward silence."),
+						SPAN_NOTICE("\The [visual_actor(user)] holds down \the [computer]'s announcement button, leaving the microphone on in an awkward silence."),
 						SPAN_NOTICE("You leave the microphone on in an awkward silence..."),
 						vision_distance = 4,
 						visible_message_flags = LOCAL_MESSAGE | EMOTE_MESSAGE,
-						emote_message = "<b>[user]</b> leaves the microphone on in an awkward silence."
+						emote_message = "<b>[visual_actor(user)]</b> leaves the microphone on in an awkward silence."
 					)
 				var/affected_zlevels = GetConnectedZlevels(GET_Z(computer))
 				crew_announcement.Announce(nl2br(announcement_text), msg_sanitized = TRUE, zlevels = affected_zlevels)

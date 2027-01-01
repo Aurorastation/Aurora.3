@@ -95,14 +95,14 @@
 			to_chat(user, SPAN_WARNING("There's nothing left to remove from \the [src]!"))
 			return
 		//visible message on mobs is defined as visible_message(var/message, var/self_message, var/blind_message)
-		user.visible_message(SPAN_NOTICE("\The [user] starts slicing the [hide_type] from \the [src]."),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts slicing the [hide_type] from \the [src]."),
 				SPAN_NOTICE("You start slicing the [hide_type] from \the [src]"),
 				SPAN_NOTICE("You hear the sound of a knife scraping against flesh."))
 		if(do_after(user, 5 SECONDS, src))
 			if(amount <= 0) //Ensures we don't get multiple products from queuing clicks.
 				return
 			use(1)
-			user.visible_message(SPAN_NOTICE("[user] removes \the [hide_type] from \the [singular_name]."),
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] removes \the [hide_type] from \the [singular_name]."),
 								SPAN_NOTICE("You remove \the [hide_type] from \the [singular_name]!"))
 			playsound(get_turf(src), drop_sound, 50, 1)
 
@@ -137,7 +137,7 @@
 			if(being_dried)
 				to_chat(user, SPAN_WARNING("\The [src] are already being dried"))
 				return
-			user.visible_message(SPAN_NOTICE("\The [user] starts drying \the [src] with \the [WT]."), SPAN_NOTICE("You start drying the wet leather with \the [WT]..."))
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] starts drying \the [src] with \the [WT]."), SPAN_NOTICE("You start drying the wet leather with \the [WT]..."))
 			being_dried = TRUE
 			while(do_after(user, 2 SECONDS, src) && wetness > 0)
 				if(!WT.use(1) || !WT.isOn())

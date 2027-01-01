@@ -41,7 +41,7 @@
 		var/obj/item/organ/external/limb = pick(broken_limbs)
 		if (prob(broken_limb_fail_chance))
 			visible_message(
-				SPAN_WARNING("\The [src]'s [limb.name] buckles beneath them as they land!"),
+				SPAN_WARNING("\The [visual_actor(src)]'s [limb.name] buckles beneath them as they land!"),
 				SPAN_DANGER("Your [limb.name] buckles beneath you as you land!")
 			)
 			apply_effect(1, WEAKEN)

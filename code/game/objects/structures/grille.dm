@@ -215,7 +215,7 @@
 		if(!shock(user, 90))
 			playsound(loc, 'sound/items/Screwdriver.ogg', 100, 1)
 			anchored = !anchored
-			user.visible_message(SPAN_NOTICE("[user] [anchored ? "fastens" : "unfastens"] the grille."), \
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] [anchored ? "fastens" : "unfastens"] the grille."), \
 								SPAN_NOTICE("You have [anchored ? "fastened the grille to" : "unfastened the grill from"] the floor."))
 		return
 	else if(istype(attacking_item,/obj/item/stack/rods) && destroyed == 1)
@@ -226,7 +226,7 @@
 			destroyed = 0
 			icon_state = "grille"
 			ROD.use(1)
-			user.visible_message(SPAN_NOTICE("[user] repairs the grille."), \
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] repairs the grille."), \
 								SPAN_NOTICE("You have repaired the grille."))
 			return
 

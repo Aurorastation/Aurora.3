@@ -7,7 +7,7 @@
 		show_ssd = H.species.show_ssd
 	if(H && show_ssd && !client && !teleop)
 		if(H.bg)
-			visible_message(SPAN_DANGER("[src] is hit by [hitting_atom] waking [get_pronoun("him")] up!"))
+			visible_message(SPAN_DANGER("[visual_actor(src)] is hit by [visual_actor(hitting_atom)] waking [get_pronoun("him")] up!"))
 			if(H.health / H.maxhealth < 0.5)
 				H.bg.awaken_impl(TRUE)
 				sleeping = 0
@@ -15,9 +15,9 @@
 			else
 				to_chat(H, SPAN_DANGER("You sense great disturbance to your physical body!"))
 		else if(!vr_mob)
-			visible_message(SPAN_DANGER("[src] is hit by [hitting_atom], but they do not respond... Maybe they have S.S.D?"))
+			visible_message(SPAN_DANGER("[visual_actor(src)] is hit by [visual_actor(hitting_atom)], but they do not respond... Maybe they have S.S.D?"))
 	else if(client && willfully_sleeping)
-		visible_message(SPAN_DANGER("[src] is hit by [hitting_atom] waking [get_pronoun("him")] up!"))
+		visible_message(SPAN_DANGER("[visual_actor(src)] is hit by [visual_actor(hitting_atom)] waking [get_pronoun("him")] up!"))
 		sleeping = 0
 		willfully_sleeping = FALSE
 
@@ -43,7 +43,7 @@
 		if(H && H.species.show_ssd && !client && !teleop)
 			if(H.bg)
 				if(!hitting_projectile.do_not_log)
-					visible_message(SPAN_DANGER("[hitting_projectile] hit [src] waking [get_pronoun("him")] up!"))
+					visible_message(SPAN_DANGER("[hitting_projectile] hit [visual_actor(src)] waking [get_pronoun("him")] up!"))
 
 				if(H.health / H.maxhealth < 0.5)
 					H.bg.awaken_impl(TRUE)
@@ -55,11 +55,11 @@
 
 			else if(!vr_mob)
 				if(!hitting_projectile.do_not_log)
-					visible_message(SPAN_DANGER("[hitting_projectile] hit [src], but they do not respond... Maybe they have S.S.D?"))
+					visible_message(SPAN_DANGER("[hitting_projectile] hit [visual_actor(src)], but they do not respond... Maybe they have S.S.D?"))
 
 		else if(client && willfully_sleeping)
 			if(!hitting_projectile.do_not_log)
-				visible_message(SPAN_DANGER("[hitting_projectile] hit [src] waking [get_pronoun("him")] up!"))
+				visible_message(SPAN_DANGER("[hitting_projectile] hit [visual_actor(src)] waking [get_pronoun("him")] up!"))
 
 			sleeping = 0
 			willfully_sleeping = FALSE
@@ -79,11 +79,11 @@
 			else
 				to_chat(H, SPAN_DANGER("You sense great disturbance to your physical body!"))
 		else if(!vr_mob)
-			user.visible_message(SPAN_DANGER("[user] attacks [src] with [I] waking [get_pronoun("him")] up!"), \
-									SPAN_DANGER("You attack [src] with [I], but they do not respond... Maybe they have S.S.D?"))
+			user.visible_message(SPAN_DANGER("[visual_actor(user)] attacks [visual_actor(src)] with [I] waking [get_pronoun("him")] up!"), \
+									SPAN_DANGER("You attack [visual_actor(src)] with [I], but they do not respond... Maybe they have S.S.D?"))
 	else if(client && willfully_sleeping)
-		user.visible_message(SPAN_DANGER("[user] attacked [src] with [I] waking [get_pronoun("him")] up!"), \
-							SPAN_DANGER("You attack [src] with [I], waking [get_pronoun("him")] up!"))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] attacked [visual_actor(src)] with [I] waking [get_pronoun("him")] up!"), \
+							SPAN_DANGER("You attack [visual_actor(src)] with [I], waking [get_pronoun("him")] up!"))
 		sleeping = 0
 		willfully_sleeping = FALSE
 

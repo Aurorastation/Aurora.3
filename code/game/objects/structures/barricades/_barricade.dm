@@ -183,7 +183,7 @@ ABSTRACT_TYPE(/obj/structure/barricade)
 		return FALSE
 	var/mob/living/attacker = user
 	attacker.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
-	visible_message(SPAN_DANGER("[attacker] [attack_message ? attack_message : "hits"] [src]!"), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_DANGER("[visual_actor(attacker)] [attack_message ? attack_message : "hits"] [src]!"), visible_message_flags = LOCAL_MESSAGE)
 	if(hitsound)
 		playsound(src, hitsound, 50, TRUE)
 	wire_retaliation(attacker)
@@ -194,7 +194,7 @@ ABSTRACT_TYPE(/obj/structure/barricade)
 /obj/structure/barricade/proc/wire_retaliation(mob/living/attacker)
 	if(!is_wired || !density || !isliving(attacker) || !Adjacent(attacker))
 		return
-	visible_message(SPAN_DANGER("The barbed wire on [src] slices into [attacker]!"), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_DANGER("The barbed wire on [src] slices into [visual_actor(attacker)]!"), visible_message_flags = LOCAL_MESSAGE)
 	attacker.apply_damage(5, DAMAGE_BRUTE, attacker.get_active_held_item_slot(), "barbed wire", DAMAGE_FLAG_SHARP|DAMAGE_FLAG_EDGE, 25)
 
 /obj/structure/barricade/item_interaction(mob/living/user, obj/item/tool, list/modifiers)

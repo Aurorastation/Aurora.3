@@ -328,7 +328,7 @@
 
 /obj/item/clothing/proc/tear_into_strips(obj/item/tool, mob/user)
 	var/atom/start_loc = loc
-	user.visible_message(SPAN_NOTICE("\The [user] begins tearing \the [src] into strips."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins tearing \the [src] into strips."))
 	if(!do_after(user, 5 SECONDS, src) || QDELETED(src) || loc != start_loc)
 		return
 	if(length(contents) || user.get_active_hand() != tool || (!isturf(loc) && !(src in user.get_inactive_held_items())))
@@ -338,7 +338,7 @@
 	if(!stack_type)
 		return
 	new stack_type(get_turf(src), 1)
-	user.visible_message(SPAN_NOTICE("\The [user] tears \the [src] into strips."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] tears \the [src] into strips."))
 	qdel(src)
 
 /obj/item/clothing/proc/repair_shredded_clothing(obj/item/repair_item, mob/user)

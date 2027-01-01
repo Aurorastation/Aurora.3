@@ -271,7 +271,7 @@
 				return
 			var/maneuver_delay = get_combat_maneuver_delay(H)
 			if((!maneuver_delay || do_after(H, maneuver_delay)) && connected.can_combat_roll())
-				visible_message(SPAN_DANGER("[H] tilts the yoke all the way to the [ndir == WEST ? "left" : "right"]!"), visible_message_flags = LOCAL_MESSAGE)
+				visible_message(SPAN_DANGER("[visual_actor(H)] tilts the yoke all the way to the [ndir == WEST ? "left" : "right"]!"), visible_message_flags = LOCAL_MESSAGE)
 				connected.combat_roll(ndir, get_pilot_burn_modifier(H))
 				apply_combat_cooldown_reduction(H, is_roll = TRUE)
 				if(!isnull(pilot_level) && unconfident && prob(60))
@@ -280,7 +280,7 @@
 					if(connected.pilot_class != PILOTING_CLASS_TWO && prob(70))
 						connected.forceMove(get_step(connected, ndir))
 						to_chat(H, SPAN_WARNING("You don't need to be an expert to realize you fumbled that."))
-					H.visible_message(SPAN_DANGER("[H]'s grip slips!"), SPAN_DANGER("Your handling slips and the vessel teeters off trajectory!"))
+					H.visible_message(SPAN_DANGER("[visual_actor(H)]'s grip slips!"), SPAN_DANGER("Your handling slips and the vessel teeters off trajectory!"))
 		if(issilicon(usr))
 			var/mob/living/silicon/H = usr
 			var/dir_to_move = turn(connected.dir, ndir == WEST ? 90 : -90)
@@ -289,7 +289,7 @@
 				to_chat(H, SPAN_WARNING("Your integrated safeguards prevent you from going into deep space."))
 				return
 			if(do_after(H, 1 SECOND) && connected.can_combat_roll())
-				visible_message(SPAN_DANGER("[H] remotely tilts the yoke systematically all the way to the [ndir == WEST ? "left" : "right"]!"), visible_message_flags = LOCAL_MESSAGE)
+				visible_message(SPAN_DANGER("[visual_actor(H)] remotely tilts the yoke systematically all the way to the [ndir == WEST ? "left" : "right"]!"), visible_message_flags = LOCAL_MESSAGE)
 				connected.combat_roll(ndir)
 
 	if (action == "manual")
@@ -324,7 +324,7 @@
 							acceleration *= 2
 							to_chat(H, SPAN_DANGER("Too fast!"))
 						connected.adjust_speed(acceleration * cos(theta), acceleration * sin(theta))
-						H.visible_message(SPAN_WARNING("[H] motions strongly at \the [src]"), SPAN_WARNING("The speed picks up faster than anticipated."))
+						H.visible_message(SPAN_WARNING("[visual_actor(H)] motions strongly at \the [src]"), SPAN_WARNING("The speed picks up faster than anticipated."))
 				else
 					return
 			var/burn_dir = prob(H.confused * 5) ? turn(connected.dir, pick(45, -45)) : connected.dir
@@ -350,7 +350,7 @@
 							if(connected.pilot_class == PILOTING_CLASS_MAX && prob(70))
 								connected.turn_ship(ndir, burn_mod)
 								to_chat(H, SPAN_DANGER("Too far!"))
-							H.visible_message(SPAN_WARNING("[H] swerves inaccurately on \the [src]"), SPAN_WARNING("You're imprecise and make a wider turn."))
+							H.visible_message(SPAN_WARNING("[visual_actor(H)] swerves inaccurately on \the [src]"), SPAN_WARNING("You're imprecise and make a wider turn."))
 						addtimer(CALLBACK(src, PROC_REF(refresh_ui)), min(connected.vessel_mass / 10, 1) SECONDS + 1)
 
 					else // When moving/interrupted mid-action, always get worse result
@@ -359,7 +359,7 @@
 						if(prob(70))
 							connected.turn_ship(ndir, burn_mod)
 							to_chat(H, SPAN_DANGER("Damn it!"))
-						H.visible_message(SPAN_WARNING("[H] swerves loosely on \the [src]."), SPAN_WARNING("Your negligence overshoots the turning."))
+						H.visible_message(SPAN_WARNING("[visual_actor(H)] swerves loosely on \the [src]."), SPAN_WARNING("Your negligence overshoots the turning."))
 						addtimer(CALLBACK(src, PROC_REF(refresh_ui)), min(connected.vessel_mass / 10, 1) SECONDS + 1)
 
 				else if(connected.can_turn()) // Normal, w/o penalty
@@ -375,13 +375,13 @@
 				var/mob/living/carbon/human/H = usr
 				var/maneuver_delay = get_combat_maneuver_delay(H)
 				if((!maneuver_delay || do_after(H, maneuver_delay)) && connected.can_combat_turn())
-					visible_message(SPAN_DANGER("[H] twists the yoke all the way to the [ndir == WEST ? "left" : "right"]!"), visible_message_flags = LOCAL_MESSAGE)
+					visible_message(SPAN_DANGER("[visual_actor(H)] twists the yoke all the way to the [ndir == WEST ? "left" : "right"]!"), visible_message_flags = LOCAL_MESSAGE)
 					connected.combat_turn(ndir, get_pilot_burn_modifier(H))
 					apply_combat_cooldown_reduction(H, is_roll = FALSE)
 			if(issilicon(usr))
 				var/mob/living/silicon/H = usr
 				if(do_after(H, 1 SECOND) && connected.can_combat_turn())
-					visible_message(SPAN_DANGER("[H] remotely twists the yoke systematically all the way to the [ndir == WEST ? "left" : "right"]!"), visible_message_flags = LOCAL_MESSAGE)
+					visible_message(SPAN_DANGER("[visual_actor(H)] remotely twists the yoke systematically all the way to the [ndir == WEST ? "left" : "right"]!"), visible_message_flags = LOCAL_MESSAGE)
 					connected.combat_turn(ndir)
 
 		if (action == "brake")

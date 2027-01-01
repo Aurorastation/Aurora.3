@@ -16,18 +16,18 @@
 	return ..() && target_zone == BP_MOUTH && target.op_stage.face == FACE_NORMAL
 
 /singleton/surgery_step/generic/cut_face/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("[user] starts to cut open [target]'s face and neck with \the [tool].", \
-		"You start to cut open [target]'s face and neck with \the [tool].")
+	user.visible_message("[visual_actor(user)] starts to cut open [visual_actor(target)]'s face and neck with \the [tool].", \
+		"You start to cut open [visual_actor(target)]'s face and neck with \the [tool].")
 	..()
 
 /singleton/surgery_step/generic/cut_face/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> has cut open [target]'s face and neck with \the [tool]." , \
-		SPAN_NOTICE("You have cut open [target]'s face and neck with \the [tool]."),)
+	user.visible_message("<b>[visual_actor(user)]</b> has cut open [visual_actor(target)]'s face and neck with \the [tool]." , \
+		SPAN_NOTICE("You have cut open [visual_actor(target)]'s face and neck with \the [tool]."),)
 	target.op_stage.face = FACE_CUT_OPEN
 
 /singleton/surgery_step/generic/cut_face/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, slicing [target]'s throat wth \the [tool]!") , \
-		SPAN_WARNING("Your hand slips, slicing [target]'s throat wth \the [tool]!") )
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") , \
+		SPAN_WARNING("Your hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") )
 	target.apply_damage(40, DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
 	target.apply_damage(20, DAMAGE_OXY)
 	target.losebreath += 10
@@ -45,16 +45,16 @@
 	return ..() && target.op_stage.face == FACE_NORMAL && target.get_species() == SPECIES_IPC_SHELL
 
 /singleton/surgery_step/robotics/face/synthskin/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("[user] starts to cut open [target]'s synthskin face and neck with \the [tool].", \
-		"You start to cut open [target]'s synthskin face and neck with \the [tool].")
+	user.visible_message("[visual_actor(user)] starts to cut open [visual_actor(target)]'s synthskin face and neck with \the [tool].", \
+		"You start to cut open [visual_actor(target)]'s synthskin face and neck with \the [tool].")
 	..()
 
 /singleton/surgery_step/robotics/face/synthskin/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> has cut open [target]'s synthskin face and neck with \the [tool]." , \
-		SPAN_NOTICE("You have cut open [target]'s synthskin face and neck with \the [tool]."),)
+	user.visible_message("<b>[visual_actor(user)]</b> has cut open [visual_actor(target)]'s synthskin face and neck with \the [tool]." , \
+		SPAN_NOTICE("You have cut open [visual_actor(target)]'s synthskin face and neck with \the [tool]."),)
 	target.op_stage.face = FACE_CUT_OPEN
 
 /singleton/surgery_step/robotics/face/synthskin/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(SPAN_WARNING("[user]'s hand slips, slicing [target]'s throat wth \the [tool]!") , \
-		SPAN_WARNING("Your hand slips, slicing [target]'s throat wth \the [tool]!") )
+	user.visible_message(SPAN_WARNING("[visual_actor(user)]'s hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") , \
+		SPAN_WARNING("Your hand slips, slicing [visual_actor(target)]'s throat wth \the [tool]!") )
 	target.apply_damage(40, DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())

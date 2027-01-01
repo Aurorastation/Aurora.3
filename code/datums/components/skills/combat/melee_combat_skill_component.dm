@@ -132,7 +132,7 @@
 	user.do_attack_animation(target_mob, used_item = weapon)
 	playsound(user, 'sound/weapons/punchmiss2.ogg', 50, 1, -1)
 	user.visible_message(
-		SPAN_DANGER("[user] overextends [user.get_pronoun("his")] swing with \the [weapon], stumbling slightly!"),
+		SPAN_DANGER("[visual_actor(user)] overextends [user.get_pronoun("his")] swing with \the [weapon], stumbling slightly!"),
 		SPAN_DANGER("You overextend your swing with \the [weapon], leaving yourself off-balance!")
 	)
 	user.balloon_alert(user, "Overextended!")
@@ -166,8 +166,8 @@
 	*parried = TRUE
 	playsound(defender, 'sound/weapons/bladeparry.ogg', 50, 1, -1)
 	defender.visible_message(
-		SPAN_WARNING("[defender] parries [attacker]'s \the [incoming_weapon] with \the [parry_weapon]!"),
-		SPAN_NOTICE("You parry [attacker]'s \the [incoming_weapon] with \the [parry_weapon]!")
+		SPAN_WARNING("[visual_actor(defender)] parries [visual_actor(attacker)]'s \the [incoming_weapon] with \the [parry_weapon]!"),
+		SPAN_NOTICE("You parry [visual_actor(attacker)]'s \the [incoming_weapon] with \the [parry_weapon]!")
 	)
 	defender.balloon_alert(defender, "Parried!")
 
@@ -182,8 +182,8 @@
 		return
 	var/prev_next_move = defender.next_move
 	defender.visible_message(
-		SPAN_DANGER("[defender] ripostes [attacker] with \the [weapon]!"),
-		SPAN_DANGER("You riposte [attacker] with \the [weapon]!")
+		SPAN_DANGER("[visual_actor(defender)] ripostes [visual_actor(attacker)] with \the [weapon]!"),
+		SPAN_DANGER("You riposte [visual_actor(attacker)] with \the [weapon]!")
 	)
 	defender.balloon_alert(defender, "Riposte!")
 	weapon.attack(attacker, defender, defender.zone_sel ? defender.zone_sel.selecting : BP_CHEST)

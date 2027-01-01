@@ -36,7 +36,7 @@
 		var/obj/item/weldingtool/WT = attacking_item
 		if(WT.isOn())
 			user.visible_message(
-				SPAN_NOTICE("[user] begins cutting \the [src]'s safety bolts."),
+				SPAN_NOTICE("[visual_actor(user)] begins cutting \the [src]'s safety bolts."),
 				SPAN_NOTICE("You begin welding \the [src]'s safety bolts."),
 				SPAN_NOTICE("You hear a welding torch on metal.")
 			)
@@ -46,7 +46,7 @@
 				to_chat(user, SPAN_NOTICE("You need more welding fuel to complete this task."))
 				return
 			user.visible_message(
-				SPAN_NOTICE("[user] cuts \the [src]'s safety bolts and removes the plating."),
+				SPAN_NOTICE("[visual_actor(user)] cuts \the [src]'s safety bolts and removes the plating."),
 				SPAN_NOTICE("You cut \the [src]'s safety bolts and remove the plating.")
 			)
 			new /obj/item/stack/material/steel(get_turf(src), 5)

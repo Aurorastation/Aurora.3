@@ -98,8 +98,8 @@
 			to_chat(user, SPAN_WARNING("Access denied."))
 			return
 		if(ckey || client)
-			user.visible_message(SPAN_WARNING("\The [user] swipes [user.get_pronoun("his")] ID card through \the [src] shutting it down."),
-								SPAN_NOTICE("You swipe your ID over \the [src], shutting it down! You can swipe it again to make it search for a new intelligence."))
+			user.visible_message(SPAN_WARNING("\The [visual_actor(user)] swipes [user.get_pronoun("his")] ID card through \the [visual_actor(src)] shutting it down."),
+								SPAN_NOTICE("You swipe your ID over \the [visual_actor(src)], shutting it down! You can swipe it again to make it search for a new intelligence."))
 			shut_down()
 			return
 		if(seeking_player)
@@ -109,8 +109,8 @@
 			to_chat(user, SPAN_WARNING("The interface is fried, and a distressing burned smell wafts from the robot's interior. You're not rebooting this one."))
 			return
 
-		user.visible_message(SPAN_WARNING("\The [user] swipes [user.get_pronoun("his")] ID card through \the [src], attempting to reboot it."),
-							SPAN_WARNING("You swipe your ID card through \the [src], attempting to reboot it."))
+		user.visible_message(SPAN_WARNING("\The [visual_actor(user)] swipes [user.get_pronoun("his")] ID card through \the [visual_actor(src)], attempting to reboot it."),
+							SPAN_WARNING("You swipe your ID card through \the [visual_actor(src)], attempting to reboot it."))
 		request_player()
 		return
 	..()

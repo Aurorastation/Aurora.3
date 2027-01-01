@@ -208,7 +208,7 @@
 	if(!(attacking_item.item_flags & ITEM_FLAG_NO_BLUDGEON) && (user.a_intent == I_HURT) && fragile && (attacking_item.force > fragile))
 		if(do_after(user, 1 SECOND, src))
 			if(!QDELETED(src))
-				visible_message(SPAN_WARNING("[user] smashes [src] with \a [attacking_item]!"), visible_message_flags = LOCAL_MESSAGE)
+				visible_message(SPAN_WARNING("[visual_actor(user)] smashes [src] with \a [attacking_item]!"), visible_message_flags = LOCAL_MESSAGE)
 				user.do_attack_animation(src)
 				audible_message(SPAN_WARNING("\The [src] shatters with a resounding crash!"), audible_message_flags = LOCAL_MESSAGE)
 				playsound(get_turf(src), 'sound/effects/projectile_impact/ion_any.ogg', 70, 1)

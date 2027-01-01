@@ -17,7 +17,8 @@
 	var/obj/item/photo/latest_photo
 	var/picture_number = 1
 	var/current_name = "photo"
-	var/current_description = ""
+	/// Null uses the viewer's automatic photo description; text is a written override.
+	var/current_description
 	var/current_caption = ""
 	var/error
 	var/next_capture_time = 0
@@ -51,7 +52,7 @@
 /datum/computer_file/program/pda_camera/ui_data(mob/user)
 	var/list/data = list(
 		"name" = current_name,
-		"description" = current_description,
+		"description" = get_current_description(user),
 		"caption" = current_caption,
 		"error" = error,
 		"hasPrinter" = !!computer?.nano_printer,
@@ -86,7 +87,7 @@
 	latest_photo = new_photo
 	latest_photo.forceMove(internal_camera)
 	current_name = "photo[picture_number++]"
-	current_description = copytext_char(latest_photo.picture_desc || "A photograph captured with a PDA.", 1, 129)
+	current_description = null
 	current_caption = ""
 	error = null
 	internal_camera.do_photo_sound()
@@ -127,7 +128,9 @@
 		return FALSE
 	var/datum/computer_file/image/image_file = new()
 	image_file.filename = file_name
-	image_file.filedesc = current_description
+	image_file.filedesc = get_current_description()
+	if(isnull(current_description))
+		image_file.anonymous_filedesc = copytext_char(latest_photo.anonymous_picture_desc || "You cannot recognize the faces in this photo.", 1, 129)
 	image_file.stored_icon = icon(latest_photo.img)
 	image_file.author_ckey = user.ckey
 	if(!computer.hard_drive.store_file(image_file))
@@ -150,7 +153,9 @@
 		return FALSE
 	var/datum/computer_file/image/temporary_image = new()
 	temporary_image.filename = current_caption || current_name
-	temporary_image.filedesc = current_description
+	temporary_image.filedesc = get_current_description()
+	if(isnull(current_description))
+		temporary_image.anonymous_filedesc = copytext_char(latest_photo.anonymous_picture_desc || "You cannot recognize the faces in this photo.", 1, 129)
 	temporary_image.stored_icon = latest_photo.img
 	temporary_image.author_ckey = user.ckey
 	var/result = computer.nano_printer.print_image(temporary_image, user)
@@ -160,6 +165,14 @@
 		return FALSE
 	error = null
 	return TRUE
+
+/// Resolve automatic visual details per viewer, without changing written descriptions.
+/datum/computer_file/program/pda_camera/proc/get_current_description(mob/viewer)
+	if(!isnull(current_description))
+		return current_description
+	if(!latest_photo)
+		return ""
+	return copytext_char(latest_photo.get_picture_description(viewer) || "A photograph captured with a PDA.", 1, 129)
 
 #undef PDA_CAMERA_CAPTURE_COOLDOWN
 #undef PDA_CAMERA_MAX_RANGE

@@ -37,11 +37,11 @@
 		return .
 
 	if (!astype(target, /mob)?.client)
-		to_chat(owner, SPAN_NOTICE("[target] cannot receive a blessing."))
+		to_chat(owner, SPAN_NOTICE("[target?.get_name_for(owner)] cannot receive a blessing."))
 		return .
 
 	if (get_dist(owner, target) >= 2)
-		to_chat(owner, SPAN_NOTICE("You must be adjacent to [target] to offer them a blessing."))
+		to_chat(owner, SPAN_NOTICE("You must be adjacent to [target.get_name_for(owner)] to offer them a blessing."))
 		return .
 
 	// StrongDMM for whatever ungodly reason can't tell that this proc won't block the caller.
@@ -53,7 +53,7 @@
 	var/blessing_type = tgui_alert(owner.client, "What type of chat message would you like to use for your blessing?", "Say Type", list("Say", "Whisper", "Emote"))
 	if (!blessing_type)
 		return
-	var/blessing_text = tgui_input_text(owner, "Write what you wish to say as a blessing for [target].", "Offer Blessing")
+	var/blessing_text = tgui_input_text(owner, "Write what you wish to say as a blessing for [target.get_name_for(owner)].", "Offer Blessing")
 	if (!blessing_text)
 		to_chat(owner, SPAN_NOTICE("You have stopped speaking."))
 		return
@@ -62,7 +62,7 @@
 		return
 
 	if (get_dist(owner, target) >= 2)
-		to_chat(owner, SPAN_NOTICE("[target] is too far away to receive a blessing."))
+		to_chat(owner, SPAN_NOTICE("[target.get_name_for(owner)] is too far away to receive a blessing."))
 		to_chat(target, SPAN_NOTICE("[owner] tried to offer a blessing, but you were too far away to receive it."))
 		return
 
@@ -79,7 +79,7 @@
 	if (blessing_type != "Emote")
 		var/datum/say_message/msg = owner.build_say_message(blessing_text)
 		if (!listener_understands_speech(owner, target, msg))
-			to_chat(owner, SPAN_NOTICE("[target] cannot understand your blessing."))
+			to_chat(owner, SPAN_NOTICE("[target.get_name_for(owner)] cannot understand your blessing."))
 			return
 
 	var/datum/component/skill/ministry/ministry_skill = owner.GetComponent(MINISTRY_SKILL_COMPONENT)
@@ -100,7 +100,7 @@
 		return
 
 	if (tgui_alert(target.client, "Would you like to accept the morale modifier from [owner]'s blessing?", "Accept Blessing", list("Yes", "No")) != "Yes")
-		to_chat(owner, SPAN_NOTICE("[target] has refused your blessing."))
+		to_chat(owner, SPAN_NOTICE("[target.get_name_for(owner)] has refused your blessing."))
 		return
 
 	if (QDELETED(target) || QDELETED(owner))

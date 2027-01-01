@@ -46,10 +46,10 @@
 	user.do_attack_animation(src, used_item = attacking_item)
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	if(attacking_item.force < 10)
-		user.visible_message(SPAN_WARNING("[user] harmlessly attacks \the [src] with \the [attacking_item]."),
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] harmlessly attacks \the [src] with \the [attacking_item]."),
 								SPAN_WARNING("You attack \the [src] with \the [attacking_item], but it bounces off without doing any damage."))
 	else
-		user.visible_message(SPAN_WARNING("[user] attacks \the [src] with \the [attacking_item]."),
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] attacks \the [src] with \the [attacking_item]."),
 								SPAN_WARNING("You attack \the [src] with \the [attacking_item]."))
 		damage_field(attacking_item.force / 10)
 
@@ -58,7 +58,7 @@
 		if(H.species.can_shred(H))
 			H.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 			H.do_attack_animation(src)
-			H.visible_message(SPAN_WARNING("[H] shreds \the [src]!"), SPAN_WARNING("You shred \the [src]!"))
+			H.visible_message(SPAN_WARNING("[visual_actor(H)] shreds \the [src]!"), SPAN_WARNING("You shred \the [src]!"))
 			damage_field(1)
 			return
 	to_chat(H, SPAN_WARNING("You touch \the [src], and it repulses your hand."))

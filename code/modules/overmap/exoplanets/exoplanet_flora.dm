@@ -138,7 +138,7 @@
 		if(sampled)
 			to_chat(user, SPAN_WARNING("You have already taken a sample from \the [src]."))
 			return
-		user.visible_message(SPAN_NOTICE("\The [user] begins taking a cutting from \the [src]."), SPAN_NOTICE("You begin taking a cutting from \the [src]."))
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] begins taking a cutting from \the [src]."), SPAN_NOTICE("You begin taking a cutting from \the [src]."))
 		if(do_after(user, 1 SECOND, src))
 			playsound(src, 'sound/items/Wirecutter.ogg', 25, 1)
 			seed.harvest(user, 0, 1)

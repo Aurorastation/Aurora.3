@@ -1202,7 +1202,7 @@
 		var/turf/target = A.random_space()
 		to_chat(AM, SPAN_WARNING("Bluespace energy teleports you somewhere else!"))
 		do_teleport(AM, target)
-		AM.visible_message("\The [AM] phases in!", visible_message_flags = (ismob(AM) ? NONE : LOCAL_MESSAGE))
+		AM.visible_message("\The [visual_actor(AM)] phases in!", visible_message_flags = (ismob(AM) ? NONE : LOCAL_MESSAGE))
 
 /datum/chemical_reaction/slime/bluespace_crystal
 	name = "Slime Bluespace Crystal"
@@ -1522,7 +1522,7 @@
 	..()
 	for(var/mob/living/carbon/slime/slime in viewers(get_turf(holder.my_atom), null))
 		slime.rabid = TRUE
-		slime.visible_message(SPAN_WARNING("[icon2html(slime, viewers(get_turf(slime)))] \The [slime] is driven into a frenzy!"))
+		slime.visible_message(SPAN_WARNING("[icon2html(slime, viewers(get_turf(slime)))] \The [visual_actor(slime)] is driven into a frenzy!"))
 
 /datum/chemical_reaction/slime/nightshade
 	name = "Slime Nightshade"

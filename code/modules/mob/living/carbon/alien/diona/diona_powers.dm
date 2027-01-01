@@ -14,7 +14,7 @@
 		if(!Adjacent(H) || !H.client)
 			continue
 		if(!H.client)
-			to_chat(src, SPAN_WARNING("The gestalt [H] seems to not have a mind, we can't merge with them..."))
+			to_chat(src, SPAN_WARNING("The gestalt [H.get_name_for(src)] seems to not have a mind, we can't merge with them..."))
 			continue
 		if(is_diona(H) == DIONA_WORKER)
 			choices += H
@@ -31,19 +31,19 @@
 	if(!istype(H) || !Adjacent(H))
 		return FALSE
 
-	to_chat(src, SPAN_WARNING("Requesting consent from [H]"))
+	to_chat(src, SPAN_WARNING("Requesting consent from [H.get_name_for(src)]"))
 	var/r = tgui_alert(H, "[src] wishes to join your collective, and become a part of your gestalt. If you accept they will become an equal part of you, though you will remain in control.", "[src] wishes to join you", list("Welcome!", "No, leave us.."))
 	if(r != "Welcome!")
-		to_chat(src, SPAN_WARNING("[H.name] has rejected your wish to merge!"))
+		to_chat(src, SPAN_WARNING("[H.get_name_for(src)] has rejected your wish to merge!"))
 		return FALSE
 
-	H.visible_message(SPAN_WARNING("[H] starts absorbing [src] into its body."), SPAN_WARNING("You start absorbing [src]. This will take 15 seconds and both of you must remain still."), SPAN_WARNING("You hear a strange, alien, sucking noise."))
+	H.visible_message(SPAN_WARNING("[visual_actor(H)] starts absorbing [visual_actor(src)] into its body."), SPAN_WARNING("You start absorbing [visual_actor(src)]. This will take 15 seconds and both of you must remain still."), SPAN_WARNING("You hear a strange, alien, sucking noise."))
 	to_chat(src, SPAN_NOTICE("You feel yourself slowly becoming part of something greater, remain still to finish."))
 	face_atom(H)
 	H.face_atom(get_turf(src))
 	if(do_mob(src, H, 150, needhand = FALSE))
 		if(!Adjacent(H) || !isturf(loc)) //The loc check prevents us from absorbing the same nymph multiple times at once
-			to_chat(src, SPAN_WARNING("Something went wrong while trying to merge into [H], cancelling."))
+			to_chat(src, SPAN_WARNING("Something went wrong while trying to merge into [H.get_name_for(src)], cancelling."))
 			return FALSE
 
 		gestalt = H
@@ -52,13 +52,13 @@
 		sleep(2) //Altering the verbs list takes some time and it wont complete after the nymph is moved in. This sleep is necessary
 		to_chat(H, SPAN_NOTICE("You feel your being twine with that of \the [src] as it merges with your biomass."))
 		H.status_flags |= PASSEMOTES
-		to_chat(src, SPAN_NOTICE("You feel your being twine with that of \the [H] as you merge with its biomass."))
+		to_chat(src, SPAN_NOTICE("You feel your being twine with that of \the [H.get_name_for(src)] as you merge with its biomass."))
 		for(var/obj/O in src.contents)
 			drop_from_inventory(O)
 		hat = null
 		src.forceMove(H)
 	else
-		to_chat(src, SPAN_WARNING("Something went wrong while trying to merge into [H], cancelling."))
+		to_chat(src, SPAN_WARNING("Something went wrong while trying to merge into [H.get_name_for(src)], cancelling."))
 		return FALSE
 	return TRUE
 
@@ -102,7 +102,7 @@
 			to_chat(src, SPAN_WARNING("\The [D] must remain close to the collective if [D.get_pronoun("he")] wishes to be part of us."))
 			return
 
-	src.visible_message(SPAN_WARNING("[src] starts absorbing [D] into its body."), SPAN_WARNING("You start absorbing [D]. This will take 15 seconds and both of you must remain still."), SPAN_WARNING("You hear a strange, alien, sucking noise."))
+	src.visible_message(SPAN_WARNING("[visual_actor(src)] starts absorbing [visual_actor(D)] into its body."), SPAN_WARNING("You start absorbing [visual_actor(D)]. This will take 15 seconds and both of you must remain still."), SPAN_WARNING("You hear a strange, alien, sucking noise."))
 	to_chat(D, SPAN_NOTICE("You feel yourself slowly becoming part of something greater, remain still to finish."))
 	face_atom(D)
 	D.face_atom(get_turf(src))
@@ -198,16 +198,16 @@
 	var/types = donor.find_type()
 
 	if(types & TYPE_SYNTHETIC)
-		visible_message(SPAN_DANGER("[src] attempts to bite into [donor.name] but leaps back in surprise as its fangs hit metal."), SPAN_DANGER("You attempt to sink your fangs into [donor.name] and get a faceful of unyielding steel as the force breaks several fine protrusions in your mouth."))
+		visible_message(SPAN_DANGER("[visual_actor(src)] attempts to bite into [visual_actor(donor, donor.name)] but leaps back in surprise as its fangs hit metal."), SPAN_DANGER("You attempt to sink your fangs into [visual_actor(donor, donor.name)] and get a faceful of unyielding steel as the force breaks several fine protrusions in your mouth."))
 		donor.adjustBruteLoss(2)
 		adjustBruteLoss(15) //biting metal hurts!
 	else if (isanimal(donor) && (types & TYPE_ORGANIC) && donor.stat != DEAD)
-		visible_message(SPAN_DANGER("[src] bites into [donor.name] and drains some of their blood."), SPAN_DANGER("You bite into [donor.name] and drain some of their blood."))
+		visible_message(SPAN_DANGER("[visual_actor(src)] bites into [visual_actor(donor, donor.name)] and drains some of their blood."), SPAN_DANGER("You bite into [visual_actor(donor, donor.name)] and drain some of their blood."))
 		to_chat(src, SPAN_DANGER("This simple creature has insufficient intelligence for you to learn anything!"))
 		donor.adjustBruteLoss(4)
 		adjustNutritionLoss(-20)
 	else if (types & TYPE_WEIRD)
-		visible_message(SPAN_DANGER("[src] attempts to bite into [donor.name] but passes right through it!."), SPAN_DANGER("You attempt to sink your fangs into [donor.name] but pass right through it!"))
+		visible_message(SPAN_DANGER("[visual_actor(src)] attempts to bite into [visual_actor(donor, donor.name)] but passes right through it!."), SPAN_DANGER("You attempt to sink your fangs into [visual_actor(donor, donor.name)] but pass right through it!"))
 	else if (ishuman(donor))
 		var/datum/dionastats/DS = get_dionastats()
 		if(DS)
@@ -362,6 +362,6 @@
 	if(hat)
 		src.drop_from_inventory(hat)
 		hat = null
-		visible_message(SPAN_WARNING("[src] removes their hat!"))
+		visible_message(SPAN_WARNING("[visual_actor(src)] removes their hat!"))
 	else
 		to_chat(src, SPAN_WARNING("You have no hat!"))

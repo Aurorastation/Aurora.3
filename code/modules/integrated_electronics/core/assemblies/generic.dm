@@ -303,7 +303,7 @@
 	playsound(src.loc, 'sound/machines/click.ogg', 75, 1)
 
 	user.visible_message(
-		"\The [user] attaches \the [src] to the wall.",
+		"\The [visual_actor(user)] attaches \the [src] to the wall.",
 		SPAN_NOTICE("You attach \the [src] to the wall."),
 		"<span class='italics'>You hear clicking.</span>"
 	)

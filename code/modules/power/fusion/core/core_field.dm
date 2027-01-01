@@ -526,7 +526,7 @@
 			if(skip_obstacle)
 				continue
 
-			AM.visible_message(SPAN_DANGER("The field buckles visibly around \the [AM]!"), visible_message_flags = (ismob(AM) ? NONE : LOCAL_MESSAGE))
+			AM.visible_message(SPAN_DANGER("The field buckles visibly around \the [visual_actor(AM)]!"), visible_message_flags = (ismob(AM) ? NONE : LOCAL_MESSAGE))
 			tick_instability += rand(10,25)
 			AM.emp_act(EMP_LIGHT)
 

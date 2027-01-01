@@ -157,6 +157,26 @@
 				var/datum/component/skill/tenacity/tenacity = skill_comp
 				tenacity.quirk_skill_modifier += delta
 
+/singleton/quirk/face_blindness
+	name = "Face Blindness"
+	description = "You cannot recognize other people by their faces. On examination, their worn ID can still identify them. Security and medical HUDs with an NTNet connection can identify people with matching records, and voice recognition is unaffected."
+	category = /singleton/quirk_category/sensory
+	selections = list("Everyone", "Other species")
+	/// Add new recognition policies here; presentation code is shared by all variants.
+	var/list/recognition_types = list(
+		"Everyone" = /datum/component/face_blindness,
+		"Other species" = /datum/component/face_blindness/other_species
+	)
+
+/singleton/quirk/face_blindness/on_spawn(mob/living/carbon/human/character, selection)
+	..()
+	var/recognition_type = recognition_types[selection]
+	if(recognition_type)
+		character.AddComponent(recognition_type)
+
+/singleton/quirk/face_blindness/get_description(datum/preferences/preferences)
+	return "[description] Choose Everyone to affect all other people, or Other species to recognize members of your own overarching species normally (including its subspecies)."
+
 /singleton/quirk/nearsighted
 	slot_cost = 0
 	name = "Nearsightedness"

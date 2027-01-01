@@ -395,8 +395,8 @@ GLOBAL_LIST_INIT(golem_types, list(
 	if(istype(P, /obj/projectile/energy) || istype(P, /obj/projectile/beam))
 		var/reflectchance = 50 - round(P.damage/3)
 		if(prob(reflectchance))
-			H.visible_message(SPAN_DANGER("The [P.name] gets reflected by [H]!"), \
-							SPAN_DANGER("The [P.name] gets reflected by [H]!"))
+			H.visible_message(SPAN_DANGER("The [P.name] gets reflected by [visual_actor(H)]!"), \
+							SPAN_DANGER("The [P.name] gets reflected by [visual_actor(H)]!"))
 
 			// Find a turf near or on the original location to bounce to
 			if(P.starting)
@@ -601,8 +601,8 @@ GLOBAL_LIST_INIT(golem_types, list(
 	if(istype(P, /obj/projectile/energy) || istype(P, /obj/projectile/beam))
 		var/reflectchance = 80 - round(P.damage/3)
 		if(prob(reflectchance))
-			H.visible_message(SPAN_DANGER("The [P.name] gets reflected by [H]!"), \
-							SPAN_DANGER("The [P.name] gets reflected by [H]!"))
+			H.visible_message(SPAN_DANGER("The [P.name] gets reflected by [visual_actor(H)]!"), \
+							SPAN_DANGER("The [P.name] gets reflected by [visual_actor(H)]!"))
 
 			// Find a turf near or on the original location to bounce to
 			if(P.starting)
@@ -695,7 +695,7 @@ GLOBAL_LIST_INIT(golem_types, list(
 		return
 
 /datum/species/golem/sand/proc/glassify(var/mob/living/carbon/human/H)
-	H.visible_message(SPAN_WARNING("\The [H] vitrifies into a glass construct!"))
+	H.visible_message(SPAN_WARNING("\The [visual_actor(H)] vitrifies into a glass construct!"))
 	H.set_species(SPECIES_GOLEM_GLASS)
 
 /datum/species/golem/plastic

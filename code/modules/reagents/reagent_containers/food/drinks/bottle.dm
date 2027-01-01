@@ -41,7 +41,7 @@
 		var/throw_dist = get_dist(get_turf(M), get_turf(src))
 		if(throwingdatum.speed >= throw_speed && smash_check(throw_dist)) //not as reliable as smashing directly
 			if(reagents)
-				hit_atom.visible_message(SPAN_NOTICE("The contents of \the [src] splash all over [hit_atom]!"), visible_message_flags = (ismob(hit_atom) ? NONE : LOCAL_MESSAGE))
+				hit_atom.visible_message(SPAN_NOTICE("The contents of \the [src] splash all over [visual_actor(hit_atom)]!"), visible_message_flags = (ismob(hit_atom) ? NONE : LOCAL_MESSAGE))
 				reagents.splash(hit_atom, reagents.total_volume)
 			src.smash(loc, hit_atom)
 
@@ -170,15 +170,15 @@
 	var/mob/living/carbon/human/H = target_mob
 	if(istype(H) && H.headcheck(target_zone))
 		var/obj/item/organ/affecting = H.get_organ(target_zone) //headcheck should ensure that affecting is not null
-		user.visible_message(SPAN_DANGER("[user] smashes [src] into [H]'s [affecting.name]!"))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] smashes [src] into [visual_actor(H)]'s [affecting.name]!"))
 		if(weaken_duration)
 			target_mob.apply_effect(min(weaken_duration, 5), WEAKEN, blocked) // Never weaken more than a flash!
 	else
-		user.visible_message(SPAN_DANGER("\The [user] smashes [src] into [target_mob]!"))
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] smashes [src] into [visual_actor(target_mob)]!"))
 
 	//The reagents in the bottle splash all over the target_mob, thanks for the idea Nodrak
 	if(reagents)
-		user.visible_message(SPAN_NOTICE("The contents of \the [src] splash all over [target_mob]!"))
+		user.visible_message(SPAN_NOTICE("The contents of \the [src] splash all over [visual_actor(target_mob)]!"))
 		reagents.splash(target_mob, reagents.total_volume)
 
 	//Finally, smash the bottle. This kills (qdel) the bottle.
@@ -414,7 +414,7 @@
 		return open(user, sabrage = TRUE, froth_severity = severity_to_pass)
 	else //you dun goofed
 		user.visible_message(
-			SPAN_DANGER("[user] fumbles the sabrage and cuts [src] in half, spilling it over themselves!"), \
+			SPAN_DANGER("[visual_actor(user)] fumbles the sabrage and cuts [src] in half, spilling it over themselves!"), \
 			SPAN_DANGER("You fail your stunt and cut [src] in half, spilling it over you!"), \
 			"You hear spilling."
 			)
@@ -432,12 +432,12 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/champagne/open(mob/user, var/sabrage, var/froth_severity)
 	if(!sabrage)
-		user.visible_message(SPAN_DANGER("[user] loosens the cork of [src] causing it to pop out of the bottle with great force."), \
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] loosens the cork of [src] causing it to pop out of the bottle with great force."), \
 								SPAN_GOOD("You elegantly loosen the cork of [src] causing it to pop out of the bottle with great force."), \
 								"You can hear a pop.")
 	else
 		sabraged = TRUE
-		user.visible_message(SPAN_DANGER("[user] cleanly slices off the cork of [src], causing it to fly off the bottle with great force."), \
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] cleanly slices off the cork of [src], causing it to fly off the bottle with great force."), \
 								SPAN_GOOD("You elegantly slice the cork off of [src], causing it to fly off the bottle with great force."), \
 								"You can hear a pop.")
 

@@ -184,6 +184,7 @@ SUBSYSTEM_DEF(overlays)
 		overlays = atom_overlay_cache
 	else
 		LIST_RESIZE(overlays, 0)
+	SEND_SIGNAL(src, COMSIG_ATOM_OVERLAYS_UPDATED)
 
 
 /// Clears the atom's overlay cache(s) and queues an update if needed. Use CLEAR_TARGET_* flags.

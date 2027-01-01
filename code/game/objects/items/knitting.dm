@@ -97,7 +97,7 @@
 		return
 	var/type_path = name2knit[knit_name]
 
-	user.visible_message("<b>[user]</b> begins knitting something soft and cozy.")
+	user.visible_message("<b>[visual_actor(user)]</b> begins knitting something soft and cozy.")
 	working = TRUE
 	update_icon()
 
@@ -114,7 +114,7 @@
 	ball = null
 	working = FALSE
 	update_icon()
-	user.visible_message("<b>[user]</b> finishes working on \the [S].")
+	user.visible_message("<b>[visual_actor(user)]</b> finishes working on \the [S].")
 
 /obj/item/yarn
 	name = "ball of yarn"

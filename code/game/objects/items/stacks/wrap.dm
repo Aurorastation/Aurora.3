@@ -54,7 +54,7 @@
 			G.add_fingerprint(user)
 			attacking_item.add_fingerprint(user)
 			src.add_fingerprint(user)
-			user.visible_message("\The [user] wraps \the [attacking_item] into \a [G].", SPAN_NOTICE("You wrap \the [attacking_item] into \a [G], leaving [amount] of \the [src] remaining."))
+			user.visible_message("\The [visual_actor(user)] wraps \the [attacking_item] into \a [G].", SPAN_NOTICE("You wrap \the [attacking_item] into \a [G], leaving [amount] of \the [src] remaining."))
 			update_icon()
 		if(src.amount <= 0)
 			new /obj/item/c_tube(src.loc)
@@ -152,7 +152,7 @@
 			O.add_fingerprint(usr)
 			src.add_fingerprint(usr)
 			src.amount -= 1
-			user.visible_message("\The [user] wraps \a [target] with \a [src].",\
+			user.visible_message("\The [visual_actor(user)] wraps \a [target] with \a [src].",\
 			SPAN_NOTICE("You wrap \the [target], leaving [amount] units of paper on \the [src]."),\
 			"You hear someone taping paper around a small object.")
 			playsound(loc, 'sound/items/package_wrap.ogg', 50, 1)
@@ -166,7 +166,7 @@
 			P.sortTag = wrapping_tag
 			O.forceMove(P)
 			src.amount -= 3
-			user.visible_message("\The [user] wraps \a [target] with \a [src].",\
+			user.visible_message("\The [visual_actor(user)] wraps \a [target] with \a [src].",\
 			SPAN_NOTICE("You wrap \the [target], leaving [amount] units of paper on \the [src]."),\
 			"You hear someone taping paper around a large object.")
 			playsound(loc, 'sound/items/package_wrap.ogg', 50, 1)
@@ -182,7 +182,7 @@
 			P.sortTag = wrapping_tag
 			O.forceMove(P)
 			src.amount -= 3
-			user.visible_message("\The [user] wraps \a [target] with \a [src].",\
+			user.visible_message("\The [visual_actor(user)] wraps \a [target] with \a [src].",\
 			SPAN_NOTICE("You wrap \the [target], leaving [amount] units of paper on \the [src]."),\
 			"You hear someone taping paper around a large object.")
 			playsound(loc, 'sound/items/package_wrap.ogg', 50, 1)

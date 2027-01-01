@@ -228,7 +228,7 @@
 
 	target.apply_effect(3 * amplification, WEAKEN)
 	playsound(target.loc, 'sound/weapons/push_connect.ogg', 50, 1, -1)
-	target.visible_message(SPAN_DANGER("[user] hurls [target] to the floor!"))
+	target.visible_message(SPAN_DANGER("[visual_actor(user)] hurls [visual_actor(target)] to the floor!"))
 	target.throw_at(get_edge_target_turf(user, user.dir), floor(1.5 * amplification), amplification / 2)
 	return TRUE
 
@@ -237,7 +237,7 @@
 		return FALSE
 
 	playsound(target.loc, 'sound/weapons/push_connect.ogg', 50, 1, -1)
-	target.visible_message(SPAN_DANGER("[user] shoves, sending [target] flying!"))
+	target.visible_message(SPAN_DANGER("[visual_actor(user)] shoves, sending [visual_actor(target)] flying!"))
 	target.throw_at(get_edge_target_turf(user, user.dir), floor(2.5 * amplification), amplification)
 	target.apply_effect(floor(amplification / 2), WEAKEN, target.get_blocked_ratio(user.zone_sel.selecting, DAMAGE_BRUTE, damage = 10 * amplification) * 100)
 	return TRUE
@@ -315,7 +315,7 @@
 
 	if(prob(50) && (user.a_intent == I_HURT))
 		playsound(user, 'sound/weapons/beartrap_shut.ogg', 50, 1, -1)
-		user.visible_message(SPAN_DANGER("\The [user] slams \the [L] away with \the [src]!"))
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] slams \the [visual_actor(L)] away with \the [src]!"))
 		var/T = get_turf(user)
 		spark(T, 3, GLOB.alldirs)
 		L.throw_at(get_edge_target_turf(loc, loc.dir), 5, 1)
@@ -472,7 +472,7 @@
 
 		else
 			var/turf/T = get_turf(user)
-			user.visible_message(SPAN_DANGER("\The [user] crackles with energy!"))
+			user.visible_message(SPAN_DANGER("\The [visual_actor(user)] crackles with energy!"))
 			var/obj/projectile/beam/tesla/LE = new (T)
 
 			LE.preparePixelProjectile(A, user)

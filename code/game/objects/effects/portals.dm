@@ -80,7 +80,7 @@
 
 /obj/effect/portal/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/bluespace_neutralizer))
-		user.visible_message("<b>[user]</b> collapses \the [src] with \the [attacking_item].", SPAN_NOTICE("You collapse \the [src] with \the [attacking_item]."))
+		user.visible_message("<b>[visual_actor(user)]</b> collapses \the [src] with \the [attacking_item].", SPAN_NOTICE("You collapse \the [src] with \the [attacking_item]."))
 		qdel(src)
 		return TRUE
 	return ..()
@@ -120,7 +120,7 @@
 			if(do_teleport(M, target, precision))
 				has_teleported = TRUE
 	if(!has_teleported)
-		visible_message(SPAN_WARNING("\The [src] oscillates violently as \the [movable] comes into contact with it, and collapses! Seems like the rift was unstable..."), visible_message_flags = LOCAL_MESSAGE)
+		visible_message(SPAN_WARNING("\The [src] oscillates violently as \the [visual_actor(movable)] comes into contact with it, and collapses! Seems like the rift was unstable..."), visible_message_flags = LOCAL_MESSAGE)
 		qdel(src)
 	return has_teleported
 

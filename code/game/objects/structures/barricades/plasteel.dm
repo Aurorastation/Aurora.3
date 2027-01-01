@@ -94,7 +94,7 @@
 	if(world.time < next_flip)
 		balloon_alert(user, "flipped too recently")
 		return TRUE
-	user.visible_message(SPAN_NOTICE("[user] [closed ? "raises" : "lowers"] [src]."), SPAN_NOTICE("You [closed ? "raise" : "lower"] [src]."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] [closed ? "raises" : "lowers"] [src]."), SPAN_NOTICE("You [closed ? "raise" : "lower"] [src]."))
 	toggle_closed(!closed)
 	return TRUE
 

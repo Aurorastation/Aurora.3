@@ -117,13 +117,13 @@
 		to_chat(user, SPAN_WARNING("You cannot pull someone out from under a table while standing on one yourself!"))
 		return TRUE
 	if(user.get_active_hand())
-		to_chat(user, SPAN_WARNING("You need an empty active hand to grab [target]."))
+		to_chat(user, SPAN_WARNING("You need an empty active hand to grab [target.get_name_for(user)]."))
 		return TRUE
 	if(target.anchored || target.buckled_to)
-		to_chat(user, SPAN_WARNING("You cannot drag [target] out while [target.get_pronoun("he")] [target.get_pronoun("is")] secured in place."))
+		to_chat(user, SPAN_WARNING("You cannot drag [target.get_name_for(user)] out while [target.get_pronoun("he")] [target.get_pronoun("is")] secured in place."))
 		return TRUE
 	if(user.is_pacified())
-		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target]!"))
+		to_chat(user, SPAN_NOTICE("You don't want to risk hurting [target.get_name_for(user)]!"))
 		return TRUE
 	if(!user.can_grab(target, user.get_target_zone()) || !target.can_be_grabbed(user, user.get_target_zone()))
 		return TRUE
@@ -131,8 +131,8 @@
 	if(QDELETED(grab))
 		return TRUE
 	user.visible_message(
-		SPAN_WARNING("[user] reaches beneath \the [src] and pulls [target] out from under it!"),
-		SPAN_WARNING("You reach beneath \the [src] and pull [target] out from under it!")
+		SPAN_WARNING("[visual_actor(user)] reaches beneath \the [src] and pulls [visual_actor(target)] out from under it!"),
+		SPAN_WARNING("You reach beneath \the [src] and pull [visual_actor(target)] out from under it!")
 	)
 	target.forceMove(get_turf(user))
 	return TRUE
@@ -149,7 +149,7 @@
 
 	if (user && anything_moved)
 		user.visible_message(
-		SPAN_NOTICE("[user] kicks everything off [src]."),
+		SPAN_NOTICE("[visual_actor(user)] kicks everything off [src]."),
 		SPAN_NOTICE("You kick everything off [src].")
 		)
 
@@ -214,11 +214,11 @@
 					H.last_special = world.time
 					switch(H.a_intent)
 						if(I_GRAB)
-							H.visible_message(SPAN_NOTICE("[H] knocks on the table!"))
+							H.visible_message(SPAN_NOTICE("[visual_actor(H)] knocks on the table!"))
 							playsound(src, 'sound/effects/table_knock.ogg', 50)
 						if(I_HURT)
 							H.do_attack_animation(src)
-							H.visible_message(SPAN_WARNING("[H] slams [H.get_pronoun("his")] hand on the table!"))
+							H.visible_message(SPAN_WARNING("[visual_actor(H)] slams [H.get_pronoun("his")] hand on the table!"))
 							playsound(src, 'sound/effects/table_slam.ogg', 50)
 							if(material.hardness > 15) //15 wood, 60 steel
 								var/obj/item/organ/external/hand/hand = H.zone_sel.selecting
@@ -252,7 +252,7 @@
 		return 1
 
 	if(carpeted && attacking_item.tool_behaviour == TOOL_CROWBAR)
-		user.visible_message(SPAN_NOTICE("\The [user] removes the carpet from \the [src]."),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] removes the carpet from \the [src]."),
 								SPAN_NOTICE("You remove the carpet from \the [src]."))
 		new /obj/item/stack/tile/carpet(loc)
 		carpeted = 0
@@ -262,7 +262,7 @@
 	if(!carpeted && material && istype(attacking_item, /obj/item/stack/tile/carpet))
 		var/obj/item/stack/tile/carpet/C = attacking_item
 		if(C.use(1))
-			user.visible_message(SPAN_NOTICE("\The [user] adds \the [C] to \the [src]."),
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] adds \the [C] to \the [src]."),
 									SPAN_NOTICE("You add \the [C] to \the [src]."))
 			carpeted = 1
 			queue_icon_update()
@@ -291,7 +291,7 @@
 			to_chat(user, SPAN_NOTICE("You begin reparing damage to \the [src]."))
 			if(!attacking_item.use_tool(src, user, 20, volume = 50) || !F.use(1, user))
 				return
-			user.visible_message(SPAN_NOTICE("\The [user] repairs some damage to \the [src]."),
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] repairs some damage to \the [src]."),
 									SPAN_NOTICE("You repair some damage to \the [src]."))
 			health = max(health+(maxhealth/5), maxhealth) // 20% repair per application
 			return 1
@@ -316,7 +316,7 @@
 		blade.spark_system.queue()
 		playsound(src.loc, 'sound/weapons/blade.ogg', 50, 1)
 		playsound(src.loc, SFX_SPARKS, 50, 1)
-		user.visible_message(SPAN_DANGER("\The [src] was sliced apart by [user]!"))
+		user.visible_message(SPAN_DANGER("\The [src] was sliced apart by [visual_actor(user)]!"))
 		break_to_parts()
 		return
 
@@ -335,11 +335,11 @@
 					if(D.get_amount() < 1)
 						to_chat(user, SPAN_WARNING("You need one sheet of [material.display_name] to repair \the [src]."))
 						return
-					user.visible_message("<b>[user]</b> begins to repair \the [src].", SPAN_NOTICE("You begin to repair \the [src]."))
+					user.visible_message("<b>[visual_actor(user)]</b> begins to repair \the [src].", SPAN_NOTICE("You begin to repair \the [src]."))
 					if(do_after(user, 2 SECONDS) && health < maxhealth)
 						if(D.use(1))
 							health = maxhealth
-							visible_message("<b>[user]</b> repairs \the [src].", SPAN_NOTICE("You repair \the [src]."), visible_message_flags = LOCAL_MESSAGE)
+							visible_message("<b>[visual_actor(user)]</b> repairs \the [src].", SPAN_NOTICE("You repair \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 				return
 
 	place_item(attacking_item, user, params)

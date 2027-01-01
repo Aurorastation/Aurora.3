@@ -172,7 +172,7 @@
 	if(!ismob(M))
 		deadman_trigger()
 	else if(prob(20))
-		M.visible_message(SPAN_DANGER("\The [M]'s finger twitches a bit over \the [src]'s deadman switch!"))
+		M.visible_message(SPAN_DANGER("\The [visual_actor(M)]'s finger twitches a bit over \the [src]'s deadman switch!"))
 	return
 
 /obj/item/assembly/signaler/AltClick(mob/user)
@@ -184,7 +184,7 @@
 /obj/item/assembly/signaler/proc/deadman_trigger(var/mob/user)
 	if(deadman) //If its not activated, there is no point in triggering it
 		if(user)
-			visible_message(SPAN_DANGER("\The [user] releases \the [src]'s deadman switch!"), visible_message_flags = LOCAL_MESSAGE)
+			visible_message(SPAN_DANGER("\The [visual_actor(user)] releases \the [src]'s deadman switch!"), visible_message_flags = LOCAL_MESSAGE)
 		else
 			visible_message(SPAN_DANGER("\The [src]'s deadman switch is released!"), visible_message_flags = LOCAL_MESSAGE)
 		signal()
@@ -206,14 +206,14 @@
 	deadman = TRUE
 	START_PROCESSING(SSprocessing, src)
 	log_and_message_admins("is threatening to trigger a signaler deadman's switch")
-	user.visible_message(SPAN_WARNING("[user] presses and holds \the [src]'s deadman switch..."))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)] presses and holds \the [src]'s deadman switch..."))
 	to_chat(user, SPAN_WARNING("You are now holding \the [src]'s deadman switch. Dropping, putting the device away, or being hit will activate the signaller."))
 	to_chat(user, SPAN_NOTICE("To deactivate it, make sure to press the verb again."))
 
 /obj/item/assembly/signaler/proc/deadman_deactivate(var/mob/user)
 	deadman = FALSE
 	STOP_PROCESSING(SSprocessing, src)
-	user.visible_message(SPAN_NOTICE("\The [user] secures and releases \the [src]'s deadman switch..."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] secures and releases \the [src]'s deadman switch..."))
 
 /obj/item/assembly/signaler/Destroy()
 	if(SSradio)

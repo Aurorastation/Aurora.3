@@ -75,7 +75,7 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 			if(BP_HEAD, BP_MOUTH, BP_EYES)
 				// Induce blurriness
 				if(pain_message)
-					target.visible_message(SPAN_DANGER("[target] looks momentarily disoriented."),
+					target.visible_message(SPAN_DANGER("[visual_actor(target)] looks momentarily disoriented."),
 											SPAN_DANGER("You see stars."))
 
 				target.apply_effect(attack_damage*2, EYE_BLUR, armor)
@@ -85,35 +85,35 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 				if(inv_slot?.holding)
 					// Disarm left hand
 					//Urist McAssistant dropped the macguffin with a scream just sounds odd. Plus it doesn't work with NO_PAIN
-					target.visible_message(SPAN_DANGER("\The [inv_slot.holding] was knocked right out of [target]'s grasp!"))
+					target.visible_message(SPAN_DANGER("\The [inv_slot.holding] was knocked right out of [visual_actor(target)]'s grasp!"))
 					target.drop_from_inventory(inv_slot.holding)
 			if(BP_CHEST)
 				if(!target.lying)
 					var/turf/T = get_step(get_turf(target), get_dir(get_turf(user), get_turf(target)))
 					if(!T.density)
 						step(target, get_dir(get_turf(user), get_turf(target)))
-						target.visible_message(SPAN_DANGER("[pick("[target] was sent flying backward!", "[target] staggers back from the impact!")]"))
+						target.visible_message(SPAN_DANGER("[pick("[visual_actor(target)] was sent flying backward!", "[visual_actor(target)] staggers back from the impact!")]"))
 					else
-						target.visible_message(SPAN_DANGER("[target] slams into [T]!"))
+						target.visible_message(SPAN_DANGER("[visual_actor(target)] slams into [T]!"))
 					if(prob(50))
 						target.set_dir(REVERSE_DIR(target.dir))
 					target.apply_effect(attack_damage * 0.4, WEAKEN, armor)
 			if(BP_GROIN)
 				if(pain_message)
-					target.visible_message(SPAN_WARNING("[target] looks like [target.get_pronoun("he")] [target.get_pronoun("is")] in pain!"),
+					target.visible_message(SPAN_WARNING("[visual_actor(target)] looks like [target.get_pronoun("he")] [target.get_pronoun("is")] in pain!"),
 											SPAN_WARNING("[(target.gender=="female") ? "Oh god that hurt!" : "Oh no, that REALLY hurt!"]"))
 
 				target.apply_effects(stutter = attack_damage * 2, agony = attack_damage* 3, blocked = (armor * 100))
 			if(BP_L_LEG, BP_L_FOOT, BP_R_LEG, BP_R_FOOT)
 				if(!target.lying)
 					if(pain_message)
-						target.visible_message(SPAN_WARNING("[target] gives way slightly."))
+						target.visible_message(SPAN_WARNING("[visual_actor(target)] gives way slightly."))
 					target.apply_effect(attack_damage*3, DAMAGE_PAIN, armor)
 	else if(attack_damage >= 5 && !(target == user) && (stun_chance + attack_damage * 5 >= 100) && armor < 1) // Chance to get the usual throwdown as well (25% standard chance)
 		if(!target.lying)
-			target.visible_message(SPAN_DANGER("[target] [pick("slumps", "falls", "drops")] down to the ground!"))
+			target.visible_message(SPAN_DANGER("[visual_actor(target)] [pick("slumps", "falls", "drops")] down to the ground!"))
 		else
-			target.visible_message(SPAN_DANGER("[target] has been weakened!"))
+			target.visible_message(SPAN_DANGER("[visual_actor(target)] has been weakened!"))
 		target.apply_effect(3, WEAKEN, armor*100)
 
 /datum/unarmed_attack/proc/show_attack(var/mob/living/carbon/human/user, var/mob/living/target, var/zone, var/attack_damage)
@@ -135,18 +135,18 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 	if(!affecting)
 		return
 
-	user.visible_message(SPAN_WARNING("[user] [pick(attack_verb)] [target] in the [affecting]!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)] [pick(attack_verb)] [visual_actor(target)] in the [affecting]!"))
 	playsound(user.loc, attack_sound, 25, 1, -1)
 
 /datum/unarmed_attack/proc/show_attack_simple(var/mob/living/carbon/human/user, var/mob/living/target, var/zone)
-	user.visible_message(SPAN_WARNING("[user] [pick(attack_verb)] [target] in the [zone]!"))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)] [pick(attack_verb)] [visual_actor(target)] in the [zone]!"))
 	playsound(user.loc, attack_sound, 25, 1, -1)
 
 /datum/unarmed_attack/proc/handle_eye_attack(var/mob/living/carbon/human/user, var/mob/living/carbon/human/target)
 	var/obj/item/organ/internal/eyes/eyes = target.get_eyes()
 	eyes.take_damage(rand(3,4), 1)
 
-	user.visible_message(SPAN_DANGER("[user] presses [user.get_pronoun("his")] [eye_attack_text] into [target]'s [eyes.name]!"))
+	user.visible_message(SPAN_DANGER("[visual_actor(user)] presses [user.get_pronoun("his")] [eye_attack_text] into [visual_actor(target)]'s [eyes.name]!"))
 	to_chat(target, SPAN_DANGER("You experience[(!target.can_feel_pain())? "" : " immense pain as you feel" ] [eye_attack_text_victim] being pressed into your [eyes.name][(!target.can_feel_pain())? "." : "!"]"))
 
 /datum/unarmed_attack/proc/damage_flags()
@@ -196,7 +196,7 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 	attack_damage = clamp(attack_damage, 1, 5) // We expect damage input of 1 to 5 for this proc. But we leave this check juuust in case.
 
 	if(target == user)
-		user.visible_message(SPAN_DANGER("[user] [pick(attack_verb)] [user.get_pronoun("himself")] in the [organ]!"))
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] [pick(attack_verb)] [user.get_pronoun("himself")] in the [organ]!"))
 		return 0
 
 	if(!target.lying)
@@ -205,31 +205,31 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 				// ----- HEAD ----- //
 				switch(attack_damage)
 					if(1 to 2)
-						user.visible_message(SPAN_DANGER("[user] slapped [target] across [target.get_pronoun("his")] cheek!"))
+						user.visible_message(SPAN_DANGER("[visual_actor(user)] slapped [visual_actor(target)] across [target.get_pronoun("his")] cheek!"))
 					if(3 to 4)
 						user.visible_message(pick(
-							40; SPAN_DANGER("[user] [pick(attack_verb)] [target] in the head!"),
-							30; SPAN_DANGER("[user] struck [target] in the head[pick("", " with a closed fist")]!"),
-							30; SPAN_DANGER("[user] threw a hook against [target]'s head!")
+							40; SPAN_DANGER("[visual_actor(user)] [pick(attack_verb)] [visual_actor(target)] in the head!"),
+							30; SPAN_DANGER("[visual_actor(user)] struck [visual_actor(target)] in the head[pick("", " with a closed fist")]!"),
+							30; SPAN_DANGER("[visual_actor(user)] threw a hook against [visual_actor(target)]'s head!")
 							))
 					if(5)
 						user.visible_message(pick(
-							30; SPAN_DANGER("[user] gave [target] a resounding [pick("slap", "punch")] to the face!"),
-							40; SPAN_DANGER("[user] smashed [user.get_pronoun("his")] [pick(attack_noun)] into [target]'s face!"),
-							30; SPAN_DANGER("[user] gave a strong blow against [target]'s jaw!")
+							30; SPAN_DANGER("[visual_actor(user)] gave [visual_actor(target)] a resounding [pick("slap", "punch")] to the face!"),
+							40; SPAN_DANGER("[visual_actor(user)] smashed [user.get_pronoun("his")] [pick(attack_noun)] into [visual_actor(target)]'s face!"),
+							30; SPAN_DANGER("[visual_actor(user)] gave a strong blow against [visual_actor(target)]'s jaw!")
 							))
 			else
 				// ----- BODY ----- //
 				switch(attack_damage)
-					if(1 to 2)	user.visible_message(SPAN_DANGER("[user] threw a glancing punch at [target]'s [organ]!"))
-					if(1 to 4)	user.visible_message(SPAN_DANGER("[user] [pick(attack_verb)] [target] in [target.get_pronoun("his")] [organ]!"))
+					if(1 to 2)	user.visible_message(SPAN_DANGER("[visual_actor(user)] threw a glancing punch at [visual_actor(target)]'s [organ]!"))
+					if(1 to 4)	user.visible_message(SPAN_DANGER("[visual_actor(user)] [pick(attack_verb)] [visual_actor(target)] in [target.get_pronoun("his")] [organ]!"))
 					if(5)
 						user.visible_message(pick(
-							50; SPAN_DANGER("[user] smashed [user.get_pronoun("his")] [pick(attack_noun)] into [target]'s [organ]!"),
-							50; SPAN_DANGER("[user] landed a striking [pick(attack_noun)] on [target]'s [organ]!")
+							50; SPAN_DANGER("[visual_actor(user)] smashed [user.get_pronoun("his")] [pick(attack_noun)] into [visual_actor(target)]'s [organ]!"),
+							50; SPAN_DANGER("[visual_actor(user)] landed a striking [pick(attack_noun)] on [visual_actor(target)]'s [organ]!")
 							))
 	else
-		user.visible_message(SPAN_DANGER("[user] [pick("punched", "threw a punch against", "struck", "slammed their [pick(attack_noun)] into")] [target]'s [organ]!")) //why do we have a separate set of verbs for lying targets?
+		user.visible_message(SPAN_DANGER("[visual_actor(user)] [pick("punched", "threw a punch against", "struck", "slammed their [pick(attack_noun)] into")] [visual_actor(target)]'s [organ]!")) //why do we have a separate set of verbs for lying targets?
 
 /datum/unarmed_attack/palm // attacking with a fist generally gives higher DPS, this is for style points
 	attack_verb = list("smacked")	// Empty hand hurt intent verb.
@@ -290,9 +290,9 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 	attack_damage = clamp(attack_damage, 1, 5)
 
 	switch(attack_damage)
-		if(1 to 2)	user.visible_message(SPAN_DANGER("[user] threw [target] a glancing [pick(attack_noun)] to the [organ]!")) //it's not that they're kicking lightly, it's that the kick didn't quite connect
-		if(3 to 4)	user.visible_message(SPAN_DANGER("[user] [pick(attack_verb)] [target] in [target.get_pronoun("his")] [organ]!"))
-		if(5)		user.visible_message(SPAN_DANGER("[user] landed a strong [pick(attack_noun)] against [target]'s [organ]!"))
+		if(1 to 2)	user.visible_message(SPAN_DANGER("[visual_actor(user)] threw [visual_actor(target)] a glancing [pick(attack_noun)] to the [organ]!")) //it's not that they're kicking lightly, it's that the kick didn't quite connect
+		if(3 to 4)	user.visible_message(SPAN_DANGER("[visual_actor(user)] [pick(attack_verb)] [visual_actor(target)] in [target.get_pronoun("his")] [organ]!"))
+		if(5)		user.visible_message(SPAN_DANGER("[visual_actor(user)] landed a strong [pick(attack_noun)] against [visual_actor(target)]'s [organ]!"))
 
 /datum/unarmed_attack/stomp
 	attack_verb = list("stomped")
@@ -338,8 +338,8 @@ GLOBAL_LIST_EMPTY(sparring_attack_cache)
 	attack_damage = clamp(attack_damage, 1, 5)
 
 	switch(attack_damage)
-		if(1 to 4)	user.visible_message(SPAN_DANGER("[pick("[user] stomped on", "[user] slammed [user.get_pronoun("his")] [shoes ? copytext(shoes.name, 1, -1) : "foot"] down onto")] [target]'s [organ]!"))
-		if(5)		user.visible_message(SPAN_DANGER("[pick("[user] landed a powerful stomp on", "[user] stomped down hard on", "[user] slammed [user.get_pronoun("his")] [shoes ? copytext(shoes.name, 1, -1) : "foot"] down hard onto")] [target]'s [organ]!")) //Devastated lol. No. We want to say that the stomp was powerful or forceful, not that it /wrought devastation/
+		if(1 to 4)	user.visible_message(SPAN_DANGER("[pick("[visual_actor(user)] stomped on", "[visual_actor(user)] slammed [user.get_pronoun("his")] [shoes ? copytext(shoes.name, 1, -1) : "foot"] down onto")] [visual_actor(target)]'s [organ]!"))
+		if(5)		user.visible_message(SPAN_DANGER("[pick("[visual_actor(user)] landed a powerful stomp on", "[visual_actor(user)] stomped down hard on", "[visual_actor(user)] slammed [user.get_pronoun("his")] [shoes ? copytext(shoes.name, 1, -1) : "foot"] down hard onto")] [visual_actor(target)]'s [organ]!")) //Devastated lol. No. We want to say that the stomp was powerful or forceful, not that it /wrought devastation/
 
 /datum/unarmed_attack/pain_strike
 	damage_type = DAMAGE_PAIN

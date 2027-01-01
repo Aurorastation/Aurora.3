@@ -22,5 +22,5 @@
 	if(!.)
 		return FALSE
 
-	owner.visible_message(SPAN_NOTICE("\The [owner]'s hair begins to rapidly shift in shape and length."))
+	owner.visible_message(SPAN_NOTICE("\The [visual_actor(owner)]'s hair begins to rapidly shift in shape and length."))
 	owner.change_appearance(APPEARANCE_ALL_HAIR, owner)

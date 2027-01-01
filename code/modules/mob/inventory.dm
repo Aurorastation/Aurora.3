@@ -538,7 +538,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 		var/grabber_strength = get_lift_capacity()
 		var/target_mass = M.get_effective_mass()
 		if(target_mass > grabber_strength)
-			to_chat(src, SPAN_WARNING("[M] is heavier (or more unwieldy) than your limit of [grabber_strength]kg, you cannot throw them!"))
+			to_chat(src, SPAN_WARNING("[M.get_name_for(src)] is heavier (or more unwieldy) than your limit of [grabber_strength]kg, you cannot throw them!"))
 			return
 
 		item = M
@@ -548,7 +548,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 		var/turf/end_T = get_turf(target)
 		if(start_T && end_T)
 			if(is_pacified())
-				to_chat(src, SPAN_NOTICE("You gently let go of [M]."))
+				to_chat(src, SPAN_NOTICE("You gently let go of [M.get_name_for(src)]."))
 				qdel(G)
 				M.forceMove(loc)
 				return TRUE
@@ -618,7 +618,7 @@ GLOBAL_LIST_INIT(slot_equipment_priority, list(
 	//actually throw it!
 	if(item)
 		reset_pixel_shift()
-		src.visible_message(SPAN_WARNING("[src] throws \a [item]."))
+		src.visible_message(SPAN_WARNING("[visual_actor(src)] throws \a [visual_actor(item)]."))
 		if(!src.lastarea)
 			src.lastarea = get_area(src.loc)
 		if((istype(src.loc, /turf/space)) || (src.lastarea.has_gravity() == 0))

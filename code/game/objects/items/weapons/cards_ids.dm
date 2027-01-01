@@ -289,7 +289,7 @@
 /obj/item/card/id/proc/id_flash(var/mob/user, var/add_text = "", var/blind_add_text = "")
 	/// Or some other distance - could be defined as a var on the ID.
 	var/list/id_viewers = viewers(3, user)
-	var/message = "<b>[user]</b> flashes [user.get_pronoun("his")] [icon2html(src, id_viewers)] [src.name]."
+	var/message = "<b>[visual_actor(user)]</b> flashes [user.get_pronoun("his")] [icon2html(src, id_viewers)] [src.name]."
 	var/blind_message = "You flash your [icon2html(src, id_viewers)] [src.name]."
 	if(add_text != "")
 		message += " [add_text]"
@@ -305,21 +305,21 @@
 		var/mob/living/carbon/human/target_human = target_mob
 
 		if(dna_hash == ID_CARD_UNSET && ishuman(user))
-			var/response = tgui_alert(user, "This ID card has not been imprinted with biometric data. Would you like to imprint [target_human]'s now?", "Biometric Imprinting", list("Yes", "No"))
+			var/response = tgui_alert(user, "This ID card has not been imprinted with biometric data. Would you like to imprint [target_human.get_name_for(user)]'s now?", "Biometric Imprinting", list("Yes", "No"))
 			if (response == "Yes")
 				if(!user.Adjacent(target_human) || user.restrained() || user.lying || user.stat)
-					to_chat(user, SPAN_WARNING("You must remain adjacent to [target_human] to scan their biometric data."))
+					to_chat(user, SPAN_WARNING("You must remain adjacent to [target_human.get_name_for(user)] to scan their biometric data."))
 					return FALSE
 
 				if(target_human.gloves)
-					to_chat(user, SPAN_WARNING("\The [target_human] is wearing gloves."))
+					to_chat(user, SPAN_WARNING("\The [target_human.get_name_for(user)] is wearing gloves."))
 					return FALSE
 
-				user.visible_message("[user] tries to take \the [target_human]'s prints to scan their biometric data to the card.")
+				user.visible_message("[visual_actor(user)] tries to take \the [visual_actor(target_human)]'s prints to scan their biometric data to the card.")
 
 				if(user != target_human && do_after(user, 5 SECOND) && !target_human.lying)
 					if(target_human.a_intent != "help" || target_human.restrained())
-						user.visible_message(SPAN_DANGER("\The [user] tries to take prints from \the [target_human], but they move away."))
+						user.visible_message(SPAN_DANGER("\The [visual_actor(user)] tries to take prints from \the [visual_actor(target_human)], but they move away."))
 						return FALSE
 
 				var/has_hand
@@ -334,7 +334,7 @@
 					to_chat(user, SPAN_WARNING("They don't have any hands."))
 					return TRUE
 
-				user.visible_message("[user] imprints [src] with \the [target_human]'s biometrics.")
+				user.visible_message("[visual_actor(user)] imprints [src] with \the [visual_actor(target_human)]'s biometrics.")
 
 				mob_id = WEAKREF(target_human)
 				blood_type = target_human.dna.b_type

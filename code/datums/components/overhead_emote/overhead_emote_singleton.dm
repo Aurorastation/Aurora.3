@@ -15,13 +15,13 @@ ABSTRACT_TYPE(/singleton/overhead_emote)
 /singleton/overhead_emote/proc/start_emote(var/mob/parent, var/mob/victim)
 	var/others_message
 	if(victim)
-		others_message = "<b>[parent]</b> lifts their hand to [emote_description] [victim]!"
+		others_message = "<b>[visual_actor(parent)]</b> lifts their hand to [emote_description] [visual_actor(victim)]!"
 	else
-		others_message = "<b>[parent]</b> lifts their hand for a [emote_description]!"
+		others_message = "<b>[visual_actor(parent)]</b> lifts their hand for a [emote_description]!"
 
 	var/self_message
 	if(victim)
-		self_message = SPAN_NOTICE("You lift your hand to [emote_description] [victim]!")
+		self_message = SPAN_NOTICE("You lift your hand to [emote_description] [visual_actor(victim)]!")
 	else
 		self_message = SPAN_NOTICE("You lift your hand for a [emote_description]!")
 
@@ -35,8 +35,8 @@ ABSTRACT_TYPE(/singleton/overhead_emote)
 		fail_emote(reciprocator, original, original_emote_component, original_emote, reciprocating_emote_path)
 		return
 
-	var/others_message = "<b>[reciprocator]</b> lifts their to meet [original]'s, delivering a stunning [emote_description]!"
-	var/self_message = SPAN_NOTICE("You lift your hand to meet [original]'s, delivering a stunning [emote_description]!")
+	var/others_message = "<b>[visual_actor(reciprocator)]</b> lifts their to meet [visual_actor(original)]'s, delivering a stunning [emote_description]!"
+	var/self_message = SPAN_NOTICE("You lift your hand to meet [visual_actor(original)]'s, delivering a stunning [emote_description]!")
 	reciprocator.visible_message(others_message, self_message)
 
 	INVOKE_ASYNC(reciprocator, TYPE_PROC_REF(/atom/movable, do_attack_animation), original)
@@ -50,8 +50,8 @@ ABSTRACT_TYPE(/singleton/overhead_emote)
 /singleton/overhead_emote/proc/fail_emote(var/mob/reciprocator, var/mob/original, var/datum/component/overhead_emote/original_emote_component, var/singleton/overhead_emote/original_emote, var/fail_emote_path)
 	var/singleton/overhead_emote/fail_emote = GET_SINGLETON(fail_emote_path)
 
-	var/others_message = "<b>[reciprocator]</b> lifts their to meet [original]'s, who was expecting a [original_emote.emote_description], but received a [fail_emote.emote_description] instead."
-	var/self_message = SPAN_NOTICE("You lift your hand to meet [original]'s, who was expecting a [original_emote.emote_description], but received a [fail_emote.emote_description] instead.")
+	var/others_message = "<b>[visual_actor(reciprocator)]</b> lifts their to meet [visual_actor(original)]'s, who was expecting a [original_emote.emote_description], but received a [fail_emote.emote_description] instead."
+	var/self_message = SPAN_NOTICE("You lift your hand to meet [visual_actor(original)]'s, who was expecting a [original_emote.emote_description], but received a [fail_emote.emote_description] instead.")
 	reciprocator.visible_message(others_message, self_message)
 
 	INVOKE_ASYNC(reciprocator, TYPE_PROC_REF(/atom/movable, do_attack_animation), original)

@@ -144,7 +144,7 @@
 
 	if (istype(attacking_item, /obj/item) && user.a_intent == "harm")
 		if (attacking_item.force >= 18)
-			user.visible_message(SPAN_DANGER("[user] bashes [src] with [attacking_item]!"),
+			user.visible_message(SPAN_DANGER("[visual_actor(user)] bashes [src] with [attacking_item]!"),
 							SPAN_DANGER("You strike [src] with [attacking_item], damaging it!"))
 
 			takedamage(attacking_item.force)
@@ -153,7 +153,7 @@
 			sound_to_play = pick(list('sound/effects/sparks1.ogg', 'sound/effects/sparks2.ogg', 'sound/effects/sparks3.ogg', 'sound/effects/sparks4.ogg'))
 			addtimer(CALLBACK(GLOBAL_PROC, /proc/playsound, loc, sound_to_play, 30, 1), 3, TIMER_CLIENT_TIME)
 		else
-			user.visible_message(SPAN_DANGER("[user] hits [src] with [attacking_item] but fails to damage it."), SPAN_WARNING("You hit [src] with [attacking_item], [attacking_item.force >= 10 ? "and it almost makes a dent!" : "but it appears to have no visible effect."]"))
+			user.visible_message(SPAN_DANGER("[visual_actor(user)] hits [src] with [attacking_item] but fails to damage it."), SPAN_WARNING("You hit [src] with [attacking_item], [attacking_item.force >= 10 ? "and it almost makes a dent!" : "but it appears to have no visible effect."]"))
 			playsound(loc, 'sound/weapons/Genhit.ogg', attacking_item.force*2.5, 1)
 		return TRUE
 
@@ -177,7 +177,7 @@
 			if (attacking_item.tool_behaviour == TOOL_WELDER)
 				var/obj/item/weldingtool/WT = attacking_item
 				if (WT.use(2, user))
-					user.visible_message(SPAN_NOTICE("[user] starts welding the metal shell of [src]."), SPAN_NOTICE("You start [hacked ? "repairing" : "welding open"] the metal covering of [src]."))
+					user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts welding the metal shell of [src]."), SPAN_NOTICE("You start [hacked ? "repairing" : "welding open"] the metal covering of [src]."))
 					playsound(loc, 'sound/items/Welder.ogg', 50, 1)
 					AddOverlays("overlay_welding")
 					if(WT.use_tool(src, user, 25, volume = 50))
@@ -293,7 +293,7 @@
 /obj/item/magnetic_lock/proc/attachto(var/obj/structure/machinery/door/airlock/newtarget, var/mob/user as mob)
 	if (!check_target(newtarget, user)) return
 
-	user.visible_message(SPAN_NOTICE("[user] starts mounting [src] onto [newtarget]."),
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] starts mounting [src] onto [newtarget]."),
 							SPAN_NOTICE("You begin mounting [src] onto [newtarget]."))
 
 	if (do_after(user, 3.5 SECONDS))
@@ -336,7 +336,7 @@
 		set_dir(REVERSE_DIR(direction))
 		status = STATUS_ACTIVE
 		attach(newtarget)
-		user.visible_message(SPAN_NOTICE("[user] attached [src] onto [newtarget] and flicks it on. The magnetic lock now seals [newtarget]."),
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] attached [src] onto [newtarget] and flicks it on. The magnetic lock now seals [newtarget]."),
 								SPAN_NOTICE("You attached [src] onto [newtarget] and switched on the magnetic lock."))
 		return
 

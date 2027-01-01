@@ -211,7 +211,7 @@
 		to_chat(user, SPAN_WARNING("Hold the extended connector next to an open case and an IPC or standalone positronic brain within cable reach."))
 		return
 	if(target != user)
-		user.visible_message(SPAN_NOTICE("[user] begins connecting \the [src]'s cable to [target]."), SPAN_NOTICE("You begin connecting the cable to [target]."))
+		user.visible_message(SPAN_NOTICE("[visual_actor(user)] begins connecting \the [src]'s cable to [visual_actor(target)]."), SPAN_NOTICE("You begin connecting the cable to [visual_actor(target)]."))
 		if(!do_after(user, 5 SECONDS, target, extra_checks = CALLBACK(src, PROC_REF(can_connect), user, target, connector)))
 			return
 	if(!can_connect(user, target, connector))
@@ -224,7 +224,7 @@
 	QDEL_NULL(cable_beam)
 	cable_beam = Beam(attached, "cable", 'icons/effects/beam.dmi', -1, 2, beam_datum_type = /datum/beam/held)
 	playsound(loc, 'sound/weapons/click.ogg', 25, TRUE)
-	user.visible_message(SPAN_NOTICE("[user] connects \the [src]'s cable to [target]."), SPAN_NOTICE("You connect the cable to [target]."))
+	user.visible_message(SPAN_NOTICE("[visual_actor(user)] connects \the [src]'s cable to [visual_actor(target)]."), SPAN_NOTICE("You connect the cable to [visual_actor(target)]."))
 	update_icon()
 	SStgui.update_uis(src)
 
@@ -291,7 +291,7 @@
 	if(attached)
 		if(!connection_valid())
 			if(!QDELETED(attached))
-				attached.visible_message(SPAN_WARNING("The memory wiper's cable disconnects from [attached]."), visible_message_flags = LOCAL_MESSAGE)
+				attached.visible_message(SPAN_WARNING("The memory wiper's cable disconnects from [visual_actor(attached)]."), visible_message_flags = LOCAL_MESSAGE)
 				to_chat(get_target_mob(attached), SPAN_WARNING("The memory wiper's cable disconnects."))
 			retract_cable()
 	else if(!anchored || !isturf(loc) || !Adjacent(cable) || (!isturf(cable.loc) && !ismob(cable.loc)))

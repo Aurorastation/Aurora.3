@@ -66,7 +66,7 @@
 	var/unlock_power = I.lock_picking_level
 	if(!unlock_power)
 		return 0
-	user.visible_message("\The [user] takes out \the [I], picking \the [holder]'s lock.")
+	user.visible_message("\The [visual_actor(user)] takes out \the [I], picking \the [visual_actor(holder)]'s lock.")
 	if(!do_after(user, pick_time, holder))
 		return 0
 	if(QDELETED(src) || QDELETED(holder) || (status ^ LOCK_LOCKED))

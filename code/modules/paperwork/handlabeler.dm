@@ -21,8 +21,8 @@
 	name_unlabel = ""
 	src.verbs -= PROC_REF(remove_label)
 
-	H.visible_message(SPAN_NOTICE("\The [H] removes the label from \the [src]."),
-		SPAN_NOTICE("You remove the label from \the [src]."))
+	H.visible_message(SPAN_NOTICE("\The [visual_actor(H)] removes the label from \the [visual_actor(src)]."),
+		SPAN_NOTICE("You remove the label from \the [visual_actor(src)]."))
 
 	return TRUE
 
@@ -81,8 +81,8 @@
 		spawn(1)
 			tray.update_icon()
 
-	user.visible_message("<b>[user]</b> labels [A] as <i>[label]</i>.", \
-							SPAN_NOTICE("You label [A] as <i>[label]</i>."))
+	user.visible_message("<b>[visual_actor(user)]</b> labels [visual_actor(A)] as <i>[label]</i>.", \
+							SPAN_NOTICE("You label [visual_actor(A)] as <i>[label]</i>."))
 
 	// Prevent label stacking from making name unrecoverable.
 	if (!A.name_unlabel)

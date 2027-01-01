@@ -59,9 +59,9 @@
 /obj/structure/ladder/attackby(obj/item/attacking_item, mob/user)
 	if(LAZYLEN(destroy_tools))
 		if(is_type_in_list(attacking_item, destroy_tools))
-			user.visible_message("<b>[user]</b> starts breaking down \the [src] with \the [attacking_item]!", SPAN_NOTICE("You start breaking down \the [src] with \the [attacking_item]."))
+			user.visible_message("<b>[visual_actor(user)]</b> starts breaking down \the [src] with \the [attacking_item]!", SPAN_NOTICE("You start breaking down \the [src] with \the [attacking_item]."))
 			if(do_after(user, 10 SECONDS, src, DO_REPAIR_CONSTRUCT))
-				user.visible_message("<b>[user]</b> breaks down \the [src] with \the [attacking_item]!", SPAN_NOTICE("You break down \the [src] with \the [attacking_item]."))
+				user.visible_message("<b>[visual_actor(user)]</b> breaks down \the [src] with \the [attacking_item]!", SPAN_NOTICE("You break down \the [src] with \the [attacking_item]."))
 				qdel(src)
 			return
 	attack_hand(user)
@@ -90,7 +90,7 @@
 
 	var/direction = target_ladder == target_up ? "up" : "down"
 
-	M.visible_message(SPAN_NOTICE("\The [M] begins climbing [direction] \the [src]!"),
+	M.visible_message(SPAN_NOTICE("\The [visual_actor(M)] begins climbing [direction] \the [src]!"),
 	"You begin climbing [direction] \the [src]!",
 	"You hear the grunting and clanging of a metal ladder being used.")
 
@@ -136,7 +136,7 @@
 	for(var/obj/item/grab/G as anything in get_active_grabs())
 		var/atom/movable/grabbed = G.grabbed
 		if(!QDELETED(grabbed) && grabbed.get_effective_mass() > get_lift_capacity())
-			to_chat(src, SPAN_WARNING("[grabbed] is too heavy for you to lift up \the [ladder]!"))
+			to_chat(src, SPAN_WARNING("[grabbed.get_name_for(src)] is too heavy for you to lift up \the [ladder]!"))
 			return FALSE
 	return TRUE
 
@@ -326,8 +326,8 @@
 	L.Weaken(2)
 	if(L.lying)
 		L.visible_message(
-			SPAN_ALERT("\The [L] steps off of [src] and faceplants onto [L.loc]."),
-			SPAN_DANGER("You step off [src] and faceplant onto [L.loc]."),
+			SPAN_ALERT("\The [visual_actor(L)] steps off of [src] and faceplants onto [visual_actor(L.loc)]."),
+			SPAN_DANGER("You step off [src] and faceplant onto [visual_actor(L.loc)]."),
 			SPAN_ALERT("You hear a thump.")
 		)
 

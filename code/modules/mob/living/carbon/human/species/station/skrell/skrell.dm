@@ -131,12 +131,12 @@
 				return
 			var/obj/item/organ/external/head = H.organs_by_name[BP_HEAD]
 			if(!head || istype(head, /obj/item/organ/external/stump))
-				to_chat(user, SPAN_WARNING("\The [H] doesn't have a head!"))
+				to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)] doesn't have a head!"))
 				return
 			var/obj/item/storage/internal/skrell/S = locate() in head
 			if(!S)
 				return
-			user.visible_message(SPAN_WARNING("\The [user] is trying to search \the [H]'s headtails!"))
+			user.visible_message(SPAN_WARNING("\The [visual_actor(user)] is trying to search \the [visual_actor(H)]'s headtails!"))
 			if(do_after(user, HUMAN_STRIP_DELAY, H, do_flags = DO_EQUIP))
 				if(!H.can_strip(user) || H.species != src || QDELETED(S) || H.organs_by_name[BP_HEAD] != head || S.loc != head)
 					return

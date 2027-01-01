@@ -33,7 +33,7 @@
 		to_chat(user, SPAN_WARNING("\The [src] isn't loaded!"))
 		return
 
-	user.visible_message("\The [user] thrusts \the [src] deep into \the [L]'s head, injecting something!")
+	user.visible_message("\The [visual_actor(user)] thrusts \the [src] deep into \the [visual_actor(L)]'s head, injecting something!")
 
 	if(mode == "somewhat")
 		L.faction = user.faction

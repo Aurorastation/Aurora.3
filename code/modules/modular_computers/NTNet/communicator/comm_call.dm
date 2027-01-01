@@ -278,7 +278,7 @@
 		return
 	if(!source_comm?.hologram_on || !(target_comm in source_comm.approved_holograms) || source_comm.get_projection_subject() != viewer || target_comm.get_projection_subject() != subject)
 		return
-	langchat_speech(message, list(viewer), additional_styles = list("emote", "langchat_small"), check_hearing = FALSE)
+	langchat_speech(viewer.obscure_visible_message(message), list(viewer), additional_styles = list("emote", "langchat_small"), check_hearing = FALSE)
 
 /obj/effect/overlay/hologram/communicator/proc/on_pixel_shift(mob/source)
 	SIGNAL_HANDLER

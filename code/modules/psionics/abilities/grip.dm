@@ -43,7 +43,7 @@
 		to_chat(user, SPAN_WARNING("You don't have a direct line of sight to \the [victim]!"))
 		return
 
-	user.visible_message(SPAN_WARNING("[user] squeezes [user.get_pronoun("his")] hand!"), SPAN_WARNING("You squeeze your hand to tighten the psionic force around [victim]."))
+	user.visible_message(SPAN_WARNING("[visual_actor(user)] squeezes [user.get_pronoun("his")] hand!"), SPAN_WARNING("You squeeze your hand to tighten the psionic force around [visual_actor(victim)]."))
 	log_and_message_admins("[key_name(owner)] has psionically crushed [victim]", owner, get_turf(owner))
 	to_chat(victim, SPAN_DANGER(FONT_HUGE("You are crushed by an invisible force!")))
 	victim.apply_damage(20, DAMAGE_BRUTE, armor_pen = 15, def_zone = BP_HEAD)
@@ -65,7 +65,7 @@
 		to_chat(user, SPAN_WARNING("You don't have a direct line of sight to \the [M]!"))
 		return
 
-	user.visible_message(SPAN_DANGER("[user] extends [user.get_pronoun("his")] arm and makes a grab motion towards [M]!"),
-						SPAN_DANGER("You extend your arm and grab [M] with your psionic energy!"))
+	user.visible_message(SPAN_DANGER("[visual_actor(user)] extends [user.get_pronoun("his")] arm and makes a grab motion towards [visual_actor(M)]!"),
+						SPAN_DANGER("You extend your arm and grab [visual_actor(M)] with your psionic energy!"))
 	to_chat(M, SPAN_DANGER("You feel an invisible force tighten around you!"))
 	victim = M

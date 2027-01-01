@@ -46,18 +46,18 @@
 	playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
 
 	if(user.on_fire)
-		user.visible_message(SPAN_WARNING("\The [user] tries to pat out \the [src]'s flames, but to no avail!"), SPAN_WARNING("You try to pat out [src]'s flames, but to no avail! Put yourself out first!"))
+		user.visible_message(SPAN_WARNING("\The [visual_actor(user)] tries to pat out \the [visual_actor(src)]'s flames, but to no avail!"), SPAN_WARNING("You try to pat out [visual_actor(src)]'s flames, but to no avail! Put yourself out first!"))
 		return TRUE
 
-	user.visible_message(SPAN_WARNING("\The [user] tries to pat out \the [src]'s flames!"), SPAN_WARNING("You try to pat out \the [src]'s flames! Hot!"))
+	user.visible_message(SPAN_WARNING("\The [visual_actor(user)] tries to pat out \the [visual_actor(src)]'s flames!"), SPAN_WARNING("You try to pat out \the [visual_actor(src)]'s flames! Hot!"))
 
 	if(!do_mob(user, src, 1.5 SECONDS))
 		return TRUE
 
 	if(user.IgniteMob(prob(10)))
-		user.visible_message(SPAN_DANGER("The fire spreads from [src] to [user]!"), SPAN_DANGER("The fire spreads to you!"))
+		user.visible_message(SPAN_DANGER("The fire spreads from [visual_actor(src)] to [visual_actor(user)]!"), SPAN_DANGER("The fire spreads to you!"))
 	else if (ExtinguishMob(1))
-		user.visible_message(SPAN_WARNING("[user] successfully pats out [src]'s flames."), SPAN_WARNING("You successfully pat out [src]'s flames."))
+		user.visible_message(SPAN_WARNING("[visual_actor(user)] successfully pats out [visual_actor(src)]'s flames."), SPAN_WARNING("You successfully pat out [visual_actor(src)]'s flames."))
 	return TRUE
 
 /mob/living/proc/try_awaken(mob/living/user)
@@ -77,8 +77,8 @@
 		if(human_src.bg)
 			to_chat(src, SPAN_WARNING("You sense some disturbance to your physical body, like someone is trying to wake you up."))
 		else if(!vr_mob)
-			user.visible_message(SPAN_NOTICE("[user] shakes [src] trying to wake [get_pronoun("him")] up!"), \
-								SPAN_NOTICE("You shake [src], but they do not respond... Maybe they have S.S.D?"))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] shakes [visual_actor(src)] trying to wake [get_pronoun("him")] up!"), \
+								SPAN_NOTICE("You shake [visual_actor(src)], but they do not respond... Maybe they have S.S.D?"))
 
 	else if(lying)
 		if(sleeping)
@@ -89,19 +89,19 @@
 		else if(istype(tapper))
 			tapper.help_up_offer = !tapper.help_up_offer
 			if(tapper.help_up_offer)
-				user.visible_message(SPAN_NOTICE("[user] holds a hand out to [src]."), SPAN_NOTICE("You hold a hand out to [src]."))
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] holds a hand out to [visual_actor(src)]."), SPAN_NOTICE("You hold a hand out to [visual_actor(src)]."))
 			else
-				user.visible_message(SPAN_WARNING("[user] retracts their hand from [src]."), SPAN_WARNING("You retract your hand from [src]."))
+				user.visible_message(SPAN_WARNING("[visual_actor(user)] retracts their hand from [visual_actor(src)]."), SPAN_WARNING("You retract your hand from [visual_actor(src)]."))
 
 	else
 		if(user.resting && istype(human_src))
 			if(human_src.help_up_offer)
-				user.visible_message(SPAN_NOTICE("[user] grabs onto [src]'s hand and is hoisted up."), SPAN_NOTICE("You grab onto [src]'s hand and are hoisted up."))
+				user.visible_message(SPAN_NOTICE("[visual_actor(user)] grabs onto [visual_actor(src)]'s hand and is hoisted up."), SPAN_NOTICE("You grab onto [visual_actor(src)]'s hand and are hoisted up."))
 				if(do_after(user, 0.5 SECONDS, incapacitation_flags = INCAPACITATION_DEFAULT & ~INCAPACITATION_FORCELYING))
 					user.resting = FALSE
 					human_src.help_up_offer = FALSE
 			else
-				user.visible_message(SPAN_WARNING("[user] grabs onto [src], trying to pull themselves up."), SPAN_WARNING("You grab onto [src], trying to pull yourself up."))
+				user.visible_message(SPAN_WARNING("[visual_actor(user)] grabs onto [visual_actor(src)], trying to pull themselves up."), SPAN_WARNING("You grab onto [visual_actor(src)], trying to pull yourself up."))
 				if(user.fire_stacks >= (fire_stacks + 3))
 					adjust_fire_stacks(1)
 					user.adjust_fire_stacks(-1)
@@ -125,7 +125,7 @@
 						return
 			tapper.species.tap(tapper, src)
 		else
-			user.visible_message(SPAN_NOTICE("[user] taps [src] to get [get_pronoun("his")] attention!"), SPAN_NOTICE("You tap [src] to get [get_pronoun("his")] attention!"))
+			user.visible_message(SPAN_NOTICE("[visual_actor(user)] taps [visual_actor(src)] to get [get_pronoun("his")] attention!"), SPAN_NOTICE("You tap [visual_actor(src)] to get [get_pronoun("his")] attention!"))
 
 	if(stat != DEAD)
 		AdjustParalysis(-3)

@@ -187,7 +187,7 @@
 		to_chat(usr, SPAN_WARNING("You have to cut the limb open first!"))
 		return
 	for(var/mob/O in viewers(M))
-		O.show_message(SPAN_NOTICE("\The [user] scans the wounds on [M.name]'s [S.name] with \the [src]"), 1)
+		O.show_message(SPAN_NOTICE("\The [visual_actor(user)] scans the wounds on [visual_actor(M, M.name)]'s [S.name] with \the [src]"), 1)
 
 	flick("autopsy-scan", src)
 	src.add_data(S)

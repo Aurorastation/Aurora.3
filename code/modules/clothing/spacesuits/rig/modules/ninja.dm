@@ -47,7 +47,7 @@
 
 	anim(get_turf(H), H, 'icons/effects/effects.dmi', "electricity", null, 20, null)
 
-	H.visible_message(SPAN_NOTICE("[H] vanishes into thin air!"), SPAN_NOTICE("You vanish into thin air!"))
+	H.visible_message(SPAN_NOTICE("[visual_actor(H)] vanishes into thin air!"), SPAN_NOTICE("You vanish into thin air!"))
 
 /obj/item/rig_module/stealth_field/deactivate()
 	if(!..())
@@ -61,7 +61,7 @@
 	anim(get_turf(H), H, 'icons/mob/mob.dmi', ,"uncloak", , H.dir)
 	anim(get_turf(H), H, 'icons/effects/effects.dmi', "electricity", null, 20, null)
 
-	H.visible_message(SPAN_NOTICE("[H] appears from thin air!"), SPAN_NOTICE("You appear from thin air!"))
+	H.visible_message(SPAN_NOTICE("[visual_actor(H)] appears from thin air!"), SPAN_NOTICE("You appear from thin air!"))
 	playsound(get_turf(H), 'sound/effects/stealthoff.ogg', 10, 1)
 
 /obj/item/rig_module/teleporter
@@ -392,7 +392,7 @@
 		if(M == user)
 			to_chat(M, SPAN_WARNING("Your hands are full."))
 		else
-			to_chat(user, SPAN_WARNING("[M]'s hands are full."))
+			to_chat(user, SPAN_WARNING("[M.get_name_for(user)]'s hands are full."))
 		deactivate()
 		return
 

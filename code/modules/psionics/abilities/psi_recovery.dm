@@ -24,7 +24,7 @@
 		return
 
 	var/mob/living/L = user
-	L.visible_message(SPAN_NOTICE("[user] puts [user.get_pronoun("his")] hands together and focuses..."),
+	L.visible_message(SPAN_NOTICE("[visual_actor(user)] puts [user.get_pronoun("his")] hands together and focuses..."),
 					SPAN_NOTICE("You put your hands together and begin focusing on recovering your psionic energy..."))
 	psi_recovery(user)
 

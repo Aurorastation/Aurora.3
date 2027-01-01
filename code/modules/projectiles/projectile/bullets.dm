@@ -377,7 +377,7 @@
 	var/mob/living/L = target
 
 	if(isanimal(target))
-		target.visible_message("[SPAN_BOLD("[target]")] twitches, foaming at the mouth.", visible_message_flags = (ismob(target) ? NONE : LOCAL_MESSAGE))
+		target.visible_message("[SPAN_BOLD("[visual_actor(target)]")] twitches, foaming at the mouth.", visible_message_flags = (ismob(target) ? NONE : LOCAL_MESSAGE))
 		L.apply_damage(35, DAMAGE_TOXIN) //temporary until simple_animal paralysis actually works.
 
 		//Determine in how long the mob will be put to rest, depending on its size

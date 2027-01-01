@@ -133,7 +133,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 		user.face_atom(selected_item)
 	var/reach_emote = selected_item ? "reaches out toward \the [selected_item]." : "extends an open palm."
 	var/self_emote = selected_item ? "You reach out toward \the [selected_item]." : "You extend an open palm."
-	user.visible_message(reach_emote, SPAN_DANGER(self_emote), visible_message_flags = EMOTE_MESSAGE | LOCAL_MESSAGE, emote_message = SPAN_DANGER("\The [user] [reach_emote]"))
+	user.visible_message(reach_emote, SPAN_DANGER(self_emote), visible_message_flags = EMOTE_MESSAGE | LOCAL_MESSAGE, emote_message = SPAN_DANGER("\The [visual_actor(user)] [reach_emote]"))
 	var/completed = do_after(user, 3 SECONDS, target)
 	channeling = FALSE
 	if(!completed || !can_activate_augment(user) || !isturf(user.loc))
@@ -161,15 +161,15 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 		if(caught || item_end != item_origin)
 			new /obj/effect/temp_visual/magattract_trace(item_origin, caught ? destination : item_end)
 		if(caught)
-			user.visible_message(SPAN_NOTICE("\The [selected_item] flies into \the [user]'s hand!"), SPAN_NOTICE("Your MagAttract pulls \the [selected_item] into your hand!"))
+			user.visible_message(SPAN_NOTICE("\The [selected_item] flies into \the [visual_actor(user)]'s hand!"), SPAN_NOTICE("Your MagAttract pulls \the [selected_item] into your hand!"))
 		else if(item_end != item_origin)
-			user.visible_message(SPAN_NOTICE("The air ripples as \the [selected_item] skids toward \the [user]."), SPAN_NOTICE("Your MagAttract pulls \the [selected_item] closer."))
+			user.visible_message(SPAN_NOTICE("The air ripples as \the [selected_item] skids toward \the [visual_actor(user)]."), SPAN_NOTICE("Your MagAttract pulls \the [selected_item] closer."))
 		else
 			to_chat(user, SPAN_NOTICE("Your MagAttract pulses, but \the [selected_item] stays put."))
 
 	if(pull_nearby)
 		new /obj/effect/shockwave(destination, pull_range, 2)
-		user.visible_message(SPAN_NOTICE("The air ripples outward from \the [user]'s palm!"), SPAN_NOTICE("You release a wide magnetic pulse!"), SPAN_NOTICE("You hear a sharp crack."))
+		user.visible_message(SPAN_NOTICE("The air ripples outward from \the [visual_actor(user)]'s palm!"), SPAN_NOTICE("You release a wide magnetic pulse!"), SPAN_NOTICE("You hear a sharp crack."))
 		for(var/atom/movable/nearby in view(pull_range, user))
 			if(nearby == user || !can_pull(nearby))
 				continue
@@ -181,7 +181,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 					var/atom/previous_location = subject.loc
 					pull_toward(subject, destination)
 					if(subject.loc != previous_location)
-						to_chat(subject, SPAN_WARNING("Something yanks you toward \the [user]!"))
+						to_chat(subject, SPAN_WARNING("Something yanks you toward \the [user.get_name_for(subject)]!"))
 	return TRUE
 
 /obj/item/organ/internal/augment/phoronic/magattract/proc/pull_toward(atom/movable/target, turf/destination)
@@ -501,7 +501,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 			new /obj/effect/temp_visual/phoronboost_afterimage(from, user.dir, user, "#79C8FF", round(echo * pixel_step_x), round(echo * pixel_step_y))
 	new /obj/effect/temp_visual/phoronboost_afterimage(origin, user.dir, user, "#D2F0FF", 0, 0, destination)
 
-	user.visible_message(SPAN_NOTICE("\The [user] moves in a blur, leaving a trail of ghostly blue afterimages!"), SPAN_NOTICE("Your overclocked reflexes carry you across the gap in a flash."))
+	user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] moves in a blur, leaving a trail of ghostly blue afterimages!"), SPAN_NOTICE("Your overclocked reflexes carry you across the gap in a flash."))
 	user.post_maneuver()
 	return TRUE
 
@@ -635,9 +635,9 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	victim.bloodstr.add_reagent(/singleton/reagent/toxin/organophoronic, 0.7)
 	owner.bloodstr?.add_reagent(/singleton/reagent/toxin/organophoronic, 0.28)
 	if(body_part)
-		user.visible_message(SPAN_DANGER("\The [user] sinks their fangs into \the [victim]'s [body_part.name]!"))
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] sinks their fangs into \the [visual_actor(victim)]'s [body_part.name]!"))
 	else
-		user.visible_message(SPAN_DANGER("\The [user] sinks their fangs into \the [victim]!"))
+		user.visible_message(SPAN_DANGER("\The [visual_actor(user)] sinks their fangs into \the [visual_actor(victim)]!"))
 	var/obj/item/organ/external/head = owner.get_organ(BP_HEAD)
 	if(head?.add_pain(15))
 		to_chat(user, SPAN_WARNING("Your jaw stings as some of the toxin leaks into your bloodstream."))

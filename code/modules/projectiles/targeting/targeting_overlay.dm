@@ -191,9 +191,9 @@
 		if(aiming_at == target)
 			return
 		cancel_aiming(TRUE)
-		owner.visible_message(SPAN_DANGER("\The [owner] turns \the [thing] on \the [target]!"))
+		owner.visible_message(SPAN_DANGER("\The [visual_actor(owner)] turns \the [thing] on \the [visual_actor(target)]!"))
 	else
-		owner.visible_message(SPAN_DANGER("\The [owner] aims \the [thing] at \the [target]!"))
+		owner.visible_message(SPAN_DANGER("\The [visual_actor(owner)] aims \the [thing] at \the [visual_actor(target)]!"))
 
 	if(owner.client)
 		owner.client.add_gun_icons()
@@ -254,7 +254,7 @@
 		playsound(get_turf(owner), 'sound/weapons/TargetOff.ogg', 50,1)
 	if(!no_message)
 		owner.visible_message(
-			SPAN_NOTICE("\The [owner] lowers \the [aiming_with]."),
+			SPAN_NOTICE("\The [visual_actor(owner)] lowers \the [aiming_with]."),
 			SPAN_NOTICE("You lower \the [aiming_with].")
 		)
 

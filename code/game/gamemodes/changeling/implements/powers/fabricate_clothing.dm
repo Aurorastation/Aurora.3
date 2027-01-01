@@ -84,7 +84,7 @@
 	if(ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		playsound(src, 'sound/effects/splat.ogg', 30, 1)
-		visible_message(SPAN_WARNING("[H] tears off [src]!"),
+		visible_message(SPAN_WARNING("[visual_actor(H)] tears off [src]!"),
 		SPAN_NOTICE("We remove [src]."), visible_message_flags = LOCAL_MESSAGE)
 		qdel(src)
 
@@ -113,7 +113,7 @@
 	if(ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		playsound(src, 'sound/effects/splat.ogg', 30, 1)
-		visible_message(SPAN_WARNING("[H] tears off [src]!"),
+		visible_message(SPAN_WARNING("[visual_actor(H)] tears off [src]!"),
 		SPAN_NOTICE("We remove [src]."), visible_message_flags = LOCAL_MESSAGE)
 		qdel(src)
 
@@ -141,7 +141,7 @@
 	if(ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		playsound(src, 'sound/effects/splat.ogg', 30, 1)
-		visible_message(SPAN_WARNING("[H] tears off [src]!"),
+		visible_message(SPAN_WARNING("[visual_actor(H)] tears off [src]!"),
 		SPAN_NOTICE("We remove [src]."), visible_message_flags = LOCAL_MESSAGE)
 		qdel(src)
 
@@ -169,7 +169,7 @@
 	if(ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		playsound(src, 'sound/effects/splat.ogg', 30, 1)
-		visible_message(SPAN_WARNING("[H] tears off [src]!"),
+		visible_message(SPAN_WARNING("[visual_actor(H)] tears off [src]!"),
 		SPAN_NOTICE("We remove [src]."), visible_message_flags = LOCAL_MESSAGE)
 		qdel(src)
 
@@ -197,7 +197,7 @@
 	if(ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		playsound(src, 'sound/effects/splat.ogg', 30, 1)
-		visible_message(SPAN_WARNING("[H] tears off [src]!"),
+		visible_message(SPAN_WARNING("[visual_actor(H)] tears off [src]!"),
 		SPAN_NOTICE("We remove [src]."), visible_message_flags = LOCAL_MESSAGE)
 		for(var/atom/movable/AM in src.contents) //Dump whatever's in the bag before deleting.
 			AM.forceMove(get_turf(loc))
@@ -228,7 +228,7 @@
 	if(ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		playsound(src, 'sound/effects/splat.ogg', 30, 1)
-		visible_message(SPAN_WARNING("[H] tears off [src]!"),
+		visible_message(SPAN_WARNING("[visual_actor(H)] tears off [src]!"),
 		SPAN_NOTICE("We remove [src]."), visible_message_flags = LOCAL_MESSAGE)
 		qdel(src)
 
@@ -257,7 +257,7 @@
 	if(ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		playsound(src, 'sound/effects/splat.ogg', 30, 1)
-		visible_message(SPAN_WARNING("[H] tears off [src]!"),
+		visible_message(SPAN_WARNING("[visual_actor(H)] tears off [src]!"),
 		SPAN_NOTICE("We remove [src]."), visible_message_flags = LOCAL_MESSAGE)
 		qdel(src)
 
@@ -286,7 +286,7 @@
 	if(ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		playsound(src, 'sound/effects/splat.ogg', 30, 1)
-		visible_message(SPAN_WARNING("[H] tears off [src]!"),
+		visible_message(SPAN_WARNING("[visual_actor(H)] tears off [src]!"),
 		SPAN_NOTICE("We remove [src]."), visible_message_flags = LOCAL_MESSAGE)
 		qdel(src)
 
@@ -314,7 +314,7 @@
 	if(ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		playsound(src, 'sound/effects/splat.ogg', 30, 1)
-		visible_message(SPAN_WARNING("[H] tears off [src]!"),
+		visible_message(SPAN_WARNING("[visual_actor(H)] tears off [src]!"),
 		SPAN_NOTICE("We remove [src]."), visible_message_flags = LOCAL_MESSAGE)
 		qdel(src)
 
@@ -347,7 +347,7 @@
 	if(ishuman(loc))
 		var/mob/living/carbon/human/H = loc
 		playsound(src, 'sound/effects/splat.ogg', 30, 1)
-		visible_message(SPAN_WARNING("[H] tears off [src]!"),
+		visible_message(SPAN_WARNING("[visual_actor(H)] tears off [src]!"),
 		SPAN_NOTICE("We remove [src]."), visible_message_flags = LOCAL_MESSAGE)
 		qdel(src)
 

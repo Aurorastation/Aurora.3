@@ -366,12 +366,12 @@
 		mind_palace_markers -= ref
 		if (!length(mind_palace_markers))
 			mind_palace_markers = null
-		to_chat(user, SPAN_NOTICE("You clear the mental evidence marker from \the [target]."))
+		to_chat(user, SPAN_NOTICE("You clear the mental evidence marker from \the [target.get_name_for(user)]."))
 	else
 		var/marker_num = next_marker_number
 		next_marker_number = (next_marker_number % 7) + 1
 		LAZYSET(mind_palace_markers, ref, marker_num)
-		to_chat(user, SPAN_NOTICE("You place a mental evidence marker (#[marker_num]) beside \the [target]."))
+		to_chat(user, SPAN_NOTICE("You place a mental evidence marker (#[marker_num]) beside \the [target.get_name_for(user)]."))
 		user.playsound_local(null, 'sound/items/pickup/card.ogg', 30, FALSE)
 
 	update_noir_highlights()
@@ -474,7 +474,7 @@
 			traces += "traces of gunshot residue"
 
 	if (length(traces))
-		to_chat(user, SPAN_NOTICE("Your forensic training reveals [english_list(traces)] on \the [target]."))
+		to_chat(user, SPAN_NOTICE("Your forensic training reveals [english_list(traces)] on \the [target.get_name_for(user)]."))
 		if (skill_level >= SKILL_LEVEL_PROFESSIONAL)
 			mark_discovered_clue(target)
 			play_clue_sound(user)

@@ -30,7 +30,7 @@
 		M.captured = TRUE
 		M.update_canmove()
 		net.affecting = M
-		M.visible_message(SPAN_DANGER("\The [M] was caught in \the [net]!"), SPAN_DANGER("You get caught in \the [net]!"))
+		M.visible_message(SPAN_DANGER("\The [visual_actor(M)] was caught in \the [net]!"), SPAN_DANGER("You get caught in \the [net]!"))
 		qdel(src)
 
 /obj/effect/energy_net
@@ -106,7 +106,7 @@
 	else
 		health -= rand(5, 8)
 
-	user.visible_message(SPAN_WARNING("\The [user] claws at \the [src]!"), SPAN_WARNING("You claw at \the [src]!"))
+	user.visible_message(SPAN_WARNING("\The [visual_actor(user)] claws at \the [src]!"), SPAN_WARNING("You claw at \the [src]!"))
 	health_check()
 
 /obj/effect/energy_net/attackby(obj/item/attacking_item, mob/user)
@@ -149,7 +149,7 @@
 	attack_verb = list("banned")
 
 /obj/item/banhammer/attack(mob/living/target_mob, mob/living/user, target_zone)
-	to_chat(target_mob, SPAN_WARNING("<b> You have been banned FOR NO REISIN by [user]</b>"))
-	to_chat(user, SPAN_WARNING(" You have <b>BANNED</b> [target_mob]"))
+	to_chat(target_mob, SPAN_WARNING("<b> You have been banned FOR NO REISIN by [user.get_name_for(target_mob)]</b>"))
+	to_chat(user, SPAN_WARNING(" You have <b>BANNED</b> [target_mob.get_name_for(user)]"))
 	playsound(loc, 'sound/effects/adminhelp.ogg', 15)
 

@@ -148,7 +148,7 @@
 /obj/structure/machinery/replicator/attackby(obj/item/attacking_item, mob/user)
 	user.drop_from_inventory(attacking_item, src)
 	stored_materials.Add(attacking_item)
-	src.visible_message(SPAN_NOTICE("[user] inserts [attacking_item] into [src]."), visible_message_flags = LOCAL_MESSAGE)
+	src.visible_message(SPAN_NOTICE("[visual_actor(user)] inserts [attacking_item] into [src]."), visible_message_flags = LOCAL_MESSAGE)
 
 /obj/structure/machinery/replicator/Topic(href, href_list)
 

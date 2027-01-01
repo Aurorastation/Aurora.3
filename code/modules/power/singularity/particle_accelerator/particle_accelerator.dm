@@ -177,34 +177,34 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 			if(O.tool_behaviour == TOOL_WRENCH)
 				O.play_tool_sound(get_turf(src), 75)
 				anchored = TRUE
-				user.visible_message(SPAN_NOTICE("\The [user] secures \the [src] to the floor."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] secures \the [src] to the floor."), \
 					SPAN_NOTICE("You secure the external bolts."))
 				temp_state++
 		if(1)
 			if(O.tool_behaviour == TOOL_WRENCH)
 				O.play_tool_sound(get_turf(src), 75)
 				anchored = FALSE
-				user.visible_message(SPAN_NOTICE("\The [user] detaches \the [src] from the floor."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] detaches \the [src] from the floor."), \
 					SPAN_NOTICE("You remove the external bolts."))
 				temp_state--
 			else if(O.tool_behaviour == TOOL_CABLECOIL)
 				var/obj/item/stack/cable_coil/C = O
 				if(C.use(1))
-					user.visible_message(SPAN_NOTICE("\The [user] adds wires to \the [src]."), \
+					user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] adds wires to \the [src]."), \
 						SPAN_NOTICE("You add some wires."))
 					temp_state++
 		if(2)
 			if(O.tool_behaviour == TOOL_WIRECUTTER)//TODO:Shock user if its on?
-				user.visible_message(SPAN_NOTICE("\The [user] removes some wires from \the [src]."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] removes some wires from \the [src]."), \
 					SPAN_NOTICE("You remove some wires."))
 				temp_state--
 			else if(O.tool_behaviour == TOOL_SCREWDRIVER)
-				user.visible_message(SPAN_NOTICE("\The [user] closes \the [src]'s access panel."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] closes \the [src]'s access panel."), \
 					SPAN_NOTICE("You close the access panel."))
 				temp_state++
 		if(3)
 			if(O.tool_behaviour == TOOL_SCREWDRIVER)
-				user.visible_message(SPAN_NOTICE("\The [user] opens \the [src]'s access panel."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] opens \the [src]'s access panel."), \
 					SPAN_NOTICE("You open the access panel."))
 				temp_state--
 	if(temp_state == construction_state)//Nothing changed
@@ -283,34 +283,34 @@ So, hopefully this is helpful if any more icons are to be added/changed/wonderin
 			if(O.tool_behaviour == TOOL_WRENCH)
 				O.play_tool_sound(get_turf(src), 75)
 				anchored = TRUE
-				user.visible_message(SPAN_NOTICE("\The [user] secures \the [src] to the floor."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] secures \the [src] to the floor."), \
 					SPAN_NOTICE("You secure the external bolts."))
 				temp_state++
 		if(1)
 			if(O.tool_behaviour == TOOL_WRENCH)
 				O.play_tool_sound(get_turf(src), 75)
 				anchored = FALSE
-				user.visible_message(SPAN_NOTICE("\The [user] detaches \the [src] from the floor."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] detaches \the [src] from the floor."), \
 					SPAN_NOTICE("You remove the external bolts."))
 				temp_state--
 			else if(O.tool_behaviour == TOOL_CABLECOIL)
 				var/obj/item/stack/cable_coil/C = O
 				if(C.use(1))
-					user.visible_message(SPAN_NOTICE("\The [user] removes some wires from \the [src]."), \
+					user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] removes some wires from \the [src]."), \
 						SPAN_NOTICE("You remove some wires."))
 					temp_state++
 		if(2)
 			if(O.tool_behaviour == TOOL_WIRECUTTER)//TODO:Shock user if its on?
-				user.visible_message(SPAN_NOTICE("\The [user] removes some wires from \the [src]."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] removes some wires from \the [src]."), \
 					SPAN_NOTICE("You remove some wires."))
 				temp_state--
 			else if(O.tool_behaviour == TOOL_SCREWDRIVER)
-				user.visible_message(SPAN_NOTICE("\The [user] closes \the [src]'s access panel."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] closes \the [src]'s access panel."), \
 					SPAN_NOTICE("You close the access panel."))
 				temp_state++
 		if(3)
 			if(O.tool_behaviour == TOOL_SCREWDRIVER)
-				user.visible_message(SPAN_NOTICE("\The [user] opens \the [src]'s access panel."), \
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] opens \the [src]'s access panel."), \
 					SPAN_NOTICE("You open the access panel."))
 				temp_state--
 				active = FALSE

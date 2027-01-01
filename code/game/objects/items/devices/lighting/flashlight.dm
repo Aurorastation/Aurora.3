@@ -214,18 +214,18 @@
 		var/mob/living/carbon/human/H = target_mob	//mob has protective eyewear
 		if(istype(H))
 			if(H.get_flash_protection() > FLASH_PROTECTION_NONE)
-				to_chat(user, SPAN_WARNING("You're going to need to remove \the [H]'s eye protection first."))
+				to_chat(user, SPAN_WARNING("You're going to need to remove \the [H.get_name_for(user)]'s eye protection first."))
 				return
 
 			var/obj/item/organ/vision
 			if(H.species.vision_organ)
 				vision = H.internal_organs_by_name[H.species.vision_organ]
 			if(!vision)
-				to_chat(user, SPAN_WARNING("You can't find any [H.species.vision_organ ? H.species.vision_organ : "eyes"] on [H]!"))
+				to_chat(user, SPAN_WARNING("You can't find any [H.species.vision_organ ? H.species.vision_organ : "eyes"] on [H.get_name_for(user)]!"))
 
 			user.visible_message(
-				SPAN_NOTICE("\The [user] directs [src] to [H]'s eyes."),
-				SPAN_NOTICE("You direct [src] to [H]'s eyes.")
+				SPAN_NOTICE("\The [visual_actor(user)] directs [src] to [visual_actor(H)]'s eyes."),
+				SPAN_NOTICE("You direct [src] to [visual_actor(H)]'s eyes.")
 			)
 
 			inspect_vision(vision, user)
@@ -248,14 +248,14 @@
 	if (!BP_IS_ROBOTIC(vision))
 
 		if(H.stat == DEAD || H.blinded || H.status_flags & FAKEDEATH)	//mob is dead or fully blind
-			to_chat(user, SPAN_WARNING("\The [H]'s pupils do not react to the light!"))
+			to_chat(user, SPAN_WARNING("\The [H.get_name_for(user)]'s pupils do not react to the light!"))
 			return
 		if((H.mutations & XRAY))
-			to_chat(user, SPAN_NOTICE("\The [H]'s pupils give an eerie glow!"))
+			to_chat(user, SPAN_NOTICE("\The [H.get_name_for(user)]'s pupils give an eerie glow!"))
 		if(vision.get_damage())
-			to_chat(user, SPAN_WARNING("There's visible damage to [H]'s [vision.name]!"))
+			to_chat(user, SPAN_WARNING("There's visible damage to [H.get_name_for(user)]'s [vision.name]!"))
 		else if(H.eye_blurry)
-			to_chat(user, SPAN_NOTICE("\The [H]'s pupils react slower than normally."))
+			to_chat(user, SPAN_NOTICE("\The [H.get_name_for(user)]'s pupils react slower than normally."))
 		if(H.getBrainLoss() > 15)
 			to_chat(user, SPAN_NOTICE("There's visible lag between the left and right pupils' reactions."))
 
@@ -263,11 +263,11 @@
 		var/list/dilating = list(/singleton/reagent/drugs/mms=5,/singleton/reagent/drugs/mindbreaker=1)
 		var/datum/reagents/ingested = H.get_ingested_reagents()
 		if(H.reagents.has_any_reagent(pinpoint) || ingested.has_any_reagent(pinpoint))
-			to_chat(user, SPAN_NOTICE("\The [H]'s pupils are already pinpoint and cannot narrow any more."))
+			to_chat(user, SPAN_NOTICE("\The [H.get_name_for(user)]'s pupils are already pinpoint and cannot narrow any more."))
 		else if(H.shock_stage >= 30 || H.reagents.has_any_reagent(dilating) || ingested.has_any_reagent(dilating) || H.breathing.has_any_reagent(dilating))
-			to_chat(user, SPAN_NOTICE("\The [H]'s pupils narrow slightly, but are still very dilated."))
+			to_chat(user, SPAN_NOTICE("\The [H.get_name_for(user)]'s pupils narrow slightly, but are still very dilated."))
 		else
-			to_chat(user, SPAN_NOTICE("\The [H]'s pupils narrow."))
+			to_chat(user, SPAN_NOTICE("\The [H.get_name_for(user)]'s pupils narrow."))
 
 /obj/item/flashlight/verb/toggle_brightness()
 	set name = "Toggle Flashlight Brightness"

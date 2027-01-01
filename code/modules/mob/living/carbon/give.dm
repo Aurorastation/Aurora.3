@@ -21,7 +21,7 @@
 	else if(target.use_check_and_message(src))
 		return FALSE
 	else if(use_check(target))
-		to_chat(src, SPAN_WARNING("\The [target] is in no condition to handle items!"))
+		to_chat(src, SPAN_WARNING("\The [target.get_name_for(src)] is in no condition to handle items!"))
 		return FALSE
 
 	if(QDELETED(item) || item.loc != src || !is_holding(item))
@@ -67,7 +67,7 @@
 			break
 	if(!receiving_slot)
 		if(!snatched)
-			to_chat(src, SPAN_NOTICE("\The [target] needs a free hand to take \the [item]."))
+			to_chat(src, SPAN_NOTICE("\The [target.get_name_for(src)] needs a free hand to take \the [item]."))
 		to_chat(target, SPAN_WARNING("You need a free hand to take \the [item]."))
 		return
 
@@ -88,10 +88,10 @@
 		return
 
 	if(snatched)
-		target.visible_message(SPAN_WARNING("\The [target] snatches \the [item] from \the [src]'s hand!"), SPAN_NOTICE("You snatch \the [item] from \the [src]'s hand!"))
+		target.visible_message(SPAN_WARNING("\The [visual_actor(target)] snatches \the [item] from \the [visual_actor(src)]'s hand!"), SPAN_NOTICE("You snatch \the [item] from \the [visual_actor(src)]'s hand!"))
 		log_attack("[key_name(target)] snatched [item] from [key_name(src)] during an item offer.")
 	else
-		visible_message(SPAN_NOTICE("\The [src] hands \the [target] \a [item]."), SPAN_NOTICE("You give \the [target] \a [item]."))
+		visible_message(SPAN_NOTICE("\The [visual_actor(src)] hands \the [visual_actor(target)] \a [item]."), SPAN_NOTICE("You give \the [visual_actor(target)] \a [item]."))
 
 /// Adapted from Azure Peak's offered_item_effect. The real item stays in the giver's hand.
 /atom/movable/screen/item_offer
@@ -127,7 +127,7 @@
 	// Match the pointing glow at reduced opacity for the full offer duration.
 	filters += filter(type = "drop_shadow", x = 0, y = -1, size = 1, offset = 1, color = "[COLOR_RED]cc")
 	giver.add_vis_contents(src)
-	giver.visible_message(SPAN_NOTICE("\The [giver] offers \the [offered_item] to \the [recipient]."), ignored_mobs = list(giver, recipient))
+	giver.visible_message(SPAN_NOTICE("\The [visual_actor(giver)] offers \the [offered_item] to \the [visual_actor(recipient)]."), ignored_mobs = list(giver, recipient))
 
 	for(var/mob/living/participant in list(giver, recipient))
 		RegisterSignal(participant, COMSIG_MOVABLE_MOVED, PROC_REF(update_position))
@@ -135,8 +135,8 @@
 	RegisterSignals(offered_item, list(COMSIG_MOVABLE_MOVED, COMSIG_ITEM_REMOVE, COMSIG_ITEM_DROPPED, COMSIG_QDELETING), PROC_REF(end_offer))
 	update_position()
 
-	to_chat(giver, SPAN_NOTICE("You offer \the [offered_item] to \the [recipient]."))
-	to_chat(recipient, SPAN_NOTICE("\The [giver] offers you \a [offered_item]."))
+	to_chat(giver, SPAN_NOTICE("You offer \the [offered_item] to \the [recipient.get_name_for(giver)]."))
+	to_chat(recipient, SPAN_NOTICE("\The [giver.get_name_for(recipient)] offers you \a [offered_item]."))
 
 /atom/movable/screen/item_offer/Destroy()
 	for(var/client/viewer in hover_images)
@@ -215,13 +215,13 @@
 		return
 	if(modifiers[CTRL_CLICK])
 		if(user == recipient)
-			to_chat(giver, SPAN_NOTICE("\The [recipient] declines your offer."))
-			to_chat(recipient, SPAN_NOTICE("You decline \the [giver]'s offer."))
+			to_chat(giver, SPAN_NOTICE("\The [recipient.get_name_for(giver)] declines your offer."))
+			to_chat(recipient, SPAN_NOTICE("You decline \the [giver.get_name_for(recipient)]'s offer."))
 			qdel(src)
 		return
 	if(user == giver)
 		to_chat(giver, SPAN_NOTICE("You withdraw your offer."))
-		to_chat(recipient, SPAN_NOTICE("\The [giver] withdraws the offer."))
+		to_chat(recipient, SPAN_NOTICE("\The [giver.get_name_for(recipient)] withdraws the offer."))
 		qdel(src)
 		return
 

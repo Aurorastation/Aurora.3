@@ -56,7 +56,7 @@
 				if(!attacking_item.use_tool(src, usr, 30, volume = 50))
 					return
 				new /obj/item/stack/material/steel(get_turf(src), sheets_refunded)
-				user.visible_message(SPAN_NOTICE("\The [user] takes \the [src] apart."),
+				user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] takes \the [src] apart."),
 										SPAN_WARNING("You take \the [src] apart."))
 				if(cell)
 					cell.forceMove(get_turf(src))
@@ -85,7 +85,7 @@
 			if ("floorlight")
 				icon_state = "floortube-construct-stage1"
 		new /obj/item/stack/cable_coil(get_turf(src), 1, "red")
-		user.visible_message(SPAN_NOTICE("\The [user] removes the wiring from \the [src]."),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] removes the wiring from \the [src]."),
 								SPAN_NOTICE("You remove the wiring from [src]."),
 								SPAN_WARNING("You hear something being cut."))
 		playsound(get_turf(src), 'sound/items/Wirecutter.ogg', 100, TRUE)
@@ -108,7 +108,7 @@
 				if ("floorlight")
 					icon_state = "floortube-construct-stage2"
 			stage = 2
-			user.visible_message(SPAN_NOTICE("\The [user] adds wires to \the [src]."),
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] adds wires to \the [src]."),
 									SPAN_NOTICE("You add wires to \the [src]."))
 		return
 
@@ -126,7 +126,7 @@
 				if ("floorlight")
 					icon_state = "floortube_empty"
 			stage = 3
-			user.visible_message(SPAN_NOTICE("\The [user] closes \the [src]'s casing."),
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] closes \the [src]'s casing."),
 									SPAN_NOTICE("You close \the [src]'s casing."),
 									SPAN_WARNING("You hear something being screwed in."))
 			attacking_item.play_tool_sound(get_turf(src), 75)
@@ -160,13 +160,13 @@
 		if(!user.unEquip(attacking_item))
 			return
 		if(cell)
-			user.visible_message(SPAN_NOTICE("\The [user] swaps \the [attacking_item] out for \the [src]'s cell."),
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] swaps \the [attacking_item] out for \the [src]'s cell."),
 									SPAN_NOTICE("You swap out \the [src]'s cell out for \the [attacking_item]."))
 			user.drop_from_inventory(attacking_item, src)
 			cell.forceMove(get_turf(src))
 			user.put_in_hands(cell)
 		else
-			user.visible_message(SPAN_NOTICE("\The [user] installs \the [attacking_item] into \the [src]."),
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] installs \the [attacking_item] into \the [src]."),
 									SPAN_NOTICE("You hook up \the [attacking_item] to \the [src]'s cell terminals."))
 			user.drop_from_inventory(attacking_item, src)
 		cell = attacking_item
@@ -182,7 +182,7 @@
 			return
 
 		attacking_item.play_tool_sound(get_turf(src), 50)
-		visible_message(SPAN_NOTICE("\The [user] removes \the [cell] from the [src]."),
+		visible_message(SPAN_NOTICE("\The [visual_actor(user)] removes \the [cell] from the [src]."),
 						SPAN_NOTICE("You remove \the [cell] from \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		cell.forceMove(get_turf(src))
 		user.put_in_hands(cell)

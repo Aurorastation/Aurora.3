@@ -62,7 +62,7 @@
 		return
 
 	//All good, load the person
-	visible_message(SPAN_NOTICE("\The [src] begins loading \the [target] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
+	visible_message(SPAN_NOTICE("\The [src] begins loading \the [visual_actor(target)] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 	sleeper.go_in(person_to_load, user)
 
 /obj/item/mecha_equipment/sleeper/get_hardpoint_maptext()
@@ -97,11 +97,11 @@
 
 		if(beaker)
 			beaker.forceMove(get_turf(src))
-			user.visible_message(SPAN_NOTICE("\The [user] removes \the [beaker] from \the [src]."),
+			user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] removes \the [beaker] from \the [src]."),
 									SPAN_NOTICE("You remove \the [beaker] from \the [src]."))
 
 		beaker = attacking_item
-		user.visible_message(SPAN_NOTICE("\The [user] adds \a [attacking_item] to \the [src]."),
+		user.visible_message(SPAN_NOTICE("\The [visual_actor(user)] adds \a [attacking_item] to \the [src]."),
 								SPAN_NOTICE("You add \a [attacking_item] to \the [src]."))
 
 		return TRUE
@@ -269,7 +269,7 @@
 
 /obj/item/mecha_equipment/crisis_drone/proc/shut_down()
 	if(enabled)
-		owner.visible_message(SPAN_NOTICE("\The [owner]'s [src] buzzes as its drone returns to port."))
+		owner.visible_message(SPAN_NOTICE("\The [visual_actor(owner)]'s [src] buzzes as its drone returns to port."))
 		toggle_drone()
 	if(!isnull(Target))
 		Target = null
@@ -378,8 +378,8 @@
 				return
 			h_analyzer.health_scan_mob(target_mob, pilot, FALSE, TRUE)
 	else
-		user_vehicle.visible_message("<b>[user_vehicle]</b> starts scanning \the [target_mob] with \the [src].",
-								SPAN_NOTICE("You start scanning \the [target_mob] with \the [src]."))
+		user_vehicle.visible_message("<b>[visual_actor(user_vehicle)]</b> starts scanning \the [visual_actor(target_mob)] with \the [src].",
+								SPAN_NOTICE("You start scanning \the [visual_actor(target_mob)] with \the [src]."))
 		for(var/mob/pilot in user_vehicle.pilots)
 			if(!do_after(pilot, 7 SECONDS, target_mob, (DO_DEFAULT & ~DO_USER_CAN_TURN) | DO_USER_UNIQUE_ACT | DO_FAIL_FEEDBACK)) // Pilots must not move while scanning
 				return FALSE

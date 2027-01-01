@@ -41,7 +41,7 @@
 /obj/item/battle_monsters/card/resolve_attackby(atom/A, mob/user, var/click_parameters)
 	if(istype(A,/obj/structure/table) || istype(A,/obj/structure/dueling_table))
 		user.visible_message(\
-			SPAN_NOTICE("\The [user] plays \the [src]!"),\
+			SPAN_NOTICE("\The [visual_actor(user)] plays \the [src]!"),\
 			SPAN_NOTICE("You play \the [src]!")\
 		)
 	..(A, user, click_parameters)
@@ -65,7 +65,7 @@
 		new_deck.pixel_y = pixel_y
 		new_deck.layer = max(layer,new_deck.layer)
 		user.visible_message(\
-			SPAN_NOTICE("\The [user] combines \the [src] and the [adding_card] to form a deck."),\
+			SPAN_NOTICE("\The [visual_actor(user)] combines \the [src] and the [adding_card] to form a deck."),\
 			SPAN_NOTICE("You combine \the [src] and the [adding_card] to form a deck.")\
 		)
 
@@ -83,12 +83,12 @@
 	else
 		if(!facedown)
 			user.visible_message(\
-				SPAN_NOTICE("\The [user] flip the card face up and reveals \the [name]."),\
+				SPAN_NOTICE("\The [visual_actor(user)] flip the card face up and reveals \the [name]."),\
 				SPAN_NOTICE("You flip the card face up and reveal \the [name].")\
 			)
 		else
 			user.visible_message(\
-				SPAN_NOTICE("\The [user] flips \the [name] face down."),\
+				SPAN_NOTICE("\The [visual_actor(user)] flips \the [name] face down."),\
 				SPAN_NOTICE("You flip \the [name] face down.")\
 			)
 
