@@ -27,6 +27,7 @@
 /datum/computer_file/program/clientmanager/ui_data(mob/user)
 	var/list/data = list()
 	data["ntnet_status"] = computer.get_ntnet_status(NTNET_SOFTWAREDOWNLOAD)
+	data["ntnet_error"] = data["ntnet_status"] ? null : computer.get_ntnet_error()
 	return data
 
 /datum/computer_file/program/clientmanager/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -36,7 +37,7 @@
 	if(action == "enroll")
 		. = TRUE
 		if(!computer.get_ntnet_status(NTNET_SOFTWAREDOWNLOAD))
-			to_chat(ui.user, SPAN_WARNING("Cannot connect to NTNet download servers. Please try again later."))
+			to_chat(ui.user, SPAN_WARNING("Cannot connect to NTNet download servers: [computer.get_ntnet_error()]."))
 			return
 		if(params["enroll_type"] & DEVICE_COMPANY)
 			enroll_company_device(params["enroll_preset"])
