@@ -217,7 +217,7 @@
 			if(cell)
 				cell.give(T.max_charges)
 
-/obj/item/rig/tesla/toggle_seals(mob/initiator, instant)
+/obj/item/rig/tesla/toggle_seals(mob/initiator, instant, show_progress = FALSE, immediate_deploy = FALSE, interruptible = FALSE)
 	var/obj/item/organ/internal/augment/tesla/T = wearer.internal_organs_by_name[BP_AUG_TESLA]
 	if(istype(T, /obj/item/organ/internal/augment/tesla/advanced) && !T.is_broken())
 		. = ..()

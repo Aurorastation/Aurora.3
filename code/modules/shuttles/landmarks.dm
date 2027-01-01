@@ -213,18 +213,26 @@
 	..()
 	name = "SCCV Canary Landing Beacon ([x],[y])"
 
-//Subtype that calls explosion on init to clear space for shuttles
+/**
+ * Returns the full footprint south of a north-facing exoplanet landing beacon.
+ * Returns null if either corner lies outside the world, so callers cannot validate a clipped footprint.
+ */
+/proc/get_exoplanet_landing_zone_turfs(turf/beacon, radius = LANDING_ZONE_RADIUS)
+	if(!beacon)
+		return
+	var/turf/lower_left = locate(beacon.x - radius, beacon.y - 2*radius, beacon.z)
+	var/turf/upper_right = locate(beacon.x + radius, beacon.y, beacon.z)
+	if(!lower_left || !upper_right)
+		return
+	return block(lower_left, upper_right)
+
+// Clears terrain and structures on init to make space for shuttles.
 /obj/effect/shuttle_landmark/automatic/clearing
 	dir = NORTH // compatible with Horizon's shuttles
 	var/radius = LANDING_ZONE_RADIUS
 
 /obj/effect/shuttle_landmark/automatic/clearing/LateInitialize()
-	// with directional shuttle landmarks, the landmark is at the airlock of the shuttle,
-	// so the shuttle extends south from this automatic landmark,
-	// and and so we explode around not this landmark,
-	// but instead around where the center of shuttle could be
-	var/turf/C = locate(src.x, src.y - LANDING_ZONE_RADIUS, src.z)
-	for(var/turf/T in RANGE_TURFS(LANDING_ZONE_RADIUS, C))
+	for(var/turf/T in get_exoplanet_landing_zone_turfs(get_turf(src), radius))
 		if(T.density)
 			T.ChangeTurf(get_base_turf_by_area(T))
 		for(var/obj/structure/S in T)
@@ -283,7 +291,7 @@
 /obj/item/spaceflare/update_icon()
 	if (active)
 		icon_state = "[initial(icon_state)]_on"
-		set_light(0.3, 0.1, 6, 2, "85d1ff")
+		set_light(0.3, 0.1, l_color = "#85d1ff")
 	else
 		icon_state = initial(icon_state)
 		set_light(0)

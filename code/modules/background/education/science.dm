@@ -15,7 +15,13 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 	skills = list(
-		/singleton/skill/research = SKILL_LEVEL_PROFESSIONAL
+		/singleton/skill/research = SKILL_LEVEL_TRAINED,
+		/singleton/skill/gardening = SKILL_LEVEL_FAMILIAR,
+		/singleton/skill/xenobotany = SKILL_LEVEL_FAMILIAR,
+		/singleton/skill/xenobiology = SKILL_LEVEL_FAMILIAR,
+		/singleton/skill/archaeology = SKILL_LEVEL_FAMILIAR,
+		/singleton/skill/robotics = SKILL_LEVEL_FAMILIAR,
+		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
 	)
 
 /singleton/education/robotics_masters
@@ -84,9 +90,10 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 	skills = list(
-		/singleton/skill/research = SKILL_LEVEL_FAMILIAR,
-		/singleton/skill/gardening = SKILL_LEVEL_PROFESSIONAL,
-		/singleton/skill/xenobotany = SKILL_LEVEL_PROFESSIONAL
+		/singleton/skill/research = SKILL_LEVEL_TRAINED,
+		/singleton/skill/gardening = SKILL_LEVEL_TRAINED,
+		/singleton/skill/xenobotany = SKILL_LEVEL_TRAINED,
+		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
 	)
 
 
@@ -106,8 +113,10 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 	skills = list(
-		/singleton/skill/research = SKILL_LEVEL_FAMILIAR,
-		/singleton/skill/xenobiology = SKILL_LEVEL_PROFESSIONAL
+		/singleton/skill/research = SKILL_LEVEL_TRAINED,
+		/singleton/skill/xenobiology = SKILL_LEVEL_TRAINED,
+		/singleton/skill/anatomy = SKILL_LEVEL_FAMILIAR,
+		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
 	)
 
 /singleton/education/xenoarchaeology_degree
@@ -126,7 +135,8 @@
 		SPECIES_SKRELL_AXIORI = 60
 	)
 	skills = list(
-		/singleton/skill/research = SKILL_LEVEL_FAMILIAR,
+		/singleton/skill/research = SKILL_LEVEL_TRAINED,
 		/singleton/skill/archaeology = SKILL_LEVEL_TRAINED,
+		/singleton/skill/xenobiology = SKILL_LEVEL_FAMILIAR,
 		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_FAMILIAR
 	)

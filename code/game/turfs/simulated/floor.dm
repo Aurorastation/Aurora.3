@@ -4,6 +4,9 @@
 	icon = 'icons/turf/flooring/plating.dmi'
 	icon_state = "plating"
 	is_outside = OUTSIDE_AREA
+	plane = FLOOR_PLANE
+	layer = LOW_FLOOR_LAYER
+	underfloor_accessibility = UNDERFLOOR_INTERACTABLE
 
 	explosion_resistance = 1
 
@@ -84,6 +87,11 @@
 		while(dirt_to_spawn > 0)
 			new /obj/effect/decal/cleanable/dirt(src)
 			dirt_to_spawn--
+	else if(area.persistent_dirt_chance > 0 && is_station_level(z) && !density && !is_open())
+		if(!(locate(/obj/structure/grille) in src) && !(locate(/obj/structure/window/full) in src) && !(locate(/obj/structure/window_frame) in src))
+			if(prob(area.persistent_dirt_chance))
+				dirt = clamp(area.persistent_dirt_level + rand(-4, 4), 51, 100)
+				update_dirt()
 
 /turf/simulated/floor/proc/set_flooring(singleton/flooring/newflooring, mapload)
 	if (!mapload)
@@ -146,24 +154,34 @@
 		update_icon(1)
 
 /turf/simulated/floor/levelupdate()
-	var/hide_underfloor = flooring && !has_open_grate()
-	for(var/obj/O in src)
-		O.hide(O.hides_under_flooring() && hide_underfloor)
+	..()
 	if(flooring)
-		layer = TURF_LAYER
+		layer = flooring.floor_layer
 	else
-		layer = PLATING_LAYER
+		layer = LOW_FLOOR_LAYER
+
+/turf/simulated/floor/get_cover_underfloor_accessibility()
+	var/cover_accessibility = ..()
+	if(!isnull(cover_accessibility))
+		return cover_accessibility
+	if(flooring && !isnull(flooring.underfloor_accessibility_override))
+		return flooring.underfloor_accessibility_override
 
 /turf/simulated/floor/is_floor()
 	return TRUE
 
-/turf/simulated/floor/get_zmimic_backdrop()
-	return flooring?.get_zmimic_backdrop(src) || ..()
+/turf/simulated/floor/get_baseturf_underlay(area/floor_area = loc)
+	if(!GET_TURF_BELOW(src))
+		var/mutable_appearance/backdrop = flooring?.get_transparency_backdrop(src, floor_area)
+		if(backdrop)
+			return backdrop
+	return ..()
 
 /turf/simulated/floor/on_change_area(area/old_area, area/new_area)
 	..()
-	if(!below && (z_flags & ZM_MIMIC_BELOW))
-		update_mimic()
+	if(istransparentturf(src) && !GET_TURF_BELOW(src))
+		underlays -= get_baseturf_underlay(old_area)
+		underlays |= get_baseturf_underlay(new_area)
 
 /turf/simulated/floor/reset_color()
 	if(flooring)

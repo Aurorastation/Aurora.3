@@ -141,6 +141,12 @@
 // every hearing sensitive atom has this trait
 #define TRAIT_HEARING_SENSITIVE "hearing_sensitive"
 
+/// Atom is currently under flooring or another underfloor cover.
+#define TRAIT_UNDERFLOOR "underfloor"
+
+/// Atom is visible to T-ray scanners while hidden under flooring.
+#define TRAIT_T_RAY_VISIBLE "t_ray_visible"
+
 /// forces the mob to speak gibberish, like highly damaged borgs
 #define TRAIT_SPEAKING_GIBBERISH "speaking_gibberish"
 
@@ -189,6 +195,24 @@
 /// Trait is added from a character quirk.
 #define TRAIT_SOURCE_QUIRK "quirk"
 
+/// Lowers the blood alcohol thresholds for intoxication effects.
+#define TRAIT_ALCOHOL_WEAKNESS "alcohol_weakness"
+
+/// Increases the effective potency of recreational drugs.
+#define TRAIT_DRUG_WEAKNESS "drug_weakness"
+
+/// Increases pain gained by organic limbs.
+#define TRAIT_PAIN_WEAKNESS "pain_weakness"
+
+/// Lowers the damage threshold for fractures in organic limbs.
+#define TRAIT_BRITTLE_BONES "brittle_bones"
+
+/// Halves the ingested capsaicin dose needed for discomfort and doubles the resulting pain.
+#define TRAIT_SPICE_WEAKNESS "spice_weakness"
+
+/// Reduces organic heart pumping efficiency for characters with Gigantism.
+#define TRAIT_GIGANTISM "gigantism"
+
 /// Prevents involuntary vomiting from unpalatable or incompatible food and drink.
 #define TRAIT_IRON_STOMACH "iron_stomach"
 
@@ -222,6 +246,9 @@
 /// Trait comes from leaning on a wall.
 #define TRAIT_SOURCE_WALL_LEANING "wall_leaning"
 
+/// Trait comes from shifting away from the center of a tile.
+#define TRAIT_SOURCE_PIXEL_SHIFT "pixel_shift"
+
 /// Phoron worm burrow.
 #define TRAIT_SOURCE_WORM_BURROW "worm_burrow"
 
@@ -240,7 +267,19 @@
 /// Unlinks gliding from movement speed, meaning that there will be a delay between movements rather than a single move movement between tiles
 #define TRAIT_NO_GLIDE "no_glide"
 
-// MOB CATEGORY traits used for pattern matching certain subtypes of mobs
+/// A visual distortion plane is currently in use for the given z layer.
+#define TRAIT_DISTORTION_IN_USE(z_layer) "distortion_in_use_#[z_layer]"
+
+/// The escape-menu render plane should be visible.
+#define TRAIT_ESCAPE_MENU_OPEN "escape_menu_open"
+
+/// The parallax render planes should be visible.
+#define TRAIT_PARALLAX_DISPLAYED "parallax_displayed"
+
+/// Field of view masking is active for this mob.
+#define TRAIT_FOV_APPLIED "fov_applied"
+
+/// MOB CATEGORY traits used for pattern matching certain subtypes of mobs
 #define TRAIT_SOURCE_MOB_CATEGORY "mob_category"
 /// All "Space Fauna" EG: Space Carp
 #define TRAIT_MC_SPACE_FAUNA "space_fauna"
@@ -249,3 +288,6 @@
 #define TRAIT_AGGRESSIVE_GRAB "aggressive_grab"
 /// All living plant/fungal fauna EG: Pine Trees, Walking Mushrooms, Killer Tomatoes
 #define TRAIT_MC_PLANT "plant_fauna"
+
+/// Allows the mob to operate ship and shuttle consoles regardless of Pilot: Spacecraft skill level, without granting any skill bonuses.
+#define TRAIT_CAN_PILOT_SHIPS "can_pilot_ships"
