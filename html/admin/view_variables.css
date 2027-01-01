@@ -54,7 +54,7 @@ table.matrixbrak td.rbrak {
 	margin-top: 4px;
 	position: absolute;
 	background-color: #f6f6f6;
-	border: 1px solid #ddd;
+	border: 1px solid black;
 	z-index: 1;
 }
 
