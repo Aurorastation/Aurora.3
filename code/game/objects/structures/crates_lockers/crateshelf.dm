@@ -1,3 +1,5 @@
+#define CRATE_SHELF_LAYER_STEP 0.001
+
 /obj/structure/crate_shelf
 	name = "crate shelf"
 	desc = "It's a shelf! For storing crates!"
@@ -52,10 +54,10 @@
 	var/stack_layer // This is used to generate the sprite layering of the shelf pieces.
 	var/stack_offset // This is used to generate the vertical offset of the shelf pieces.
 	for(var/i in 1 to (capacity - 1))
-		stack_layer  = BELOW_OBJ_LAYER + (0.02 * i) - 0.01 // Make each shelf piece render above the last, but below the crate that should be on it.
+		stack_layer = get_crate_layer(i + 1) - CRATE_SHELF_LAYER_STEP / 2 // Keep each support just below its crate.
 		stack_offset = vertical_offset * i // Make each shelf piece physically above the last.
 		var/image/I = image(icon, icon_state = shelf_stack, layer = stack_layer, pixel_y = stack_offset)
-		AddOverlays(I)
+		AddOverlaysWithEmissiveBlocker(I)
 
 /obj/structure/crate_shelf/Destroy()
 	LAZYCLEARLIST(shelf_contents)
@@ -103,7 +105,7 @@
 		visible_message(SPAN_WARNING("\The [crate] falls off the [src]!"), blind_message = SPAN_NOTICE("You hear a thud."), intent_message = THUNK_SOUND, visible_message_flags = LOCAL_MESSAGE)
 		crate.forceMove(loc) // Drop the crate onto the shelf,
 		step_rand(crate, 1) // Then try to push it somewhere.
-		crate.layer = initial(crate.layer) // Reset the crate back to having the default layer, otherwise we might get strange interactions.
+		crate.update_closet_appearance(initial(crate.layer)) // Reset the crate back to having the default layer, otherwise we might get strange interactions.
 		crate.pixel_y = initial(crate.pixel_y) // Reset the crate back to having no offset, otherwise it will be floating.
 		shelf_contents[shelf_contents.Find(crate)] = null // Remove the reference to the crate from the list.
 		handle_visuals()
@@ -122,6 +124,12 @@
 /obj/structure/crate_shelf/proc/handle_visuals()
 	vis_contents = contents // It really do be that shrimple.
 	return
+
+/// Raised tiers overlap the turf behind the shelf and must cover characters standing there.
+/obj/structure/crate_shelf/proc/get_crate_layer(shelf_slot)
+	if(shelf_slot <= 1)
+		return BELOW_OBJ_LAYER
+	return ABOVE_HUMAN_LAYER + CRATE_SHELF_LAYER_STEP * (shelf_slot - 2)
 
 /obj/structure/crate_shelf/proc/load(obj/structure/closet/crate/crate, mob/user)
 	// Check if the shelf has an empty spot, notify the player if not.
@@ -178,7 +186,7 @@
 	LAZYSET(shelf_contents, next_free, crate)
 	crate.forceMove(src) // Insert the crate into the shelf.
 	crate.pixel_y = vertical_offset * (next_free - 1) // Adjust the vertical offset of the crate to look like it's on the shelf.
-	crate.layer = BELOW_OBJ_LAYER + 0.02 * (next_free - 1) // Adjust the layer of the crate to look like it's in the shelf.
+	crate.update_closet_appearance(get_crate_layer(next_free))
 	handle_visuals()
 
 /obj/structure/crate_shelf/proc/unload(obj/structure/closet/crate/crate, mob/user, turf/unload_turf)
@@ -194,9 +202,9 @@
 			visible_message("\The [user] stops unloading \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
 			to_chat(user, SPAN_NOTICE("The crate can't be moved."))
 			return FALSE // If something has happened to the crate while we were waiting, abort!
-		crate.layer = initial(crate.layer) // Reset the crate back to having the default layer, otherwise we might get strange interactions.
 		crate.pixel_y = initial(crate.pixel_y) // Reset the crate back to having no offset, otherwise it will be floating.
 		crate.forceMove(unload_turf)
+		crate.update_closet_appearance(initial(crate.layer)) // Restore the floor layer after leaving the shelf.
 		shelf_contents[shelf_contents.Find(crate)] = null // We do this instead of removing it from the list to preserve the order of the shelf.
 		handle_visuals()
 		visible_message("\The [user] unloads \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
@@ -220,16 +228,20 @@
 		return FALSE
 	if(length(user.get_empty_hand_slots()) < 2 || user.get_lift_capacity() < crate.get_effective_mass())
 		return FALSE
-	shelf_contents[shelf_contents.Find(crate)] = null
-	crate.layer = initial(crate.layer)
-	crate.pixel_y = initial(crate.pixel_y)
 	var/obj/item/package/carried_crate/carrier = new(get_turf(user))
+	if(!carrier.wield(user))
+		qdel(carrier)
+		return FALSE
+	shelf_contents[shelf_contents.Find(crate)] = null
+	crate.update_closet_appearance(initial(crate.layer))
+	crate.pixel_y = initial(crate.pixel_y)
 	carrier.store_crate(crate)
 	if(!user.put_in_active_hand(carrier))
 		qdel(carrier)
 		handle_visuals()
 		return FALSE
-	carrier.wield(user)
 	handle_visuals()
 	visible_message("\The [user] lifts \the [crate] from \the [src].", visible_message_flags = LOCAL_MESSAGE)
 	return TRUE
+
+#undef CRATE_SHELF_LAYER_STEP

@@ -90,6 +90,28 @@
 /// Raised on a mob to check it's psi-sensitivity rating. This is not the same thing as checking if someone is psionic, but psionic people have an innate bonus to the check.
 #define COMSIG_PSI_CHECK_SENSITIVITY "psi_check_sensitivity"
 
+/// Registers a listener for COMSIG_PSI_CHECK_SENSITIVITY on target and invalidates its cached psi sensitivity.
+#define REGISTER_PSI_CHECK(target, proctype) \
+	do { \
+		var/datum/__psi_target = target; \
+		RegisterSignal(__psi_target, COMSIG_PSI_CHECK_SENSITIVITY, proctype, override = TRUE); \
+		if(ismovable(__psi_target)) { \
+			var/atom/movable/__psi_movable = __psi_target; \
+			__psi_movable.cached_psi_sensitivity = null; \
+		} \
+	} while(FALSE)
+
+/// Unregisters a listener for COMSIG_PSI_CHECK_SENSITIVITY on target and invalidates its cached psi sensitivity.
+#define UNREGISTER_PSI_CHECK(target) \
+	do { \
+		var/datum/__psi_target = target; \
+		UnregisterSignal(__psi_target, COMSIG_PSI_CHECK_SENSITIVITY); \
+		if(ismovable(__psi_target)) { \
+			var/atom/movable/__psi_movable = __psi_target; \
+			__psi_movable.cached_psi_sensitivity = null; \
+		} \
+	} while(FALSE)
+
 // directional input signals.
 // TODO: Please rework these if you are porting actual keybindings.
 /// Raised on a mob when receiving a "Northeast" input key, typically the 'e' key.
@@ -111,6 +133,24 @@
 #define COMSIG_GUN_FIRED "gun_fired"
 
 #define COMSIG_GUN_SCOPE "gun_scope"
+
+/// Signal raised against a user attempting to unjam a projectile gun: (obj/item/gun/projectile/gun, &clear_amount, &cancelled)
+#define COMSIG_GUN_UNJAM_ATTEMPT "gun_unjam_attempt"
+
+/// Signal raised against a user when checking if a projectile gun jams before firing: (obj/item/gun/projectile/gun, &effective_jam_chance)
+#define COMSIG_GUN_JAM_CHECK "gun_jam_check"
+
+/// Signal raised against a user after loading ammo into a projectile gun: (obj/item/gun/projectile/gun, obj/item/ammo)
+#define COMSIG_GUN_LOAD "gun_load"
+
+/// Signal raised against a user when unloading a projectile gun: (obj/item/gun/projectile/gun, &drop_mag, &retention_mode)
+#define COMSIG_GUN_UNLOAD "gun_unload"
+
+/// Signal raised against a user attempting to load a magazine into a projectile gun that already has one loaded: (obj/item/gun/projectile/gun, obj/item/ammo_magazine/new_mag, &tactical_reload, &retention_mode)
+#define COMSIG_GUN_TACTICAL_RELOAD "gun_tactical_reload"
+
+/// Signal raised against a user when dual-wielding to modify the offhand gun's accuracy penalty: (obj/item/gun/offhand_gun, &decreased_accuracy)
+#define COMSIG_GUN_OFFHAND_ACCURACY "gun_offhand_accuracy"
 
 // Mech signals
 
@@ -187,13 +227,23 @@
 /// Signal raised against a mob handling hazardous or wild flora: (datum/seed/plant, &hazard_avoid_chance, &salvage_seed_chance)
 #define COMSIG_BOTANY_FLORA_HANDLING "botany_flora_handling"
 
-// Armed Combat Signals
+// Melee Combat Signals
 #define COMSIG_APPLY_HIT_EFFECT "apply_hit_effect"
 /// Signal raised against a mob attempting to attack a structure, used to query components for structure damage modifiers.
 #define COMSIG_ATTACK_STRUCTURE "attack_structure"
+/// Signal raised against a human defender during resolve_item_attack to check for weapon parries: (obj/item/weapon, mob/living/attacker, &parried)
+#define COMSIG_HUMAN_MELEE_PARRY_CHECK "human_melee_parry_check"
+/// Signal raised against a mob when practicing melee strikes (e.g. on a punching bag).
+#define COMSIG_MELEE_PRACTICE "melee_practice"
 
 // Various computer signals for interrupting via skill or other effects.
 #define COMSIG_USE_REACTOR_COMPUTER "use_reactor_computer"
+
+// Tenacity / Fault-Tolerant Architecture Signals
+/// Raised during human shock processing: (&shock_stage, &recovery)
+#define COMSIG_HUMAN_SHOCK_CHECK "human_shock_check"
+/// Raised when an IPC internal organ checks if it can trigger an integrity failure event: (&cancelled)
+#define COMSIG_IPC_INTEGRITY_EVENT_CHECK "ipc_integrity_event_check"
 #define COMSIG_USE_MECH_FAB "use_mech_fab"
 
 // Surgery Signals
@@ -226,6 +276,16 @@
 #define COMSIG_FORENSICS_COLLECT_SAMPLE "forensics_collect_sample"
 /// Signal raised on a mob attempting to examine a sample in a microscope: (obj/structure/machinery/microscope/microscope, &cancelled, &delay)
 #define COMSIG_FORENSICS_USE_MICROSCOPE "forensics_use_microscope"
+
+// Xenobiology Skill Signals
+/// Signal raised on a mob interacting with or feeding a slime: (mob/living/carbon/slime/slime, &friendship_bonus, &wrestle_bonus, &calm_bonus)
+#define COMSIG_XENOBIO_SLIME_HANDLING "xenobio_slime_handling"
+/// Signal raised on a mob extracting or enhancing slime cores: (atom/source, &speed_mult, &bonus_core_chance, &extra_enhancer_uses)
+#define COMSIG_XENOBIO_SLIME_EXTRACT "xenobio_slime_extract"
+/// Signal raised on a mob operating xenofauna containment or dociler gear: (atom/target, &delay_mult, &recharge_mult)
+#define COMSIG_XENOBIO_FAUNA_CONTAINMENT "xenobio_fauna_containment"
+/// Signal raised on a mob milking or sampling xenofauna: (atom/target, &yield_bonus, &sample_bonus)
+#define COMSIG_XENOBIO_FAUNA_HARVEST "xenobio_fauna_harvest"
 /// Signal raised on a mob initiating a DNA analyzer scan: (obj/structure/machinery/dnaforensics/scanner, &rate_multiplier)
 #define COMSIG_FORENSICS_USE_DNASCANNER "forensics_use_dnascanner"
 /// Signal raised on a mob attempting to scan a body part with an autopsy scanner: (mob/living/carbon/human/target, obj/item/organ/external/limb, &cancelled, &require_open_limb)

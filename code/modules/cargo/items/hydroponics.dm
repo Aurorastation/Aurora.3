@@ -27,7 +27,7 @@
 /singleton/cargo_item/beenet
 	category = "hydroponics"
 	name = "bee net"
-	supplier = "vysoka"
+	supplier = "orion"
 	description = "A needed tool to maintain bee imprisonment."
 	price = 24
 	items = list(
@@ -40,7 +40,7 @@
 /singleton/cargo_item/beesmoker
 	category = "hydroponics"
 	name = "bee smoker"
-	supplier = "vysoka"
+	supplier = "orion"
 	description = "For when you need to show those bees whos boss."
 	price = 60
 	items = list(
@@ -53,7 +53,7 @@
 /singleton/cargo_item/beehiveassembly
 	category = "hydroponics"
 	name = "beehive assembly"
-	supplier = "vysoka"
+	supplier = "orion"
 	description = "Beehive frame, some assembly required."
 	price = 40
 	items = list(
@@ -66,7 +66,7 @@
 /singleton/cargo_item/cat
 	category = "hydroponics"
 	name = "cat"
-	supplier = "molinaris"
+	supplier = "orion"
 	description = "A domesticated, feline pet. Has a tendency to adopt crewmembers."
 	price = 350
 	items = list(
@@ -79,7 +79,7 @@
 /singleton/cargo_item/chicken_animal
 	category = "hydroponics"
 	name = "chicken"
-	supplier = "molinaris"
+	supplier = "orion"
 	description = "Adorable! They make such a racket though."
 	price = 80
 	items = list(
@@ -92,7 +92,7 @@
 /singleton/cargo_item/corgi
 	category = "hydroponics"
 	name = "corgi"
-	supplier = "molinaris"
+	supplier = "orion"
 	description = "Studies have shown corgis are the most well adapted canines in space, for some reason."
 	price = 600
 	items = list(
@@ -105,7 +105,7 @@
 /singleton/cargo_item/cow
 	category = "hydroponics"
 	name = "cow"
-	supplier = "molinaris"
+	supplier = "orion"
 	description = "Known for their milk, just don't tip them over."
 	price = 800
 	items = list(
@@ -118,7 +118,7 @@
 /singleton/cargo_item/icetunneler
 	category = "hydroponics"
 	name = "ice tunneler"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A crate containing an ice tunneler."
 	price = 700
 	items = list(
@@ -131,7 +131,7 @@
 /singleton/cargo_item/goat
 	category = "hydroponics"
 	name = "goat"
-	supplier = "molinaris"
+	supplier = "orion"
 	description = "Not known for their pleasant disposition."
 	price = 400
 	items = list(
@@ -144,7 +144,7 @@
 /singleton/cargo_item/pig
 	category = "hydroponics"
 	name = "pig"
-	supplier = "molinaris"
+	supplier = "orion"
 	description = "Used in the past simply as meat farms, modern people recognize the affectionate side of these bacon factories."
 	price = 300
 	items = list(
@@ -157,7 +157,7 @@
 /singleton/cargo_item/hakhma
 	category = "hydroponics"
 	name = "hakhma"
-	supplier = "molinaris"
+	supplier = "orion"
 	description = "An oversized insect breed by Scarab colony ships, known for their milk."
 	price = 800
 	items = list(
@@ -170,7 +170,7 @@
 /singleton/cargo_item/schlorrgoegg
 	category = "hydroponics"
 	name = "schlorrgo egg"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A large egg that will eventually grow into a Schlorrgo."
 	price = 300
 	items = list(
@@ -183,7 +183,7 @@
 /singleton/cargo_item/fatshouter
 	category = "hydroponics"
 	name = "fatshouter"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A crate containing a fatshouter, an Adhomian animal."
 	price = 1500
 	items = list(
@@ -209,7 +209,7 @@
 /singleton/cargo_item/honeyextractor
 	category = "hydroponics"
 	name = "honey extractor"
-	supplier = "vysoka"
+	supplier = "orion"
 	description = "Needed equipment to extract sweet liquid gold."
 	price = 80
 	items = list(
@@ -261,7 +261,7 @@
 /singleton/cargo_item/packetofkudzuseeds
 	category = "hydroponics"
 	name = "packet of kudzu seeds"
-	supplier = "vysoka"
+	supplier = "orion"
 	description = "It has a picture of kudzu vines on the front."
 	price = 12
 	items = list(
@@ -300,7 +300,7 @@
 /singleton/cargo_item/plant_b_gone
 	category = "hydroponics"
 	name = "Plant-B-Gone"
-	supplier = "blam"
+	supplier = "zeng_hu"
 	description = "Kills those pesky weeds!"
 	price = 35
 	items = list(
@@ -313,7 +313,7 @@
 /singleton/cargo_item/queenbeepack
 	category = "hydroponics"
 	name = "queen bee pack"
-	supplier = "vysoka"
+	supplier = "orion"
 	description = "Contains one queen bee, bee kingdom not included."
 	price = 40
 	items = list(
@@ -326,7 +326,7 @@
 /singleton/cargo_item/sampleoflibertycapspores
 	category = "hydroponics"
 	name = "sample of liberty cap spores"
-	supplier = "vysoka"
+	supplier = "orion"
 	description = "It's labelled as coming from liberty cap mushrooms."
 	price = 25
 	items = list(
@@ -340,7 +340,7 @@
 /singleton/cargo_item/sampleofreishispores
 	category = "hydroponics"
 	name = "sample of reishi spores"
-	supplier = "vysoka"
+	supplier = "orion"
 	description = "It's labelled as coming from reishi."
 	price = 35
 	items = list(
@@ -407,7 +407,7 @@
 /singleton/cargo_item/weedkillergrenade
 	category = "hydroponics"
 	name = "weedkiller grenade"
-	supplier = "blam"
+	supplier = "zeng_hu"
 	description = "Used for purging large areas of invasive plant species. Contents under pressure. Do not directly inhale contents."
 	price = 100
 	items = list(

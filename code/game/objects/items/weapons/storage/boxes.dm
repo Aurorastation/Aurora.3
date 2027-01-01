@@ -1930,6 +1930,14 @@
 		/obj/item/reagent_containers/food/drinks/bottle/hrozamal_soda = 6
 	)
 
+/obj/item/storage/box/nirmel_tincture
+	name = "three-pack of Nirmel's Energy Tincture"
+	desc = "A box containing three flasks of Nirmel's Energy Tincture."
+	illustration = "soda"
+	starts_with = list(
+		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 3
+	)
+
 /obj/item/storage/box/midynhr_water
 	name = "pack of midynhr water"
 	desc = "A box containing a six pack of midynhr water."
