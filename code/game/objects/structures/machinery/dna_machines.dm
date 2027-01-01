@@ -70,9 +70,8 @@
 	if (usr.abiotic())
 		to_chat(usr, SPAN_WARNING("The subject cannot have abiotic items on."))
 		return
-	usr.stop_pulling()
 	usr.client.perspective = EYE_PERSPECTIVE
-	usr.client.eye = src
+	usr.client.set_eye(src)
 	usr.forceMove(src)
 	src.occupant = usr
 	src.icon_state = "scanner_1"
@@ -89,21 +88,23 @@
 		user.visible_message("\The [user] adds \a [attacking_item] to \the [src]!", "You add \a [attacking_item] to \the [src]!")
 		return TRUE
 
-	var/obj/item/grab/G = attacking_item
-	if (!istype(G, /obj/item/grab) || !isliving(G.affecting) )
+/obj/structure/machinery/dna_scannernew/grab_attack(obj/item/grab/G, mob/user)
+	. = ..()
+	if (!isliving(G.grabbed))
 		return
 	if (occupant)
 		to_chat(user, SPAN_WARNING("The scanner is already occupied!"))
 		return TRUE
 
-	var/mob/living/M = G.affecting
+	var/mob/living/M = G.grabbed
 	var/bucklestatus = M.bucklecheck(user)
 	if (!bucklestatus)
 		return TRUE
 
-	user.visible_message(SPAN_NOTICE("\The [user] starts putting \the [M] into \the [src]."), SPAN_NOTICE("You start putting \the [M] into \the [src]."), range = 3)
-	if (do_mob(user, G.affecting, 30, needhand = 0))
-		put_in(G.affecting)
+	user.visible_message(SPAN_NOTICE("\The [user] starts putting \the [M] into \the [src]."), SPAN_NOTICE("You start putting \the [M] into \the [src]."), vision_distance = 3)
+	if (do_mob(user, G.grabbed, 30, needhand = 0))
+		put_in(G.grabbed)
+
 	src.add_fingerprint(user)
 	qdel(G)
 	return TRUE
@@ -125,9 +126,9 @@
 		return
 
 	if(L == user)
-		user.visible_message("\The <b>[user]</b> starts climbing into \the [src].", SPAN_NOTICE("You start climbing into \the [src]."), range = 3)
+		user.visible_message("\The <b>[user]</b> starts climbing into \the [src].", SPAN_NOTICE("You start climbing into \the [src]."), vision_distance = 3)
 	else
-		user.visible_message("\The <b>[user]</b> starts putting \the [L] into \the [src].", SPAN_NOTICE("You start putting \the [L] into \the [src]."), range = 3)
+		user.visible_message("\The <b>[user]</b> starts putting \the [L] into \the [src].", SPAN_NOTICE("You start putting \the [L] into \the [src]."), vision_distance = 3)
 
 	if (do_mob(user, L, 30, needhand = 0))
 		if (bucklestatus == 2)
@@ -140,7 +141,7 @@
 /obj/structure/machinery/dna_scannernew/proc/put_in(var/mob/M)
 	if(M.client)
 		M.client.perspective = EYE_PERSPECTIVE
-		M.client.eye = src
+		M.client.set_eye(src)
 	M.forceMove(src)
 	src.occupant = M
 	src.icon_state = "scanner_1"
@@ -163,7 +164,7 @@
 	if ((!( src.occupant ) || src.locked))
 		return
 	if (src.occupant.client)
-		src.occupant.client.eye = src.occupant.client.mob
+		src.occupant.client.set_eye(src.occupant.client.mob)
 		src.occupant.client.perspective = MOB_PERSPECTIVE
 	src.occupant.forceMove(src.loc)
 	src.occupant = null

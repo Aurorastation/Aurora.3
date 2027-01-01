@@ -30,7 +30,9 @@
 	)
 
 	comms_support = TRUE
-	comms_name = "dpra asteroid outpost"
+
+/obj/effect/overmap/visitable/sector/saniorios_outpost/create_comms_groups()
+	return list("default" = new /datum/comms_group("dpra asteroid outpost"))
 
 /obj/effect/overmap/visitable/sector/saniorios_outpost/get_skybox_representation()
 	var/image/skybox_image = image('icons/skybox/planet.dmi', "")
@@ -42,12 +44,6 @@
 	var/image/shadow = image('icons/skybox/planet.dmi', "shadow[pick(1,2,3)]")
 	shadow.blend_mode = BLEND_MULTIPLY
 	skybox_image.overlays += shadow
-
-	var/image/rings = image('icons/skybox/planet_rings.dmi', "dense")
-	rings.color = COLOR_ASTEROID_ROCK
-	rings.pixel_x = -128
-	rings.pixel_y = -128
-	skybox_image.overlays += rings
 
 	skybox_image.pixel_x = rand(0,64)
 	skybox_image.pixel_y = rand(128,256)
@@ -83,7 +79,6 @@
 	landmark_transition = "nav_transit_saniorios_outpost"
 	range = 1
 	fuel_consumption = 2
-	logging_home_tag = "nav_hangar_saniorios_outpost"
 	dock_target = "saniorios_outpost"
 	defer_initialisation = TRUE
 

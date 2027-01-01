@@ -119,11 +119,24 @@
 // Effect helpers.
 #define QUEUE_EFFECT(effect) if (!(effect.datum_flags & DF_ISPROCESSING)) {effect.datum_flags |= DF_ISPROCESSING; SSeffects.effect_systems += effect;}
 #define QUEUE_VISUAL(visual) if (!(visual.datum_flags & DF_ISPROCESSING)) {visual.datum_flags |= DF_ISPROCESSING; SSeffects.visuals += visual;}
-#define STOP_EFFECT(effect) SSeffects.effect_systems -= effect;
-#define STOP_VISUAL(visual)	SSeffects.visuals -= visual;
+#define STOP_EFFECT(effect) effect.datum_flags &= ~DF_ISPROCESSING; SSeffects.effect_systems -= effect; SSeffects.processing_effects -= effect;
+#define STOP_VISUAL(visual) visual.datum_flags &= ~DF_ISPROCESSING; SSeffects.visuals -= visual; SSeffects.processing_visuals -= visual;
 
 // -- SSfalling --
-#define ADD_FALLING_ATOM(atom) if (!atom.multiz_falling) { atom.multiz_falling = 1; SSfalling.falling[atom] = 0; }
+#define ADD_FALLING_ATOM(atom) \
+	if (!atom.multiz_falling) { \
+		atom.multiz_falling = 1; \
+		SSfalling.falling[atom] = 0; \
+		var/mob/_mob = astype(atom, /mob); \
+		if(_mob) { \
+			var/turf/_turf = get_turf(_mob); \
+			for(var/obj/item/grab/_G in _mob.get_active_grabs()) { \
+				_G.grabbed.multiz_falling = 1; \
+				SSfalling.falling[_G.grabbed] = 0; \
+				_G.grabbed.forceMove(_turf); \
+			} \
+		} \
+	};
 
 // -- SSlistener --
 #define GET_LISTENERS(id) (id ? SSlistener.listeners["[id]"] : null)
@@ -136,8 +149,8 @@
 
 
 // -- SSmob_ai --
-#define MOB_START_THINKING(mob) if (!mob.thinking_enabled) { SSmob_ai.processing += mob; mob.on_think_enabled(); mob.thinking_enabled = TRUE; }
-#define MOB_STOP_THINKING(mob) SSmob_ai.processing -= mob; mob.on_think_disabled(); mob.thinking_enabled = FALSE;
+#define MOB_START_THINKING(mob) if (!mob.thinking_enabled) { SSmob_fast_ai.processing -= mob; mob.is_fast_processing = FALSE; SSmob_ai.processing += mob; mob.on_think_enabled(); mob.thinking_enabled = TRUE; }
+#define MOB_STOP_THINKING(mob) SSmob_ai.processing -= mob; SSmob_fast_ai.processing -= mob; mob.is_fast_processing = FALSE; mob.on_think_disabled(); mob.thinking_enabled = FALSE;
 
 #define MOB_SHIFT_TO_FAST_THINKING(mob) if(!mob.is_fast_processing) { SSmob_ai.processing -= mob; SSmob_fast_ai.processing += mob; mob.is_fast_processing = TRUE; }
 #define MOB_SHIFT_TO_NORMAL_THINKING(mob) if(mob.is_fast_processing) { SSmob_fast_ai.processing -= mob; SSmob_ai.processing += mob; mob.is_fast_processing = FALSE; }
@@ -147,10 +160,10 @@
 #define RECORD_GENERAL BITFLAG(0)
 #define RECORD_MEDICAL BITFLAG(1)
 #define RECORD_SECURITY BITFLAG(2)
+#define RECORD_COMMENT_PAGE_SIZE 10
 #define RECORD_LOCKED BITFLAG(3)
 #define RECORD_WARRANT BITFLAG(4)
-#define RECORD_VIRUS BITFLAG(5)
-#define RECORD_SHUTTLE_MANIFEST BITFLAG(6)
+#define RECORD_SHUTTLE_MANIFEST BITFLAG(5)
 
 
 // - SSjobs --
@@ -219,11 +232,11 @@
 // Subsystems shutdown in the reverse of the order they initialize in
 // The numbers just define the ordering, they are meaningless otherwise.
 
-#define INIT_ORDER_PERSISTENT_CONFIGURATION 101 //Aurora snowflake config handling
 #define INIT_ORDER_PROFILER 101
 #define INIT_ORDER_GARBAGE 99
 #define INIT_ORDER_DBCORE 95
 #define INIT_ORDER_AUTH 94 //Admin permissions should be loaded early on
+#define INIT_ORDER_REGISTRY 90 // Registry subsystem, requires dbcore
 #define INIT_ORDER_SOUNDS 83
 #define INIT_ORDER_SENTRY 79
 #define INIT_ORDER_DISCORD 78
@@ -257,7 +270,6 @@
 #define INIT_ORDER_WEATHER    -9
 #define INIT_ORDER_ODYSSEY	-15
 #define INIT_ORDER_LIGHTING -20
-#define INIT_ORDER_ZCOPY -21 //Aurora snowflake, Z-mimic flush. Should run after SSoverlay & SSicon_smooth so it copies the smoothed sprites.
 #define INIT_ORDER_PATH -50
 #define INIT_ORDER_STATPANELS -97
 #define INIT_ORDER_CHAT -100 //Should be last to ensure chat remains smooth during init.
@@ -272,6 +284,7 @@
 #define FIRE_PRIORITY_NPC_MOVEMENT 21
 #define FIRE_PRIORITY_NPC_ACTIONS 22
 #define FIRE_PRIORITY_PATHFINDING 23
+#define FIRE_PRIORITY_MOVABLE_PHYSICS 24
 #define FIRE_PRIORITY_PROCESS 25
 #define FIRE_PRIORITY_THROWING 25
 #define FIRE_PRIORITY_SPACEDRIFT 30

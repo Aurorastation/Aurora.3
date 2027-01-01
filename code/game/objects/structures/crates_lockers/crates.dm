@@ -5,9 +5,12 @@
 /obj/structure/closet/crate
 	name = "crate"
 	desc = "A rectangular steel crate."
+	mass = 50
 	icon = 'icons/obj/containers/crate.dmi'
 	icon_state = "crate"
 	climbable = TRUE
+	climb_landing_stun = 0
+	surface_height = 14
 	build_amt = 10
 	slowdown = 0
 	open_sound = 'sound/machines/crate_open.ogg'
@@ -28,9 +31,17 @@
 	var/radius_2 = 1.35
 	var/static/list/animation_math //assoc list with pre calculated values
 
+/obj/structure/closet/crate/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/climb_walkable)
+
+/obj/structure/closet/crate/get_climb_action_time()
+	return opened ? climb_action_time * 0.5 : climb_action_time
+
 /obj/structure/closet/crate/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Crates can be placed on top of tables by clicking and dragging the crate onto the target table."
+	. += "A closed crate can be lifted by clicking and dragging it onto yourself, provided both of your hands are free and you have enough lift capacity for the crate and its contents."
 
 /obj/structure/closet/crate/antagonist_hints(mob/user, distance, is_adjacent)
 	. = list()
@@ -104,6 +115,8 @@
 ==========================
 */
 /obj/structure/closet/crate/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
+	if(can_walk_onto_surface(mover))
+		return TRUE
 	if(mover?.movement_type & PHASING)
 		return TRUE
 	if (istype(mover, /obj/structure/closet/crate))//Handle interaction with other crates
@@ -140,21 +153,31 @@
 	else
 		return ..()
 
+/obj/structure/closet/crate/attack_hand(mob/user)
+	if(istype(loc, /obj/structure/crate_shelf))
+		var/obj/structure/crate_shelf/shelf = loc
+		return shelf.lift_to_hands(src, user)
+	return ..()
+
 /obj/structure/closet/crate/proc/set_tablestatus(var/target)
 	if (tablestatus != target)
 		tablestatus = target
 
 	spawn(3)//Short spawn prevents things popping up where they shouldnt
-		switch (target)
-			if (ABOVE_TABLE)
-				layer = ABOVE_TABLE_LAYER
+		if(QDELETED(src) || tablestatus != target || istype(loc, /obj/structure/crate_shelf))
+			return
+		var/new_layer = initial(layer)
+		switch(target)
+			if(ABOVE_TABLE)
+				new_layer = ABOVE_TABLE_LAYER
 				pixel_y = 8
-			if (FALSE)
-				layer = initial(layer)
+			if(FALSE)
 				pixel_y = 0
-			if (UNDER_TABLE)
-				layer = BELOW_TABLE_LAYER
+			if(UNDER_TABLE)
+				new_layer = BELOW_TABLE_LAYER
 				pixel_y = -4
+		if(layer != new_layer)
+			update_closet_appearance(new_layer)
 
 //For putting on tables
 /obj/structure/closet/crate/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
@@ -167,8 +190,108 @@
 	if(istype(loc, /obj/structure/crate_shelf) && isturf(over) && !is_blocked_turf(over))
 		take_off_shelf(loc, user, over)
 		return TRUE
+	else if(over == user)
+		lift_crate(user)
+		return TRUE
 	else
 		return ..()
+
+/obj/structure/closet/crate/proc/lift_crate(mob/living/carbon/human/user)
+	if(!ishuman(user) || !user.Adjacent(src) || !isturf(loc))
+		return FALSE
+	if(opened)
+		to_chat(user, SPAN_WARNING("You need to close \the [src] before lifting it."))
+		return FALSE
+	if(anchored)
+		to_chat(user, SPAN_WARNING("\The [src] is secured in place."))
+		return FALSE
+	if(length(user.get_empty_hand_slots()) < 2)
+		to_chat(user, SPAN_WARNING("You need both hands free to lift \the [src]."))
+		return FALSE
+
+	var/effective_mass = get_effective_mass()
+	if(user.get_lift_capacity() < effective_mass)
+		to_chat(user, SPAN_WARNING("\The [src] is too heavy for you to lift."))
+		return FALSE
+
+	user.face_atom(src, TRUE)
+	user.visible_message(SPAN_NOTICE("\The [user] braces and starts lifting \the [src]..."), SPAN_NOTICE("You brace and start lifting \the [src]..."))
+	if(!do_after(user, 1 SECOND, src, DO_UNIQUE))
+		return FALSE
+	if(!user.Adjacent(src) || !isturf(loc) || opened || anchored || length(user.get_empty_hand_slots()) < 2)
+		return FALSE
+	if(user.get_lift_capacity() < get_effective_mass())
+		to_chat(user, SPAN_WARNING("\The [src] is now too heavy for you to lift."))
+		return FALSE
+
+	var/obj/item/package/carried_crate/carrier = new(get_turf(src))
+	if(!carrier.wield(user))
+		qdel(carrier)
+		return FALSE
+	carrier.store_crate(src)
+	if(!user.put_in_active_hand(carrier))
+		qdel(carrier)
+		return FALSE
+	user.visible_message(SPAN_NOTICE("\The [user] lifts \the [src]."), SPAN_NOTICE("You lift \the [src]."))
+	return TRUE
+
+/// Temporary item representation used while an existing crate is carried in both hands.
+/obj/item/package/carried_crate
+	name = "carried crate"
+	desc = "A crate being carried with both hands."
+	icon = 'icons/obj/containers/crate.dmi'
+	icon_state = "crate"
+	icon_override = 'icons/obj/package.dmi'
+	item_state = "supply_package"
+	mass_based_slowdown = TRUE
+	slowdown = 0
+	var/obj/structure/closet/crate/stored_crate
+
+/// Crates always require a supporting hand, unlike strength-scaled delivery packages.
+/obj/item/package/carried_crate/requires_two_hands(mob/user)
+	return TRUE
+
+/obj/item/package/carried_crate/proc/store_crate(obj/structure/closet/crate/crate)
+	stored_crate = crate
+	name = crate.name
+	desc = crate.desc
+	icon = crate.icon
+	icon_state = crate.icon_state
+	color = crate.color
+	crate.set_tablestatus(FALSE)
+	crate.forceMove(src)
+
+/obj/item/package/carried_crate/get_effective_mass()
+	if(stored_crate && !QDELETED(stored_crate))
+		return stored_crate.get_effective_mass()
+	return ..()
+
+/obj/item/package/carried_crate/dropped(mob/user)
+	. = ..()
+	// Let throw-mode placement move the carrier to its target turf before restoring the crate.
+	addtimer(CALLBACK(src, PROC_REF(deploy_after_drop)), 0)
+
+/obj/item/package/carried_crate/proc/deploy_after_drop()
+	if(!ismob(loc))
+		deploy_crate(get_turf(src))
+
+/obj/item/package/carried_crate/proc/deploy_crate(turf/destination)
+	if(!destination || !stored_crate || QDELETED(stored_crate))
+		return FALSE
+	var/obj/structure/closet/crate/crate = stored_crate
+	stored_crate = null
+	crate.forceMove(destination)
+	// Direct placement bypasses Move(), which normally updates the crate's table state.
+	var/obj/structure/table/table = locate() in destination
+	crate.set_tablestatus(table && table.get_surface_height() > 0 ? ABOVE_TABLE : FALSE)
+	qdel(src)
+	return TRUE
+
+/obj/item/package/carried_crate/Destroy()
+	if(stored_crate && !QDELETED(stored_crate))
+		stored_crate.forceMove(get_turf(src))
+	stored_crate = null
+	return ..()
 
 /obj/structure/closet/crate/proc/put_on_shelf(var/obj/structure/crate_shelf/shelf, var/mob/user)
 	shelf.load(src, user)
@@ -201,25 +324,18 @@
 			to_chat(user, SPAN_WARNING("There's already a crate on this table!"))
 			return
 
-	//Crates are heavy, hauling them onto tables is hard.
-	//The more stuff thats in it, the longer it takes
-	//Good place to factor in Strength in future
-	var/timeneeded = 2 SECONDS
+	// Crates are heavy, and their contents are already included recursively in
+	// effective mass. Loads beyond the user's comfortable capacity remain
+	// possible to hoist, but take proportionally longer.
+	var/timeneeded = clamp(2 SECONDS * max(1, get_effective_mass() / user.get_lift_capacity()), 2 SECONDS, 15 SECONDS)
 
+	user.face_atom(table, TRUE)
 	if (tablestatus == ABOVE_TABLE && Adjacent(table))
 		//Sliding along a tabletop we're already on. Instant and silent
 		timeneeded = 0
 		return TRUE
-	else
-		//Add time based on mass of contents
-		for (var/obj/O in contents)
-			timeneeded += 1.5* O.w_class
-		for (var/mob/M in contents)
-			timeneeded += 1.5* M.mob_size
-
 	if (timeneeded > 0)
 		user.visible_message("[user] starts hoisting \the [src] onto \the [table].", "You start hoisting \the [src] onto \the [table]. This will take about [timeneeded * 0.1] seconds.")
-		user.face_atom(src)
 		if (!do_after(user, timeneeded, src))
 			return FALSE
 		else
@@ -228,7 +344,7 @@
 			var/loudness = "thunk."
 			if(timeneeded * 0.1 > 10)
 				loudness = "loud THUNK!"
-			visible_message("[user] puts \the [src] onto \the [table] with a [loudness]", "[user] puts \the [src] onto \the [table].", intent_message = THUNK_SOUND)
+			visible_message("[user] puts \the [src] onto \the [table] with a [loudness]", blind_message = "[user] puts \the [src] onto \the [table].", intent_message = THUNK_SOUND, visible_message_flags = LOCAL_MESSAGE)
 			return TRUE
 
 /*
@@ -252,6 +368,7 @@
 	)
 
 /obj/structure/closet/crate/plastic
+	mass = 25
 	name = "plastic crate"
 	desc = "A rectangular plastic crate."
 	icon_state = "plastic_crate"
@@ -270,22 +387,37 @@
 	door_anim_time = 5
 	door_hinge_x = 5
 
+/obj/structure/closet/crate/coffin/get_surface_height()
+	return opened ? 0 : ..()
+
 /obj/structure/closet/crate/internals
 	name = "internals crate"
 	desc = "A internals crate."
 	icon_state = "o2_crate"
+
+/obj/structure/closet/crate/internals/filled/fill()
+	var/i_max = rand(3, 6)
+	for(var/i in 1 to i_max)
+		new /obj/item/oxycandle(src)
+		new /obj/item/tank/emergency_oxygen(src)
+		new /obj/item/tank/emergency_oxygen/engi(src)
+		new /obj/item/clothing/mask/breath(src)
+		new /obj/item/clothing/mask/breath(src)
+	new /obj/item/storage/bag/inflatable(src)
 
 /obj/structure/closet/crate/trashcart
 	name = "trash cart"
 	desc = "A heavy, metal trashcart with wheels."
 	icon_state = "trashcart"
 	door_hinge_x = 2.5
+	movable_flags = MOVABLE_FLAG_WHEELED
 
 /obj/structure/closet/crate/miningcart
 	desc = "A mining cart. This one doesn't work on rails, but has to be dragged."
 	name = "mining cart"
 	icon_state = "miningcart"
 	door_hinge_x = 2.5
+	movable_flags = MOVABLE_FLAG_WHEELED
 
 /obj/structure/closet/crate/miningcart/ore/fill()
 	var/i_max = rand(3, 6)
@@ -399,6 +531,14 @@
 		new /obj/random/mre(src)
 		new /obj/item/reagent_containers/food/drinks/waterbottle(src)
 
+/obj/structure/closet/crate/freezer/pizza
+	name = "pizza freezer"
+	desc = "A crate of assorted pizza boxes."
+
+/obj/structure/closet/crate/freezer/pizza/fill()
+	for(var/i=1,i<=6,i++)
+		new /obj/random/pizzabox(src)
+
 /obj/structure/closet/crate/freezer/kois
 	name = "freezer"
 	desc = "A freezer, painted in a sickly yellow, with a biohazard sign on the side."
@@ -433,6 +573,27 @@
 	desc = "A large, sturdy crate meant for airdrops."
 	icon_state = "drop_crate-grey"
 	door_hinge_x = 0.5
+
+/obj/structure/closet/crate/drop/grey/fabrication_materials
+	name = "fabrication materials crate"
+	desc = "A sturdy crate containing materials for fabrication."
+
+/obj/structure/closet/crate/drop/grey/fabrication_materials/fill()
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/steel/full(src)
+	new /obj/item/stack/material/glass/full(src)
+	new /obj/item/stack/material/glass/full(src)
+	new /obj/item/stack/material/aluminium/full(src)
+	new /obj/item/stack/material/aluminium/full(src)
+	new /obj/item/stack/material/plastic/full(src)
+	new /obj/item/stack/material/plasteel/ten(src)
+	new /obj/item/stack/material/phoron/ten(src)
+	new /obj/item/stack/material/phoron/ten(src)
+	new /obj/item/stack/material/plasteel/ten(src)
+	new /obj/item/stack/material/uranium/ten(src)
+	new /obj/item/stack/material/lead/ten(src)
 
 /obj/structure/closet/crate/tool
 	name = "tool crate"
@@ -476,7 +637,7 @@
 	name = "AI modules crate"
 	desc = "A secure crate full of AI modules."
 	icon_state = "science_crate"
-	req_access = list(ACCESS_CENT_SPECOPS)
+	req_access = list(/datum/access/centcomm/cent_specops::id)
 
 /obj/structure/closet/crate/secure/aimodules/fill()
 	for(var/moduletype in subtypesof(/obj/item/aiModule))
@@ -505,7 +666,7 @@
 	name = "tau ceti armed forces supply crate"
 	desc = "A secure supply crate, It carries the insignia of the Tau Ceti Armed Forces. It appears quite scuffed."
 	icon_state = "tcfl_crate"
-	req_access = list(ACCESS_TCAF)
+	req_access = list(/datum/access/centcomm/tcaf::id)
 
 /obj/structure/closet/crate/secure/phoron
 	name = "phoron crate"
@@ -523,7 +684,7 @@
 	name = "secure hydroponics crate"
 	desc = "A crate painted in the scheme of the station's botanists."
 	icon_state = "hydro_crate"
-	req_one_access = list(ACCESS_HYDROPONICS, ACCESS_XENOBOTANY)
+	req_one_access = list(/datum/access/horizon/hydroponics::id, /datum/access/horizon/xenobotany::id)
 
 /obj/structure/closet/crate/secure/bin
 	name = "secure bin"
@@ -686,6 +847,12 @@
 /obj/structure/closet/crate/loot/Initialize(mapload, no_fill)
 	. = ..()
 
+	name = pick("strange", "unusual", "suspicious", "mysterious", "odd", "forgotten")
+	name += " " + pick("crate", "container", "chest", "box")
+	desc = pick("A mysterious container", "An unusual box", "A strange crate", "A weathered container")
+	desc += " of " + pick("unknown origins", "dusty secrets", "questionable contents", "unclear purpose", "dubious heritage")
+	desc += ". " + pick("What mysteries lie within?", "Who knows what's inside.", "")
+
 	spawntypes = list(
 		"1" = STOCK_RARE_PROB * rarity,
 		"2" = STOCK_UNCOMMON_PROB * rarity,
@@ -789,6 +956,9 @@
 	new /obj/item/storage/box/skrellbeerdyn(src)
 	new /obj/item/storage/box/khlibnyz(src)
 	new /obj/item/storage/box/hrozamal_soda(src)
+	new /obj/item/storage/box/fancy/yoke/arclight(src)
+	new /obj/item/reagent_containers/food/drinks/nirmel_tincture(src)
+	new /obj/item/reagent_containers/food/drinks/nirmel_tincture(src)
 	new /obj/item/storage/box/xuizijuice(src)
 	new /obj/item/storage/box/midynhr_water(src)
 	new /obj/item/storage/box/fancy/yoke/grape_juice(src)
@@ -802,3 +972,41 @@
 	new /obj/item/reagent_containers/weldpack(src)
 	new /obj/item/portable_whiteboard(src)
 	new /obj/item/paint_sprayer(src)
+
+/obj/structure/closet/crate/regular_tents
+	name = "expedition tent crate"
+
+/obj/structure/closet/crate/regular_tents/fill()
+	new /obj/item/tent(src)
+	new /obj/item/tent(src)
+	new /obj/item/tent(src)
+	new /obj/item/tent/medium(src)
+	new /obj/item/tent/medium(src)
+	new /obj/item/tent/medium(src)
+	new /obj/item/tent/medium(src)
+	new /obj/item/tent/big(src)
+	new /obj/item/tent/big(src)
+	new /obj/item/tent/turn(src)
+	new /obj/item/tent/turn(src)
+	new /obj/item/tent/turn(src)
+	new /obj/item/tent/t_junction(src)
+	new /obj/item/tent/t_junction(src)
+
+/obj/structure/closet/crate/specialized_tents
+	name = "department tent crate"
+
+/obj/structure/closet/crate/specialized_tents/fill()
+	new /obj/item/tent/cargo(src)
+	new /obj/item/tent/command(src)
+	new /obj/item/tent/command_comms(src)
+	new /obj/item/tent/decontamination(src)
+	new /obj/item/tent/engineering(src)
+	new /obj/item/tent/field_kitchen(src)
+	new /obj/item/tent/machinist(src)
+	new /obj/item/tent/medical(src)
+	new /obj/item/tent/mess_hall(src)
+	new /obj/item/tent/mining(src)
+	new /obj/item/tent/quarantine(src)
+	new /obj/item/tent/science(src)
+	new /obj/item/tent/security(src)
+	new /obj/item/tent/vehicle_workshop(src)

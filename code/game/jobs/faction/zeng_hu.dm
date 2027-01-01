@@ -30,6 +30,8 @@
 	job_species_blacklist = list(
 		"Corporate Liaison" = list(
 			SPECIES_UNATHI,
+			SPECIES_UNATHI_URAWANI,
+			SPECIES_UNATHI_ZIRALIXI,
 			SPECIES_TAJARA,
 			SPECIES_TAJARA_MSAI,
 			SPECIES_TAJARA_ZHAN,
@@ -110,7 +112,7 @@
 
 /obj/outfit/job/doctor/surgeon/zeng_hu/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	if(!isskrell(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/head/surgery/zeng(H), slot_head)
+		H.equip_to_slot_or_del(new /obj/item/clothing/head/surgery/zeng(H), slot_head_str)
 
 /obj/outfit/job/pharmacist/zeng_hu
 	name = "Pharmacist - Zeng-Hu"

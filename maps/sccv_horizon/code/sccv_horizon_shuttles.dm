@@ -75,7 +75,7 @@
 	name = "ICV Raskolnikov"
 	current_location = "nav_merc_start"
 	landmark_transition = "nav_merc_interim"
-	dock_target = "merc_shuttle"
+	dock_target = "airlock_shuttle_mercenary"
 	warmup_time = 10
 	move_time = 75
 	shuttle_area = /area/shuttle/mercenary
@@ -89,6 +89,13 @@
 	announcer = "SCCV Horizon Sensor Array"
 	arrival_message = "Attention, the radar systems have detected a spacecraft approaching the ship's perimeter."
 	departure_message = "Attention, the radar systems have detected a spacecraft leaving the ship's perimeter. "
+
+/obj/effect/map_effect/marker/airlock/shuttle/mercenary
+	name = "ICV Raskolnikov"
+	shuttle_tag = "ICV Raskolnikov"
+	master_tag = "airlock_shuttle_mercenary"
+	req_access = list(/datum/access/antag/syndicate::id)
+	req_one_access = null
 
 /obj/effect/shuttle_landmark/merc_ship/base
 	name = "Mercenary Base"
@@ -106,13 +113,19 @@
 /datum/shuttle/autodock/overmap/intrepid
 	name = "Intrepid"
 	move_time = 20
-	shuttle_area = list(/area/horizon/shuttle/intrepid/main_compartment, /area/horizon/shuttle/intrepid/port_compartment, /area/horizon/shuttle/intrepid/starboard_compartment, /area/horizon/shuttle/intrepid/junction_compartment, /area/horizon/shuttle/intrepid/buffet, /area/horizon/shuttle/intrepid/medical, /area/horizon/shuttle/intrepid/engineering, /area/horizon/shuttle/intrepid/port_storage, /area/horizon/shuttle/intrepid/flight_deck)
+	shuttle_area = list(
+		/area/horizon/shuttle/intrepid/main_compartment,
+		/area/horizon/shuttle/intrepid/port_nacelle,
+		/area/horizon/shuttle/intrepid/starboard_nacelle,
+		/area/horizon/shuttle/intrepid/airlock,
+		/area/horizon/shuttle/intrepid/medical,
+		/area/horizon/shuttle/intrepid/flight_deck)
 	dock_target = "airlock_shuttle_intrepid"
 	current_location = "nav_hangar_intrepid"
 	landmark_transition = "nav_transit_intrepid"
 	range = 2
 	fuel_consumption = 4
-	logging_home_tag = "nav_hangar_intrepid"
+	can_rotate = TRUE
 
 /obj/effect/shuttle_landmark/intrepid/hangar
 	name = "First Deck Intrepid Hangar Bay"
@@ -136,7 +149,6 @@
 	landmark_transition = "nav_transit_canary"
 	range = 2
 	fuel_consumption = 4
-	logging_home_tag = "nav_hangar_canary"
 
 /obj/effect/shuttle_landmark/canary/hangar
 	name = "First Deck Canary Hangar Bay"
@@ -160,7 +172,7 @@
 	landmark_transition = "nav_transit_quark"
 	range = 1
 	fuel_consumption = 3
-	logging_home_tag = "nav_hangar_quark"
+	can_rotate = TRUE
 
 /obj/effect/shuttle_landmark/quark/hangar
 	name = "First Deck Quark Hangar Bay"
@@ -184,7 +196,6 @@
 	landmark_transition = "nav_transit_mining"
 	range = 1
 	fuel_consumption = 2
-	logging_home_tag = "nav_hangar_mining"
 
 /obj/effect/shuttle_landmark/mining/hangar
 	name = "First Deck Spark Hangar Bay"

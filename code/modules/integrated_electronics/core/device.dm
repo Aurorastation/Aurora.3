@@ -12,9 +12,9 @@
 
 	var/obj/item/electronic_assembly/device/EA
 
-/obj/item/assembly/electronic_assembly/Initialize()
+/obj/item/assembly/electronic_assembly/Initialize(mapload, printed = FALSE)
 	. = ..()
-	EA = new(src)
+	EA = new(src, printed)
 	EA.holder = src
 
 /obj/item/assembly/electronic_assembly/Destroy()
@@ -84,7 +84,7 @@
 	var/obj/item/integrated_circuit/built_in/device_output/output
 
 
-/obj/item/electronic_assembly/device/Initialize()
+/obj/item/electronic_assembly/device/Initialize(mapload, printed = FALSE)
 	. = ..()
 
 	src.input = new(src)
@@ -108,3 +108,6 @@
 	if(!CanInteract(user, state = GLOB.deep_inventory_state))
 		return 0
 	return 1
+
+/obj/item/electronic_assembly/device/get_assembly_holder()
+	return holder

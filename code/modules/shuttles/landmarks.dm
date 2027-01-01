@@ -78,13 +78,20 @@
 				LOG_DEBUG("Could not find docking controller for shuttle waypoint '[name]', docking tag was '[docking_tag]'.")
 
 	if(auto_register)
-		var/obj/effect/overmap/visitable/map_origin = GLOB.map_sectors["[z]"]
-		map_origin.add_landmark(src, shuttle_restricted)
+		var/obj/effect/overmap/visitable/map_origin
+		if(z)
+			map_origin = get_map_sector(src)
+		if(map_origin)
+			map_origin.add_landmark(src, shuttle_restricted)
+			dbg_assert(!ispath(base_turf, /turf/space/transit), "auto_register is enabled for a transit landmark: [name], [landmark_tag]")
+		else
+			// Runtime map loading can initialize landmarks before their sector is registered.
+			LAZYDISTINCTADD(SSshuttle.landmarks_awaiting_sector, src)
 
 /obj/effect/shuttle_landmark/forceMove(atom/destination)
-	var/obj/effect/overmap/visitable/map_origin = GLOB.map_sectors["[z]"]
+	var/obj/effect/overmap/visitable/map_origin = get_map_sector(src)
 	. = ..()
-	var/obj/effect/overmap/visitable/map_destination = GLOB.map_sectors["[z]"]
+	var/obj/effect/overmap/visitable/map_destination = get_map_sector(src)
 	if(map_origin != map_destination)
 		if(map_origin)
 			map_origin.remove_landmark(src, shuttle_restricted)
@@ -98,8 +105,9 @@
 /obj/effect/shuttle_landmark/proc/is_valid(var/datum/shuttle/shuttle)
 	if(shuttle.current_location == src)
 		return FALSE
+	var/rotation = shuttle.get_rotation(src)
 	for(var/area/A in shuttle.shuttle_area)
-		var/list/translation = get_turf_translation(get_turf(shuttle.current_location), get_turf(src), A.contents)
+		var/list/translation = get_turf_translation(get_turf(shuttle.current_location), get_turf(src), A.contents, rotation)
 		if(check_collision(list_values(translation)))
 			return FALSE
 	var/conn = GetConnectedZlevels(z)
@@ -110,8 +118,9 @@
 
 /obj/effect/shuttle_landmark/proc/deploy_landing_indicators(var/datum/shuttle/shuttle)
 	LAZYINITLIST(landing_indicators)
+	var/rotation = shuttle.get_rotation(src)
 	for(var/area/A in shuttle.shuttle_area)
-		var/list/translation = get_turf_translation(get_turf(shuttle.current_location), get_turf(src), A.contents)
+		var/list/translation = get_turf_translation(get_turf(shuttle.current_location), get_turf(src), A.contents, rotation)
 		for(var/target_turf in list_values(translation))
 			landing_indicators += new /obj/effect/shuttle_warning(target_turf)
 
@@ -157,6 +166,10 @@
 
 		if(!target)
 			return TRUE //collides with edge of map
+		// The system map is a display, never physical space for a shuttle's hull.
+		// Check the level as well as the turf so this also protects space outside the drawn grid.
+		if(SSmapping.level_trait(target.z, ZTRAIT_OVERMAP) || istype(target, /turf/unsimulated/map) || istype(get_area(target), /area/overmap))
+			return TRUE
 
 		// IMPORTANT: The below area check is commented out as it is not compatible with the Horizon,
 		// which has docking ports with clashing turfs + areas! There's no good reason for this not to
@@ -166,7 +179,10 @@
 		// 	return TRUE //clashes with another area
 
 		if(target.density)
-			return TRUE //dense turf
+			return TRUE //dense turf, aka we found a wall
+
+		if(GLOB.landing_zone_borders[target])
+			return TRUE // we found a landing zone border, this LZ is invalid for a shuttle of the caller's size
 
 	return FALSE
 
@@ -197,18 +213,26 @@
 	..()
 	name = "SCCV Canary Landing Beacon ([x],[y])"
 
-//Subtype that calls explosion on init to clear space for shuttles
+/**
+ * Returns the full footprint south of a north-facing exoplanet landing beacon.
+ * Returns null if either corner lies outside the world, so callers cannot validate a clipped footprint.
+ */
+/proc/get_exoplanet_landing_zone_turfs(turf/beacon, radius = LANDING_ZONE_RADIUS)
+	if(!beacon)
+		return
+	var/turf/lower_left = locate(beacon.x - radius, beacon.y - 2*radius, beacon.z)
+	var/turf/upper_right = locate(beacon.x + radius, beacon.y, beacon.z)
+	if(!lower_left || !upper_right)
+		return
+	return block(lower_left, upper_right)
+
+// Clears terrain and structures on init to make space for shuttles.
 /obj/effect/shuttle_landmark/automatic/clearing
 	dir = NORTH // compatible with Horizon's shuttles
 	var/radius = LANDING_ZONE_RADIUS
 
 /obj/effect/shuttle_landmark/automatic/clearing/LateInitialize()
-	// with directional shuttle landmarks, the landmark is at the airlock of the shuttle,
-	// so the shuttle extends south from this automatic landmark,
-	// and and so we explode around not this landmark,
-	// but instead around where the center of shuttle could be
-	var/turf/C = locate(src.x, src.y - LANDING_ZONE_RADIUS, src.z)
-	for(var/turf/T in RANGE_TURFS(LANDING_ZONE_RADIUS, C))
+	for(var/turf/T in get_exoplanet_landing_zone_turfs(get_turf(src), radius))
 		if(T.density)
 			T.ChangeTurf(get_base_turf_by_area(T))
 		for(var/obj/structure/S in T)
@@ -261,13 +285,13 @@
 	QDEL_NULL(landmark)
 	update_icon()
 	if (!silent)
-		visible_message(SPAN_WARNING("\The [src] stops burning and deactivates."))
+		visible_message(SPAN_WARNING("\The [src] stops burning and deactivates."), visible_message_flags = LOCAL_MESSAGE)
 	return TRUE
 
 /obj/item/spaceflare/update_icon()
 	if (active)
 		icon_state = "[initial(icon_state)]_on"
-		set_light(0.3, 0.1, 6, 2, "85d1ff")
+		set_light(0.3, 0.1, l_color = "#85d1ff")
 	else
 		icon_state = initial(icon_state)
 		set_light(0)

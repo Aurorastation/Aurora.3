@@ -24,6 +24,7 @@
 #define DAMAGE_FLAG_BIO       64
 #define DAMAGE_FLAG_PSIONIC   128
 #define DAMAGE_FLAG_IGNORE_PROSTHETICS 256 // Ignores prosthetics when applying damage, for things like radiation poisoning and toxins.
+#define DAMAGE_FLAG_FIRE      512 // Open flames and lava, distinct from lasers and other burns.
 
 #define STUN      "stun"
 #define WEAKEN    "weaken"
@@ -62,16 +63,14 @@
 #define ORGAN_CAN_AMPUTATE BITFLAG(0)
 ///Can this organ break?
 #define ORGAN_CAN_BREAK    BITFLAG(1)
-///Can this organ grasp things?
-#define ORGAN_CAN_GRASP    BITFLAG(2)
 ///Can this organ allow you to stand?
-#define ORGAN_CAN_STAND    BITFLAG(3)
+#define ORGAN_CAN_STAND    BITFLAG(2)
 ///Can this organ be maimed?
-#define ORGAN_CAN_MAIM     BITFLAG(4)
+#define ORGAN_CAN_MAIM     BITFLAG(3)
 ///Does this organ have tendons?
-#define ORGAN_HAS_TENDON   BITFLAG(5)
+#define ORGAN_HAS_TENDON   BITFLAG(4)
 /// Does this organ heal from overkill?
-#define ORGAN_HEALS_OVERKILL BITFLAG(6)
+#define ORGAN_HEALS_OVERKILL BITFLAG(5)
 
 #define TENDON_BRUISED (1<<0)
 #define TENDON_CUT     (1<<1)
@@ -82,6 +81,13 @@
 
 // Damage above this value must be repaired with surgery.
 #define ROBOLIMB_SELF_REPAIR_CAP 30
+
+// Detachable prosthetic interface states.
+#define PROSTHETIC_DETACHMENT_SECURED              0
+#define PROSTHETIC_DETACHMENT_HUB_OPEN             1
+#define PROSTHETIC_DETACHMENT_CONNECTION_DISABLED 2
+#define PROSTHETIC_DETACHMENT_SAFETIES_RELEASED   3
+#define PROSTHETIC_DETACHMENT_ANCHORS_RELEASED    4
 
 //Germs and infections.
 #define GERM_LEVEL_AMBIENT  110 // Maximum germ level you can reach by standing still.
@@ -96,6 +102,9 @@
 #define BLOOD_VOLUME_OKAY    70
 #define BLOOD_VOLUME_BAD     60
 #define BLOOD_VOLUME_SURVIVE 30
+
+/// Lowest healthy blood oxygenation that combined quirk modifiers may produce.
+#define QUIRK_MIN_OXYGENATION 86
 
 // These control the amount of blood lost from burns. The loss is calculated so
 // that dealing just enough burn damage to kill the player will cause the given

@@ -286,7 +286,6 @@
 	name = "exterior access button";
 	pixel_x = 25;
 	pixel_y = -10;
-	dir = 1
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/merchants_guild)
@@ -359,10 +358,10 @@
 	icon_state = "1-2"
 	},
 /obj/structure/machinery/door/airlock/highsecurity{
-	req_access = list(215);
 	name = "Reactor";
 	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/reinforced,
 /area/merchants_guild/portengine)
 "eZ" = (
@@ -396,9 +395,9 @@
 	},
 /obj/structure/machinery/door/airlock/glass_service{
 	name = "Crew Quarters";
-	dir = 4;
-	req_access = list(215)
+	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/crew)
 "fm" = (
@@ -431,10 +430,10 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/door/airlock/glass_mining{
-	req_access = list(215);
 	name = "Cargo Office";
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/office)
 "fy" = (
@@ -695,10 +694,10 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/door/airlock/glass_mining{
-	req_access = list(215);
 	name = "Warehouse";
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/plating,
 /area/merchants_guild/hangar)
 "jk" = (
@@ -861,10 +860,10 @@
 /area/merchants_guild/starboardengine)
 "kM" = (
 /obj/structure/machinery/computer/ship/helm{
-	dir = 4;
-	req_access = list(215)
+	dir = 4
 	},
 /obj/effect/floor_decal/corner_wide/purple/diagonal,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/shuttle/merchants_guild)
 "kN" = (
@@ -1000,10 +999,10 @@
 /area/merchants_guild/canteen)
 "nV" = (
 /obj/structure/machinery/door/airlock/glass_mining{
-	req_access = list(215);
 	name = "Cargo Office";
 	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/office)
 "nX" = (
@@ -1037,9 +1036,9 @@
 	},
 /obj/structure/machinery/door/airlock/glass_command{
 	name = "Captain's Quarters";
-	req_access = list(215);
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/eva)
 "ol" = (
@@ -1203,9 +1202,8 @@
 "qL" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/structure/railing/mapped,
-/obj/structure/machinery/computer/ship/helm{
-	req_access = list(215)
-	},
+/obj/structure/machinery/computer/ship/helm,
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/bridge)
 "qN" = (
@@ -1760,9 +1758,9 @@
 	},
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Starboard Engineering";
-	req_access = list(215);
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/plating,
 /area/merchants_guild/starboardengine)
 "yh" = (
@@ -1969,7 +1967,7 @@
 	id_tag = "merchant_guild_chamber_sensor";
 	pixel_x = -24;
 	pixel_y = -6;
-	dir = 4;
+	dir = 8;
 	master_tag = "merchant_guild_shuttle"
 	},
 /turf/simulated/floor/plating,
@@ -2200,6 +2198,7 @@
 "DY" = (
 /obj/effect/floor_decal/corner_wide/purple/diagonal,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1313;
 	master_tag = "merchant_guild_shuttle";
@@ -2520,6 +2519,7 @@
 	dir = 5
 	},
 /obj/structure/machinery/airlock_sensor/airlock_exterior{
+	dir = 1;
 	frequency = 1313;
 	id_tag = "merchant_guild_exterior_sensor";
 	master_tag = "merchant_guild_shuttle";
@@ -2586,7 +2586,7 @@
 	tag_exterior_door = "merchant_guild_shuttl_external";
 	tag_exterior_sensor = "merchant_guild_exterior_sensor";
 	tag_interior_door = "merchant_guild_shuttle_internal";
-	dir = 8;
+	dir = 4;
 	cycle_to_external_air = 1;
 	tag_interior_sensor = "merchant_guild_interior_sensor"
 	},
@@ -2618,9 +2618,9 @@
 	},
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Starboard Engineering";
-	req_access = list(215);
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/plating,
 /area/merchants_guild/portengine)
 "IO" = (
@@ -2650,9 +2650,9 @@
 	},
 /obj/structure/machinery/door/airlock/glass_service{
 	name = "Crew Quarters";
-	req_access = list(215);
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/canteen)
 "IY" = (
@@ -2680,6 +2680,7 @@
 	},
 /obj/effect/floor_decal/corner_wide/purple/diagonal,
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1313;
 	id_tag = "merchant_guild_shuttle";
 	pixel_y = 25
@@ -2967,6 +2968,7 @@
 "Nb" = (
 /obj/effect/floor_decal/corner_wide/purple/diagonal,
 /obj/structure/machinery/airlock_sensor/airlock_interior{
+	dir = 1;
 	frequency = 1380;
 	id_tag = "merchant_guild_interior_sensor";
 	pixel_x = -25;
@@ -3008,10 +3010,10 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/door/airlock/highsecurity{
-	req_access = list(215);
 	name = "Reactor";
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/armory)
 "ND" = (
@@ -3220,13 +3222,14 @@
 	},
 /obj/structure/machinery/door/airlock/command{
 	name = "Bridge";
-	req_access = list(215);
 	dir = 1
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/bridge)
 "ST" = (
 /obj/structure/machinery/embedded_controller/radio/simple_docking_controller{
+	dir = 1;
 	frequency = 1313;
 	id_tag = "merchant_guild_shuttle_dock";
 	pixel_y = -25
@@ -3496,9 +3499,9 @@
 	},
 /obj/structure/machinery/door/airlock/glass_command{
 	name = "Captain's Quarters";
-	req_access = list(215);
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/captain)
 "Wi" = (
@@ -3646,10 +3649,10 @@
 	icon_state = "4-8"
 	},
 /obj/structure/machinery/door/airlock/glass_mining{
-	req_access = list(215);
 	name = "Warehouse";
 	dir = 4
 	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/warehouse)
 "ZH" = (

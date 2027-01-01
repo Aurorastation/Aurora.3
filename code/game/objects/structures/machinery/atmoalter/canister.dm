@@ -4,11 +4,11 @@
 	icon = 'icons/obj/atmos.dmi'
 	icon_state = "yellow"
 	density = TRUE
-	light_system = MOVABLE_LIGHT
 	maxhealth = OBJECT_HEALTH_LOW
 	should_use_health = FALSE
 	obj_flags = OBJ_FLAG_SIGNALER | OBJ_FLAG_CONDUCTABLE
 	w_class = WEIGHT_CLASS_HUGE
+	mass = 150
 
 	var/valve_open = 0
 	var/release_pressure = ONE_ATMOSPHERE
@@ -38,6 +38,11 @@
 
 /obj/structure/machinery/portable_atmospherics/canister/drain_power()
 	return -1
+
+/obj/structure/machinery/portable_atmospherics/canister/get_effective_mass()
+	. = ..()
+	if(air_contents)
+		. += air_contents.get_mass()
 
 /obj/structure/machinery/portable_atmospherics/canister/sleeping_agent
 	name = "\improper Nitrous Oxide \[N2O\]"
@@ -303,7 +308,6 @@ update_flag
 
 	if (src.destroyed)
 		ClearOverlays()
-		set_light_on(FALSE)
 		src.icon_state = "[src.canister_color]-1"
 		return
 
@@ -322,32 +326,24 @@ update_flag
 		AddOverlays("can-open")
 	if(update_flag & 2)
 		AddOverlays("can-connector")
+	// Only the pressure indicator glows, even in a dark room.
+	var/indicator_state
 	if(update_flag & 4)
-		var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o0", plane = ABOVE_LIGHTING_PLANE)
-		AddOverlays(indicator_overlay)
-		set_light_range_power_color(0.5, 0.5, COLOR_RED_LIGHT)
-		set_light_on(TRUE)
-	if(update_flag & 8)
-		var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o1", plane = ABOVE_LIGHTING_PLANE)
-		AddOverlays(indicator_overlay)
-		set_light_range_power_color(0.5, 0.5, COLOR_RED_LIGHT)
-		set_light_on(TRUE)
+		indicator_state = "can-o0"
+	else if(update_flag & 8)
+		indicator_state = "can-o1"
 	else if(update_flag & 16)
-		var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o2", plane = ABOVE_LIGHTING_PLANE)
-		AddOverlays(indicator_overlay)
-		set_light_range_power_color(0.5, 0.5, COLOR_YELLOW)
-		set_light_on(TRUE)
+		indicator_state = "can-o2"
 	else if(update_flag & 32)
-		var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o3", plane = ABOVE_LIGHTING_PLANE)
-		AddOverlays(indicator_overlay)
-		set_light_range_power_color(0.5, 0.5, COLOR_BRIGHT_GREEN)
-		set_light_on(TRUE)
+		indicator_state = "can-o3"
+	if(indicator_state)
+		AddOverlays(mutable_appearance(icon, indicator_state, offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE))
 
 /obj/structure/machinery/portable_atmospherics/canister/fire_act(exposed_temperature, exposed_volume)
 	. = ..()
 
 	if(exposed_temperature > temperature_resistance)
-		add_damage(5)
+		add_damage(5, DAMAGE_FLAG_FIRE, DAMAGE_BURN)
 
 /obj/structure/machinery/portable_atmospherics/canister/add_damage(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
 	. = ..()
@@ -370,10 +366,8 @@ update_flag
 		update_icon()
 
 /obj/structure/machinery/portable_atmospherics/canister/process()
-	if (destroyed)
+	if (destroyed || (!air_contents.react() && !valve_open && !holding && !connected_port))
 		return PROCESS_KILL
-
-	..()
 
 	if(valve_open)
 		var/datum/gas_mixture/environment
@@ -393,14 +387,16 @@ update_flag
 			var/returnval = pump_gas_passive(src, air_contents, environment, transfer_moles)
 			if(returnval >= 0)
 				src.update_icon()
+				SStgui.update_uis(src)
 
 	if(XGM_PRESSURE(air_contents) < 1)
 		can_label = 1
 	else
 		can_label = 0
 
-	// Cooking up air cans - add phoron and oxygen, then heat above PHORON_MINIMUM_BURN_TEMPERATURE
-	air_contents.react()
+	if(connected_port)
+		update_icon()
+		SStgui.update_uis(src)
 
 /obj/structure/machinery/portable_atmospherics/canister/return_air()
 	return air_contents
@@ -425,7 +421,7 @@ update_flag
 				else
 					release_log += "Valve was <b>closed</b> by [key_name(admin)] (aghost), stopping the transfer into the <span class='warning'><b>air</b></span><br>"
 			else
-				if (alert(admin, "The release valve is currently closed. Do you want to open it?", "Open the valve?", "Yes", "No") == "No")
+				if (tgui_alert(admin, "The release valve is currently closed. Do you want to open it?", "Open the valve?", list("Yes", "No")) == "No")
 					return
 
 				if (holding)
@@ -434,14 +430,15 @@ update_flag
 					release_log += "Valve was <b>opened</b> by [key_name(admin)] (aghost), starting the transfer into the <span class='warning'><b>air</b></span><br>"
 					log_open(admin)
 			valve_open = !valve_open
+			START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
 
 /obj/structure/machinery/portable_atmospherics/canister/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/mecha_equipment/clamp))
 		return
-	if(attacking_item.tool_behaviour != TOOL_WRENCH && !is_type_in_list(attacking_item, list(/obj/item/tank, /obj/item/analyzer, /obj/item/modular_computer)) && !issignaler(attacking_item) && (attacking_item.tool_behaviour != TOOL_WIRECUTTER && signaler))
+	if(attacking_item.tool_behaviour != TOOL_WRENCH && !istype(attacking_item, /obj/item/pipewrench) && !is_type_in_list(attacking_item, list(/obj/item/tank, /obj/item/analyzer, /obj/item/modular_computer)) && !issignaler(attacking_item) && (attacking_item.tool_behaviour != TOOL_WIRECUTTER && signaler))
 		if(attacking_item.item_flags & ITEM_FLAG_NO_BLUDGEON)
 			return TRUE
-		visible_message(SPAN_WARNING("\The [user] hits \the [src] with \the [attacking_item]!"), SPAN_NOTICE("You hit \the [src] with \the [attacking_item]."))
+		visible_message(SPAN_WARNING("\The [user] hits \the [src] with \the [attacking_item]!"), SPAN_NOTICE("You hit \the [src] with \the [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
 		user.do_attack_animation(src, used_item = attacking_item)
 		playsound(src, 'sound/weapons/smash.ogg', 60, 1)
 		add_damage(attacking_item.force)
@@ -461,6 +458,7 @@ update_flag
 			var/datum/gas_mixture/removed = air_contents.remove(transfer_moles)
 			thejetpack.merge(removed)
 			to_chat(user, "You pulse-pressurize your jetpack from the tank.")
+		START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
 		return TRUE
 
 	..()
@@ -474,6 +472,7 @@ update_flag
 	return src.attack_hand(user)
 
 /obj/structure/machinery/portable_atmospherics/canister/attack_hand(var/mob/user as mob)
+	. = ..()
 	return src.ui_interact(user)
 
 /obj/structure/machinery/portable_atmospherics/canister/ui_interact(mob/user, datum/tgui/ui)
@@ -518,13 +517,21 @@ update_flag
 					release_log += "Valve was <b>opened</b> by [usr] ([usr.ckey]), starting the transfer into the <span class='warning'><b>air</b></span><br>"
 					log_open()
 			valve_open = !valve_open
+			START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
 			. = TRUE
 
 		if("remove_tank")
 			if(holding)
 				if (valve_open)
-					valve_open = 0
-					release_log += "Valve was <b>closed</b> by [usr] ([usr.ckey]), stopping the transfer into [holding]<br>"
+					if(get_atmospherics_skill(usr) <= SKILL_LEVEL_UNFAMILIAR)
+						release_log += "Holding tank [holding] was removed by [usr] ([usr.ckey]) <b>without closing the valve</b>, venting into the <span class='warning'><b>air</b></span>!<br>"
+						log_open(usr)
+						to_chat(usr, SPAN_DANGER("You yank \the [holding] free without closing the release valve first—gas hisses out into the room!"))
+						playsound(src.loc, 'sound/effects/spray.ogg', 40, 1, -3)
+						START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
+					else
+						valve_open = 0
+						release_log += "Valve was <b>closed</b> by [usr] ([usr.ckey]), stopping the transfer into [holding]<br>"
 				if(istype(holding, /obj/item/tank))
 					holding.manipulated_by = usr.real_name
 				usr.put_in_hands(holding)
@@ -532,7 +539,7 @@ update_flag
 				. = TRUE
 
 		if("pressure")
-			release_pressure = between(ONE_ATMOSPHERE/10, text2num(params["pressure"]), 10*ONE_ATMOSPHERE)
+			release_pressure = apply_atmos_pressure_precision(usr, text2num(params["pressure"]), ONE_ATMOSPHERE/10, 10*ONE_ATMOSPHERE)
 			. = TRUE
 
 		if("relabel")
@@ -585,6 +592,7 @@ update_flag
 	update_connected_network()
 	update_icon()
 	SStgui.update_uis(src)
+	START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
 
 /**
  * Dirty way to fill room with gas. However it is a bit easier to do than creating some floor/engine/n2o -rastaf0

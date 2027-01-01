@@ -5,8 +5,9 @@
 	density = TRUE
 
 /obj/structure/largecrate/attack_hand(mob/user as mob)
-	to_chat(user, SPAN_NOTICE("You need a crowbar to pry this open!"))
-	return
+	. = ..()
+	if(!.)
+		to_chat(user, SPAN_NOTICE("You need a crowbar to pry this open!"))
 
 /obj/structure/largecrate/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.tool_behaviour == TOOL_CROWBAR)
@@ -21,6 +22,10 @@
 			if(V)
 				V.unload(user)
 		qdel(src)
+	else if(istype(attacking_item, /obj/item/hand_labeler))
+		var/obj/item/hand_labeler/labeler = attacking_item
+		if(!labeler.mode)
+			return attack_hand(user)
 	else
 		return attack_hand(user)
 

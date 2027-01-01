@@ -54,7 +54,7 @@
 	. = ..()
 	deactivate_chat_client()
 
-/datum/computer_file/program/chat_client/run_program(var/mob/user)
+/datum/computer_file/program/chat_client/run_program(mob/user)
 	if(!istype(my_user))
 		if(istype(computer, /obj/item/modular_computer/silicon))
 			var/obj/item/modular_computer/silicon/SC = computer
@@ -67,7 +67,7 @@
 	if(service_state <= PROGRAM_STATE_KILLED) // Killed or disabled.
 		computer.enable_service(null, user, src)
 	if(computer.hidden_uplink && syndi_auth)
-		if(alert(user, "Resume or close and secure?", filedesc, "Resume", "Close") == "Resume")
+		if(tgui_alert(user, "Resume or close and secure?", filedesc, list("Resume", "Close")) == "Resume")
 			computer.hidden_uplink.trigger(user)
 			return
 		else
@@ -129,7 +129,7 @@
 	data["signal"] = get_signal(NTNET_COMMUNICATION)
 	data["ringtone"] = ringtone
 	data["netadmin_mode"] = netadmin_mode
-	data["can_netadmin_mode"] = can_run(user, FALSE, ACCESS_NETWORK)
+	data["can_netadmin_mode"] = can_run(user, FALSE, /datum/access/horizon/network::id)
 	data["message_mute"] = message_mute
 	if(active && active.can_interact(src))
 		var/ref = text_ref(active)
@@ -184,8 +184,7 @@
 				data["channels"] += list(our_channel)
 
 		data["users"] = list()
-		for(var/u in GLOB.ntnet_global.chat_users)
-			var/datum/ntnet_user/ntnet_user = u
+		for(var/datum/ntnet_user/ntnet_user as anything in GLOB.ntnet_global.chat_users)
 			if(ntnet_user != my_user)
 				data["users"] += list(list("ref" = text_ref(ntnet_user), "username" = ntnet_user.username))
 	return data
@@ -216,7 +215,7 @@
 
 	// Following actions require signal
 	if(!get_signal(NTNET_COMMUNICATION))
-		to_chat(usr, FONT_SMALL(SPAN_WARNING("\The [src] displays, \"NETWORK ERROR - Unable to connect to NTNet. Please retry. If problem persists, contact your system administrator.\".")))
+		to_chat(usr, FONT_SMALL(SPAN_WARNING("\The [src] displays, \"NETWORK ERROR - Unable to connect to NTNet: [computer.get_ntnet_error()].\".")))
 		return
 
 	if(action == "send")
@@ -324,7 +323,7 @@
 			netadmin_mode = FALSE
 		else
 			var/mob/living/user = usr
-			if(can_run(user, TRUE, ACCESS_NETWORK))
+			if(can_run(user, TRUE, /datum/access/horizon/network::id))
 				netadmin_mode = TRUE
 		computer.update_static_data_for_all_viewers()
 		. = TRUE

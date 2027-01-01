@@ -15,6 +15,8 @@ SUBSYSTEM_DEF(odyssey)
 	var/list/mob/living/carbon/human/actors
 	/// A list of currently spawned storytellers for easy access.
 	var/list/mob/abstract/ghost/storyteller/storytellers
+	/// In case the gamemode is not odyssey, this is how we will spawn a storyteller.
+	var/obj/effect/landmark/normal_round_storyteller/non_odyssey_storyteller_landmark
 	/// Whether or not we've sent the odyssey's roundstart report yet.
 	var/has_sent_roundstart_announcement = FALSE
 	/// The current station map's overmap object. We keep it here for convenience.
@@ -52,7 +54,7 @@ SUBSYSTEM_DEF(odyssey)
 /datum/controller/subsystem/odyssey/proc/get_odyssey_overmap_effect()
 	var/obj/effect/overmap/odyssey_site
 	for(var/z in scenario_zlevels)
-		odyssey_site = GLOB.map_sectors["[z]"]
+		odyssey_site = get_map_sector(z)
 		if(!istype(odyssey_site))
 			continue
 	return odyssey_site
@@ -78,7 +80,7 @@ SUBSYSTEM_DEF(odyssey)
 
 	setup_scenario_variables()
 	var/list/possible_station_levels = SSmapping.levels_by_all_traits(list(ZTRAIT_STATION))
-	main_map = GLOB.map_sectors["[pick(possible_station_levels)]"]
+	main_map = get_map_sector(pick(possible_station_levels))
 	if(!SSticker.round_canon_admin_forced)
 		SSticker.set_round_canon(scenario.scenario_canonicity_type, TRUE)
 
@@ -127,6 +129,14 @@ SUBSYSTEM_DEF(odyssey)
  */
 /datum/controller/subsystem/odyssey/proc/add_storyteller(mob/abstract/ghost/storyteller/S)
 	LAZYDISTINCTADD(storytellers, S)
+
+/// Restore a reserved slot when the player reconnects through the lobby or as an observer.
+/datum/controller/subsystem/odyssey/proc/restore_disconnected_storyteller(client/reconnecting_client)
+	for(var/mob/abstract/ghost/storyteller/storyteller as anything in storytellers)
+		if(storyteller.disconnect_timer && !storyteller.client && ckey(storyteller.mind?.key) == reconnecting_client.ckey)
+			reconnecting_client.transfer_key_to_mob(storyteller)
+			reconnecting_client.init_verbs()
+			return
 
 /**
  * Removes an actor from the subsystem actor list.

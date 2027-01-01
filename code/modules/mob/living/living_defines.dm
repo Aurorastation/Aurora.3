@@ -20,6 +20,8 @@
 	var/t_n2 = null
 
 	var/now_pushing = null
+	/// Tile vacated by a push during the current Move(), eligible for one follow-up attempt.
+	var/tmp/turf/push_follow_target
 	var/mob_bump_flag = 0
 	var/mob_swap_flags = 0
 	var/mob_push_flags = 0
@@ -107,6 +109,9 @@
 
 	/// If true, ignores weather effects
 	var/resists_weather = FALSE
+
+	/// Has this mob -ever- had a gripper? Used to skip hand checks in some cases.
+	var/has_had_gripper = FALSE
 
 	/// Time since last weather effect
 	var/weather_cooldown_time = 0

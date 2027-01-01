@@ -7,6 +7,7 @@
 	density = TRUE
 	gender = PLURAL
 	opacity = TRUE
+	plane = WALL_PLANE
 	smoothing_flags = SMOOTH_TRUE
 	color = "#6e632f"
 
@@ -31,6 +32,7 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 	gender = PLURAL
 	var/icon/actual_icon = 'icons/turf/smooth/rock_dense.dmi'
 	color = "#6e632f"
+	plane = WALL_PLANE
 
 	// canSmoothWith is set in Initialize().
 	smoothing_flags = SMOOTH_MORE | SMOOTH_BORDER | SMOOTH_NO_CLEAR_ICON
@@ -73,6 +75,15 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 		stack_trace("Warning: [src]([type]) initialized multiple times!")
 	flags_1 |= INITIALIZED_1
 
+	update_plane_from_z()
+
+	if(SSmapping.max_plane_offset)
+		notify_multiz_turf_new()
+
+	// By default, vis_contents is inherited from the turf that was here before.
+	if(length(vis_contents))
+		vis_contents.Cut()
+
 	if(icon != actual_icon)
 		icon = actual_icon
 
@@ -84,8 +95,9 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 
 	//Get area light
 	var/area/current_area = loc
-	if(current_area?.lighting_effect)
-		overlays += current_area.lighting_effect
+	var/offset = GET_TURF_PLANE_OFFSET(src)
+	if(offset && current_area?.lighting_effects && length(current_area.lighting_effects) >= offset + 1)
+		overlays += current_area.lighting_effects[offset + 1]
 
 	if(opacity)
 		directional_opacity = ALL_CARDINALS
@@ -126,6 +138,12 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 			. += SPAN_INFO("It is crumbling!")
 		if(3)
 			. += SPAN_INFO("It looks ready to collapse at any moment!")
+	var/arch_skill = GET_SKILL_LEVEL(user, ARCHAOLOGY_SKILL_COMPONENT)
+	if(arch_skill >= SKILL_LEVEL_FAMILIAR)
+		if(length(finds) || artifact_find)
+			. += SPAN_NOTICE("Your xenoarchaeological knowledge reveals unusual strata in the rock—something appears to be buried within.")
+		if(arch_skill >= SKILL_LEVEL_PROFESSIONAL && excavation_level > 0)
+			. += SPAN_NOTICE("You estimate it has been excavated to a depth of <b>[2 * excavation_level]cm</b>.")
 
 /turf/simulated/mineral/ex_act(severity)
 	switch(severity)
@@ -173,22 +191,10 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 
 /turf/simulated/mineral/CollidedWith(atom/bumped_atom)
 	. = ..()
-	if(istype(bumped_atom, /mob/living/carbon/human))
-		var/mob/living/carbon/human/H = bumped_atom
-		if((istype(H.l_hand,/obj/item/pickaxe)) && (!H.hand))
-			var/obj/item/pickaxe/P = H.l_hand
-			if(P.autodrill)
-				INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, attackby), H.l_hand, H)
-
-		else if((istype(H.r_hand, /obj/item/pickaxe)) && H.hand)
-			var/obj/item/pickaxe/P = H.r_hand
-			if(P.autodrill)
-				INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, attackby), H.r_hand, H)
-
-	else if(istype(bumped_atom, /mob/living/silicon/robot))
-		var/mob/living/silicon/robot/R = bumped_atom
-		if(istype(R.module_active,/obj/item/pickaxe))
-			INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, attackby), R.module_active, R)
+	var/obj/item/pickaxe/pick = astype(bumped_atom, /mob)?.get_active_hand()
+	pick = astype(pick)
+	if(pick?.autodrill)
+		INVOKE_ASYNC(src, TYPE_PROC_REF(/atom, attackby), pick, bumped_atom)
 
 //For use in non-station z-levels as decoration.
 /turf/unsimulated/mineral/asteroid
@@ -211,6 +217,15 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 		stack_trace("Warning: [src]([type]) initialized multiple times!")
 	flags_1 |= INITIALIZED_1
 
+	update_plane_from_z()
+
+	if(SSmapping.max_plane_offset)
+		notify_multiz_turf_new()
+
+	// By default, vis_contents is inherited from the turf that was here before.
+	if(length(vis_contents))
+		vis_contents.Cut()
+
 	if(icon != actual_icon)
 		icon = actual_icon
 
@@ -222,8 +237,9 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 
 	//Get area light
 	var/area/current_area = loc
-	if(current_area?.lighting_effect)
-		overlays += current_area.lighting_effect
+	var/offset = GET_TURF_PLANE_OFFSET(src)
+	if(offset && current_area?.lighting_effects && length(current_area.lighting_effects) >= offset + 1)
+		overlays += current_area.lighting_effects[offset + 1]
 
 	if(opacity)
 		directional_opacity = ALL_CARDINALS
@@ -279,7 +295,7 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 	if(istype(attacking_item, /obj/item/measuring_tape))
 		var/obj/item/measuring_tape/P = attacking_item
 		user.visible_message(SPAN_NOTICE("\The [user] extends \the [P] towards \the [src].") , SPAN_NOTICE("You extend \the [P] towards \the [src]."))
-		if(do_after(user,25))
+		if(do_after(user, 25 * get_xenoarch_dig_multiplier(user)))
 			if(!istype(src, /turf/simulated/mineral))
 				return
 			to_chat(user, SPAN_NOTICE("[icon2html(P, user)] \The [src] has been excavated to a depth of [2 * excavation_level]cm."))
@@ -290,37 +306,42 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 		if(!(istype(T, /turf)))
 			return
 		var/obj/item/pickaxe/P = attacking_item
-		if(last_act + P.digspeed > world.time)//prevents message spam
+		var/arch_skill = GET_SKILL_LEVEL(user, ARCHAOLOGY_SKILL_COMPONENT) || SKILL_LEVEL_UNFAMILIAR
+		var/effective_digspeed = P.digspeed * get_xenoarch_dig_multiplier(user)
+		if(last_act + effective_digspeed > world.time)//prevents message spam
 			return
 		if(P.drilling)
 			return
-
-		last_act = world.time
-
-		playsound(user, P.drill_sound, 20, TRUE)
-		P.drilling = TRUE
 
 		//handle any archaeological finds we might uncover
 		var/fail_message
 		if(finds?.len)
 			var/datum/find/F = finds[1]
 			if(excavation_level + P.excavation_amount > F.excavation_required)
+				if(user.a_intent == I_HELP && arch_skill >= SKILL_LEVEL_TRAINED && P.excavation_amount <= 15)
+					to_chat(user, SPAN_WARNING("You stop before striking \the [src]—your training tells you \the [attacking_item] would dig too deep and damage the buried find!"))
+					return
 				//Chance to destroy / extract any finds here
 				fail_message = ". <b>[pick("There is a crunching noise","[attacking_item] collides with some different rock","Part of the rock face crumbles away",\
 								"Something breaks under [attacking_item]")]</b>"
+
+		last_act = world.time
+
+		playsound(user, P.drill_sound, 20, TRUE)
+		P.drilling = TRUE
 
 		if(fail_message)
 			to_chat(user, SPAN_WARNING("You start [P.drill_verb][fail_message ? fail_message : ""]."))
 
 		if(fail_message && prob(90))
 			if(prob(25))
-				excavate_find(5, finds[1])
+				excavate_find(5, finds[1], user)
 			else if(prob(50))
 				finds.Remove(finds[1])
 				if(prob(50))
 					artifact_debris()
 
-		if(do_after(user,P.digspeed))
+		if(do_after(user, effective_digspeed))
 			if(!istype(src, /turf/simulated/mineral))
 				return
 
@@ -342,19 +363,20 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 					//Chance to extract any items here perfectly, otherwise just pull them out along with the rock surrounding them
 					if(excavation_level + P.excavation_amount > F.excavation_required)
 						//if you can get slightly over, perfect extraction
-						excavate_find(100, F)
+						excavate_find(100, F, user)
 					else
-						excavate_find(80, F)
+						excavate_find(80, F, user)
 
 				else if(excavation_level + P.excavation_amount > F.excavation_required - F.clearance_range)
 					//just pull the surrounding rock out
-					excavate_find(0, F)
+					excavate_find(0, F, user)
 
 			if(excavation_level + P.excavation_amount >= 100)
 				//if players have been excavating this turf, leave some rocky debris behind
 				var/obj/structure/boulder/B
+				var/boulder_preserve_chance = 15 + 25 * max(arch_skill - SKILL_LEVEL_UNFAMILIAR, 0)
 				if(artifact_find)
-					if(excavation_level > 0 || prob(15))
+					if(excavation_level > 0 || prob(boulder_preserve_chance))
 						//boulder with an artifact inside
 						B = new(src, "#9c9378") // if we ever get natural walls, edit this
 						if(artifact_find)
@@ -366,12 +388,14 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 					B = new(src, "#9c9378") // if we ever get natural walls, edit this
 
 				if(B)
-					GetDrilled(0)
+					GetDrilled(0, user)
 				else
-					GetDrilled(1)
+					GetDrilled(1, user)
 				return
 
 			excavation_level += P.excavation_amount
+			if(arch_skill >= SKILL_LEVEL_PROFESSIONAL && P.excavation_amount <= 15)
+				to_chat(user, SPAN_NOTICE("You estimate \the [src] has now been excavated to a depth of <b>[2 * excavation_level]cm</b>."))
 
 		else
 			to_chat(user, SPAN_NOTICE("You stop [P.drill_verb] \the [src]."))
@@ -439,11 +463,16 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 		O.geologic_data = get_geodata()
 	return O
 
-/turf/simulated/mineral/proc/GetDrilled(var/artifact_fail = 0)
+/turf/simulated/mineral/proc/GetDrilled(var/artifact_fail = 0, mob/user = null)
 	if(mineral?.result_amount)
 		//if the turf has already been excavated, some of it's ore has been removed
 		for(var/i = 1 to mineral.result_amount - mined_ore)
 			DropMineral()
+		if(user)
+			var/arch_skill = GET_SKILL_LEVEL(user, ARCHAOLOGY_SKILL_COMPONENT)
+			if(arch_skill > SKILL_LEVEL_UNFAMILIAR && prob(15 * (arch_skill - SKILL_LEVEL_UNFAMILIAR)))
+				DropMineral()
+				to_chat(user, SPAN_NOTICE("Your knowledge of geological strata lets you extract an extra piece of ore along a fracture line."))
 
 	//Add some rubble, you did just clear out a big chunk of rock.
 
@@ -460,7 +489,7 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 	ChangeTurf(mined_turf)
 
 	if(rand(1,500) == 1)
-		visible_message(SPAN_NOTICE("An old dusty crate was buried within!"))
+		visible_message(SPAN_NOTICE("An old dusty crate was buried within!"), visible_message_flags = LOCAL_MESSAGE)
 		new /obj/structure/closet/crate/secure/loot(src)
 
 /turf/simulated/mineral/ChangeTurf(path, tell_universe, force_lighting_update, ignore_override, mapload)
@@ -478,7 +507,11 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 
 	return new_turf
 
-/turf/simulated/mineral/proc/excavate_find(var/prob_clean = 0, var/datum/find/F)
+/turf/simulated/mineral/proc/excavate_find(var/prob_clean = 0, var/datum/find/F, mob/user = null)
+	var/arch_skill = user ? (GET_SKILL_LEVEL(user, ARCHAOLOGY_SKILL_COMPONENT) || SKILL_LEVEL_UNFAMILIAR) : SKILL_LEVEL_UNFAMILIAR
+	if(arch_skill >= SKILL_LEVEL_PROFESSIONAL)
+		prob_clean = 100
+
 	//with skill and luck, players can cleanly extract finds
 	//otherwise, they come out inside a chunk of rock
 	var/obj/item/X
@@ -498,11 +531,14 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 		display_name = X.name
 
 	//many finds are ancient and thus very delicate - luckily there is a specialised energy suspension field which protects them when they're being extracted
-	if(prob(F.prob_delicate))
+	var/delicate_reduction = max(0, (arch_skill - SKILL_LEVEL_UNFAMILIAR) * 25 - 10)
+	var/delicate_chance = max(0, F.prob_delicate - delicate_reduction)
+
+	if(prob(delicate_chance))
 		var/obj/effect/suspension_field/S = locate() in src
 		if(!S || S.field_type != get_responsive_reagent(F.find_type))
 			if(X)
-				visible_message(SPAN_DANGER("[pick("[display_name] crumbles away into dust","[display_name] breaks apart")]."))
+				visible_message(SPAN_DANGER("[pick("[display_name] crumbles away into dust","[display_name] breaks apart")]."), visible_message_flags = LOCAL_MESSAGE)
 				qdel(X)
 
 	finds.Remove(F)
@@ -651,18 +687,13 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 	)
 
 /turf/simulated/mineral/attack_hand(var/mob/user)
+	. = ..()
 	add_fingerprint(user)
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 
 	if(ishuman(user) && user.a_intent == I_GRAB)
 		var/mob/living/carbon/human/H = user
-		var/turf/T = get_turf(H)
-		var/turf/destination = GET_TURF_ABOVE(T)
-		if(destination)
-			var/turf/start = get_turf(H)
-			if(start.CanZPass(H, UP))
-				if(destination.CanZPass(H, UP))
-					H.climb(UP, src, 20)
+		H.climb(UP, src, 20)
 
 /** Preset mineral walls.
  * These are used to spawn specific types of mineral walls in the map.
@@ -729,6 +760,14 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 /turf/simulated/mineral/adhomai
 	mined_turf = /turf/simulated/floor/exoplanet/mineral/adhomai
 
+/turf/unsimulated/mineral/adhomai
+	color = "#97A7AA"
+
+/turf/unsimulated/mineral/cave/adhomai
+	icon = 'icons/turf/smooth/cave.dmi'
+	icon_state = "preview_wall_unsimulated"
+	color = "#97A7AA"
+
 /turf/simulated/mineral/crystal
 	color = "#6fb1b5"
 	mined_turf = /turf/simulated/floor/exoplanet/basalt/crystal
@@ -780,6 +819,15 @@ GLOBAL_LIST_INIT(asteroid_floor_smooth, list(
 		stack_trace("Warning: [src]([type]) initialized multiple times!")
 	flags_1 |= INITIALIZED_1
 
+	update_plane_from_z()
+
+	if(SSmapping.max_plane_offset)
+		notify_multiz_turf_new()
+
+	// By default, vis_contents is inherited from the turf that was here before.
+	if(length(vis_contents))
+		vis_contents.Cut()
+
 	if(icon != base_icon)	// Setting icon is an appearance change, so avoid it if we can.
 		icon = base_icon
 
@@ -791,6 +839,7 @@ GLOBAL_LIST_INIT(asteroid_floor_smooth, list(
 
 	if(smoothing_flags)
 		canSmoothWith = GLOB.asteroid_floor_smooth
+		QUEUE_SMOOTH(src)
 		var/matrix/M = new
 		M.Translate(-4, -4)
 		transform = M
@@ -800,8 +849,9 @@ GLOBAL_LIST_INIT(asteroid_floor_smooth, list(
 
 	//Get area light
 	var/area/current_area = loc
-	if(current_area?.lighting_effect)
-		overlays += current_area.lighting_effect
+	var/offset = GET_TURF_PLANE_OFFSET(src)
+	if(offset && current_area?.lighting_effects && length(current_area.lighting_effects) >= offset + 1)
+		overlays += current_area.lighting_effects[offset + 1]
 
 	return INITIALIZE_HINT_NORMAL
 
@@ -877,7 +927,7 @@ GLOBAL_LIST_INIT(asteroid_floor_smooth, list(
 			to_chat(user, SPAN_NOTICE("You start digging deeper."))
 			playsound(get_turf(user), 'sound/effects/stonedoor_openclose.ogg', 50, TRUE)
 			digging = TRUE
-			if(!attacking_item.use_tool(src, user, 60, volume = 50))
+			if(!attacking_item.use_tool(src, user, 60 * get_xenoarch_dig_multiplier(user), volume = 50))
 				if(istype(src, /turf/simulated/floor/exoplanet/asteroid))
 					digging = FALSE
 				return
@@ -926,7 +976,7 @@ GLOBAL_LIST_INIT(asteroid_floor_smooth, list(
 		playsound(get_turf(user), 'sound/effects/stonedoor_openclose.ogg', 50, TRUE)
 
 		digging = TRUE
-		if(!do_after(user, 40))
+		if(!do_after(user, 40 * get_xenoarch_dig_multiplier(user)))
 			if(istype(src, /turf/simulated/floor/exoplanet/asteroid))
 				digging = FALSE
 			return

@@ -1,9 +1,5 @@
 /mob/Destroy()//This makes sure that mobs with clients/keys are not just deleted from the game.
 	MOB_STOP_THINKING(src)
-	pulling?.pulledby = null
-	pulling = null
-	pullin?.icon_state = "pull0"
-	pullin = null
 	// Delete and null the grab objects that are touching this mob.
 	QDEL_LIST(grabbed_by)
 	GLOB.mob_list -= src
@@ -16,7 +12,6 @@
 	QDEL_NULL(flash)
 	QDEL_NULL(blind)
 	QDEL_NULL(hands)
-	QDEL_NULL(pullin)
 	QDEL_NULL(purged)
 	QDEL_NULL(internals)
 	QDEL_NULL(oxygen)
@@ -36,8 +31,6 @@
 	QDEL_NULL(radio_use_icon)
 	QDEL_NULL(gun_move_icon)
 	QDEL_NULL(gun_setting_icon)
-	QDEL_NULL(unique_action_icon)
-	QDEL_NULL(toggle_firing_mode)
 	QDEL_NULL(energy_display)
 	QDEL_NULL(instability_display)
 	QDEL_NULL(up_hint)
@@ -65,8 +58,6 @@
 	languages?.Cut()
 	holo?.clear_holo(src)
 	holo = null
-	l_hand = null
-	r_hand = null
 	back = null
 	internal = null
 	s_active = null
@@ -130,7 +121,6 @@
 	bloody_hands_mob = null
 	QDEL_NULL(eyeobj)
 	QDEL_NULL(bg)
-	my_client = null
 	return ..()
 
 /mob/New()
@@ -192,86 +182,24 @@
 		stat = new_stat
 		remove_all_indicators()
 
-/mob/show_message(msg, type, alt, alt_type)//Message, type of message (1 or 2), alternative message, alt message type (1 or 2)
-
-	if(!client)	return
-
-	if (type)
-		if(type & 1 && (sdisabilities & BLIND || blinded || paralysis) )//Vision related
-			if (!( alt ))
-				return
-			else
-				msg = alt
-				type = alt_type
-		if (type & 2 && isdeaf(src))//Hearing related
-			if (!( alt ))
-				return
-			else
-				msg = alt
-				type = alt_type
-				if ((type & 1 && sdisabilities & BLIND))
-					return
-	// Added voice muffling for Issue 41.
+/// Message, primary sense, alternative message/sense, and optional highlight suppression.
+/mob/show_message(msg, type, alt, alt_type, avoid_highlighting = FALSE)
+	if(!client)
+		return
+	if((type & VISIBLE_MESSAGE && (is_blind() || paralysis)) || (type & AUDIBLE_MESSAGE && isdeaf(src)))
+		msg = alt
+		type = alt_type
+		if(!msg || (type & VISIBLE_MESSAGE && (is_blind() || paralysis)) || (type & AUDIBLE_MESSAGE && isdeaf(src)))
+			return
+	if(!msg)
+		return
 	if(stat == UNCONSCIOUS || sleeping > 0)
-		to_chat(src, "<I>... You can almost hear someone talking ...</I>")
-	else
-		to_chat(src, msg)
-	return
+		msg = "<I>... You can almost hear someone talking ...</I>"
+		type = 0
+	to_chat(src, msg, avoid_highlighting = avoid_highlighting)
+	// Aurora's overhead renderer needs the perceived sense to avoid revealing the primary text.
+	return list(msg, type)
 
-
-/mob/visible_message(message, self_message, blind_message, range = world.view, show_observers = TRUE, intent_message = null, intent_range = 7)
-	var/list/messageturfs = list() //List of turfs we broadcast to.
-	var/list/messagemobs = list() //List of living mobs nearby who can hear it, and distant ghosts who've chosen to hear it
-	var/list/messageobjs = list() //list of objs nearby who can see it
-	for (var/turf in view(range, get_turf(src)))
-		messageturfs += turf
-
-	for(var/A in GLOB.player_list)
-		var/mob/M = A
-		if (QDELETED(M))
-			warning("Null or QDELETED object [DEBUG_REF(M)] found in player list! Removing.")
-			GLOB.player_list -= M
-			continue
-		if (!M.client || istype(M, /mob/abstract/new_player))
-			continue
-		if((get_turf(M) in messageturfs) || (show_observers && isghost(M) && (M.client.prefs.toggles & CHAT_GHOSTSIGHT)))
-			messagemobs += M
-
-	for(var/o in GLOB.listening_objects)
-		var/obj/O = o
-		var/turf/O_turf = get_turf(O)
-		if(O && (O_turf in messageturfs))
-			messageobjs += O
-
-	for(var/A in messagemobs)
-		var/mob/M = A
-		if(isghost(M))
-			M.show_message("[ghost_follow_link(src, M)] [message]", 1)
-			continue
-		if(self_message && M == src)
-			M.show_message(self_message, 1, blind_message, 2)
-		else if(is_invisible_to(M))  // Cannot view the invisible, but you can hear it.
-			if(blind_message)
-				M.show_message(blind_message, 2)
-		else
-			M.show_message(message, 1, blind_message, 2)
-
-	for(var/o in messageobjs)
-		var/obj/O = o
-		O.see_emote(src, message)
-
-	var/list/hear_clients = list()
-	for(var/mob/M in messagemobs)
-		if(M.client)
-			hear_clients += M.client
-
-
-	if(intent_message)
-		intent_message(intent_message, intent_range, messagemobs + src)
-
-	//Multiz, have shadow do same
-	if(bound_overlay)
-		bound_overlay.visible_message(message, blind_message, range)
 
 // Designed for mobs contained inside things, where a normal visible message wont actually be visible
 // Useful for visible actions by pAIs, and held mobs
@@ -302,25 +230,6 @@
 /atom/proc/drain_power(var/drain_check, var/surge, var/amount = 0)
 	return -1
 
-// Show a message to all mobs and objects in earshot of this one
-// This would be for audible actions by the src mob
-// message is the message output to anyone who can hear.
-// self_message (optional) is what the src mob hears.
-// deaf_message (optional) is what deaf people will see.
-// hearing_distance (optional) is the range, how many tiles away the message can be heard.
-/mob/audible_message(var/message, var/deaf_message, var/hearing_distance, var/self_message, var/ghost_hearing = GHOSTS_ALL_HEAR)
-	if(!hearing_distance)
-		hearing_distance = world.view
-
-	var/list/hearers = get_hearers_in_view(hearing_distance, src)
-
-	for (var/atom/movable/AM as anything in hearers)
-		if(self_message && AM == src)
-			AM.show_message("[get_accent_icon(null, src)] [self_message]", 2, deaf_message, 1)
-			continue
-
-		AM.show_message("[get_accent_icon(null, ismob(AM) ? AM : src)] [message]", 2, deaf_message, 1)
-
 /mob/proc/findname(msg)
 	for(var/mob/M in GLOB.mob_list)
 		if (M.real_name == "[msg]")
@@ -336,14 +245,8 @@
 
 	if(lying) //Crawling, it's slower
 		. += (8 + ((weakened * 3) + (confused * 2)))
-	. = get_pulling_movement_delay()
-
-/mob/proc/get_pulling_movement_delay()
-	. = 0
-	if(istype(pulling, /obj/structure))
-		var/obj/structure/P = pulling
-		if(P.buckled || locate(/mob) in P.contents)
-			. += P.slowdown
+	for(var/obj/item/grab/G as anything in get_active_grabs())
+		. *= (1 + G.grab_slowdown())
 
 /**
  * Handles the biological and general over-time processes of the mob.
@@ -396,31 +299,38 @@
 	return 0
 
 /mob/proc/restrained()
-	return
+	for(var/obj/item/grab/G as anything in grabbed_by)
+		if(!QDELETED(G) && G.current_grab && G.grabber != src && HAS_GRAB_FLAGS(G, GRAB_RESTRAINS))
+			return TRUE
+	return FALSE
 
 /mob/proc/reset_view(atom/A)
 	if (client)
 		A = A ? A : eyeobj
+		var/list/view_target = list(A)
+		SEND_SIGNAL(src, COMSIG_MOB_RESET_VIEW, view_target)
+		A = view_target[1]
 		if (istype(A, /atom/movable))
 			client.perspective = EYE_PERSPECTIVE
-			client.eye = A
+			client.set_eye(A)
 		else
 			if (isturf(loc))
-				client.eye = client.mob
+				client.set_eye(client.mob)
 				client.perspective = MOB_PERSPECTIVE
 			else
 				client.perspective = EYE_PERSPECTIVE
-				client.eye = loc
+				client.set_eye(loc)
 	if(istype(src, /mob/living))
 		var/mob/living/living_mob = src
 		living_mob.update_camera_view_action()
+	update_tent_roof_visibility()
 	return
 
 /mob/proc/is_viewing_camera()
 	return client && istype(client.eye, /obj/structure/machinery/camera)
 
 /mob/proc/is_viewing_overmap()
-	return client && istype(client.eye, /obj/effect/overmap)
+	return client && (istype(client.eye, /obj/effect/overmap) || istype(client.eye, /obj/effect/supply_pod_overmap_marker))
 
 /mob/proc/is_viewing_remote_view()
 	return is_viewing_camera() || is_viewing_overmap()
@@ -429,10 +339,16 @@
 /mob/proc/show_inv(mob/user)
 	user.set_machine(src)
 	var/dat = {"
-	<BR><B>Head(Mask):</B> <A href='byond://?src=[REF(src)];item=mask'>[(wear_mask ? wear_mask : "Nothing")]</A>
-	<BR><B>Left Hand:</B> <A href='byond://?src=[REF(src)];item=l_hand'>[(l_hand ? l_hand  : "Nothing")]</A>
-	<BR><B>Right Hand:</B> <A href='byond://?src=[REF(src)];item=r_hand'>[(r_hand ? r_hand : "Nothing")]</A>
-	<BR><B>Back:</B> <A href='byond://?src=[REF(src)];item=back'>[(back ? back : "Nothing")]</A> [((istype(wear_mask, /obj/item/clothing/mask) && istype(back, /obj/item/tank) && !( internal )) ? " <A href='byond://?src=[REF(src)];item=internal'>Set Internal</A>" : "")]
+	<BR><B>Head(Mask):</B> <A href='byond://?src=[REF(src)];item=mask'>[(wear_mask ? wear_mask : "Nothing")]</A>"}
+
+	var/mob/living/carbon/human/H = src
+	if(istype(H))
+		for(var/bp in H.held_item_slots)
+			var/datum/inventory_slot/inv_slot = H.held_item_slots[bp]
+			var/obj/item/organ/external/E = H.get_organ(bp)
+			dat += "<BR><b>[capitalize(E.name)]:</b> <A href='byond://?src=[REF(src)];item=[bp]'>[inv_slot.holding?.name || "Nothing"]</A>"
+
+	dat += {"<BR><B>Back:</B> <A href='byond://?src=[REF(src)];item=back'>[(back ? back : "Nothing")]</A> [((istype(wear_mask, /obj/item/clothing/mask) && istype(back, /obj/item/tank) && !( internal )) ? " <A href='byond://?src=[REF(src)];item=internal'>Set Internal</A>" : "")]
 	<BR>[(internal ? "<A href='byond://?src=[REF(src)];item=internal'>Remove Internal</A>" : "")]
 	<BR><A href='byond://?src=[REF(src)];item=pockets'>Empty Pockets</A>
 	<BR><A href='byond://?src=[REF(user)];refresh=1'>Refresh</A>
@@ -511,20 +427,14 @@
 
 ///proc version to finish /mob/verb/mode() execution. used in case the proc needs to be queued for the tick after its first called
 /mob/proc/execute_mode()
-	if(hand)
-		var/obj/item/W = l_hand
-		if (W)
-			W.attack_self(src)
-			update_inv_l_hand()
-		else
-			attack_empty_hand(BP_L_HAND)
+	if(!can_fine_manipulate() || !can_use_held_item(get_active_hand()))
+		return
+	var/obj/item/I = get_active_hand()
+	if(istype(I))
+		I.attack_self(src)
 	else
-		var/obj/item/W = r_hand
-		if (W)
-			W.attack_self(src)
-			update_inv_r_hand()
-		else
-			attack_empty_hand(BP_R_HAND)
+		attack_empty_hand(get_active_held_item_slot())
+	update_inv_hands()
 
 /mob/verb/memory()
 	set name = "Notes"
@@ -597,7 +507,7 @@
 		if(check_rights(R_ADMIN, show_msg = FALSE))
 			if(failure == "")
 				failure = "You are not allowed to respawn."
-			if(alert(failure + " Override?", "Respawn not allowed", "Yes", "Cancel") != "Yes")
+			if(tgui_alert(usr, failure + " Override?", "Respawn not allowed", list("Yes", "Cancel")) != "Yes")
 				return
 			log_admin("[key_name(usr)] bypassed respawn restrictions (they failed with message \"[failure]\").")
 		else
@@ -718,7 +628,7 @@
 	var/mob/mob_eye = creatures[eye_name]
 
 	if(client && mob_eye)
-		client.eye = mob_eye
+		client.set_eye(mob_eye)
 		if (is_admin)
 			client.adminobs = 1
 			if(mob_eye == client.mob || client.eye == client.mob)
@@ -727,6 +637,11 @@
 /mob/verb/cancel_camera()
 	set name = "Cancel Camera View"
 	set category = "OOC"
+	if(istype(machine, /obj/item/modular_computer/handheld/communicator))
+		var/obj/item/modular_computer/handheld/communicator/communicator = machine
+		var/datum/computer_file/program/communicator/communicator_app = communicator.get_communicator_program()
+		if(communicator_app?.video_viewer == src)
+			communicator_app.stop_video_call()
 	unset_machine()
 	if(isliving(src))
 		var/mob/living/living_mob = src
@@ -790,97 +705,11 @@
 
 	show_inv(user)
 
+/mob/proc/check_has_eyes()
+	return TRUE
 
-/mob/verb/stop_pulling()
-
-	set name = "Stop Pulling"
-	set category = "IC"
-
-	if(pulling)
-		pulling.pulledby = null
-		pulling = null
-	if(pullin)
-		pullin.icon_state = "pull0"
-
-/mob/proc/start_pulling(var/atom/movable/AM)
-
-	if ( !AM || !usr || src==AM || !isturf(src.loc) )	//if there's no person pulling OR the person is pulling themself OR the object being pulled is inside something: abort!
-		return
-
-	if (AM.anchored)
-		if(!AM.buckled_to)
-			to_chat(src, SPAN_WARNING("It won't budge!"))
-		else
-			start_pulling(AM.buckled_to) //Pull the thing they're buckled to instead.
-		return
-
-	var/mob/M = null
-	if(ismob(AM))
-		M = AM
-		if(!can_pull_mobs || !can_pull_size)
-			to_chat(src, SPAN_WARNING("It won't budge!"))
-			return
-
-		if((mob_size < M.mob_size) && (can_pull_mobs != MOB_PULL_LARGER))
-			to_chat(src, SPAN_WARNING("It won't budge!"))
-			return
-
-		if((mob_size == M.mob_size) && (can_pull_mobs == MOB_PULL_SMALLER))
-			to_chat(src, SPAN_WARNING("It won't budge!"))
-			return
-
-		if(length(M.grabbed_by))
-			to_chat(src, SPAN_WARNING("You can't pull someone being held in a grab!"))
-			return
-
-		for (var/obj/item/grab/G in list(M.l_hand, M.r_hand))
-			if(G && G.state >= GRAB_AGGRESSIVE)
-				to_chat(src, SPAN_WARNING("You can't pull both people at once, break the grab first!"))
-				return
-
-		// If your size is larger than theirs and you have some
-		// kind of mob pull value AT ALL, you will be able to pull
-		// them, so don't bother checking that explicitly.
-
-		if(!iscarbon(src))
-			M.LAssailant = null
-		else
-			M.LAssailant = WEAKREF(usr)
-
-	else if(isobj(AM))
-		var/obj/I = AM
-		if(!can_pull_size || can_pull_size < I.w_class)
-			to_chat(src, SPAN_WARNING("It won't budge!"))
-			return
-
-	if(pulling)
-		var/pulling_old = pulling
-		stop_pulling()
-		// Are we pulling the same thing twice? Just stop pulling.
-		if(pulling_old == AM)
-			return
-
-	src.pulling = AM
-	AM.pulledby = src
-	GLOB.move_manager.stop_looping(AM)
-
-	if(pullin)
-		pullin.icon_state = "pull1"
-
-	if(ishuman(AM))
-		var/mob/living/carbon/human/H = AM
-		if(H.lying) // If they're on the ground we're probably dragging their arms to move them
-			visible_message(SPAN_WARNING("\The [src] leans down and grips \the [H]'s arms."), SPAN_NOTICE("You lean down and grip \the [H]'s arms."))
-		else //Otherwise we're probably just holding their arm to lead them somewhere
-			visible_message(SPAN_WARNING("\The [src] grips \the [H]'s arm."), SPAN_NOTICE("You grip \the [H]'s arm."))
-		playsound(loc, SFX_GRAB, 25, FALSE, -1) //Quieter than hugging/grabbing but we still want some audio feedback
-		if(H.pull_damage())
-			to_chat(src, SPAN_DANGER("Pulling \the [H] in their current condition would probably be a bad idea."))
-
-	//Attempted fix for people flying away through space when cuffed and dragged.
-	if(M)
-		var/mob/pulled = AM
-		pulled.inertia_dir = 0
+/mob/proc/check_has_mouth()
+	return FALSE
 
 /mob/proc/can_use_hands()
 	return
@@ -920,54 +749,54 @@
 
 /// Updates canmove, lying and icons. Could perhaps do with a rename but I can't think of anything to describe it.
 /mob/proc/update_canmove()
-	var/found_grab = FALSE
-	for(var/obj/item/grab/G as anything in grabbed_by)
-		if(G.wielded || G.state >= GRAB_AGGRESSIVE)
-			canmove = FALSE
-			lying = G.wielded || (G.state >= GRAB_NECK && G.force_down)
-			found_grab = TRUE
-			break
 	var/mob/living/carbon/human/H = astype(src)
-	if(!found_grab)
-		if(!resting && MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKDOWN) && H?.can_stand_overridden())
-			lying = FALSE
-			canmove = TRUE
-		else
-			if(buckled_to)
-				if(istype(buckled_to, /obj/vehicle))
-					var/obj/vehicle/V = buckled_to
-					if(MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
-						lying = TRUE
-						canmove = FALSE
-						pixel_y = V.mob_offset_y - 5
-					else
-						if(buckled_to.buckle_lying != -1) lying = buckled_to.buckle_lying
-						canmove = TRUE
-						pixel_y = V.mob_offset_y
-				else
-					anchored = TRUE
-					canmove = FALSE
-					if(buckled_to.buckle_lying != -1)
-						lying = buckled_to.buckle_lying
-					if(buckled_to.buckle_movable)
-						anchored = FALSE
-						canmove = TRUE
-			else if(captured)
-				anchored = TRUE
+	var/incapacitated = (stat == DEAD) || MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKOUT) || (weakened && !recently_slept)
+	lying = incapacitated || resting
+	var/lying_is_intentional = !incapacitated
+	canmove = !MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKOUT) && !weakened
+	if(!resting && MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKDOWN) && H?.can_stand_overridden())
+		lying = FALSE
+		lying_is_intentional = FALSE
+		canmove = TRUE
+	else if(sleeping)
+		lying = resting || (stat == DEAD) || (MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKDOWN) && !(H?.species?.sleeps_upright))
+		lying_is_intentional = FALSE
+
+	if(buckled_to)
+		reset_pixel_shift()
+		if(buckled_to.buckle_lying != -1)
+			lying = buckled_to.buckle_lying
+			lying_is_intentional = FALSE
+		if(istype(buckled_to, /obj/vehicle))
+			var/obj/vehicle/V = buckled_to
+			if(MOB_IS_INCAPACITATED(INCAPACITATION_DISABLED))
+				lying = TRUE
+				lying_is_intentional = FALSE
 				canmove = FALSE
-				lying = FALSE
-			else if(sleeping)
-				lying = resting || (stat == DEAD) || (MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKDOWN) && !(H?.species?.sleeps_upright)) // Vaurca, IPCs and Diona sleep standing up, unless they were already lying down
-				canmove = !MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKOUT) && !weakened
+				pixel_y = V.mob_offset_y - 5
 			else
-				var/incapacitated = (stat == DEAD) || MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKOUT) || weakened && !recently_slept
-				lying = incapacitated || resting
-				canmove = !MOB_IS_INCAPACITATED(INCAPACITATION_KNOCKOUT) && !weakened
+				canmove = TRUE
+				pixel_y = V.mob_offset_y
+
+	var/force_stand = FALSE
+	var/force_lying = FALSE
+	for(var/obj/item/grab/G as anything in grabbed_by)
+		if(QDELETED(G) || !G.current_grab || G.grabber == src)
+			continue
+		if(restrained() || HAS_GRAB_FLAGS(G, GRAB_STOP_MOVE))
+			canmove = FALSE
+		force_stand |= !!HAS_GRAB_FLAGS(G, GRAB_FORCE_STAND)
+		force_lying |= !!HAS_GRAB_FLAGS(G, GRAB_FORCE_LYING)
+	// A carry keeps the victim prone even if another grip tries to hold them upright.
+	if(force_lying || force_stand)
+		lying = force_lying
+		lying_is_intentional = FALSE
 
 	if(lying)
 		ADD_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_LYING_DOWN)
-		if(l_hand) unEquip(l_hand)
-		if(r_hand) unEquip(r_hand)
+		var/mob/living/L = astype(src)
+		if(L && !lying_is_intentional)
+			L.drop_all_held_items()
 	else
 		REMOVE_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_LYING_DOWN)
 
@@ -1016,22 +845,26 @@
 /mob/proc/IsAdvancedToolUser()
 	return 0
 
+/// Adds to stun value if above current stun. Effect stops a mob from generally interacting w/ anything through clicks or picking up items.
 /mob/proc/Stun(amount)
 	if(status_flags & CANSTUN)
 		facing_dir = null
 		stunned = max(max(stunned,amount),0) //can't go below 0, getting a low amount of stun doesn't lower your current stun
 	return
 
+/// Directly sets stunned value to specified amount
 /mob/proc/SetStunned(amount) //if you REALLY need to set stun to a set amount without the whole "can't go below current stunned"
 	if(status_flags & CANSTUN)
 		stunned = max(amount,0)
 	return
 
+/// Changes stunned value from current value by given amount
 /mob/proc/AdjustStunned(amount)
 	if(status_flags & CANSTUN)
 		stunned = max(stunned + amount,0)
 	return
 
+/// Adds to weakened value if above current weakened. Effect makes and keeps the mob lying on turf for duration.
 /mob/proc/Weaken(amount)
 	if(status_flags & CANWEAKEN)
 		facing_dir = null
@@ -1039,61 +872,57 @@
 		update_canmove()	//updates lying, canmove and icons
 	return
 
+/// Directly sets weakened value to specified amount.
 /mob/proc/SetWeakened(amount)
 	if(status_flags & CANWEAKEN)
 		weakened = max(amount,0)
 		update_canmove()	//updates lying, canmove and icons
 	return
 
+/// Changes stunned value from current value by given amount
 /mob/proc/AdjustWeakened(amount)
 	if(status_flags & CANWEAKEN)
 		weakened = max(weakened + amount,0)
 		update_canmove()	//updates lying, canmove and icons
 	return
 
+/// Adds to paralysis value if above current paralysis. Actual effect gets handled in mob's /Life() proc.
 /mob/proc/Paralyse(amount)
 	if(status_flags & CANPARALYSE)
 		facing_dir = null
 		paralysis = max(max(paralysis,amount),0)
 	return
 
+/// Directly sets paralysis value to specified amount
 /mob/proc/SetParalysis(amount)
 	if(status_flags & CANPARALYSE)
 		paralysis = max(amount,0)
 	return
 
+/// Changes paralysis value from current value by given amount
 /mob/proc/AdjustParalysis(amount)
 	if(status_flags & CANPARALYSE)
 		paralysis = max(paralysis + amount,0)
 	return
 
+/// Adds to sleeping value if above current sleeping. Effect makes mob unconscious and lie on the ground if they don't sleep standing.
 /mob/proc/Sleeping(amount)
 	facing_dir = null
 	sleeping = max(max(sleeping,amount),0)
 	return
 
+/// Directly sets sleeping value to specified amount
 /mob/proc/SetSleeping(amount)
 	sleeping = max(amount,0)
 	return
 
+/// Changes sleeping value from current value by given amount. If
 /mob/proc/AdjustSleeping(amount)
 	sleeping = max(sleeping + amount,0)
 	if(!sleeping)
 		recently_slept = 10
 	return
 
-/mob/proc/Resting(amount)
-	facing_dir = null
-	resting = max(max(resting,amount),0)
-	return
-
-/mob/proc/SetResting(amount)
-	resting = max(amount,0)
-	return
-
-/mob/proc/AdjustResting(amount)
-	resting = max(resting + amount,0)
-	return
 
 /mob/proc/get_species(var/reference = 0)
 	return ""
@@ -1125,7 +954,7 @@
 /mob/proc/embedded_needs_process()
 	return (embedded.len > 0)
 
-/mob/proc/remove_implant(obj/item/implant, surgical_removal = FALSE)
+/mob/proc/remove_implant(obj/item/implant, surgical_removal = FALSE, obj/item/organ/external/affected)
 	if(!LAZYLEN(get_visible_implants(0))) //Yanking out last object - removing verb.
 		remove_verb(src, /mob/proc/yank_out_object)
 	for(var/obj/item/O in pinned)
@@ -1134,7 +963,8 @@
 		if(!length(pinned))
 			anchored = 0
 	implant.dropInto(loc)
-	implant.add_blood(src)
+	if(!affected || !BP_IS_ROBOTIC(affected))
+		implant.add_blood(src)
 	implant.update_icon()
 	if(istype(implant,/obj/item/implant))
 		var/obj/item/implant/imp = implant
@@ -1157,7 +987,7 @@
 			apply_damage((implant.w_class * 7), DAMAGE_BRUTE, affected)
 			if(!BP_IS_ROBOTIC(affected) && prob(implant.w_class * 5) && affected.sever_artery()) //I'M SO ANEMIC I COULD JUST -DIE-.
 				custom_pain("Something tears wetly in your [affected.name] as [implant] is pulled free!", 50, affecting = affected)
-	. = ..()
+	. = ..(implant, surgical_removal, affected)
 
 /mob/proc/yank_out_object()
 	set category = "Object"
@@ -1216,9 +1046,7 @@
 	valid_objects = get_visible_implants(0)
 
 	remove_implant(selection)
-	selection.forceMove(get_turf(src))
-	if(!(U.l_hand && U.r_hand))
-		U.put_in_hands(selection)
+	U.put_in_hands(selection)
 	if(ishuman(U))
 		var/mob/living/carbon/human/human_user = U
 		human_user.bloody_hands(src)
@@ -1321,9 +1149,6 @@
 	if (destination != loc && istype(destination, /atom/movable))
 		AM = destination
 		LAZYADD(AM.contained_mobs, src)
-		if(ismob(pulledby))
-			var/mob/M = pulledby
-			M.stop_pulling()
 
 	if (istype(loc, /atom/movable))
 		AM = loc
@@ -1332,7 +1157,7 @@
 	. = ..()
 
 	if(. && client)
-		client.update_skybox(old_z != GET_Z(src))
+		client.update_parallax_after_movement(old_z != GET_Z(src))
 
 /mob/verb/northfaceperm()
 	set hidden = 1
@@ -1352,12 +1177,16 @@
 
 /mob/living/verb/unique_action()
 	set hidden = 1
+	if(!can_use_held_item(get_active_hand()))
+		return
 	var/obj/item/gun/dakka = get_active_hand()
 	if(istype(dakka))
 		dakka.unique_action(src)
 
 /mob/living/verb/toggle_firing_mode()
 	set hidden = 1
+	if(!can_use_held_item(get_active_hand()))
+		return
 	var/obj/item/gun/dakka = get_active_hand()
 	if(istype(dakka))
 		dakka.toggle_firing_mode(src)
@@ -1376,23 +1205,19 @@
 	else
 		throw_mode_on()
 
-#define THROW_MODE_ICON 'icons/hud/cursor/throw_mode.dmi'
-
 /mob/proc/throw_mode_off()
 	src.in_throw_mode = 0
 	if(src.throw_icon) //in case we don't have the HUD and we use the hotkey
 		src.throw_icon.icon_state = "act_throw_off"
-	if(client?.mouse_pointer_icon == THROW_MODE_ICON)
-		client.mouse_pointer_icon = initial(client.mouse_pointer_icon)
+	if(client)
+		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
 
 /mob/proc/throw_mode_on()
 	src.in_throw_mode = 1
 	if(src.throw_icon)
 		src.throw_icon.icon_state = "act_throw_on"
-	if(client?.mouse_pointer_icon == initial(client.mouse_pointer_icon))
-		client.mouse_pointer_icon = THROW_MODE_ICON
-
-#undef THROW_MODE_ICON
+	if(client)
+		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
 
 /mob/proc/is_invisible_to(var/mob/viewer)
 	if(isAI(viewer))
@@ -1409,7 +1234,7 @@
 	if (!check_rights((R_MOD|R_ADMIN), 1, admin))
 		return
 
-	if (alert(admin, "Wind [src]?",,"Yes","No")!="Yes")
+	if (tgui_alert(admin, "Wind [src]?", , list("Yes", "No"))!="Yes")
 		return
 
 	SetWeakened(200)
@@ -1440,6 +1265,9 @@
 
 /mob/proc/is_clumsy()
 	return (mutations & CLUMSY)
+
+/mob/proc/get_target_zone()
+	return zone_sel?.selecting || BP_CHEST
 
 //Helper proc for figuring out if the active hand (or given hand) is usable.
 /mob/proc/can_use_hand()
@@ -1583,6 +1411,8 @@
 	var/speedies = 0
 	for(var/obj/item/thing in get_equipped_speed_mod_items())
 		speedies += (thing.slowdown + thing.slowdown_accessory)
+		if(thing.mass_based_slowdown)
+			speedies += thing.get_effective_mass() / get_lift_capacity()
 
 	if(speedies)
 		add_or_update_variable_movespeed_modifier(
@@ -1600,24 +1430,59 @@
 	. = ..()
 
 
-///Get all items in our possession that should affect our movespeed
+/// Get all items in our possession that should affect our movespeed. Base proc just returns a list of held items.
 /mob/proc/get_equipped_speed_mod_items()
-	. = list()
-	//Aurora BS
-	var/list/held_items = list()
-	held_items += l_hand
-	held_items += r_hand
-	//END AURORA BS
-	for(var/obj/item/thing in held_items)
-		// if(thing.item_flags & SLOWS_WHILE_IN_HAND)
-		. += thing
+	return get_held_items()
 
-///Set the lighting plane hud alpha to the mobs lighting_alpha var
-/mob/proc/sync_lighting_plane_alpha()
-	if(hud_used)
-		var/atom/movable/screen/plane_master/lighting/lighting = hud_used.plane_masters["[LIGHTING_PLANE]"]
-		if (lighting)
-			lighting.alpha = lighting_alpha
-		var/atom/movable/screen/plane_master/lighting/exterior_lighting = hud_used.plane_masters["[EXTERIOR_LIGHTING_PLANE]"]
-		if (exterior_lighting)
-			exterior_lighting.alpha = min(GLOB.minimum_exterior_lighting_alpha, lighting_alpha)
+/// Returns this mob's default lighting cutoff.
+/mob/proc/default_lighting_cutoff()
+	return initial(lighting_cutoff)
+
+///Set the lighting plane hud filters to the mob's lighting_cutoff var.
+/mob/proc/sync_lighting_plane_cutoff()
+	if(!hud_used)
+		return
+	if(!lighting_color_cutoffs)
+		lighting_color_cutoffs = list(lighting_cutoff_red, lighting_cutoff_green, lighting_cutoff_blue)
+	for(var/atom/movable/screen/plane_master/rendering_plate/lighting/lighting as anything in hud_used.get_true_plane_masters(RENDER_PLANE_LIGHTING))
+		lighting.set_light_cutoff(lighting_cutoff, lighting_color_cutoffs)
+
+/// Can this mob see in the dark?
+/mob/proc/has_nightvision()
+	var/light_offset = lighting_cutoff
+	if(length(lighting_color_cutoffs) == 3)
+		light_offset += (lighting_color_cutoffs[1] + lighting_color_cutoffs[2] + lighting_color_cutoffs[3]) / 3
+	return light_offset >= LIGHTING_NIGHTVISION_THRESHOLD
+
+/mob/proc/IsMultiZAdjacent(var/atom/neighbor)
+
+	var/turf/T = get_turf(src)
+	var/turf/N = get_turf(neighbor)
+
+	// Not on valid turfs.
+	if(QDELETED(src) || QDELETED(neighbor) || !istype(T) || !istype(N))
+		return FALSE
+
+	// On the same z-level, we don't need to care about multiz.
+	if(N.z == T.z)
+		return Adjacent(neighbor)
+
+	// More than one z-level away from each other.
+	if(abs(N.x - T.x) > 1 || abs(N.y - T.y) > 1 || abs(N.z - T.z) > 1)
+		return FALSE
+
+	// Not in a connected z-volume.
+	if(!(N.z in GetConnectedZlevels(T.z)))
+		return FALSE
+
+	// Are they below us?
+	var/turf/B = GET_TURF_BELOW(T)
+	if(N.z < T.z && istype(B))
+		return T.is_open() && neighbor.Adjacent(B)
+
+	// Are they above us?
+	var/turf/A = GET_TURF_ABOVE(T)
+	if(istype(A))
+		return A.is_open() && neighbor.Adjacent(A)
+
+	return FALSE

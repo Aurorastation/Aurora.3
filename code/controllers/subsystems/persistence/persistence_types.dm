@@ -71,6 +71,15 @@
 	// ### Char lookup
 	char_cache = alist()
 
+	// ##### Hooks
+	for (var/C in custom_types)
+		CHECK_TICK
+		var/singleton/persistent_type/type_instance = GET_SINGLETON(C)
+		try
+			type_instance.initialization_hook()
+		catch(var/exception/e)
+			log_subsystem_persistence_error("Unhandled exception during initialization_hook of [type_instance]", e)
+
 /**
  * Finalize persistent types.
  * Adds new persistent generics and history.
@@ -164,7 +173,8 @@
 
 /datum/controller/subsystem/persistence/proc/typesGetCacheName(var/singleton/persistent_type/target_type, var/attribute)
 	PRIVATE_PROC(TRUE)
-	if(attribute && length(attribute) > 0)
+	// Numeric character IDs have no length; use the same text representation as attribute normalization
+	if(length("[attribute]") > 0)
 		return "[target_type]+[attribute]"
 	else
 		return "[target_type]"

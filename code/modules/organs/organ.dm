@@ -50,6 +50,7 @@
 	var/list/datum/autopsy_data/autopsy_data = list()
 	var/list/organ_verbs	//verb that are added when you gain the organ
 	var/list/trace_chemicals = list() // traces of chemicals in the organ, links chemical IDs to number of ticks for which they'll stay in the blood
+	var/list/organ_traits // traits added to the OWNER so long as the organ isn't dead or nonfunctional
 
 	//DNA stuff.
 	var/datum/dna/dna
@@ -67,6 +68,8 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 		max_damage = min_broken_damage * 2
 	if(istype(holder))
 		src.owner = holder
+		for(var/trait in organ_traits)
+			ADD_TRAIT(owner, trait, REF(src))
 		species = GLOB.all_species[SPECIES_HUMAN]
 		if(holder.dna)
 			dna = holder.dna.Clone()
@@ -106,6 +109,8 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 	if(istype(owner, /mob/living/carbon))
 		if(owner.internal_organs)
 			owner.internal_organs -= src
+		for(var/trait in organ_traits)
+			REMOVE_TRAIT(owner, trait, REF(src))
 		if(istype(owner, /mob/living/carbon/human))
 			if(owner.internal_organs_by_name)
 				owner.internal_organs_by_name[organ_tag] = null
@@ -141,6 +146,8 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 		damage = max_damage
 		STOP_PROCESSING(SSprocessing, src)
 		return
+	for(var/trait in organ_traits)
+		REMOVE_TRAIT(owner, trait, REF(src))
 	damage = max_damage
 	status |= ORGAN_DEAD
 	death_time = world.time
@@ -158,6 +165,26 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 #define ORGAN_RECOVERY_THRESHOLD (5 MINUTES)
 /obj/item/organ/proc/can_recover()
 	return (max_damage > 0) && !(status & ORGAN_DEAD) || death_time >= world.time - ORGAN_RECOVERY_THRESHOLD
+
+/// Add a Trait to an organ that it will give its owner.
+/obj/item/organ/proc/add_organ_trait(trait)
+	LAZYADD(organ_traits, trait)
+	if(isnull(owner))
+		return
+	ADD_TRAIT(owner, trait, REF(src))
+
+/// Removes a Trait from an organ, and by extension, its owner.
+/obj/item/organ/proc/remove_organ_trait(trait)
+	LAZYREMOVE(organ_traits, trait)
+	if(isnull(owner))
+		return
+	REMOVE_TRAIT(owner, trait, REF(src))
+
+/obj/item/organ/proc/can_activate()
+	return TRUE
+
+/obj/item/organ/proc/activate(atom/target)
+	return
 
 /obj/item/organ/process(seconds_per_tick)
 	if(loc != owner)
@@ -181,7 +208,7 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 	if (is_immune)
 		germ_level = 0
 
-	if((BP_IS_ROBOTIC(src) || robotic >= ROBOTIC_MECHANICAL) && surge_damage)
+	if(surge_damage)
 		tick_surge_damage(seconds_per_tick)
 
 	if(!owner)
@@ -231,6 +258,8 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 
 	do_surge_effects()
 	surge_damage = max(0, surge_damage - (surge_recovery_per_second * seconds_per_tick))
+	if(!surge_damage)
+		clear_surge_effects()
 	return surge_damage
 
 /obj/item/organ/proc/do_surge_effects()
@@ -294,6 +323,8 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 
 /obj/item/organ/proc/rejuvenate()
 	damage = 0
+	surge_damage = 0
+	clear_surge_effects()
 
 /obj/item/organ/proc/heal_damage(amount)
 	if(can_recover())
@@ -447,9 +478,10 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 
 #define MAXIMUM_SURGE_DAMAGE 100
 /obj/item/organ/proc/take_surge_damage(var/surge)
-	if(!BP_IS_ROBOTIC(src))
+	if(!(status & ORGAN_ASSISTED))
 		return //We check earlier, but just to make sure.
 
+	START_PROCESSING(SSprocessing, src)
 	surge_damage = clamp(0, surge + surge_damage, MAXIMUM_SURGE_DAMAGE) //We want X seconds at most of hampered movement or what have you.
 
 /**
@@ -462,6 +494,9 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 /obj/item/organ/proc/removed(mob/living/carbon/human/target, mob/living/user, drop_organ = TRUE, detach = TRUE)
 	if(!istype(owner))
 		return
+
+	for(var/trait in organ_traits)
+		REMOVE_TRAIT(owner, trait, REF(src))
 
 	action_button_name = null
 
@@ -501,6 +536,8 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 	owner = target
 	action_button_name = initial(action_button_name)
 	forceMove(owner) //just in case
+	for(var/trait in organ_traits)
+		ADD_TRAIT(owner, trait, REF(src))
 	if(BP_IS_ROBOTIC(src))
 		set_dna(owner.dna)
 	return TRUE
@@ -520,7 +557,7 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 	if(robotic || !istype(target_mob) || !istype(user) || (user != target_mob && user.a_intent == I_HELP))
 		return ..()
 
-	if(alert("Do you really want to use this organ as food? It will be useless for anything else afterwards.",,"No.","Yes.") == "No.")
+	if(tgui_alert(usr, "Do you really want to use this organ as food? It will be useless for anything else afterwards.", , list("No.", "Yes.")) == "No.")
 		to_chat(user, SPAN_NOTICE("You successfully repress your cannibalistic tendencies."))
 		return
 

@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/air_konyang
+	starting_education = /singleton/education/offship/service
 	name = "Air Konyang Crew"
 	short_name = "air_konyang"
 	desc = "Crew an Air Konyang passenger liner."
@@ -15,6 +16,8 @@
 	away_site = TRUE
 
 /datum/ghostspawner/human/air_konyang/pilot
+	starting_education = /singleton/education/offship/crew
+	starting_skills = list(/singleton/skill/pilot_spacecraft = SKILL_LEVEL_PROFESSIONAL)
 	name = "Air Konyang Pilot"
 	short_name = "air_konyang_pilot"
 	desc = "Pilot an Air Konyang passenger liner."
@@ -23,6 +26,7 @@
 	special_role = "Air Konyang Pilot"
 
 /datum/ghostspawner/human/air_konyang/passenger
+	starting_education = /singleton/education/offship/passenger
 	name = "Air Konyang Passenger"
 	short_name = "air_konyang_passenger"
 	desc = "Travel aboard an Air Konyang passenger liner"

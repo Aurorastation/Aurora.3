@@ -75,7 +75,6 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 
 	pain_mod = 0.5
 	grab_mod = 0.6 // Viney Tentacles and shit to cling onto
-	resist_mod = 1.5 // Reasonably stronk, not moreso than an Unathi or robot.
 
 	has_organ = list(BP_STOMACH = /obj/item/organ/internal/stomach/diona)
 
@@ -93,6 +92,7 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 		BP_R_FOOT = list("path" = /obj/item/organ/external/foot/right/diona)
 		)
 
+	hazard_high_pressure = INFINITY
 	warning_low_pressure = 50
 	hazard_low_pressure = -1
 
@@ -101,8 +101,9 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 	cold_level_3 = 173
 
 	heat_level_1 = 800 //Default 360 - Higher is better
-	heat_level_2 = 850 //Default 400
-	heat_level_3 = 1500 //Default 1000
+	heat_level_2 = INFINITY
+	heat_level_3 = INFINITY
+	takes_ambient_heat_damage = FALSE
 
 	body_temperature = T0C + 15		//make the plant people have a bit lower body temperature, why not
 
@@ -159,6 +160,26 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 /datum/species/diona/get_vision_organ(mob/living/carbon/human/H)
 	return H.organs_by_name[vision_organ]
 
+/datum/species/diona/handle_strip(var/mob/user, var/mob/living/carbon/human/H, var/action)
+	if(action != "tail" || !H.can_strip(user) || H.species != src)
+		return
+	var/obj/item/organ/external/groin/G = H.organs_by_name[BP_GROIN]
+	var/obj/item/storage/internal/tail/storage = G?.tail_storage
+	if(!storage || !H.tail_style || H.tail_style == "No Tail")
+		return
+	H.visible_message(SPAN_WARNING("\The [user] is trying to search \the [H]'s tail!"))
+	if(!do_after(user, HUMAN_STRIP_DELAY, H, do_flags = DO_EQUIP))
+		return
+	if(!H.can_strip(user) || H.species != src || QDELETED(storage) || H.organs_by_name[BP_GROIN] != G || G.tail_storage != storage || storage.loc != G)
+		return
+	H.strip_menu?.open_storage(user, storage)
+
+/datum/species/diona/get_strip_actions(var/mob/living/carbon/human/H)
+	. = list()
+	var/obj/item/organ/external/groin/G = H.organs_by_name[BP_GROIN]
+	if(G?.tail_storage && H.tail_style && H.tail_style != "No Tail")
+		.["tail"] = "Search tail storage"
+
 /datum/species/diona/handle_post_spawn(var/mob/living/carbon/human/H)
 	if (ishuman(H))
 		return ..()
@@ -193,7 +214,7 @@ They are very slow, reasonably strong, and quite durable. They also require ligh
 		if((!D.client && !D.mind) || D.stat == DEAD)
 			qdel(D)
 
-//This handles nymphs, which are the only diona specie that can run, since they don't breathe they just take pain damage instead
+//Used to just handle running for nymphs. Dionae take pain damage the longer they run, no lungs.
 /datum/species/diona/handle_sprint_cost(mob/living/carbon/human/H, cost, pre_move)
 	if(!pre_move)
 		H.adjustHalLoss(cost*0.3)

@@ -9,9 +9,12 @@
 	var/datum/artifact_effect/my_effect
 	var/datum/artifact_effect/secondary_effect
 	var/being_used = 0
+	var/persisted_loaded = FALSE
 
 /obj/structure/machinery/artifact/Initialize()
 	. = ..()
+	if(persisted_loaded)
+		return
 
 	//setup primary effect - these are the main ones (mixed)
 	var/effecttype = pick(subtypesof(/datum/artifact_effect))
@@ -69,8 +72,8 @@
 	if(secondary_effect)
 		secondary_effect.process()
 
-	if(pulledby)
-		CollidedWith(pulledby)
+	for(var/obj/item/grab/G as anything in grabbed_by)
+		CollidedWith(G.grabber)
 
 	//if either of our effects rely on environmental factors, work that out
 	var/trigger_cold = 0
@@ -171,6 +174,7 @@
 			secondary_effect.ToggleActivate()
 
 /obj/structure/machinery/artifact/attack_hand(mob/user)
+	. = ..()
 	if(use_check_and_message(user, USE_ALLOW_NON_ADV_TOOL_USR))
 		return
 	if(ishuman(user))
@@ -261,21 +265,29 @@
 		var/mob/living/carbon/human/H = bumped_atom
 
 		if(!istype(H.gloves, /obj/item/clothing/gloves))
+			var/arch_skill = GET_SKILL_LEVEL(H, ARCHAOLOGY_SKILL_COMPONENT) || SKILL_LEVEL_UNFAMILIAR
+			var/touch_chance = 50
+			if(arch_skill >= SKILL_LEVEL_TRAINED)
+				touch_chance = 0
+			else if(arch_skill == SKILL_LEVEL_FAMILIAR)
+				touch_chance = 25
+
 			var/warn = 0
 
-			if (my_effect.trigger == TRIGGER_TOUCH && prob(50))
-				my_effect.ToggleActivate()
-				warn = 1
-			if(secondary_effect?.trigger == TRIGGER_TOUCH && prob(50))
-				secondary_effect.ToggleActivate()
-				warn = 1
+			if(touch_chance > 0)
+				if (my_effect.trigger == TRIGGER_TOUCH && prob(touch_chance))
+					my_effect.ToggleActivate()
+					warn = 1
+				if(secondary_effect?.trigger == TRIGGER_TOUCH && prob(touch_chance))
+					secondary_effect.ToggleActivate()
+					warn = 1
 
-			if (my_effect.effect == EFFECT_TOUCH && prob(50))
-				my_effect.DoEffectTouch(H)
-				warn = 1
-			if(secondary_effect?.effect == EFFECT_TOUCH && prob(50))
-				secondary_effect.DoEffectTouch(H)
-				warn = 1
+				if (my_effect.effect == EFFECT_TOUCH && prob(touch_chance))
+					my_effect.DoEffectTouch(H)
+					warn = 1
+				if(secondary_effect?.effect == EFFECT_TOUCH && prob(touch_chance))
+					secondary_effect.DoEffectTouch(H)
+					warn = 1
 
 			if(warn)
 				to_chat(H, "<b>You accidentally touch [src].</b>")

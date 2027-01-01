@@ -21,7 +21,7 @@
 	var/ticket = ""
 	var/destinationact = "Service"
 	var/ticket_number = 1
-	req_one_access = list(ACCESS_BAR, ACCESS_GALLEY, ACCESS_CARGO) // Access to change the menu
+	req_one_access = list(/datum/access/horizon/bar::id, /datum/access/horizon/galley::id, /datum/access/horizon/cargo::id) // Access to change the menu
 
 /obj/structure/machinery/orderterminal/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
@@ -43,7 +43,7 @@
 		set_light(FALSE)
 		return
 
-	var/mutable_appearance/screen_overlay = mutable_appearance(icon, "kitchenterminal-active", plane = ABOVE_LIGHTING_PLANE)
+	var/mutable_appearance/screen_overlay = mutable_appearance(icon, "kitchenterminal-active", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
 	AddOverlays(screen_overlay)
 	set_light(1.4, 1, COLOR_CYAN)
 
@@ -54,6 +54,7 @@
 		return
 
 /obj/structure/machinery/orderterminal/attack_hand(var/mob/user)
+	. = ..()
 	if(stat & NOPOWER)
 		balloon_alert(user, "no power")
 		return

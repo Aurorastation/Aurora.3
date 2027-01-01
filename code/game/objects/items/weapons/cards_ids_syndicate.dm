@@ -77,7 +77,7 @@
 	if(!registered_user && register_user(user))
 		to_chat(user, SPAN_NOTICE("The microscanner marks you as its owner, preventing others from accessing its internals."))
 	if(registered_user == user)
-		switch(alert("Would you like edit the ID, or show it?","Show or Edit?", "Edit","Show"))
+		switch(tgui_alert(usr, "Would you like edit the ID, or show it?", "Show or Edit?", list("Edit", "Show")))
 			if("Edit")
 				ui_interact(user)
 			if("Show")
@@ -104,7 +104,7 @@
 	UnregisterSignal(registered_user, COMSIG_QDELETING)
 	registered_user = null
 
-/obj/item/card/id/syndicate/throw_at()
+/obj/item/card/id/syndicate/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	..()
 	electronic_warfare = FALSE
 	check_obfuscation()

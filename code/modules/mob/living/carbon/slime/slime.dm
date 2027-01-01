@@ -289,17 +289,17 @@
 	updatehealth()
 
 /mob/living/carbon/slime/u_equip(obj/item/W as obj)
-	return
+	return ..()
 
 /mob/living/carbon/slime/attack_ui(slot)
 	return
 
 /mob/living/carbon/slime/attack_hand(mob/living/carbon/human/M as mob)
-	..()
-
 	if(victim)
+		var/wrestle_bonus = 0
+		SEND_SIGNAL(M, COMSIG_XENOBIO_SLIME_HANDLING, src, null, &wrestle_bonus, null)
 		if(victim == M)
-			if(prob(60))
+			if(prob(max(5, 60 - wrestle_bonus)))
 				visible_message(SPAN_WARNING("[M] attempts to wrestle \the [name] off!"))
 				playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
 			else
@@ -317,10 +317,10 @@
 				anchored = FALSE
 				step_away(src,M)
 
-			return
+			return TRUE
 
 		else
-			if(prob(30))
+			if(prob(max(5, 30 - wrestle_bonus)))
 				visible_message(SPAN_WARNING("[M] attempts to wrestle \the [name] off of [victim]!"))
 				playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
 			else
@@ -342,55 +342,63 @@
 				anchored = FALSE
 				step_away(src,M)
 
-			return
+			return TRUE
 
-	switch(M.a_intent)
-		if(I_HELP)
-			help_shake_act(M)
+	return ..()
 
-		if(I_GRAB)
-			if(M == src || anchored)
-				return
-			var/obj/item/grab/G = new /obj/item/grab(M, M, src)
+/mob/living/carbon/slime/default_help_interaction(mob/user)
+	. = ..()
+	if(.)
+		return TRUE
+	var/calm_bonus = 0
+	SEND_SIGNAL(user, COMSIG_XENOBIO_SLIME_HANDLING, src, null, null, &calm_bonus)
+	if(calm_bonus && !rabid && (attacked > 0 || target) && !client && stat != DEAD)
+		if(prob(calm_bonus))
+			attacked = max(0, attacked - 15)
+			target = null
+			discipline = min(discipline + 1, 5)
+			to_chat(user, SPAN_NOTICE("You gently soothe \the [src], calming its agitation."))
+			return TRUE
 
-			M.put_in_active_hand(G)
+/mob/living/carbon/slime/default_disarm_interaction(mob/user)
+	return hit_by(user) || ..()
 
-			G.synch()
+/mob/living/carbon/slime/default_hurt_interaction(mob/user)
+	return hit_by(user) || ..()
 
-			LAssailant = WEAKREF(M)
+/mob/living/carbon/slime/proc/hit_by(mob/user)
+	var/damage = rand(1, 9)
+	var/mob/living/carbon/human/M = user
 
-			playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
-			visible_message(SPAN_WARNING("[M] has grabbed [src] passively!"))
+	if(!istype(M))
+		return FALSE
 
-		else
+	attacked += 10
+	if(prob(90))
+		if((user.mutations & HULK))
+			damage += 5
+			if(victim || target)
+				victim = null
+				target = null
+				anchored = 0
+				if(prob(80) && !client)
+					discipline++
+			spawn(0)
+				step_away(src,M,15)
+				sleep(3)
+				step_away(src,M,15)
 
-			var/damage = rand(1, 9)
+		playsound(loc, SFX_PUNCH, 25, 1, -1)
+		visible_message(SPAN_DANGER("[M] has punched [src]!"), \
+				SPAN_DANGER("[M] has punched [src]!"))
 
-			attacked += 10
-			if(prob(90))
-				if((M.mutations & HULK))
-					damage += 5
-					if(victim || target)
-						victim = null
-						target = null
-						anchored = 0
-						if(prob(80) && !client)
-							discipline++
-					spawn(0)
-						step_away(src,M,15)
-						sleep(3)
-						step_away(src,M,15)
+		adjustBruteLoss(damage)
+		updatehealth()
+	else
+		playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
+		visible_message(SPAN_DANGER("[M] has attempted to punch [src]!"))
 
-				playsound(loc, SFX_PUNCH, 25, 1, -1)
-				visible_message(SPAN_DANGER("[M] has punched [src]!"), \
-						SPAN_DANGER("[M] has punched [src]!"))
-
-				adjustBruteLoss(damage)
-				updatehealth()
-			else
-				playsound(loc, SFX_PUNCH_MISS, 25, 1, -1)
-				visible_message(SPAN_DANGER("[M] has attempted to punch [src]!"))
-	return
+	return TRUE
 
 /mob/living/carbon/slime/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.force > 0)

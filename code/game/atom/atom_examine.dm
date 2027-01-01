@@ -81,7 +81,7 @@
 			f_name += "oil-stained [name][infix]."
 
 	// Object name. I.e. "This is an Object. It is a normal-sized item."
-	. += "[icon2html(src, user)] That's [f_name] [suffix]"
+	. += "[get_examine_icon_html(user)] That's [f_name] [suffix]"
 
 	// Object description.
 	if(src.desc)
@@ -97,66 +97,64 @@
 		. += "It is a [tag_string] [examine_descriptor(user)]."
 
 	// Returns a SPAN_* based on health, if configured.
-	var/list/condition_hints = src.condition_hints()
+	var/list/condition_hints = src.condition_hints(user, distance, is_adjacent)
 	if(length(condition_hints))
 		. += condition_hints
 
-	// Extra object descriptions examination code.
-	if(show_extended)
-		// If the item has a extended description, show it.
-		if(desc_extended)
-			. += desc_extended
-		// If the item has a description regarding game mechanics, show it.
-		if(desc_mechanics)
-			. += FONT_SMALL(SPAN_NOTICE("<b>Mechanics</b>"))
-			. += FONT_SMALL("[desc_mechanics]")
-		// If the item has a description with assembly/disassembly instructions, show it.
-		if(desc_build)
-			. += FONT_SMALL(SPAN_NOTICE("<b>Assembly/Disassembly</b>"))
-			// Not a span because desc_build can use both NOTICE and ALERT.
-			. += FONT_SMALL("[desc_build]")
-		// If the item has a description about its upgrade components and what they do, show it.
-		// This one doesnt come prepended with a hyphen because theyre added when the desc is dynamically built.
-		if(desc_upgrade)
-			. += FONT_SMALL("<b>Upgrades</b>")
-			. += FONT_SMALL("[desc_upgrade]")
-		// If the item has an antagonist description and the user is an antagonist/ghost, show it.
-		if(desc_antag && (player_is_antag(user.mind) || isghost(user) || isstoryteller(user)))
-			. += FONT_SMALL(SPAN_ALERT("<b>Antagonism</b>"))
-			. += FONT_SMALL("[desc_antag]")
-	else
-		// Checks if the object has a extended description, a mechanics description, and/or an antagonist description (and if the user is an antagonist).
-		if(desc_extended || desc_mechanics || desc_build || desc_upgrade || (desc_antag && player_is_antag(user.mind)))
-			// If any of the above are true, show that the object has more information available.
-			. += FONT_SMALL(SPAN_NOTICE("\[?\] This object has additional examine information available:"))
-			// If the item has a extended description, show that it is available.
-			if(desc_extended)
-				. +=  FONT_SMALL("- <b>Extended Description</b>")
-			// If the item has a description regarding game mechanics, show that it is available.
-			if(desc_mechanics)
-				. += FONT_SMALL(SPAN_NOTICE("- <b>Mechanics</b>"))
-			// If the item has a description regarding game mechanics, show that it is available.
-			if(desc_build)
-				. += FONT_SMALL(SPAN_NOTICE("- <b>Assembly/Disassembly</b>"))
-			// If the item has a description regarding game mechanics, show that it is available.
-			if(desc_upgrade)
-				. += FONT_SMALL(SPAN_NOTICE("- <b>Upgrades</b>"))
-			// If the item has an antagonist description and the user is an antagonist/ghost, show that it is available.
-			if(desc_antag && (player_is_antag(user.mind) || isghost(user) || isstoryteller(user)))
-				. += FONT_SMALL(SPAN_ALERT("- <b>Antagonist Interactions</b>"))
-			. += FONT_SMALL(SPAN_NOTICE("<a href='byond://?src=[REF(src)];examine_fluff=1'>\[Show in Chat\]</a>"))
+	// Build the additional information once so it can either be displayed directly or folded out in chat.
+	var/list/extended_examine_strings = list()
+	var/list/extended_examine_categories = list()
+	if(desc_extended)
+		extended_examine_categories += "Extended Description"
+		extended_examine_strings += desc_extended
+	if(desc_mechanics)
+		extended_examine_categories += "Mechanics"
+		extended_examine_strings += FONT_SMALL(SPAN_NOTICE("<b>Mechanics</b>"))
+		extended_examine_strings += FONT_SMALL("[desc_mechanics]")
+	if(desc_build)
+		extended_examine_categories += "Assembly/Disassembly"
+		extended_examine_strings += FONT_SMALL(SPAN_NOTICE("<b>Assembly/Disassembly</b>"))
+		// Not a span because desc_build can use both NOTICE and ALERT.
+		extended_examine_strings += FONT_SMALL("[desc_build]")
+	if(desc_upgrade)
+		extended_examine_categories += "Upgrades"
+		extended_examine_strings += FONT_SMALL("<b>Upgrades</b>")
+		extended_examine_strings += FONT_SMALL("[desc_upgrade]")
+	if(desc_antag && (player_is_antag(user.mind) || isghost(user) || isstoryteller(user)))
+		extended_examine_categories += "Antagonism"
+		extended_examine_strings += FONT_SMALL(SPAN_ALERT("<b>Antagonism</b>"))
+		extended_examine_strings += FONT_SMALL("[desc_antag]")
+
+	if(length(extended_examine_strings))
+		if(show_extended)
+			. += extended_examine_strings
+		else
+			var/extended_examine_text = extended_examine_strings.Join("<br>")
+			var/extended_examine_summary = FONT_SMALL(SPAN_NOTICE("\[?\] Additional examine information: [english_list(extended_examine_categories)]"))
+			. += "<details class='examine_foldout'><summary>[extended_examine_summary]</summary><div class='examine_foldout__content'>[extended_examine_text]<hr class='examine_foldout__divider'></div></details>"
 	// If the item has any feedback text, show it.
 	if(desc_feedback)
-		. += "</br>[desc_feedback]"
+		if(length(extended_examine_strings) && !show_extended)
+			. += desc_feedback
+		else
+			. += "</br>[desc_feedback]"
 
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		if(H.glasses)
 			H.glasses.glasses_examine_atom(src, H)
 
+	SEND_SIGNAL(src, COMSIG_ATOM_GET_EXAMINE_TEXT, user, distance, is_adjacent, ., infix, suffix, show_extended)
+
+/// Preview displayed next to the name in the examine box.
+/atom/proc/get_examine_icon_html(mob/user)
+	return icon2html(src, user)
+
 /// What this atom should be called in examine tags
 /atom/proc/examine_descriptor(mob/user)
-	return "object"
+	var/descriptor = "object"
+	SEND_SIGNAL(src, COMSIG_ATOM_EXAMINE_DESCRIPTOR, user, &descriptor)
+	return descriptor
 
 /**
  * A list of "tags" displayed after atom's description in examine.
@@ -183,16 +181,12 @@
 
 	SEND_SIGNAL(src, COMSIG_ATOM_EXAMINE_TAGS, user, .)
 
-/**
- * Used to check if "examine_fluff" from the HTML link in examine() is true, i.e. if it was clicked.
- */
 /atom/Topic(href, href_list)
 	. = ..()
 	if (.)
 		return
-
-	if(href_list["examine_fluff"])
-		examinate(usr, src, show_extended = TRUE)
+	if(SEND_SIGNAL(src, COMSIG_ATOM_EXAMINE_TOPIC, href, href_list) & COMPONENT_HANDLED_EXAMINE_TOPIC)
+		return TRUE
 
 	var/client/usr_client = usr.client
 	var/list/paramslist = list()
@@ -219,7 +213,6 @@
 		return TRUE
 
 /**
- * Builds the text block variables for get_examine_text
  * Builds the text block variables for get_examine_text.
  * Objects themselves are responsible for handling their own logic to build these hints.
  * See mecha.dm for an example of a system that relays hints from contained items to a parent.
@@ -289,6 +282,8 @@
 			first_line = FALSE
 			desc_feedback += "[feedback_hint]"
 
+	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_DESC_BLOCKS, user, distance, is_adjacent)
+
 /**
  * Should return a list() of SPAN_* strings in whatever format you like.
  * Accepted style is SPAN_NOTICE for minor damage and SPAN_ALERT for anything worse. If the object's destruction
@@ -296,12 +291,14 @@
  */
 /atom/proc/condition_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_CONDITION_HINTS, user, distance, is_adjacent, .)
 
 /**
  * Should return a list() of regular strings.
  */
 /atom/proc/mechanics_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_MECHANICS_HINTS, user, distance, is_adjacent, .)
 
 /*
  * Children of assembly_hints() and disassembly_hints() should check the current state of the object, whether it
@@ -321,6 +318,7 @@
  */
 /atom/proc/assembly_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_ASSEMBLY_HINTS, user, distance, is_adjacent, .)
 
 /**
  * Should return a list() of regular strings.
@@ -328,18 +326,21 @@
  */
 /atom/proc/disassembly_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_DISASSEMBLY_HINTS, user, distance, is_adjacent, .)
 
 /**
  * Should return a list() of regular strings.
  */
 /atom/proc/upgrade_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_UPGRADE_HINTS, user, distance, is_adjacent, .)
 
 /**
  * Should return a list() of regular strings.
  */
 /atom/proc/antagonist_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_ANTAGONIST_HINTS, user, distance, is_adjacent, .)
 
 /**
  * Should return a list() of regular strings. It will accept SPAN_* strings, though for consistency's sake please
@@ -350,3 +351,16 @@
  */
 /atom/proc/feedback_hints(mob/user, distance, is_adjacent)
 	. = list()
+	SEND_SIGNAL(src, COMSIG_ATOM_FEEDBACK_HINTS, user, distance, is_adjacent, .)
+
+/**
+ * Used by mobs to determine the name for someone wearing a mask, or with a disfigured or missing face.
+ * By default just returns the atom's name.
+ *
+ * * add_id_name - If TRUE, ID information such as honorifics or name (if mismatched) are appended
+ * * force_real_name - If TRUE, will always return real_name and add (as face_name/id_name) if it doesn't match their appearance
+ */
+/atom/proc/get_visible_name(add_id_name = TRUE, force_real_name = FALSE)
+	var/visible_name = name
+	SEND_SIGNAL(src, COMSIG_ATOM_GET_VISIBLE_NAME, add_id_name, force_real_name, &visible_name)
+	return visible_name

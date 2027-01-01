@@ -205,6 +205,8 @@
 	copy_to(mannequin)
 
 	if(!equip_preview_mob)
+		apply_quirks(mannequin)
+		mannequin.update_icon()
 		return
 
 	// Determine what job is marked as 'High' priority, and dress them up as such.
@@ -221,11 +223,14 @@
 			equip_custom_items(mannequin, current_character, client.ckey, TRUE) // Equips body-related custom items, like augments and prosthetics.
 			equip_custom_items(mannequin, current_character, client.ckey, FALSE) // Equips all other custom items.
 
+		var/datum/callback/equip_loadout
 		if(equip_preview_mob & EQUIP_PREVIEW_LOADOUT)
-			SSjobs.EquipCustom(mannequin, previewJob, src, leftovers, null, used_slots)
+			equip_loadout = CALLBACK(SSjobs, TYPE_PROC_REF(/datum/controller/subsystem/jobs, EquipCustom), mannequin, previewJob, src, leftovers, null, used_slots)
 
-		if((equip_preview_mob & EQUIP_PREVIEW_JOB) && previewJob)
-			previewJob.equip_preview(mannequin, src, player_alt_titles[previewJob.title], faction)
+		if(equip_preview_mob & EQUIP_PREVIEW_JOB)
+			previewJob.equip_preview(mannequin, src, player_alt_titles[previewJob.title], faction, equip_loadout)
+		else
+			equip_loadout?.Invoke()
 
 		if((equip_preview_mob & EQUIP_PREVIEW_LOADOUT) && leftovers.len)
 			SSjobs.EquipCustomDeferred(mannequin, src, leftovers, used_slots)
@@ -233,11 +238,12 @@
 		if(equip_preview_mob & EQUIP_PREVIEW_LOADOUT)
 			SSjobs.EquipAugments(mannequin, src)
 
-		if (!SSATOMS_IS_PROBABLY_DONE)
-			SSatoms.CreateAtoms(list(mannequin))
-			mannequin.regenerate_icons()
-		else
-			mannequin.update_icon()
+	apply_quirks(mannequin)
+	if (!SSATOMS_IS_PROBABLY_DONE)
+		SSatoms.CreateAtoms(list(mannequin))
+		mannequin.regenerate_icons()
+	else
+		mannequin.update_icon()
 
 /datum/preferences/proc/return_chosen_high_job(var/title = FALSE)
 	var/datum/job/chosenJob
@@ -260,25 +266,58 @@
 		return chosenJob.title
 	return chosenJob
 
-/datum/preferences/proc/update_mannequin()
+/datum/preferences/proc/update_mannequin(var/clear_overlay_cache = TRUE)
 	var/mob/living/carbon/human/dummy/mannequin/mannequin = SSmobs.get_mannequin(client.ckey)
 	mannequin.delete_inventory(TRUE)
 	mannequin.species.create_organs(mannequin)
 	if(gender)
 		mannequin.change_gender(gender)
 	dress_preview_mob(mannequin)
-	mannequin.ClearOverlays()
+	if(clear_overlay_cache)
+		mannequin.ClearOverlays()
 	return mannequin
 
 /datum/preferences/proc/update_preview_icon()
 	var/mob/living/carbon/human/dummy/mannequin/mannequin = update_mannequin()
-	var/mutable_appearance/MA = new /mutable_appearance(mannequin)
-	MA.appearance_flags = PIXEL_SCALE
-	if(mannequin.species?.icon_x_offset)
-		MA.pixel_x = mannequin.species.icon_x_offset
-	if(mannequin.species?.icon_y_offset)
-		MA.pixel_y = mannequin.species.icon_y_offset
-	var/matrix/M = matrix()
-	M.Scale(scale_x, scale_y)
-	MA.transform = M
-	update_character_previews(MA, (MA.pixel_x != 0 || MA.pixel_y != 0))
+	var/list/directional_appearances = list()
+	for(var/direction in GLOB.cardinals)
+		mannequin.set_dir(direction)
+		var/mutable_appearance/preview = new /mutable_appearance(mannequin)
+		filter_character_preview_planes(preview, preview.plane)
+		preview.appearance_flags |= KEEP_TOGETHER|PIXEL_SCALE|NO_CLIENT_COLOR
+		if(mannequin.species?.icon_x_offset)
+			preview.pixel_x = mannequin.species.icon_x_offset
+		if(mannequin.species?.icon_y_offset)
+			preview.pixel_y = mannequin.species.icon_y_offset
+		// Standard humans use 32px icons; species with icon offsets use wider
+		// canvases (for example, the 48px Bulwark) and need a smaller scale.
+		var/preview_scale = (mannequin.species?.icon_x_offset || mannequin.species?.icon_y_offset) ? 3 : 4
+		var/matrix/preview_transform = matrix()
+		preview_transform.Scale(preview_scale * scale_x, preview_scale * scale_y)
+		preview.transform = preview_transform
+		directional_appearances["[direction]"] = preview
+	update_character_previews(directional_appearances)
+
+/// Removes plane-specific effects which require the game world's plane masters.
+/// The remaining appearance tree can be safely composited in a TGUI map control.
+/datum/preferences/proc/filter_character_preview_planes(mutable_appearance/appearance, inherited_plane)
+	var/appearance_plane = appearance.plane == FLOAT_PLANE ? inherited_plane : appearance.plane
+	var/list/filtered_underlays = list()
+	for(var/image/underlay as anything in appearance.underlays)
+		var/underlay_plane = underlay.plane == FLOAT_PLANE ? appearance_plane : underlay.plane
+		if(underlay_plane != appearance_plane)
+			continue
+		var/mutable_appearance/underlay_copy = new /mutable_appearance(underlay)
+		filter_character_preview_planes(underlay_copy, appearance_plane)
+		filtered_underlays += underlay_copy
+	appearance.underlays = filtered_underlays
+
+	var/list/filtered_overlays = list()
+	for(var/image/overlay as anything in appearance.overlays)
+		var/overlay_plane = overlay.plane == FLOAT_PLANE ? appearance_plane : overlay.plane
+		if(overlay_plane != appearance_plane)
+			continue
+		var/mutable_appearance/overlay_copy = new /mutable_appearance(overlay)
+		filter_character_preview_planes(overlay_copy, appearance_plane)
+		filtered_overlays += overlay_copy
+	appearance.overlays = filtered_overlays

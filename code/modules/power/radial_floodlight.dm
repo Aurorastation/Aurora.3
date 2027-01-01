@@ -9,7 +9,11 @@
 	light_color = LIGHT_COLOR_TUNGSTEN
 	light_range = 8
 	light_power = 3
+	light_on = FALSE
 	active_power_usage = 800 WATTS
+	component_types = list(
+		/obj/item/circuitboard/radial_floodlight
+	)
 
 	var/on = FALSE
 
@@ -51,6 +55,7 @@
 	return ..()
 
 /obj/structure/machinery/power/radial_floodlight/attack_hand(mob/user)
+	. = ..()
 	if(!anchored)
 		to_chat(user, SPAN_WARNING("\The [src] isn't anchored."))
 		return
@@ -67,5 +72,5 @@
 	ClearOverlays()
 	if(on)
 		var/image/light = image(icon, src, "[icon_state]-light")
-		light.plane = ABOVE_LIGHTING_PLANE
+		SET_PLANE_EXPLICIT(light, ABOVE_LIGHTING_PLANE, src)
 		AddOverlays(light)

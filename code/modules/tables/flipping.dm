@@ -74,6 +74,7 @@
 /obj/structure/table/proc/flip(var/direction)
 	if( !straight_table_check(turn(direction,90)) || !straight_table_check(turn(direction,-90)) )
 		return 0
+	clear_table_crawlers()
 
 	verbs -=/obj/structure/table/verb/do_flip
 	verbs +=/obj/structure/table/proc/do_put
@@ -88,7 +89,10 @@
 	if(dir != NORTH)
 		layer = 5
 	climbable = FALSE //flipping tables allows them to be used as makeshift barriers
+	RemoveElement(/datum/element/climbable)
+	RemoveElement(/datum/element/climb_walkable)
 	flipped = 1
+	update_surface_height()
 	atom_flags |= ATOM_FLAG_CHECKS_BORDER
 	for(var/D in list(turn(direction, 90), turn(direction, -90)))
 		var/obj/structure/table/T = locate() in get_step(src,D)
@@ -106,7 +110,11 @@
 
 	layer = initial(layer)
 	flipped = 0
+	update_surface_height()
 	climbable = initial(climbable)
+	if(climbable)
+		AddElement(/datum/element/climbable)
+	AddElement(/datum/element/climb_walkable)
 	atom_flags &= ~ATOM_FLAG_CHECKS_BORDER
 	for(var/D in list(turn(dir, 90), turn(dir, -90)))
 		var/obj/structure/table/T = locate() in get_step(src.loc,D)

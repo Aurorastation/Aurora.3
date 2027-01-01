@@ -40,6 +40,7 @@
 	src.ui_interact(user)
 
 /obj/structure/machinery/embedded_controller/attack_hand(mob/user as mob)
+	. = ..()
 	if(checks_for_access)
 		if(!allowed(user))
 			to_chat(user, SPAN_WARNING("Access denied."))
@@ -72,11 +73,13 @@
 	set_frequency(frequency)
 
 /obj/structure/machinery/embedded_controller/radio/update_icon()
+	ClearOverlays()
 	if(on && program)
 		if(program.memory["processing"])
 			icon_state = "airlock_control_process"
 		else
 			icon_state = "airlock_control_standby"
+		AddOverlays(emissive_appearance(icon, "[icon_state]-e", src))
 	else
 		icon_state = "airlock_control_off"
 

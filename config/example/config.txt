@@ -242,6 +242,12 @@ GUEST_BAN
 ##Toggle for having jobs load up from the .txt
 # LOAD_JOBS_FROM_TXT
 
+## Extended departmental ID access activates at or below the first crew count.
+## Access expires after two minutes at or above the second count.
+# DISABLE_SKELETON_CREW_ACCESS
+# SKELETON_CREW_THRESHOLD 12
+# SKELETON_CREW_ESCAPE_THRESHOLD 15
+
 ##Remove the # mark infront of this to forbid admins from posssessing the singularity.
 #FORBID_SINGULO_POSSESSION
 
@@ -297,6 +303,9 @@ REQ_CULT_GHOSTWRITER 6
 CHARACTER_SLOTS 10
 ## Sets the number of available loadout slots
 LOADOUT_SLOTS 3
+## Sets the starting quirk point and slot pools
+QUIRK_POINTS 5
+QUIRK_SLOTS 5
 
 ## Expected round length in minutes
 EXPECTED_ROUND_LENGTH 180
@@ -476,7 +485,8 @@ FORCE_MAP runtime
 # Reminds ticket handlers/all admin staff of not-closed tickets after this many SECONDS.
 #TICKET_REMINDER_PERIOD 600
 
-# What sector the station/station is currently on. Check _defines/space_sectors.dm for possible options
+# What sector the ship is currently in. Check _defines/space_sectors.dm for possible options
+# Note that if a database is used and a sector has been set using the registry/server configuration, this config will be ignored.
 CURRENT_SPACE_SECTOR Romanovich Cloud
 
 # If using TGS, counts how many regularly TGS hard restarts the server process.
@@ -558,6 +568,7 @@ FAIL2TOPIC_ENABLED 0
 
 ## Lore Summary
 ## The text that will appear when the player clicks the lore button at the start screen
+## If a value has been set in the database registry, this config will be ignored
 LORE_SUMMARY
 
 ## Assets can opt-in to caching their results into `tmp`.

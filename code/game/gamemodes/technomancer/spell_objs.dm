@@ -28,8 +28,8 @@
 	icon = 'icons/obj/spells.dmi'
 	icon_state = "generic"
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/lefthand_spells.dmi',
-		slot_r_hand_str = 'icons/mob/items/righthand_spells.dmi',
+		BP_L_HAND = 'icons/mob/items/lefthand_spells.dmi',
+		BP_R_HAND = 'icons/mob/items/righthand_spells.dmi',
 		)
 	throwforce = 0
 	force = 0
@@ -52,12 +52,20 @@
 
 	return TRUE
 
+/obj/item/spell/proc/is_caster_psi_blocked(mob/user)
+	if(user.is_psi_blocked(user, FALSE))
+		to_chat(user, SPAN_WARNING("Something prevents your mind from reaching out and projecting its psionic power."))
+		return TRUE
+	return FALSE
+
 // Proc: on_use_cast()
 // Parameters: 1 (user - the technomancer casting the spell)
 // Description: Override this for clicking the spell in your hands.
 /obj/item/spell/proc/on_use_cast(mob/user, var/bypass_psi_check)
 	SHOULD_CALL_PARENT(TRUE)
 	if(aspect == ASPECT_PSIONIC && !bypass_psi_check)
+		if(is_caster_psi_blocked(user))
+			return FALSE
 		if(!owner.psi.spend_power(psi_cost))
 			return FALSE
 	return TRUE
@@ -68,6 +76,8 @@
 /obj/item/spell/proc/on_throw_cast(atom/hit_atom, var/bypass_psi_check)
 	SHOULD_CALL_PARENT(TRUE)
 	if(aspect == ASPECT_PSIONIC && !bypass_psi_check)
+		if(is_caster_psi_blocked(owner))
+			return FALSE
 		if(!owner.psi.spend_power(psi_cost))
 			return FALSE
 	return TRUE
@@ -78,6 +88,8 @@
 /obj/item/spell/proc/on_ranged_cast(atom/hit_atom, mob/user, var/bypass_psi_check)
 	SHOULD_CALL_PARENT(TRUE)
 	if(aspect == ASPECT_PSIONIC && !bypass_psi_check)
+		if(is_caster_psi_blocked(user))
+			return FALSE
 		if(!owner.psi.spend_power(psi_cost))
 			return FALSE
 	return TRUE
@@ -88,6 +100,8 @@
 /obj/item/spell/proc/on_melee_cast(atom/hit_atom, mob/living/user, def_zone)
 	SHOULD_CALL_PARENT(TRUE)
 	if(aspect == ASPECT_PSIONIC)
+		if(is_caster_psi_blocked(user))
+			return FALSE
 		if(!owner.psi.spend_power(psi_cost))
 			return FALSE
 	return TRUE
@@ -98,16 +112,20 @@
 /obj/item/spell/proc/on_combine_cast(obj/item/I, mob/user)
 	SHOULD_CALL_PARENT(TRUE)
 	if(aspect == ASPECT_PSIONIC)
+		if(is_caster_psi_blocked(user))
+			return FALSE
 		if(!owner.psi.spend_power(psi_cost))
 			return FALSE
 	return TRUE
 
 // Proc: on_innate_cast()
-// Parameters: 1 (user - the entity who is casting innately (without using hands).)
+// Parameters: 2 (user - the entity who is casting innately (without using hands), bypass_psi_check - whether to skip psionic checks.)
 // Description: Override this for casting without using hands (and as a result not using spell objects).
-/obj/item/spell/proc/on_innate_cast(mob/user)
+/obj/item/spell/proc/on_innate_cast(mob/user, var/bypass_psi_check)
 	SHOULD_CALL_PARENT(TRUE)
-	if(aspect == ASPECT_PSIONIC)
+	if(aspect == ASPECT_PSIONIC && !bypass_psi_check)
+		if(is_caster_psi_blocked(user))
+			return FALSE
 		if(!owner.psi.spend_power(psi_cost))
 			return FALSE
 	return TRUE
@@ -252,31 +270,15 @@
 // Parameters: 0
 // Description: Terrible code to check if a scepter is in the offhand, returns 1 if yes.
 /obj/item/spell/proc/check_for_scepter()
-	if(!src || !owner)
-		return FALSE
-	if(owner.r_hand == src)
-		if(istype(owner.l_hand, /obj/item/scepter))
-			return TRUE
-	else
-		if(istype(owner.r_hand, /obj/item/scepter))
-			return TRUE
-	return FALSE
-
-// Proc: get_other_hand()
-// Parameters: 1 (I - item being compared to determine what the offhand is)
-// Description: Helper for Aspect spells.
-/mob/living/carbon/human/proc/get_other_hand(var/obj/item/I)
-	if(r_hand == I)
-		return l_hand
-	else
-		return r_hand
+	return is_path_in_list(/obj/item/scepter, owner.get_inactive_held_items())
 
 // Proc: attack_self()
 // Parameters: 1 (user - the Technomancer that invoked this proc)
 // Description: Tries to call on_use_cast() if it is allowed to do so.  Don't override this, override on_use_cast() instead.
 /obj/item/spell/attack_self(mob/user)
 	if(run_checks() && (cast_methods & CAST_USE))
-		on_use_cast(user)
+		if(on_use_cast(user) && cooldown)
+			apply_cooldown(user)
 	..()
 
 // Proc: attackby()
@@ -341,7 +343,7 @@
 // Description: Gives the spell to the human mob, if it is allowed to have spells, hands are not full, etc.  Otherwise it deletes itself.
 /mob/living/carbon/human/place_spell_in_hand(var/path)
 	if(!path || !ispath(path))
-		return 0
+		return FALSE
 
 	//var/obj/item/spell/S = new path(src)
 	var/obj/item/spell/S = new path(src)
@@ -351,25 +353,20 @@
 		if(S.run_checks())
 			S.on_innate_cast(src)
 
-	if(l_hand && r_hand) //Make sure our hands aren't full.
-		if(istype(r_hand, /obj/item/spell)) //If they are full, perhaps we can still be useful.
-			var/obj/item/spell/r_spell = r_hand
-			if(r_spell.aspect == ASPECT_CHROMATIC) //Check if we can combine the new spell with one in our hands.
-				r_spell.on_combine_cast(S, src)
-		else if(istype(l_hand, /obj/item/spell))
-			var/obj/item/spell/l_spell = l_hand
-			if(l_spell.aspect == ASPECT_CHROMATIC) //Check the other hand too.
-				l_spell.on_combine_cast(S, src)
+	if(!get_empty_hand_slot()) //Make sure our hands aren't full.
+		var/obj/item/spell/spell = get_held_type(/obj/item/spell)
+		if(spell?.aspect == ASPECT_CHROMATIC)  //Check if we can combine the new spell with one in our hands.
+			spell.on_combine_cast(S, src)
 		else //Welp
 			to_chat(src, SPAN_WARNING("You require a free hand to use this function."))
-			return 0
+			return FALSE
 
 	if(S.run_checks())
 		put_in_hands(S)
-		return 1
+		return TRUE
 	else
 		qdel(S)
-		return 0
+		return FALSE
 
 // Proc: dropped()
 // Parameters: 0

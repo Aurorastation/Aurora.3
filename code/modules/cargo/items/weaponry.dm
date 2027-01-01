@@ -9,7 +9,21 @@
 	items = list(
 		/obj/item/gun/energy/taser
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/tranquilizerrifle
+	category = "weaponry"
+	name = "tranquilizer rifle"
+	supplier = "zeng_hu"
+	description = "A scoped tranquilizer rifle used to safely incapacitate hostile xenofauna and other threats."
+	price = 1250
+	items = list(
+		/obj/item/gun/projectile/heavysniper/tranq
+	)
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -23,7 +37,21 @@
 	items = list(
 		/obj/item/gun/projectile/sec
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/securityrevolver
+	category = "weaponry"
+	name = "C45 revolver"
+	supplier = "zavodskoi"
+	description = "A compact .45 revolver designed for law enforcement and security support personnel."
+	price = 650
+	items = list(
+		/obj/item/gun/projectile/revolver/security
+	)
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -37,7 +65,7 @@
 	items = list(
 		/obj/item/gun/projectile/automatic/wt550
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -45,13 +73,13 @@
 /singleton/cargo_item/ballisticcarbine
 	category = "weaponry"
 	name = "ballistic carbine"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A durable, rugged looking semi-automatic weapon of a make popular on the frontier worlds. Uses 5.56mm rounds."
 	price = 1500
 	items = list(
 		/obj/item/gun/projectile/automatic/rifle/carbine
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -65,7 +93,7 @@
 	items = list(
 		/obj/item/gun/projectile/automatic/rifle/z8
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -79,7 +107,21 @@
 	items = list(
 		/obj/item/gun/projectile/shotgun/pump/combat
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/grenadelauncher
+	category = "weaponry"
+	name = "grenade launcher"
+	supplier = "zavodskoi"
+	description = "A bulky pump-action grenade launcher with a six-grenade revolving magazine."
+	price = 1000
+	items = list(
+		/obj/item/gun/launcher/grenade
+	)
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -93,7 +135,7 @@
 	items = list(
 		/obj/item/gun/energy/gun
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -107,7 +149,7 @@
 	items = list(
 		/obj/item/gun/energy/pistol
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -121,10 +163,11 @@
 	items = list(
 		/obj/item/gun/energy/rifle/ionrifle
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
+
 /singleton/cargo_item/marksmanenergyrifle
 	category = "weaponry"
 	name = "marksman energy rifle"
@@ -134,7 +177,7 @@
 	items = list(
 		/obj/item/gun/energy/rifle/laser/sniper
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -148,7 +191,7 @@
 	items = list(
 		/obj/item/gun/energy/rifle/laser
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -162,7 +205,7 @@
 	items = list(
 		/obj/item/gun/projectile/peac
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -170,13 +213,13 @@
 /singleton/cargo_item/adhomianrecoillessrifle
 	category = "weaponry"
 	name = "adhomian recoilless rifle"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "Shoulder-fired man-portable anti-tank recoilless rifle with a single shot. Relatively inexpensive and does its job."
 	price = 1200
 	items = list(
 		/obj/item/gun/projectile/recoilless_rifle
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -184,13 +227,13 @@
 /singleton/cargo_item/boltactionrifle
 	category = "weaponry"
 	name = "bolt action rifle"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "An Adhomian bolt-action rifle."
 	price = 750
 	items = list(
 		/obj/item/gun/projectile/shotgun/pump/rifle
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -198,13 +241,13 @@
 /singleton/cargo_item/prarifle
 	category = "weaponry"
 	name = "Tsarrayut'yan automatic rifle"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "An Adhomian assault rifle from the People's Republic of Adhomai."
 	price = 1650
 	items = list(
 		/obj/item/gun/projectile/automatic/rifle/adhomian
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -212,13 +255,13 @@
 /singleton/cargo_item/derringer
 	category = "weaponry"
 	name = "derringer"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A blast from the past that can fit in your pocket."
 	price = 650
 	items = list(
 		/obj/item/gun/projectile/revolver/derringer
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -226,13 +269,13 @@
 /singleton/cargo_item/silencedpistol
 	category = "weaponry"
 	name = "silenced pistol"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "Internally silenced for stealthy operations."
 	price = 1350
 	items = list(
 		/obj/item/gun/projectile/silenced
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -248,7 +291,7 @@
 	items = list(
 		/obj/item/storage/box/shells/beanbags
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -262,7 +305,7 @@
 	items = list(
 		/obj/item/storage/box/shells/haywireshells
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -276,7 +319,7 @@
 	items = list(
 		/obj/item/storage/box/shells/incendiaryshells
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -290,7 +333,7 @@
 	items = list(
 		/obj/item/storage/box/shells/buckshot
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -304,7 +347,7 @@
 	items = list(
 		/obj/item/storage/box/shells/slugs
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -318,7 +361,7 @@
 	items = list(
 		/obj/item/storage/box/shells/flashshells
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -332,7 +375,49 @@
 	items = list(
 		/obj/item/ammo_casing/peac
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/anti_materiel_practice_cannon_cartridge
+	category = "weaponry"
+	name = "anti-materiel practice cannon cartridges"
+	supplier = "zavodskoi"
+	description = "Three single-use, low-velocity practice cartridges for a point-entry anti-materiel cannon."
+	price = 75
+	items = list(
+		/obj/item/ammo_casing/peac/practice
+	)
+	access = list(/datum/access/horizon/security::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 3
+
+/singleton/cargo_item/hmg_belt_box
+	category = "weaponry"
+	name = "12.5mm belt box"
+	supplier = "zavodskoi"
+	description = "A 100-round belt box of live 12.5mm ammunition for the Pyrénées heavy machine gun."
+	price = 1200
+	items = list(
+		/obj/item/ammo_magazine/heavy_machinegun
+	)
+	access = list(/datum/access/horizon/security::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/hmg_practice_belt_box
+	category = "weaponry"
+	name = "12.5mm practice belt box"
+	supplier = "zavodskoi"
+	description = "A 100-round belt box of 12.5mm practice ammunition for the Pyrénées heavy machine gun."
+	price = 100
+	items = list(
+		/obj/item/ammo_magazine/heavy_machinegun/practice
+	)
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -346,7 +431,7 @@
 	items = list(
 		/obj/item/ammo_magazine/a556/carbine
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -360,7 +445,7 @@
 	items = list(
 		/obj/item/ammo_magazine/a556/carbine/ap
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -374,7 +459,7 @@
 	items = list(
 		/obj/item/ammo_magazine/a556
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -388,7 +473,7 @@
 	items = list(
 		/obj/item/ammo_magazine/a556/ap
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -396,13 +481,13 @@
 /singleton/cargo_item/magazine_762
 	category = "weaponry"
 	name = "rifle magazine (7.62mm)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A 7.62mm rifle magazine."
 	price = 65
 	items = list(
 		/obj/item/ammo_magazine/d762
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -410,13 +495,13 @@
 /singleton/cargo_item/clip_68
 	category = "weaponry"
 	name = "rifle clip (6.8mm)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A clip of 6.8mm for Adhomian rifles."
 	price = 30
 	items = list(
 		/obj/item/ammo_magazine/boltaction/adhomai
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -424,13 +509,13 @@
 /singleton/cargo_item/magazine_68
 	category = "weaponry"
 	name = "rifle magazine (6.8mm)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A 6.8mm rifle magazine."
 	price = 65
 	items = list(
 		/obj/item/ammo_magazine/a68
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -438,13 +523,13 @@
 /singleton/cargo_item/magazine_68ap
 	category = "weaponry"
 	name = "rifle magazine (6.8mm AP)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "An AP 6.8mm rifle magazine."
 	price = 80
 	items = list(
 		/obj/item/ammo_magazine/a68/ap
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -452,13 +537,13 @@
 /singleton/cargo_item/magazine_68sniper
 	category = "weaponry"
 	name = "sniper rifle magazine (6.8mm AP)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "An AP 6.8mm rifle magazine."
 	price = 70
 	items = list(
 		/obj/item/ammo_magazine/a68/hotaki
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -466,13 +551,13 @@
 /singleton/cargo_item/magazine_9
 	category = "weaponry"
 	name = "pistol magazine (9mm)"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A 9mm pistol magazine."
 	price = 25
 	items = list(
 		/obj/item/ammo_magazine/mc9mm
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -486,7 +571,7 @@
 	items = list(
 		/obj/item/ammo_magazine/c45m
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -500,7 +585,49 @@
 	items = list(
 		/obj/item/ammo_magazine/c45m/flash
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/speedloader_45
+	category = "weaponry"
+	name = "speed loader (.45)"
+	supplier = "zavodskoi"
+	description = "A six-round .45-caliber speed loader for revolvers. Contains lethal rounds."
+	price = 30
+	items = list(
+		/obj/item/ammo_magazine/c45/revolver
+	)
+	access = list(/datum/access/horizon/security::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/speedloader_45rubber
+	category = "weaponry"
+	name = "speed loader (.45 rubber)"
+	supplier = "zavodskoi"
+	description = "A six-round .45-caliber speed loader for revolvers. Contains less-lethal rubber rounds."
+	price = 25
+	items = list(
+		/obj/item/ammo_magazine/c45/revolver/rubber
+	)
+	access = list(/datum/access/horizon/security::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/speedloader_45flash
+	category = "weaponry"
+	name = "speed loader (.45 flash)"
+	supplier = "zavodskoi"
+	description = "A six-round .45-caliber speed loader for revolvers. Contains less-lethal flash rounds."
+	price = 35
+	items = list(
+		/obj/item/ammo_magazine/c45/revolver/flash
+	)
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -514,7 +641,7 @@
 	items = list(
 		/obj/item/ammo_magazine/mc9mmt
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -528,13 +655,13 @@
 	items = list(
 		/obj/item/ammo_magazine/mc9mmt/rubber
 	)
-	access = ACCESS_SECURITY
+	access = list(/datum/access/horizon/security::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
 
 /singleton/cargo_item/tranquilizerdarts_50cal_pps
-	category = "security"
+	category = "weaponry"
 	name = "tranquilizer darts (.50 cal PPS)"
 	supplier = "nanotrasen"
 	description = "A box of 50-caliber tranquilizer darts."
@@ -542,7 +669,7 @@
 	items = list(
 		/obj/item/storage/box/shells/tranquilizer
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -550,13 +677,13 @@
 /singleton/cargo_item/duslug
 	category = "weaponry"
 	name = "depleted uranium gauss slugs"
-	supplier = "virgo"
+	supplier = "orion"
 	description = "A box with several depleted uranium slugs, aimed for use in older gauss rifles."
 	price = 125
 	items = list(
 		/obj/item/storage/box/ammo/duslugs
 	)
-	access = ACCESS_ARMORY
+	access = list(/datum/access/horizon/armory::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -570,7 +697,7 @@
 	items = list(
 		/obj/item/ship_ammunition/francisca/ap
 	)
-	access = ACCESS_CARGO
+	access = list(/datum/access/horizon/cargo::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -584,12 +711,12 @@
 	items = list(
 		/obj/item/ship_ammunition/francisca
 	)
-	access = ACCESS_CARGO
+	access = list(/datum/access/horizon/cargo::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
 
-/singleton/cargo_item/franciscafmjammo
+/singleton/cargo_item/franciscafragammo
 	category = "weaponry"
 	name = "francisca rotary cannon fragmentation ammunition box"
 	supplier = "zavodskoi"
@@ -598,7 +725,7 @@
 	items = list(
 		/obj/item/ship_ammunition/francisca/frag
 	)
-	access = ACCESS_CARGO
+	access = list(/datum/access/horizon/cargo::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -612,7 +739,7 @@
 	items = list(
 		/obj/item/ship_ammunition/grauwolf_bundle/ap
 	)
-	access = ACCESS_CARGO
+	access = list(/datum/access/horizon/cargo::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -626,7 +753,7 @@
 	items = list(
 		/obj/item/ship_ammunition/grauwolf_bundle
 	)
-	access = ACCESS_CARGO
+	access = list(/datum/access/horizon/cargo::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -640,7 +767,7 @@
 	items = list(
 		/obj/item/ship_ammunition/longbow
 	)
-	access = ACCESS_CARGO
+	access = list(/datum/access/horizon/cargo::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -654,7 +781,7 @@
 	items = list(
 		/obj/item/warhead/longbow/ap
 	)
-	access = ACCESS_CARGO
+	access = list(/datum/access/horizon/cargo::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -668,7 +795,7 @@
 	items = list(
 		/obj/item/warhead/longbow/bunker
 	)
-	access = ACCESS_CARGO
+	access = list(/datum/access/horizon/cargo::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -682,7 +809,7 @@
 	items = list(
 		/obj/item/warhead/longbow
 	)
-	access = ACCESS_CARGO
+	access = list(/datum/access/horizon/cargo::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -696,7 +823,7 @@
 	items = list(
 		/obj/item/primer/high
 	)
-	access = ACCESS_CARGO
+	access = list(/datum/access/horizon/cargo::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -710,7 +837,7 @@
 	items = list(
 		/obj/item/primer
 	)
-	access = ACCESS_CARGO
+	access = list(/datum/access/horizon/cargo::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
@@ -724,7 +851,7 @@
 	items = list(
 		/obj/item/primer/low
 	)
-	access = ACCESS_CARGO
+	access = list(/datum/access/horizon/cargo::id)
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1

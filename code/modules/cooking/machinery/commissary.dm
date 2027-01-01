@@ -82,7 +82,9 @@
 	/obj/item/storage/box/fancy/toptarts_chocolate_peanutbutter,
 	/obj/item/storage/box/fancy/toptarts_blueberry,
 	/obj/item/storage/box/unique/donkpockets,
-	/obj/item/storage/box/fancy/yoke
+	/obj/item/storage/box/fancy/yoke,
+	/obj/item/storage/box/fancy/foysnack,
+	/obj/item/storage/box/fancy/readies
 	)
 	display_tiers = 4
 	display_tier_amt = 5
@@ -137,14 +139,22 @@
 // -------------------------------------------------
 /obj/structure/cash_register/commissary
 	storage_type = null
-	req_one_access = list(ACCESS_BAR, ACCESS_GALLEY, ACCESS_CARGO)
+	req_one_access = list(/datum/access/horizon/bar::id, /datum/access/horizon/galley::id, /datum/access/horizon/cargo::id)
+	/// Physical currencies accepted by this register.
+	var/accepted_currencies = CURRENCY_ALL
 	var/destination = "Operations"
+
+/obj/structure/cash_register/commissary/accepts_currency(var/obj/item/currency/cash)
+	if(!cash)
+		return FALSE
+	var/singleton/currency/definition = cash.get_currency_definition()
+	return accepted_currencies & definition.acceptance_flag
 
 /obj/structure/cash_register/commissary/mechanics_hints(mob/user, distance, is_adjacent)
 	. = list()
-	. += "Alt-click with credits in hand, to deposit them."
+	. += "Alt-click with accepted physical currency in hand, to deposit it."
 	. += "Alt-click while having the proper access, to withdraw credits from it."
-	. += "Items can be paid for with id cards, charge cards or physical credits, and a receipt will be printed."
+	. += "Items can be paid for with id cards, charge cards or accepted physical currency, and a receipt will be printed."
 	. += "The register can print a paper which can be used to quickly fill it out in the future by using it on the register."
 
 /obj/structure/cash_register/commissary/Initialize()
@@ -180,7 +190,7 @@
 	idle_power_usage = 10
 	anchored = TRUE
 	var/turned_on = FALSE
-	req_one_access = list(ACCESS_BAR, ACCESS_GALLEY, ACCESS_CARGO)
+	req_one_access = list(/datum/access/horizon/bar::id, /datum/access/horizon/galley::id, /datum/access/horizon/cargo::id)
 	var/destination = "Operations"
 
 /obj/structure/machinery/commissary_wall_shop/mechanics_hints(mob/user, distance, is_adjacent)
@@ -207,6 +217,7 @@
 	qp_shop.interact_object(attacking_item, user)
 
 /obj/structure/machinery/commissary_wall_shop/attack_hand(mob/living/user)
+	. = ..()
 	if(!turned_on)
 		balloon_alert(user, "turned off")
 		return
@@ -240,7 +251,7 @@
 		set_light(FALSE)
 		return
 
-	var/mutable_appearance/screen_overlay = mutable_appearance(icon, "kitchenterminal-active", plane = ABOVE_LIGHTING_PLANE)
+	var/mutable_appearance/screen_overlay = mutable_appearance(icon, "kitchenterminal-active", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
 	AddOverlays(screen_overlay)
 	set_light(1.4, 1, COLOR_CYAN)
 
@@ -422,7 +433,6 @@
 		/obj/item/reagent_containers/food/snacks/packaged_microwave_mac_and_cheeze = 3,
 		/obj/item/reagent_containers/food/snacks/packaged_microwave_fiery_mac_and_cheeze = 3,
 		/obj/item/storage/box/fancy/packaged_burger = 3,
-		/obj/item/storage/box/fancy/packaged_mossburger = 2,
 		/obj/item/reagent_containers/food/snacks/quick_curry = 3,
 		/obj/item/reagent_containers/food/snacks/hv_dinner = 3,
 		/obj/item/storage/box/fancy/toptarts_strawberry = 3,
@@ -455,6 +465,9 @@
 		/obj/item/reagent_containers/food/drinks/cans/dyn = 5,
 		// Tajara
 		/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda = 5,
+		/obj/item/reagent_containers/food/drinks/cans/arclight = 5,
+		/obj/item/storage/box/fancy/yoke/arclight = 1,
+		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 3,
 		/obj/item/reagent_containers/food/drinks/cans/adhomai_milk = 3,
 		/obj/item/reagent_containers/food/drinks/cans/earthen_juice = 3,
 		// Milk

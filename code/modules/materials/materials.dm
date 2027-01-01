@@ -61,7 +61,7 @@
 	var/destruction_desc = "breaks apart"
 
 	// Icons
-	var/colour_blend = TRUE
+
 	/// Colour applied to products of this material.
 	var/icon_colour
 	/// Colour applied to walls specifically.
@@ -89,6 +89,8 @@
 	var/melting_point = 1800
 	/// General-use HP value for products.
 	var/integrity = 150
+	/// Base durability for clothing made from this material.
+	var/base_clothing_health = 200
 	/// How well this material works as armor.  Higher numbers are better, diminishing returns applies.
 	var/protectiveness = 10
 	/// Is the material transparent? 0.5< makes transparent walls/doors.
@@ -176,62 +178,25 @@
 	target_stack.use(1)
 	to_chat(user, SPAN_NOTICE("You attach wires to the [display_name]."))
 	var/obj/item/product = new wire_product(get_turf(user))
-	if(!(user.l_hand && user.r_hand))
-		user.put_in_hands(product)
+	user.put_in_hands(product)
 
 // Make sure we have a display name and shard icon even if they aren't explicitly set.
 /singleton/material/New()
 	..()
 	if(!display_name)
 		display_name = name
+
 	if(!use_name)
 		use_name = display_name
+
 	if(!adjective_name)
 		adjective_name = display_name
+
 	if(!shard_icon)
 		shard_icon = shard_type
+
 	if(!icon_base)
 		world.log <<  "materials: [src] has unknown icon_base [icon_base]."
-/*
-	var/skip_blend = FALSE
-	switch (icon_base)
-		if ("solid")
-			wall_icon = 'icons/turf/smooth/composite_solid_color.dmi'
-		if ("stone")
-			wall_icon = 'icons/turf/smooth/composite_stone.dmi'
-			multipart_reinf_icon = 'icons/turf/smooth/composite_stone_reinf.dmi'
-		if ("metal")
-			wall_icon = 'icons/turf/smooth/composite_metal.dmi'
-		if ("wood")
-			wall_icon = 'icons/turf/smooth/composite_wood.dmi'
-		if ("cult")
-			wall_icon = 'icons/turf/smooth/cult_wall.dmi'
-			skip_blend = TRUE
-		if ("arust")
-			wall_icon = 'icons/turf/smooth/rusty_wall.dmi'
-			skip_blend = TRUE
-		if ("biomass")
-			wall_icon = 'icons/turf/smooth/diona_wall.dmi'
-			skip_blend = TRUE
-		if ("vaurca")
-			wall_icon = 'icons/turf/smooth/vaurca_wall.dmi'
-			skip_blend = TRUE
-		if ("shuttle")
-			skip_blend = TRUE
-		if ("skrell")
-			skip_blend = TRUE
-		if("concrete")
-			wall_icon = 'icons/turf/smooth/concrete_wall.dmi'
-			skip_blend = TRUE
-		else
-			world.log <<  "materials: [src] has unknown icon_base [icon_base]."*/
-	var/blend_colour = wall_colour ? wall_colour : icon_colour
-	if (wall_icon && blend_colour && colour_blend)
-		wall_icon = new(wall_icon)
-		wall_icon.Blend(blend_colour, ICON_MULTIPLY)
-		if (multipart_reinf_icon)
-			multipart_reinf_icon = new(multipart_reinf_icon)
-			multipart_reinf_icon.Blend(blend_colour, ICON_MULTIPLY)
 
 /singleton/material/Destroy(force)
 	stack_trace("Someone tried to delete a /material.")
@@ -422,6 +387,43 @@
 	stack_origin_tech = list(TECH_BLUESPACE = 2, TECH_MATERIAL = 6, TECH_PHORON = 4)
 	stack_type = null
 
+/singleton/material/sand
+	name = "sand"
+	stack_type = /obj/item/stack/material/sand
+	icon_colour = "#e2dbb5"
+	icon_base = "stone"
+	door_icon_base = "stone"
+	shard_type = SHARD_NONE
+	shard_can_repair = FALSE
+	integrity = 10
+	hardness = 0
+	protectiveness = 0
+	conductive = FALSE
+	conductivity = 0
+	melting_point = T0C + 2000
+	value = 0.8
+	sheet_singular_name = "handful"
+	sheet_plural_name = "handfuls"
+	drop_sound = 'sound/items/drop/paper.ogg'
+	pickup_sound = 'sound/items/pickup/paper.ogg'
+
+/singleton/material/snow
+	name = "snow"
+	stack_type = /obj/item/stack/snow
+	icon_colour = COLOR_WHITE
+	shard_type = SHARD_NONE
+	shard_can_repair = FALSE
+	hardness = 0
+	protectiveness = 0
+	conductive = FALSE
+	conductivity = 0
+	melting_point = T0C
+	value = 0.2
+	sheet_singular_name = "pile"
+	sheet_plural_name = "piles"
+	drop_sound = 'sound/items/drop/paper.ogg'
+	pickup_sound = 'sound/items/pickup/paper.ogg'
+
 /singleton/material/stone
 	name = "sandstone"
 	stack_type = /obj/item/stack/material/sandstone
@@ -477,6 +479,7 @@
 	name = "steel"
 	stack_type = /obj/item/stack/material/steel
 	integrity = 150
+	base_clothing_health = 225
 	value = 4
 	conductivity = 11
 	protectiveness = 10 // 33%
@@ -498,7 +501,6 @@
 	wall_icon = 'icons/turf/smooth/diona_wall.dmi'
 	table_icon = 'icons/obj/structure/tables/diona_table.dmi'
 	icon_base = "biomass"
-	colour_blend = FALSE
 	integrity = 100
 	weight = 23
 	value = 5
@@ -524,7 +526,8 @@
 /singleton/material/plasteel
 	name = "plasteel"
 	stack_type = /obj/item/stack/material/plasteel
-	integrity = 400
+	integrity = 300
+	base_clothing_health = 300
 	melting_point = 6000
 	wall_icon = 'icons/turf/smooth/composite_reinf.dmi'
 	icon_colour = "#545c68"
@@ -737,6 +740,23 @@
 	stack_type = null
 	shard_type = SHARD_NONE
 
+/singleton/material/rubber
+	name = "rubber"
+	stack_type = /obj/item/stack/material/rubber
+	flags = MATERIAL_PADDING
+	icon_colour = "#55545A"
+	hardness = 2
+	weight = 2
+	integrity = 6
+	base_clothing_health = 240
+	protectiveness = 2
+	conductive = FALSE
+	conductivity = 0
+	ignition_point = T0C + 300
+	melting_point = T0C + 250
+	drop_sound = 'sound/items/drop/rubber.ogg'
+	pickup_sound = 'sound/items/pickup/rubber.ogg'
+
 /singleton/material/mhydrogen
 	name = "metallic hydrogen"
 	display_name = "metallic hydrogen"
@@ -799,6 +819,7 @@
 	display_name = "elevator paneling"
 	stack_type = null
 	icon_colour = "#666666"
+	wall_colour = "#666666"
 	wall_icon = 'icons/turf/smooth/composite_solid_color.dmi'
 	integrity = 1200
 	melting_point = 6000
@@ -811,6 +832,7 @@
 	name = "wood"
 	stack_type = /obj/item/stack/material/wood // why wouldn't it have a stacktype seriously guys why
 	icon_colour = WOOD_COLOR_GENERIC
+	wall_colour = WOOD_COLOR_GENERIC
 	integrity = 50
 	icon_base = "wood"
 	wall_icon = 'icons/turf/smooth/composite_wood.dmi'
@@ -926,9 +948,9 @@
 	name = "cardboard"
 	stack_type = /obj/item/stack/material/cardboard
 	flags = MATERIAL_BRITTLE
-	integrity = 10
 	icon_colour = COLOR_CARDBOARD
 	integrity = 5
+	base_clothing_health = 75
 	hardness = 1
 	weight = 1
 	protectiveness = 0 // 0%
@@ -944,12 +966,26 @@
 	pickup_sound = 'sound/items/pickup/cardboard_sheet.ogg'
 	weapon_hitsound = 'sound/weapons/cardboardhit.ogg'
 
+/singleton/material/paper
+	name = "paper"
+	flags = MATERIAL_BRITTLE
+	icon_colour = COLOR_WHITE
+	integrity = 2
+	base_clothing_health = 75
+	hardness = 1
+	weight = 1
+	protectiveness = 0
+	ignition_point = T0C + 232
+	melting_point = T0C + 232
+	destruction_desc = "crumples"
+	drop_sound = 'sound/items/drop/paper.ogg'
+	pickup_sound = 'sound/items/pickup/paper.ogg'
+
 /singleton/material/cult
 	name = "cult"
 	display_name = "daemon stone"
 	icon_base = "cult"
 	wall_icon = 'icons/turf/smooth/cult_wall.dmi'
-	colour_blend = FALSE
 	icon_colour = COLOR_CULT
 	reinf_icon = "reinf_cult"
 	dooropen_noise = 'sound/effects/doorcreaky.ogg'
@@ -1198,7 +1234,6 @@
 	icon_colour = "#1C7400"
 	icon_base = "vaurca"
 	wall_icon = 'icons/turf/smooth/vaurca_wall.dmi'
-	colour_blend = FALSE
 	integrity = 400
 	melting_point = 6000
 	explosion_resistance = 25
@@ -1214,8 +1249,7 @@
 	reinf_icon = "no_sprite"//placeholder
 	icon_base = "shuttle"
 	//wall_icon = 'icons/turf/smooth/composite_solid_color.dmi'
-	colour_blend = FALSE
-	integrity = 1200
+	integrity = 600
 	melting_point = 6000       // Hull plating.
 	explosion_resistance = 200 // Hull plating.
 	hardness = 500
@@ -1228,7 +1262,6 @@
 	table_icon = 'icons/obj/structure/tables/skrell_table.dmi'
 	display_name = "superadvanced alloy"
 	weight = 23
-	colour_blend = FALSE
 	icon_colour = null
 	icon_base = "skrell"
 

@@ -19,15 +19,19 @@
 	. += "To toast with someone, aim for the right or left hand and click them on help intent with the glass in hand. They must be holding a glass in the targeted hand."
 	. += "Characters with high bartending skill can click on a drink with a spoon to stir it, improving the quality of the drink and the morale boost it provides."
 
+/obj/item/reagent_containers/food/drinks/drinkingglass/update_icon()
+	. = ..()
+	var/singleton/reagent/primary = reagents.get_primary_reagent_decl()
+	icon_state = primary ? (primary.glass_icon_state || "nothing") : initial(icon_state)
+
 /obj/item/reagent_containers/food/drinks/drinkingglass/on_reagent_change()
+	. = ..()
 	var/singleton/reagent/R = reagents.get_primary_reagent_decl()
-	if (LAZYLEN(reagents.reagent_volumes) && R)
-		icon_state = R.glass_icon_state || "nothing"
+	if(R)
 		name = R.glass_name || "glass of something"
 		desc = R.glass_desc || "You can't really tell what this is."
 		center_of_mass = R.glass_center_of_mass || list("x"=16, "y"=10)
 	else
-		icon_state = "glass_empty"
 		item_state = "glass_empty"
 		name = "glass"
 		desc = "Your standard drinking glass."
@@ -40,7 +44,7 @@
 			var/drink_moodlet_value = 5 * bar_skill.skill_level
 			var/drink_quality = rand(1, 20) + 3 * bar_skill.skill_level
 			if (!isnull(drink_moodlet_value))
-				src.visible_message(SPAN_NOTICE("[user] stirs \the [src] with \the [attacking_item]."))
+				src.visible_message(SPAN_NOTICE("[user] stirs \the [src] with \the [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
 				src.LoadComponent(/datum/component/drink_moodlet_provider, drink_moodlet_value, FALSE, drink_quality)
 	return ..()
 
@@ -49,7 +53,7 @@
 		if(!user.Adjacent(target))
 			return
 		var/mob/living/carbon/human/H = target
-		var/obj/item/reagent_containers/food/drinks/drinkingglass/glass = H.get_type_in_hands(/obj/item/reagent_containers/food/drinks/drinkingglass)
+		var/obj/item/reagent_containers/food/drinks/drinkingglass/glass = H.get_held_type(/obj/item/reagent_containers/food/drinks/drinkingglass)
 		if(!use_check(H))
 			to_chat(user, SPAN_WARNING("[H] is in no condition to perform a toast!"))
 			return
@@ -58,7 +62,7 @@
 			return
 		else
 			user.visible_message("<b>[user]</b> holds \the [src] out for a toast with [H].")
-			if(alert(H,"[user] wants to do a toast with you. Will you accept it?",,"Yes","No") == "No")
+			if(tgui_alert(H, "[user] wants to do a toast with you. Will you accept it?", , list("Yes", "No")) == "No")
 				H.visible_message("<b>[H]</b> pushes [user]'s hand away.")
 				return
 			if(!user.Adjacent(H))

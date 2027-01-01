@@ -9,12 +9,14 @@
 	pixel_y = -352 // Ditto.
 	anchored = TRUE
 	density = FALSE
+	plane = FLOOR_PLANE
 
 /obj/structure/cargo_elevator_hatch/Initialize()
 	. = ..()
-	layer = DECAL_PLATING_LAYER // Set here, otherwise it isn't visible in the map editor.
+	layer = TURF_PLATING_DECAL_LAYER // Set here, otherwise it isn't visible in the map editor.
 
 /obj/structure/cargo_elevator_hatch/attack_hand(mob/user)
+	. = ..()
 	to_chat(user, SPAN_NOTICE("You reach down and touch \the [src]. Nothing happens."))
 
 /obj/structure/cargo_elevator_hatch/attackby(obj/item/attacking_item, mob/user)
@@ -27,6 +29,7 @@
 
 // Sanity checks in case someone somehow tries to interact with one of the platings.
 /turf/simulated/floor/plating/cargo_elevator/attack_hand(mob/user)
+	. = ..()
 	to_chat(user, SPAN_NOTICE("You reach down and touch \the [src]. Nothing happens."))
 
 /turf/simulated/floor/plating/cargo_elevator/attackby(obj/item/attacking_item, mob/user)
@@ -38,7 +41,8 @@
 	icon = 'icons/effects/224x192.dmi'
 	icon_state = "elevator_shaft"
 	unacidable = TRUE
-	layer = TURF_DETAIL_LAYER
+	plane = FLOOR_PLANE
+	layer = MID_TURF_LAYER
 	appearance_flags = KEEP_TOGETHER
 
 /obj/effect/elevator/ex_act(severity)
@@ -46,7 +50,9 @@
 
 /obj/effect/elevator/animation_overlay
 	icon_state = null
-	layer = TURF_SHADOW_LAYER
+	// The platform and hatches live in nullspace and share the shaft's deck via vis_contents.
+	vis_flags = VIS_INHERIT_PLANE
+	layer = HIGH_TURF_LAYER
 	blend_mode = BLEND_INSET_OVERLAY
 	appearance_flags = KEEP_TOGETHER
 
@@ -59,4 +65,3 @@
 
 /obj/effect/elevator/animation_overlay/hatch/right
 	icon_state = "hatch_R"
-

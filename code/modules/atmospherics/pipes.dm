@@ -1,5 +1,6 @@
 /obj/structure/machinery/atmospherics/pipe
 	obj_flags = OBJ_FLAG_MOVES_UNSUPPORTED
+	layer = ATMOS_PIPE_LAYER
 	var/datum/gas_mixture/air_temporary // used when reconstructing a pipeline that broke
 	var/datum/pipeline/parent
 	var/volume = 0
@@ -10,7 +11,7 @@
 	var/alert_pressure = ATMOS_DEFAULT_ALERT_PRESSURE
 		//minimum pressure before check_pressure(...) should be called
 
-	can_buckle = 1
+	can_buckle = list(/mob/living)
 	buckle_require_restraints = 1
 	buckle_lying = -1
 
@@ -33,6 +34,8 @@
 			found_color_name = color_name
 			break
 	. += "This pipe is: <span style='color:[pipe_color_check == PIPE_COLOR_GREY ? COLOR_GRAY : pipe_color_check]'>[capitalize(found_color_name)]</span>"
+	if(distance <= 1)
+		. += get_pipe_atmos_feedback(src, user)
 
 /obj/structure/machinery/atmospherics/pipe/drain_power()
 	return -1
@@ -44,8 +47,17 @@
 	if(!mapload)
 		return INITIALIZE_HINT_NORMAL
 
-/obj/structure/machinery/atmospherics/pipe/hides_under_flooring()
-	return level != 2
+/obj/structure/machinery/atmospherics/pipe/uses_undertile()
+	return level == 1 && !density
+
+/obj/structure/machinery/atmospherics/pipe/proc/atmos_pipe_layer()
+	return ATMOS_PIPE_LAYER
+
+/obj/structure/machinery/atmospherics/pipe/undertile_layer()
+	return atmos_pipe_layer()
+
+/obj/structure/machinery/atmospherics/pipe/undertile_restored_layer()
+	return uses_undertile() ? atmos_pipe_layer() : ..()
 
 /obj/structure/machinery/atmospherics/pipe/proc/pipeline_expansion()
 	return null
@@ -106,21 +118,12 @@
 	if (attacking_item.tool_behaviour != TOOL_WRENCH && !istype(attacking_item, /obj/item/pipewrench))
 		return ..()
 	var/turf/T = src.loc
-	if (level==1 && isturf(T) && !T.is_plating())
+	if (uses_undertile() && isturf(T) && T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 		to_chat(user, SPAN_WARNING("You must remove the plating first!"))
 		return TRUE
-	var/datum/gas_mixture/int_air = return_air()
-	if(!loc) return FALSE
-	var/datum/gas_mixture/env_air = loc.return_air()
-	if ((XGM_PRESSURE(int_air)-XGM_PRESSURE(env_air)) > PRESSURE_EXERTED)
-		if(!istype(attacking_item, /obj/item/pipewrench))
-			to_chat(user, SPAN_WARNING("You cannot unwrench \the [src], it is too exerted due to internal pressure."))
-			add_fingerprint(user)
-			return TRUE
-		else
-			to_chat(user, SPAN_WARNING("You struggle to unwrench \the [src] with your pipe wrench."))
-	to_chat(user, SPAN_NOTICE("You begin to unfasten \the [src]..."))
-	if(attacking_item.use_tool(src, user, istype(attacking_item, /obj/item/pipewrench) ? 80 : 40, volume = 50))
+	if(!loc)
+		return FALSE
+	if(attempt_unfasten(attacking_item, user))
 		user.visible_message( \
 			SPAN_NOTICE("\The [user] unfastens \the [src]."), \
 			SPAN_NOTICE("You have unfastened \the [src]."), \
@@ -131,7 +134,7 @@
 				new /obj/item/pipe_meter(T)
 				qdel(meter)
 		qdel(src)
-		return TRUE
+	return TRUE
 
 /obj/structure/machinery/atmospherics/proc/change_color(var/new_color)
 	//only pass valid pipe colors please ~otherwise your pipe will turn invisible
@@ -195,7 +198,7 @@
 	if(mapload)
 		var/turf/T = loc
 		var/image/I = image(icon, T, icon_state, dir, pixel_x, pixel_y)
-		I.plane = ABOVE_LIGHTING_PLANE
+		SET_PLANE_EXPLICIT(I, ABOVE_LIGHTING_PLANE, src)
 		I.color = color
 		I.alpha = 125
 		LAZYADD(T.blueprints, I)
@@ -220,9 +223,7 @@
 			initialize_directions = SOUTH|WEST
 	. = ..()
 
-/obj/structure/machinery/atmospherics/pipe/simple/hide(var/i)
-	if(istype(loc, /turf/simulated))
-		set_invisibility(i ? 101 : 0)
+/obj/structure/machinery/atmospherics/pipe/simple/on_undertile_updated()
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/simple/process()
@@ -248,7 +249,7 @@
 	else return 1
 
 /obj/structure/machinery/atmospherics/pipe/simple/proc/burst()
-	src.visible_message(SPAN_DANGER("\The [src] bursts!"));
+	src.visible_message(SPAN_DANGER("\The [src] bursts!"), visible_message_flags = LOCAL_MESSAGE);
 	playsound(src.loc, 'sound/effects/bang.ogg', 25, 1)
 	var/datum/effect/effect/system/smoke_spread/smoke = new
 	smoke.set_up(1,0, src.loc, 0)
@@ -337,8 +338,8 @@
 		return
 
 	atmos_initialised = TRUE
-	var/turf/T = loc
-	if(level == 1 && !T.is_plating()) hide(1)
+	if(level == 1)
+		update_underfloor_from_turf()
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/simple/disconnect(obj/structure/machinery/atmospherics/reference)
@@ -359,6 +360,7 @@
 /obj/structure/machinery/atmospherics/pipe/simple/visible
 	icon_state = "intact"
 	level = 2
+	layer = ATMOS_PIPE_LAYER
 
 /obj/structure/machinery/atmospherics/pipe/simple/visible/scrubbers
 	name = "Scrubbers pipe"
@@ -417,6 +419,9 @@
 	icon_state = "intact"
 	level = 1
 	alpha = 128		//set for the benefit of mapping - this is reset to opaque when the pipe is spawned in game
+
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/uses_undertile()
+	return TRUE
 
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers
 	name = "Scrubbers pipe"
@@ -491,7 +496,7 @@
 	if(mapload)
 		var/turf/T = loc
 		var/image/I = image(icon, T, icon_state, dir, pixel_x, pixel_y)
-		I.plane = ABOVE_LIGHTING_PLANE
+		SET_PLANE_EXPLICIT(I, ABOVE_LIGHTING_PLANE, src)
 		I.color = color
 		I.alpha = 125
 		LAZYADD(T.blueprints, I)
@@ -510,9 +515,7 @@
 			initialize_directions = NORTH|EAST|SOUTH
 	. = ..()
 
-/obj/structure/machinery/atmospherics/pipe/manifold/hide(var/i)
-	if(istype(loc, /turf/simulated))
-		set_invisibility(i ? 101 : 0)
+/obj/structure/machinery/atmospherics/pipe/manifold/on_undertile_updated()
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/manifold/pipeline_expansion()
@@ -655,13 +658,14 @@
 		return
 
 	atmos_initialised = TRUE
-	var/turf/T = get_turf(src)
-	if(level == 1 && !T.is_plating()) hide(1)
+	if(level == 1)
+		update_underfloor_from_turf()
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/manifold/visible
 	icon_state = "map"
 	level = 2
+	layer = ATMOS_PIPE_LAYER
 
 /obj/structure/machinery/atmospherics/pipe/manifold/visible/scrubbers
 	name = "scrubbers pipe manifold"
@@ -720,6 +724,9 @@
 	icon_state = "map"
 	level = 1
 	alpha = 128		//set for the benefit of mapping - this is reset to opaque when the pipe is spawned in game
+
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden/uses_undertile()
+	return TRUE
 
 /obj/structure/machinery/atmospherics/pipe/manifold/hidden/scrubbers
 	name = "scrubbers pipe manifold"
@@ -794,7 +801,7 @@
 	if(mapload)
 		var/turf/T = loc
 		var/image/I = image(icon, T, icon_state, dir, pixel_x, pixel_y)
-		I.plane = ABOVE_LIGHTING_PLANE
+		SET_PLANE_EXPLICIT(I, ABOVE_LIGHTING_PLANE, src)
 		I.color = color
 		I.alpha = 125
 		LAZYADD(T.blueprints, I)
@@ -925,9 +932,7 @@
 	..()
 	queue_icon_update()
 
-/obj/structure/machinery/atmospherics/pipe/manifold4w/hide(var/i)
-	if(istype(loc, /turf/simulated))
-		set_invisibility(i ? 101 : 0)
+/obj/structure/machinery/atmospherics/pipe/manifold4w/on_undertile_updated()
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/manifold4w/atmos_init()
@@ -961,13 +966,14 @@
 		return
 
 	atmos_initialised = TRUE
-	var/turf/T = get_turf(src)
-	if(level == 1 && !T.is_plating()) hide(1)
+	if(level == 1)
+		update_underfloor_from_turf()
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/manifold4w/visible
 	icon_state = "map_4way"
 	level = 2
+	layer = ATMOS_PIPE_LAYER
 
 /obj/structure/machinery/atmospherics/pipe/manifold4w/visible/scrubbers
 	name = "4-way scrubbers pipe manifold"
@@ -1026,6 +1032,9 @@
 	icon_state = "map_4way"
 	level = 1
 	alpha = 128		//set for the benefit of mapping - this is reset to opaque when the pipe is spawned in game
+
+/obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/uses_undertile()
+	return TRUE
 
 /obj/structure/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers
 	name = "4-way scrubbers pipe manifold"
@@ -1102,9 +1111,7 @@
 	initialize_directions = dir
 	. = ..()
 
-/obj/structure/machinery/atmospherics/pipe/cap/hide(var/i)
-	if(istype(loc, /turf/simulated))
-		set_invisibility(i ? 101 : 0)
+/obj/structure/machinery/atmospherics/pipe/cap/on_undertile_updated()
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/cap/pipeline_expansion()
@@ -1159,13 +1166,14 @@
 				break
 
 	atmos_initialised = TRUE
-	var/turf/T = src.loc			// hide if turf is not intact
-	if(level == 1 && !T.is_plating()) hide(1)
+	if(level == 1)
+		update_underfloor_from_turf()
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/cap/visible
 	level = 2
 	icon_state = "cap"
+	layer = ATMOS_PIPE_LAYER
 
 /obj/structure/machinery/atmospherics/pipe/cap/visible/scrubbers
 	name = "scrubbers pipe endcap"
@@ -1199,6 +1207,9 @@
 	level = 1
 	icon_state = "cap"
 	alpha = 128
+
+/obj/structure/machinery/atmospherics/pipe/cap/hidden/uses_undertile()
+	return TRUE
 
 /obj/structure/machinery/atmospherics/pipe/cap/hidden/scrubbers
 	name = "scrubbers pipe endcap"
@@ -1235,7 +1246,7 @@
 
 	name = "Pressure Tank"
 	desc = "A large vessel containing pressurized gas."
-	layer = STRUCTURE_LAYER
+	layer = ABOVE_CATWALK_LAYER
 
 	connect_types = CONNECT_TYPE_REGULAR|CONNECT_TYPE_SUPPLY|CONNECT_TYPE_SCRUBBER|CONNECT_TYPE_FUEL|CONNECT_TYPE_AUX
 	volume = 10000 //in liters, 1 meters by 1 meters by 2 meters ~tweaked it a little to simulate a pressure tank without needing to recode them yet
@@ -1276,7 +1287,7 @@
 			return
 		add_underlay(T, node1, dir)
 
-/obj/structure/machinery/atmospherics/pipe/tank/hide()
+/obj/structure/machinery/atmospherics/pipe/tank/on_undertile_updated()
 	update_underlays()
 
 /obj/structure/machinery/atmospherics/pipe/tank/atmos_init()
@@ -1541,7 +1552,7 @@
 
 /obj/structure/machinery/atmospherics/proc/add_underlay_adapter(var/turf/T, var/obj/structure/machinery/atmospherics/node, var/direction, var/icon_connect_type) //modified from add_underlay, does not make exposed underlays
 	if(node)
-		if(!T.is_plating() && node.level == 1 && istype(node, /obj/structure/machinery/atmospherics/pipe))
+		if(T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE && node.uses_undertile() && istype(node, /obj/structure/machinery/atmospherics/pipe))
 			underlays += icon_manager.get_atmos_icon("underlay", direction, color_cache_name(node), "down" + icon_connect_type)
 		else
 			underlays += icon_manager.get_atmos_icon("underlay", direction, color_cache_name(node), "intact" + icon_connect_type)

@@ -187,7 +187,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		update_query.Execute()
 		qdel(update_query)
 
-		if (href_list["linkingaction"] == "accept" && alert("To complete the process, you have to visit the website. Do you want to do so now?",,"Yes","No") == "Yes")
+		if (href_list["linkingaction"] == "accept" && tgui_alert(usr, "To complete the process, you have to visit the website. Do you want to do so now?", , list("Yes", "No")) == "Yes")
 			process_webint_link("interface/user/link")
 
 		to_chat(src, feedback_message)
@@ -221,7 +221,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 			if ("github")
 				if (!GLOB.config.githuburl)
 					to_chat(src, SPAN_DANGER("GitHub URL not set in the config. Unable to open the site."))
-				else if (alert("This will open the GitHub page in your browser. Are you sure?",, "Yes", "No") == "Yes")
+				else if (tgui_alert(usr, "This will open the GitHub page in your browser. Are you sure?", , list("Yes", "No")) == "Yes")
 					if (href_list["pr"])
 						var/pr_link = "[GLOB.config.githuburl]pull/[href_list["pr"]]"
 						send_link(src, pr_link)
@@ -358,7 +358,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		return null
 
 	if(!(GLOB.config.guests_allowed || GLOB.config.external_auth) && IsGuestKey(key))
-		alert(src,"This server doesn't allow guest accounts to play. Please go to http://www.byond.com/ and register for a key.","Guest","OK")
+		tgui_alert(src, "This server doesn't allow guest accounts to play. Please go to http://www.byond.com/ and register for a key.", "Guest", list("OK"))
 		del(src)
 		return
 
@@ -382,6 +382,8 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	stat_panel = new(src, "statbrowser")
 	stat_panel.subscribe(src, PROC_REF(on_stat_panel_message))
 	GLOB.clients += src
+	GLOB.round_connected_ckeys |= ckey
+	SScursor.register_client(src)
 	// Instantiate tgui panel
 	tgui_panel = new(src, "browseroutput")
 	tgui_say = new(src, "tgui_say")
@@ -407,6 +409,8 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		src.InitPrefs()
 		src.InitUI()
 		mob.LateLogin()
+		if(isnewplayer(mob) || isobserver(mob))
+			SSodyssey?.restore_disconnected_storyteller(src)
 
 	send_resources()
 
@@ -451,6 +455,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		inline_js = file("html/statbrowser.js"),
 		inline_css = file("html/statbrowser.css"),
 	)
+	addtimer(CALLBACK(src, PROC_REF(preload_character_setup_tgui)), 1)
 	addtimer(CALLBACK(src, PROC_REF(check_panel_loaded)), 30 SECONDS)
 
 /client/proc/InitClient()
@@ -515,6 +520,26 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 
 	is_initialized = TRUE
 
+/client/proc/set_eye(atom/new_eye)
+	if(new_eye == eye)
+		return
+	var/atom/old_eye = eye
+	eye = new_eye
+	SEND_SIGNAL(src, COMSIG_CLIENT_SET_EYE, old_eye, new_eye)
+
+/client/proc/change_view(new_size)
+	if(isnull(new_size))
+		CRASH("change_view called without argument.")
+	if(view == new_size)
+		return
+	view = new_size
+	for(var/atom/movable/screen/fullscreen/lighting_backdrop/backdrop in screen)
+		backdrop.update_for_view(new_size)
+	SEND_SIGNAL(src, COMSIG_VIEW_SET, new_size)
+
+/client/proc/set_view(new_view)
+	change_view(new_view)
+
 //////////////
 //DISCONNECT//
 //////////////
@@ -528,6 +553,9 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	return ..()
 
 /client/Destroy(force)
+	SEND_SIGNAL(src, COMSIG_CLIENT_DISCONNECT)
+
+	SScursor.unregister_client(src)
 	GLOB.ticket_panels -= src
 	GLOB.staff -= src
 	GLOB.directory -= ckey
@@ -540,6 +568,11 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		mob.clear_important_client_contents()
 
 	SSping.currentrun -= src
+
+	clear_parallax_animate_timers()
+	QDEL_NULL(parallax_rock)
+	previous_turf = null
+	movingmob = null
 
 	QDEL_NULL(tooltips)
 
@@ -948,11 +981,13 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	..()
 
 /client/MouseDrag(src_object, over_object, src_location, over_location, src_control, over_control, params)
+	SEND_SIGNAL(src, COMSIG_CLIENT_MOUSEDRAG, src_object, over_object, src_location, over_location, src_control, over_control, params)
 	var/list/modifiers = params2list(params)
 
 	if(!drag_start) // If we're just starting to drag
 		drag_start = world.time
 		drag_details = modifiers.Copy()
+		SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_DRAG, TRUE)
 
 	. = ..()
 
@@ -974,14 +1009,15 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 /client/MouseDrop(atom/src_object, atom/over_object, atom/src_location, atom/over_location, src_control, over_control, params)
 	SHOULD_NOT_OVERRIDE(TRUE)
 
+	SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_DRAG, FALSE)
 	..()
 	drag_start = 0
 	drag_details = null
 
 /client/MouseDown(datum/object, location, control, params)
+	SEND_SIGNAL(src, COMSIG_CLIENT_MOUSEDOWN, object, location, control, params)
 	if(QDELETED(object)) //Yep, you can click on qdeleted things before they have time to nullspace. Fun.
 		return
-	SEND_SIGNAL(src, COMSIG_CLIENT_MOUSEDOWN, object, location, control, params)
 
 	var/obj/item/I = mob.get_active_hand()
 	var/obj/O = object
@@ -1038,7 +1074,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 			// stop shooting if we drop our gun
 			if(G.loc != mob)
 				break
-			G.Fire(autofire_aiming_at[1], mob, autofire_aiming_at[2], (get_dist(mob, location) <= 1), FALSE, accuracy_dec)
+			G.fire_gun(autofire_aiming_at[1], mob, autofire_aiming_at[2], (get_dist(mob, location) <= 1), FALSE, accuracy_dec)
 			mob.set_dir(get_dir(mob, autofire_aiming_at[1]))
 			accuracy_dec = min(accuracy_dec + 0.25, 2)
 			sleep(G.fire_delay)
@@ -1047,6 +1083,11 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	if(SEND_SIGNAL(src, COMSIG_CLIENT_MOUSEUP, object, location, control, params) & COMPONENT_CLIENT_MOUSEUP_INTERCEPT)
 		src = src //This doesn't do shit, when you implement click interception change this
 	autofire_aiming_at[1] = null
+
+/client/verb/cursor_shift(held as num)
+	set name = ".cursor_shift"
+	set instant = TRUE
+	SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_SHIFT, !!held)
 
 /atom/proc/is_auto_clickable()
 	return TRUE
@@ -1110,6 +1151,23 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	set desc = "Lets you zoom in."
 	set category = "OOC"
 
+	if(eye != mob)
+		to_chat(src, SPAN_WARNING("You cannot change view zoom while using a camera."))
+		return
+
 	var/list/zoom_options = list("Default" = 0, "Low" = 3, "Medium" = 6, "High" = 10, "Extreme" = 15)
 	var/selected_zoom = tgui_input_list(usr, "Please select a zoom level for your view.", "Set View Zoom", zoom_options, zoom_options[1])
 	winset(src, "mapwindow.map", "zoom=[zoom_options[selected_zoom]]")
+
+/// Sets the key for a mob to the client's key, effectively transferring the client to the new mob. Preserves certain client preferences.
+/client/proc/transfer_key_to_mob(mob/target)
+	if(!target)
+		return
+
+	// Preserve old vars
+	var/autohiss_mode = src.autohiss_mode
+
+	target.key = src.key // Invokes LateLogin(), which can reset client state such as autohiss.
+
+	// Re-set the preserved vars after LateLogin() potentially reset them.
+	src.autohiss_mode = autohiss_mode

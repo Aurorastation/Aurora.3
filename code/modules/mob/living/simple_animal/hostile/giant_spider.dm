@@ -33,7 +33,6 @@
 	melee_damage_lower = 15
 	melee_damage_upper = 20
 	armor_penetration = 10
-	resist_mod = 1.5
 	heat_damage_per_tick = 20
 	cold_damage_per_tick = 20
 	var/venom_per_bite = 5
@@ -87,7 +86,7 @@
 	speed = -2
 	venom_type = /singleton/reagent/toxin/greimorian_eggs
 	fed = 1
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 	var/playable = TRUE
 	sample_data = list("Genetic markers identified as being linked with stem cell differentiaton", "Cellular structures indicative of high offspring production", "Tissue sample contains high neural cell content")
 
@@ -393,14 +392,6 @@
 				C.pixel_x = P.pixel_x
 				C.pixel_y = P.pixel_y
 				break
-				if(istype(P, /obj/item))
-					var/obj/item/I = P
-					I.forceMove(C)
-				if(istype(P, /obj/structure))
-					var/obj/structure/S = P
-					if(!S.anchored)
-						S.forceMove(C)
-						large_cocoon = 1
 			if(large_cocoon)
 				C.icon_state = pick("cocoon_large1","cocoon_large2","cocoon_large3")
 

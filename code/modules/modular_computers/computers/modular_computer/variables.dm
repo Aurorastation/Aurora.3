@@ -133,7 +133,6 @@
 	var/obj/item/computer_hardware/flashlight/flashlight
 	var/listener/listener
 
-	var/registered_message = ""
 
 	var/click_sound = 'sound/machines/holoclick.ogg'
 

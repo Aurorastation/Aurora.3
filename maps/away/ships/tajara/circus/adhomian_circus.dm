@@ -6,7 +6,6 @@
 	suffix = "adhomian_circus.dmm"
 
 	sectors = list(ALL_TAU_CETI_SECTORS, SECTOR_VALLEY_HALE, SECTOR_BADLANDS, SECTOR_SRANDMARR, SECTOR_NRRAHRAHUL, SECTOR_GAKAL)
-	spawn_weight_sector_dependent = list(SECTOR_BADLANDS = 0.5)
 	spawn_weight = 0 //Disabled until remapped due to outdated mapping.
 	ship_cost = 1
 	id = "adhomian_circus_ship"
@@ -107,7 +106,6 @@
 	landmark_transition = "nav_transit_adhomian_circus_shuttle"
 	range = 1
 	fuel_consumption = 2
-	logging_home_tag = "nav_hangar_adhomian_circus_shuttle"
 	defer_initialisation = TRUE
 
 /obj/effect/map_effect/marker/airlock/shuttle/adhomian_circus_shuttle

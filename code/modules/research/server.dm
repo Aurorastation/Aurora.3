@@ -13,9 +13,11 @@
 	var/produces_heat = TRUE
 	idle_power_usage = 800
 	var/delay = 10
-	req_access = list(ACCESS_RD) //Only the R&D can change server settings.
+	req_access = list(/datum/access/horizon/rd::id) //Only the R&D can change server settings.
 
 	var/list/linked_processors
+	var/processor_tick_counter = 0
+	var/processor_point_buffer = 0
 
 	component_types = list(
 		/obj/item/circuitboard/rdserver,
@@ -90,17 +92,44 @@
 		delay = initial(delay)
 	upgrade_techs()
 
+/obj/structure/machinery/r_n_d/server/proc/calculate_processor_cycle_points(total_rate)
+	if(total_rate <= 0)
+		return 0
+	var/effective_rate = 1 + 0.5 * (log(max(1, total_rate)) / log(2))
+	return 1.5 * effective_rate
+
 /obj/structure/machinery/r_n_d/server/proc/upgrade_techs()
+	if(!length(linked_processors))
+		return
+	processor_tick_counter++
+	if(processor_tick_counter < 15)
+		return
+	processor_tick_counter = 0
+
+	var/total_rate = 0
 	for(var/obj/structure/machinery/r_n_d/tech_processor/TP as anything in linked_processors)
 		if(TP.stat & (NOPOWER|BROKEN))
 			continue
-		TP.processing_stage++
-		if(TP.processing_stage == 5)
-			for(var/tech_id in files.known_tech)
-				var/datum/tech/T = files.known_tech[tech_id]
-				if(T.level)
-					files.UpdateTech(T.id, round(TP.tech_rate))
-			TP.processing_stage = 0
+		total_rate += max(0.5, TP.tech_rate)
+
+	if(total_rate <= 0)
+		return
+
+	processor_point_buffer += calculate_processor_cycle_points(total_rate)
+	var/whole_points = floor(processor_point_buffer)
+	if(whole_points > 0)
+		processor_point_buffer -= whole_points
+		files.add_research_points(whole_points)
+		if(!istype(src, /obj/structure/machinery/r_n_d/server/centcom))
+			var/turf/server_turf = get_turf(src)
+			for(var/obj/structure/machinery/computer/rdconsole/console in SSmachinery.machinery)
+				if(!console.sync || (console.stat & (NOPOWER|BROKEN)) || !console.files)
+					continue
+				var/turf/console_turf = get_turf(console)
+				if(server_turf && console_turf && !AreConnectedZLevels(server_turf.z, console_turf.z))
+					continue
+				console.files.add_research_points(whole_points)
+				SStgui.update_uis(console)
 
 /obj/structure/machinery/r_n_d/server/emp_act(severity)
 	. = ..()
@@ -117,6 +146,8 @@
 		for(var/id in files.known_tech)
 			var/datum/tech/T = files.known_tech[id]
 			C.files.AddTech2Known(T)
+		C.files.research_points = max(C.files.research_points, files.research_points)
+		C.files.unlocked_nodes |= files.unlocked_nodes
 		C.files.RefreshResearch()
 
 /obj/structure/machinery/r_n_d/server/proc/produce_heat()
@@ -279,7 +310,7 @@
 			temp_server.id_with_download += num
 
 	else if(href_list["reset_tech"])
-		var/choice = alert("Technology Data Rest", "Are you sure you want to reset this technology to its default data? Data lost cannot be recovered.", "Continue", "Cancel")
+		var/choice = tgui_alert(usr, "Technology Data Rest", "Are you sure you want to reset this technology to its default data? Data lost cannot be recovered.", list("Continue", "Cancel"))
 		if(choice == "Continue")
 			for(var/datum/tech/T in temp_server.files.known_tech)
 				if(T.id == href_list["reset_tech"])
@@ -288,7 +319,7 @@
 		temp_server.files.RefreshResearch()
 
 	else if(href_list["reset_design"])
-		var/choice = alert("Design Data Deletion", "Are you sure you want to delete this design? If you still have the prerequisites for the design, it'll reset to its base reliability. Data lost cannot be recovered.", "Continue", "Cancel")
+		var/choice = tgui_alert(usr, "Design Data Deletion", "Are you sure you want to delete this design? If you still have the prerequisites for the design, it'll reset to its base reliability. Data lost cannot be recovered.", list("Continue", "Cancel"))
 		if(choice == "Continue")
 			temp_server.files.known_designs -= href_list["reset_design"]
 			temp_server.files.RefreshResearch()
@@ -297,6 +328,7 @@
 	return
 
 /obj/structure/machinery/computer/rdservercontrol/attack_hand(mob/user as mob)
+	. = ..()
 	if(stat & (BROKEN|NOPOWER))
 		return
 	user.set_machine(src)

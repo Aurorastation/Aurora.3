@@ -34,7 +34,7 @@
 /obj/item/t_scanner/emp_act(severity)
 	. = ..()
 
-	audible_message(src, SPAN_NOTICE("\The [src] buzzes oddly."))
+	audible_message(src, deaf_message = SPAN_NOTICE("\The [src] buzzes oddly."), audible_message_flags = LOCAL_MESSAGE)
 	set_active(FALSE)
 
 /obj/item/t_scanner/attack_self(mob/user)
@@ -128,11 +128,11 @@
 
 	for(var/thing in RANGE_TURFS(scan_range, center))
 		var/turf/T = thing
-		if(!!T.is_plating())
+		if(T.underfloor_accessibility >= UNDERFLOOR_VISIBLE)
 			continue
 
 		for(var/obj/O in T.contents)
-			if(O.level != 1)
+			if(!HAS_TRAIT(O, TRAIT_T_RAY_VISIBLE))
 				continue
 			if(!O.invisibility)
 				continue //if it's already visible don't need an overlay for it

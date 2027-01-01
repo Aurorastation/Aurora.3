@@ -1,5 +1,11 @@
 //Dummy object for holding items in vehicles.
 //Prevents items from being interacted with.
+#define VEHICLE_REPAIR_NONE 0
+#define VEHICLE_REPAIR_NEEDS_STEEL 1
+#define VEHICLE_REPAIR_NEEDS_HAMMER 2
+#define VEHICLE_REPAIR_NEEDS_WELDER 3
+#define VEHICLE_REPAIR_STEEL_COST 2
+
 /datum/vehicle_dummy_load
 	var/name = "dummy load"
 	var/actual_load
@@ -14,6 +20,7 @@
 	light_range = 3
 	buckle_movable = 1
 	buckle_lying = 0
+	should_use_health = TRUE
 
 	var/buckling_sound = 'sound/effects/metal_close.ogg'
 
@@ -21,24 +28,41 @@
 	var/on = 0
 	var/fire_dam_coeff = 1.0
 	var/brute_dam_coeff = 1.0
-	var/open = 0	//Maint panel
+	/// Maint panel
+	var/open = 0
 	var/locked = 1
 	var/stat = 0
 	var/emagged = 0
-	var/powered = 0		//set if vehicle is powered and should use fuel when moving
-	var/move_delay = 1	//set this to limit the speed of the vehicle
+	/// Set if vehicle is powered and should use fuel when moving
+	var/powered = 0
+	/// Set this to limit the speed of the vehicle
+	var/move_delay = 1
 
 	var/obj/item/cell/cell
-	var/charge_use = 5	//set this to adjust the amount of power the vehicle uses per move
+	/// Set this to adjust the amount of power the vehicle uses per move
+	var/charge_use = 5
 
-	var/atom/movable/load		//all vehicles can take a load, since they should all be a least drivable
-	var/load_item_visible = 1	//set if the loaded item should be overlayed on the vehicle sprite
-	var/load_offset_x = 0		//pixel_x offset for item overlay
-	var/load_offset_y = 0		//pixel_y offset for item overlay
-	var/mob_offset_y = 0		//pixel_y offset for mob overlay
+	/// All vehicles can take a load, since they should all be a least drivable
+	var/atom/movable/load
+	/// Cargo's glide size before loading; null when the vehicle has not overridden it.
+	var/load_original_glide_size
+	/// Cargo's movement animation before loading; null when the vehicle has not overridden it.
+	var/load_original_animate_movement
+	/// Set if the loaded item should be overlayed on the vehicle sprite
+	var/load_item_visible = 1
+	/// Pixel_x offset for item overlay
+	var/load_offset_x = 0
+	/// Pixel_y offset for item overlay
+	var/load_offset_y = 0
+	/// Pixel_y offset for mob overlay
+	var/mob_offset_y = 0
 	var/flying = FALSE
 	var/organic = FALSE
 	var/corpse = null
+	/// If TRUE, riders cannot mount while prone and are ejected if they become prone.
+	var/eject_prone_riders = TRUE
+	/// Tracks the steps needed to make a broken mechanical vehicle operational again.
+	var/repair_stage = VEHICLE_REPAIR_NONE
 
 	light_system = DIRECTIONAL_LIGHT
 
@@ -48,28 +72,63 @@
 /obj/vehicle/Initialize()
 	. = ..()
 	setup_vehicle()
+	update_surface_elevation()
+
+/obj/vehicle/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(old_loc != loc)
+		update_surface_elevation()
+
+/// Keep cargo moving at the same visual speed as the vehicle carrying it.
+/obj/vehicle/set_glide_size(target = 8)
+	. = ..()
+	if(isobj(load))
+		load.set_glide_size(glide_size)
 
 /obj/vehicle/Destroy()
+	if(istype(load, /atom/movable))
+		UnregisterSignal(load, COMSIG_MOVABLE_Z_CHANGED)
 	QDEL_NULL(cell)
 	return ..()
 
 /obj/vehicle/proc/setup_vehicle()
 	LAZYADD(can_buckle, /mob/living)
 
+/obj/vehicle/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(!organic)
+		. += "Repair ordinary damage with a lit welder while the maintenance panel is open."
+		. += "A broken vehicle must first be fitted with [VEHICLE_REPAIR_STEEL_COST] steel sheets, then hammered into shape, and finally welded back together."
+
+/obj/vehicle/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(!(stat & BROKEN))
+		return
+	switch(repair_stage)
+		if(VEHICLE_REPAIR_NEEDS_STEEL)
+			. += SPAN_DANGER("\The [src] is broken down. Its damaged frame needs new steel plating.")
+		if(VEHICLE_REPAIR_NEEDS_HAMMER)
+			. += SPAN_DANGER("\The [src] is broken down. Its new plating needs to be hammered into shape.")
+		if(VEHICLE_REPAIR_NEEDS_WELDER)
+			. += SPAN_DANGER("\The [src] is broken down. Its new plating needs to be welded in place.")
+
 /obj/vehicle/Move()
 	if(world.time > l_move_time + move_delay)
-		var/old_loc = get_turf(src)
+		var/atom/old_loc = loc
 		if(on && powered && cell.charge < charge_use  && !organic)
 			turn_off()
 
 		var/init_anc = anchored
 		anchored = 0
-		if(!..())
+		. = ..()
+		// A stair collision can relocate us even though the attempted horizontal move failed.
+		if(!. && loc == old_loc)
 			anchored = init_anc
 			return 0
 
 		set_dir(get_dir(old_loc, loc))
 		anchored = init_anc
+		l_move_time = world.time
 
 		if(on && powered && !organic)
 			cell.use(charge_use)
@@ -88,6 +147,8 @@
 	return
 
 /obj/vehicle/attackby(obj/item/attacking_item, mob/user)
+	if(handle_broken_repair(attacking_item, user))
+		return
 	if(istype(attacking_item, /obj/item/hand_labeler))
 		return
 	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER && !organic)
@@ -212,13 +273,13 @@
 /obj/vehicle/proc/explode()
 	var/turf/Tsec = get_turf(src)
 	if(organic)
-		visible_message(SPAN_WARNING("\The [src] dies!"))
+		visible_message(SPAN_WARNING("\The [src] dies!"), visible_message_flags = LOCAL_MESSAGE)
 		var/body = new corpse(Tsec)
 		if(isliving(body))
 			var/mob/living/M = body
 			M.death()
 	else
-		visible_message(SPAN_WARNING("\The [src] blows apart!"))
+		visible_message(SPAN_WARNING("\The [src] blows apart!"), visible_message_flags = LOCAL_MESSAGE)
 
 		new /obj/item/stack/rods(Tsec)
 		new /obj/item/stack/rods(Tsec)
@@ -242,7 +303,77 @@
 	qdel(src)
 
 /obj/vehicle/on_death(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
-	explode()
+	if(organic)
+		explode()
+		return
+	if(stat & BROKEN)
+		return
+	stat |= BROKEN
+	repair_stage = VEHICLE_REPAIR_NEEDS_STEEL
+	turn_off()
+	visible_message(SPAN_DANGER("\The [src] breaks down!"), visible_message_flags = LOCAL_MESSAGE)
+	if(ismob(load))
+		unload(load)
+	spark(src, 3, GLOB.alldirs)
+
+/// Handles the staged repair process for a broken mechanical vehicle.
+/obj/vehicle/proc/handle_broken_repair(obj/item/attacking_item, mob/user)
+	if(!(stat & BROKEN) || organic)
+		return FALSE
+
+	var/obj/item/stack/material/repair_material
+	if(istype(attacking_item, /obj/item/stack/material))
+		var/obj/item/stack/material/candidate_material = attacking_item
+		if(candidate_material.material?.type == MATERIAL_STEEL)
+			repair_material = candidate_material
+
+	var/is_hammer = attacking_item.tool_behaviour == TOOL_HAMMER && user.a_intent != I_HURT
+	var/is_welder = attacking_item.tool_behaviour == TOOL_WELDER
+	if(!repair_material && !is_hammer && !is_welder)
+		return FALSE
+
+	switch(repair_stage)
+		if(VEHICLE_REPAIR_NEEDS_STEEL)
+			if(!repair_material)
+				to_chat(user, SPAN_WARNING("You need to fit steel sheets over \the [src]'s damaged frame first."))
+				return TRUE
+			if(repair_material.get_amount() < VEHICLE_REPAIR_STEEL_COST)
+				to_chat(user, SPAN_WARNING("You need [VEHICLE_REPAIR_STEEL_COST] steel sheets to repair \the [src]."))
+				return TRUE
+			user.visible_message(SPAN_NOTICE("[user] begins fitting new plating to \the [src]."), SPAN_NOTICE("You begin fitting new plating to \the [src]."))
+			if(do_after(user, 2 SECONDS, src) && (stat & BROKEN) && repair_stage == VEHICLE_REPAIR_NEEDS_STEEL && repair_material.use(VEHICLE_REPAIR_STEEL_COST))
+				repair_stage = VEHICLE_REPAIR_NEEDS_HAMMER
+				user.visible_message(SPAN_NOTICE("[user] fits new plating to \the [src]."), SPAN_NOTICE("You fit new plating to \the [src]. It needs to be hammered into shape."))
+			return TRUE
+
+		if(VEHICLE_REPAIR_NEEDS_HAMMER)
+			if(!is_hammer)
+				to_chat(user, SPAN_WARNING("\The [src]'s new plating needs to be hammered into shape."))
+				return TRUE
+			user.visible_message(SPAN_NOTICE("[user] begins hammering \the [src]'s new plating into shape."), SPAN_NOTICE("You begin hammering \the [src]'s new plating into shape."))
+			if(attacking_item.use_tool(src, user, 2 SECONDS, volume = 50) && (stat & BROKEN) && repair_stage == VEHICLE_REPAIR_NEEDS_HAMMER)
+				repair_stage = VEHICLE_REPAIR_NEEDS_WELDER
+				user.visible_message(SPAN_NOTICE("[user] finishes shaping \the [src]'s new plating."), SPAN_NOTICE("You finish shaping \the [src]'s new plating. It needs to be welded in place."))
+			return TRUE
+
+		if(VEHICLE_REPAIR_NEEDS_WELDER)
+			if(!is_welder)
+				to_chat(user, SPAN_WARNING("\The [src]'s new plating needs to be welded in place."))
+				return TRUE
+			var/obj/item/weldingtool/welder = attacking_item
+			if(!welder.welding)
+				to_chat(user, SPAN_WARNING("You need to light \the [welder] first."))
+				return TRUE
+			user.visible_message(SPAN_NOTICE("[user] begins welding \the [src]'s new plating into place."), SPAN_NOTICE("You begin welding \the [src]'s new plating into place."))
+			if(attacking_item.use_tool(src, user, 2 SECONDS, volume = 50) && (stat & BROKEN) && repair_stage == VEHICLE_REPAIR_NEEDS_WELDER)
+				set_health(maxhealth * 0.25)
+				stat &= ~BROKEN
+				repair_stage = VEHICLE_REPAIR_NONE
+				update_icon()
+				user.visible_message(SPAN_NOTICE("[user] restores \the [src] to working order."), SPAN_NOTICE("You restore \the [src] to working order. It could still use further repairs."))
+			return TRUE
+
+	return FALSE
 
 /obj/vehicle/proc/powercheck()
 	if(!cell && !powered)
@@ -301,23 +432,38 @@
 /obj/vehicle/proc/load(var/atom/movable/thing_to_load)
 	//This loads objects onto the vehicle so they can still be interacted with.
 	//Define allowed items for loading in specific vehicle definitions.
-	if(!isturf(thing_to_load.loc)) //To prevent loading things from someone's inventory, which wouldn't get handled properly.
+	if(QDELETED(src) || QDELETED(thing_to_load) || !isturf(thing_to_load.loc) || !isturf(loc))
 		return FALSE
-	if(load || thing_to_load.anchored)
+	if(load || thing_to_load.anchored || thing_to_load.buckled_to)
 		return FALSE
+	var/mob/rider = ismob(thing_to_load) ? thing_to_load : null
+	if(eject_prone_riders && isliving(rider) && rider.lying)
+		return FALSE
+
+	var/turf/original_turf = thing_to_load.loc
+	var/original_dir = thing_to_load.dir
+	var/original_facing_dir = rider?.facing_dir
+	var/original_layer = thing_to_load.layer
+	var/original_pixel_x = thing_to_load.pixel_x
+	var/original_pixel_y = thing_to_load.pixel_y
+	var/original_move_delay = rider?.client?.move_delay
 
 	// if a crate/closet, close before loading
 	var/obj/structure/closet/closet = thing_to_load
 	if(istype(closet))
 		closet.close()
 
-	thing_to_load.forceMove(loc)
+	if(!thing_to_load.forceMove(loc) || QDELETED(thing_to_load) || QDELETED(src))
+		return FALSE
 	thing_to_load.set_dir(dir)
 	thing_to_load.anchored = TRUE
 
 	load = thing_to_load
 
-	thing_to_load.layer = VEHICLE_LOAD_LAYER
+	if(istype(closet))
+		closet.update_closet_appearance(VEHICLE_LOAD_LAYER)
+	else
+		thing_to_load.layer = VEHICLE_LOAD_LAYER
 	if(load_item_visible)
 		thing_to_load.pixel_x += load_offset_x
 		if(ismob(thing_to_load))
@@ -328,10 +474,59 @@
 			else
 				thing_to_load.pixel_y += 10
 
-	if(ismob(thing_to_load))
-		buckle(thing_to_load, thing_to_load)
+	if(rider)
+		if(!buckle(rider, rider) || load != rider || rider.buckled_to != src)
+			if(load == rider)
+				load = null
+			if(QDELETED(rider))
+				return FALSE
+			if(rider.buckled_to == src)
+				unbuckle()
+			if(rider.buckled_to)
+				return FALSE
 
+			rider.anchored = FALSE
+			if(rider.loc != original_turf)
+				rider.forceMove(original_turf)
+			rider.facing_dir = null
+			rider.set_dir(original_dir)
+			rider.facing_dir = original_facing_dir
+			rider.layer = original_layer
+			rider.pixel_x = original_pixel_x
+			rider.pixel_y = original_pixel_y
+			if(!isnull(original_move_delay) && rider.client)
+				rider.client.move_delay = original_move_delay
+			return FALSE
+		if(eject_prone_riders)
+			RegisterSignal(rider, COMSIG_MOB_LYING_DOWN, PROC_REF(eject_lying_rider))
+
+	RegisterSignal(thing_to_load, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(restore_load_layer))
+	if(isobj(thing_to_load))
+		load_original_glide_size = thing_to_load.glide_size
+		load_original_animate_movement = thing_to_load.animate_movement
+		thing_to_load.set_glide_size(glide_size)
+		thing_to_load.animate_movement = animate_movement
+	update_surface_elevation()
 	return TRUE
+
+/// Icon updates during deck changes may reset a load's layer below its vehicle.
+/obj/vehicle/proc/restore_load_layer(atom/movable/source, turf/old_turf, turf/new_turf, same_z_layer)
+	SIGNAL_HANDLER
+	if(source != load || same_z_layer)
+		return
+	var/obj/structure/closet/closet = astype(source)
+	if(closet)
+		closet.update_closet_appearance(VEHICLE_LOAD_LAYER)
+	else
+		source.layer = VEHICLE_LOAD_LAYER
+
+/// Ejects a rider when something causes them to fall prone.
+/obj/vehicle/proc/eject_lying_rider(mob/living/rider)
+	SIGNAL_HANDLER
+	if(rider != load)
+		return
+	rider.visible_message(SPAN_WARNING("\The [rider] falls off \the [src]!"), SPAN_WARNING("You fall off \the [src]!"))
+	unload(rider)
 
 /obj/vehicle/buckle(atom/movable/buckling_atom, mob/user)
 	. = ..()
@@ -382,12 +577,14 @@
 	if(!isturf(dest))	//if there still is nowhere to unload, cancel out since the vehicle is probably in nullspace
 		return 0
 
+	if(eject_prone_riders && ismob(load))
+		UnregisterSignal(load, COMSIG_MOB_LYING_DOWN)
+	UnregisterSignal(load, COMSIG_MOVABLE_Z_CHANGED)
 	load.forceMove(dest)
 	load.set_dir(get_dir(loc, dest))
 	load.anchored = 0		//we can only load non-anchored items, so it makes sense to set this to false
 	load.pixel_x = initial(load.pixel_x)
 	load.pixel_y = initial(load.pixel_y)
-	load.layer = initial(load.layer)
 
 	if(ismob(load))
 		unbuckle(user)
@@ -395,7 +592,18 @@
 			var/mob/living/carbon/human/H = load
 			H.update_body()
 
+	load.layer = initial(load.layer)
+	if(isobj(load))
+		if(!isnull(load_original_glide_size))
+			load.set_glide_size(load_original_glide_size)
+		if(!isnull(load_original_animate_movement))
+			load.animate_movement = load_original_animate_movement
+	load_original_glide_size = null
+	load_original_animate_movement = null
+	load.update_surface_elevation()
+	var/obj/structure/closet/unloaded_closet = astype(load)
 	load = null
+	unloaded_closet?.update_icon()
 
 	return 1
 
@@ -415,7 +623,7 @@
 /obj/vehicle/attack_generic(mob/user, damage, attack_message, environment_smash, armor_penetration, attack_flags, damage_type)
 	if(!damage)
 		return
-	visible_message(SPAN_DANGER("[user] [attack_message] the [src]!"))
+	visible_message(SPAN_DANGER("[user] [attack_message] the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 	user.attack_log += "\[[time_stamp()]\] <span class='warning'>attacked [src.name]</span>"
 	user.do_attack_animation(src)
 	add_damage(damage)
@@ -424,13 +632,7 @@
 	return TRUE
 
 /obj/vehicle/can_fall(turf/below, turf/simulated/open/dest = src.loc)
-	if (flying)
-		return FALSE
-
-	if (LAZYLEN(dest.climbers) && (src in dest.climbers))
-		return FALSE
-
-	if (!dest.is_hole)
+	if(flying || !istype(dest) || !dest.is_hole)
 		return FALSE
 
 	// See if something prevents us from falling.
@@ -439,3 +641,9 @@
 			return FALSE
 
 	return TRUE
+
+#undef VEHICLE_REPAIR_NONE
+#undef VEHICLE_REPAIR_NEEDS_STEEL
+#undef VEHICLE_REPAIR_NEEDS_HAMMER
+#undef VEHICLE_REPAIR_NEEDS_WELDER
+#undef VEHICLE_REPAIR_STEEL_COST

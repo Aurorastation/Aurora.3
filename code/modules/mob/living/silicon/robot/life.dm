@@ -8,7 +8,7 @@
 
 	//Status updates, death etc.
 	clamp_values()
-	handle_regular_status_updates()
+	handle_regular_status_updates(seconds_per_tick)
 	handle_actions()
 
 	if(client)
@@ -73,7 +73,7 @@
 			lights_on = 0
 			set_light(0)
 
-/mob/living/silicon/robot/handle_regular_status_updates()
+/mob/living/silicon/robot/handle_regular_status_updates(seconds_per_tick)
 	if(camera && !scrambled_codes)
 		if(stat == DEAD || wires.is_cut(WIRE_CAMERA))
 			camera.set_status(0)
@@ -155,15 +155,16 @@
 
 /mob/living/silicon/robot/handle_regular_hud_updates()
 	..()
+	lighting_cutoff = default_lighting_cutoff()
 	if(stat == DEAD || (mutations & XRAY) || (sight_mode & BORGXRAY))
 		set_sight(sight|SEE_TURFS|SEE_MOBS|SEE_OBJS)
 		set_see_invisible(SEE_INVISIBLE_LEVEL_TWO)
 	else if((sight_mode & BORGMESON) && (sight_mode & BORGTHERM))
 		set_sight(sight|SEE_TURFS|SEE_MOBS)
-		lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_INVISIBLE
+		lighting_cutoff = LIGHTING_CUTOFF_ALMOST_FULLBRIGHT
 	else if(sight_mode & BORGMESON)
 		set_sight(sight|SEE_TURFS)
-		lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_INVISIBLE
+		lighting_cutoff = LIGHTING_CUTOFF_ALMOST_FULLBRIGHT
 	else if(sight_mode & BORGMATERIAL)
 		set_sight(sight|SEE_OBJS)
 	else if(sight_mode & BORGTHERM)
@@ -173,11 +174,13 @@
 		set_sight(sight&(~SEE_TURFS)&(~SEE_MOBS)&(~SEE_OBJS))
 		set_see_invisible(SEE_INVISIBLE_LIVING)
 
+	sync_lighting_plane_cutoff()
+
 	switch(sensor_mode)
 		if(SEC_HUD)
-			process_sec_hud(src, FALSE)
+			process_sec_hud(src, TRUE)
 		if(MED_HUD)
-			process_med_hud(src, FALSE)
+			process_med_hud(src, TRUE)
 
 	if(healths)
 		if(stat != DEAD)

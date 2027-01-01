@@ -4,8 +4,8 @@
 	w_class = WEIGHT_CLASS_SMALL
 	icon = 'icons/obj/grenade.dmi'
 	item_icons = list(
-		slot_l_hand_str = 'icons/mob/items/weapons/lefthand_grenade.dmi',
-		slot_r_hand_str = 'icons/mob/items/weapons/righthand_grenade.dmi',
+		BP_L_HAND = 'icons/mob/items/weapons/lefthand_grenade.dmi',
+		BP_R_HAND = 'icons/mob/items/weapons/righthand_grenade.dmi',
 		)
 	icon_state = "grenade"
 	item_state = "grenade"
@@ -19,6 +19,10 @@
 	var/det_time = 30
 	var/fake = FALSE
 	var/activation_sound = 'sound/weapons/armbomb.ogg'
+	/// If TRUE, grenade launchers defer projectile processing and post-fire handling to this ammunition.
+	var/special_launcher_handling = FALSE
+	/// If TRUE, firing this ammunition from a grenade launcher sends a live notification to admins.
+	var/notify_admins_on_launcher_fire = TRUE
 	pickup_sound = 'sound/items/pickup/grenade.ogg'
 	drop_sound = 'sound/items/drop/grenade.ogg'
 
@@ -89,6 +93,14 @@
 	// Nor do we want people to instantly know when to throw a perfectly timed grenade.
 	animate(src, det_time + rand(-5, 5), -1, LINEAR_EASING, color = COLOR_RED)
 
+/// Handles firing behavior for ammunition with special_launcher_handling.
+/obj/item/grenade/proc/process_launcher_projectile(obj/item/gun/launcher/grenade/launcher, mob/user, atom/target, target_zone, params)
+	return FALSE
+
+/// Handles cleanup after special launcher ammunition has been successfully fired.
+/obj/item/grenade/proc/handle_launcher_post_fire(obj/item/gun/launcher/grenade/launcher)
+	return
+
 /obj/item/grenade/proc/prime()
 	var/turf/T = get_turf(src)
 	if(T)
@@ -96,12 +108,8 @@
 
 	if(ishuman(loc))
 		var/mob/living/carbon/human/victim = loc
-		var/obj/item/organ/external/exploded_organ
-		if(victim.l_hand == src)
-			exploded_organ = victim.get_organ(BP_L_HAND)
-		else if(victim.r_hand == src)
-			exploded_organ = victim.get_organ(BP_R_HAND)
-		explode_in_hand(victim, exploded_organ)
+		var/obj/item/organ/external/exploded_hand = victim.get_organ_holding(src)
+		explode_in_hand(victim, exploded_hand)
 
 /// This proc is called when the grenade explodes in your hand or on you. Exploded_organ can be null in case the grenade explodes in a pocket or something.
 /obj/item/grenade/proc/explode_in_hand(var/mob/living/carbon/human/victim, var/obj/item/organ/external/exploded_organ)

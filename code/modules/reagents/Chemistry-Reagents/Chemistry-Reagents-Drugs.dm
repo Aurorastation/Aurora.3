@@ -31,8 +31,11 @@
 		return
 
 	power = (M.chem_doses[type] + REAGENT_VOLUME(holder, type))/2 //Larger the dose and volume, the more affected you are by the chemical.
-	if(HAS_TRAIT(M, TRAIT_ORIGIN_DRUG_RESISTANCE) && !ignores_drug_resistance)
-		power = max(power - 2, 0)
+	if(!ignores_drug_resistance)
+		if(HAS_TRAIT(M, TRAIT_ORIGIN_DRUG_RESISTANCE))
+			power = max(power - 2, 0)
+		else if(HAS_TRAIT(M, TRAIT_DRUG_WEAKNESS))
+			power += 2
 
 /singleton/reagent/drugs/final_effect(mob/living/carbon/M, datum/reagents/holder)
 	if (length(sober_message_list) && effect_messages && REALTIMEOFDAY >= M.next_sober_message)
@@ -225,6 +228,8 @@
 	var/dose = M.chem_doses[type]
 	if(HAS_TRAIT(M, TRAIT_ORIGIN_DRUG_RESISTANCE))
 		dose = max(dose - 2, 0)
+	else if(HAS_TRAIT(M, TRAIT_DRUG_WEAKNESS))
+		dose += 2
 	if(dose < 1)
 		M.apply_effect(3, STUTTER)
 		M.make_dizzy(5)
@@ -445,11 +450,8 @@
 		robo = TRUE
 		if(prob(80)) // 20% chance of making robot limbs malfuction
 			continue
-		switch(E.body_part)
-			if(HAND_LEFT, ARM_LEFT)
-				H.drop_l_hand()
-			if(HAND_RIGHT, ARM_RIGHT)
-				H.drop_r_hand()
+		if(E.limb_name in H.held_item_slots)
+			H.drop_from_hand(E.limb_name)
 	if(robo)
 		H.add_chemical_effect(CE_PAINKILLER, 30)
 		if(prob(3))
@@ -849,8 +851,8 @@
 	. = ..()
 
 /singleton/reagent/drugs/psiblock
-	name = "PsiProtect"
-	description = "A drug that provides temporary protection against psionic effects. It is marketed towards explorers intending to enter or travel near to the Lemurian Sea."
+	name = "Ranixidone"
+	description = "A drug that provides temporary protection against psionic effects. It is marketed towards Lemurian Sea explorers and those with psionic disorders."
 	color = "#b0b0b0"
 	taste_description = "inexplicably the color grey itself, then all other tastes fade into nothingness"
 	initial_effect_message_list = null
@@ -864,9 +866,6 @@
 
 /singleton/reagent/drugs/psiblock/yomi_genetics
 	component_to_add = /datum/component/timed_life/psiblock_drugs/yomi_genetics
-
-/singleton/reagent/drugs/psiblock/yomi_genetics/cheap
-	component_to_add = /datum/component/timed_life/psiblock_drugs/yomi_genetics/cheap
 
 /singleton/reagent/drugs/psiblock/yomi_genetics/expensive
 	component_to_add = /datum/component/timed_life/psiblock_drugs/yomi_genetics/expensive

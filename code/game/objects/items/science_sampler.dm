@@ -102,7 +102,9 @@
 				var/mob/living/simple_animal/fauna = target
 				if(!fauna.sample_data)
 					return FALSE
-				vial.reagents.add_reagent(/singleton/reagent/biological_tissue, 10, fauna.sample_data)
+				var/sample_bonus = 0
+				SEND_SIGNAL(user, COMSIG_XENOBIO_FAUNA_HARVEST, fauna, null, &sample_bonus)
+				vial.reagents.add_reagent(/singleton/reagent/biological_tissue, 10 + sample_bonus, fauna.sample_data)
 				return TRUE
 			if(istype(target, /obj/structure/flora))
 				var/obj/structure/flora/flora = target
@@ -119,7 +121,7 @@
 				return TRUE
 			if(istype(target, /turf/simulated/floor/exoplanet))
 				var/turf/simulated/floor/exoplanet/ground = target
-				var/obj/effect/overmap/visitable/sector/planet = GLOB.map_sectors["[target.z]"]
+				var/obj/effect/overmap/visitable/sector/planet = get_map_sector(target.z)
 				if(istype(ground, /turf/simulated/floor/exoplanet/water) || !ground.has_resources || !istype(planet))
 					return FALSE
 				var/list/possible_data = planet.soil_data.Copy()
@@ -132,7 +134,7 @@
 				return TRUE
 		if(SAMPLE_WATER)
 			if(istype(target, /turf/simulated/floor/exoplanet/water))
-				var/obj/effect/overmap/visitable/sector/planet = GLOB.map_sectors["[target.z]"]
+				var/obj/effect/overmap/visitable/sector/planet = get_map_sector(target.z)
 				if(!istype(planet))
 					return FALSE
 				var/list/possible_data = planet.water_data.Copy()
@@ -187,6 +189,7 @@
 		return
 
 /obj/structure/machinery/centrifuge/attack_hand(mob/user)
+	. = ..()
 
 	if(!LAZYLEN(samples))
 		to_chat(user, SPAN_WARNING("\The [src] has no samples to examine."))
@@ -203,7 +206,7 @@
 
 /obj/structure/machinery/centrifuge/proc/process_samples()
 	update_icon()
-	visible_message(SPAN_NOTICE("\The [src] prints out a report of its findings."))
+	visible_message(SPAN_NOTICE("\The [src] prints out a report of its findings."), visible_message_flags = LOCAL_MESSAGE)
 	var/obj/item/paper/report = new()
 
 	report_num++
@@ -304,6 +307,7 @@
 		return
 
 /obj/structure/machinery/spectrophotometer/attack_hand(mob/user)
+	. = ..()
 	if(open)
 		if(!sample)
 			to_chat(user, SPAN_WARNING("\The [src] has no samples to remove."))
@@ -339,10 +343,10 @@
 	update_icon()
 	if(!zeroed)
 		zeroed = TRUE
-		visible_message(SPAN_NOTICE("\The [src] beeps, \"Calibration complete!\""))
+		visible_message(SPAN_NOTICE("\The [src] beeps, \"Calibration complete!\""), visible_message_flags = LOCAL_MESSAGE)
 		return
 
-	visible_message(SPAN_NOTICE("\The [src] prints out a report of its findings."))
+	visible_message(SPAN_NOTICE("\The [src] prints out a report of its findings."), visible_message_flags = LOCAL_MESSAGE)
 	var/obj/item/paper/report = new()
 
 	report_num++

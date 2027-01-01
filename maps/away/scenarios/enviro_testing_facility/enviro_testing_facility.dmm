@@ -245,6 +245,10 @@
 /obj/random/dirt_75,
 /turf/simulated/floor/exoplanet/barren,
 /area/enviro_testing_facility/outside/landing)
+"DD" = (
+/mob/abstract/ghost/storyteller,
+/turf/simulated/floor/exoplanet/barren,
+/area/enviro_testing_facility/outside/surface)
 "DS" = (
 /obj/effect/floor_decal/industrial/outline/engineering,
 /obj/structure/machinery/portable_atmospherics/canister/empty/air,
@@ -31139,7 +31143,7 @@ kB
 kB
 nR
 nR
-yW
+DD
 yW
 yW
 ZQ

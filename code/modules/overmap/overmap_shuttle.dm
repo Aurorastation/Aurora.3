@@ -36,7 +36,7 @@
 		return FALSE
 	if(moving_status == SHUTTLE_INTRANSIT)
 		return FALSE //already going somewhere, current_location may be an intransit location instead of in a sector
-	return get_dist(waypoint_sector(current_location), waypoint_sector(next_location)) <= range
+	return get_dist(get_map_sector(current_location), get_map_sector(next_location)) <= range
 
 /datum/shuttle/autodock/overmap/can_launch()
 	return ..() && can_go()
@@ -45,7 +45,7 @@
 	return ..() && can_go()
 
 /datum/shuttle/autodock/overmap/get_travel_time()
-	var/distance_mod = get_dist(waypoint_sector(current_location),waypoint_sector(next_location))
+	var/distance_mod = get_dist(get_map_sector(current_location),get_map_sector(next_location))
 	return move_time * (1 + distance_mod)
 
 /datum/shuttle/autodock/overmap/proc/set_destination(var/obj/effect/shuttle_landmark/A)
@@ -54,7 +54,7 @@
 
 /datum/shuttle/autodock/overmap/proc/get_possible_destinations()
 	var/list/res = list()
-	for (var/obj/effect/overmap/visitable/S in range(get_turf(waypoint_sector(current_location)), range))
+	for (var/obj/effect/overmap/visitable/S in range(get_turf(get_map_sector(current_location)), range))
 		var/list/waypoints = S.get_waypoints(name)
 		for(var/obj/effect/shuttle_landmark/LZ in waypoints)
 			if(LZ.is_valid(src))
@@ -64,15 +64,22 @@
 /datum/shuttle/autodock/overmap/get_location_name()
 	if(moving_status == SHUTTLE_INTRANSIT)
 		return "In transit"
-	return "[waypoint_sector(current_location)] - [current_location]"
+	return "[get_map_sector(current_location)] - [current_location]"
 
 /datum/shuttle/autodock/overmap/get_destination_name()
 	if(!next_location)
 		return "None"
-	return "[waypoint_sector(next_location)] - [next_location]"
+	return "[get_map_sector(next_location)] - [next_location]"
+
+/datum/shuttle/autodock/overmap/proc/get_effective_fuel_consumption()
+	if(isnull(pilot_skill_level))
+		return fuel_consumption
+	var/mod = max(0.5, 1 - (pilot_skill_level - SKILL_LEVEL_FAMILIAR) * 0.1)
+	return fuel_consumption * mod
 
 /datum/shuttle/autodock/overmap/proc/try_consume_fuel(var/check_only = FALSE) //returns 1 if sucessful, returns 0 if error (like insufficient fuel)
-	if(!fuel_consumption)
+	var/required_fuel = get_effective_fuel_consumption()
+	if(!required_fuel)
 		return 1 //shuttles with zero fuel consumption are magic and can always launch
 	if(!fuel_ports.len)
 		return 0 //Nowhere to get fuel from
@@ -86,10 +93,10 @@
 	var/total_flammable_gas_moles = 0
 	for(var/obj/item/tank/FT in fuel_tanks)
 		total_flammable_gas_moles += FT.air_contents.get_by_flag(XGM_GAS_FUEL)
-	if(total_flammable_gas_moles < fuel_consumption) //not enough fuel
+	if(total_flammable_gas_moles < required_fuel) //not enough fuel
 		return 0
 	// We are going to succeed if we got to here, so start consuming that fuel
-	var/fuel_to_consume = fuel_consumption
+	var/fuel_to_consume = required_fuel
 	for(var/obj/item/tank/FT in fuel_tanks) //loop through tanks, consume their fuel one by one
 		var/fuel_available = FT.air_contents.get_by_flag(XGM_GAS_FUEL)
 		if(!fuel_available) // Didn't even have fuel.
@@ -168,6 +175,7 @@
 	return ..()
 
 /obj/structure/fuel_port/attack_hand(mob/user)
+	. = ..()
 	if(state == FUEL_PORT_UNSECURED)
 		to_chat(user, SPAN_NOTICE("You remove \the [src] from its position."))
 		var/obj/item/fuel_port/P = new port_item_path(user.loc)
@@ -325,4 +333,3 @@
 #undef FUEL_PORT_UNSECURED
 #undef FUEL_PORT_BOLTED
 #undef FUEL_PORT_WELDED
-#undef waypoint_sector

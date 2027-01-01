@@ -14,11 +14,13 @@ GLOBAL_LIST_EMPTY(admin_departments)
 	icon = 'icons/obj/library.dmi'
 	icon_state = "fax"
 	insert_anim = "faxsend"
-	req_one_access = list(ACCESS_LAWYER, ACCESS_HEADS)
+	req_one_access = list(/datum/access/horizon/lawyer::id, /datum/access/horizon/heads::id)
 	density = 0
 	idle_power_usage = 30
 	active_power_usage = 200
 	print_animation = "faxreceive"
+	pda_linkable = TRUE
+	persistent_toner = FALSE
 
 	var/static/const/adminfax_cooldown = 1800
 	var/static/const/normalfax_cooldown = 300
@@ -143,11 +145,11 @@ GLOBAL_LIST_EMPTY(admin_departments)
 			else if (pda in alert_pdas)
 				to_chat(usr, SPAN_NOTICE("\The [pda] appears to be already linked."))
 				//Update the name real quick.
-				alert_pdas[pda] = pda.name
+				alert_pdas[pda] = get_pda_link_name(pda, usr)
 				return TRUE
 			else
 				alert_pdas += pda
-				alert_pdas[pda] = pda.name
+				alert_pdas[pda] = get_pda_link_name(pda, usr)
 				to_chat(usr, SPAN_NOTICE("You link \the [pda] to \the [src]. It will now ping upon the arrival of a fax to this machine."))
 				return TRUE
 
@@ -164,6 +166,16 @@ GLOBAL_LIST_EMPTY(admin_departments)
 				return
 			destination = params["select_destination"]
 			return TRUE
+
+/obj/structure/machinery/photocopier/faxmachine/toggle_pda_link(obj/item/modular_computer/pda, mob/user)
+	if(pda in alert_pdas)
+		to_chat(user, SPAN_NOTICE("You unlink [alert_pdas[pda]] from \the [src]. It will no longer be notified of new faxes."))
+		alert_pdas -= pda
+	else
+		alert_pdas += pda
+		alert_pdas[pda] = get_pda_link_name(pda, user)
+		to_chat(user, SPAN_NOTICE("You link \the [pda] to \the [src]. It will now ping upon the arrival of a fax to this machine."))
+	return TRUE
 
 /obj/structure/machinery/photocopier/faxmachine/process()
 	.=..()
@@ -222,9 +234,9 @@ GLOBAL_LIST_EMPTY(admin_departments)
 	if (display_message)
 		// Normal fax
 		if (success)
-			visible_message("[src] beeps, \"Message transmitted successfully.\"")
+			visible_message("[src] beeps, \"Message transmitted successfully.\"", visible_message_flags = LOCAL_MESSAGE)
 		else
-			visible_message("[src] beeps, \"Error transmitting message.\"")
+			visible_message("[src] beeps, \"Error transmitting message.\"", visible_message_flags = LOCAL_MESSAGE)
 	return success
 
 /obj/structure/machinery/photocopier/faxmachine/proc/receivefax(var/obj/item/incoming)
@@ -262,10 +274,10 @@ GLOBAL_LIST_EMPTY(admin_departments)
 		if(!success)// Stop on first error
 			break
 	if (success)
-		visible_message("[src] beeps, \"Messages transmitted successfully.\"")
+		visible_message("[src] beeps, \"Messages transmitted successfully.\"", visible_message_flags = LOCAL_MESSAGE)
 		set_cooldown(broadcastfax_cooldown)
 	else
-		visible_message("[src] beeps, \"Error transmitting messages.\"")
+		visible_message("[src] beeps, \"Error transmitting messages.\"", visible_message_flags = LOCAL_MESSAGE)
 		set_cooldown(normalfax_cooldown)
 
 /obj/structure/machinery/photocopier/faxmachine/proc/send_admin_fax(var/mob/sender, var/destination)
@@ -276,7 +288,7 @@ GLOBAL_LIST_EMPTY(admin_departments)
 
 	if(SSatlas.current_sector.ccia_link == FALSE)
 		if(destination in GLOB.admin_departments)
-			visible_message("[src] beeps, \"Unable to connect to route to [SSatlas.current_map.boss_name].\"")
+			visible_message("[src] beeps, \"Unable to connect to route to [SSatlas.current_map.boss_name].\"", visible_message_flags = LOCAL_MESSAGE)
 			return
 
 	var/obj/item/rcvdcopy
@@ -287,7 +299,7 @@ GLOBAL_LIST_EMPTY(admin_departments)
 	else if (istype(copy_item, /obj/item/paper_bundle))
 		rcvdcopy = bundlecopy(src, copy_item, FALSE, toner = toner)
 	else
-		visible_message("[src] beeps, \"Error transmitting message.\"")
+		visible_message("[src] beeps, \"Error transmitting message.\"", visible_message_flags = LOCAL_MESSAGE)
 		return
 
 	rcvdcopy.forceMove(null)  //hopefully this shouldn't cause trouble
@@ -301,7 +313,7 @@ GLOBAL_LIST_EMPTY(admin_departments)
 
 	set_cooldown(adminfax_cooldown)
 	spawn(50)
-		visible_message("[src] beeps, \"Message transmitted successfully.\"")
+		visible_message("[src] beeps, \"Message transmitted successfully.\"", visible_message_flags = LOCAL_MESSAGE)
 
 
 /obj/structure/machinery/photocopier/faxmachine/proc/message_admins(var/mob/sender, var/faxname, var/obj/item/sent, var/reply_type, font_colour="#006100")

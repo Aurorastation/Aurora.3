@@ -251,7 +251,7 @@ GLOBAL_LIST_EMPTY(trackables_pool)
 	langchat_speech("[chosen_sentence]", get_hearers_in_view(7, src))
 	var/datum/say_message/msg = new
 	msg.speaker = src
-	msg.verb = "says"
+	msg.message_mods[SAY_MOD_VERB] = "says"
 	msg.collapse_to(GLOB.all_languages[language], "[chosen_sentence]")
 	for(var/mob/living/L in get_hearers_in_view(7, src))
 		L.hear_message(msg)
@@ -669,19 +669,19 @@ GLOBAL_LIST_EMPTY(trackables_pool)
 		AddOverlays("can-connector")
 	switch(percentage)
 		if(0 to 10)
-			var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o0", plane = ABOVE_LIGHTING_PLANE)
+			var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o0", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
 			AddOverlays(indicator_overlay)
 			set_light(1.4, 1, COLOR_RED_LIGHT)
 		if(11 to 30)
-			var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o1", plane = ABOVE_LIGHTING_PLANE)
+			var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o1", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
 			AddOverlays(indicator_overlay)
 			set_light(1.4, 1, COLOR_RED_LIGHT)
 		if(31 to 99)
-			var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o2", plane = ABOVE_LIGHTING_PLANE)
+			var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o2", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
 			AddOverlays(indicator_overlay)
 			set_light(1.4, 1, COLOR_YELLOW)
 		if(100)
-			var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o3", plane = ABOVE_LIGHTING_PLANE)
+			var/mutable_appearance/indicator_overlay = mutable_appearance(icon, "can-o3", offset_spokesman = src, plane = ABOVE_LIGHTING_PLANE)
 			AddOverlays(indicator_overlay)
 			set_light(1.4, 1, COLOR_BRIGHT_GREEN)
 
@@ -889,6 +889,7 @@ GLOBAL_LIST_EMPTY(trackables_pool)
 	var/used = FALSE
 
 /obj/structure/machinery/computer/terminal/quarantined_outpost/extraction/attack_hand(mob/user)
+	SHOULD_CALL_PARENT(FALSE)
 	if(used)
 		to_chat(user, SPAN_WARNING("You cannot interact with \the [src] right now."))
 		return
@@ -1061,7 +1062,7 @@ GLOBAL_LIST_EMPTY(trackables_pool)
 	corpseshoes = /obj/item/clothing/shoes/magboots
 	corpseid = TRUE
 	corpseidjob = "Facility Engineer"
-	corpseidaccess = ACCESS_QUARANTINED_OUTPOST_ENGINEER
+	corpseidaccess = /datum/access/away/quarantined_outpost_engineer::id
 	corpseidicon = "dark"
 
 /obj/outfit/admin/sol_private

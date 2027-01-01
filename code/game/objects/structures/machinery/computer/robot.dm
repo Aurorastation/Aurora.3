@@ -8,7 +8,7 @@
 	icon_keyboard_emis = "purple_key_mask"
 	light_color = LIGHT_COLOR_PURPLE
 
-	req_one_access = list(ACCESS_RD, ACCESS_ROBOTICS)
+	req_one_access = list(/datum/access/horizon/rd::id, /datum/access/horizon/robotics::id)
 	circuit = /obj/item/circuitboard/robotics
 
 	var/safety = TRUE
@@ -20,6 +20,7 @@
 	ui_interact(user)
 
 /obj/structure/machinery/computer/robotics/attack_hand(mob/user)
+	. = ..()
 	ui_interact(user)
 
 /obj/structure/machinery/computer/robotics/ui_interact(mob/user, datum/tgui/ui)

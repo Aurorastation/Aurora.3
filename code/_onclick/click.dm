@@ -74,6 +74,9 @@
 
 	/* END Aurora snowflake */
 
+	if((LAZYACCESS(modifiers, ALT_CLICK) || LAZYACCESS(modifiers, CTRL_CLICK)) && (!can_fine_manipulate() || (isitem(A) && !can_use_held_item(A))))
+		return
+
 	if(LAZYACCESS(modifiers, SHIFT_CLICK))
 		if(LAZYACCESS(modifiers, MIDDLE_CLICK))
 			ShiftMiddleClickOn(A)
@@ -107,8 +110,13 @@
 
 	face_atom(A) // change direction to face what you clicked on
 
+	if(!LAZYACCESS(modifiers, "catcher") && A.IsObscured())
+		return
+
 	/* START Aurora snowflake */
 	if(LAZYACCESS(modifiers, RIGHT_CLICK))
+		if(!can_fine_manipulate() || (isitem(A) && !can_use_held_item(A)))
+			return
 		RightClickOn(A)
 		return TRUE
 	/* END Aurora snowflake */
@@ -121,32 +129,37 @@
 		RestrainedClickOn(A)
 		return 1
 
+	if(!can_fine_manipulate())
+		return restricted_hand_click(A, params)
+	if(isitem(A) && !can_use_held_item(A))
+		// Transfer a carried item into a real hand before operating it.
+		if(!get_active_hand())
+			var/obj/item/carried_item = A
+			carried_item.try_pickup(src)
+		return
+
 	if(in_throw_mode && (isturf(A) || isturf(A.loc)) && throw_item(A))
 		trigger_aiming(TARGET_CAN_CLICK)
 		throw_mode_off()
 		return TRUE
 
 	var/obj/item/W = get_active_hand()
+	if(W && !can_use_held_item(W))
+		return
 
 	if(W == A)
 		if(LAZYACCESS(modifiers, RIGHT_CLICK))
 			W.attack_self_secondary(src, modifiers)
 			/* START Aurora snowflake */
 			trigger_aiming(TARGET_CAN_CLICK)
-			if(hand)
-				update_inv_l_hand(FALSE)
-			else
-				update_inv_r_hand(FALSE)
+			update_inv_hands(FALSE)
 			/* END Aurora snowflake */
 			return
 		else
 			W.attack_self(src, modifiers)
 			/* START Aurora snowflake */
 			trigger_aiming(TARGET_CAN_CLICK)
-			if(hand)
-				update_inv_l_hand(FALSE)
-			else
-				update_inv_r_hand(FALSE)
+			update_inv_hands(FALSE)
 			/* END Aurora snowflake */
 			return
 
@@ -156,7 +169,14 @@
 	//Atoms on your person
 	// A is your location but is not a turf; or is on you (backpack); or is on something on you (box in backpack); sdepth is needed here because contents depth does not equate inventory storage depth.
 	var/sdepth = A.storage_depth(src)
-	if((!isturf(A) && A == loc) || (sdepth != -1 && sdepth <= 1))
+	// An open, adjacent storage HUD allows interaction with its direct contents.
+	var/open_storage_access = FALSE
+	if(s_active && (A == s_active || A.loc == s_active))
+		if(!s_active.Adjacent(src))
+			s_active.close(src)
+			return
+		open_storage_access = TRUE
+	if(open_storage_access || (!isturf(A) && A == loc) || (sdepth != -1 && sdepth <= 1))
 		if(W)
 			var/resolved = W.resolve_attackby(A, src, params)
 			if(!resolved && A && W)
@@ -191,12 +211,15 @@
 			trigger_aiming(TARGET_CAN_CLICK)
 			return
 		else // non-adjacent click
+			var/performed_ranged_action = FALSE
 			if(W)
-				W.afterattack(A, src, 0, params) // 0: not Adjacent
+				performed_ranged_action = W.afterattack(A, src, 0, params) // 0: not Adjacent
+				performed_ranged_action ||= istype(W, /obj/item/gun)
 			else
-				RangedAttack(A, params)
+				performed_ranged_action = RangedAttack(A, params)
 
-			trigger_aiming(TARGET_CAN_CLICK)
+			if(performed_ranged_action)
+				trigger_aiming(TARGET_CAN_CLICK)
 	return 1
 
 	/* END AURORA SNOWFLAKE CODE */
@@ -234,6 +257,9 @@
 	return
 
 /mob/living/UnarmedAttack(var/atom/A, var/proximity_flag)
+	if(A?.IsObscured())
+		return FALSE
+
 	if(!(GAME_STATE & RUNLEVELS_PLAYING))
 		to_chat(src, "You cannot attack people before the game has started.")
 		return FALSE
@@ -243,6 +269,9 @@
 
 	if(check_sting(src, A))
 		return FALSE
+
+	if(a_intent != I_HELP)
+		reset_pixel_shift()
 
 	return 1
 
@@ -259,9 +288,8 @@
 		return TRUE
 
 	if((mutations & LASER_EYES) && a_intent == I_HURT)
-		LaserEyes(A, modifiers) // moved into a proc below
-		return
-	A.attack_ranged(src, modifiers)
+		return LaserEyes(A, modifiers) // moved into a proc below
+	return A.attack_ranged(src, modifiers)
 
 /*
 	Restrained ClickOn
@@ -277,6 +305,8 @@
  * Mainly used for swapping hands
  */
 /mob/proc/MiddleClickOn(atom/A, params)
+	if(!can_fine_manipulate() || (isitem(A) && !can_use_held_item(A)))
+		return swap_hand()
 	. = SEND_SIGNAL(src, COMSIG_MOB_MIDDLECLICKON, A, params)
 	if(. & COMSIG_MOB_CANCEL_CLICKON)
 		return
@@ -315,18 +345,31 @@
 	Unused except for AI
 */
 /mob/proc/AltClickOn(atom/A)
+	if(SEND_SIGNAL(src, COMSIG_MOB_ALTCLICKON, A) & COMSIG_MOB_CANCEL_CLICKON)
+		return
 	A.AltClick(src)
 	return
 
 /atom/proc/AltClick(mob/user)
 	var/turf/T = get_turf(src)
-	if(!T || !user.TurfAdjacent(T))
+	if(!user.TurfAdjacentVisible(T))
 		return FALSE
-	if(T && (isturf(loc) || isturf(src)) && user.TurfAdjacent(T))
+	if(isturf(loc) || isturf(src))
 		user.set_listed_turf(T)
 
 /mob/proc/TurfAdjacent(turf/T)
 	return T.AdjacentQuick(src)
+
+/mob/proc/TurfAdjacentVisible(turf/T)
+	if(!T || !TurfAdjacent(T))
+		return FALSE
+	var/client/view_client = canon_client || client
+	if(!view_client)
+		return FALSE
+	var/atom/view_center = view_client.eye || src
+	if(!view_center)
+		return FALSE
+	return T in view(view_client.view || world.view, view_center)
 
 /**
  * Alt Shift click
@@ -389,24 +432,31 @@
 	return
 
 /mob/living/LaserEyes(atom/A, params)
+	reset_pixel_shift()
 	setClickCooldown(4)
 	var/turf/T = get_turf(src)
 	src.visible_message(SPAN_DANGER("\The [src]'s eyes flare with ruby light!"))
 	fire_projectile(/obj/projectile/beam, T, 'sound/weapons/wave.ogg', firer = src)
+	return TRUE
 
 /mob/living/carbon/human/LaserEyes(atom/A, params)
 	if(nutrition <= 0)
 		to_chat(src, SPAN_WARNING("You're out of energy!  You need food!"))
-		return
-	..()
+		return FALSE
+	. = ..()
 	adjustNutritionLoss(rand(1,5))
 	handle_regular_hud_updates()
+	return .
 
 // Simple helper to face what you clicked on, in case it should be needed in more than one place
 /mob/proc/face_atom(var/atom/A, var/force_face = FALSE)
-	if(!A || !x || !y || !A.x || !A.y) return
-	var/dx = A.x - x
-	var/dy = A.y - y
+	// Inventory objects have no direct map coordinates; face their containing turf.
+	var/turf/source_turf = get_turf(src)
+	var/turf/target_turf = get_turf(A)
+	if(!source_turf || !target_turf)
+		return
+	var/dx = target_turf.x - source_turf.x
+	var/dy = target_turf.y - source_turf.y
 
 	var/direction
 	if (loc == A.loc && A.atom_flags & ATOM_FLAG_CHECKS_BORDER)
@@ -436,17 +486,29 @@ GLOBAL_LIST(click_catchers)
 	mouse_opacity = MOUSE_OPACITY_OPAQUE
 	screen_loc = "CENTER-7,CENTER-7"
 
+/atom/movable/screen/click_catcher/Initialize()
+	. = ..()
+	RegisterSignal(SSmapping, COMSIG_PLANE_OFFSET_INCREASE, PROC_REF(offset_increased))
+	offset_increased(SSmapping, 0, SSmapping.max_plane_offset)
+
+/atom/movable/screen/click_catcher/proc/offset_increased(datum/source, old_offset, new_offset)
+	SIGNAL_HANDLER
+	SET_PLANE_W_SCALAR(src, initial(plane), new_offset)
+
 /atom/movable/screen/click_catcher/Destroy()
 	SHOULD_CALL_PARENT(FALSE)
 	return QDEL_HINT_LETMELIVE
 
 /proc/create_click_catcher()
-	. = list()
-	for(var/i = 0, i<15, i++)
-		for(var/j = 0, j<15, j++)
-			var/atom/movable/screen/click_catcher/CC = new()
-			CC.screen_loc = "NORTH-[i],EAST-[j]"
-			. += CC
+	// Hit testing covers the same 15 tiles inward from the northeast corner.
+	// Click() obtains the target turf and its icon pixels from screen-loc.
+	var/atom/movable/screen/click_catcher/catcher = new()
+	var/icon/hit_area = icon('icons/effects/lighting_overlay.dmi', "transparent")
+	hit_area.Scale(15 * world.icon_size, 15 * world.icon_size)
+	catcher.icon = hit_area
+	catcher.icon_state = ""
+	catcher.screen_loc = "EAST-14,NORTH-14"
+	return list(catcher)
 
 /atom/movable/screen/click_catcher/Click(location, control, params)
 	var/list/modifiers = params2list(params)

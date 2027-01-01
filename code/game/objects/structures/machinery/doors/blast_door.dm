@@ -11,6 +11,7 @@
 
 /obj/structure/machinery/door/blast
 	name = "blast door"
+	atom_flags = ATOM_FLAG_ADJACENT_EXCEPTION
 	desc = "That looks like it doesn't open easily."
 	icon = 'icons/obj/doors/rapid_pdoor.dmi'
 	icon_state = null
@@ -25,6 +26,7 @@
 	)
 	pass_flags_self = PASSDOORS
 	rad_resistance_modifier = 6
+	supports_painting = TRUE
 
 	/// Most blast doors are infrequently toggled and sometimes used with regular doors anyways.
 	/// Turning this off prevents awkward zone geometry in places like medbay lobby, for example.
@@ -97,6 +99,7 @@
 	src.set_opacity(0)
 	sleep(15)
 	src.layer = open_layer
+	update_emissive_block()
 	src.operating = 0
 
 /**
@@ -112,6 +115,7 @@
 	src.density = 1
 	update_nearby_tiles()
 	src.update_icon()
+	update_emissive_block()
 	src.set_opacity(1)
 	sleep(15)
 	src.operating = 0
@@ -134,6 +138,11 @@
  * * mob/user - Mob which clicked this object
  */
 /obj/structure/machinery/door/blast/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/paint_sprayer))
+		var/obj/item/paint_sprayer/sprayer = attacking_item
+		sprayer.paint_colourable(src, user)
+		return TRUE
+
 	if(!istype(attacking_item, /obj/item/forensics))
 		src.add_fingerprint(user)
 	if(istype(attacking_item, /obj/item/material/twohanded/fireaxe))
@@ -228,6 +237,7 @@
 		securitylock = FALSE
 
 /obj/structure/machinery/door/blast/attack_hand(mob/user as mob)
+	SHOULD_CALL_PARENT(FALSE)
 	return
 
 // SUBTYPE: Regular
@@ -254,6 +264,8 @@
 // Nicer looking, and also weaker, shutters. Found in kitchen and similar areas.
 /obj/structure/machinery/door/blast/shutters
 	name = "shutter"
+	atom_flags = ATOM_FLAG_OBSCURES_BELOW | ATOM_FLAG_ADJACENT_EXCEPTION
+	closed_layer = SHUTTER_ABOVE_PANE_LAYER
 	icon_state_open = "shutter0"
 	icon_state_opening = "shutterc0"
 	icon_state_closed = "shutter1"

@@ -99,7 +99,7 @@
 
 /obj/effect/landmark/corpse/tret_industrial_sinta
 	name = "Cult Base Cultist Corpse"
-	species = list(SPECIES_UNATHI)
+	species = list(SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI)
 	outfit = list(/obj/outfit/admin/tret_industrial/sinta)
 
 /obj/effect/landmark/corpse/tret_industrial_sinta/do_extra_customization(var/mob/living/carbon/human/human)
@@ -149,7 +149,7 @@
 	)
 
 /obj/outfit/admin/tret_industrial/get_id_access()
-	return list(ACCESS_EXTERNAL_AIRLOCKS, ACCESS_HEPHAESTUS)
+	return list(/datum/access/horizon/external_airlocks::id, /datum/access/away/hephaestus::id)
 
 /obj/outfit/admin/tret_industrial/vaurca/bulwark
 	name = "Tret Industrial Bulwark"
@@ -173,7 +173,7 @@
 		/obj/item/clothing/accessory/storage/pouches/black,
 		/obj/item/clothing/accessory/poncho/vaurca,
 	)
-	l_hand = list(/obj/item/martial_manual/vaurca)
+	hands = list(/obj/item/martial_manual/vaurca)
 
 /obj/outfit/admin/tret_industrial/vaurca/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	if(H?.wear_mask && H.species.has_organ[BP_PHORON_RESERVE])
@@ -204,18 +204,18 @@
 
 	// add some items
 	if(prob(75))
-		human.equip_or_collect(new /obj/item/spacecash/c500, slot_in_backpack)
+		human.equip_or_collect(new /obj/item/spacecash/c500, slot_in_backpack_str)
 	if(prob(75))
-		human.equip_or_collect(new /obj/item/spacecash/ewallet/c2000, slot_in_backpack)
+		human.equip_or_collect(new /obj/item/spacecash/ewallet/c2000, slot_in_backpack_str)
 	if(prob(75))
-		human.equip_or_collect(new /obj/item/spacecash/c200, slot_in_backpack)
-	human.equip_or_collect(new /obj/item/folder/white, slot_in_backpack)
-	human.equip_or_collect(new /obj/item/paper/fluff/tret_industrial/inspection_report, slot_in_backpack)
-	human.equip_or_collect(new /obj/item/pen/fountain/silver, slot_in_backpack)
+		human.equip_or_collect(new /obj/item/spacecash/c200, slot_in_backpack_str)
+	human.equip_or_collect(new /obj/item/folder/white, slot_in_backpack_str)
+	human.equip_or_collect(new /obj/item/paper/fluff/tret_industrial/inspection_report, slot_in_backpack_str)
+	human.equip_or_collect(new /obj/item/pen/fountain/silver, slot_in_backpack_str)
 	if(prob(75))
-		human.equip_or_collect(new /obj/item/spacecash/c100, slot_in_backpack)
+		human.equip_or_collect(new /obj/item/spacecash/c100, slot_in_backpack_str)
 	if(prob(75))
-		human.equip_or_collect(new /obj/random/highvalue/cash, slot_in_backpack)
+		human.equip_or_collect(new /obj/random/highvalue/cash, slot_in_backpack_str)
 
 	// add blood
 	human.w_uniform?.add_blood(human)

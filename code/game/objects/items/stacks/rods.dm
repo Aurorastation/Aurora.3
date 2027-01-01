@@ -1,8 +1,8 @@
 GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 	new /datum/stack_recipe("grille", /obj/structure/grille, 2, time = 10, one_per_turf = TRUE, on_floor = TRUE),
 	new /datum/stack_recipe("floor-mounted catwalk", /obj/structure/lattice/catwalk/indoor, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE),
-	new /datum/stack_recipe("grate, dark", /obj/structure/lattice/catwalk/indoor/grate, 1, time = 10, one_per_turf = TRUE, on_floor = TRUE),
-	new /datum/stack_recipe("grate, light", /obj/structure/lattice/catwalk/indoor/grate/light, 1, time = 10, one_per_turf = TRUE, on_floor = TRUE),
+	new /datum/stack_recipe("smooth iron grate", /obj/structure/lattice/catwalk/indoor/grate/smooth, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
+	new /datum/stack_recipe("light smooth iron grate", /obj/structure/lattice/catwalk/indoor/grate/smooth/light, 4, time = 10, one_per_turf = TRUE, on_floor = TRUE, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)),
 	new /datum/stack_recipe("table frame", /obj/structure/table, 2, time = 10, one_per_turf = TRUE, on_floor = TRUE),
 	new /datum/stack_recipe("crate shelf", /obj/structure/crate_shelf, req_amount = 10, time = 10, one_per_turf = TRUE, on_floor = TRUE),
 	new /datum/stack_recipe("mine track", /obj/structure/track, 3, time = 10, one_per_turf = TRUE, on_floor = TRUE),
@@ -87,7 +87,7 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 
 			var/obj/item/stack/rods/R = src
 			src = null
-			var/replace = (user.get_inactive_hand()==R)
+			var/replace = user.is_holding_offhand(R)
 			R.use(2)
 			if (!R && replace)
 				user.put_in_hands(new_item)
@@ -107,7 +107,7 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 /obj/item/stack/barbed_wire
 	name = "barbed wire"
 	desc = "A spiky length of wire."
-	icon = 'icons/obj/barricades.dmi'
+	icon = 'icons/obj/structure/barricade/misc.dmi'
 	icon_state = "barbed_wire"
 	singular_name = "length"
 	max_amount = 50
@@ -125,51 +125,56 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 /obj/item/stack/barbed_wire/full
 	amount = 50
 
-/obj/item/stack/liquidbags
-	name = "liquid bags"
-	desc = "Bags filled with non-Newtonian liquid for the creation of barricades. These bags feel weird when you touch them: liquid to the gentle touch and the hardest thing you've felt if you smack them."
-	singular_name = "liquid bag"
-	max_amount = 50
-	icon = 'icons/obj/barricades.dmi'
-	icon_state = "liquidbags"
-	w_class = WEIGHT_CLASS_SMALL
-	matter = list(MATERIAL_STEEL = 650, MATERIAL_PHORON = 100, MATERIAL_PLASTEEL = 150)
+/obj/item/stack/chainlink_fence
+	name = "rolled chainlink fencing"
+	desc = "A rolled section of chainlink fencing, complete with lightweight support posts."
+	icon = 'icons/obj/item/stacks/chainlink.dmi'
+	icon_state = "chainlink2"
+	singular_name = "roll"
+	max_amount = 10
+	w_class = WEIGHT_CLASS_NORMAL
+	matter = list(MATERIAL_STEEL = 4000)
 
-/obj/item/stack/liquidbags/half_full
-	amount = 25
+/obj/item/stack/chainlink_fence/update_icon()
+	icon_state = amount <= 2 ? "chainlink2" : "chainlink1"
+	return ..()
 
-/obj/item/stack/liquidbags/full
-	amount = 50
+/obj/item/stack/chainlink_fence/assembly_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Activate this in-hand to spend approximately seven seconds setting up a section of fencing in the direction you are facing."
 
-/obj/item/stack/liquidbags/attack_self(mob/living/user)
-	..()
+/obj/item/stack/chainlink_fence/attack_self(mob/living/user)
 	add_fingerprint(user)
 
 	if(!isturf(user.loc))
 		return
 
 	if(istype(user.loc, /turf/space))
-		to_chat(user, SPAN_WARNING("The liquidbag barricade must be constructed on a proper surface!"))
+		to_chat(user, SPAN_WARNING("The fencing must be set up on a proper surface!"))
 		return
 
-	user.visible_message(SPAN_NOTICE("[user] starts assembling a liquidbag barricade."),
-	SPAN_NOTICE("You start assembling a liquidbag barricade."))
+	user.visible_message(
+		SPAN_NOTICE("[user] starts unrolling and setting up a section of chainlink fencing."),
+		SPAN_NOTICE("You start unrolling and setting up a section of chainlink fencing.")
+	)
 
-	if(!do_after(user, 3 SECONDS, do_flags = DO_REPAIR_CONSTRUCT))
+	if(!do_after(user, 7 SECONDS, do_flags = DO_REPAIR_CONSTRUCT))
 		return
 
-	for(var/obj/O in user.loc) //Objects, we don't care about mobs. Turfs are checked elsewhere
-		if(O.density)
-			if(!(O.atom_flags & ATOM_FLAG_CHECKS_BORDER) || O.dir == user.dir)
-				return
+	if(QDELETED(src) || amount < 1)
+		return
 
-	var/build_stack = amount
-	if(amount >= 5)
-		build_stack = 5
+	for(var/obj/obstacle in user.loc)
+		if(obstacle.density && (!(obstacle.atom_flags & ATOM_FLAG_CHECKS_BORDER) || obstacle.dir == user.dir))
+			to_chat(user, SPAN_WARNING("There is no room to set up the fencing there!"))
+			return
 
-	var/obj/structure/barricade/liquid/SB = new(user.loc, user, user.dir, build_stack)
-	user.visible_message(SPAN_NOTICE("[user] assembles a liquidbag barricade."),
-	SPAN_NOTICE("You assemble a liquidbag barricade."))
-	SB.set_dir(user.dir)
-	SB.add_fingerprint(user)
-	use(build_stack)
+	var/obj/structure/chainlink_fence/deployable/fence = new(user.loc)
+	fence.set_dir(user.dir)
+	fence.add_fingerprint(user)
+	playsound(fence, 'sound/effects/barbed_wire_movement.ogg', 40, TRUE)
+	user.visible_message(
+		SPAN_NOTICE("[user] finishes setting up a section of chainlink fencing."),
+		SPAN_NOTICE("You finish setting up a section of chainlink fencing.")
+	)
+	use(1)

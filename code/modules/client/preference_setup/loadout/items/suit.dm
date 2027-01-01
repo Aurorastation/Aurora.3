@@ -2,8 +2,7 @@
 /datum/gear/suit
 	display_name = "san colette bridge crew jacket"
 	path = /obj/item/clothing/suit/storage/toggle/brown_jacket/scc/sancol
-	slot = slot_wear_suit
-	sort_category = "Suits and Overwear"
+	slot = slot_wear_suit_str
 	cost = 1
 
 /datum/gear/suit/colorvest
@@ -326,7 +325,7 @@
 
 
 /datum/gear/suit/winter
-	display_name = "winter coat selection"
+	display_name = "departmental winter coat selection"
 	description = "A selection of coats for the thermally challenged."
 	path = /obj/item/clothing/suit/storage/hooded/wintercoat
 
@@ -345,13 +344,23 @@
 	wintercoat["winter coat, hydroponics"] = /obj/item/clothing/suit/storage/hooded/wintercoat/hydro
 	wintercoat["winter coat, operations"] = /obj/item/clothing/suit/storage/hooded/wintercoat/cargo
 	wintercoat["winter coat, mining"] = /obj/item/clothing/suit/storage/hooded/wintercoat/miner
+	wintercoat["parka, vintage"] = /obj/item/clothing/suit/storage/hooded/wintercoat/parka/vintage
+	wintercoat["winter jacket"] = /obj/item/clothing/suit/storage/hooded/wintercoat/jacket
 	gear_tweaks += new /datum/gear_tweak/path(wintercoat)
 
 /datum/gear/suit/winter_colorable
-	display_name = "colorable winter coat"
+	display_name = "colorable winter coat selection"
 	description = "A colorable winter coat for the thermally challenged."
 	path = /obj/item/clothing/suit/storage/hooded/wintercoat/colorable
-	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION | GEAR_HAS_ACCENT_COLOR_SELECTION
+
+/datum/gear/suit/winter_colorable/New()
+	..()
+	var/list/wintercoat_colorable = list()
+	wintercoat_colorable["winter coat"] = /obj/item/clothing/suit/storage/hooded/wintercoat/colorable
+	wintercoat_colorable["parka"] = /obj/item/clothing/suit/storage/hooded/wintercoat/parka/colorable
+	wintercoat_colorable["winter jacket"] = /obj/item/clothing/suit/storage/hooded/wintercoat/jacket/colorable
+	gear_tweaks += new /datum/gear_tweak/path(wintercoat_colorable)
 
 /datum/gear/suit/highloft_colorable
 	display_name = "colorable high loft jacket"
@@ -362,7 +371,7 @@
 /datum/gear/suit/dominia_cape
 	display_name = "dominian cape"
 	path = /obj/item/clothing/accessory/poncho/dominia_cape
-	slot = slot_in_backpack
+	slot = slot_in_backpack_str
 	flags = GEAR_HAS_DESC_SELECTION
 	culture_restriction = list(/singleton/origin_item/culture/dominia, /singleton/origin_item/culture/dominian_unathi)
 
@@ -389,7 +398,7 @@
 /datum/gear/suit/dominia_cape_colorable
 	display_name = "dominian cape selection, colorable"
 	path = /obj/item/clothing/accessory/poncho/dominia_cape/colorable
-	slot = slot_in_backpack
+	slot = slot_in_backpack_str
 	flags = GEAR_HAS_DESC_SELECTION | GEAR_HAS_ACCENT_COLOR_SELECTION
 	description = "A black or white Dominian cape with a colorable stripe that can be used to represent either a generic cape or a Minor House."
 	culture_restriction = list(/singleton/origin_item/culture/dominia, /singleton/origin_item/culture/dominian_unathi)
@@ -404,7 +413,7 @@
 /datum/gear/suit/dominia_medical_cape
 	display_name = "tribunalist medical cape"
 	path = /obj/item/clothing/accessory/poncho/dominia_cape/tribunalist/medical
-	slot = slot_in_backpack
+	slot = slot_in_backpack_str
 	flags = GEAR_HAS_DESC_SELECTION
 	allowed_roles = list("Chief Medical Officer", "Physician", "Surgeon", "Pharmacist", "Paramedic", "Medical Intern")
 	culture_restriction = list(/singleton/origin_item/culture/dominia, /singleton/origin_item/culture/dominian_unathi)

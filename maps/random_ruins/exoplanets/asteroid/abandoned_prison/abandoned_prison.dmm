@@ -1058,6 +1058,7 @@
 	master_tag = "airlock_prison_base"
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_y = 8;
 	pixel_x = -28
 	},
@@ -1526,6 +1527,7 @@
 "sZ" = (
 /obj/structure/machinery/door/airlock/external,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28;
 	pixel_y = -8
 	},
@@ -2234,10 +2236,8 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/abandoned_prison/kitchen)
 "BI" = (
-/turf/simulated/wall/r_wall{
-	can_open = 1;
-	color = "#dedede"
-	},
+/obj/effect/map_effect/marker/fake_wall,
+/turf/simulated/wall/r_wall,
 /area/abandoned_prison/cells)
 "Ca" = (
 /obj/structure/machinery/light/colored/decayed{
@@ -3538,7 +3538,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
-	dir = 8;
+	dir = 4;
 	pixel_x = 20
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -3670,7 +3670,7 @@
 	},
 /obj/structure/machinery/airlock_sensor{
 	pixel_x = -20;
-	dir = 4
+	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/map_effect/marker/airlock/external{

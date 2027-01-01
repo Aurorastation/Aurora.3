@@ -44,8 +44,7 @@
 	item_state = icon_state
 	if(ismob(src.loc))
 		var/mob/H = src.loc
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
+		H.update_inv_hands()
 
 /obj/item/flashlight/flare/attack_self(mob/user)
 	// Usual checks
@@ -73,7 +72,8 @@
 /obj/item/flashlight/flare/proc/turn_off()
 	on = FALSE
 	visible_message(
-		SPAN_NOTICE("\The [src] sputters out.")
+		SPAN_NOTICE("\The [src] sputters out."),
+		visible_message_flags = LOCAL_MESSAGE
 	)
 	update_icon()
 	set_light_on(on)
@@ -85,6 +85,11 @@
 	else
 		force = initial(force)
 		damtype = initial(damtype)
+
+/obj/item/flashlight/flare/damage_flags()
+	. = ..()
+	if(on && damtype == DAMAGE_BURN)
+		. |= DAMAGE_FLAG_FIRE
 
 /obj/item/flashlight/flare/torch
 	name = "torch"
@@ -117,8 +122,7 @@
 	item_state = icon_state
 	if(ismob(src.loc))
 		var/mob/H = src.loc
-		H.update_inv_l_hand()
-		H.update_inv_r_hand()
+		H.update_inv_hands()
 
 /obj/item/flashlight/flare/torch/proc/light(mob/user)
 	user.visible_message(SPAN_NOTICE("\The [user] lights \the [src]."),	SPAN_NOTICE("You light \the [src]."))
@@ -188,6 +192,6 @@
 	update_icon()
 
 /obj/item/flashlight/flare/torch/stick/turn_off()
-	visible_message("\The [src] burns out.")
+	visible_message("\The [src] burns out.", visible_message_flags = LOCAL_MESSAGE)
 	new /obj/effect/decal/cleanable/ash(get_turf(src))
 	qdel(src)

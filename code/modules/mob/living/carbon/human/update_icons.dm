@@ -37,8 +37,7 @@ There are several things that need to be remembered:
 		update_inv_shoes()
 		update_inv_w_uniform()
 		update_inv_glasses()
-		update_inv_l_hand()
-		update_inv_r_hand()
+		update_inv_hands()
 		update_inv_belt()
 		update_inv_wear_id()
 		update_inv_l_ear()
@@ -67,13 +66,11 @@ There are several things that need to be remembered:
 	it manually:
 		e.g.
 		update_inv_head(0)
-		update_inv_l_hand(0)
-		update_inv_r_hand()		//<---calls update_icon()
+		update_inv_hands() <--- calls update_icon
 
 	or equivalently:
 		update_inv_head(0)
-		update_inv_l_hand(0)
-		update_inv_r_hand(0)
+		update_inv_hands(0)
 		update_icon()
 
 >	If you need to update all overlays you can use regenerate_icons(). it works exactly like update_clothing used to.
@@ -90,15 +87,33 @@ There are several things that need to be remembered:
 #define GET_TAIL_LAYER (dir == NORTH ? TAIL_NORTH_LAYER : TAIL_SOUTH_LAYER)
 #define GET_TAIL_ACC_LAYER (dir == NORTH ? TAIL_NORTH_ACC_LAYER : TAIL_SOUTH_ACC_LAYER)
 
-/proc/overlay_image(icon, icon_state,color, flags, plane, layer)
+/proc/overlay_image(icon, icon_state,color, flags, plane, layer, atom/plane_context = null)
 	var/image/ret = image(icon,icon_state)
 	ret.color = color
 	ret.appearance_flags = PIXEL_SCALE | flags
 	if(plane)
-		ret.plane = plane
+		SET_PLANE_EXPLICIT(ret, plane, plane_context)
 	if(layer)
 		ret.layer = layer
 	return ret
+
+/proc/append_overlay_with_plane_siblings(list/target, overlay, list/plane_sibling_order = null, var/mob/living/carbon/human/H = null)
+	if(!target || !overlay)
+		return
+	if(islist(overlay))
+		for(var/entry in overlay)
+			append_overlay_with_plane_siblings(target, entry, plane_sibling_order, H)
+		return
+	if(!istype(overlay, /image))
+		target += overlay
+		return
+	var/image/I = overlay
+	if(I.generate_mob_emissive_blocker && H)
+		I.ReplacePlaneOverlayBlocker(H)
+	target += order_worn_overlay(I, plane_sibling_order, H)
+	if(LAZYLEN(I.plane_overlay_siblings))
+		for(var/sibling in I.plane_overlay_siblings)
+			append_overlay_with_plane_siblings(target, sibling, plane_sibling_order, H)
 
 // Updates overlays from overlays_raw.
 /mob/living/carbon/human/update_icon()
@@ -109,24 +124,28 @@ There are several things that need to be remembered:
 	var/draw_specific_icon = (!lying || species.prone_icon)
 
 	if(update_lying && draw_specific_icon)
-		update_inv_l_hand(FALSE)
-		update_inv_r_hand(FALSE)
+		update_inv_hands(FALSE)
 
 	update_hud()		//TODO: remove the need for this
 
 	if(cloaked)
 		icon = 'icons/mob/human.dmi'
 		icon_state = "body_cloaked"
-		SetOverlays(list(overlays_raw[L_HAND_LAYER], overlays_raw[R_HAND_LAYER]))
+		var/list/cloaked_overlays = list()
+		var/list/plane_sibling_order = list("order" = 0)
+		append_overlay_with_plane_siblings(cloaked_overlays, overlays_raw[L_HAND_LAYER], plane_sibling_order, src)
+		append_overlay_with_plane_siblings(cloaked_overlays, overlays_raw[R_HAND_LAYER], plane_sibling_order, src)
+		SetOverlays(cloaked_overlays)
 	else
 		var/list/ovr = list()
+		var/list/plane_sibling_order = list("order" = 0)
 		if (icon != stand_icon)
 			icon = stand_icon
 
 		// We manually add each element instead of just using Copy() so that lists are appended instead of inserted.
 		for (var/item in overlays_raw)
 			if (item)
-				ovr += item
+				append_overlay_with_plane_siblings(ovr, item, plane_sibling_order, src)
 
 		if(species.has_floating_eyes)
 			ovr += species.get_eyes(src)
@@ -252,9 +271,9 @@ There are several things that need to be remembered:
 	switch(slot_str)
 		if(slot_back_str)
 			return WORN_BACK
-		if(slot_l_hand_str)
+		if(BP_L_HAND)
 			return WORN_LHAND
-		if(slot_r_hand_str)
+		if(BP_R_HAND)
 			return WORN_RHAND
 		if(slot_wear_id_str)
 			return WORN_ID
@@ -369,13 +388,7 @@ There are several things that need to be remembered:
 
 		SSicon_cache.human_icon_cache[icon_key] = base_icon
 
-	for(var/obj/item/organ/external/part in organs)
-		part.cut_additional_images(src)
-		var/list/add_images = part.get_additional_images(src)
-		if(add_images)
-			AddOverlays(add_images, ATOM_ICON_CACHE_PROTECTED)
-	UpdateOverlays()
-
+	update_body_additional_images()
 	//END CACHED ICON GENERATION.
 	stand_icon.Blend(base_icon,ICON_OVERLAY)
 
@@ -384,6 +397,28 @@ There are several things that need to be remembered:
 
 	if(update_icons)
 		update_icon()
+
+/mob/living/carbon/human/proc/update_body_additional_images()
+	for(var/obj/item/organ/external/part in organs)
+		if(isnull(part))
+			continue
+		part.cut_additional_images(src)
+		var/list/add_images = part.get_additional_images(src)
+		if(add_images)
+			part.additional_images = add_images.Copy()
+			AddOverlays(add_images, ATOM_ICON_CACHE_PROTECTED)
+	UpdateOverlays()
+
+/mob/living/carbon/human/proc/reoffset_mob_overlays_for_z()
+	reoffset_mob_overlay_for_z(overlays_raw, src)
+
+/mob/living/carbon/human/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents = TRUE)
+	if(!same_z_layer && !QDELETED(src))
+		reoffset_mob_overlays_for_z()
+	. = ..()
+	if(!same_z_layer && !QDELETED(src))
+		// Limb/internal-organ emissives live in the protected overlay cache, outside the normal update_icon() rebuild.
+		update_body_additional_images()
 
 /mob/living/carbon/human/proc/update_underwear(update_icons = TRUE)
 	overlays_raw[UNDERWEAR_LAYER] = list()
@@ -455,8 +490,6 @@ There are several things that need to be remembered:
 	//Reset our hair
 	overlays_raw[HAIR_LAYER] = null
 	overlays_raw[HAIR_LAYER_ALT] = null
-	overlays_raw[HAIR_LAYER_EMISSIVE] = null
-	overlays_raw[HAIR_LAYER_ALT_EMISSIVE] = null
 
 	var/obj/item/organ/external/head/head_organ = get_organ(BP_HEAD)
 	if(!head_organ || head_organ.is_stump() )
@@ -483,13 +516,11 @@ There are several things that need to be remembered:
 			set_light(0)
 
 	var/hair_layer = species.use_alt_hair_layer ? HAIR_LAYER_ALT : HAIR_LAYER
-	overlays_raw[hair_layer] = hair_icon
-
-	if(has_visible_hair)
-		var/datum/sprite_accessory/hair_style = GLOB.hair_styles_list[h_style]
-		if(hair_style)
-			var/hair_emissive_layer = species.use_alt_hair_layer ? HAIR_LAYER_ALT_EMISSIVE : HAIR_LAYER_EMISSIVE
-			overlays_raw[hair_emissive_layer] = emissive_blocker(hair_icon, hair_style.icon_state, MOB_SHADOW_UPPER_LAYER)
+	var/image/hair_overlay = image(hair_icon)
+	hair_overlay.appearance_flags = PIXEL_SCALE
+	// The finished icon includes facial hair even when head hair is hidden.
+	hair_overlay.ReplacePlaneOverlayBlocker(src)
+	overlays_raw[hair_layer] = hair_overlay
 
 	if(update_icons)
 		update_icon()
@@ -553,8 +584,7 @@ There are several things that need to be remembered:
 	update_inv_belt(FALSE)
 	update_inv_back(FALSE)
 	update_inv_wear_suit(FALSE)
-	update_inv_r_hand(FALSE)
-	update_inv_l_hand(FALSE)
+	update_inv_hands(FALSE)
 	update_inv_handcuffed(FALSE)
 	update_inv_legcuffed(FALSE)
 	update_inv_pockets(FALSE)
@@ -1035,6 +1065,7 @@ There are several things that need to be remembered:
 		return
 
 	overlays_raw[FACEMASK_LAYER] = null
+	overlays_raw[FACEMASK_LAYER_ALT] = null
 	if(check_draw_mask())
 		var/mob_icon
 		var/mob_state
@@ -1059,7 +1090,7 @@ There are several things that need to be remembered:
 			mob_icon = 'icons/mob/mask.dmi'
 			mob_state = wear_mask.icon_state
 
-		overlays_raw[FACEMASK_LAYER] = wear_mask.get_mob_overlay(src, mob_icon, mob_state, slot_wear_mask_str)
+		overlays_raw[wear_mask.mob_wear_layer] = wear_mask.get_mob_overlay(src, mob_icon, mob_state, slot_wear_mask_str)
 
 	if (recurse)
 		update_inv_head(FALSE, FALSE)
@@ -1109,6 +1140,7 @@ There are several things that need to be remembered:
 
 
 /mob/living/carbon/human/update_hud()	//TODO: do away with this if possible
+	hud_used?.update_gun_actions()
 	if(client)
 		client.screen |= contents
 		if(hud_used)
@@ -1117,19 +1149,16 @@ There are several things that need to be remembered:
 
 //update whether handcuffs appears on our hud.
 /mob/living/carbon/proc/update_hud_hands()
-	if(hud_used?.l_hand_hud_object)
-		hud_used.l_hand_hud_object.update_icon()
-	if(hud_used?.r_hand_hud_object)
-		hud_used.r_hand_hud_object.update_icon()
+	if(hud_used)
+		for(var/atom/movable/screen/bp in hud_used.hand_hud_objects)
+			bp.update_icon()
 
 /mob/living/carbon/human/update_inv_handcuffed(var/update_icons=1)
 	if (QDELETED(src))
 		return
 
 	if(handcuffed)
-		drop_r_hand()
-		drop_l_hand()
-		stop_pulling()	//TODO: should be handled elsewhere
+		drop_held_items()
 
 		var/image/standing
 		if(handcuffed.icon_override)
@@ -1173,81 +1202,57 @@ There are several things that need to be remembered:
 	if(update_icons)
 		update_icon()
 
-/mob/living/carbon/human/update_inv_l_hand(update_icons = TRUE)
+/mob/living/carbon/human/update_inv_hands(update_icons = TRUE)
+	hud_used?.update_gun_actions()
 	if (QDELETED(src))
 		return
+	..()
 
+	held_item_overlays = list()
+	// Clear each side once; empty or additional slots must not erase other hands.
+	overlays_raw[L_HAND_LAYER] = list()
+	overlays_raw[R_HAND_LAYER] = list()
+	for(var/bp in held_item_slots)
+		var/datum/inventory_slot/inv_slot = held_item_slots[bp]
+		var/obj/item/held = inv_slot?.holding
+		var/mode = get_held_item_slot_side(bp)
+		var/sprite_slot = inv_slot?.overlay_slot || mode
+		var/wornflag = mode == BP_L_HAND ? WORN_LHAND : WORN_RHAND
+		var/layer = mode == BP_L_HAND ? L_HAND_LAYER : R_HAND_LAYER
 
-	if(l_hand)
-		var/mob_icon
-		var/mob_state = l_hand.item_state || l_hand.icon_state
+		if(istype(held))
+			var/mob_icon
+			var/mob_state = held.item_state || held.icon_state
 
-		if(l_hand.contained_sprite)
-			if(l_hand.icon_override)
-				mob_icon = l_hand.icon_override
-			else if(l_hand.sprite_sheets && l_hand.sprite_sheets[GET_BODY_TYPE])
-				mob_icon = l_hand.sprite_sheets[GET_BODY_TYPE]
+			var/custom_state = LAZYACCESS(held.item_state_slots, sprite_slot) || LAZYACCESS(held.item_state_slots, mode)
+			if(held.contained_sprite)
+				if(held.icon_override)
+					mob_icon = held.icon_override
+				else if(held.sprite_sheets && held.sprite_sheets[GET_BODY_TYPE])
+					mob_icon = held.sprite_sheets[GET_BODY_TYPE]
+				else
+					mob_icon = held.icon
+				held.auto_adapt_species(src)
+				if(custom_state)
+					mob_state = "[custom_state][wornflag]"
+				else
+					mob_state = "[UNDERSCORE_OR_NULL(held.icon_species_in_hand ? held.icon_species_tag : null)][held.item_state][wornflag]"
 			else
-				mob_icon = l_hand.icon
-			l_hand.auto_adapt_species(src)
-			if(l_hand.item_state_slots && l_hand.item_state_slots[slot_l_hand_str])
-				mob_state = "[l_hand.item_state_slots[slot_l_hand_str]][WORN_LHAND]"
-			else
-				mob_state = "[UNDERSCORE_OR_NULL(l_hand.icon_species_in_hand ? l_hand.icon_species_tag : null)][l_hand.item_state][WORN_LHAND]"
-		else
-			if(l_hand.item_state_slots && l_hand.item_state_slots[slot_l_hand_str])
-				mob_state = l_hand.item_state_slots[slot_l_hand_str]
+				if(custom_state)
+					mob_state = custom_state
 
-			if(l_hand.item_icons && (slot_l_hand_str in l_hand.item_icons))
-				mob_icon = l_hand.item_icons[slot_l_hand_str]
-			else if(l_hand.icon_override)
-				mob_icon = l_hand.icon_override
-				mob_state += WORN_LHAND
-			else
-				mob_icon = INV_L_HAND_DEF_ICON
+				if(LAZYACCESS(held.item_icons, sprite_slot) || LAZYACCESS(held.item_icons, mode))
+					mob_icon = LAZYACCESS(held.item_icons, sprite_slot) || held.item_icons[mode]
+				else if(held.icon_override)
+					mob_icon = held.icon_override
+					mob_state += wornflag
+				else
+					mob_icon = mode == BP_L_HAND ? INV_L_HAND_DEF_ICON : INV_R_HAND_DEF_ICON
 
-		overlays_raw[L_HAND_LAYER] = l_hand.get_mob_overlay(src, mob_icon, mob_state, slot_l_hand_str)
-	else
-		overlays_raw[L_HAND_LAYER] = null
-
-	if(update_icons)
-		update_icon(TRUE)
-
-/mob/living/carbon/human/update_inv_r_hand(update_icons = TRUE)
-	if (QDELETED(src))
-		return
-
-	if(r_hand)
-		var/mob_icon
-		var/mob_state = r_hand.item_state || r_hand.icon_state
-
-		if(r_hand.contained_sprite)
-			if(r_hand.icon_override)
-				mob_icon = r_hand.icon_override
-			else if(r_hand.sprite_sheets && r_hand.sprite_sheets[GET_BODY_TYPE])
-				mob_icon = r_hand.sprite_sheets[GET_BODY_TYPE]
-			else
-				mob_icon = r_hand.icon
-			r_hand.auto_adapt_species(src)
-			if(r_hand.item_state_slots && r_hand.item_state_slots[slot_r_hand_str])
-				mob_state = "[r_hand.item_state_slots[slot_r_hand_str]][WORN_RHAND]"
-			else
-				mob_state = "[UNDERSCORE_OR_NULL(r_hand.icon_species_in_hand ? r_hand.icon_species_tag : null)][r_hand.item_state][WORN_RHAND]"
-		else
-			if(r_hand.item_state_slots && r_hand.item_state_slots[slot_r_hand_str])
-				mob_state = r_hand.item_state_slots[slot_r_hand_str]
-
-			if(r_hand.item_icons && (slot_r_hand_str in r_hand.item_icons))
-				mob_icon = r_hand.item_icons[slot_r_hand_str]
-			else if(r_hand.icon_override)
-				mob_icon = r_hand.icon_override
-				mob_state += WORN_RHAND
-			else
-				mob_icon = INV_R_HAND_DEF_ICON
-
-		overlays_raw[R_HAND_LAYER] = r_hand.get_mob_overlay(src, mob_icon, mob_state, slot_r_hand_str)
-	else
-		overlays_raw[R_HAND_LAYER] = null
+			var/hand_overlay = held.get_mob_overlay(src, mob_icon, mob_state, mode)
+			if(hand_overlay)
+				held_item_overlays[bp] = hand_overlay
+				overlays_raw[layer] += hand_overlay
 
 	if(update_icons)
 		update_icon(TRUE)

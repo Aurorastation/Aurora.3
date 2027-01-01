@@ -177,6 +177,15 @@
 	if(istype(target, /obj/item/radio/headset/circuitry))
 		var/obj/item/radio/headset/circuitry/headset = target
 		return headset.get_cloneable_assembly()
+	if(istype(target, /obj/item/clothing))
+		var/obj/item/clothing/clothing = target
+		return clothing.IC
+	if(istype(target, /obj/item/assembly/electronic_assembly))
+		var/obj/item/assembly/electronic_assembly/device = target
+		return device.EA
+	if(istype(target, /obj/item/implant/integrated_circuit))
+		var/obj/item/implant/integrated_circuit/implant = target
+		return implant.IC
 
 	return null
 
@@ -255,6 +264,10 @@
 			to_chat(user, SPAN_WARNING("That cloning blueprint does not contain a valid circuits list."))
 		return FALSE
 
+	if(ispath(assembly_path, /obj/item/electronic_assembly/clothing) && !imported_blueprint["host_type"])
+		if(user)
+			to_chat(user, SPAN_WARNING("This old wearable blueprint does not identify its clothing or headset. Export it again from the original item before importing it."))
+		return FALSE
 
 	var/new_metal_cost = 0
 	try
@@ -605,11 +618,7 @@
 	var/obj/item/new_clone = null
 
 	if(live_scan_to_print && !QDELETED(live_scan_to_print))
-		if(istype(live_host_to_print, /obj/item/radio/headset/circuitry) && !QDELETED(live_host_to_print))
-			var/obj/item/radio/headset/circuitry/headset = live_host_to_print
-			new_clone = headset.clone_with_integrated_assembly(get_turf(src), src, live_scan_to_print)
-		else
-			new_clone = clone_assembly(live_scan_to_print, get_turf(src))
+		new_clone = clone_assembly(live_scan_to_print, get_turf(src))
 	else if(blueprint_to_print)
 		new_clone = clone_assembly_from_blueprint(blueprint_to_print, get_turf(src))
 
@@ -714,6 +723,9 @@
 			circuit_map[source_circuit] = clone_circuit
 			used_clone_builtins += clone_circuit
 			break
+		if(!circuit_map[source_circuit])
+			return FALSE
+	return TRUE
 
 
 /obj/item/integrated_circuit_printer/proc/copy_assembly_into_existing(obj/item/electronic_assembly/source, obj/item/electronic_assembly/clone)
@@ -726,7 +738,8 @@
 	clone.update_icon()
 
 	var/list/circuit_map = list()
-	map_builtin_circuits(source, clone, circuit_map)
+	if(!map_builtin_circuits(source, clone, circuit_map))
+		return FALSE
 
 	for(var/obj/item/integrated_circuit/source_circuit in source.contents)
 		if(!source_circuit.removable)
@@ -765,13 +778,53 @@
 	if(!source || !location)
 		return null
 
-	var/obj/item/electronic_assembly/clone = new source.type(location, TRUE)
-
-	if(!copy_assembly_into_existing(source, clone))
+	var/obj/item/source_host = source.get_assembly_holder()
+	var/host_path = source_host && source_host != source ? source_host.type : null
+	var/obj/item/clone = create_clone_shell(source.type, location, host_path)
+	if(!clone)
+		return null
+	if(!copy_assembly_into_existing(source, resolve_cloneable_assembly(clone)))
 		qdel(clone)
 		return null
-
+	finish_clone_host(clone)
 	return clone
+
+/// Create the final item first, so every built-in circuit exists before wiring is restored.
+/obj/item/integrated_circuit_printer/proc/create_clone_shell(assembly_path, atom/location, host_path)
+	if(!host_path)
+		if(ispath(assembly_path, /obj/item/electronic_assembly/device))
+			host_path = /obj/item/assembly/electronic_assembly
+		else if(ispath(assembly_path, /obj/item/electronic_assembly/implant))
+			host_path = /obj/item/implant/integrated_circuit
+		else if(ispath(assembly_path, /obj/item/electronic_assembly/clothing))
+			// The assembly size cannot identify which garment an old blueprint used.
+			return null
+	if(host_path && !ispath(host_path, /obj/item/radio/headset/circuitry) && !ispath(host_path, /obj/item/clothing) && !ispath(host_path, /obj/item/assembly/electronic_assembly) && !ispath(host_path, /obj/item/implant/integrated_circuit))
+		return null
+	var/obj/item/clone
+	if(host_path)
+		clone = new host_path(location, TRUE)
+	else
+		clone = new assembly_path(location, TRUE)
+	var/obj/item/electronic_assembly/assembly = resolve_cloneable_assembly(clone)
+	if(!assembly || assembly.type != assembly_path)
+		qdel(clone)
+		return null
+	return clone
+
+/obj/item/integrated_circuit_printer/proc/finish_clone_host(obj/item/host)
+	var/obj/item/electronic_assembly/assembly = resolve_cloneable_assembly(host)
+	if(!assembly || host == assembly)
+		return
+	host.name = assembly.name
+	if(istype(host, /obj/item/clothing) || istype(host, /obj/item/radio/headset/circuitry))
+		host.action_button_name = "Activate [capitalize_first_letters(host.name)]"
+	if(istype(host, /obj/item/radio/headset/circuitry))
+		var/obj/item/radio/headset/circuitry/headset = host
+		headset.refresh_headset_sprite()
+		headset.refresh_radio_state()
+	else
+		host.update_icon()
 
 
 /obj/item/integrated_circuit_printer/proc/copy_cloned_links(list/source_pins, list/target_pins, list/circuit_map)
@@ -812,7 +865,7 @@
 		var/list/new_list = list()
 
 		for(var/entry in source_list)
-			var/associated_value = source_list[entry]
+			var/associated_value = isnum(entry) || isnull(entry) ? null : source_list[entry]
 			if(!isnull(associated_value))
 				new_list[ic_copy_clone_value(entry)] = ic_copy_clone_value(associated_value)
 			else
@@ -832,7 +885,7 @@
 		var/list/new_list = list()
 
 		for(var/entry in source_list)
-			var/associated_value = source_list[entry]
+			var/associated_value = isnum(entry) || isnull(entry) ? null : source_list[entry]
 			if(!isnull(associated_value))
 				new_list[make_saveable_clone_value(entry)] = make_saveable_clone_value(associated_value)
 			else
@@ -949,6 +1002,9 @@
 		if(istype(source_circuit, /obj/item/integrated_circuit/memory/constant))
 			var/obj/item/integrated_circuit/memory/constant/C = source_circuit
 			circuit_data["constant_data"] = make_saveable_clone_value(C.data)
+		if(istype(source_circuit, /obj/item/integrated_circuit/debug/one_shot_pulse))
+			var/obj/item/integrated_circuit/debug/one_shot_pulse/latch = source_circuit
+			circuit_data["has_fired"] = latch.has_fired
 
 		circuits += list(circuit_data)
 
@@ -958,11 +1014,15 @@
 	blueprint["name"] = source.name
 	blueprint["detail_color"] = source.detail_color
 	blueprint["circuits"] = circuits
+	if(!host)
+		host = source.get_assembly_holder()
 	if(istype(host, /obj/item/radio/headset/circuitry))
 		var/obj/item/radio/headset/circuitry/headset = host
 		var/host_type = headset.get_clone_host_type()
 		if(host_type && ispath(host_type, /obj/item))
 			blueprint["host_type"] = "[host_type]"
+	else if(host != source && resolve_cloneable_assembly(host) == source)
+		blueprint["host_type"] = "[host.type]"
 
 	return blueprint
 
@@ -979,7 +1039,7 @@
 
 
 /obj/item/integrated_circuit_printer/proc/get_blueprint_pin(obj/item/integrated_circuit/circuit, group, pin_index)
-	if(!circuit || !group || !pin_index)
+	if(!circuit || !group || !isnum(pin_index) || pin_index < 1 || pin_index != round(pin_index))
 		return null
 
 	if(group == "inputs")
@@ -1015,7 +1075,7 @@
 			var/linked_group = link_data["group"]
 			var/linked_pin_index = link_data["pin"]
 
-			if(!linked_circuit_index || linked_circuit_index > new_circuits.len)
+			if(!isnum(linked_circuit_index) || linked_circuit_index < 1 || linked_circuit_index != round(linked_circuit_index) || linked_circuit_index > new_circuits.len)
 				continue
 
 			var/obj/item/integrated_circuit/linked_circuit = new_circuits[linked_circuit_index]
@@ -1058,16 +1118,19 @@
 	var/list/new_circuits = list()
 	var/list/used_builtins = list()
 	var/list/circuit_blueprints = blueprint["circuits"]
+	new_circuits.len = length(circuit_blueprints)
 
 	// Build an index-aligned list that mirrors the blueprint circuit order.
 	// Removable circuits are newly printed. Built-in circuits are mapped to the
 	// clone assembly's existing non-removable circuits so links to built-ins survive.
-	for(var/list/circuit_data in circuit_blueprints)
+	for(var/i = 1 to length(circuit_blueprints))
+		var/list/circuit_data = circuit_blueprints[i]
+		if(!islist(circuit_data))
+			return FALSE
 		var/circuit_path = text2path(circuit_data["type"])
 
 		if(!circuit_path || !ispath(circuit_path, /obj/item/integrated_circuit))
-			new_circuits += null
-			continue
+			return FALSE
 
 		var/obj/item/integrated_circuit/new_circuit = null
 
@@ -1079,6 +1142,8 @@
 			clone.force_add_circuit(new_circuit)
 		else
 			new_circuit = find_matching_blueprint_builtin(clone, circuit_path, used_builtins)
+			if(!new_circuit)
+				return FALSE
 
 		if(new_circuit)
 			apply_blueprint_pin_data(circuit_data["inputs"], new_circuit.inputs)
@@ -1089,8 +1154,12 @@
 				var/obj/item/integrated_circuit/memory/constant/C = new_circuit
 				C.data = circuit_data["constant_data"]
 				C.accepting_refs = FALSE
+			if(istype(new_circuit, /obj/item/integrated_circuit/debug/one_shot_pulse))
+				var/obj/item/integrated_circuit/debug/one_shot_pulse/latch = new_circuit
+				var/datum/integrated_io/fired_output = latch.outputs[1]
+				latch.has_fired = ("has_fired" in circuit_data) ? circuit_data["has_fired"] : fired_output.data
 
-		new_circuits += new_circuit
+		new_circuits[i] = new_circuit
 
 	// Apply links by blueprint index. Because new_circuits is index-aligned,
 	// links to removable circuits and built-in circuits both resolve correctly.
@@ -1116,43 +1185,13 @@
 		return null
 
 	var/host_path = text2path(blueprint["host_type"])
-	if(host_path && ispath(host_path, /obj/item))
-		// Some host items, such as circuitry headsets, need their own clone helper to
-		// create and attach the internal assembly correctly. A raw new host may not
-		// have a cloneable assembly available yet, which caused imported headset
-		// blueprints to decode successfully but fail at print completion.
-		if(ispath(host_path, /obj/item/radio/headset/circuitry))
-			var/obj/item/radio/headset/circuitry/source_headset = new host_path(src)
-			var/obj/item/electronic_assembly/source_assembly = new assembly_path(src, TRUE)
-
-			if(copy_assembly_into_existing_from_blueprint(blueprint, source_assembly))
-				var/obj/item/cloned_host = source_headset.clone_with_integrated_assembly(location, src, source_assembly)
-				qdel(source_assembly)
-				qdel(source_headset)
-				return cloned_host
-
-			qdel(source_assembly)
-			qdel(source_headset)
-			return null
-
-		var/obj/item/host = new host_path(location)
-
-		if(istype(host, /obj/item/radio/headset/circuitry))
-			var/obj/item/radio/headset/circuitry/headset = host
-			var/obj/item/electronic_assembly/host_assembly = headset.get_cloneable_assembly()
-			if(istype(host_assembly))
-				if(copy_assembly_into_existing_from_blueprint(blueprint, host_assembly))
-					return host
-
-		qdel(host)
+	var/obj/item/clone = create_clone_shell(assembly_path, location, host_path)
+	if(!clone)
 		return null
-
-	var/obj/item/electronic_assembly/clone = new assembly_path(location, TRUE)
-
-	if(!copy_assembly_into_existing_from_blueprint(blueprint, clone))
+	if(!copy_assembly_into_existing_from_blueprint(blueprint, resolve_cloneable_assembly(clone)))
 		qdel(clone)
 		return null
-
+	finish_clone_host(clone)
 	return clone
 
 

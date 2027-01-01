@@ -1,6 +1,6 @@
 /obj/outfit/admin/ert/tcaf
 	name = "TCAF Republic Espatiers Legionnaire"
-	uniform = /obj/item/clothing/under/tcaf/espatier
+	uniform = /obj/item/clothing/under/tcaf/crew/espatier
 	suit = /obj/item/clothing/suit/space/void/tcaf
 	head = /obj/item/clothing/head/helmet/space/void/tcaf
 	gloves = /obj/item/clothing/gloves/tcaf
@@ -24,6 +24,8 @@
 	)
 	species_shoes = list(
 		SPECIES_UNATHI = /obj/item/clothing/shoes/jackboots/toeless,
+		SPECIES_UNATHI_URAWANI = /obj/item/clothing/shoes/jackboots/toeless,
+		SPECIES_UNATHI_ZIRALIXI = /obj/item/clothing/shoes/jackboots/toeless,
 		SPECIES_TAJARA = /obj/item/clothing/shoes/jackboots/toeless,
 		SPECIES_TAJARA_MSAI = /obj/item/clothing/shoes/jackboots/toeless,
 		SPECIES_TAJARA_ZHAN = /obj/item/clothing/shoes/jackboots/toeless,
@@ -36,20 +38,20 @@
 /obj/outfit/admin/ert/tcaf/post_equip(mob/living/carbon/human/H, visualsOnly)
 	. = ..()
 	if(isvaurca(H))
-		H.equip_to_slot_or_del(new /obj/item/clothing/mask/gas/vaurca/tactical(H), slot_wear_mask)
+		H.equip_to_slot_or_del(new /obj/item/clothing/mask/gas/vaurca/tactical(H), slot_wear_mask_str)
 		var/obj/item/organ/internal/vaurca/preserve/preserve = H.internal_organs_by_name[BP_PHORON_RESERVE]
 		H.internal = preserve
 		H.internals.icon_state = "internal1"
-		H.equip_or_collect(new /obj/item/reagent_containers/food/snacks/koisbar, slot_in_backpack)
+		H.equip_or_collect(new /obj/item/reagent_containers/food/snacks/koisbar, slot_in_backpack_str)
 		var/obj/item/organ/B = new /obj/item/organ/internal/augment/hiveshield(H)
 		var/obj/item/organ/external/affectedB = H.get_organ(B.parent_organ)
 		B.replaced(H, affectedB)
 		H.update_body()
 	if(isoffworlder(H))
-		H.equip_or_collect(new /obj/item/storage/pill_bottle/rmt, slot_in_backpack)
+		H.equip_or_collect(new /obj/item/storage/pill_bottle/rmt, slot_in_backpack_str)
 	if(H?.shoes)
 		var/obj/item/clothing/shoes/magboots/boots = new(H)
-		H.equip_to_slot_if_possible(boots, slot_shoes)
+		H.equip_to_slot_if_possible(boots, slot_shoes_str)
 
 /obj/outfit/admin/ert/tcaf/get_id_access(mob/living/carbon/human/H)
 	return get_distress_access()
@@ -61,6 +63,8 @@
 	gloves = /obj/item/clothing/gloves/latex/nitrile
 	species_gloves = list(
 		SPECIES_UNATHI = /obj/item/clothing/gloves/latex/nitrile/unathi,
+		SPECIES_UNATHI_URAWANI = /obj/item/clothing/gloves/latex/nitrile/unathi,
+		SPECIES_UNATHI_ZIRALIXI = /obj/item/clothing/gloves/latex/nitrile/unathi,
 		SPECIES_TAJARA = /obj/item/clothing/gloves/latex/nitrile/tajara,
 		SPECIES_TAJARA_MSAI = /obj/item/clothing/gloves/latex/nitrile/tajara,
 		SPECIES_TAJARA_ZHAN = /obj/item/clothing/gloves/latex/nitrile/tajara,
@@ -98,6 +102,8 @@
 	gloves = /obj/item/clothing/gloves/yellow
 	species_gloves = list(
 		SPECIES_UNATHI = /obj/item/clothing/gloves/yellow/specialu,
+		SPECIES_UNATHI_URAWANI = /obj/item/clothing/gloves/yellow/specialu,
+		SPECIES_UNATHI_ZIRALIXI = /obj/item/clothing/gloves/yellow/specialu,
 		SPECIES_TAJARA = /obj/item/clothing/gloves/yellow/specialt,
 		SPECIES_TAJARA_MSAI = /obj/item/clothing/gloves/yellow/specialt,
 		SPECIES_TAJARA_ZHAN = /obj/item/clothing/gloves/yellow/specialt,
@@ -120,4 +126,4 @@
 
 /obj/outfit/admin/ert/tcaf/officer
 	name = "TCAF Republic Espatiers Officer"
-	accessory = /obj/item/clothing/accessory/tcaf/astrarch
+	accessory = /obj/item/clothing/accessory/tcaf/medallion/astrarch

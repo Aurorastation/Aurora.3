@@ -131,7 +131,10 @@ function remove_verb(v) {
   var verb_to_remove = v; // to_remove = [verb:category, verb:name]
   for (var i = verbs.length - 1; i >= 0; i--) {
     var part_to_remove = verbs[i];
-    if (part_to_remove[1] == verb_to_remove[1]) {
+    if (
+      part_to_remove[0] == verb_to_remove[0] &&
+      part_to_remove[1] == verb_to_remove[1]
+    ) {
       verbs.splice(i, 1);
     }
   }
@@ -176,11 +179,12 @@ function verbs_cat_check(cat) {
   }
 }
 
-function findVerbindex(name, verblist) {
+function findVerbindex(verb, verblist) {
   for (var i = 0; i < verblist.length; i++) {
     var part = verblist[i];
-    if (part[1] == name) return i;
+    if (part[0] == verb[0] && part[1] == verb[1]) return i;
   }
+  return -1;
 }
 function wipe_verbs() {
   verbs = [['', '']];
@@ -760,7 +764,7 @@ function add_verb_list(payload) {
       if (split_admin_tabs && splitName[0] === 'Admin') category = splitName[1];
       else category = splitName[0];
     }
-    if (findVerbindex(part[1], verbs)) continue;
+    if (findVerbindex(part, verbs) >= 0) continue;
     if (verb_tabs.includes(category)) {
       verbs.push(part);
       if (current_tab == category) {

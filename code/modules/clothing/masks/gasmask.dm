@@ -55,6 +55,7 @@
 /obj/item/clothing/mask/gas/swat
 	name = "\improper SWAT mask"
 	desc = "A close-fitting tactical mask that can be connected to an air supply."
+	maxhealth = 250
 	icon_state = "swat"
 	item_state = "swat"
 	siemens_coefficient = 0.7
@@ -80,12 +81,6 @@
 	item_state = "monkeymask"
 	body_parts_covered = HEAD|FACE|EYES
 
-/obj/item/clothing/mask/gas/sexymime
-	name = "sexy mime mask"
-	desc = "A traditional female mime's mask."
-	icon_state = "sexymime"
-	item_state = "sexymime"
-
 /obj/item/clothing/mask/gas/cyborg
 	name = "cyborg visor"
 	desc = "Beep boop"
@@ -101,6 +96,7 @@
 /obj/item/clothing/mask/gas/tactical
 	name = "tactical mask"
 	desc = "A compact carbon-fiber respirator covering the mouth and nose to protect against the inhalation of smoke and other harmful gasses."
+	maxhealth = 250
 	icon_state = "fullgas"
 	item_state = "fullgas"
 	w_class = WEIGHT_CLASS_SMALL

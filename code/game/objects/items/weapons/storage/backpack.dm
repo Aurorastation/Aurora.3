@@ -88,7 +88,7 @@
 	if (!..())
 		return 0
 
-	if(species_restricted && ishuman(M) && !(slot in list(slot_l_hand, slot_r_hand)))
+	if(species_restricted && ishuman(M) && !(slot in list(BP_L_HAND, BP_R_HAND)))
 		var/exclusive = null
 		var/wearable = null
 		var/mob/living/carbon/human/H = M
@@ -104,7 +104,7 @@
 				if(H.species.get_bodytype() in species_restricted)
 					wearable = 1
 
-			if(!wearable && !(slot in list(slot_l_store, slot_r_store, slot_s_store)))
+			if(!wearable && !(slot in list(slot_l_store_str, slot_r_store_str, slot_s_store_str)))
 				to_chat(H, SPAN_DANGER("Your species cannot wear [src]."))
 				return 0
 	return 1
@@ -135,6 +135,8 @@
 	if(slot == slot_back_str && attached_bag)
 		var/image/over = overlay_image(attached_bag.icon, "[attached_bag.icon_state]_[attached_icon]_ba", attached_bag.color)
 		I.AddOverlays(over)
+	if(slot == slot_back_str && blocks_emissive != EMISSIVE_BLOCK_NONE)
+		I.ReplacePlaneOverlayBlocker(H)
 	return I
 
 /obj/item/storage/backpack/AltClick(mob/user)
@@ -160,7 +162,7 @@
 		var/mob/M = loc
 		if(!istype(M))
 			return TRUE //not equipped
-		if(!worn_access && (slot_flags & SLOT_BACK) && M.get_equipped_item(slot_back) == src)
+		if(!worn_access && (slot_flags & SLOT_BACK) && M.get_equipped_item(slot_back_str) == src)
 			if(!no_message)
 				to_chat(M, SPAN_WARNING("You cannot access the contents of \the [src] while it is on your back!"))
 				if(use_sound)
@@ -1066,6 +1068,8 @@
 	var/image/I = ..()
 	var/image/cape_backing = image(mob_icon, null, "[initial(icon_state)]_backing", MOB_SHADOW_LAYER)
 	I.AddOverlays(cape_backing)
+	if(slot == slot_back_str && blocks_emissive != EMISSIVE_BLOCK_NONE)
+		I.ReplacePlaneOverlayBlocker(human)
 	return I
 
 /obj/item/storage/backpack/cloak/sedantis

@@ -11,7 +11,7 @@
  * Queries the user for additional information about the tweak.
  * For example: A color tweak might display a color selection menu to the user
  */
-/datum/gear_tweak/proc/get_metadata(var/user, var/metadata, var/title, var/gear_path)
+/datum/gear_tweak/proc/get_metadata(var/user, var/metadata, var/title, var/gear_path, var/list/all_metadata)
 	return
 
 /**
@@ -58,7 +58,7 @@ Color adjustment
 	..()
 
 /datum/gear_tweak/color/get_contents(var/metadata)
-	return "Color: <span style=\"color:[metadata];font-size:150%\">&#9679;</span>"
+	return "Color: [metadata]"
 
 /datum/gear_tweak/color/get_default()
 	return valid_colors ? valid_colors[1] : COLOR_GRAY
@@ -104,7 +104,7 @@ Alpha adjustment
 GLOBAL_DATUM_INIT(gear_tweak_accent_color, /datum/gear_tweak/color/accent, new())
 
 /datum/gear_tweak/color/accent/get_contents(var/metadata)
-	return "Accent Color: <span style=\"color:[metadata];font-size:150%\">&#9679;</span>"
+	return "Accent Color: [metadata]"
 
 /datum/gear_tweak/color/accent/tweak_item(var/obj/item/I, var/metadata, var/mob/living/carbon/human/H)
 	if(valid_colors && !(metadata in valid_colors))
@@ -286,7 +286,7 @@ GLOBAL_DATUM_INIT(gear_tweak_free_name, /datum/gear_tweak/custom_name, new())
 	if(valid_custom_names)
 		custom_name_input = tgui_input_list(user, "Choose an item name.", "Character Preference", valid_custom_names, metadata)
 	else
-		custom_name_input = strip_html(tgui_input_text(user, "Choose an item name.", "Character Preference", metadata, MAX_LNAME_LEN))
+		custom_name_input = strip_html(tgui_input_text(user, "Choose an item name.", "Character Preference", html_decode(metadata), MAX_LNAME_LEN, encode = FALSE))
 
 	return custom_name_input
 
@@ -325,7 +325,7 @@ GLOBAL_DATUM_INIT(gear_tweak_free_desc, /datum/gear_tweak/custom_desc, new())
 	if(valid_custom_desc)
 		input_description = tgui_input_list(user, "Choose an item description.", "Character Preference", valid_custom_desc, metadata)
 	else
-		input_description = html_encode(STRIP_HTML_FULL(tgui_input_text(user, "Choose an item description.", "Character Preference", metadata, encode = FALSE, multiline = TRUE), MAX_MESSAGE_LEN))
+		input_description = html_encode(STRIP_HTML_FULL(tgui_input_text(user, "Choose an item description.", "Character Preference", html_decode(metadata), encode = FALSE, multiline = TRUE), MAX_MESSAGE_LEN))
 
 	return input_description
 
@@ -352,8 +352,19 @@ Paper Data
 /datum/gear_tweak/paper_data/get_default()
 	return ""
 
-/datum/gear_tweak/paper_data/get_metadata(var/user, var/metadata)
-	return strip_html(tgui_input_text(user, "Choose a pre-written message on the item.", "Pre-written Message", metadata, MAX_PAPER_MESSAGE_LEN))
+/datum/gear_tweak/paper_data/proc/get_preview_background_color(var/gear_path, var/list/all_metadata)
+	var/background_color
+	if(all_metadata)
+		background_color = all_metadata["[GLOB.gear_tweak_free_color_choice]"]
+	if(!background_color && ispath(gear_path, /obj/item/paper))
+		var/obj/item/paper/paper_path = gear_path
+		background_color = initial(paper_path.color)
+	return background_color || COLOR_WHITE
+
+/datum/gear_tweak/paper_data/get_metadata(var/user, var/metadata, var/title, var/gear_path, var/list/all_metadata)
+	var/list/preview_context = get_pencode_preview_context(FALSE, TRUE, TRUE, TRUE, MAX_PAPER_MESSAGE_LEN)
+	preview_context["background_color"] = get_preview_background_color(gear_path, all_metadata)
+	return sanitize(tgui_input_text(user, "Choose a pre-written message on the item.", "Pre-written Message", metadata, MAX_PAPER_MESSAGE_LEN, multiline = TRUE, encode = FALSE, preview_context = preview_context), MAX_PAPER_MESSAGE_LEN, encode = FALSE, extra = FALSE)
 
 /datum/gear_tweak/paper_data/tweak_item(var/obj/item/paper/P, var/metadata, var/mob/living/carbon/human/H)
 	if(!metadata || !istype(P))
@@ -392,6 +403,32 @@ Paper Data
 	BT.id = metadata[1]
 	BT.distance = metadata[2]
 	BT.search_interval = metadata[3] SECONDS
+
+
+/*
+Thermal Insulation
+Added to gear that protects against the cold, see /datum/gear/proc/add_thermal_insulation_tweak()
+*/
+
+GLOBAL_DATUM_INIT(gear_tweak_thermal_insulation, /datum/gear_tweak/thermal_insulation, new())
+
+/datum/gear_tweak/thermal_insulation/get_contents(var/metadata)
+	return "Remove Thermal Insulation"
+
+/datum/gear_tweak/thermal_insulation/get_default()
+	return GEAR_TWEAK_INSULATION_ENABLED
+
+/// There is nothing to ask the user, as this is a checkbox: just flip the current value
+/datum/gear_tweak/thermal_insulation/get_metadata(var/user, var/metadata)
+	return metadata == GEAR_TWEAK_INSULATION_REMOVED ? GEAR_TWEAK_INSULATION_ENABLED : GEAR_TWEAK_INSULATION_REMOVED
+
+/datum/gear_tweak/thermal_insulation/tweak_item(var/obj/item/I, var/metadata, var/mob/living/carbon/human/H)
+	if(metadata != GEAR_TWEAK_INSULATION_REMOVED)
+		return
+	I.remove_thermal_insulation()
+	// Hooded clothing keeps its hood, a separate item with its own insulation, inside itself
+	for(var/obj/item/clothing/head/winterhood/hood in I)
+		hood.remove_thermal_insulation()
 
 
 // Accessory Slot Settings

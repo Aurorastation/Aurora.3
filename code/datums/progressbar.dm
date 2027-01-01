@@ -108,7 +108,7 @@
 	bar = image('icons/effects/effects.dmi', bar_loc, "nothing", HUD_ABOVE_ITEM_LAYER, pixel_x = offset_x)
 	bar.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	bar.alpha = 0
-	bar.plane = HUD_PLANE
+	SET_PLANE_EXPLICIT(bar, ABOVE_HUD_PLANE, user)
 	bar.appearance_flags = KEEP_TOGETHER | APPEARANCE_UI_IGNORE_ALPHA
 
 	backdrop = image(icon, bar_loc, "backdrop")
@@ -205,7 +205,7 @@
 
 /// Removes and re-adds the fill so its filtered appearance updates immediately.
 /datum/progressbar/proc/refresh_fill()
-	if (!fill || !bar)
+	if (!fill || !bar || !goal)
 		return
 	bar.overlays -= fill
 	update_fill(clamp(last_progress / goal, 0, 1))

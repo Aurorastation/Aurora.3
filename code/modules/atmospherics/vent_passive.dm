@@ -3,6 +3,7 @@
 	desc = ""
 	icon = 'icons/atmos/vent_passive.dmi'
 	icon_state = "map_vent"
+	layer = ATMOS_PIPE_LAYER
 
 	connect_types = CONNECT_TYPE_REGULAR|CONNECT_TYPE_SUPPLY|CONNECT_TYPE_SCRUBBER|CONNECT_TYPE_AUX|CONNECT_TYPE_FUEL //connects to all pipes except HE
 
@@ -16,13 +17,14 @@
 	var/obj/structure/machinery/atmospherics/node
 	var/welded = FALSE
 
+/obj/structure/machinery/atmospherics/pipe/vent_passive/uses_undertile()
+	return FALSE
+
 /obj/structure/machinery/atmospherics/pipe/vent_passive/Initialize()
 	initialize_directions = dir
 	. = ..()
 
-/obj/structure/machinery/atmospherics/pipe/vent_passive/hide(var/i)
-	if(istype(loc, /turf/simulated))
-		set_invisibility(i ? 101 : 0)
+/obj/structure/machinery/atmospherics/pipe/vent_passive/on_undertile_updated()
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/vent_passive/mechanics_hints(mob/user, distance, is_adjacent)
@@ -53,7 +55,7 @@
 		var/turf/T = get_turf(src)
 		if(!istype(T))
 			return
-		if(!T.is_plating() && node && node.level == 1 && istype(node, /obj/structure/machinery/atmospherics/pipe))
+		if(T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE && node && node.uses_undertile() && istype(node, /obj/structure/machinery/atmospherics/pipe))
 			return
 		else
 			if(node)
@@ -107,7 +109,7 @@
 			to_chat(user, SPAN_DANGER("\The [WT] must be turned on!"))
 		else if (WT.use(0,user))
 			to_chat(user, SPAN_NOTICE("Now welding the vent."))
-			if(attacking_item.use_tool(src, user, 30, volume = 50))
+			if(attacking_item.use_tool(src, user, get_vent_weld_delay(user), volume = 50))
 				if(!src || !WT.isOn())
 					return TRUE
 				welded = !welded
@@ -143,29 +145,19 @@
 				playsound(loc, 'sound/items/welder_pry.ogg', 50, TRUE)
 				update_icon()
 
-	else if(attacking_item.tool_behaviour == TOOL_WRENCH)
+	else if(attacking_item.tool_behaviour == TOOL_WRENCH || istype(attacking_item, /obj/item/pipewrench))
 		var/turf/T = src.loc
 
-		if(level==1 && isturf(T) && !T.is_plating())
+		if(uses_undertile() && isturf(T) && T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 			to_chat(user, SPAN_WARNING("You must remove the plating first."))
 
-		else if(loc)
-			var/datum/gas_mixture/int_air = return_air()
-			var/datum/gas_mixture/env_air = loc.return_air()
-
-			if((XGM_PRESSURE(int_air)-XGM_PRESSURE(env_air)) > PRESSURE_EXERTED)
-				to_chat(user, SPAN_WARNING("You cannot unwrench \the [src], it is too exerted due to internal pressure."))
-				add_fingerprint(user)
-
-			else
-				to_chat(user, SPAN_NOTICE("You begin to unfasten \the [src]..."))
-
-				if(attacking_item.use_tool(src, user, istype(attacking_item, /obj/item/pipewrench) ? 80 : 40, volume = 50))
-					user.visible_message(SPAN_NOTICE("\The [user] unfastens \the [src]."), \
-											SPAN_NOTICE("You have unfastened \the [src]."), \
-											"You hear a ratchet.")
-					new /obj/item/pipe(loc, make_from=src)
-					qdel(src)
+		else if(loc && attempt_unfasten(attacking_item, user))
+			user.visible_message(SPAN_NOTICE("\The [user] unfastens \the [src]."), \
+									SPAN_NOTICE("You have unfastened \the [src]."), \
+									"You hear a ratchet.")
+			new /obj/item/pipe(loc, make_from=src)
+			qdel(src)
+		return TRUE
 
 	else if(istype(attacking_item, /obj/item/analyzer) && in_range(user, src))
 		var/obj/item/analyzer/A = attacking_item

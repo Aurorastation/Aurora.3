@@ -7,7 +7,7 @@
 
 /mob/living/simple_animal/schlorrgo
 	name = "schlorrgo"
-	desc = "A fat creature native to the world of Hro'zamal."
+	desc = "A fat creature native to the world of Hro'zamal. Its name translates to \"Fat Baby\"."
 	icon = 'icons/mob/npc/schlorrgo.dmi'
 	icon_state = "schlorrgo"
 	icon_living = "schlorrgo"
@@ -142,7 +142,7 @@
 		if(EGG_SCHLORRGO)
 			if(!named)
 				name = "schlorrgo hatchling"
-			desc = "A fat creature native to the world of Hro'zamal. This one just hatched from an egg."
+			desc = "A fat creature native to the world of Hro'zamal. Its name translates to \"Fat Baby\". This one just hatched from an egg."
 			current_size = BABY_SCHLORRGO
 			max_nutrition = 100
 			nutrition_threshold = 80
@@ -159,7 +159,7 @@
 		if(BABY_SCHLORRGO)
 			if(!named)
 				name = "schlorrgo"
-			desc = "A fat creature native to the world of Hro'zamal."
+			desc = "A fat creature native to the world of Hro'zamal.  Its name translates to \"Fat Baby\"."
 			current_size = NORMAL_SCHLORRGO
 			max_nutrition = 200
 			nutrition_threshold = 150
@@ -176,7 +176,7 @@
 		if(NORMAL_SCHLORRGO)
 			if(!named)
 				name = "fat schlorrgo"
-			desc = "A fat creature native to the world of Hro'zamal. This one is fatter than most schlorrgo."
+			desc = "A fat creature native to the world of Hro'zamal. Its name translates to \"Fat Baby\". This one is fatter than most schlorrgo."
 			current_size = FAT_SCHLORRGO
 			max_nutrition = 400
 			nutrition_threshold = 300
@@ -194,7 +194,7 @@
 		if(FAT_SCHLORRGO)
 			if(!named)
 				name = "massive schlorrgo"
-			desc = "A fat creature native to the world of Hro'zamal. This one is so big it can barely walk."
+			desc = "A fat creature native to the world of Hro'zamal. Its name translates to \"Fat Baby\". This one is so big it can barely walk."
 			current_size = WIDE_SCHLORRGO
 			max_nutrition = 1000
 			nutrition_threshold = 800
@@ -222,7 +222,7 @@
 		if(WIDE_SCHLORRGO)
 			if(!named)
 				name = "colossal schlorrgo"
-			desc = "A fat creature native to the world of Hro'zamal. This one has been immobilized by its massive weight."
+			desc = "A fat creature native to the world of Hro'zamal. Its name translates to \"Fat Baby\". This one has been immobilized by its massive weight."
 			current_size = COLOSSAL_SCHLORRGO
 			max_nutrition = 1500
 			maxhealth = 450
@@ -260,9 +260,10 @@
 
 	. = ..()
 
-/mob/living/simple_animal/schlorrgo/attempt_grab(var/mob/living/grabber)
+/mob/living/simple_animal/schlorrgo/handle_grab_interaction(mob/user)
+	. = ..()
 	if(current_size >= WIDE_SCHLORRGO)
-		to_chat(grabber, SPAN_WARNING("\The [src] is too large to grab!"))
+		to_chat(user, SPAN_WARNING("\The [src] is too large to grab!"))
 		return FALSE
 	else
 		return TRUE
@@ -277,7 +278,7 @@
 
 /mob/living/simple_animal/schlorrgo/cybernetic
 	name = "cybernetic schlorrgo"
-	desc = "A fat creature native to the world of Hro'zamal. This one has been heavily augmented by the People's Republic of Adhomai."
+	desc = "A fat creature native to the world of Hro'zamal. Its name translates to \"Fat Baby\". This one has been heavily augmented by the People's Republic of Adhomai."
 	icon = 'icons/mob/npc/schlorrgo.dmi'
 	icon_state = "cyberschlorrgo"
 	icon_living = "cyberschlorrgo"
@@ -324,7 +325,7 @@
 
 /mob/living/simple_animal/hostile/cybernetic_schlorrgo
 	name = "cybernetic schlorrgo"
-	desc = "A fat creature native to the world of Hro'zamal. This one has been heavily augmented by the People's Republic of Adhomai. It has an evil glare in its eyes."
+	desc = "A fat creature native to the world of Hro'zamal. Its name translates to \"Fat Baby\". This one has been heavily augmented by the People's Republic of Adhomai. It has an evil glare in its eyes."
 	icon = 'icons/mob/npc/schlorrgo.dmi'
 	icon_state = "cyberschlorrgo"
 	icon_living = "cyberschlorrgo"

@@ -86,6 +86,8 @@
 
 	/// The base rate at which this heart pumps blood regardless of pulse rate.
 	var/base_pump_rate = 1
+	/// Quirk changes are separate from anatomy, damage, medicine, and implant modifiers.
+	var/quirk_pump_multiplier = 1
 
 	/// The "base blood circulation" for if the heart is fully stopped. This can get floored later to as little as 0.075 on default settings.
 	var/none_pump_modifier = 0.25
@@ -212,7 +214,7 @@
 
 		if(heartbeat >= rate)
 			heartbeat = 0
-			sound_to(owner, sound(heartbeat_sound, 0, 0, 0, 50))
+			sound_to(owner, sound(heartbeat_sound, channel = CHANNEL_HEARTBEAT, volume = 50))
 		else
 			heartbeat++
 
@@ -314,7 +316,7 @@
 	var/obj/item/organ/external/E = owner.organs_by_name[parent_organ]
 	if(prob(surge_damage))
 		owner.custom_pain(SPAN_DANGER("Your [E.name] stings horribly!"), 15, FALSE, E)
-		sound_to(owner, sound(heartbeat_sound, 0, 0, 0, 100))
+		sound_to(owner, sound(heartbeat_sound, channel = CHANNEL_HEARTBEAT, volume = 100))
 
 /obj/item/organ/internal/heart/listen()
 	if((BP_IS_ROBOTIC(src) && is_working()) && !fake_pulse)

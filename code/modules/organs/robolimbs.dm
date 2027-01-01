@@ -36,14 +36,21 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 		SPECIES_TAJARA_ZHAN,
 		SPECIES_TAJARA_MSAI,
 		SPECIES_UNATHI,
+		SPECIES_UNATHI_URAWANI,
+		SPECIES_UNATHI_ZIRALIXI,
 		SPECIES_VAURCA_WORKER,
 		SPECIES_VAURCA_WARRIOR,
 		SPECIES_VAURCA_ATTENDANT,
 		SPECIES_IPC,
 		SPECIES_IPC_SHELL,
+		SPECIES_IPC_G1,
+		SPECIES_IPC_G2,
+		SPECIES_IPC_XION,
+		SPECIES_IPC_ZENGHU,
 		SPECIES_IPC_BISHOP,
 		SPECIES_HUMAN_OFFWORLD
 	)
+
 	/// If this prosthetic type is paintable.
 	var/paintable = 0
 	/// If this prosthetic glows in the dark
@@ -107,7 +114,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 /datum/robolimb/hesphaistos
 	company = PROSTHETIC_HI
 	desc = "This limb is covered in thick plating coated with a militaristic olive drab."
-	icon = 'icons/mob/human_races/ipc/r_ind_hephaestus.dmi'
+	icon = 'icons/mob/human_races/ipc/r_g2_industrial.dmi'
 	linked_frame = SPECIES_IPC_G2
 	fabricator_available = TRUE
 	allows_internal = FALSE
@@ -144,7 +151,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 /datum/robolimb/industrial
 	company = PROSTHETIC_IND
 	desc = "This limb is more robust than the standard Hephaestus Integrated Limb, and is better suited for industrial machinery."
-	icon = 'icons/mob/human_races/ipc/r_industrial.dmi'
+	icon = 'icons/mob/human_races/ipc/r_g1_industrial.dmi'
 	unavailable_at_chargen = 1
 	linked_frame = SPECIES_IPC_G1
 	fabricator_available = TRUE
@@ -173,7 +180,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 	company = PROSTHETIC_AUTAKH
 	desc = "This limb has been designed by the Aut'akh unathi sect."
 	icon = 'icons/mob/human_races/unathi/r_autakh.dmi'
-	species_can_use = list(SPECIES_UNATHI)
+	species_can_use = list(SPECIES_UNATHI, SPECIES_UNATHI_URAWANI, SPECIES_UNATHI_ZIRALIXI)
 	paintable = TRUE
 	allows_internal = FALSE
 
@@ -228,7 +235,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 	company = PROSTHETIC_HOPLAN
 	desc = "A refined helmet with an industrial lean. Extra plating seems to be applied to the top surface while the rest of the head features \
 			small breaks in the armor and running lights. A polished screen hides four optic sensors behind a display."
-	species_can_use = list(SPECIES_IPC)
+	species_can_use = list(SPECIES_IPC, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC_BISHOP)
 	icon = 'icons/mob/human_races/ipc/hoplan.dmi'
 	allowed_external_organs = list(BP_HEAD)
 
@@ -236,7 +243,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 	company = PROSTHETIC_INDRICUS
 	desc = "One lens-like eye dominates this style of head, with a camera like adjustable segment, this head is entirely encased with no seams or \
 			crevices bar service hatches."
-	species_can_use = list(SPECIES_IPC)
+	species_can_use = list(SPECIES_IPC, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC_BISHOP)
 	linked_frame = SPECIES_IPC
 	icon = 'icons/mob/human_races/ipc/indricus.dmi'
 	allowed_external_organs = list(BP_HEAD)
@@ -247,7 +254,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 	desc = "Imposing and bold, this angled helmet features a collection of small pin-prick optic sensors to make up for its lack of inherent eyes. \
 			The top of the head extends outward, where the thinner point meets halfway down the face before extending in to a similarly wide jaw, \
 			giving the head a shape almost like an cubic hourglass."
-	species_can_use = list(SPECIES_IPC)
+	species_can_use = list(SPECIES_IPC, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC_BISHOP)
 	linked_frame = SPECIES_IPC
 	icon = 'icons/mob/human_races/ipc/raxus.dmi'
 	allowed_external_organs = list(BP_HEAD)
@@ -256,7 +263,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 /datum/robolimb/selen
 	company = PROSTHETIC_SELEN
 	desc = "A seamless white monoplane covers the majority of the head, concealing various optic sensors."
-	species_can_use = list(SPECIES_IPC_BISHOP)
+	species_can_use = list(SPECIES_IPC, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC_BISHOP)
 	linked_frame = SPECIES_IPC_BISHOP
 	icon = 'icons/mob/human_races/ipc/selen.dmi'
 	allowed_external_organs = list(BP_HEAD)
@@ -264,7 +271,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 /datum/robolimb/sienna
 	company = PROSTHETIC_SIENNA
 	desc = "A delicate-looking head covered in eight state-of-the-art optic sensors."
-	species_can_use = list(SPECIES_IPC_BISHOP)
+	species_can_use = list(SPECIES_IPC, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC_BISHOP)
 	linked_frame = SPECIES_IPC_BISHOP
 	icon = 'icons/mob/human_races/ipc/sienna.dmi'
 	allowed_external_organs = list(BP_HEAD)
@@ -272,7 +279,7 @@ GLOBAL_DATUM(basic_robolimb, /datum/robolimb)
 /datum/robolimb/siseyo
 	company = PROSTHETIC_SISEYO
 	desc = "A sleek vertical gap in the head opens up to allow various optical sensors, running lights and slots for additional modules."
-	species_can_use = list(SPECIES_IPC_BISHOP)
+	species_can_use = list(SPECIES_IPC, SPECIES_IPC_G1, SPECIES_IPC_G2, SPECIES_IPC_XION, SPECIES_IPC_ZENGHU, SPECIES_IPC_BISHOP)
 	linked_frame = SPECIES_IPC_BISHOP
 	icon = 'icons/mob/human_races/ipc/siseyo.dmi'
 	allowed_external_organs = list(BP_HEAD)

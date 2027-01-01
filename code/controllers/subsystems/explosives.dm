@@ -45,11 +45,33 @@ SUBSYSTEM_DEF(explosives)
 		var/datum/explosiondata/data = A
 
 		if (data.spreading)
-			explosion_iter(data.epicenter, data.rec_pow, data.z_transfer)
+			start_cellular_explosion(data)
 		else
 			explosion(data)
 
 		work_queue -= data
+		for(var/datum/explosion_completion/completion as anything in data.completion_trackers)
+			completion.finish_work()
+		data.completion_trackers = null
+
+/datum/controller/subsystem/explosives/proc/start_cellular_explosion(datum/explosiondata/data)
+	var/turf/epicenter = get_turf(data.epicenter)
+	if(!epicenter || data.rec_pow <= 0)
+		return
+
+	cell_explosion(
+		epicenter,
+		data.rec_pow,
+		data.power_falloff || 1,
+		devastation_range = data.devastation_range,
+		heavy_impact_range = data.heavy_impact_range,
+		light_impact_range = data.light_impact_range,
+		max_damage_range = data.max_damage_range,
+		source_mob = data.source_mob,
+		source_name = data.source_name,
+		z_transfer = data.z_transfer,
+		completion_trackers = data.completion_trackers
+	)
 
 // Handle a non-recusrive explosion.
 /datum/controller/subsystem/explosives/proc/explosion(var/datum/explosiondata/data)
@@ -80,20 +102,6 @@ SUBSYSTEM_DEF(explosives)
 
 	var/max_range = max(devastation_range, heavy_impact_range, light_impact_range, flash_range)
 
-	// Play sounds; we want sounds to be different depending on distance so we will manually do it ourselves.
-	// Stereo users will also hear the direction of the explosion!
-	// Calculate far explosion sound range. Only allow the sound effect for heavy/devastating explosions.
-	// 3/7/14 will calculate to 80 + 35
-	var/far_dist = 0
-	far_dist += heavy_impact_range * 5
-	far_dist += devastation_range * 20
-	// Play sounds; we want sounds to be different depending on distance so we will manually do it ourselves.
-
-	// Stereo users will also hear the direction of the explosion!
-
-	// Calculate far explosion sound range. Only allow the sound effect for heavy/devastating explosions.
-
-	// 3/7/14 will calculate to 80 + 35
 	var/volume = 10 + (power * 20)
 
 	var/closedist = round(max_range + world.view - 2, 1)
@@ -136,41 +144,12 @@ SUBSYSTEM_DEF(explosives)
 					if (!reception)
 						continue
 
-					var/dist = get_dist(M_turf, epicenter)
-					var/explosion_dir = angle2text(get_angle(M_turf, epicenter))
-					if (reception == 2 && (M.ear_deaf <= 0 || !M.ear_deaf)) //Dont play sounds to deaf people
+					var/dist = get_dist(M_turf, epicenter) || 1
+					if (reception == 2)
+						M.hear_explosion(epicenter, closedist, volume)
 
-						// Anyone with sensitive hearing gets a bonus to hearing explosions
-						var/extendeddist = closedist
-						if(ishuman(M))
-							var/mob/living/carbon/human/H = M
-							var/hearing_sensitivity = H.get_hearing_sensitivity()
-							if (hearing_sensitivity)
-								if(H.is_listening())
-									if (hearing_sensitivity == HEARING_VERY_SENSITIVE)
-										extendeddist *= 2
-									else
-										extendeddist = round(closedist *= 1.5, 1)
-								else
-									if (hearing_sensitivity == HEARING_VERY_SENSITIVE)
-										extendeddist *= 1.5
-									else
-										extendeddist = round(closedist *= 1.2, 1)
-
-						// If inside the blast radius + world.view - 2
-						if (dist <= closedist)
-							to_chat(M, FONT_LARGE(SPAN_WARNING("You hear the sound of a nearby explosion coming from \the [explosion_dir].")))
-							M.playsound_local(epicenter, SFX_EXPLOSION, min(100, volume), vary = TRUE, falloff_distance = 5)
-						else if (dist > closedist && dist <= extendeddist) // People with sensitive hearing get a better idea of how far it is
-							to_chat(M, FONT_LARGE(SPAN_WARNING("You hear the sound of a semi-close explosion coming from \the [explosion_dir].")))
-							M.playsound_local(epicenter, SFX_EXPLOSION, min(100, volume), vary = TRUE, falloff_distance = 5)
-						else //You hear a far explosion if you're outside the blast radius. Small bombs shouldn't be heard all over the station.
-							volume = M.playsound_local(epicenter, 'sound/effects/explosionfar.ogg', volume, vary = TRUE, falloff_distance = 1000, pressure_affected = TRUE)
-							if(volume)
-								to_chat(M, FONT_LARGE(SPAN_NOTICE("You hear the sound of a distant explosion coming from \the [explosion_dir].")))
-
-					//Deaf people will feel vibrations though
-					if (volume > 0)//Only shake camera if someone was close enough to hear it
+					// Vibrations are independent of whether the listener can hear.
+					if (volume > 0)
 						shake_camera(M, min(30,max(2,(power*2) / dist)), min(3.5,((power/3) / dist)),0.05)
 						//Maximum duration is 3 seconds, and max strength is 3.5
 						//Becuse values higher than those just get really silly
@@ -184,8 +163,8 @@ SUBSYSTEM_DEF(explosives)
 		E.set_up(epicenter)
 		E.start()
 
-	if(power >= 9)
-		new /obj/effect/shockwave(epicenter, power / 2)
+	if(power >= 150)
+		new /obj/effect/shockwave(epicenter, power / 60)
 
 	var/x0 = epicenter.x
 	var/y0 = epicenter.y
@@ -216,7 +195,7 @@ SUBSYSTEM_DEF(explosives)
 				var/atom/movable/AM = atom_movable
 				if(!QDELETED(AM) && AM.simulated)
 					var/obj/O = AM
-					if(istype(O) && O.hides_under_flooring() && !T.is_plating())
+					if(istype(O) && O.uses_undertile() && T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 						continue
 					AM.ex_act(dist)
 
@@ -323,9 +302,7 @@ SUBSYSTEM_DEF(explosives)
 
 	var/close_dist = round(power + world.view - 2, 1)
 
-	var/sound/explosion_sound = sound(SFX_EXPLOSION)
-
-	if(power >= 100)
+	if(power >= 150)
 		new /obj/effect/shockwave(epicenter, power / 60)
 
 	for (var/thing in GLOB.player_list)
@@ -354,12 +331,8 @@ SUBSYSTEM_DEF(explosives)
 				continue
 
 		var/dist = get_dist(M, epicenter) || 1
-		if ((reception & EXPLFX_SOUND) && !isdeaf(M))
-			if (dist <= close_dist)
-				M.playsound_local(epicenter, explosion_sound, min(100, volume), vary = TRUE, falloff_distance = 5)
-				//You hear a far explosion if you're outside the blast radius. Small bombs shouldn't be heard all over the station.
-			else
-				volume = M.playsound_local(epicenter, 'sound/effects/explosionfar.ogg', volume, vary = TRUE, falloff_distance = 1000, pressure_affected = FALSE)
+		if (reception & EXPLFX_SOUND)
+			M.hear_explosion(epicenter, close_dist, volume, pressure_affected = FALSE)
 
 		if ((reception & EXPLFX_SHAKE) && volume > 0)
 			shake_camera(M, min(30, max(2,(power*2) / dist)), min(3.5, ((power/3) / dist)),0.05)
@@ -393,7 +366,7 @@ SUBSYSTEM_DEF(explosives)
 				var/atom/movable/AM = subthing
 				if (AM.simulated)
 					var/obj/O = AM
-					if(istype(O) && O.hides_under_flooring() && !T.is_plating())
+					if(istype(O) && O.uses_undertile() && T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 						continue
 					AM.ex_act(severity)
 					movable_tally++
@@ -412,6 +385,12 @@ SUBSYSTEM_DEF(explosives)
 /datum/controller/subsystem/explosives/proc/queue(var/datum/explosiondata/data)
 	if (!data || !istype(data))
 		return
+	if(data.completion_callback)
+		var/datum/explosion_completion/completion = new(data.completion_callback)
+		LAZYADD(data.completion_trackers, completion)
+		data.completion_callback = null
+	for(var/datum/explosion_completion/completion as anything in data.completion_trackers)
+		completion.pending_work++
 
 	work_queue += data
 
@@ -434,6 +413,29 @@ SUBSYSTEM_DEF(explosives)
 	var/z_transfer
 	var/spreading
 	var/rec_pow
+	var/power_falloff
+	var/max_damage_range
+	var/mob/source_mob
+	var/source_name = "an explosion"
+	/// Invoked after this explosion has finished applying damage.
+	var/datum/callback/completion_callback
+	/// Completion groups inherited by cells and cross-deck child explosions.
+	var/list/completion_trackers
+
+/// A blast is complete only after its queued work and every descendant cell finish.
+/datum/explosion_completion
+	var/pending_work = 0
+	var/datum/callback/on_complete
+
+/datum/explosion_completion/New(datum/callback/completion_callback)
+	on_complete = completion_callback
+
+/datum/explosion_completion/proc/finish_work()
+	pending_work--
+	if(pending_work == 0)
+		var/datum/callback/callback = on_complete
+		on_complete = null
+		callback?.InvokeAsync()
 
 #undef EXPLFX_BOTH
 #undef EXPLFX_SOUND

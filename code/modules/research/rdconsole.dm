@@ -79,13 +79,16 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	/// Message displayed while a delayed console action is processing.
 	var/busy_message = "Processing request. Please wait."
 
+	/// Cached static fabrication catalogue data, keyed by build type.
+	var/list/fabricator_catalogue_cache = list()
+
 	var/protolathe_category = "All"
 	var/imprinter_category = "All"
 
 	var/ref_for_ui
 
 	//Data and setting manipulation requires scientist access.
-	req_access = list(ACCESS_TOX)
+	req_access = list(/datum/access/horizon/tox::id)
 
 /datum/research_fabrication_job
 	/// Design being produced.
@@ -111,6 +114,113 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	assigned_machine = null
 	reserved_materials = null
 	return ..()
+
+/datum/research_console_device_tgui_data
+	/// Number of linked destructive analyzers.
+	var/analyzer = 0
+	/// Number of linked protolathes.
+	var/protolathe = 0
+	/// Number of linked circuit imprinters.
+	var/imprinter = 0
+	/// Number of linked synthetic fabricators.
+	var/mechfab = 0
+	/// Number of linked material silos.
+	var/silo = 0
+
+/datum/research_console_device_tgui_data/proc/to_list()
+	return list(
+		"analyzer" = analyzer,
+		"protolathe" = protolathe,
+		"imprinter" = imprinter,
+		"mechfab" = mechfab,
+		"silo" = silo
+	)
+
+/datum/research_console_disk_tgui_data
+	/// Disk type exposed to TGUI. Either "technology" or "design".
+	var/design_type
+	/// Display name of the inserted disk.
+	var/name
+	/// Display name of the datum currently stored on the disk.
+	var/stored_name
+	/// Description of the datum currently stored on the disk.
+	var/stored_description
+	/// Stored technology level, when this is a technology disk.
+	var/stored_level
+
+/datum/research_console_disk_tgui_data/proc/to_list()
+	return list(
+		"type" = design_type,
+		"name" = name,
+		"stored_name" = stored_name,
+		"stored_description" = stored_description,
+		"stored_level" = stored_level
+	)
+
+/datum/research_console_tgui_data
+	/// Manufacturer theme used by the ResearchConsole TGUI.
+	var/manufacturer
+	/// Name of the screen currently being displayed.
+	var/screen
+	/// Whether the current user can perform restricted console actions.
+	var/authorized = FALSE
+	/// Whether the console's access restrictions have been emagged.
+	var/emagged = FALSE
+	/// Whether this console participates in research network synchronization.
+	var/network_sync = FALSE
+	/// Text displayed while a delayed console operation is running.
+	var/busy_message
+	/// Information about the disk currently inserted into the console.
+	var/datum/research_console_disk_tgui_data/loaded_disk
+	/// Number of copies added by a fabrication queue action.
+	var/queue_amount = 1
+	/// Counts of machinery currently linked to the console.
+	var/datum/research_console_device_tgui_data/devices
+	/// Available research data points.
+	var/research_points = 0
+	/// Technology nodes displayed by tech tree screens.
+	var/list/tech_nodes
+	/// Technology rows displayed by technology-related screens.
+	var/list/technologies
+	/// Design rows displayed by design-related screens.
+	var/list/designs
+	/// Live destructive-analyzer payload.
+	var/list/analyzer
+	/// Live payload for the fabricator screen currently being displayed.
+	var/list/fabricator
+
+/datum/research_console_tgui_data/New()
+	. = ..()
+	devices = new
+
+/datum/research_console_tgui_data/Destroy()
+	QDEL_NULL(loaded_disk)
+	QDEL_NULL(devices)
+	tech_nodes = null
+	technologies = null
+	designs = null
+	analyzer = null
+	fabricator = null
+	return ..()
+
+/datum/research_console_tgui_data/proc/to_list()
+	return list(
+		"manufacturer" = manufacturer,
+		"screen" = screen,
+		"authorized" = authorized,
+		"emagged" = emagged,
+		"network_sync" = network_sync,
+		"busy_message" = busy_message,
+		"loaded_disk" = loaded_disk?.to_list(),
+		"queue_amount" = queue_amount,
+		"devices" = devices.to_list(),
+		"research_points" = research_points,
+		"tech_nodes" = tech_nodes,
+		"technologies" = technologies,
+		"designs" = designs,
+		"analyzer" = analyzer,
+		"fabricator" = fabricator
+	)
 
 /obj/structure/machinery/computer/rdconsole/proc/CallMaterialName(var/ID)
 	return SSmaterials.material_display_name(ID)
@@ -144,6 +254,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 			linked_fabricators |= fabricator
 
 	cleanup_fabricators()
+	invalidate_fabricator_catalogues()
 	dispatch_fabrication_jobs()
 	return
 
@@ -165,6 +276,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	if(!fabricator)
 		return
 	linked_fabricators -= fabricator
+	invalidate_fabricator_catalogues()
 	if(fabricator.assigned_job)
 		fabricator.assigned_job.assigned_machine = null
 		fabricator.assigned_job = null
@@ -189,23 +301,50 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	for(var/obj/structure/machinery/r_n_d/fabricator/fabricator as anything in linked_fabricators.Copy())
 		if(fabricator.build_type & build_flag)
 			fabricator.disconnect_console()
+	invalidate_fabricator_catalogues()
 
 /obj/structure/machinery/computer/rdconsole/proc/SyncTechs()
 	var/turf/turf = get_turf(src)
+	var/list/available_servers = list()
 	for(var/obj/structure/machinery/r_n_d/server/S in SSmachinery.machinery)
 		var/turf/ST = get_turf(S)
 		if(ST && !AreConnectedZLevels(ST.z, turf.z))
 			continue
+		available_servers += S
+
+	// Away sites use their own research server when one is present. Otherwise,
+	// NTNet coverage allows them to fall back to the Horizon's research server.
+	if(!length(available_servers) && GLOB.ntnet_global)
+		var/list/reachable_z_levels = GLOB.ntnet_global.get_reachable_z_levels_for_endpoint(src)
+		for(var/obj/structure/machinery/r_n_d/server/S in SSmachinery.machinery)
+			var/turf/ST = get_turf(S)
+			if(!ST || !is_station_level(ST.z) || !(ST.z in reachable_z_levels))
+				continue
+			if(istype(S, /obj/structure/machinery/r_n_d/server/centcom))
+				continue
+			available_servers += S
+
+	for(var/obj/structure/machinery/r_n_d/server/S as anything in available_servers)
 		var/server_processed = 0
 		if((id in S.id_with_upload) || istype(S, /obj/structure/machinery/r_n_d/server/centcom))
 			for(var/tech_id in files.known_tech)
 				var/datum/tech/T = files.known_tech[tech_id]
 				S.files.AddTech2Known(T)
+			S.files.research_points = max(S.files.research_points, files.research_points)
+			S.files.unlocked_nodes |= files.unlocked_nodes
+			for(var/nid in files.invested_points)
+				S.files.invested_points[nid] = max(S.files.invested_points[nid] || 0, files.invested_points[nid])
 			S.files.RefreshResearch()
 			server_processed = 1
 		files.known_tech = S.files.known_tech.Copy()
+		files.research_points = max(files.research_points, S.files.research_points)
+		files.unlocked_nodes |= S.files.unlocked_nodes
+		for(var/nid in S.files.invested_points)
+			files.invested_points[nid] = max(files.invested_points[nid] || 0, S.files.invested_points[nid])
 		if(!istype(S, /obj/structure/machinery/r_n_d/server/centcom) && server_processed)
 			S.produce_heat()
+	files.RefreshResearch()
+	invalidate_fabricator_catalogues()
 	screen = 1.6
 	updateUsrDialog()
 
@@ -214,7 +353,9 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	for(var/obj/structure/machinery/r_n_d/server/centcom/C in SSmachinery.machinery)
 		for(var/tech_id in files.known_tech)
 			var/datum/tech/T = files.known_tech[tech_id]
-			C.files.AddTech2Known(files.known_tech[T])
+			C.files.AddTech2Known(T)
+		C.files.research_points = max(C.files.research_points, files.research_points)
+		C.files.unlocked_nodes |= files.unlocked_nodes
 		C.files.RefreshResearch()
 
 /obj/structure/machinery/computer/rdconsole/proc/dispatch_fabrication_jobs()
@@ -316,6 +457,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 	for(var/obj/structure/machinery/r_n_d/fabricator/fabricator as anything in linked_fabricators.Copy())
 		fabricator.linked_console = null
 	linked_fabricators.Cut()
+	fabricator_catalogue_cache = null
 	return ..()
 
 /obj/structure/machinery/computer/rdconsole/attackby(obj/item/attacking_item, mob/user)
@@ -329,6 +471,9 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 			t_disk = attacking_item
 		else if (istype(attacking_item, /obj/item/disk/design_disk))
 			d_disk = attacking_item
+		else if (istype(attacking_item, /obj/item/disk/survey_data))
+			to_chat(user, SPAN_NOTICE("\The [src] displays a prompt: \"Planetary survey data must be analyzed via the Destructive Analyzer or exported via Cargo.\""))
+			return
 		else
 			to_chat(user, SPAN_NOTICE("Machine cannot accept disks in that format."))
 			return
@@ -352,7 +497,14 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 
 /obj/structure/machinery/computer/rdconsole/proc/GetResearchLevelsInfo()
 	var/dat
-	dat += "<UL>"
+	dat += "<center><b>Available Research Data Points:</b> [files.research_points]</center><br>"
+	dat += "<h3>Researched Technology Nodes</h3><UL>"
+	for(var/node_id in files.unlocked_nodes)
+		var/datum/tech_node/node = GLOB.tech_nodes[node_id]
+		if(node)
+			dat += "<LI><b>[node.name]</b> ([node.branch] - Tier [node.tier]): [node.desc]</LI>"
+	dat += "</UL>"
+	dat += "<h3>Underlying Technology Fields</h3><UL>"
 	for(var/tech_id in files.known_tech)
 		var/datum/tech/T = files.known_tech[tech_id]
 		if(T.level < 1)
@@ -367,6 +519,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 			dat +=  "<LI>Progress: [T.next_level_progress]/[T.next_level_threshold]"
 		dat +=  "<LI>Summary: [T.desc]"
 		dat += "</UL>"
+	dat += "</UL>"
 	return dat
 
 /obj/structure/machinery/computer/rdconsole/proc/GetResearchListInfo()
@@ -483,30 +636,261 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		))
 	return result
 
+/obj/structure/machinery/computer/rdconsole/proc/get_tech_nodes_tgui_data()
+	var/list/result = list()
+	for(var/node_id in GLOB.tech_nodes)
+		var/datum/tech_node/N = GLOB.tech_nodes[node_id]
+		if(N.antag_tech && !emagged)
+			continue
+		var/is_unlocked = (node_id in files.unlocked_nodes)
+		var/can_unlock = files.can_unlock_node(node_id)
+		var/can_afford = (files.research_points >= N.cost)
+		var/invested = N.starts_unlocked ? 0 : (files.invested_points[node_id] || 0)
+		var/is_outermost = is_unlocked && files.is_outermost_node(node_id)
+		var/needs_maintenance = is_unlocked && !N.starts_unlocked && N.cost > 0 && invested < N.cost
+
+		var/list/unlocks = list()
+		for(var/design_path in N.unlocked_designs)
+			var/datum/design/D = GLOB.designs[design_path]
+			if(D)
+				unlocks += D.name
+
+		result += list(list(
+			"id" = N.id,
+			"name" = N.name,
+			"description" = N.desc,
+			"branch" = N.branch,
+			"corporation" = N.corporation,
+			"tier" = N.tier,
+			"cost" = N.cost,
+			"prereqs" = N.prereq_ids.Copy(),
+			"unlocks" = unlocks,
+			"icon" = N.icon,
+			"unlocked" = is_unlocked,
+			"can_unlock" = can_unlock,
+			"can_afford" = can_afford,
+			"invested" = invested,
+			"is_outermost" = is_outermost,
+			"needs_maintenance" = needs_maintenance
+		))
+	return result
+
 /obj/structure/machinery/computer/rdconsole/proc/get_analyzer_tgui_data()
-	var/list/result = list("linked" = !!linked_destroy)
+	var/list/result = list(
+		"linked" = !!linked_destroy,
+		"bounty_rerolls" = files.bounty_rerolls
+	)
+	var/list/bounties_data = list()
+	for(var/datum/research_bounty/B in files.active_bounties)
+		bounties_data += list(B.to_tgui_data(linked_destroy?.loaded_item))
+	result["bounties"] = bounties_data
+
 	if(!linked_destroy)
 		return result
 	result["busy"] = linked_destroy.busy
 	if(!linked_destroy.loaded_item)
 		return result
-	result["item"] = list(
-		"name" = linked_destroy.loaded_item.name,
-		"stack" = istype(linked_destroy.loaded_item, /obj/item/stack),
+
+	var/obj/loaded = linked_destroy.loaded_item
+	var/estimated_points = 0
+	var/matched_title = null
+
+	var/list/item_data = list(
+		"name" = loaded.name,
+		"stack" = istype(loaded, /obj/item/stack),
+		"is_prototype" = FALSE,
+		"is_seed" = FALSE,
+		"is_slime_core" = FALSE,
+		"is_circuit" = FALSE,
+		"is_survey_disk" = FALSE,
+		"is_artifact" = FALSE,
 		"technologies" = list()
 	)
-	var/list/techs = result["item"]["technologies"]
-	for(var/tech_id in linked_destroy.loaded_item.origin_tech)
-		var/datum/tech/T = files.known_tech[tech_id]
-		if(!T)
-			continue
-		techs += list(list(
-			"name" = T.name,
-			"item_level" = linked_destroy.loaded_item.origin_tech[tech_id],
-			"current_level" = T.level,
-			"progress" = T.next_level_progress,
-			"threshold" = T.next_level_threshold
-		))
+
+	if(istype(loaded, /obj/item/gun/energy/laser/prototype))
+		var/obj/item/gun/energy/laser/prototype/P = loaded
+		item_data["is_prototype"] = TRUE
+
+		var/l_modified_damage = 1 / max(1, P.burst - 1)
+		var/l_modified_max_shots = 1
+		for(var/obj/item/laser_components/l_component in list(P.capacitor, P.focusing_lens, P.modulator) + P.gun_mods)
+			if(l_component.damage != 0)
+				l_modified_damage *= l_component.damage
+			if(l_component.shots != 0)
+				l_modified_max_shots *= l_component.shots
+
+		var/obj/projectile/proj = P.projectile_type
+		item_data["specs"] = list(
+			"damage" = round(min(60, l_modified_damage), 1),
+			"max_shots" = max(P.max_shots, round(l_modified_max_shots)),
+			"burst" = P.burst,
+			"fire_delay" = P.fire_delay,
+			"reliability" = round(P.reliability, 1),
+			"self_recharge" = !!P.self_recharge,
+			"mods_count" = length(P.gun_mods),
+			"armor_penetration" = proj ? initial(proj.armor_penetration) : 0,
+			"stun" = proj ? (initial(proj.stun) > 0 || initial(proj.agony) > 0) : FALSE
+		)
+
+		var/datum/research_bounty/matched = files.get_matching_bounty(P)
+		if(matched)
+			matched_title = matched.title
+			estimated_points = round(matched.reward_points * (1 + linked_destroy.decon_mod * 0.25))
+		else
+			estimated_points = 150
+	else if(istype(loaded, /obj/item/seeds))
+		var/obj/item/seeds/seed_pkt = loaded
+		item_data["is_seed"] = TRUE
+		var/datum/seed/S = seed_pkt.seed
+		if(S)
+			var/list/traits_list = list()
+			if(GET_SEED_TRAIT(S, TRAIT_HARVEST_REPEAT) >= 1)
+				traits_list += "Perennial"
+			if(GET_SEED_TRAIT(S, TRAIT_BIOLUM) >= 1)
+				traits_list += "Bioluminescent"
+			if(GET_SEED_TRAIT(S, TRAIT_PRODUCES_POWER) >= 1)
+				traits_list += "Produces Power"
+			if(GET_SEED_TRAIT(S, TRAIT_TELEPORTING) >= 1)
+				traits_list += "Bluespace / Teleporting"
+			if(GET_SEED_TRAIT(S, TRAIT_EXPLOSIVE) >= 1)
+				traits_list += "Explosive"
+			if(GET_SEED_TRAIT(S, TRAIT_CARNIVOROUS) >= 1)
+				traits_list += "Carnivorous"
+			if(GET_SEED_TRAIT(S, TRAIT_SPREAD) >= 1)
+				traits_list += "Spreading"
+			if(GET_SEED_TRAIT(S, TRAIT_SPOROUS) >= 1)
+				traits_list += "Sporous"
+			if(GET_SEED_TRAIT(S, TRAIT_STINGS) >= 1)
+				traits_list += "Stinging"
+
+			item_data["seed_specs"] = list(
+				"species" = S.display_name || S.seed_name || loaded.name,
+				"potency" = GET_SEED_TRAIT(S, TRAIT_POTENCY),
+				"yield" = GET_SEED_TRAIT(S, TRAIT_YIELD),
+				"endurance" = GET_SEED_TRAIT(S, TRAIT_ENDURANCE),
+				"maturation" = GET_SEED_TRAIT(S, TRAIT_MATURATION),
+				"production" = GET_SEED_TRAIT(S, TRAIT_PRODUCTION),
+				"toxins_tolerance" = GET_SEED_TRAIT(S, TRAIT_TOXINS_TOLERANCE),
+				"heat_tolerance" = GET_SEED_TRAIT(S, TRAIT_HEAT_TOLERANCE),
+				"special_traits" = traits_list
+			)
+		var/datum/research_bounty/matched = files.get_matching_bounty(seed_pkt)
+		if(matched)
+			matched_title = matched.title
+			estimated_points = round(matched.reward_points * (1 + linked_destroy.decon_mod * 0.25))
+		else
+			estimated_points = 100
+	else if(istype(loaded, /obj/item/slime_extract))
+		var/obj/item/slime_extract/E = loaded
+		item_data["is_slime_core"] = TRUE
+		item_data["slime_specs"] = list(
+			"uses" = E.uses,
+			"enhanced" = !!E.enhanced
+		)
+		var/datum/research_bounty/matched = files.get_matching_bounty(E)
+		if(matched)
+			matched_title = matched.title
+			estimated_points = round(matched.reward_points * (1 + linked_destroy.decon_mod * 0.25))
+		else
+			estimated_points = 100
+	else if(istype(loaded, /obj/item/electronic_assembly))
+		var/obj/item/electronic_assembly/A = loaded
+		item_data["is_circuit"] = TRUE
+		var/num_pads = 0
+		var/txt_pads = 0
+		var/btns = 0
+		var/toggles = 0
+		var/scrs = 0
+		var/comp_count = 0
+		for(var/obj/item/integrated_circuit/IC in A.contents)
+			comp_count++
+			if(istype(IC, /obj/item/integrated_circuit/input/numberpad))
+				num_pads++
+			else if(istype(IC, /obj/item/integrated_circuit/input/textpad))
+				txt_pads++
+			else if(istype(IC, /obj/item/integrated_circuit/input/button))
+				btns++
+			else if(istype(IC, /obj/item/integrated_circuit/input/toggle_button))
+				toggles++
+			else if(istype(IC, /obj/item/integrated_circuit/output/screen))
+				scrs++
+		item_data["circuit_specs"] = list(
+			"components" = comp_count,
+			"numberpads" = num_pads,
+			"textpads" = txt_pads,
+			"buttons" = btns,
+			"toggles" = toggles,
+			"screens" = scrs
+		)
+		var/datum/research_bounty/matched = files.get_matching_bounty(A)
+		if(matched)
+			matched_title = matched.title
+			estimated_points = round(matched.reward_points * (1 + linked_destroy.decon_mod * 0.25))
+		else
+			estimated_points = 100
+	else if(istype(loaded, /obj/item/disk/survey_data))
+		var/obj/item/disk/survey_data/SD = loaded
+		item_data["is_survey_disk"] = TRUE
+		item_data["survey_specs"] = list(
+			"planet" = SD.planet_name,
+			"survey_type" = SD.survey_type ? capitalize(SD.survey_type) : "General"
+		)
+		var/datum/research_bounty/matched = files.get_matching_bounty(SD)
+		if(matched)
+			matched_title = matched.title
+			estimated_points = round(matched.reward_points * (1 + linked_destroy.decon_mod * 0.25))
+		else
+			for(var/tech_id in SD.origin_tech)
+				estimated_points += SD.origin_tech[tech_id] * 200
+			estimated_points = round(estimated_points * (1 + linked_destroy.decon_mod))
+	else if(istype(loaded, /obj/structure/machinery/artifact))
+		var/obj/structure/machinery/artifact/A = loaded
+		item_data["is_artifact"] = TRUE
+		var/trig_label = "Unknown"
+		var/eff_label = "Unknown"
+		if(A.my_effect)
+			if(A.my_effect.trigger >= 0 && A.my_effect.trigger <= 4)
+				trig_label = "Physical / Touch"
+			else if(A.my_effect.trigger >= 5 && A.my_effect.trigger <= 8)
+				trig_label = "Energetic"
+			else if(A.my_effect.trigger >= 9 && A.my_effect.trigger <= 12)
+				trig_label = "Atmospheric / Thermal"
+			switch(A.my_effect.effect_type)
+				if(1)
+					eff_label = "Concentrated Energy"
+				if(2)
+					eff_label = "Psionic Wavefront"
+				if(3)
+					eff_label = "Electromagnetic"
+				if(4)
+					eff_label = "Particle Field"
+				if(5)
+					eff_label = "Bio-Reactive"
+				if(6)
+					eff_label = "Bluespace Phasing"
+				if(7)
+					eff_label = "Atomic Synthesis"
+		item_data["artifact_specs"] = list(
+			"artifact_id" = A.my_effect?.artifact_id || "Unknown",
+			"trigger_type" = trig_label,
+			"effect_type" = eff_label,
+			"has_secondary" = !!A.secondary_effect
+		)
+		var/datum/research_bounty/matched = files.get_matching_bounty(A)
+		if(matched)
+			matched_title = matched.title
+			estimated_points = round(matched.reward_points * (1 + linked_destroy.decon_mod * 0.25))
+		else
+			estimated_points = 200
+	else if(istype(loaded, /obj/item))
+		var/obj/item/I_loaded = loaded
+		for(var/tech_id in I_loaded.origin_tech)
+			estimated_points += I_loaded.origin_tech[tech_id] * 200
+		estimated_points = round(estimated_points * (1 + linked_destroy.decon_mod))
+
+	item_data["points"] = estimated_points
+	item_data["matched_bounty"] = matched_title
+	result["item"] = item_data
 	return result
 
 /obj/structure/machinery/computer/rdconsole/proc/get_stored_reagent_amount(datum/reagents/reagent_holder, reagent_id)
@@ -529,33 +913,112 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 
 	return 0
 
-/obj/structure/machinery/computer/rdconsole/proc/get_research_fabricator_data(build_flag)
+/obj/structure/machinery/computer/rdconsole/proc/invalidate_fabricator_catalogues()
+	fabricator_catalogue_cache = list()
+
+/obj/structure/machinery/computer/rdconsole/proc/get_research_fabricator_catalogue(build_flag)
+	var/cache_key = "[build_flag]"
+	var/list/cached = fabricator_catalogue_cache[cache_key]
+	if(cached)
+		return cached
+
 	var/list/fabricators = get_fabricators(build_flag)
 	if(!length(fabricators))
 		return null
 
 	var/obj/structure/machinery/r_n_d/fabricator/primary = fabricators[1]
+	var/list/catalogue = list(
+		"recipes" = list(),
+		"categories" = list("All"),
+		"supports_manufacturers" = !!(build_flag & MECHFAB),
+		"manufacturers" = list(),
+		"supports_reagents" = FALSE
+	)
+
+	if(build_flag & MECHFAB)
+		for(var/manufacturer_id in GLOB.fabricator_robolimbs)
+			var/datum/robolimb/robolimb = GLOB.fabricator_robolimbs[manufacturer_id]
+			catalogue["manufacturers"] += list(list("id" = manufacturer_id, "name" = robolimb.company))
+
+	for(var/path in files.known_designs)
+		var/datum/design/design = files.known_designs[path]
+		if(!design.build_path || !(design.build_type & build_flag))
+			continue
+
+		var/category = get_design_category(design, build_flag)
+		catalogue["categories"] |= category
+		var/list/resources = list()
+		var/list/requirements = list()
+
+		var/list/design_materials = design.GetFabricationMaterials(primary)
+		for(var/material_id in design_materials)
+			var/material_path = SSmaterials.material_to_path(material_id, FALSE)
+			if(!material_path)
+				material_path = material_id
+			var/required_material = primary.get_required_material_amount(design, material_id)
+			var/material_name = CallMaterialName(material_id)
+			resources += "[required_material] [material_name]"
+			requirements += list(list("id" = "[material_path]", "name" = material_name, "required" = required_material, "type" = "material"))
+
+		if(primary.uses_reagents && length(design.chemicals))
+			catalogue["supports_reagents"] = TRUE
+			for(var/reagent_id in design.chemicals)
+				var/required_reagent = primary.get_required_reagent_amount(design, reagent_id)
+				var/reagent_name = CallReagentName(reagent_id)
+				resources += "[required_reagent] [reagent_name]"
+				requirements += list(list("id" = "[reagent_id]", "name" = reagent_name, "required" = required_reagent, "type" = "reagent"))
+
+		var/fastest_time = null
+		for(var/obj/structure/machinery/r_n_d/fabricator/fabricator as anything in fabricators)
+			var/machine_time = round(design.time / fabricator.production_speed)
+			if(isnull(fastest_time) || machine_time < fastest_time)
+				fastest_time = machine_time
+
+		catalogue["recipes"] += list(list(
+			"name" = design.GetFabricationName(primary),
+			"description" = design.GetFabricationDesc(primary),
+			"design" = "[path]",
+			"category" = category,
+			"resources" = english_list(resources),
+			"requirements" = requirements,
+			"build_time" = fastest_time || design.time
+		))
+
+	fabricator_catalogue_cache[cache_key] = catalogue
+	return catalogue
+
+/obj/structure/machinery/computer/rdconsole/proc/get_research_fabricator_live_data(build_flag)
+	var/list/fabricators = get_fabricators(build_flag)
+	if(!length(fabricators))
+		return null
+
+	var/list/catalogue = get_research_fabricator_catalogue(build_flag)
+	if(!catalogue)
+		return null
+
+	var/obj/structure/machinery/r_n_d/fabricator/primary = fabricators[1]
 	var/list/job_queue = get_job_queue(build_flag)
 	var/list/stored_materials = linked_silo?.materials || list()
+	SSmaterials.normalize_material_amounts(stored_materials)
 	var/datum/reagents/reagent_holder = primary.uses_reagents ? primary.reagents : null
 	var/list/data = list(
 		"linked" = TRUE,
 		"materials" = list(),
 		"reagents" = list(),
-		"recipes" = list(),
-		"categories" = list("All"),
+		"reagent_stores" = list(),
+		"recipes" = catalogue["recipes"],
+		"categories" = catalogue["categories"],
 		"queue" = list(),
 		"sheet_material_amount" = SHEET_MATERIAL_AMOUNT,
 		"maximum_material_storage" = linked_silo?.max_material_storage || 0,
 		"maximum_reagent_volume" = reagent_holder?.maximum_volume || 0,
 		"reagent_volume" = reagent_holder?.total_volume || 0,
-		"supports_manufacturers" = build_flag & MECHFAB,
-		"manufacturers" = list(),
+		"supports_manufacturers" = catalogue["supports_manufacturers"],
+		"manufacturers" = catalogue["manufacturers"],
 		"selected_manufacturer" = selected_mech_manufacturer,
-		"supports_reagents" = FALSE
+		"supports_reagents" = catalogue["supports_reagents"]
 	)
 
-	SSmaterials.normalize_material_amounts(stored_materials)
 	for(var/material in stored_materials)
 		data["materials"] += list(list(
 			"id" = "[material]",
@@ -572,67 +1035,26 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				"amount" = reagent_holder.reagent_volumes[reagent_type]
 			))
 
-	if(build_flag & MECHFAB)
-		for(var/manufacturer_id in GLOB.fabricator_robolimbs)
-			var/datum/robolimb/robolimb = GLOB.fabricator_robolimbs[manufacturer_id]
-			data["manufacturers"] += list(list("id" = manufacturer_id, "name" = robolimb.company))
-
-	for(var/path in files.known_designs)
-		var/datum/design/design = files.known_designs[path]
-		if(!design.build_path || !(design.build_type & build_flag))
+	for(var/obj/structure/machinery/r_n_d/fabricator/fabricator as anything in fabricators)
+		if(!fabricator.uses_reagents || !fabricator.reagents)
 			continue
-
-		var/category = get_design_category(design, build_flag)
-		data["categories"] |= category
-		var/list/resources = list()
-		var/list/requirements = list()
-
-		for(var/material_id in design.materials)
-			var/material_path = SSmaterials.material_to_path(material_id, FALSE)
-			if(!material_path)
-				material_path = material_id
-			var/required_material = primary.get_required_material_amount(design, material_id)
-			var/stored_material = stored_materials[material_path] || 0
-			var/material_name = CallMaterialName(material_id)
-			resources += "[required_material] [material_name]"
-			requirements += list(list("name" = material_name, "required" = required_material, "stored" = stored_material, "missing" = stored_material < required_material, "type" = "material"))
-
-		if(primary.uses_reagents && length(design.chemicals))
-			data["supports_reagents"] = TRUE
-			for(var/reagent_id in design.chemicals)
-				var/required_reagent = primary.get_required_reagent_amount(design, reagent_id)
-				var/stored_reagent = get_stored_reagent_amount(reagent_holder, reagent_id)
-				var/reagent_name = CallReagentName(reagent_id)
-				resources += "[required_reagent] [reagent_name]"
-				requirements += list(list("name" = reagent_name, "required" = required_reagent, "stored" = stored_reagent, "missing" = stored_reagent < required_reagent, "type" = "reagent"))
-
-		var/can_build_anywhere = FALSE
-		var/fastest_time = null
-		for(var/obj/structure/machinery/r_n_d/fabricator/fabricator as anything in fabricators)
-			can_build_anywhere ||= fabricator.can_build(design)
-			var/machine_time = round(design.time / fabricator.production_speed)
-			if(isnull(fastest_time) || machine_time < fastest_time)
-				fastest_time = machine_time
-
-		data["recipes"] += list(list(
-			"name" = design.name,
-			"description" = design.desc,
-			"design" = "[path]",
-			"category" = category,
-			"resources" = english_list(resources),
-			"requirements" = requirements,
-			"can_build" = can_build_anywhere,
-			"build_time" = fastest_time || design.time
-		))
+		var/list/store = list("reagents" = list())
+		for(var/reagent_type in fabricator.reagents.reagent_volumes)
+			store["reagents"] += list(list(
+				"id" = "[reagent_type]",
+				"amount" = fabricator.reagents.reagent_volumes[reagent_type]
+			))
+		data["reagent_stores"] += list(store)
 
 	var/index = 1
 	for(var/datum/research_fabrication_job/job as anything in job_queue)
 		var/obj/structure/machinery/r_n_d/fabricator/machine = job.assigned_machine
+		var/obj/structure/machinery/r_n_d/fabricator/display_machine = machine ? machine : primary
 		var/build_time = machine ? round(job.design.time / machine.production_speed) : round(job.design.time / primary.production_speed)
 		var/remaining_time = machine?.build_callback_timer ? max(0, timeleft(machine.build_callback_timer)) : 0
 		data["queue"] += list(list(
 			"index" = index,
-			"name" = job.design.name,
+			"name" = job.design.GetFabricationName(display_machine),
 			"build_time" = build_time,
 			"active" = !!machine,
 			"machine" = machine?.name,
@@ -657,46 +1079,59 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 
 /obj/structure/machinery/computer/rdconsole/ui_data(mob/user)
 	validate_fabricator_screen()
-	files.RefreshResearch()
-	var/list/data = list(
-		"manufacturer" = manufacturer,
-		"screen" = tgui_screen_name(),
-		"authorized" = allowed(user) || emagged,
-		"emagged" = emagged,
-		"network_sync" = sync,
-		"busy_message" = busy_message,
-		"loaded_disk" = null,
-		"queue_amount" = queue_amount,
-		"devices" = list(
-			"analyzer" = linked_destroy ? 1 : 0,
-			"protolathe" = length(get_fabricators(PROTOLATHE)),
-			"imprinter" = length(get_fabricators(IMPRINTER)),
-			"mechfab" = length(get_fabricators(MECHFAB)),
-			"silo" = linked_silo ? 1 : 0
-		)
-	)
+
+	var/datum/research_console_tgui_data/data = new
+	data.manufacturer = manufacturer
+	data.screen = tgui_screen_name()
+	data.authorized = allowed(user) || emagged
+	data.emagged = emagged
+	data.network_sync = sync
+	data.busy_message = busy_message
+	data.queue_amount = queue_amount
+	data.research_points = files.research_points
+	data.tech_nodes = get_tech_nodes_tgui_data()
+
+	data.devices.analyzer = linked_destroy ? 1 : 0
+	data.devices.protolathe = length(get_fabricators(PROTOLATHE))
+	data.devices.imprinter = length(get_fabricators(IMPRINTER))
+	data.devices.mechfab = length(get_fabricators(MECHFAB))
+	data.devices.silo = linked_silo ? 1 : 0
+
 	if(t_disk)
-		data["loaded_disk"] = list("type" = "technology", "name" = t_disk.name, "stored_name" = t_disk.stored?.name, "stored_description" = t_disk.stored?.desc, "stored_level" = t_disk.stored?.level)
+		data.loaded_disk = new
+		data.loaded_disk.design_type = "technology"
+		data.loaded_disk.name = t_disk.name
+		data.loaded_disk.stored_name = t_disk.stored?.name
+		data.loaded_disk.stored_description = t_disk.stored?.desc
+		data.loaded_disk.stored_level = t_disk.stored?.level
 	else if(d_disk)
-		data["loaded_disk"] = list("type" = "design", "name" = d_disk.name, "stored_name" = d_disk.blueprint?.name, "stored_description" = d_disk.blueprint?.desc)
-	switch(data["screen"])
+		data.loaded_disk = new
+		data.loaded_disk.design_type = "design"
+		data.loaded_disk.name = d_disk.name
+		data.loaded_disk.stored_name = d_disk.blueprint?.name
+		data.loaded_disk.stored_description = d_disk.blueprint?.desc
+
+	switch(data.screen)
 		if("levels")
-			data["technologies"] = get_technology_tgui_data()
+			data.technologies = get_technology_tgui_data()
 		if("designs")
-			data["designs"] = get_design_tgui_data()
+			data.designs = get_design_tgui_data()
 		if("tech_disk")
-			data["technologies"] = get_technology_tgui_data()
+			data.technologies = get_technology_tgui_data()
 		if("design_disk")
-			data["designs"] = get_design_tgui_data()
+			data.designs = get_design_tgui_data()
 		if("analyzer")
-			data["analyzer"] = get_analyzer_tgui_data()
+			data.analyzer = get_analyzer_tgui_data()
 		if("protolathe")
-			data["fabricator"] = get_research_fabricator_data(PROTOLATHE)
+			data.fabricator = get_research_fabricator_live_data(PROTOLATHE)
 		if("imprinter")
-			data["fabricator"] = get_research_fabricator_data(IMPRINTER)
+			data.fabricator = get_research_fabricator_live_data(IMPRINTER)
 		if("mechfab")
-			data["fabricator"] = get_research_fabricator_data(MECHFAB)
-	return data
+			data.fabricator = get_research_fabricator_live_data(MECHFAB)
+
+	var/list/result = data.to_list()
+	qdel(data)
+	return result
 
 /obj/structure/machinery/computer/rdconsole/proc/eject_fabricator_material(obj/structure/machinery/r_n_d/machine, material_id, requested_sheets)
 	return linked_silo?.eject_material(material_id, requested_sheets)
@@ -718,13 +1153,52 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		if("back")
 			screen = 1.0
 			. = TRUE
+		if("unlock_node")
+			if(!allowed(usr) && !emagged)
+				to_chat(usr, SPAN_WARNING("Unauthorized access."))
+				return FALSE
+			var/node_id = params["id"]
+			if(!node_id)
+				return FALSE
+			if(files.unlock_node(node_id))
+				playsound(src, 'sound/machines/twobeep.ogg', 50, TRUE)
+				var/datum/tech_node/node = GLOB.tech_nodes[node_id]
+				to_chat(usr, SPAN_NOTICE("Technology unlocked: [node?.name]!"))
+				invalidate_fabricator_catalogues()
+				griefProtection()
+				. = TRUE
+			else
+				playsound(src, 'sound/machines/buzz-sigh.ogg', 50, TRUE)
+				to_chat(usr, SPAN_WARNING("Unable to unlock technology node."))
+				return FALSE
+		if("maintain_node")
+			if(!allowed(usr) && !emagged)
+				to_chat(usr, SPAN_WARNING("Unauthorized access."))
+				return FALSE
+			var/node_id = params["id"]
+			if(!node_id)
+				return FALSE
+			var/spent = files.maintain_node(node_id)
+			if(spent > 0)
+				playsound(src, 'sound/machines/twobeep.ogg', 50, TRUE)
+				var/datum/tech_node/node = GLOB.tech_nodes[node_id]
+				to_chat(usr, SPAN_NOTICE("Reinvested [spent] research data points into [node?.name]."))
+				griefProtection()
+				. = TRUE
+			else
+				playsound(src, 'sound/machines/buzz-sigh.ogg', 50, TRUE)
+				to_chat(usr, SPAN_WARNING("Unable to reinvest points into this technology node."))
+				return FALSE
 		if("upload_disk")
 			if(t_disk?.stored)
 				files.AddTech2Known(t_disk.stored)
+				files.RefreshResearch()
+				invalidate_fabricator_catalogues()
 				griefProtection()
 				. = TRUE
 			else if(d_disk?.blueprint)
 				files.AddDesign2Known(d_disk.blueprint)
+				invalidate_fabricator_catalogues()
 				griefProtection()
 				. = TRUE
 		if("clear_disk")
@@ -755,7 +1229,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		if("analyzer_eject")
 			if(linked_destroy && !linked_destroy.busy && linked_destroy.loaded_item)
 				linked_destroy.loaded_item.forceMove(linked_destroy.loc)
-				if(linked_destroy.Adjacent(usr))
+				if(istype(linked_destroy.loaded_item, /obj/item) && linked_destroy.Adjacent(usr))
 					usr.put_in_hands(linked_destroy.loaded_item)
 				linked_destroy.loaded_item = null
 				linked_destroy.icon_state = "d_analyzer"
@@ -766,6 +1240,17 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				screen = 0.1
 				flick("d_analyzer_process", linked_destroy)
 				addtimer(CALLBACK(src, PROC_REF(finish_analyzer_deconstruction)), 24)
+				. = TRUE
+		if("reroll_bounty")
+			if(!allowed(usr) && !emagged)
+				to_chat(usr, SPAN_WARNING("Unauthorized access."))
+				return FALSE
+			if(files.bounty_rerolls <= 0)
+				to_chat(usr, SPAN_WARNING("No contract rerolls remaining. Complete a bounty to earn another reroll."))
+				return FALSE
+			var/bounty_id = params["id"]
+			if(bounty_id && files.reroll_bounty(bounty_id))
+				playsound(src, 'sound/machines/twobeep.ogg', 50, TRUE)
 				. = TRUE
 		if("fabricator_build")
 			var/design_text = params["design"]
@@ -896,6 +1381,8 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 				griefProtection()
 				qdel(files)
 				files = new /datum/research(src)
+				files.RefreshResearch()
+				invalidate_fabricator_catalogues()
 				. = TRUE
 		if("print_research")
 			var/detailed = !!params["detailed"]
@@ -930,11 +1417,37 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 		screen = 1.0
 		SStgui.update_uis(src)
 		return
-	for(var/T in linked_destroy.loaded_item.origin_tech)
-		files.UpdateTech(T, linked_destroy.loaded_item.origin_tech[T])
-	if(linked_silo && linked_destroy.loaded_item.matter)
-		for(var/t in linked_destroy.loaded_item.matter)
-			linked_silo.add_material(t, linked_destroy.loaded_item.matter[t] * linked_destroy.decon_mod)
+	var/awarded_points = 0
+	var/obj/loaded = linked_destroy.loaded_item
+	if(istype(loaded, /obj/item/gun/energy/laser/prototype) || istype(loaded, /obj/item/seeds) || istype(loaded, /obj/item/slime_extract) || istype(loaded, /obj/item/electronic_assembly) || istype(loaded, /obj/item/disk/survey_data) || istype(loaded, /obj/structure/machinery/artifact))
+		var/datum/research_bounty/matched = files.get_matching_bounty(loaded)
+		if(matched)
+			var/corp = matched.corporation
+			var/bounty_title = matched.title
+			var/base_reward = files.complete_bounty(matched)
+			awarded_points = round(base_reward * (1 + linked_destroy.decon_mod * 0.25))
+			files.add_research_points(awarded_points)
+			visible_message(SPAN_NOTICE("\The [src] chimes: \"Corporate contract '[bounty_title]' fulfilled for [corp]! +[awarded_points] research data points awarded.\""))
+		else
+			awarded_points = istype(loaded, /obj/structure/machinery/artifact) ? 200 : (istype(loaded, /obj/item/gun/energy/laser/prototype) ? 150 : 100)
+			files.add_research_points(awarded_points)
+			visible_message(SPAN_NOTICE("\The [src] chimes: \"Baseline telemetry recorded (+[awarded_points] research data points).\""))
+	else if(istype(loaded, /obj/item))
+		var/obj/item/I_loaded = loaded
+		for(var/T in I_loaded.origin_tech)
+			files.UpdateTech(T, I_loaded.origin_tech[T])
+			awarded_points += I_loaded.origin_tech[T] * 200
+		if(awarded_points)
+			awarded_points = round(awarded_points * (1 + linked_destroy.decon_mod))
+			files.add_research_points(awarded_points)
+			visible_message(SPAN_NOTICE("\The [src] chimes: \"Survey telemetry processed! +[awarded_points] research data points awarded.\""))
+	files.RefreshResearch()
+	invalidate_fabricator_catalogues()
+	if(linked_silo && istype(loaded, /obj/item))
+		var/obj/item/I_mat = loaded
+		if(I_mat.matter)
+			for(var/t in I_mat.matter)
+				linked_silo.add_material(t, I_mat.matter[t] * linked_destroy.decon_mod)
 	linked_destroy.loaded_item = null
 	for(var/obj/I in linked_destroy.contents)
 		for(var/mob/M in I.contents)
@@ -958,7 +1471,7 @@ won't update every console in existence) but it's more of a hassle to do. Also, 
 /obj/structure/machinery/computer/rdconsole/robotics
 	name = "robotics R&D console"
 	id = 1
-	req_access = list(ACCESS_ROBOTICS)
+	req_access = list(/datum/access/horizon/robotics::id)
 	allow_analyzer = FALSE
 	manufacturer = "hephaestus"
 	circuit = /obj/item/circuitboard/robotics_console

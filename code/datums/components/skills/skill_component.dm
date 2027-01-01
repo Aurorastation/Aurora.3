@@ -29,3 +29,14 @@ ABSTRACT_TYPE(/datum/component/skill)
 	SHOULD_CALL_PARENT(TRUE)
 	. = ..()
 	skill_level = level
+
+/**
+ * Checks whether a listener can understand all spoken language segments in a say_message.
+ */
+/proc/listener_understands_speech(mob/speaker, mob/listener, datum/say_message/msg)
+	if (!speaker || !listener || !length(msg?.segments))
+		return FALSE
+	for (var/datum/say_segment/segment as anything in msg.segments)
+		if (!listener.say_understands(speaker, segment.language))
+			return FALSE
+	return TRUE

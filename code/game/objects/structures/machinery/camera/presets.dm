@@ -35,8 +35,14 @@ GLOBAL_LIST_INIT(engineering_networks, list(
 /obj/structure/machinery/camera/network/reactor
 	network = list(NETWORK_REACTOR)
 
+/obj/structure/machinery/camera/network/reactor/fireproof
+	uses_material_fire_damage = FALSE
+
 /obj/structure/machinery/camera/network/engineering
 	network = list(NETWORK_ENGINEERING)
+
+/obj/structure/machinery/camera/network/engineering/fireproof
+	uses_material_fire_damage = FALSE
 
 /obj/structure/machinery/camera/network/engineering_outpost
 	network = list(NETWORK_ENGINEERING_OUTPOST)

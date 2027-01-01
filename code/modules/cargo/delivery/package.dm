@@ -5,61 +5,67 @@ ABSTRACT_TYPE(/obj/item/package)
 	update_icon_on_init = TRUE
 	has_accents = TRUE
 	w_class = WEIGHT_CLASS_HUGE
+	mass = 50
 	force = 15
-	slowdown = 0.5
-
-/obj/item/package/proc/wield(var/mob/living/carbon/human/user)
-	var/obj/A = user.get_inactive_hand()
-	if(A)
-		to_chat(user, SPAN_WARNING("Your other hand is occupied!"))
-		return
-	item_state += "_wielded"
-	var/obj/item/offhand/O = new(user)
-	O.name = "[initial(name)] - offhand"
-	O.desc = "Your second grip on \the [initial(name)]."
-	user.put_in_inactive_hand(O)
+	slowdown = 0
 
 /obj/item/package/dropped(mob/user)
 	..()
 	item_state = initial(item_state)
-	if(user)
-		var/obj/item/offhand/O = user.get_inactive_hand()
-		if(istype(O))
-			O.unwield()
+	slowdown = initial(slowdown)
+	release_support_hand()
+	user?.update_equipment_speed_mods()
 
 /obj/item/package/can_swap_hands(var/mob/user)
-	var/obj/item/offhand/O = user.get_inactive_hand()
-	if(istype(O))
+	return !hand_reservation
+
+/obj/item/package/on_support_lost()
+	item_state = initial(item_state)
+	slowdown = initial(slowdown)
+	var/mob/living/user = astype(loc)
+	if(user?.is_holding(src))
+		user.drop_from_inventory(src)
+
+/obj/item/package/too_heavy_to_throw(mob/user)
+	if(user && user.get_lift_capacity() >= get_effective_mass())
 		return FALSE
 	return TRUE
 
-/obj/item/package/too_heavy_to_throw()
+/// Large packages need both hands unless the carrier can comfortably lift twice their mass.
+/obj/item/package/proc/requires_two_hands(mob/user)
+	return get_effective_mass() * 2 > user.get_lift_capacity()
+
+/// Applies handling based on the package's mass relative to the carrier's lift capacity.
+/obj/item/package/proc/configure_carry(mob/living/carbon/human/user)
+	slowdown = clamp(get_effective_mass() / user.get_lift_capacity(), 0, 2)
+	if(requires_two_hands(user))
+		if(!wield(user))
+			return FALSE
+	user.update_equipment_speed_mods()
 	return TRUE
 
 /obj/item/package/do_additional_pickup_checks(var/mob/living/carbon/human/user)
 	if(!ishuman(user))
 		return FALSE
 
-	if(user.species.mob_size < 12)
-		var/obj/A = user.get_inactive_hand()
-		if(A)
-			to_chat(user, SPAN_WARNING("Your other hand is occupied!"))
-			return
+	if(requires_two_hands(user) && length(user.get_empty_hand_slots()) <= 1)
+		to_chat(user, SPAN_WARNING("You need a free hand!"))
+		return
 
 	user.visible_message("<b>[user]</b> tightens their grip on \the [src] and starts heaving...", SPAN_NOTICE("You tighten your grip on \the [src] and start heaving..."))
-	if(do_after(user, 1 SECONDS, src, DO_UNIQUE))
+	var/pickup_time = clamp((get_effective_mass() / user.get_lift_capacity()) * 1 SECOND, 0.5 SECONDS, 5 SECONDS)
+	if(do_after(user, pickup_time, src, DO_UNIQUE))
 		user.visible_message("<b>[user]</b> heaves \the [src] up!", SPAN_NOTICE("You heave \the [src] up!"))
-		// larger mobs, such as industrials, can hold two pieces of cargo
-		if(user.species.mob_size < 12)
-			wield(user)
-			slowdown = 1
-		else
-			slowdown = 0
-
-		user.update_equipment_speed_mods()
-
-		return TRUE
+		return configure_carry(user)
 	return FALSE
+
+/obj/item/package/proc/wield(var/mob/living/carbon/human/user)
+	if(!reserve_support_hand(user, allow_unheld = TRUE))
+		to_chat(user, SPAN_WARNING("You need a free hand!"))
+		return FALSE
+	item_state = "[initial(item_state)]_wielded"
+	update_held_icon()
+	return TRUE
 
 /obj/item/package/delivery
 	name = "cargo package"
@@ -159,6 +165,9 @@ ABSTRACT_TYPE(/obj/item/package)
 	icon_state = "supply_package"
 	item_state = "supply_package"
 	persistent_objects_expiration_time_days = 360
+
+/obj/item/package/persistent_supply/get_persistence_hint()
+	return persistence_hint("This supply package remains available between rounds when left aboard the SCCV Horizon.")
 
 /obj/item/package/persistent_supply/Initialize()
 	. = ..()

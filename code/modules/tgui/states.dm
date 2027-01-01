@@ -75,6 +75,15 @@
 		return UI_UPDATE
 	return UI_INTERACTIVE
 
+/mob/living/carbon/human/shared_ui_interaction(src_object)
+	. = ..()
+	var/datum/source = src_object
+	var/atom/target = source?.ui_host(src)
+	if(!can_fine_manipulate() && (!istype(target) || !target.allow_restricted_hand_interaction))
+		return min(., UI_UPDATE)
+	if(isitem(target) && !can_use_held_item(target))
+		return min(., UI_UPDATE)
+
 // /mob/living/shared_ui_interaction(src_object)
 // 	. = ..()
 // 	if(!(mobility_flags & MOBILITY_UI) && . == UI_INTERACTIVE)

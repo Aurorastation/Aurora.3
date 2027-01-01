@@ -11,6 +11,7 @@ import {
 import { clamp, round } from 'tgui-core/math';
 import type { BooleanLike } from 'tgui-core/react';
 import { capitalizeAll } from 'tgui-core/string';
+import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
 import { sanitizeText } from '../sanitize';
@@ -271,8 +272,18 @@ const ContactsSection = (act, data: SensorsData) => (
 );
 
 const ContactDetailsSection = (act, data: SensorsData) => {
-  const contentHtml = { __html: sanitizeText(data.contact_details) };
   if (data.contact_details && data.contact_details !== '') {
+    const report = new DOMParser().parseFromString(
+      sanitizeText(data.contact_details, true),
+      'text/html',
+    );
+    for (const image of report.querySelectorAll('img')) {
+      const source = image.getAttribute('src');
+      if (source) {
+        image.setAttribute('src', resolveAsset(source));
+      }
+    }
+    const contentHtml = { __html: report.body.innerHTML };
     const contact_details = (
       // biome-ignore lint/security/noDangerouslySetInnerHtml: Is sanitized by DOMPurify.
       <div dangerouslySetInnerHTML={contentHtml} />

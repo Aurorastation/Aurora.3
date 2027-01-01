@@ -1,4 +1,5 @@
 /datum/ghostspawner/human/voidtamer_crew
+	starting_education = /singleton/education/offship/generalist
 	short_name = "voidtamer_crew"
 	name = "Voidtamer Crew"
 	desc = "Dionae crew of a Voidtamer vessel."
@@ -28,9 +29,10 @@
 	belt = /obj/item/flashlight/lantern/voidtamer
 
 /obj/outfit/admin/voidtamer_crew/get_id_access()
-	return list(ACCESS_VOIDTAMER_SHIP, ACCESS_EXTERNAL_AIRLOCKS)
+	return list(/datum/access/away/voidtamer_ship::id, /datum/access/horizon/external_airlocks::id)
 
 /datum/ghostspawner/human/voidtamer_crew/captain
+	starting_education = /singleton/education/offship/captain
 	short_name = "voidtamer_captain"
 	name = "Voidtamer Captain"
 	desc = "Captain of a Voidtamer vessel."
@@ -56,4 +58,4 @@
 //items
 /obj/item/card/id/voidtamer
 	name = "voidtamer ship id"
-	access = list(ACCESS_VOIDTAMER_SHIP, ACCESS_EXTERNAL_AIRLOCKS)
+	access = list(/datum/access/away/voidtamer_ship::id, /datum/access/horizon/external_airlocks::id)

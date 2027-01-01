@@ -22,20 +22,24 @@
 		. += SPAN_NOTICE("It is holding \a [loaded_item].")
 
 /obj/item/portable_destructive_analyzer/attack_self(mob/user)
-	var/response = alert(user, 	"Analyzing the item inside will *DESTROY* the item for good.\n\
+	var/response = tgui_alert(user, "Analyzing the item inside will *DESTROY* the item for good.\n\
 							Syncing to the research server will send the data that is stored inside to research.\n\
-							Ejecting will place the loaded item onto the floor.",
-							"What would you like to do?", "Analyze", "Sync", "Eject")
+							Ejecting will place the loaded item onto the floor.", "What would you like to do?", list("Analyze", "Sync", "Eject"))
 	if(response == "Analyze")
 		if(loaded_item)
-			var/confirm = alert(user, "This will destroy the item inside forever.  Are you sure?", "Confirm Analyze", "Yes", "No")
+			var/confirm = tgui_alert(user, "This will destroy the item inside forever.  Are you sure?", "Confirm Analyze", list("Yes", "No"))
 			if(confirm == "Yes") //This is pretty copypasta-y
 				to_chat(user, SPAN_NOTICE("You activate the analyzer's microlaser, analyzing \the [loaded_item] and breaking it down."))
 				flick("portable_analyzer_scan", src)
 				playsound(src.loc, 'sound/items/welder_pry.ogg', 50, 1)
+				var/pts = 0
 				for(var/T in loaded_item.origin_tech)
 					files.UpdateTech(T, loaded_item.origin_tech[T])
 					to_chat(user, SPAN_NOTICE("\The [loaded_item] had level [loaded_item.origin_tech[T]] in [CallTechName(T)]."))
+					pts += loaded_item.origin_tech[T] * 200
+				if(pts)
+					files.add_research_points(pts)
+					to_chat(user, SPAN_NOTICE("Collected [pts] research data points. (Stored: [files.research_points])"))
 				loaded_item = null
 				for(var/obj/I in contents)
 					for(var/mob/M in I.contents)
@@ -61,7 +65,11 @@
 			for(var/id in files.known_tech) //Uploading
 				var/datum/tech/T = files.known_tech[id]
 				S.files.AddTech2Known(T)
+			S.files.research_points += files.research_points
+			files.research_points = 0
+			S.files.unlocked_nodes |= files.unlocked_nodes
 			files.known_tech = S.files.known_tech.Copy()
+			files.unlocked_nodes = S.files.unlocked_nodes.Copy()
 			success = TRUE
 			files.RefreshResearch()
 		if(success)
@@ -98,6 +106,6 @@
 			return
 		I.forceMove(src)
 		loaded_item = I
-		visible_message(SPAN_NOTICE("\The [user] scoops \the [I] into \the [src]."))
+		visible_message(SPAN_NOTICE("\The [user] scoops \the [I] into \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		flick("portable_analyzer_load", src)
 		icon_state = "portable_analyzer_full"

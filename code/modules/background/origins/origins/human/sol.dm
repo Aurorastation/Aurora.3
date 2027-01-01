@@ -1,6 +1,7 @@
 /singleton/origin_item/culture/solarian
 	name = "Solarian"
 	desc = "Despite the loss of much of its territory during the Solarian Collapse of 2463, most of those that fall under the general umbrella of Solarian culture are citizens or belong to statelets affiliated with the Alliance of Sovereign Solarian Nations (ASSN). By and large, Solarians are generally perceived as xenophobic, nationalistic, and militarist. Non-humans, aside from Skrell, are generally rare on Solarian worlds, and many that do reside on them are treated as second-class citizens at best."
+	important_information = "Eridanian Suits and Reinstateds are capable of representing the Sol Alliance as Foreign Service Officers, but only with the Sol Alliance selected as their primary citizenship."
 	possible_origins = list(
 		/singleton/origin_item/origin/sol_system,
 		/singleton/origin_item/origin/earth,
@@ -55,8 +56,7 @@
 	possible_accents = list(ACCENT_VENUS)
 	possible_citizenships = CITIZENSHIPS_SOLARIAN
 	possible_religions = RELIGIONS_SOLARIAN
-	origin_traits = list(TRAIT_ORIGIN_ALCOHOL_RESISTANCE, TRAIT_ORIGIN_DRUG_RESISTANCE)
-	origin_traits_descriptions = list("have a higher alcoholic tolerance", "have a higher tolerance to recreative drugs")
+	free_quirks = list(/singleton/quirk/alcohol_resistance, /singleton/quirk/drug_resistance)
 
 /singleton/origin_item/origin/venus_j
 	name = "Venus, Jintaria"
@@ -92,12 +92,7 @@
 	possible_accents = list(ACCENT_EUROPA)
 	possible_citizenships = CITIZENSHIPS_SOLARIAN
 	possible_religions = RELIGIONS_SOLARIAN
-	origin_traits = list(TRAIT_ORIGIN_COLD_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the cold.", "are more sensitive to bright lights")
-
-/singleton/origin_item/origin/jupiter_eur/on_apply(mob/living/carbon/human/H)
-	. = ..()
-	H.AddElement(/datum/element/light_sensitivity)
+	mandatory_quirks = list(/singleton/quirk/cold_resistance, /singleton/quirk/photosensitivity)
 
 /singleton/origin_item/origin/saturn
 	name = "Saturn"
@@ -119,10 +114,9 @@
 	desc = "The Eridani Corporate Federation is an autonomous member of the Solarian Alliance that is infamous abroad for its starkly divided society and extreme levels of corporate involvement in daily life. Corporations touch every aspect of Eridani, and its society is divided between corporate \"Suits\" that work for its companies and non-citizen \"Dregs\" that live off the scraps of society. Between the two, \"Reinstated Dregs\" chart an awkward balance: too corporate to be Dregs, but not corporate enough to be Suits."
 	important_information = "<b>Due to Epsilon Eridani being originally settled by colonists of West and Central African descent, human characters born in the Eridani Corporate Federation must have names and appearances consistent with the indigenous peoples of these regions as any human moving to the ECF would assimilate into the dominant cultures and ethnic groups of the federation. Eridani dregs have developed cultures of abstract or unconventional names however and this is tolerated.</b> Only native Eridanians may select the Eridanian accents. This is enforceable by server moderators and admins."
 	possible_accents = list(ACCENT_ERIDANI, ACCENT_ERIDANIREINSTATED)
-	possible_citizenships = list(CITIZENSHIP_ERIDANI, CITIZENSHIP_COALITION, CITIZENSHIP_BIESEL)
+	possible_citizenships = list(CITIZENSHIP_ERIDANI, CITIZENSHIP_SOL, CITIZENSHIP_COALITION, CITIZENSHIP_BIESEL)
 	possible_religions = RELIGIONS_SOLARIAN
-	origin_traits = list(TRAIT_ORIGIN_NO_ANIMAL_PROTEIN)
-	origin_traits_descriptions = list("get sick if they eat animal protein that isn't tofu or seafood")
+	mandatory_quirks = list(/singleton/quirk/no_animal_protein)
 
 /singleton/origin_item/origin/eridani_dreg
 	name = "Eridani Corporate Federation Dreg"
@@ -131,8 +125,8 @@
 	possible_accents = list(ACCENT_ERIDANIDREG)
 	possible_citizenships = list(CITIZENSHIP_ERIDANI, CITIZENSHIP_COALITION, CITIZENSHIP_BIESEL)
 	possible_religions = RELIGIONS_SOLARIAN
-	origin_traits = list(TRAIT_ORIGIN_NO_ANIMAL_PROTEIN, TRAIT_ORIGIN_TOX_RESISTANCE, TRAIT_ORIGIN_DRUG_RESISTANCE)
-	origin_traits_descriptions = list("get sick if they eat animal protein that isn't tofu or seafood", "have a higher resistance to toxins", "have a higher tolerance to recreative drugs")
+	mandatory_quirks = list(/singleton/quirk/no_animal_protein)
+	free_quirks = list(/singleton/quirk/toxin_resistance, /singleton/quirk/drug_resistance)
 
 /singleton/origin_item/origin/middle_ring
 	name = "Middle Ring"
@@ -148,8 +142,7 @@
 	possible_accents = list(ACCENT_PHONG)
 	possible_citizenships = list(CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION)
 	possible_religions = RELIGIONS_SOLARIAN
-	origin_traits = list(TRAIT_ORIGIN_IGNORE_CAPSAICIN)
-	origin_traits_descriptions = list("are not affected by spicy foods")
+	free_quirks = list(/singleton/quirk/ignore_capsaicin)
 
 /singleton/origin_item/origin/silversun
 	name = "Silversun"
@@ -157,8 +150,7 @@
 	possible_accents = list(ACCENT_SILVERSUN_ORIGINAL, ACCENT_SILVERSUN_EXPATRIATE)
 	possible_citizenships = CITIZENSHIPS_SOLARIAN
 	possible_religions = RELIGIONS_SOLARIAN
-	origin_traits = list(TRAIT_ORIGIN_HOT_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the heat")
+	mandatory_quirks = list(/singleton/quirk/heat_resistance)
 
 /singleton/origin_item/origin/outer_ring
 	name = "Outer Ring"
@@ -182,8 +174,8 @@
 	possible_accents = list(ACCENT_VISEGRAD)
 	possible_citizenships = list(CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION)
 	possible_religions = RELIGIONS_SOLARIAN
-	origin_traits = list(TRAIT_ORIGIN_IGNORE_CAPSAICIN, TRAIT_ORIGIN_COLD_RESISTANCE)
-	origin_traits_descriptions = list("are not affected by spicy foods", "are more acclimatised to the cold")
+	mandatory_quirks = list(/singleton/quirk/cold_resistance)
+	free_quirks = list(/singleton/quirk/ignore_capsaicin)
 
 /singleton/origin_item/origin/mictlan
 	name = "Mictlan"
@@ -192,8 +184,7 @@
 	possible_accents = list(ACCENT_MICTLAN)
 	possible_citizenships = list(CITIZENSHIP_SOL, CITIZENSHIP_BIESEL)
 	possible_religions = RELIGIONS_SOLARIAN
-	origin_traits = list(TRAIT_ORIGIN_IGNORE_CAPSAICIN)
-	origin_traits_descriptions = list("are not affected by spicy foods")
+	free_quirks = list(/singleton/quirk/ignore_capsaicin)
 
 /singleton/origin_item/origin/antillia
 	name = "Port Antillia"
@@ -202,8 +193,7 @@
 	possible_accents = list(ACCENT_ANTILLIA)
 	possible_citizenships = list(CITIZENSHIP_SOL, CITIZENSHIP_BIESEL)
 	possible_religions = RELIGIONS_SOLARIAN
-	origin_traits = list(TRAIT_ORIGIN_HOT_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the heat")
+	mandatory_quirks = list(/singleton/quirk/heat_resistance)
 
 /singleton/origin_item/origin/sancolette
 	name = "San Colette"
@@ -228,6 +218,5 @@
 	possible_citizenships = list(CITIZENSHIP_IZWESKI, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_COALITION)
 	possible_accents = list(ACCENT_OUEREA)
 	possible_religions = RELIGIONS_SOLARIAN
-	origin_traits = list(TRAIT_ORIGIN_HOT_RESISTANCE)
-	origin_traits_descriptions = list("are more acclimatised to the heat")
+	mandatory_quirks = list(/singleton/quirk/heat_resistance)
 

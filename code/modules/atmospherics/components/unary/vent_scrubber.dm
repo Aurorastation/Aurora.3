@@ -54,7 +54,7 @@
 	if(mapload)
 		var/turf/T = loc
 		var/image/I = image(icon, T, icon_state, dir, pixel_x, pixel_y)
-		I.plane = ABOVE_LIGHTING_PLANE
+		SET_PLANE_EXPLICIT(I, ABOVE_LIGHTING_PLANE, src)
 		I.color = color
 		I.alpha = 125
 		LAZYADD(T.blueprints, I)
@@ -75,6 +75,11 @@
 
 	if (!scrubbing_gas)
 		reset_scrubbing()
+
+	if(mapload)
+		queue_icon_update()
+	else
+		update_icon()
 
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/proc/reset_scrubbing()
 	if (initial(scrubbing_gas))
@@ -104,20 +109,24 @@
 	return ..()
 
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/update_icon(var/safety = 0)
-	var/turf/T = get_turf(src)
-	if(!istype(T))
-		return
+	ClearOverlays()
+	if(!node)
+		update_use_power(POWER_USE_OFF)
 
-	if (welded)
-		icon_state = "weld"
-		return
+	icon_state = welded ? "weld" : "off"
+	var/active_color
+	if(!welded && powered())
+		var/light_state = use_power ? (scrubbing ? "on" : "in") : "standby"
+		AddOverlays(list(mutable_appearance(icon, light_state), emissive_appearance(icon, "emissive-[light_state]", src)))
+		if(use_power)
+			active_color = scrubbing ? "#3378F6" : "#FF0001"
+	if(active_color)
+		if(!light_range || light_color != active_color)
+			set_light(2, 0.4, active_color)
+	else if(light_range)
+		set_light(0)
 
-	if (!powered() || !use_power)
-		icon_state = "off"
-	else if (scrubbing)
-		icon_state = "on"
-	else
-		icon_state = "in"
+	update_underlays()
 
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/update_underlays()
 	if(..())
@@ -125,7 +134,7 @@
 		var/turf/T = get_turf(src)
 		if(!istype(T))
 			return
-		if(!T.is_plating() && node && node.level == 1 && istype(node, /obj/structure/machinery/atmospherics/pipe))
+		if(T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE && node && node.uses_undertile() && istype(node, /obj/structure/machinery/atmospherics/pipe))
 			return
 		else
 			if(node)
@@ -224,9 +233,8 @@
 
 	return 1
 
-/obj/structure/machinery/atmospherics/unary/vent_scrubber/hide(var/i) //to make the little pipe section invisible, the icon changes.
-	update_icon()
-	update_underlays()
+/obj/structure/machinery/atmospherics/unary/vent_scrubber/on_undertile_updated() // to make the little pipe section invisible, the icon changes.
+	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/receive_signal(datum/signal/signal)
 	if(stat & (NOPOWER|BROKEN))
@@ -356,23 +364,17 @@
 		update_icon()
 
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/attackby(obj/item/attacking_item, mob/user)
-	if (attacking_item.tool_behaviour == TOOL_WRENCH)
+	if (attacking_item.tool_behaviour == TOOL_WRENCH || istype(attacking_item, /obj/item/pipewrench))
 		if (!(stat & NOPOWER) && use_power)
 			to_chat(user, SPAN_WARNING("You cannot unwrench \the [src], turn it off first."))
 			return TRUE
 		var/turf/T = src.loc
-		if (node && node.level==1 && isturf(T) && !T.is_plating())
+		if (node && node.uses_undertile() && isturf(T) && T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 			to_chat(user, SPAN_WARNING("You must remove the plating first."))
 			return TRUE
-		var/datum/gas_mixture/int_air = return_air()
-		if(!loc) return FALSE
-		var/datum/gas_mixture/env_air = loc.return_air()
-		if ((XGM_PRESSURE(int_air)-XGM_PRESSURE(env_air)) > PRESSURE_EXERTED)
-			to_chat(user, SPAN_WARNING("You cannot unwrench \the [src], it is too exerted due to internal pressure."))
-			add_fingerprint(user)
-			return TRUE
-		to_chat(user, SPAN_NOTICE("You begin to unfasten \the [src]..."))
-		if(attacking_item.use_tool(src, user, 40, volume = 50))
+		if(!loc)
+			return FALSE
+		if(attempt_unfasten(attacking_item, user))
 			user.visible_message( \
 				SPAN_NOTICE("\The [user] unfastens \the [src]."), \
 				SPAN_NOTICE("You have unfastened \the [src]."), \
@@ -394,7 +396,7 @@
 
 		to_chat(user, SPAN_NOTICE("Now welding \the [src]..."))
 
-		if(!WT.use_tool(src, user, 20, volume = 50))
+		if(!WT.use_tool(src, user, get_vent_weld_delay(user), volume = 50))
 			to_chat(user, SPAN_NOTICE("You must remain close to finish this task."))
 			return
 

@@ -24,8 +24,6 @@
 ///Amount of damage applied when the current breath's temperature passes the 1000K point
 #define HEAT_GAS_DAMAGE_LEVEL_3 8
 
-///Amount of damage applied when the current breath's temperature just passes the 260.15k safety point
-#define COLD_GAS_DAMAGE_LEVEL_1 0.5
 ///Amount of damage applied when the current breath's temperature passes the 200K point
 #define COLD_GAS_DAMAGE_LEVEL_2 1.5
 ///Amount of damage applied when the current breath's temperature passes the 120K point
@@ -153,7 +151,7 @@
 	else
 		// Otherwise calculate how much of that absolute pressure difference affects us, can be 0 to 1 (equals 0% to 100%).
 		// This is our relative difference.
-		pressure_difference *= get_pressure_weakness()
+		pressure_difference *= get_pressure_weakness(pressure)
 
 	// The difference is always positive to avoid extra calculations.
 	// Apply the relative difference on a standard atmosphere to get the final result.
@@ -347,7 +345,8 @@
 		var/check_pressure = XGM_PRESSURE(breath)
 		if(check_pressure < ONE_ATMOSPHERE / 5 || check_pressure > ONE_ATMOSPHERE * 5)
 			if(!is_lung_ruptured() && prob(5))
-				rupture_lung()
+				if(check_pressure >= ONE_ATMOSPHERE / 5 || !try_negate_vacuum_lung_rupture(src))
+					rupture_lung()
 
 	return breath
 
@@ -421,14 +420,15 @@
 		//Body temperature is too hot.
 		fire_alert = max(fire_alert, 1)
 		if(status_flags & GODMODE)	return 1	//godmode
-		var/burn_dam = 0
-		if(bodytemperature < species.heat_level_2)
-			burn_dam = HEAT_DAMAGE_LEVEL_1
-		else if(bodytemperature < species.heat_level_3)
-			burn_dam = HEAT_DAMAGE_LEVEL_2
-		else
-			burn_dam = HEAT_DAMAGE_LEVEL_3
-		take_overall_damage(burn = burn_dam, used_weapon = "extreme heat")
+		if(species.takes_ambient_heat_damage)
+			var/burn_dam = 0
+			if(bodytemperature < species.heat_level_2)
+				burn_dam = HEAT_DAMAGE_LEVEL_1
+			else if(bodytemperature < species.heat_level_3)
+				burn_dam = HEAT_DAMAGE_LEVEL_2
+			else
+				burn_dam = HEAT_DAMAGE_LEVEL_3
+			take_overall_damage(burn = burn_dam, used_weapon = "extreme heat")
 		fire_alert = max(fire_alert, 2)
 
 	else if(bodytemperature <= (species.cold_level_1 - cold_bonus))
@@ -683,13 +683,10 @@
 		if(CE_HAUNTED in chem_effects)
 			var/haunted = chem_effects[CE_HAUNTED]
 			if(haunted < 5)
-				if(prob(20))
-					set_see_invisible(SEE_INVISIBLE_CULT)
 				if(prob(5))
 					emote("shiver")
 					to_chat(src, SPAN_GOOD(pick("You hear the clinking of dinner plates and laughter.", "You hear a distant voice of someone you know talking to you.", "Fond memories of a departed loved one flocks to your mind.", "You feel the reassuring presence of a departed loved one.", "You feel a hand squeezing yours.")))
 			if(haunted >= 5)
-				set_see_invisible(SEE_INVISIBLE_CULT)
 				make_jittery(5)
 				if(prob(5))
 					visible_message("<b>[src]</b> trembles uncontrollably.", SPAN_WARNING("You tremble uncontrollably."))
@@ -706,16 +703,13 @@
 		stamina_recovery = species.stamina_recovery
 		sprint_cost_factor = species.sprint_cost_factor
 
-		var/obj/item/clothing/suit = wear_suit
-		var/protected = FALSE
-		if(suit && (suit.body_parts_covered & HANDS) && (suit.heat_protection & HANDS))
-			protected = TRUE
+		var/protection = get_heat_protection_flags(T0C + 45) // find stuff with good insulation
 
 		if(gloves && (gloves.heat_protection & HANDS))
-			protected = TRUE
+			protection = TRUE
 
 		if(!(species.flags & PHORON_IMMUNE))
-			for(var/obj/item/held_item in list(r_hand, l_hand, wear_suit, head, wear_mask, w_uniform, gloves, shoes))
+			for(var/obj/item/held_item in get_equipped_items(INCLUDE_HELD|INCLUDE_POCKETS))
 				if(held_item.contaminated)
 					if(held_item.body_parts_covered & HEAD)
 						apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS, DAMAGE_BURN, BP_HEAD, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
@@ -735,10 +729,10 @@
 						apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS, DAMAGE_BURN, BP_L_HAND, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
 					if (held_item.body_parts_covered & HAND_RIGHT)
 						apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS, DAMAGE_BURN, BP_R_HAND, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
-					if(!protected)
-						if(held_item == r_hand)
+					if(!protection)
+						if(held_item == get_active_hand())
 							apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS * gloves.permeability_coefficient, DAMAGE_BURN, BP_R_HAND, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
-						else if(held_item == l_hand)
+						else if(held_item in get_inactive_held_items())
 							apply_damage(GLOB.vsc.plc.CONTAMINATION_LOSS * gloves.permeability_coefficient, DAMAGE_BURN, BP_L_HAND, "Contamination burns", DAMAGE_FLAG_IGNORE_PROSTHETICS, 100, TRUE)
 
 	if (intoxication)
@@ -799,7 +793,7 @@
 
 	return //TODO: DEFERRED
 
-/mob/living/carbon/human/handle_regular_status_updates()
+/mob/living/carbon/human/handle_regular_status_updates(seconds_per_tick)
 	if(!handle_some_updates())
 		return 0
 
@@ -810,7 +804,7 @@
 		recently_slept -= 1
 
 	//SSD check, if a logged player is awake put them back to sleep!
-	if(species.show_ssd && (!client && !vr_mob) && !teleop && ((world.realtime - disconnect_time) >= 5 MINUTES)) //only sleep after 5 minutes, should help those with intermittent internet connections
+	if(species.show_ssd && (!client && !vr_mob) && !teleop && ((world.realtime - disconnect_time) >= SSD_GRACE_PERIOD))
 		Sleeping(2)
 	if(stat == DEAD)	//DEAD. BROWN BREAD. SWIMMING WITH THE SPESS CARP
 		blinded = 1
@@ -843,7 +837,7 @@
 					sleeping_msg_debounce = TRUE
 					to_chat(src, EXAMINE_BLOCK_BLUE(SPAN_NOTICE(FONT_LARGE("You are now unconscious. You will not remember anything you see, hear, or feel happening around you until you regain consciousness."))))
 
-			adjustHalLoss(-3)
+			adjustHalLoss(-0.3 * seconds_per_tick)
 			if (species.tail)
 				animate_tail_reset()
 			if(prob(2) && is_asystole() && isSynthetic())
@@ -883,11 +877,11 @@
 			dizziness = max(0, dizziness - 15)
 			jitteriness = max(0, jitteriness - 15)
 			drowsiness = max(0, drowsiness - 5)
-			adjustHalLoss(-3)
+			adjustHalLoss(-0.3 * seconds_per_tick)
 		else
 			dizziness = max(0, dizziness - 3)
 			jitteriness = max(0, jitteriness - 3)
-			adjustHalLoss(-1)
+			adjustHalLoss(-0.1 * seconds_per_tick)
 
 		//Other
 		handle_statuses()
@@ -1013,7 +1007,7 @@
 				// Collect and apply the images all at once to avoid appearance churn.
 				var/list/health_images = list()
 				for(var/obj/item/organ/external/E in organs)
-					if(no_damage && (E.brute_dam || E.burn_dam))
+					if(no_damage && (LIMB_GET_BRUTE_DAMAGE(E) || LIMB_GET_BURN_DAMAGE(E)))
 						no_damage = 0
 					health_images += E.get_damage_hud_image()
 
@@ -1303,6 +1297,7 @@
 
 	if(traumatic_shock >= max(30, 0.8*shock_stage))
 		shock_stage += 1
+		SEND_SIGNAL(src, COMSIG_HUMAN_SHOCK_CHECK, &shock_stage, null)
 	else if (!is_asystole)
 		shock_stage = min(shock_stage, 160)
 		var/recovery = 1
@@ -1310,6 +1305,7 @@
 			recovery++
 		if(traumatic_shock < 0.25 * shock_stage)
 			recovery++
+		SEND_SIGNAL(src, COMSIG_HUMAN_SHOCK_CHECK, &shock_stage, &recovery)
 		shock_stage = max(shock_stage - recovery, 0)
 		return
 
@@ -1506,12 +1502,31 @@
 	if(..())
 		return
 
-	var/burn_temperature = fire_burn_temperature()
+	var/burn_temperature = fire_burn_temperature(environment)
 	var/thermal_protection = get_heat_protection(burn_temperature)
 
-	// Increment bodytemp up by up to BODYTEMP_HEATING_MAX C / sec, as modified by thermal protection.
+	// Increment body temperature by up to BODYTEMP_HEATING_MAX K/sec, as modified by thermal protection.
 	if (thermal_protection < 1 && bodytemperature < burn_temperature)
-		bodytemperature += round(BODYTEMP_HEATING_MAX * (1-thermal_protection) * 20 * seconds_per_tick, 1)
+		var/temperature_increase = round(BODYTEMP_HEATING_MAX * (1 - thermal_protection) * seconds_per_tick, 1)
+		bodytemperature = min(bodytemperature + temperature_increase, burn_temperature)
+
+	apply_worn_fire_exposure(burn_temperature, seconds_per_tick)
+
+/mob/living/carbon/human/proc/apply_worn_fire_exposure(burn_temperature, seconds_per_tick, exposed_parts = NONE)
+	var/shielded_parts = NONE
+	for(var/obj/item/clothing/outer_layer in list(head, wear_suit))
+		if(outer_layer.max_heat_protection_temperature >= burn_temperature)
+			shielded_parts |= outer_layer.heat_protection
+
+	for(var/obj/item/clothing/garment as anything in get_equipped_items())
+		if(!istype(garment))
+			continue
+		var/coverage = garment.body_parts_covered
+		if(exposed_parts && !(coverage & exposed_parts))
+			continue
+		if(garment != head && garment != wear_suit && coverage && (coverage & shielded_parts) == coverage)
+			continue
+		garment.apply_fire_exposure(burn_temperature, seconds_per_tick)
 
 /mob/living/carbon/human/rejuvenate()
 	restore_blood()
@@ -1519,15 +1534,11 @@
 
 /mob/living/carbon/human/handle_vision()
 	if(client)
-		client.screen.Remove(GLOB.global_hud.blurry, GLOB.global_hud.druggy, GLOB.global_hud.vimpaired, GLOB.global_hud.darkMask, GLOB.global_hud.nvg, GLOB.global_hud.thermal, GLOB.global_hud.meson, GLOB.global_hud.science)
-	var/machine_has_equipment_vision = FALSE
+		client.screen.Remove(GLOB.global_hud.blurry, GLOB.global_hud.druggy, GLOB.global_hud.vimpaired, GLOB.global_hud.nvg, GLOB.global_hud.thermal, GLOB.global_hud.meson, GLOB.global_hud.science)
 	if(machine)
 		var/viewflags = machine.check_eye(src)
 		if(viewflags < 0)
 			reset_view(null, 0)
-		else if(viewflags)
-			set_sight(sight|viewflags)
-		machine_has_equipment_vision = machine.grants_equipment_vision(src)
 	if(eyeobj && eyeobj.owner != src)
 		reset_view(null)
 
@@ -1535,7 +1546,7 @@
 		remoteview_target = null
 		reset_view(null, 0)
 
-	update_equipment_vision(machine_has_equipment_vision)
+	update_sight()
 	species.handle_vision(src)
 
 /mob/living/carbon/human/handle_hearing()
@@ -1557,12 +1568,86 @@
 			adjustEarDamage(-0.05, 0)
 
 /mob/living/carbon/human/update_sight()
-	..()
+	if(stop_sight_update)
+		return
+
+	var/machine_has_equipment_vision = FALSE
+	if(machine)
+		machine_has_equipment_vision = machine.grants_equipment_vision(src)
+	update_equipment_vision(machine_has_equipment_vision)
+
+	lighting_cutoff = default_lighting_cutoff
+	lighting_color_cutoffs = list(lighting_cutoff_red, lighting_cutoff_green, lighting_cutoff_blue)
+
+	set_sight(0)
+	set_see_invisible(initial(see_invisible))
+
+	if(stat == DEAD || (eyeobj && !eyeobj.living_eye))
+		update_dead_sight()
+		sync_lighting_plane_cutoff()
+		return
+
+	update_living_sight()
+
+	var/list/vision = get_accumulated_vision_handlers()
+	var/new_sight = sight | vision[1]
+
+	var/species_vision_flags = DEFAULT_SIGHT
+	if(species)
+		species_vision_flags = species.get_vision_flags(src)
+	new_sight |= species_vision_flags
+
+	var/obj/item/organ/internal/eyes/eyes = get_eyes()
+	if(eyes)
+		new_sight |= eyes.sight_flags
+		set_see_invisible(max(see_invisible, eyes.see_invisible))
+
+		var/apply_eye_lighting = TRUE
+		if(istype(eyes, /obj/item/organ/internal/eyes/night))
+			var/obj/item/organ/internal/eyes/night/night_eyes = eyes
+			apply_eye_lighting = !night_eyes.night_vision || night_eyes.can_change_invisible()
+
+		if(apply_eye_lighting)
+			if(!isnull(eyes.lighting_cutoff))
+				lighting_cutoff = max(lighting_cutoff, eyes.lighting_cutoff)
+			if(length(eyes.color_cutoffs))
+				lighting_color_cutoffs = blend_cutoff_colors(lighting_color_cutoffs, eyes.color_cutoffs)
+
+	new_sight |= equipment_vision_flags
+	if(!isnull(equipment_lighting_cutoff))
+		lighting_cutoff = max(lighting_cutoff, equipment_lighting_cutoff)
+	if(length(equipment_color_cutoffs))
+		lighting_color_cutoffs = blend_cutoff_colors(lighting_color_cutoffs, equipment_color_cutoffs)
+	if(!isnull(vision[3]))
+		lighting_cutoff = max(lighting_cutoff, vision[3])
+	if(length(vision[4]))
+		lighting_color_cutoffs = blend_cutoff_colors(lighting_color_cutoffs, vision[4])
+
+	if(machine && machine.check_eye(src) >= 0 && client?.eye != src)
+		var/machine_sight_flags = new_sight
+		machine_sight_flags &= ~(species_vision_flags)
+		machine_sight_flags &= ~(equipment_vision_flags)
+		machine_sight_flags &= ~(vision[1])
+		machine_sight_flags |= machine.check_eye(src)
+		new_sight = machine_sight_flags
+
 	if(stat == DEAD)
 		return
 	if((mutations & XRAY))
-		set_sight(sight|SEE_TURFS|SEE_MOBS|SEE_OBJS)
-	lighting_alpha = default_lighting_alpha
+		new_sight |= SEE_TURFS|SEE_MOBS|SEE_OBJS
+
+	set_sight(new_sight)
+	set_see_invisible(max(vision[2], see_invisible))
+
+	if(!druggy)
+		if(seer)
+			var/obj/effect/rune/R = locate(/obj/effect/rune) in get_turf(src)
+			if(R && R.type == /datum/rune/see_invisible)
+				set_see_invisible(SEE_INVISIBLE_CULT)
+		if(see_invisible != SEE_INVISIBLE_CULT && equipment_see_invis)
+			set_see_invisible(min(see_invisible, equipment_see_invis))
+
+	sync_lighting_plane_cutoff()
 
 /**
  * This proc assumes that if shock_value = null, then a shock value was NOT passed in, and thus it calculates it itself.

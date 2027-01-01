@@ -52,7 +52,7 @@
 	if(!istype(P))
 		return
 	source = P
-	var/datum/beam/power/B = new(src, source, beam_icon_state = "explore_beam", time = -1, maxdistance = cable_length)
+	var/datum/beam/power/B = new(src, source, beam_icon_state = "cable", time = -1, maxdistance = cable_length)
 	if(istype(B) && !QDELING(B))
 		playsound(get_turf(src), 'sound/machines/click.ogg', 30, 0)
 		B.owner = src
@@ -63,7 +63,7 @@
 	source = null
 	if(parent_computer)
 		if(message)
-			parent_computer.visible_message(SPAN_WARNING("The charging cable suddenly disconnects from the APC, quickly reeling back into the computer!"))
+			parent_computer.visible_message(SPAN_WARNING("The charging cable suddenly disconnects from the APC, quickly reeling back into the computer!"), visible_message_flags = LOCAL_MESSAGE)
 		playsound(get_turf(src), 'sound/machines/click.ogg', 30, 0)
 	if(!destroy_beam)
 		return

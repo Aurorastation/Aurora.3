@@ -60,20 +60,23 @@
 /datum/lock/proc/isLocked()
 	return status & LOCK_LOCKED
 
-/datum/lock/proc/pick_lock(var/obj/item/I, var/mob/user)
+/datum/lock/proc/pick_lock(var/obj/item/I, var/mob/user, var/can_break = TRUE, var/pick_time = 2 SECONDS)
 	if(!istype(I) || (status ^ LOCK_LOCKED))
 		return 0
 	var/unlock_power = I.lock_picking_level
 	if(!unlock_power)
 		return 0
 	user.visible_message("\The [user] takes out \the [I], picking \the [holder]'s lock.")
-	if(!do_after(user, 2 SECONDS, holder))
+	if(!do_after(user, pick_time, holder))
+		return 0
+	if(QDELETED(src) || QDELETED(holder) || (status ^ LOCK_LOCKED))
 		return 0
 	if(prob(20*(unlock_power/getComplexity())))
+		if(unlock(lock_data) != 1)
+			return 0
 		to_chat(user, SPAN_NOTICE("You pick open \the [holder]'s lock!"))
-		unlock(lock_data)
 		return 1
-	else if(prob(5 * unlock_power))
+	else if(can_break && prob(5 * unlock_power))
 		to_chat(user, SPAN_WARNING("You accidently break \the [holder]'s lock with \the [I]!"))
 		status |= LOCK_BROKEN
 	else

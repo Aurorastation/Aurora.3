@@ -334,6 +334,9 @@ REQ_CULT_GHOSTWRITER 6
 CHARACTER_SLOTS 10
 ## Sets the number of available loadout slots
 LOADOUT_SLOTS 3
+## Sets the starting quirk point and slot pools
+QUIRK_POINTS 5
+QUIRK_SLOTS 5
 
 ## Expected round length in minutes
 EXPECTED_ROUND_LENGTH 180
@@ -590,4 +593,5 @@ FAIL2TOPIC_ENABLED 0
 
 ## Lore Summary
 ## The text that will appear when the player clicks the lore button at the start screen
+## If a value has been set in the database registry, this config will be ignored
 LORE_SUMMARY

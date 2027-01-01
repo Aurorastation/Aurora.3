@@ -58,6 +58,9 @@
 		/obj/item/wirecutters = 1\
 	)
 
+/obj/item/storage/toolbox/mechanical/empty
+	starts_with = null
+
 /obj/item/storage/toolbox/electrical
 	name = "electrical toolbox"
 	icon_state = "yellow"
@@ -78,6 +81,12 @@
 		new /obj/item/clothing/gloves/yellow(src)
 	else
 		new /obj/item/stack/cable_coil(src,30,color)
+
+/obj/item/storage/toolbox/electrical/empty
+	starts_with = null
+
+/obj/item/storage/toolbox/electrical/empty/fill()
+	return
 
 /obj/item/storage/toolbox/drill
 	name = "industrial drilling kit"
@@ -131,7 +140,8 @@
 		force += I.w_class*1.5
 
 /obj/item/storage/toolbox/handle_item_insertion(obj/item/W as obj, prevent_warning = 0)
-	if (..(W, prevent_warning))
+	. = ..()
+	if(.)
 		update_force()
 
 
@@ -230,7 +240,7 @@
 	filled = TRUE
 
 /obj/item/storage/toolbox/lunchbox/schlorrgo
-	name = "patriotic lunchbox"
+	name = "\improper Cool Schlorrgo lunchbox"
 	icon_state = "lunchbox_schlorrgo"
 	item_state = "lunchbox_schlorrgo"
 	desc = "A little lunchbox. This one has a Cool Schlorrgo stamp on \

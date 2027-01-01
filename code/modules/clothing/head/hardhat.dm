@@ -1,7 +1,8 @@
 /obj/item/clothing/head/hardhat
 	name = "hard hat"
 	desc = "A piece of headgear used in dangerous working conditions to protect the head. Comes with a built-in flashlight."
-	icon = 'icons/obj/clothing/hats/hardhats.dmi'
+	maxhealth = 250
+	icon = 'icons/obj/item/clothing/hats/hardhats.dmi'
 	icon_state = "hardhat_yellow"
 	item_state = "hardhat_yellow"
 	light_overlay = "hardhat_light"
@@ -56,6 +57,7 @@
 /obj/item/clothing/head/hardhat/atmos
 	name = "atmospheric firefighter helmet"
 	desc = "An atmospheric firefighter's helmet, able to keep the user protected from heat and fire."
+	maxhealth = 400
 	max_heat_protection_temperature = FIRE_HELMET_MAX_HEAT_PROTECTION_TEMPERATURE + 15000
 	icon = 'icons/obj/item/clothing/head/firefighter.dmi'
 	sprite_sheets = list(
@@ -75,17 +77,15 @@
 	///Special variable to handle the fire helmet's emissive overlay
 	var/emissive_state
 
-/obj/item/clothing/head/hardhat/atmos/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
-	var/image/I = ..()
+/obj/item/clothing/head/hardhat/atmos/get_mob_emissive_overlays(mob/living/carbon/human/H, mob_icon, mob_state, slot)
+	if(slot != slot_head_str)
+		return
 	emissive_state = initial_emissive_state
 	if(icon_auto_adapt)
 		if(H && length(icon_supported_species_tags))
 			if(H.species.short_name in icon_supported_species_tags)
 				emissive_state = "[H.species.short_name]_[initial_emissive_state]"
-	if(slot == slot_head_str)
-		var/image/emissive_overlay = emissive_appearance(mob_icon, emissive_state, alpha = src.alpha)
-		I.AddOverlays(emissive_overlay)
-	return I
+	return emissive_appearance(mob_icon, emissive_state, H, alpha = src.alpha)
 
 /obj/item/clothing/head/hardhat/paramedic
 	name = "medical helmet"
@@ -97,6 +97,7 @@
 /obj/item/clothing/head/hardhat/firefighter
 	name = "firefighter helmet"
 	desc = "A complete, face covering helmet specially designed for firefighting. It is airtight and has a port for internals."
+	maxhealth = 300
 	icon = 'icons/obj/item/clothing/head/firefighter.dmi'
 	icon_state = "helmet_firefighter"
 	item_state = "helmet_firefighter"
@@ -112,7 +113,7 @@
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEFACE|BLOCKHAIR
 	body_parts_covered = HEAD|FACE|EYES
 	cold_protection = HEAD
-	min_cold_protection_temperature = SPACE_HELMET_MIN_COLD_PROTECTION_TEMPERATURE
+	min_cold_protection_temperature = HELMET_MIN_COLD_PROTECTION_TEMPERATURE
 	flash_protection = FLASH_PROTECTION_MODERATE
 	heat_protection = HEAD
 	max_heat_protection_temperature = FIRE_HELMET_MAX_HEAT_PROTECTION_TEMPERATURE

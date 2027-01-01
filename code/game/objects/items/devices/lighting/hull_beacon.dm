@@ -4,14 +4,11 @@
 	icon = 'icons/obj/lighting.dmi'
 	anchored = TRUE
 	light_system = MOVABLE_LIGHT
-	light_range = 3.0
+	light_range = 3
 
 /obj/item/hullbeacon/Initialize()
 	. = ..()
 	set_light_on(TRUE)
-
-/obj/item/hullbeacon/attack_hand(mob/user)
-	return
 
 /obj/item/hullbeacon/red
 	name = "red hull beacon"

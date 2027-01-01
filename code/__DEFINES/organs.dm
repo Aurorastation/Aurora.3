@@ -1,8 +1,11 @@
 #define ORGAN_CAN_FEEL_PAIN(organ) !BP_IS_ROBOTIC(organ) && (!organ.species || !(organ.species.flags & NO_PAIN))
-#define ORGAN_IS_DISLOCATED(organ) (organ.dislocated > 0)
+#define ORGAN_IS_DISLOCATED(organ) (LIMB_GET_DISLOCATED(organ) > 0)
 #define SOCKET_UNSHIELDED 0
 #define SOCKET_SHIELDED 1
 #define SOCKET_FULLSHIELDED 2
+
+#define GET_EXTERNAL_ORGAN(M, OTAG) M.get_organ(OTAG, /obj/item/organ/external)
+#define GET_INTERNAL_ORGAN(M, OTAG) M.get_organ(OTAG, /obj/item/organ/internal)
 
 // Heart signals
 /**
@@ -14,6 +17,21 @@
  * "min_efficiency" controls the Floor of heart pump rate, particularly when its stopped. Default is 0.5x with CPR, 0.3x without
  */
 #define COMSIG_HEART_PUMP_EVENT "heart_pump_event"
+
+/**
+ * Collects quirk-only circulation modifiers after ordinary heart pump events.
+ * Arguments: heart, modifiers (associative list, string keys defined below to numeric values).
+ * Handlers must only update this list; effects on organs or the world belong elsewhere.
+ * Register with add_quirk_circulation_source(), unregister on removal, and call
+ * invalidate_quirk_circulation_cache() whenever a registered source's values change.
+ * This event runs only when the combined raw modifier cache needs rebuilding.
+ * Keep quirk penalties here so their combined healthy oxygenation can be limited centrally.
+ */
+#define COMSIG_QUIRK_CIRCULATION_EVENT "quirk_circulation_event"
+#define QUIRK_BLOOD_VOLUME_OFFSET "blood_volume_offset"
+#define QUIRK_PUMP_MULTIPLIER "pump_multiplier"
+#define QUIRK_MIN_EFFICIENCY_MULTIPLIER "minimum_efficiency_multiplier"
+#define QUIRK_OXYGENATION_MULTIPLIER "oxygenation_multiplier"
 
 /**
  * Raised on an entity whose blood is attempting to circulate oxygen through the body.
@@ -63,3 +81,6 @@
 
 /// Sent when a full endoskeleton repair is done. Unlike the normal one, also restores max_damage to initial state. No extra arguments.
 #define COMSIG_SYNTH_ENDOSKELETON_FULL_REPAIR "synth_endoskeleton_full_repair"
+
+/// Multiplier applied to organic fracture thresholds by Brittle Bones.
+#define BRITTLE_BONES_FRACTURE_MULTIPLIER 0.5

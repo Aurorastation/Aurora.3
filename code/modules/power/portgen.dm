@@ -11,7 +11,6 @@
 
 	var/active = FALSE
 	var/power_gen = 5000
-	var/open = FALSE
 	var/power_output = 1
 	var/portgen_lightcolour = "#000000"
 	var/datum/looping_sound/generator/soundloop
@@ -95,7 +94,7 @@
 			stat &= ~EMPED
 
 /obj/structure/machinery/power/portgen/proc/explode()
-	explosion(loc, -1, 3, 5, -1)
+	explosion(loc, -1, 3, 5, -1, spreading = TRUE)
 	qdel(src)
 
 #define TEMPERATURE_DIVISOR 40
@@ -282,6 +281,9 @@
 		return TRUE
 
 /obj/structure/machinery/power/portgen/basic/attackby(obj/item/attacking_item, mob/user)
+	if(!active && default_part_replacement(user, attacking_item))
+		return TRUE
+
 	if(istype(attacking_item, sheet_path))
 		var/obj/item/stack/addstack = attacking_item
 		var/amount = min((max_sheets - sheets), addstack.amount)
@@ -306,13 +308,13 @@
 			anchored = !anchored
 
 		else if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
-			open = !open
+			panel_open = !panel_open
 			attacking_item.play_tool_sound(get_turf(src), 50)
-			if(open)
+			if(panel_open)
 				to_chat(user, SPAN_NOTICE("You open the access panel."))
 			else
 				to_chat(user, SPAN_NOTICE("You close the access panel."))
-		else if(open && attacking_item.tool_behaviour == TOOL_CROWBAR)
+		else if(panel_open && attacking_item.tool_behaviour == TOOL_CROWBAR)
 			var/obj/structure/machinery/constructable_frame/machine_frame/new_frame = new /obj/structure/machinery/constructable_frame/machine_frame(loc)
 			for(var/obj/item/I in component_parts)
 				I.forceMove(loc)
@@ -440,7 +442,7 @@
 	//a nice burst of radiation
 	var/rads = 20 + (sheets + sheet_left)*1.5
 	SSradiation.radiate(src, max(40, rads))
-	explosion(loc, 3, 3, 5, 3)
+	explosion(loc, 3, 3, 5, 3, spreading = TRUE)
 	qdel(src)
 
 //
@@ -466,7 +468,7 @@
 	temperature_gain = 90
 
 /obj/structure/machinery/power/portgen/basic/super/explode()
-	explosion(loc, 3, 6, 12, 16, 1) // No special effects, but the explosion is pretty big (same as a supermatter shard).
+	explosion(loc, 3, 6, 12, 16, 1, spreading = TRUE) // No special effects, but the explosion is pretty big (same as a supermatter shard).
 	qdel(src)
 
 /obj/structure/machinery/power/portgen/basic/fusion
@@ -497,7 +499,7 @@
 	//a nice burst of radiation
 	var/rads = 40 + (sheets + sheet_left)*1.5
 	SSradiation.radiate(src, max(50, rads))
-	explosion(loc, 3, 6, 12, 16, 1)
+	explosion(loc, 3, 6, 12, 16, 1, spreading = TRUE)
 	qdel(src)
 
 /obj/structure/machinery/power/portgen/basic/fusion/New()
@@ -513,7 +515,7 @@
 		temperature_gain = 60
 		reagents.remove_any(coolant_use)
 		if(prob(2))
-			audible_message(SPAN_NOTICE("[src] churns happily."))
+			audible_message(SPAN_NOTICE("[src] churns happily."), audible_message_flags = LOCAL_MESSAGE)
 	else
 		temperature_gain = initial(temperature_gain)
 	..()
@@ -532,10 +534,10 @@
 		var/obj/item/reagent_containers/R = attacking_item
 		if(R.standard_pour_into(user, src))
 			if(reagents.has_reagent(/singleton/reagent/coolant))
-				audible_message(SPAN_NOTICE("[src] blips happily!"))
+				audible_message(SPAN_NOTICE("[src] blips happily!"), audible_message_flags = LOCAL_MESSAGE)
 				playsound(get_turf(src),'sound/machines/synth_yes.ogg', 50, 0)
 			else
-				audible_message(SPAN_WARNING("[src] blips in disappointment!"))
+				audible_message(SPAN_WARNING("[src] blips in disappointment!"), audible_message_flags = LOCAL_MESSAGE)
 				playsound(get_turf(src), 'sound/machines/synth_no.ogg', 50, 0)
 		return
 	..()

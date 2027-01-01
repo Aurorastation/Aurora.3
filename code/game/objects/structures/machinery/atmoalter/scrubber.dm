@@ -5,6 +5,7 @@
 	icon_state = "pscrubber:0"
 	density = TRUE
 	w_class = WEIGHT_CLASS_NORMAL
+	movable_flags = MOVABLE_FLAG_WHEELED
 
 	var/on = FALSE
 	var/volume_rate = 800
@@ -13,6 +14,7 @@
 
 	power_rating = 7500 //7500 W ~ 10 HP
 	power_losses = 150
+	connect_automatically = FALSE
 
 	var/minrate = 0
 	var/maxrate = PRESSURE_ONE_THOUSAND
@@ -57,7 +59,17 @@
 	return
 
 /obj/structure/machinery/portable_atmospherics/powered/scrubber/process()
-	..()
+	. = ..()
+	// A majority of all scrubbers are completely idle for an overwhelming majority of the round.
+	// If a scrubber falls down in a forest and nobody is around to hear it, does it make a sound?
+	if (!connected_port && !holding && (!on || !cell || !cell.charge))
+		last_flow_rate = 0
+		last_power_draw = 0
+		last_mole_transfer = 0
+		update_icon()
+		src.updateDialog()
+		SStgui.update_uis(src)
+		return PROCESS_KILL
 
 	var/power_draw = -1
 
@@ -105,8 +117,8 @@
 	return src.attack_hand(user)
 
 /obj/structure/machinery/portable_atmospherics/powered/scrubber/attack_hand(var/mob/user)
+	. = ..()
 	ui_interact(user)
-	return
 
 /obj/structure/machinery/portable_atmospherics/powered/scrubber/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -142,6 +154,8 @@
 		on = !on
 		update_icon()
 		. = TRUE
+		if (on)
+			START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
 	if(action=="removeTank")
 		if(holding)
 			holding.forceMove(loc)
@@ -177,7 +191,8 @@
 	name = "[name] (ID [id])"
 
 /obj/structure/machinery/portable_atmospherics/powered/scrubber/huge/attack_hand(var/mob/user as mob)
-		to_chat(usr, SPAN_NOTICE("You can't directly interact with this machine. Use the scrubber control console."))
+	. = ..()
+	to_chat(usr, SPAN_NOTICE("You can't directly interact with this machine. Use the scrubber control console."))
 
 /obj/structure/machinery/portable_atmospherics/powered/scrubber/huge/update_icon()
 	src.overlays = 0
@@ -220,13 +235,20 @@
 		update_connected_network()
 
 /obj/structure/machinery/portable_atmospherics/powered/scrubber/huge/attackby(obj/item/attacking_item, mob/user)
-	if(attacking_item.tool_behaviour == TOOL_WRENCH)
+	if(attacking_item.tool_behaviour == TOOL_WRENCH || istype(attacking_item, /obj/item/pipewrench))
 		if(on)
 			to_chat(user, SPAN_WARNING("Turn \the [src] off first!"))
 			return TRUE
 
+		var/connect_delay = get_portable_connect_delay(user)
+		if(connect_delay > 0)
+			if(!attacking_item.use_tool(src, user, connect_delay, volume = 50))
+				return TRUE
+			if(QDELETED(src) || on)
+				return TRUE
+		else
+			attacking_item.play_tool_sound(get_turf(src), 50)
 		anchored = !anchored
-		attacking_item.play_tool_sound(get_turf(src), 50)
 		to_chat(user, SPAN_NOTICE("You [anchored ? "wrench" : "unwrench"] \the [src]."))
 
 		return TRUE

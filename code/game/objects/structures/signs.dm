@@ -340,6 +340,9 @@
 	desc = "A danger sign which reads \"DANGER: HIGH VOLTAGE\"."
 	icon_state = "shock"
 
+/obj/structure/sign/electricshock/above_fence
+	layer = ABOVE_ABOVE_HUMAN_LAYER
+
 /obj/structure/sign/electricshock/tesla
 	name = "\improper TESLA REACTOR - DANGER: HIGH VOLTAGE sign"
 	desc = "A danger sign which reads \"TESLA REACTOR - DANGER: HIGH VOLTAGE\" and \"HIGH POWER MAGNETIC FIELDS IN USE\"."
@@ -726,7 +729,8 @@
 	name = "plaque"
 	desc = "An adorned and polished bronze plaque, gleaming with first-class elegance."
 	icon_state = "plaque"
-	layer = DECAL_LAYER
+	plane = FLOOR_PLANE
+	layer = TURF_DECAL_LAYER
 	sign_type = /obj/item/sign/heavy
 
 /obj/structure/sign/floor_plaque/horizon/captain_office

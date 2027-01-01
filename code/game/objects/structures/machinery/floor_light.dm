@@ -3,7 +3,8 @@
 	icon = 'icons/obj/machinery/floor_light.dmi'
 	icon_state = "base"
 	desc = "A backlit floor panel."
-	layer = EXPOSED_WIRE_LAYER
+	plane = FLOOR_PLANE
+	layer = HIGH_TURF_LAYER
 	anchored = 0
 	use_power = POWER_USE_ACTIVE
 	idle_power_usage = 2
@@ -25,7 +26,7 @@
 /obj/structure/machinery/floor_light/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 		anchored = !anchored
-		visible_message(SPAN_NOTICE("\The [user] has [anchored ? "attached" : "detached"] \the [src]."))
+		visible_message(SPAN_NOTICE("\The [user] has [anchored ? "attached" : "detached"] \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src.loc, 'sound/items/Screwdriver.ogg', 100, 1)
 		return TRUE
 	else if(attacking_item.tool_behaviour == TOOL_WELDER && (damaged || (stat & BROKEN)))
@@ -37,7 +38,7 @@
 			return TRUE
 		if(!src || !WT.isOn())
 			return TRUE
-		visible_message(SPAN_NOTICE("\The [user] has repaired \the [src]."))
+		visible_message(SPAN_NOTICE("\The [user] has repaired \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		update_icon()
 		stat &= ~BROKEN
 		damaged = null
@@ -61,15 +62,15 @@
 		return TRUE
 
 /obj/structure/machinery/floor_light/attack_hand(var/mob/user)
-
+	. = ..()
 	if(user.a_intent == I_HURT && !issmall(user))
 		if(!isnull(damaged) && !(stat & BROKEN))
-			visible_message(SPAN_DANGER("\The [user] smashes \the [src]!"))
+			visible_message(SPAN_DANGER("\The [user] smashes \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 			playsound(src, SFX_BREAK_GLASS, 70, 1)
 			update_icon()
 			stat |= BROKEN
 		else
-			visible_message(SPAN_DANGER("\The [user] attacks \the [src]!"))
+			visible_message(SPAN_DANGER("\The [user] attacks \the [src]!"), visible_message_flags = LOCAL_MESSAGE)
 			playsound(src.loc, 'sound/effects/glass_hit.ogg', 75, 1)
 			if(isnull(damaged)) damaged = 0
 		update_brightness()
@@ -91,7 +92,7 @@
 		on = !on
 		if(on)
 			update_use_power(POWER_USE_ACTIVE)
-		visible_message(SPAN_NOTICE("\The [user] turns \the [src] [on ? "on" : "off"]."))
+		visible_message(SPAN_NOTICE("\The [user] turns \the [src] [on ? "on" : "off"]."), visible_message_flags = LOCAL_MESSAGE)
 		update_brightness()
 		return
 
@@ -131,7 +132,7 @@
 				I.color = default_light_colour
 				I.layer = layer+0.001
 				floor_light_cache[cache_key] = I
-			var/mutable_appearance/I_emis = emissive_appearance(icon, "[on_state]")
+			var/mutable_appearance/I_emis = emissive_appearance(icon, "[on_state]", src)
 			AddOverlays(floor_light_cache[cache_key])
 			AddOverlays(I_emis)
 		else
@@ -144,7 +145,7 @@
 				I.layer = layer+0.001
 				floor_light_cache[cache_key] = I
 			AddOverlays(floor_light_cache[cache_key])
-			var/mutable_appearance/I_emis = emissive_appearance(icon, "flicker[damaged]")
+			var/mutable_appearance/I_emis = emissive_appearance(icon, "flicker[damaged]", src)
 			AddOverlays(I_emis)
 	if(stat & BROKEN)
 		icon_state = "broken"

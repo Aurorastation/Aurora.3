@@ -3,6 +3,8 @@
 	var/priority = 1
 	var/override = FALSE //If set to override we will stop multiplying the moment we get here. NOTE: Priority remains, if your override is on position 4, the other 3 will still have a say.
 	var/disability = FALSE
+	/// Whether this matrix belongs in client.color. Plane-specific effects apply their own filters.
+	var/affects_client = TRUE
 
 /*
 	Adds an instance of color_type to the mob's client_colors list
@@ -54,6 +56,7 @@
 	client_color datum, if one exists
 */
 /mob/proc/update_client_color(no_animate = FALSE)
+	SEND_SIGNAL(src, COMSIG_MOB_CLIENT_COLORS_CHANGED)
 	if(!client)
 		return
 	if(!client_colors.len)
@@ -61,6 +64,8 @@
 		return
 	var/list/c = list(1,0,0, 0,1,0, 0,0,1) //Star at normal
 	for(var/datum/client_color/CC in client_colors)
+		if(!CC.affects_client)
+			continue
 		//Matrix multiplication newcolor * current
 		var/list/current = c.Copy()
 
@@ -116,3 +121,15 @@
 
 /datum/client_color/oversaturated/New()
 	client_color = color_saturation(40)
+
+/datum/client_color/forensics_noir
+	priority = 200
+	affects_client = FALSE
+
+/datum/client_color/forensics_noir/New()
+	client_color = color_saturation(-75)
+
+// Aka "Bird vision", a shift to GBU
+/datum/client_color/ultravision
+	client_color = list(0, 0, -0.165, 1, 0, 0.165, 0, 1, 1)
+	priority = 100

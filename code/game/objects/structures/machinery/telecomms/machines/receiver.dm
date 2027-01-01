@@ -23,5 +23,6 @@
 	return ..()
 
 /obj/structure/machinery/telecomms/receiver/receive_signal(datum/signal/subspace/signal)
-	if(!relay_information(signal, /obj/structure/machinery/telecomms/hub, TRUE))
-		relay_information(signal, /obj/structure/machinery/telecomms/bus, TRUE)
+	. = relay_information(signal, /obj/structure/machinery/telecomms/hub, TRUE)
+	if(!.)
+		. = relay_information(signal, /obj/structure/machinery/telecomms/bus, TRUE)

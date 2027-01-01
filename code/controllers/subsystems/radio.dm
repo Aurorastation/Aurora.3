@@ -189,7 +189,7 @@ SUBSYSTEM_DEF(radio)
 			return "comradio"
 		if (AI_FREQ)	// AI Private
 			return "airadio"
-		if (SEC_FREQ,SEC_I_FREQ,INT_FREQ)
+		if (SEC_FREQ,INT_FREQ)
 			return "secradio"
 		if (PEN_FREQ)
 			return "penradio"
@@ -197,7 +197,7 @@ SUBSYSTEM_DEF(radio)
 			return "engradio"
 		if (SCI_FREQ)
 			return "sciradio"
-		if (MED_FREQ,MED_I_FREQ)
+		if (MED_FREQ)
 			return"medradio"
 		if (SUP_FREQ)	// operations
 			return "opsradio"
@@ -252,11 +252,11 @@ SUBSYSTEM_DEF(radio)
 			LAZYREPLACEKEY(R.secure_radio_connections, old_channel, new_channel)
 
 /proc/assign_away_freq(channel)
-	if (!AWAY_FREQS_UNASSIGNED.len)
-		return FALSE
-
-	if (channel in AWAY_FREQS_ASSIGNED)
+	if(channel in AWAY_FREQS_ASSIGNED)
 		return AWAY_FREQS_ASSIGNED[channel]
+
+	if(!AWAY_FREQS_UNASSIGNED.len)
+		return FALSE
 
 	var/freq = pick_n_take(AWAY_FREQS_UNASSIGNED)
 	AWAY_FREQS_ASSIGNED[channel] = freq

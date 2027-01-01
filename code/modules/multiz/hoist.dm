@@ -2,13 +2,15 @@
 // Dost thou even hoist? //
 ///////////////////////////
 
-#define NORMAL_LAYER 3
-
 /obj/item/hoist_kit
 	name = "hoist kit"
 	desc = "A setup kit for a hoist that can be used to lift things. The hoist will deploy in the direction you're facing."
 	icon = 'icons/obj/hoists.dmi'
 	icon_state = "hoist_case"
+
+/obj/item/hoist_kit/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Use in hand to deploy the hoist in the direction you're facing."
 
 /obj/item/hoist_kit/attack_self(mob/user)
 	new /obj/structure/hoist (get_turf(user), user.dir)
@@ -20,13 +22,13 @@
 	desc = "A clamp used to safely lift (or lower) people or things."
 	icon = 'icons/obj/hoists.dmi'
 	icon_state = "hoist_hook"
+	mouse_opacity = MOUSE_OPACITY_ICON
 	var/obj/structure/hoist/source_hoist
-	can_buckle = TRUE
+	can_buckle = list(/mob/living)
 	anchored = TRUE
 
 /obj/effect/hoist_hook/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Use this on yourself to deploy the hoist in the direction you're facing."
 	. += "To load something onto the hook, click-drag the object you want to it to attach it."
 	. += "To remove something from the hook, click-drag the hook to a nearby turf."
 
@@ -35,8 +37,11 @@
 		return
 	if(source_hoist && source_hoist.hoistee)
 		source_hoist.check_consistency()
-		source_hoist.hoistee.forceMove(get_turf(src))
-		user.visible_message(SPAN_NOTICE("[user] detaches \the [source_hoist.hoistee] from the hoist clamp."), SPAN_NOTICE("You detach \the [source_hoist.hoistee] from the hoist clamp."), SPAN_NOTICE("You hear something unclamp."))
+		if(!source_hoist.hoistee)
+			return
+		var/atom/movable/load = source_hoist.hoistee
+		load.forceMove(get_turf(src))
+		user.visible_message(SPAN_NOTICE("[user] detaches \the [load] from the hoist clamp."), SPAN_NOTICE("You detach \the [load] from the hoist clamp."), SPAN_NOTICE("You hear something unclamp."))
 		source_hoist.release_hoistee()
 
 /obj/effect/hoist_hook/mouse_drop_receive(atom/dropped, mob/user, params)
@@ -53,20 +58,40 @@
 	if (source_hoist.hoistee)
 		to_chat(user, SPAN_NOTICE("\The [source_hoist.hoistee] is already attached to \the [src]!"))
 		return
-	source_hoist.attach_hoistee(AM, user)
+	if(!source_hoist.attach_hoistee(AM, user))
+		return
 	user.visible_message(SPAN_NOTICE("[user] attaches \the [AM] to \the [src]."), SPAN_NOTICE("You attach \the [AM] to \the [src]."), SPAN_NOTICE("You hear something clamp into place."))
 
 /obj/structure/hoist/proc/attach_hoistee(atom/movable/AM, mob/user)
+	if(QDELETED(AM) || QDELETED(source_hook) || broken || loading || hoistee || AM.anchored || AM.buckled_to)
+		return FALSE
+	var/obj/effect/hoist_hook/hook = source_hook
 	if (user && AM.loc == user)
-		user.drop_from_inventory(AM)
+		if(!user.unEquip(AM))
+			return FALSE
+	if(QDELETED(AM))
+		return FALSE
 	if (get_turf(AM) != get_turf(source_hook))
 		AM.forceMove(get_turf(source_hook))
-	hoistee = AM
+	if(QDELETED(AM) || AM.loc != source_hook.loc)
+		return FALSE
 	if(ismob(AM))
-		source_hook.buckle(AM, user)
-		if(issilicon(AM))
-			AM.anchored = TRUE
+		loading = TRUE
+		var/buckled_successfully = hook.buckle(AM, user)
+		loading = FALSE
+		if(!buckled_successfully)
+			return FALSE
+	if(QDELETED(src) || QDELETED(hook) || source_hook != hook || QDELETED(AM) || hoistee || AM.loc != hook.loc)
+		if(AM?.buckled_to == hook)
+			hook.unbuckle()
+		return FALSE
+	hoistee = AM
+	hoistee_was_anchored = AM.anchored
+	AM.anchored = TRUE
+	RegisterSignal(AM, COMSIG_MOVABLE_MOVED, PROC_REF(on_hoistee_moved))
+	RegisterSignal(AM, COMSIG_QDELETING, PROC_REF(on_hoistee_deleted))
 	source_hook.layer = AM.layer + 0.1
+	return TRUE
 
 /obj/effect/hoist_hook/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
 	..()
@@ -78,25 +103,26 @@
 
 	if (!source_hoist.hoistee)
 		return
-	if (!isturf(over))
+	if(!isturf(over) && !istype(over, /obj/structure/lattice/catwalk))
 		return
-	if (!over.Adjacent(source_hoist.hoistee))
+	var/turf/desturf = get_turf(over)
+	if(!desturf || !desturf.Adjacent(source_hoist.hoistee))
 		return
 
 	source_hoist.check_consistency()
+	if(!source_hoist.hoistee)
+		return
 
-	var/turf/desturf = over
-	source_hoist.hoistee.forceMove(desturf)
-	user.visible_message(SPAN_NOTICE("[user] detaches \the [source_hoist.hoistee] from the hoist clamp."), SPAN_NOTICE("You detach \the [source_hoist.hoistee] from the hoist clamp."), SPAN_NOTICE("You hear something unclamp."))
+	var/atom/movable/load = source_hoist.hoistee
+	load.forceMove(desturf)
+	user.visible_message(SPAN_NOTICE("[user] detaches \the [load] from the hoist clamp."), SPAN_NOTICE("You detach \the [load] from the hoist clamp."), SPAN_NOTICE("You hear something unclamp."))
 	source_hoist.release_hoistee()
 
 /// This will handle mobs unbuckling themselves.
 /obj/effect/hoist_hook/unbuckle()
 	. = ..()
-	if (. && !QDELETED(source_hoist))
-		var/mob/M = .
-		source_hoist.hoistee = null
-		ADD_FALLING_ATOM(M)	// fuck you, you fall now!
+	if(. && !QDELETED(source_hoist) && source_hoist.hoistee == .)
+		source_hoist.release_hoistee()
 
 /obj/structure/hoist
 	icon = 'icons/obj/hoists.dmi'
@@ -107,6 +133,8 @@
 	name = "hoist"
 	desc = "A manual hoist, uses a clamp and pulley to hoist things."
 	var/atom/movable/hoistee
+	var/hoistee_was_anchored = FALSE
+	var/loading = FALSE
 	var/movedir = UP
 	var/obj/effect/hoist_hook/source_hook
 
@@ -135,20 +163,43 @@
 	return ..()
 
 /obj/effect/hoist_hook/Destroy()
+	var/obj/structure/hoist/owner = source_hoist
 	source_hoist = null
+	if(!QDELETED(owner) && owner.source_hook == src)
+		owner.release_hoistee()
+		owner.source_hook = null
+		owner.broken = TRUE
+	if(buckled)
+		unbuckle()
 	return ..()
 
-/// Checks that the hoistee and the hook its supposed to be attached to are on the same z-level. If not, release the hoistee.
+/// A load remains clamped only while it occupies the hook's turf.
 /obj/structure/hoist/proc/check_consistency()
-	if(hoistee && (hoistee.z != source_hook.z))
+	if(hoistee && (QDELETED(hoistee) || QDELETED(source_hook) || hoistee.loc != source_hook.loc))
 		release_hoistee()
 
+/obj/structure/hoist/proc/on_hoistee_moved()
+	SIGNAL_HANDLER
+	check_consistency()
+
+/obj/structure/hoist/proc/on_hoistee_deleted()
+	SIGNAL_HANDLER
+	release_hoistee()
+
 /obj/structure/hoist/proc/release_hoistee()
-	if(ismob(hoistee))
-		source_hook.unbuckle(hoistee)
-	hoistee.anchored = initial(hoistee.anchored)
+	var/atom/movable/released = hoistee
+	if(!released)
+		return
 	hoistee = null
-	layer = NORMAL_LAYER
+	UnregisterSignal(released, list(COMSIG_MOVABLE_MOVED, COMSIG_QDELETING))
+	if(source_hook?.buckled == released)
+		source_hook.unbuckle()
+	if(!QDELETED(released))
+		released.anchored = hoistee_was_anchored
+		if(isopenturf(released.loc))
+			ADD_FALLING_ATOM(released)
+	if(source_hook)
+		source_hook.layer = initial(source_hook.layer)
 
 /obj/structure/hoist/proc/break_hoist()
 	if(broken)
@@ -190,6 +241,7 @@
 
 
 /obj/structure/hoist/attack_hand(mob/living/user)
+	. = ..()
 	if (!ishuman(user) || use_check_and_message(user, USE_DISALLOW_SILICONS))
 		return
 
@@ -203,21 +255,20 @@
 		return
 
 	var/movtext = movedir == UP ? "raise" : "lower"
-	var/size
+	var/load_mass
 
 	if(hoistee)
 		check_consistency()
-		if (ismob(hoistee))
-			var/mob/M = hoistee
-			size = M.mob_size
-		else if (isobj(hoistee))
-			var/obj/O = hoistee
-			size = O.w_class
+		if(hoistee)
+			load_mass = hoistee.get_effective_mass()
 
-	if(size) // defined size means we're hoisting and it'll take time
+	if(load_mass) // A defined load means we're hoisting and it'll take time.
 		user.visible_message(SPAN_NOTICE("[user] begins to [movtext] \the [hoistee]!"), SPAN_NOTICE("You begin to [movtext] \the [hoistee]!"), SPAN_NOTICE("You hear the sound of a crank."))
 
-	if (do_after(user, (1 SECONDS) * size / 4, src))
+	// The pulley permits loads above the user's normal capacity, but the
+	// relative strain determines how long the crank takes to operate.
+	var/operation_time = load_mass ? clamp(2 SECONDS * (load_mass / user.get_lift_capacity()), 0.5 SECONDS, 10 SECONDS) : 0.5 SECONDS
+	if (do_after(user, operation_time, src))
 		. = move_dir(movedir)
 
 	if(.)
@@ -245,6 +296,8 @@
 	collapse_kit()
 
 /obj/structure/hoist/proc/can_move_dir(direction)
+	if(broken || QDELETED(source_hook))
+		return FALSE
 	var/turf/T = get_turf(source_hook)
 	var/turf/dest = direction == UP ? GET_TURF_ABOVE(T) : GET_TURF_BELOW(T)
 	switch(direction)
@@ -274,5 +327,3 @@
 /atom/movable/proc/hoist_act(turf/dest)
 	forceMove(dest)
 	return TRUE
-
-#undef NORMAL_LAYER

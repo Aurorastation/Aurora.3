@@ -11,11 +11,9 @@
 	flags = NO_SCAN | NO_SLIP | NO_BREATHE | NO_EMBED
 	spawn_flags = IS_RESTRICTED
 	siemens_coefficient = 3 //conductive
-	default_lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	rarity_value = 5
 	fall_mod = 0
 	grab_mod = 1.5
-	resist_mod = 0.25
 
 	blood_color = "#05FF9B"
 	flesh_color = "#05FFFB"

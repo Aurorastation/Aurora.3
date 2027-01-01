@@ -165,11 +165,11 @@
 
 /obj/item/auto_cpr/mob_can_equip(mob/living/carbon/human/H, slot, disable_warning = 0, force = 0, bypass_blocked_check = FALSE, is_overlay_check = FALSE)
 	. = ..()
-	if(slot == slot_wear_suit)
+	if(slot == slot_wear_suit_str)
 		if(panel_open)
 			return FALSE
 		return
-	if(force || !istype(H) || slot != slot_wear_suit)
+	if(force || !istype(H) || slot != slot_wear_suit_str)
 		return
 	if(H.species.get_bodytype() in list(BODYTYPE_HUMAN, BODYTYPE_TAJARA, BODYTYPE_SKRELL, BODYTYPE_UNATHI)) //gtfo stinky bugs
 		return
@@ -192,7 +192,7 @@
 			return
 
 		if(user.unEquip(src))
-			if(!H.equip_to_slot_if_possible(src, slot_wear_suit, delete_on_fail = FALSE, disable_warning = TRUE, redraw_mob = TRUE))
+			if(!H.equip_to_slot_if_possible(src, slot_wear_suit_str, delete_on_fail = FALSE, disable_warning = TRUE, redraw_mob = TRUE))
 				user.put_in_active_hand(src)
 			return 1
 	else
@@ -202,7 +202,7 @@
 	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
 		if(ishuman(loc))
 			var/mob/living/carbon/human/H = loc
-			if(H.get_inventory_slot(src) == slot_wear_suit)
+			if(H.get_inventory_slot(src) == slot_wear_suit_str)
 				to_chat(user, SPAN_WARNING("You must unequip \the [src] before doing that!"))
 				return TRUE
 		panel_open = !panel_open
@@ -313,7 +313,7 @@
 		return PROCESS_KILL
 
 	var/mob/living/carbon/human/H = loc
-	if(H.get_inventory_slot(src) != slot_wear_suit)
+	if(H.get_inventory_slot(src) != slot_wear_suit_str)
 		if(mask_on)
 			breath_mask_off()
 		update_icon()
@@ -325,7 +325,7 @@
 			epp_off()
 		if(cpr_mode)
 			cpr_mode = FALSE
-		visible_message(SPAN_WARNING("\The [src] sputters as it runs out of charge!"))
+		visible_message(SPAN_WARNING("\The [src] sputters as it runs out of charge!"), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src, 'sound/machines/synth_no.ogg', 50)
 		update_icon()
 		return PROCESS_KILL
@@ -356,7 +356,7 @@
 
 /obj/item/auto_cpr/proc/epp_process(mob/living/carbon/human/H)
 	if(!tank || !breath_mask)
-		src.visible_message(SPAN_WARNING("Error! Vital component for \the [src]'s [EPP] missing! Turning function off."))
+		src.visible_message(SPAN_WARNING("Error! Vital component for \the [src]'s [EPP] missing! Turning function off."), visible_message_flags = LOCAL_MESSAGE)
 		epp_off()
 		return
 	if(H.species.flags & NO_BREATHE)
@@ -369,7 +369,7 @@
 		return
 
 	var/mask_check = breath_mask.get_equip_slot()
-	if(mask_check != slot_wear_mask)
+	if(mask_check != slot_wear_mask_str)
 		breath_mask_off()
 		return
 	if(breath_mask.hanging)
@@ -380,23 +380,23 @@
 		return
 
 	var/obj/item/organ/internal/lungs/lungs = H.internal_organs_by_name[BP_LUNGS]
-	var/safe_pressure_min = H.species.breath_pressure + 2
-	safe_pressure_min *= 1 + rand(1,4) * lungs.get_damage()/lungs.max_damage
 	if(!lungs)
 		epp_off()
 		return
+	var/safe_pressure_min = H.species.breath_pressure + 2
+	safe_pressure_min *= 1 + rand(1,4) * lungs.get_damage()/lungs.max_damage
 	if(lungs.checking_rupture == FALSE)
-		src.visible_message(SPAN_WARNING("Error! Patient safety check triggered! Turning the [EPP] off."))
+		src.visible_message(SPAN_WARNING("Error! Patient safety check triggered! Turning the [EPP] off."), visible_message_flags = LOCAL_MESSAGE)
 		epp_off()
 		return
 	if(XGM_PRESSURE(tank.air_contents) <= 10)
-		src.visible_message(SPAN_WARNING("Error! Installed [tank] is low or near empty! Turning the [EPP] off."))
+		src.visible_message(SPAN_WARNING("Error! Installed [tank] is low or near empty! Turning the [EPP] off."), visible_message_flags = LOCAL_MESSAGE)
 		epp_off()
 		return
 
 	if(H.losebreath > 0)
 		if(!epp_active)
-			src.visible_message(SPAN_WARNING("\The [src] beeps, activating it's [EPP]!"))
+			src.visible_message(SPAN_WARNING("\The [src] beeps, activating it's [EPP]!"), visible_message_flags = LOCAL_MESSAGE)
 			tank.forceMove(H)
 			H.internal = tank
 			if(H.internals)
@@ -410,32 +410,32 @@
 
 /obj/item/auto_cpr/proc/breath_mask_on(mob/living/carbon/human/H)
 	if(!H.organs_by_name[BP_HEAD])
-		src.visible_message(SPAN_WARNING("Error! Patient lacks a head!"))
+		src.visible_message(SPAN_WARNING("Error! Patient lacks a head!"), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src, 'sound/machines/buzz-sigh.ogg', 50)
 		return
 	if(!H.check_has_mouth())
-		src.visible_message(SPAN_WARNING("Error! Patient lacks a mouth!"))
+		src.visible_message(SPAN_WARNING("Error! Patient lacks a mouth!"), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src, 'sound/machines/buzz-sigh.ogg', 50)
 		return
 	if(H.head && (H.head.body_parts_covered & FACE))
-		src.visible_message(SPAN_WARNING("Error! Access to patient's head is obstructed!"))
+		src.visible_message(SPAN_WARNING("Error! Access to patient's head is obstructed!"), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src, 'sound/machines/buzz-sigh.ogg', 50)
 		return
 	if(H.wear_mask)
-		src.visible_message(SPAN_WARNING("Error! Access to patient's mouth is obstructed!"))
+		src.visible_message(SPAN_WARNING("Error! Access to patient's mouth is obstructed!"), visible_message_flags = LOCAL_MESSAGE)
 		playsound(src, 'sound/machines/buzz-sigh.ogg', 50)
 		return
-	src.visible_message(SPAN_INFO("\The [src] automatically fastens \the [breath_mask] onto \the [H]."))
+	src.visible_message(SPAN_INFO("\The [src] automatically fastens \the [breath_mask] onto \the [H]."), visible_message_flags = LOCAL_MESSAGE)
 	playsound(H, 'sound/effects/buckle.ogg', 50)
 	breath_mask.forceMove(H.loc)
-	H.equip_to_slot(breath_mask, slot_wear_mask)
+	H.equip_to_slot(breath_mask, slot_wear_mask_str)
 	H.update_inv_wear_mask()
 	breather = H
 	mask_on = TRUE
 	update_icon()
 
 /obj/item/auto_cpr/proc/breath_mask_off()
-	src.visible_message(SPAN_WARNING("\The [src] automatically retracts \the [breath_mask]!"))
+	src.visible_message(SPAN_WARNING("\The [src] automatically retracts \the [breath_mask]!"), visible_message_flags = LOCAL_MESSAGE)
 	if(epp_active)
 		tank.forceMove(src)
 		if(breather.internals)
@@ -451,8 +451,7 @@
 			var/mob/living/carbon/human/holder = loc_check
 			holder.remove_from_mob(breath_mask)
 			holder.update_inv_wear_mask()
-			holder.update_inv_l_hand()
-			holder.update_inv_r_hand()
+			holder.update_inv_hands()
 		breath_mask.forceMove(src)
 		breather = null
 		mask_on = FALSE

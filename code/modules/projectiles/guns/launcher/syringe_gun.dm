@@ -1,7 +1,7 @@
 /obj/item/syringe_cartridge
 	name = "syringe gun cartridge"
 	desc = "An impact-triggered compressed gas cartridge that can be fitted to a syringe for rapid injection."
-	icon = 'icons/obj/ammo.dmi'
+	icon = 'icons/obj/ammunition/ammo.dmi'
 	icon_state = "syringe-cartridge"
 	var/icon_flight = "syringe-cartridge-flight" //so it doesn't look so weird when shot
 	matter = list(MATERIAL_STEEL = 125, MATERIAL_GLASS = 375)
@@ -73,12 +73,12 @@
 	slot_flags = SLOT_BELT
 
 	fire_sound = 'sound/weapons/click.ogg'
-	fire_sound_text = "a metallic thunk"
 	recoil = 0
 	release_force = 10
 	throw_distance = 10
 
 	needspin = FALSE
+	has_unique_gun_action = TRUE
 
 	var/list/darts = list()
 	var/max_darts = 1
@@ -90,7 +90,7 @@
 		return next
 	return null
 
-/obj/item/gun/launcher/syringe/handle_post_fire()
+/obj/item/gun/launcher/syringe/post_fire()
 	..()
 	darts -= next
 	next = null
@@ -107,7 +107,7 @@
 	add_fingerprint(user)
 
 /obj/item/gun/launcher/syringe/attack_hand(mob/living/user as mob)
-	if(user.get_inactive_hand() == src)
+	if(user.is_holding_offhand(src))
 		if(!darts.len)
 			to_chat(user, SPAN_WARNING("[src] is empty."))
 			return

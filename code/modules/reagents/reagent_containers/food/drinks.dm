@@ -278,10 +278,10 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 		var/cap_chance = is_psi_apex_or_higher ? 50 : 10
 		if(prob(upright_chance)) // landed upright in some way
 			if(prob(cap_chance)) // landed upright on ITS CAP (1% chance)
-				src.visible_message(SPAN_NOTICE("\The [src] lands upright on its cap!"))
+				src.visible_message(SPAN_NOTICE("\The [src] lands upright on its cap!"), visible_message_flags = LOCAL_MESSAGE)
 				animate(src, transform = matrix(prob(50)? 180 : -180, MATRIX_ROTATE), time = 3, loop = 0)
 			else
-				src.visible_message(SPAN_NOTICE("\The [src] lands upright!"))
+				src.visible_message(SPAN_NOTICE("\The [src] lands upright!"), visible_message_flags = LOCAL_MESSAGE)
 		else // landed on it's side
 			animate(src, transform = matrix(prob(50)? 90 : -90, MATRIX_ROTATE), time = 3, loop = 0)
 
@@ -300,6 +300,50 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 	desc_extended = "Sedantis Water is a brand of purified bottled water. According to marketing materials, Sedantis Water comes from the artesian aquifer Klox Vitu found in the Veii'kt Plate in Sedantis. \
 	It was hailed by the Hiveships and preserved for over 2000 years. A tiny disclaimer informs that each bottle is actually purified municipal water with 'droplets' of the Klox Vitu reserve."
 	icon_state = "sedantis_water"
+
+/obj/item/reagent_containers/food/drinks/nirmel_tincture
+	name = "Nirmel's Energy Tincture"
+	desc = "A potent drink and additive brewed and distilled by the Nirmel Alchemical Company. Sold in metal-reinforced flasks, it is rarely drunk neat due to its strength. As one of the few domestic options for caffeine, the tincture is universal across The New Kingdom, even across social classes. The flask bears a label in Siik'maas."
+	desc_extended = "The tincture is made from the sour, naturally caffeinated fruit of the San'rhimy Shaan, a tree native to the coastal forests of Adhomai. The same fruit is used to brew ArcLight Energy. Its concentrated stimulant content can be dangerous when consumed in excess."
+	icon = 'icons/obj/item/reagent_containers/food/drinks/soda.dmi'
+	icon_state = "nirmel_flask"
+	atom_flags = 0 // Starts with the cap closed.
+	volume = 5
+	amount_per_transfer_from_this = 1
+	possible_transfer_amounts = list(1,2,3,4,5)
+	filling_states = "20;40;60;80;100"
+	center_of_mass = list("x"=16, "y"=8)
+	reagents_to_add = list(/singleton/reagent/drink/nirmel_tincture = 5)
+
+/obj/item/reagent_containers/food/drinks/nirmel_tincture/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
+	. = ..()
+	if(GLOB.all_languages[LANGUAGE_SIIK_MAAS] in user.languages)
+		. += SPAN_NOTICE("The label says: \"Concentrated tincture. Dilute the contents before drinking.\"")
+
+/obj/item/reagent_containers/food/drinks/nirmel_tincture/attack_self(mob/user)
+	if(is_open_container())
+		atom_flags &= ~ATOM_FLAG_OPEN_CONTAINER
+		to_chat(user, SPAN_NOTICE("You screw \the [src]'s cap closed."))
+	else
+		atom_flags |= ATOM_FLAG_OPEN_CONTAINER
+		to_chat(user, SPAN_NOTICE("You unscrew \the [src]'s cap."))
+
+/obj/item/reagent_containers/food/drinks/nirmel_tincture/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Click the flask in your hand to open or close its cap."
+
+/obj/item/reagent_containers/food/drinks/nirmel_tincture/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(distance <= 1)
+		. += SPAN_NOTICE("Its cap is [is_open_container() ? "open" : "closed"].")
+
+/obj/item/reagent_containers/food/drinks/nirmel_tincture/update_icon()
+	ClearOverlays()
+	if(reagents?.total_volume)
+		var/fill_state = get_filling_state()
+		var/mutable_appearance/filling = mutable_appearance(icon, "[icon_state][fill_state]")
+		filling.color = reagents.get_color()
+		AddOverlays(filling)
 
 /obj/item/reagent_containers/food/drinks/sillycup
 	name = "paper cup"
@@ -354,7 +398,7 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 			var/drink_moodlet_value = 5 * bar_skill.skill_level
 			var/drink_quality = rand(1, 20) + 3 * bar_skill.skill_level
 			if (!isnull(drink_moodlet_value))
-				src.visible_message(SPAN_NOTICE("[user] stirs \the [src] with \the [attacking_item]."))
+				src.visible_message(SPAN_NOTICE("[user] stirs \the [src] with \the [attacking_item]."), visible_message_flags = LOCAL_MESSAGE)
 				src.LoadComponent(/datum/component/drink_moodlet_provider, drink_moodlet_value, FALSE, drink_quality)
 	return ..()
 
@@ -429,8 +473,11 @@ If you add a drink with an empty icon sprite, ensure it is in the same folder, e
 /obj/item/reagent_containers/food/drinks/shaker/attack_self(mob/user)
 	if(!twisted)
 		if(cap)
+			if(!user.get_empty_hand_slot())
+				to_chat(user, SPAN_NOTICE("You need a free hand to take off \the [src]'s [cap]!"))
+				return
 			to_chat(user, SPAN_NOTICE("You remove \the [src]'s [cap]."))
-			user.put_in_hands(cap)
+			user.put_in_inactive_hand(cap)
 			atom_flags |= ATOM_FLAG_OPEN_CONTAINER
 			cap = null
 			playsound(src.loc, SFX_SHAKER_LID_OFF, 50, 1)

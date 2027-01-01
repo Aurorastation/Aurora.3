@@ -14,6 +14,7 @@
 
 	dir = SOUTH
 	initialize_directions = SOUTH
+	layer = ATMOS_PIPE_LAYER
 
 	var/minimum_temperature_difference = 300
 	// WALL_HEAT_TRANSFER_COEFFICIENT
@@ -59,9 +60,7 @@
 		to_chat(M, SPAN_NOTICE("You are in a vertical pipe section. Use [travel_verbname] from the IC menu to [travel_direction_verb] a level."))
 		. = ..()
 
-/obj/structure/machinery/atmospherics/pipe/zpipe/hide(var/i)
-	if(istype(loc, /turf/simulated))
-		set_invisibility(i ? 101 : 0)
+/obj/structure/machinery/atmospherics/pipe/zpipe/on_undertile_updated()
 	queue_icon_update()
 
 /obj/structure/machinery/atmospherics/pipe/zpipe/process()
@@ -87,7 +86,7 @@
 	else return 1
 
 /obj/structure/machinery/atmospherics/pipe/zpipe/proc/burst()
-	src.visible_message(SPAN_WARNING("\The [src] bursts!"));
+	src.visible_message(SPAN_WARNING("\The [src] bursts!"), visible_message_flags = LOCAL_MESSAGE);
 	playsound(src.loc, 'sound/effects/bang.ogg', 25, 1)
 	var/datum/effect/effect/system/smoke_spread/smoke = new
 	smoke.set_up(1,0, src.loc, 0)
@@ -178,9 +177,7 @@
 					node2 = target
 					break
 
-
-	var/turf/T = src.loc			// hide if turf is not intact
-	hide(!T.is_plating())
+	update_underfloor_from_turf()
 
 ///////////////////////
 // and the down pipe //
@@ -223,7 +220,7 @@
 					break
 
 
-	hide(!T.is_plating())
+	update_underfloor_from_turf()
 
 ////////////////////////////////
 // supply/scrubbers/fuel/aux  //

@@ -41,6 +41,12 @@
 
 	// Mob currently piloting the mech.
 	var/list/pilots
+	/// Whether the pilot commanding the current movement is trying to trample mobs and ram obstacles.
+	var/trample_on_move = FALSE
+	/// A collision knocked a target prone, allowing the current Move to retry once.
+	var/trample_retry = FALSE
+	/// Largest mob this mech can trample. Bulwarks (size 28) and larger mobs are excluded.
+	var/max_trample_size = 27
 	var/list/pilot_overlays
 
 	// Remote control stuff
@@ -48,7 +54,7 @@
 	var/remote_type = /obj/item/remote_mecha
 	var/does_hardpoint_lock = TRUE
 	var/mob/living/simple_animal/spiderbot/dummy // The remote controlled dummy
-	var/dummy_type = /mob/living/simple_animal/spiderbot
+	var/dummy_type = /mob/living/simple_animal/spiderbot/remote_mech
 	var/dummy_colour
 
 	// Visible external components. Not strictly accurately named for non-humanoid machines (submarines) but w/e
@@ -115,6 +121,8 @@
 
 	hardpoints = null
 
+	var/obj/structure/supply_pod/personnel/carrier = loc
+	var/atom/pilot_destination = istype(carrier) ? carrier : get_turf(src)
 	for(var/thing in pilots)
 		var/mob/pilot = thing
 		if(pilot.client)
@@ -123,7 +131,10 @@
 		if (!QDELETED(pilot)) // Forcemove doesn't accept QDELETED inputs.
 			remove_verb(pilot, /mob/proc/toggle_exosuit_camera)
 			remove_verb(pilot, /mob/proc/change_exosuit_camera_network)
-			pilot.forceMove(get_turf(src))
+			pilot.forceMove(pilot_destination)
+			if(istype(carrier))
+				LAZYREMOVE(pilot.additional_vision_handlers, src)
+				carrier.update_passenger_view(pilot, boarding = TRUE)
 	pilots = null
 
 	QDEL_LIST(hud_elements)
@@ -151,6 +162,10 @@
 
 /mob/living/heavy_vehicle/IsAdvancedToolUser()
 	return TRUE
+
+/mob/living/heavy_vehicle/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	. += "Use both run and harm intent to trample people and ram low obstacles."
 
 /mob/living/heavy_vehicle/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
 	SHOULD_CALL_PARENT(FALSE) //Special snowflake case
@@ -220,8 +235,6 @@
 		if(source_frame.legs)
 			source_frame.legs.forceMove(src)
 			legs = source_frame.legs
-			if(legs.hover) //Checks here if hoverthrusters
-				pass_flags |= PASSRAILING
 		if(source_frame.head)
 			source_frame.head.forceMove(src)
 			head = source_frame.head
@@ -247,6 +260,7 @@
 		camera.c_tag = name
 		camera.replace_networks(list(NETWORK_MECHS))
 
+	update_propulsion_pass_flags()
 	// Create HUD.
 	instantiate_hud()
 
@@ -290,12 +304,17 @@
 	var/reciever = user
 	if(remote)
 		reciever = src
+	var/obj/item/cell/cell = get_cell(TRUE)
 	if(power == MECH_POWER_TRANSITION)
 		to_chat(reciever, SPAN_NOTICE("Power transition in progress. Please wait."))
 	else if(power == MECH_POWER_ON) //Turning it off is instant
 		power = MECH_POWER_OFF
 		update_emp_protection()
-	else if(get_cell(TRUE).check_charge(1000)) //Check if we have enough charge to power on
+	else if(!cell)
+		to_chat(reciever, SPAN_WARNING("Error: No power cell was detected."))
+	else if(!cell.check_charge(1000))
+		to_chat(reciever, SPAN_WARNING("Error: Insufficient charge to power on."))
+	else
 		//Start power up sequence
 		power = MECH_POWER_TRANSITION
 		playsound(src, 'sound/mecha/powerup.ogg', 50, 0)
@@ -308,14 +327,12 @@
 			to_chat(reciever, SPAN_WARNING("You abort the powerup sequence."))
 			power = MECH_POWER_OFF
 			update_emp_protection()
-		if(hud_power_control)
-			SSicon_update.add_to_queue(hud_power_control)
-	else
-		to_chat(reciever, SPAN_WARNING("Error: No power cell was detected."))
+	hud_power_control?.update_icon()
 
 /obj/item/radio/exosuit
+	uses_device_cell = FALSE
+	shortwave_overlays = FALSE
 	name = "exosuit radio"
-	cell = null
 
 /obj/item/radio/exosuit/get_cell()
 	. = ..()
@@ -365,7 +382,7 @@
 	dummy.real_name = "Remote-Bot"
 	dummy.name = dummy.real_name
 	// Give dummy a blank encryption key for later editing if spiderbot
-	if(istype(dummy, /mob/living/simple_animal/spiderbot) && !istype(dummy, /mob/living/simple_animal/spiderbot/ai))
+	if(istype(dummy, /mob/living/simple_animal/spiderbot) && !istype(dummy, /mob/living/simple_animal/spiderbot/ai) && !istype(dummy, /mob/living/simple_animal/spiderbot/remote_mech/ai))
 		dummy.radio.keyslot = new /obj/item/encryptionkey
 	remove_verb(dummy, /mob/living/proc/ventcrawl)
 	remove_verb(dummy, /mob/living/proc/hide)

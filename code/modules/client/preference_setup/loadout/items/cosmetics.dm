@@ -1,8 +1,8 @@
 /datum/gear/cosmetic
 	display_name = "handheld mirror"
 	path = /obj/item/mirror
-	sort_category = "Cosmetics"
-	slot = slot_in_backpack
+	misc_tags = list("Cosmetics")
+	slot = slot_in_backpack_str
 
 /datum/gear/cosmetic/haircomb
 	display_name = "comb"
@@ -50,7 +50,7 @@
 GLOBAL_DATUM_INIT(gear_tweak_lipstick_color, /datum/gear_tweak/color/lipstick, new())
 
 /datum/gear_tweak/color/lipstick/get_contents(var/metadata)
-	return "Lipstick Color: <font color='[metadata]'>&#9899;</font>"
+	return "Lipstick Color: [metadata]"
 
 /datum/gear_tweak/color/lipstick/tweak_item(var/obj/item/lipstick/lipstick, var/metadata, var/mob/living/carbon/human/H)
 	lipstick.lipstick_color = metadata

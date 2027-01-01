@@ -462,6 +462,7 @@
 	frequency = 1515
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_interior";
 	frequency = 1515;
 	master_tag = "quarantined_outpost_portal_airlock_control";
@@ -2010,7 +2011,7 @@
 /area/quarantined_outpost/north_east_hallway)
 "buG" = (
 /turf/unsimulated/mineral/konyang,
-/area/space)
+/area/quarantined_outpost/exterior)
 "bvp" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
@@ -14798,8 +14799,7 @@
 /turf/simulated/floor/tiled/white,
 /area/quarantined_outpost/medbay)
 "kap" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
-	icon_state = "freezer";
+/obj/structure/machinery/atmospherics/unary/temperature/freezer{
 	dir = 4
 	},
 /turf/simulated/floor/plating,
@@ -14971,10 +14971,12 @@
 /obj/random/dirt_75,
 /obj/effect/map_effect/marker/airlock/external/quarantined_outpost/entrance,
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 1;
 	pixel_y = 23;
 	pixel_x = 5
 	},
 /obj/structure/machinery/airlock_sensor{
+	dir = 1;
 	pixel_y = 25;
 	pixel_x = -7
 	},
@@ -16402,7 +16404,7 @@
 /turf/simulated/floor/tiled/dark/full/airless,
 /area/quarantined_outpost/security)
 "kVN" = (
-/obj/structure/machinery/atmospherics/unary/freezer,
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/industrial/warning{
 	dir = 10
 	},
@@ -21487,9 +21489,8 @@
 /turf/simulated/floor/plating,
 /area/quarantined_outpost/elevator_hallway/maintenance)
 "oqf" = (
-/turf/simulated/wall/r_wall{
-	can_open = 1
-	},
+/obj/effect/map_effect/marker/fake_wall,
+/turf/simulated/wall/r_wall,
 /area/quarantined_outpost/engineering/atmospherics)
 "orm" = (
 /obj/effect/floor_decal/corner/dark_blue{
@@ -23697,6 +23698,9 @@
 /obj/random/dirt_75,
 /turf/simulated/floor/carpet/brown,
 /area/quarantined_outpost/cargo_bay)
+"pPT" = (
+/turf/unsimulated/mineral/konyang,
+/area/quarantined_outpost/cavern/east_cavern)
 "pPU" = (
 /obj/random/dirt_75,
 /obj/random/dirt_75,
@@ -24003,7 +24007,6 @@
 	dir = 4
 	},
 /obj/structure/machinery/access_button{
-	dir = 1;
 	pixel_x = -28;
 	pixel_y = -20
 	},
@@ -24410,7 +24413,7 @@
 /turf/simulated/floor/exoplanet/abyss,
 /area/quarantined_outpost/entrance_maintenance)
 "qno" = (
-/obj/structure/machinery/atmospherics/unary/freezer,
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/industrial/warning{
 	dir = 6
 	},
@@ -25869,6 +25872,7 @@
 /obj/structure/machinery/door/airlock/external,
 /obj/effect/map_effect/marker/airlock/external/quarantined_outpost/entrance,
 /obj/structure/machinery/access_button{
+	dir = 1;
 	pixel_x = 28
 	},
 /obj/effect/map_effect/marker_helper/airlock/exterior,
@@ -26311,6 +26315,7 @@
 	frequency = 1515
 	},
 /obj/structure/machinery/access_button{
+	dir = 1;
 	command = "cycle_exterior";
 	frequency = 1515;
 	master_tag = "quarantined_outpost_portal_airlock_control";
@@ -30609,7 +30614,7 @@
 /turf/simulated/floor/tiled,
 /area/quarantined_outpost/dorm_hallway)
 "ugL" = (
-/obj/structure/machinery/atmospherics/unary/freezer,
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/industrial/warning,
 /turf/simulated/floor/carpet/rubber,
 /area/quarantined_outpost/engineering/atmospherics)
@@ -33391,7 +33396,7 @@
 	},
 /obj/effect/map_effect/marker/airlock/external/quarantined_outpost/entrance,
 /obj/structure/machinery/access_button{
-	dir = 8;
+	dir = 4;
 	pixel_x = -8;
 	pixel_y = -28
 	},
@@ -36387,6 +36392,9 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/quarantined_outpost/medbay)
+"yhn" = (
+/turf/template_noop,
+/area/quarantined_outpost/exterior)
 "yhV" = (
 /obj/effect/decal/remains,
 /obj/effect/gibspawner/human,
@@ -53573,7 +53581,7 @@ voR
 voR
 voR
 buG
-vfs
+voR
 buG
 iEN
 iEN
@@ -57171,7 +57179,7 @@ voR
 voR
 voR
 voR
-buG
+grt
 vfs
 vfs
 vfs
@@ -57428,11 +57436,11 @@ buG
 buG
 buG
 buG
-buG
-buG
-buG
-buG
-buG
+grt
+grt
+grt
+grt
+grt
 iEN
 oAM
 dBg
@@ -57684,7 +57692,7 @@ vfs
 vfs
 vfs
 vfs
-buG
+grt
 vfs
 vfs
 vfs
@@ -57964,10 +57972,10 @@ iOH
 iOH
 iOH
 fGG
-buG
-buG
-buG
-buG
+grt
+grt
+grt
+grt
 fGG
 fGG
 yjA
@@ -58224,7 +58232,7 @@ iOH
 vfs
 vfs
 vfs
-buG
+grt
 fGG
 fGG
 fGG
@@ -58481,7 +58489,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 fGG
 fGG
 cET
@@ -58738,7 +58746,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 fGG
 cET
 cET
@@ -58995,7 +59003,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 fGG
 cET
 fGG
@@ -59251,8 +59259,8 @@ iOH
 iOH
 iOH
 iOH
-buG
-buG
+grt
+grt
 fGG
 cET
 fGG
@@ -59473,7 +59481,7 @@ voR
 voR
 voR
 buG
-buG
+grt
 iOH
 iOH
 iOH
@@ -59509,7 +59517,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 cET
 cET
@@ -59766,7 +59774,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 cET
 fGG
@@ -60023,7 +60031,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 cET
 cET
@@ -60280,7 +60288,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 cET
 cET
@@ -60537,7 +60545,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 iWw
 cET
@@ -60794,7 +60802,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 fGG
 cET
@@ -61051,7 +61059,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 fGG
 fGG
 cET
@@ -61308,7 +61316,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 fGG
 iWw
 cET
@@ -61565,7 +61573,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 fGG
 fGG
 fGG
@@ -61822,7 +61830,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 kEp
@@ -62079,7 +62087,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 kUZ
@@ -62336,7 +62344,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 eJG
@@ -62593,7 +62601,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 lEA
@@ -62850,7 +62858,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 api
 kEp
 vbN
@@ -63107,7 +63115,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 api
 kEp
 lxx
@@ -63364,7 +63372,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 api
 kEp
 maC
@@ -63621,7 +63629,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 api
 kEp
 kEp
@@ -63878,7 +63886,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 api
 api
 kEp
@@ -64135,7 +64143,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 api
 kEp
@@ -64392,7 +64400,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 api
 kEp
@@ -64649,7 +64657,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 kEp
@@ -64906,7 +64914,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 xHA
@@ -65163,7 +65171,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 mpP
@@ -65420,7 +65428,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 kEp
 kEp
 neL
@@ -65677,7 +65685,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 kEp
 cBf
 jlR
@@ -65934,7 +65942,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 kEp
 pcT
 jlR
@@ -66191,7 +66199,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 kEp
 jFW
 kQQ
@@ -66412,7 +66420,7 @@ voR
 voR
 voR
 buG
-buG
+grt
 iOH
 iOH
 iOH
@@ -66447,8 +66455,8 @@ iOH
 iOH
 iOH
 iOH
-buG
-buG
+grt
+grt
 kEp
 kEp
 iSg
@@ -66705,7 +66713,7 @@ iOH
 iOH
 iOH
 vfs
-buG
+grt
 api
 kEp
 pzw
@@ -66962,7 +66970,7 @@ iOH
 iOH
 vfs
 vfs
-buG
+grt
 api
 kEp
 fWI
@@ -67219,7 +67227,7 @@ iOH
 vfs
 vfs
 vfs
-buG
+grt
 api
 kEp
 kEp
@@ -67476,7 +67484,7 @@ vfs
 vfs
 vfs
 vfs
-buG
+grt
 api
 kEp
 bfr
@@ -67731,9 +67739,9 @@ ymg
 ymg
 ymg
 ymg
-buG
-buG
-buG
+grt
+grt
+grt
 api
 kEp
 dTO
@@ -79012,7 +79020,7 @@ ydi
 oXH
 oXH
 oXH
-buG
+pPT
 pAQ
 ybF
 vYY
@@ -79269,7 +79277,7 @@ ydi
 oXH
 oXH
 oXH
-buG
+pPT
 pAQ
 vYY
 vYY
@@ -79526,7 +79534,7 @@ ydi
 dFo
 dFo
 oXH
-buG
+pPT
 pAQ
 pAQ
 vYY
@@ -79783,7 +79791,7 @@ oeS
 bZD
 fNG
 oXH
-buG
+pPT
 pAQ
 pAQ
 vYY
@@ -80040,7 +80048,7 @@ uvC
 xyK
 xyK
 oXH
-buG
+pPT
 pAQ
 pAQ
 pAQ
@@ -80297,11 +80305,11 @@ uvC
 xyK
 xyK
 oXH
-buG
-buG
-buG
-buG
-buG
+pPT
+pPT
+pPT
+pPT
+pPT
 pAQ
 pAQ
 pAQ
@@ -80312,7 +80320,7 @@ pAQ
 pAQ
 pAQ
 pAQ
-buG
+pPT
 oXH
 oXH
 dRt
@@ -80358,7 +80366,7 @@ voR
 voR
 voR
 voR
-sGO
+yhn
 sGO
 sGO
 sGO
@@ -80558,18 +80566,18 @@ oXH
 oXH
 oXH
 oXH
-buG
-buG
-buG
-buG
-buG
-buG
-buG
-buG
-buG
-buG
-buG
-buG
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
+pPT
 oXH
 oXH
 pNJ

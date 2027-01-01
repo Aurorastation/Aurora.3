@@ -58,7 +58,7 @@ GLOBAL_LIST_INIT_TYPED(cached_space, /obj/effect/overmap/visitable/sector/tempor
 	if (!T || !A)
 		return
 
-	var/obj/effect/overmap/visitable/M = GLOB.map_sectors["[T.z]"]
+	var/obj/effect/overmap/visitable/M = get_map_sector(T.z)
 	if (!M)
 		return
 
@@ -104,8 +104,8 @@ GLOBAL_LIST_INIT_TYPED(cached_space, /obj/effect/overmap/visitable/sector/tempor
 		A.forceMove(dest)
 		if(ismob(A))
 			var/mob/D = A
-			if(D.pulling)
-				D.pulling.forceMove(dest)
+			for(var/obj/item/grab/G as anything in D.get_active_grabs())
+				G.grabbed.forceMove(dest)
 
 	if(istype(M, /obj/effect/overmap/visitable/sector/temporary))
 		var/obj/effect/overmap/visitable/sector/temporary/source = M

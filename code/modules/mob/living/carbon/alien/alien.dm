@@ -25,7 +25,6 @@
 
 	time_of_birth = world.time
 
-	add_verb(src, /mob/living/proc/ventcrawl)
 	add_verb(src, /mob/living/proc/hide)
 
 	name = "[initial(name)] ([rand(1, 1000)])"
@@ -38,7 +37,7 @@
 	gender = NEUTER
 
 /mob/living/carbon/alien/u_equip(obj/item/W as obj)
-	return
+	return ..()
 
 /mob/living/carbon/alien/get_status_tab_items()
 	. = ..()

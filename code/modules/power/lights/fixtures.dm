@@ -61,6 +61,14 @@
 	var/previous_stat
 	var/randomize_color = TRUE
 	var/default_color
+	/// Whether an alert level has temporarily overridden this fixture's normal color.
+	var/alert_lighting_active = FALSE
+	/// The fixture color to restore after an alert-level override ends.
+	var/pre_alert_color
+	/// Whether a radiation warning has temporarily overridden this fixture's color.
+	var/radiation_lighting_active = FALSE
+	/// The fixture color to restore after a radiation warning ends.
+	var/pre_radiation_color
 	/// This is also defined at the area level! If you want to mess with
 	/// light fixture colours without touching specific subtypes, you
 	/// should probably be looking at the area's variables, not at this.
@@ -123,7 +131,8 @@
 	if (start_with_cell && !no_emergency)
 		cell = new /obj/item/cell/device/emergency_light(src)
 
-	if (!must_start_working && mapload && loc && isNotAdminLevel(z))
+	var/area/A = get_area(src)
+	if (!must_start_working && mapload && loc && isNotAdminLevel(z) && !A.lights_start_intact)
 		switch(fitting)
 			if("tube")
 				if(prob(2) || (maybe_broken && prob(50)))
@@ -138,12 +147,15 @@
 	// If we're randomizing the color of this fixture, we check if the area has a special palette.
 	// This is intended to save mapping time by automating light variations in different areas.
 	if(randomize_color)
-		var/area/A = get_area(src)
 		randomized_colors = A.area_lighting
 
 		brightness_color = pick(randomized_colors)
 
 	default_color = brightness_color // We need a different var so the new color doesn't get wiped away. Initial() wouldn't work since brightness_color is overridden.
+
+	if(A.starts_with_nightmode)
+		nightmode = TRUE
+
 	update(0)
 	set_pixel_offsets()
 
@@ -187,7 +199,7 @@
 
 			if (on)
 				var/image/I = LIGHT_FIXTURE_CACHE(icon, "[base_state]_on", target_color)
-				var/image/E = emissive_appearance(icon, "[base_state]_on")
+				var/image/E = emissive_appearance(icon, "[base_state]_on", src)
 				AddOverlays(I)
 				AddOverlays(E)
 			else
@@ -297,7 +309,7 @@
 	if (!has_emergency_power(pwr))
 		return FALSE
 	if (cell.charge > 600) // Default mini-cell max is 500.
-		visible_message(SPAN_WARNING("\The [src] short-circuits!"), SPAN_WARNING("You hear glass breaking."))
+		visible_message(SPAN_WARNING("\The [src] short-circuits!"), blind_message = SPAN_WARNING("You hear glass breaking."), visible_message_flags = LOCAL_MESSAGE)
 		broken()
 		return FALSE
 	cell.use(pwr)
@@ -487,6 +499,7 @@
 // attack with hand - remove tube/bulb
 // if hands aren't protected and the light is on, burn the player
 /obj/structure/machinery/light/attack_hand(mob/user)
+	. = ..()
 	add_fingerprint(user)
 
 	if(status == LIGHT_EMPTY)
@@ -646,14 +659,38 @@
 
 /obj/structure/machinery/light/set_emergency_state(var/new_security_level)
 	var/area/A = get_area(src)
-	if(new_security_level in emergency_lights)
-		if(A.emergency_lights)
+	if((new_security_level in emergency_lights) && A.emergency_lights)
+		if(!alert_lighting_active)
+			pre_alert_color = radiation_lighting_active ? pre_radiation_color : brightness_color
+			alert_lighting_active = TRUE
+		if(radiation_lighting_active)
+			pre_radiation_color = emergency_lights[new_security_level]
+		else
 			brightness_color = emergency_lights[new_security_level]
-			update(0)
-	else
-		if(brightness_color != default_color)
-			brightness_color = default_color
-			update(0)
+		update(0)
+	else if(alert_lighting_active)
+		if(radiation_lighting_active)
+			pre_radiation_color = pre_alert_color
+		else
+			brightness_color = pre_alert_color
+		alert_lighting_active = FALSE
+		pre_alert_color = null
+		update(0)
+
+/// Temporarily recolors this fixture for a radiation warning without losing its normal or alert color.
+/obj/structure/machinery/light/proc/set_radiation_state(var/active)
+	if(active)
+		if(radiation_lighting_active)
+			return
+		pre_radiation_color = brightness_color
+		radiation_lighting_active = TRUE
+		brightness_color = LIGHT_COLOR_GREEN
+		update(0)
+	else if(radiation_lighting_active)
+		brightness_color = pre_radiation_color
+		radiation_lighting_active = FALSE
+		pre_radiation_color = null
+		update(0)
 
 /obj/structure/machinery/light/clean()
 	. = ..()
@@ -750,7 +787,8 @@
 	icon_state = "floortube_example"
 	base_state = "floortube"
 	desc = "A lighting fixture. This one is set into the floor."
-	layer = ABOVE_TILE_LAYER
+	plane = FLOOR_PLANE
+	layer = HIGH_TURF_LAYER
 	fitting_has_empty_icon = TRUE
 	fitting_is_on_floor = TRUE
 
@@ -815,7 +853,8 @@
 	base_state = "floor"
 	desc = "A small lighting fixture. This one is set into the floor."
 	fitting_is_on_floor = TRUE
-	layer = ABOVE_TILE_LAYER
+	plane = FLOOR_PLANE
+	layer = HIGH_TURF_LAYER
 
 /obj/structure/machinery/light/small/floor/emergency
 	icon_state = "floor_emergency"

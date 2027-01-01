@@ -6,6 +6,7 @@
 	opacity = TRUE
 	density = TRUE
 	should_use_health = TRUE
+	plane = WALL_PLANE
 	blocks_air = TRUE
 	pass_flags_self = PASSCLOSEDTURF
 	thermal_conductivity = WALL_HEAT_TRANSFER_COEFFICIENT
@@ -22,7 +23,8 @@
 		/obj/structure/window_frame/empty,
 		/obj/structure/machinery/door,
 		/obj/structure/machinery/door/airlock,
-		/obj/structure/arch
+		/obj/structure/arch,
+		/obj/structure/fake_wall
 	)
 	hitsound = 'sound/weapons/Genhit.ogg'
 	explosion_resistance = 10
@@ -30,7 +32,6 @@
 	var/damage_overlay = 0
 	var/global/damage_overlays[16]
 	var/active
-	var/can_open = 0
 	var/singleton/material/material
 	var/singleton/material/reinf_material
 	var/last_state
@@ -41,12 +42,16 @@
 
 	var/tmp/list/image/reinforcement_images
 	var/tmp/image/damage_image
-	var/tmp/image/fake_wall_image
 	var/tmp/cached_adjacency
 
 	smoothing_flags = SMOOTH_MORE | SMOOTH_NO_CLEAR_ICON | SMOOTH_UNDERLAYS
 
 	pathing_pass_method = TURF_PATHING_PASS_NO //Literally a wall, until we implement bots that can wallwarp, we might aswell save the processing
+
+/turf/simulated/wall/reset_color()
+	color = initial(color)
+	if(!color && material)
+		color = material.wall_colour
 
 /turf/simulated/wall/get_damage_condition_hints(mob/user, distance, is_adjacent)
 	var/state
@@ -67,6 +72,7 @@
 
 /turf/simulated/wall/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
+	. += "You can check for the false walls by <b>Left-Click</b>ing in any action intents but help."
 	if(locate(/obj/effect/overlay/wallrot) in src)
 		. += "Wall rot fungus makes walls highly susceptible to damage- pushing on it now might make it break apart."
 		. += "It can be removed cleanly with a welding tool, or scraped off for processing with a bladed item like wirecutters."
@@ -92,8 +98,9 @@
 /turf/simulated/wall/levelupdate(mapload)
 	if (mapload)
 		return 		// Don't hide stuff during mapload.
+	underfloor_accessibility = UNDERFLOOR_HIDDEN
 	for(var/obj/O in src)
-		O.hide(1)
+		SEND_SIGNAL(O, COMSIG_OBJ_HIDE, underfloor_accessibility)
 
 /turf/simulated/wall/Initialize(mapload, var/materialtype, var/rmaterialtype)
 	. = ..()
@@ -106,7 +113,14 @@
 		reinf_material = SSmaterials.get_material_by_id(rmaterialtype)
 	update_material()
 	hitsound = material.hitsound
-	set_maxhealth(material.integrity + (reinf_material ? reinf_material.integrity : 0), TRUE)
+	set_maxhealth(material.integrity + (reinf_material ? (reinf_material.integrity) : 0), TRUE)
+	var/datum/component/armor/wall_armor = GetComponent(/datum/component/armor)
+	if(wall_armor)
+		if(reinf_material)
+			wall_armor.calculate_material_armor_values(reinf_material, 1, TRUE) //These walls are designed to be tough, give them the full armor value.
+		else
+			wall_armor.calculate_material_armor_values(material, 0.7, TRUE) //0.7 to reduce the values under what most real weapons can hit.
+
 
 	if (material.radioactivity || (reinf_material && reinf_material.radioactivity))
 		START_PROCESSING(SSprocessing, src)
@@ -151,8 +165,6 @@
 /turf/simulated/wall/hitby(atom/movable/hitting_atom, skipcatch, hitpush, blocked, datum/thrownthing/throwingdatum)
 	..()
 	if(isliving(hitting_atom))
-		var/mob/living/M = hitting_atom
-		M.turf_collision(src, throwingdatum.speed)
 		return
 
 	if(isobj(hitting_atom))
@@ -190,11 +202,11 @@
 	new /obj/effect/decal/cleanable/molten_item(src)
 
 	if(do_message)
-		visible_message(SPAN_DANGER("\The [src] melts into slag!")) //!!OH SHIT!!
+		visible_message(SPAN_DANGER("\The [src] melts into slag!"), visible_message_flags = LOCAL_MESSAGE) //!!OH SHIT!!
 
 /turf/simulated/wall/add_damage(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
 	if(locate(/obj/effect/overlay/wallrot) in src)
-		visible_message(SPAN_WARNING("\The [src] crumbles further under the rot!"))
+		visible_message(SPAN_WARNING("\The [src] crumbles further under the rot!"), visible_message_flags = LOCAL_MESSAGE)
 		damage *= 10
 	. = ..()
 	update_icon()
@@ -209,7 +221,7 @@
 /turf/simulated/wall/adjacent_fire_act(turf/simulated/floor/adj_turf, datum/gas_mixture/adj_air, adj_temp, adj_volume)
 	burn(adj_temp)
 	if(adj_temp > material.melting_point)
-		add_damage(log(RAND_F(0.9, 1.1) * (adj_temp - material.melting_point)))
+		add_damage(log(RAND_F(0.9, 1.1) * (adj_temp - material.melting_point)), DAMAGE_FLAG_FIRE, DAMAGE_BURN)
 
 	return ..()
 

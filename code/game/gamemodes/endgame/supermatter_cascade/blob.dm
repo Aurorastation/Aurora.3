@@ -79,6 +79,7 @@
 	examinate(user, src)
 
 /turf/unsimulated/wall/supermatter/attack_hand(mob/user as mob)
+	. = ..()
 	user.visible_message("<span class=\"warning\">\The [user] reaches out and touches \the [src]... And then blinks out of existance.</span>",\
 		"<span class=\"danger\">You reach out and touch \the [src]. Everything immediately goes quiet. Your last thought is \"That was not a wise decision.\"</span>",\
 		"<span class=\"warning\">You hear an unearthly noise.</span>")
@@ -109,7 +110,7 @@
 		"<span class=\"warning\">You hear an unearthly noise as a wave of heat washes over you.</span>")
 	else
 		bumped_atom.visible_message("<span class=\"warning\">\The [bumped_atom] smacks into \the [src] and rapidly flashes to ash.</span>",\
-		"<span class=\"warning\">You hear a loud crack as you are washed with a wave of heat.</span>")
+		"<span class=\"warning\">You hear a loud crack as you are washed with a wave of heat.</span>", visible_message_flags = LOCAL_MESSAGE)
 
 	playsound(src, 'sound/effects/supermatter.ogg', 50, 1)
 

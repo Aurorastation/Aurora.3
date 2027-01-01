@@ -138,7 +138,10 @@
 	/// For empty hand harm-intent attack
 	var/list/unarmed_attacks = null
 	var/standing_jump_range = 2
-	var/list/maneuvers = list(/singleton/maneuver/leap)
+	var/list/maneuvers = list(
+		/singleton/maneuver/leap,
+		/singleton/maneuver/kick
+	)
 
 	/// Pain multiplier
 	var/pain_mod =      1
@@ -156,10 +159,8 @@
 	var/flash_mod =     1
 	/// Fall damage modifier, further modified by brute damage modifier
 	var/fall_mod =      1
-	/// How easy it is to grab the species. Higher is harder to grab.
+	/// How easily this species is grabbed. Multiplied against grab upgrade cooldown.
 	var/grab_mod =      1
-	/// How easy it is for the species to resist out of a grab.
-	var/resist_mod =    1
 	/// Reagent metabolism modifier
 	var/metabolism_mod = 1
 	/// How fast this species bleeds.
@@ -181,6 +182,9 @@
 	var/natural_climbing = FALSE
 	/// The coefficient to the climbing speed of the individual = 60 SECONDS * climb_coeff
 	var/climb_coeff = 1.25
+
+	/// The species' default grab type.
+	var/grab_type = /singleton/grab/normal/passive
 
 	// Death vars.
 	var/respawn_type = CREW
@@ -238,6 +242,8 @@
 	var/heat_level_2 = 400
 	/// Heat damage level 3 above this point
 	var/heat_level_3 = 1000
+	/// Whether exceeding the environmental heat thresholds deals burn damage.
+	var/takes_ambient_heat_damage = TRUE
 	/// Species will gain this much temperature (in degrees kelvin per second)
 	var/passive_temp_gain = 0
 	/// Dangerously high pressure
@@ -377,6 +383,7 @@
 	/// If set, this organ is required to breathe. Defaults to BP_LUNGS if the species has them.
 	var/breathing_organ
 
+	/// Mapping of limbs/external organs to their actual path.
 	var/list/has_limbs = list(
 		BP_CHEST =  list("path" = /obj/item/organ/external/chest),
 		BP_GROIN =  list("path" = /obj/item/organ/external/groin),
@@ -392,6 +399,22 @@
 		)
 
 	var/natural_armor_type = /datum/component/armor/natural
+	/// An associative list of target zones (ex. BP_CHEST, BP_MOUTH) mapped to all possible keys associated. Used for non-standard organs like extra arms.
+	var/list/limb_mapping = list(
+		BP_L_ARM = list(BP_L_ARM),
+		BP_R_ARM = list(BP_R_ARM),
+		BP_L_HAND = list(BP_L_HAND),
+		BP_R_HAND = list(BP_R_HAND),
+	)
+
+	var/list/reverse_limb_mapping
+	/// Carry-only grippers: pocket-sized items, no tools, attacks, or supporting grips.
+	var/list/restricted_grasp_slots
+	/// Explicit swap pairs of slot IDs. The first pair is primary and is the fallback for unpaired grips.
+	var/list/held_item_slot_pairs = list(list(BP_L_HAND, BP_R_HAND))
+	/// The tail grip is supported by the existing lower-body organ.
+	var/has_tail_grip = FALSE
+
 	var/list/natural_armor
 
 	// Bump vars
@@ -464,7 +487,7 @@
 	/// Whether this species can choose to sleep indefinitely
 	var/indefinite_sleep = FALSE
 	/// The default lighting alpha of this species. Override to set innate NVGs.
-	var/default_lighting_alpha = LIGHTING_PLANE_ALPHA_VISIBLE
+	var/default_lighting_cutoff = LIGHTING_CUTOFF_VISIBLE
 
 	/// Controls whether this species spawns with a Morale Component.
 	var/has_morale = TRUE
@@ -516,6 +539,13 @@
 	for(var/u_type in unarmed_types)
 		unarmed_attacks += new u_type()
 
+	reverse_limb_mapping = list()
+	for(var/limb_name in limb_mapping)
+		for(var/mapped_limb in limb_mapping[limb_name])
+			if(!reverse_limb_mapping[mapped_limb])
+				reverse_limb_mapping[mapped_limb] = list()
+			reverse_limb_mapping[mapped_limb] |= limb_name
+
 /datum/species/proc/get_station_variant()
 	return name
 
@@ -534,7 +564,7 @@
 
 	var/covered = 0 // Basic coverage can help.
 	for(var/obj/item/clothing/clothes in H)
-		if(H.l_hand == clothes|| H.r_hand == clothes)
+		if(H.is_holding(clothes))
 			continue
 		if((clothes.body_parts_covered & UPPER_TORSO) && (clothes.body_parts_covered & LOWER_TORSO) && !clothes.no_overheat)
 			covered = 1
@@ -598,6 +628,16 @@
 		var/limb_path = organ_data["path"]
 		var/obj/item/organ/O = new limb_path(H)
 		organ_data["descriptor"] = O.name
+
+	if(has_tail_grip && tail)
+		var/obj/item/organ/external/groin/lower_body = H.organs_by_name[BP_GROIN]
+		lower_body?.register_tail_grip()
+
+	// Select after registration so limb creation order cannot leave an extra grip active.
+	var/list/starting_slots = list(BP_L_HAND) | H.get_primary_held_item_slots()
+	for(var/slot in starting_slots)
+		if(H.select_held_item_slot(slot))
+			break
 
 	for(var/organ_tag in has_organ)
 		var/organ_type = has_organ[organ_tag]
@@ -738,32 +778,8 @@
 	return vision_flags
 
 /datum/species/proc/handle_vision(var/mob/living/carbon/human/H)
-	var/list/vision = H.get_accumulated_vision_handlers()
-	H.update_sight()
-	if(H.machine && H.machine.check_eye(H) >= 0 && H.client.eye != H)
-		var/sight_flags = H.sight
-
-		// we inherit sight flags from the machine
-		sight_flags &= ~(get_vision_flags(H))
-		sight_flags &= ~(H.equipment_vision_flags)
-		sight_flags &= ~(vision[1])
-
-		sight_flags |= H.machine.check_eye(H)
-
-		H.set_sight(sight_flags)
-	else
-		H.set_sight(H.sight|get_vision_flags(H)|H.equipment_vision_flags|vision[1])
-
 	if(H.stat == DEAD)
 		return 1
-
-	if(!H.druggy)
-		if(H.seer)
-			var/obj/effect/rune/R = locate(/obj/effect/rune) in get_turf(H)
-			if(R && R.type == /datum/rune/see_invisible)
-				H.set_see_invisible(SEE_INVISIBLE_CULT)
-		if(H.see_invisible != SEE_INVISIBLE_CULT && H.equipment_see_invis)
-			H.set_see_invisible(min(H.see_invisible, H.equipment_see_invis))
 
 	if(H.equipment_tint_total >= TINT_BLIND)
 		H.eye_blind = max(H.eye_blind, 1)
@@ -790,13 +806,10 @@
 	else
 		H.remove_client_color(/datum/client_color/oversaturated)
 
+	// These are legacy scanline/tint screen overlays for local HUD items.
+	// Lighting, darkness, and sight flags are owned by /mob/living/carbon/human/update_sight().
 	for(var/overlay in H.equipment_overlays)
 		H.client.screen |= overlay
-
-	var/obj/item/organ/internal/eyes/night/NE = H.get_eyes()
-	if(istype(NE) && NE.night_vision && NE.can_change_invisible())
-		H.lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
-		H.update_sight()
 
 	return 1
 
@@ -818,6 +831,7 @@
 	cost *= H.sprint_cost_factor
 	if(H.is_drowsy())
 		cost *= 1.25
+	cost = H.get_stamina_cost(cost)
 	if (H.stamina == -1)
 		stack_trace("Error: Species with special sprint mechanics has not overridden cost function.")
 		return 0
@@ -931,6 +945,8 @@
 	if(speech_sounds && prob(speech_chance))
 		current_flags[1] = sound(pick(speech_sounds))
 		current_flags[2] = 50
+	else
+		playsound(H, 'sound/effects/speech.ogg', 30, FALSE, use_reverb = FALSE)
 	return current_flags
 
 /datum/species/proc/get_vision_organ(mob/living/carbon/human/H)
@@ -972,8 +988,8 @@
 /datum/species/proc/handle_strip(var/mob/user, var/mob/living/carbon/human/H, var/action)
 	return
 
-/datum/species/proc/get_strip_info(var/reference)
-	return ""
+/datum/species/proc/get_strip_actions(var/mob/living/carbon/human/H)
+	return list()
 
 /datum/species/proc/get_pain_emote(var/mob/living/carbon/human/H, var/pain_power)
 	if(flags & NO_PAIN)
@@ -1072,7 +1088,7 @@
 	// One cane mitigates a broken leg+foot, or a missing foot.
 	// No double caning allowed, sorry. Canes also don't work if you're missing a functioning pair of feet or legs.
 	if(has_opposite_limb)
-		var/obj/item/cane/C = H.get_type_in_hands(/obj/item/cane)
+		var/obj/item/cane/C = H.get_held_type(/obj/item/cane)
 		if(C?.can_support)
 			stance_damage -=2
 
@@ -1088,7 +1104,8 @@
 	return human.stamina > (human.max_stamina / 10)
 
 /datum/species/proc/drain_stamina(var/mob/living/carbon/human/human, var/stamina_cost)
-	human.stamina -= stamina_cost
+	SEND_SIGNAL(human, COMSIG_STAMINA_DRAIN_MODIFIERS, &stamina_cost)
+	human.stamina -= human.get_stamina_cost(stamina_cost)
 	human.hud_used.move_intent.update_move_icon(human)
 
 /datum/species/proc/handle_middle_mouse_click(var/atom/target)
@@ -1140,3 +1157,6 @@
 		SKILL_CATEGORY_COMBAT = 1
 	)
 	return skill_age_modifiers
+
+/datum/species/proc/get_limb_from_zone(var/limb)
+	. = length(LAZYACCESS(limb_mapping, limb)) ? pick(limb_mapping[limb]) : limb

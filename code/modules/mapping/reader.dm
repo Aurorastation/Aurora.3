@@ -76,6 +76,8 @@ GLOBAL_DATUM_INIT(_preloader, /dmm_suite/preloader, new)
 	space_key = null
 	. = load_map_impl(dmm_file, x_offset, y_offset, z_offset, cropMap, measureOnly, no_changeturf, lower_crop_x, upper_crop_x, lower_crop_y, upper_crop_y)
 	Master.StopLoadingMap()
+	if(. && !measureOnly)
+		require_area_resort()
 
 /dmm_suite/proc/load_map_impl(dmm_file, x_offset, y_offset, z_offset, cropMap, measureOnly, no_changeturf, x_lower = -INFINITY, x_upper = INFINITY, y_lower = -INFINITY, y_upper = INFINITY, cache_metadata = FALSE)
 	var/tfile = dmm_file//the map file we're creating
@@ -177,7 +179,6 @@ GLOBAL_DATUM_INIT(_preloader, /dmm_suite/preloader, new)
 				else
 					world.maxz = zcrd //create a new z_level if needed
 					SEND_GLOBAL_SIGNAL(COMSIG_GLOB_NEW_Z, world.maxz)
-					SSzcopy.calculate_zstack_limits()
 				if(!no_changeturf)
 					WARNING("Z-level expansion occurred without no_changeturf set, this may cause problems when /turf/post_change is called.")
 
@@ -272,6 +273,9 @@ GLOBAL_DATUM_INIT(_preloader, /dmm_suite/preloader, new)
 		return null
 	else
 		if(!measureOnly)
+			SSmapping.update_turf_plane_offsets_for_bounds(bounds)
+			SSmapping.cache_area_turfs_for_bounds(bounds)
+
 			if(!no_changeturf)
 				for(var/turf/T as anything in block(locate(bounds[MAP_MINX], bounds[MAP_MINY], bounds[MAP_MINZ]), locate(bounds[MAP_MAXX], bounds[MAP_MAXY], bounds[MAP_MAXZ])))
 					//we do this after we load everything in. if we don't; we'll have weird atmos bugs regarding atmos adjacent turfs
@@ -353,9 +357,7 @@ GLOBAL_DATUM_INIT(_preloader, /dmm_suite/preloader, new)
 			old_position = dpos + 1
 
 			if(!atom_def) // Skip the item if the path does not exist.  Fix your crap, mappers!
-	#ifdef UNIT_TEST
-				log_error("Couldn't find atom path specified in map: [full_def]")
-	#endif
+				dbg_stack_trace("Couldn't find atom path specified in map: [full_def]")
 				if (dpos == 0)
 					break
 				else
@@ -413,18 +415,20 @@ GLOBAL_DATUM_INIT(_preloader, /dmm_suite/preloader, new)
 	index = length(members)
 	if(members[index] != /area/template_noop)
 		var/atype = members[index]
-		var/atom/instance = GLOB.areas_by_type[atype]
+		var/area/area_instance = GLOB.areas_by_type[atype]
 		var/list/attr = members_attributes[index]
 		if (LAZYLEN(attr))
 			GLOB._preloader.setup(attr)//preloader for assigning  set variables on atom creation
-		if(!instance)
-			instance = new atype(null)
-			atoms_to_initialise += instance
+		if(!area_instance)
+			area_instance = new atype(null)
+			atoms_to_initialise += area_instance
 		if(crds)
-			instance.contents += crds
+			var/area/old_area = crds.loc
+			old_area?.remove_turf_from_z_cache(crds)
+			area_instance.contents += crds
 
-		if(GLOB.use_preloader && instance)
-			GLOB._preloader.load(instance)
+		if(GLOB.use_preloader && area_instance)
+			GLOB._preloader.load(area_instance)
 
 	//then instance the /turf
 
@@ -602,7 +606,8 @@ GLOBAL_LIST_INIT(_preloader_path, null)
 
 /turf/template_noop
 	name = "Turf Passthrough"
-	icon_state = "noop"
+	icon = 'icons/turf/areas.dmi'
+	icon_state = "noop2"
 
 #undef TRIM_TEXT
 #undef MAPLOADING_CHECK_TICK

@@ -8,10 +8,18 @@
 	blood_overlay_type = "armor"
 	w_class = WEIGHT_CLASS_NORMAL
 	restricted_accessory_slots = list(ACCESSORY_SLOT_ARMOR_PLATE, ACCESSORY_SLOT_ARM_GUARDS, ACCESSORY_SLOT_LEG_GUARDS, ACCESSORY_SLOT_ARMOR_POCKETS)
-	valid_accessory_slots = list(ACCESSORY_SLOT_ARMOR_PLATE, ACCESSORY_SLOT_ARM_GUARDS, ACCESSORY_SLOT_LEG_GUARDS, ACCESSORY_SLOT_ARMOR_POCKETS, ACCESSORY_SLOT_GENERIC, ACCESSORY_SLOT_ARMBAND, ACCESSORY_SLOT_CAPE, ACCESSORY_SLOT_UTILITY_MINOR)
+	valid_accessory_slots = list(ACCESSORY_SLOT_ARMOR_PLATE, ACCESSORY_SLOT_ARM_GUARDS, ACCESSORY_SLOT_LEG_GUARDS, ACCESSORY_SLOT_ARMOR_POCKETS, ACCESSORY_SLOT_GENERIC, ACCESSORY_SLOT_ARMBAND, ACCESSORY_SLOT_CAPE, ACCESSORY_SLOT_UTILITY_MINOR, ACCESSORY_SLOT_RADIO)
 	pockets = null
 	movement_sounds = SFX_LIGHT_ARMOUR_FOOTSTEPS
 	movement_sound_volume = 10
+	siemens_coefficient = 0.9
+	mass = 3
+	mass_based_slowdown = TRUE
+
+/obj/item/clothing/suit/armor/carrier/get_effective_mass()
+	. = ..()
+	for(var/obj/item/clothing/accessory/bling as anything in accessories)
+		. += bling.get_effective_mass()
 
 /obj/item/clothing/suit/armor/carrier/dominia
 	name = "imperial army flak vest"
@@ -103,6 +111,13 @@
 
 	movement_sounds = SFX_HEAVY_ARMOUR_FOOTSTEPS
 
+/obj/item/clothing/suit/armor/carrier/heavy/chestpouch_noarms
+	starting_accessories = list(
+		/obj/item/clothing/accessory/armor_plate/heavy,
+		/obj/item/clothing/accessory/leg_guard/heavy,
+		/obj/item/clothing/accessory/storage/chestpouch
+	)
+
 /obj/item/clothing/suit/armor/carrier/heavy/scc
 	starting_accessories = list(
 		/obj/item/clothing/accessory/armor_plate/heavy/scc,
@@ -162,9 +177,19 @@
 		/obj/item/clothing/accessory/armor_plate/press
 	)
 
+/obj/item/clothing/suit/armor/carrier/guardian
+	starting_accessories = list(
+		/obj/item/clothing/accessory/armor_plate/heavy/guardian,
+		/obj/item/clothing/accessory/leg_guard/heavy/guardian,
+		/obj/item/clothing/accessory/arm_guard/heavy/guardian,
+		/obj/item/clothing/accessory/storage/chestpouch
+	)
+
 /obj/item/clothing/accessory/armor_plate
+	examine_group = ACCESSORY_EX_GROUP_ARMOR
 	name = "corporate armor plate"
 	desc = "A particularly light-weight armor plate in stylish corporate black. Unfortunately, not very good if you hold it with your hands."
+	maxhealth = 275
 	icon = 'icons/obj/item/clothing/suit/armor/modular_armor/modular_armor.dmi'
 	icon_state = "plate_sec"
 	item_state = "plate_sec"
@@ -173,6 +198,8 @@
 	accessory_layer = ACCESSORY_LAYER_LOWER
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO
 	w_class = WEIGHT_CLASS_NORMAL
+	mass = 12
+	siemens_coefficient = 0.5
 	armor = list(
 		MELEE = ARMOR_MELEE_KEVLAR,
 		BULLET = ARMOR_BALLISTIC_MEDIUM,
@@ -205,12 +232,6 @@
 	icon_state = "plate_blue"
 	item_state = "plate_scc"
 
-/obj/item/clothing/accessory/armor_plate/hos
-	name = "commander armor plate"
-	desc = "A particularly light-weight armor plate with really cool gold bands. Even more stylish when the gold bands are covered in the blood of your goons!"
-	icon_state = "plate_sec_commander"
-	item_state = "plate_sec_commander"
-
 /obj/item/clothing/accessory/armor_plate/ballistic
 	name = "ballistic armor plate"
 	desc = "A heavy alloy ballistic armor plate in gunmetal grey. Shockingly stylish, but also shockingly tiring to wear!"
@@ -223,7 +244,7 @@
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
-	slowdown = 0.2
+	mass = 36
 
 /obj/item/clothing/accessory/armor_plate/riot
 	name = "riot armor plate"
@@ -237,7 +258,7 @@
 		ENERGY = ARMOR_ENERGY_MINOR,
 		BOMB = ARMOR_BOMB_PADDED
 	)
-	slowdown = 0.2
+	mass = 36
 
 /obj/item/clothing/accessory/armor_plate/ablative
 	name = "ablative armor plate"
@@ -250,7 +271,7 @@
 		LASER = ARMOR_LASER_MAJOR,
 		ENERGY = ARMOR_ENERGY_RESISTANT
 	)
-	slowdown = 0.2
+	mass = 36
 	siemens_coefficient = 0
 
 /obj/item/clothing/accessory/armor_plate/military
@@ -265,11 +286,12 @@
 		ENERGY = ARMOR_ENERGY_SMALL,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
-	slowdown = 0.2
+	mass = 36
 
 /obj/item/clothing/accessory/armor_plate/heavy
 	name = "heavy armor plate"
 	desc = "A heavy and menacing armor plate. Tan armor plates went out of style centuries ago!"
+	maxhealth = 350
 	icon_state = "plate_heavy"
 	item_state = "plate_heavy"
 	armor = list(
@@ -279,14 +301,13 @@
 		ENERGY = ARMOR_ENERGY_SMALL,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
-	slowdown = 0.2
+	mass = 36
 
 /obj/item/clothing/accessory/armor_plate/heavy/scc
 	name = "heavy SCC armor plate"
 	desc = "A heavy and nondescript armor plate. You really get the idea they wanted these mooks to be unfeeling."
 	icon_state = "plate_blue"
 	item_state = "plate_blue"
-	slowdown = 0.2
 
 /obj/item/clothing/accessory/armor_plate/heavy/dominia
 	name = "imperial army steel body armor"
@@ -302,6 +323,13 @@
 	icon = 'icons/obj/item/clothing/suit/armor/modular_armor/modular_armor.dmi'
 	icon_state = "hoplan_breastplate"
 	item_state = "hoplan_breastplate"
+	contained_sprite = TRUE
+
+/obj/item/clothing/accessory/armor_plate/heavy/guardian
+	name = "guardian cuirass"
+	desc = "An ornate cuirass worn by the Trinarist Order of Guardians for combat and ceremonial duties. A closer inspection reveals that the cuirass's seemingly thin steel has ablative plating and ballistic padding underneath."
+	icon_state = "guardian_plate"
+	item_state = "guardian_plate"
 	contained_sprite = TRUE
 
 /obj/item/clothing/accessory/armor_plate/tcaf
@@ -322,7 +350,7 @@
 		ENERGY = ARMOR_ENERGY_SMALL,
 		BOMB = ARMOR_BOMB_PADDED,
 	)
-	slowdown = 0.2
+	mass = 36
 
 /obj/item/clothing/accessory/armor_plate/tcaf/tcaf_light
 	name = "\improper TCAF light carapace body armour"
@@ -341,6 +369,7 @@
 		BOMB = ARMOR_BOMB_PADDED
 	)
 	slowdown = 0
+	mass = 12
 
 /obj/item/clothing/accessory/armor_plate/riot/lancer
 	name = "ceres lance armor plate"
@@ -422,7 +451,7 @@
 		ENERGY = ARMOR_ENERGY_SMALL,
 		BOMB = ARMOR_BOMB_PADDED
 	)
-	slowdown = 0.2
+	mass = 18
 
 /obj/item/clothing/head/helmet/security
 	name = "corporate helmet"
@@ -550,9 +579,31 @@
 		BOMB = ARMOR_BOMB_PADDED,
 	)
 
+/obj/item/clothing/head/helmet/guardian
+	name = "trinarist guardian helmet"
+	desc = "A helmet made from modern materials but in an archaic and ornate shape for the Trinarist Order of Guardians. This one is gold with a red crest and is intended for Guardian officers and NCOs, or when the Guardians need to dress to impress."
+	icon = 'icons/obj/item/clothing/head/modular_armor_helmets.dmi'
+	contained_sprite = TRUE
+	icon_state = "helm_guardian"
+	item_state = "helm_guardian"
+	armor = list(
+		MELEE = ARMOR_MELEE_MAJOR,
+		BULLET = ARMOR_BALLISTIC_MAJOR,
+		LASER = ARMOR_LASER_MEDIUM,
+		ENERGY = ARMOR_ENERGY_SMALL,
+		BOMB = ARMOR_BOMB_PADDED,
+	)
+
+/obj/item/clothing/head/helmet/guardian/blue
+	name = "trinarist guardian regular helmet"
+	desc = "A helmet made from modern materials but in an archaic and ornate shape for the Trinarist Order of Guardians. This one is blue with a black crest and is intended for rank-and-file Guardians on everyday duties; a common sight on the streets of Providence."
+	icon_state = "helm_guardian_blue"
+	item_state = "helm_guardian_blue"
+
 //Cosmetic Accessories
 
 /obj/item/clothing/accessory/sec_commander_stripes
+	examine_group = ACCESSORY_EX_GROUP_INSIGNIA
 	name = "head of security stripes"
 	desc = "A set of high visibility inserts for use in armour. This one declares the wearer as a Head of Security."
 	icon = 'icons/obj/item/clothing/accessory/armor/modular_armor_accessories.dmi'
@@ -563,6 +614,7 @@
 	flippable = FALSE
 
 /obj/item/clothing/accessory/flagpatch
+	examine_group = ACCESSORY_EX_GROUP_INSIGNIA
 	name = "flagpatch"
 	desc = "A simple strip of fabric attached to a vest or helmet typically used to denote the wearer's \
 	organization or nationality."
@@ -864,6 +916,34 @@
 	there are still those who don this item in a more patriotic sense."
 	icon_state = "flagpatch_burzsia"
 	item_state = "flagpatch_burzsia"
+
+/obj/item/clothing/accessory/flagpatch/goldendeep
+	name = "golden deep flagpatch"
+	desc = "A flagpatch bearing the gold, diamond and black colors of the Mercantile \
+		Collective of the Golden Deep, the first true synthetic nation and, according to \
+		many, a hotbed of avarice and villainy. It depicts the GDMV Midas, flagship of \
+		the Golden Deep, throwing a plume of energy in its wake."
+	icon_state = "flagpatch_goldendeep"
+	item_state = "flagpatch_goldendeep"
+
+/obj/item/clothing/accessory/flagpatch/axiom
+	name = "axiom flagpatch"
+	desc = "A flagpatch of the Ecclesiastical Authority of Axiom, depicting the \
+		formally recognized coat of arms of the Authority; a great red eye, encircled \
+		by a gear, below which is the planet of Nu'u accompanied by Encoded Axiomite \
+		Liturgical script. A shield with which to defend the weak, and to ensure the \
+		success of the faithful's glorious Ascension."
+	icon_state = "flagpatch_axiom"
+	item_state = "flagpatch_axiom"
+
+/obj/item/clothing/accessory/flagpatch/salamasian
+	name = "salamasian flagpatch"
+	desc = "A flagpatch of the Salamasian Republic, depicting several of the \
+		cosmic bodies indigeneous to the system Nu'u calls home. It is designed \
+		to depict the perspective of a human on the ground of Nu'u, thereby reminding \
+		all Salamasians of their essential roots; it is the inheritance of their ancestors."
+	icon_state = "flagpatch_salamasian"
+	item_state = "flagpatch_salamasian"
 
 // Wildlands
 

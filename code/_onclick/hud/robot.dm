@@ -110,12 +110,6 @@ GLOBAL_DATUM(robot_inventory, /atom/movable/screen)
 
 //Temp
 
-	mymob.pullin = new /atom/movable/screen()
-	mymob.pullin.icon = 'icons/hud/mob/robot.dmi'
-	mymob.pullin.icon_state = "pull0"
-	mymob.pullin.name = "pull"
-	mymob.pullin.screen_loc = ui_borg_pull
-
 	mymob.zone_sel = new /atom/movable/screen/zone_sel()
 	mymob.zone_sel.icon = 'icons/hud/mob/robot.dmi'
 	mymob.zone_sel.ClearOverlays()
@@ -131,8 +125,6 @@ GLOBAL_DATUM(robot_inventory, /atom/movable/screen)
 	mymob.item_use_icon = new /atom/movable/screen/gun/item(null)
 	mymob.gun_move_icon = new /atom/movable/screen/gun/move(null)
 	mymob.radio_use_icon = new /atom/movable/screen/gun/radio(null)
-	mymob.toggle_firing_mode = new /atom/movable/screen/gun/burstfire(null)
-	mymob.unique_action_icon = new /atom/movable/screen/gun/uniqueaction(null)
 
 	mymob.client.screen = null
 
@@ -143,11 +135,8 @@ GLOBAL_DATUM(robot_inventory, /atom/movable/screen)
 		mymob.healths,
 		r.cells,
 		mymob.up_hint,
-		mymob.pullin,
 		GLOB.robot_inventory,
 		mymob.gun_setting_icon,
-		mymob.toggle_firing_mode,
-		mymob.unique_action_icon,
 		r.computer
 		)
 	mymob.client.screen += src.adding + src.other

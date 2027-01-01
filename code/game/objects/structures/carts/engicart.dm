@@ -85,63 +85,8 @@
 	return ..()
 
 /obj/structure/cart/storage/engineeringcart/attackby(obj/item/attacking_item, mob/user)
-	if(is_type_in_typecache(attacking_item, allowed_types))
-		var/should_store = FALSE
-		var/storage_is_full = FALSE
-		if(istype(attacking_item, /obj/item/stack/material)) //---- stack materials
-			switch(attacking_item.type)
-				if(/obj/item/stack/material/glass, /obj/item/stack/material/glass/full)
-					if(my_glass.len < stack_capacity)
-						my_glass += attacking_item
-						should_store = TRUE
-					else
-						storage_is_full = TRUE
-
-				if(/obj/item/stack/material/steel, /obj/item/stack/material/steel/full)
-					if(my_metal.len < stack_capacity)
-						my_metal += attacking_item
-						should_store = TRUE
-					else
-						storage_is_full = TRUE
-
-				if(/obj/item/stack/material/plasteel, /obj/item/stack/material/plasteel/full)
-					if(my_plasteel.len < stack_capacity)
-						my_plasteel += attacking_item
-						should_store = TRUE
-					else
-						storage_is_full = TRUE
-
-		if(istype(attacking_item, /obj/item/storage/toolbox)) //---- toolboxes
-			switch(attacking_item.type)
-				if(/obj/item/storage/toolbox/mechanical)
-					if(!my_blue_toolbox)
-						my_blue_toolbox = attacking_item
-						should_store = TRUE
-					else
-						storage_is_full = TRUE
-
-				if(/obj/item/storage/toolbox/electrical)
-					if(!my_yellow_toolbox)
-						my_yellow_toolbox = attacking_item
-						should_store = TRUE
-					else
-						storage_is_full = TRUE
-
-				if(/obj/item/storage/toolbox/emergency)
-					if(!my_red_toolbox)
-						my_red_toolbox = attacking_item
-						should_store = TRUE
-					else
-						storage_is_full = TRUE
-
-		if(istype(attacking_item, /obj/item/lightreplacer)) //---- light replacer
-			if(!my_lightreplacer)
-				my_lightreplacer = attacking_item
-				should_store = TRUE
-			else
-				storage_is_full = TRUE
-
-		handle_storing(attacking_item, user, should_store, storage_is_full)
+	if(can_store_item(attacking_item))
+		store_item(attacking_item, user)
 		return TRUE
 
 	else if (!has_items && (attacking_item.tool_behaviour == TOOL_WRENCH || attacking_item.tool_behaviour == TOOL_WELDER || istype(attacking_item, /obj/item/gun/energy/plasmacutter)))
@@ -210,60 +155,6 @@
 	else
 		to_chat(user, SPAN_WARNING("You can't store this here!"))
 
-/obj/structure/cart/storage/engineeringcart/attack_hand(mob/user)
-	if(!isliving(user))
-		return
-
-	if(LAZYLEN(storage_contents))
-		for(var/obj/object in storage_contents)
-			storage_contents[object] = image(object.icon, object.icon_state)
-
-		var/obj/item/chosen_item = show_radial_menu(user, src, storage_contents, require_near = TRUE, tooltips = TRUE)
-
-		if(isnull(chosen_item))
-			return
-		if(chosen_item in storage_contents)
-			switch(chosen_item.type)
-				if(/obj/item/stack/material/glass, /obj/item/stack/material/glass/full)
-					if(my_glass.len)
-						user.put_in_hands(chosen_item)
-						to_chat(user, SPAN_NOTICE("You take [my_glass[chosen_item]] from [src]."))
-						my_glass -= chosen_item
-				if(/obj/item/stack/material/steel, /obj/item/stack/material/steel/full)
-					if(my_metal.len)
-						user.put_in_hands(chosen_item)
-						to_chat(user, SPAN_NOTICE("You take [my_metal[chosen_item]] from [src]."))
-						my_metal -= chosen_item
-				if(/obj/item/stack/material/plasteel, /obj/item/stack/material/plasteel/full)
-					if(my_plasteel.len)
-						user.put_in_hands(chosen_item)
-						to_chat(user, SPAN_NOTICE("You take [my_plasteel[chosen_item]] from [src]."))
-						my_plasteel -= chosen_item
-				if(/obj/item/lightreplacer, /obj/item/lightreplacer/advanced)
-					if(my_lightreplacer)
-						user.put_in_hands(my_lightreplacer)
-						to_chat(user, SPAN_NOTICE("You take [my_lightreplacer] from [src]."))
-						my_lightreplacer = null
-				if(/obj/item/storage/toolbox/mechanical)
-					if(my_blue_toolbox)
-						user.put_in_hands(my_blue_toolbox)
-						to_chat(user, SPAN_NOTICE("You take [my_blue_toolbox] from [src]."))
-						my_blue_toolbox = null
-				if(/obj/item/storage/toolbox/electrical)
-					if(my_yellow_toolbox)
-						user.put_in_hands(my_yellow_toolbox)
-						to_chat(user, SPAN_NOTICE("You take [my_yellow_toolbox] from [src]."))
-						my_yellow_toolbox = null
-				if(/obj/item/storage/toolbox/emergency)
-					if(my_red_toolbox)
-						user.put_in_hands(my_red_toolbox)
-						to_chat(user, SPAN_NOTICE("You take [my_red_toolbox] from [src]."))
-						my_red_toolbox = null
-
-			get_storage_contents_list()
-		else
-			to_chat(user, SPAN_WARNING("\The [chosen_item] is not in the cart anymore!"))
-
 /obj/structure/cart/storage/engineeringcart/update_icon()
 	ClearOverlays()
 	has_items = FALSE
@@ -313,3 +204,82 @@
 	my_plasteel += new /obj/item/stack/material/plasteel/full(src)
 	my_plasteel += new /obj/item/stack/material/plasteel/full(src)
 	get_storage_contents_list()
+
+/obj/structure/cart/storage/engineeringcart/can_store_item(obj/item/item)
+	return is_type_in_typecache(item, allowed_types)
+
+/obj/structure/cart/storage/engineeringcart/remove_stored_reference(atom/movable/item)
+	my_glass -= item
+	my_metal -= item
+	my_plasteel -= item
+	if(my_lightreplacer == item)
+		my_lightreplacer = null
+	if(my_blue_toolbox == item)
+		my_blue_toolbox = null
+	if(my_yellow_toolbox == item)
+		my_yellow_toolbox = null
+	if(my_red_toolbox == item)
+		my_red_toolbox = null
+
+/obj/structure/cart/storage/engineeringcart/store_item(obj/item/attacking_item, mob/user)
+	if(!can_store_item(attacking_item))
+		return FALSE
+	if(!user.can_fine_manipulate() || !user.can_use_held_item(attacking_item) || !user.canUnEquip(attacking_item))
+		return FALSE
+	var/should_store = FALSE
+	var/storage_is_full = FALSE
+	if(istype(attacking_item, /obj/item/stack/material)) //---- stack materials
+		switch(attacking_item.type)
+			if(/obj/item/stack/material/glass, /obj/item/stack/material/glass/full)
+				if(my_glass.len < stack_capacity)
+					my_glass += attacking_item
+					should_store = TRUE
+				else
+					storage_is_full = TRUE
+
+			if(/obj/item/stack/material/steel, /obj/item/stack/material/steel/full)
+				if(my_metal.len < stack_capacity)
+					my_metal += attacking_item
+					should_store = TRUE
+				else
+					storage_is_full = TRUE
+
+			if(/obj/item/stack/material/plasteel, /obj/item/stack/material/plasteel/full)
+				if(my_plasteel.len < stack_capacity)
+					my_plasteel += attacking_item
+					should_store = TRUE
+				else
+					storage_is_full = TRUE
+
+	if(istype(attacking_item, /obj/item/storage/toolbox)) //---- toolboxes
+		switch(attacking_item.type)
+			if(/obj/item/storage/toolbox/mechanical)
+				if(!my_blue_toolbox)
+					my_blue_toolbox = attacking_item
+					should_store = TRUE
+				else
+					storage_is_full = TRUE
+
+			if(/obj/item/storage/toolbox/electrical)
+				if(!my_yellow_toolbox)
+					my_yellow_toolbox = attacking_item
+					should_store = TRUE
+				else
+					storage_is_full = TRUE
+
+			if(/obj/item/storage/toolbox/emergency)
+				if(!my_red_toolbox)
+					my_red_toolbox = attacking_item
+					should_store = TRUE
+				else
+					storage_is_full = TRUE
+
+	if(istype(attacking_item, /obj/item/lightreplacer)) //---- light replacer
+		if(!my_lightreplacer)
+			my_lightreplacer = attacking_item
+			should_store = TRUE
+		else
+			storage_is_full = TRUE
+
+	handle_storing(attacking_item, user, should_store, storage_is_full)
+	return attacking_item.loc == src

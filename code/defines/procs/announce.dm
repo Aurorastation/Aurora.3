@@ -37,6 +37,11 @@
 		return
 	var/message_title = length(new_title) ? new_title : title
 	var/message_sound = new_sound ? new_sound : sound
+	if(message_sound)
+		var/sound/queued_sound = sound(message_sound)
+		queued_sound.channel = CHANNEL_ANNOUNCEMENTS
+		queued_sound.wait = TRUE
+		message_sound = queued_sound
 
 	if(!msg_sanitized)
 		message = sanitize(message, extra = 0)
@@ -55,7 +60,8 @@
 				if(message_sound && !isdeaf(M) && (M.client?.prefs.sfx_toggles & ASFX_VOX))
 					sound_to(M, message_sound)
 
-	if(do_newscast && zlevels == SSatlas.current_map.contact_levels)
+	// Connected deck lists are built separately, so check coverage rather than list identity.
+	if(do_newscast && length(zlevels & SSatlas.current_map.contact_levels))
 		NewsCast(message, message_title)
 	if(do_print && zlevels == SSatlas.current_map.contact_levels)
 		post_comm_message(message_title, message)

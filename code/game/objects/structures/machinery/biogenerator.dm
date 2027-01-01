@@ -466,6 +466,11 @@ CONSTRUCTION
 	object = /obj/item/stack/material/cloth
 	cost = 50
 
+/singleton/biorecipe/construction/rubber
+	name = "Rubber"
+	object = /obj/item/stack/material/rubber
+	cost = 50
+
 /singleton/biorecipe/construction/cardboard
 	name = "Cardboard"
 	object = /obj/item/stack/material/cardboard
@@ -587,7 +592,7 @@ EMAG/ILLEGAL
 /obj/structure/machinery/biogenerator/emag_act(var/remaining_charges, var/mob/user)
 	if(!emagged)
 		emagged = 1
-		visible_message(SPAN_DANGER("\The [src] makes a fizzling sound."))
+		visible_message(SPAN_DANGER("\The [src] makes a fizzling sound."), visible_message_flags = LOCAL_MESSAGE)
 		return 1
 
 /obj/structure/machinery/biogenerator/Initialize()
@@ -726,6 +731,7 @@ EMAG/ILLEGAL
 	biogen_win.open()
 
 /obj/structure/machinery/biogenerator/attack_hand(mob/user as mob)
+	. = ..()
 	interact(user)
 
 /obj/structure/machinery/biogenerator/proc/activate()

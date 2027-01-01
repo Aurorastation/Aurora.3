@@ -209,6 +209,7 @@
 	name = "Salt"
 	description = "A salt made of sodium chloride. Commonly used to season food."
 	reagent_state = SOLID
+	pharmacology_skill_required = SKILL_LEVEL_UNFAMILIAR
 	color = "#FFFFFF"
 	overdose = 30
 	taste_description = "salt"
@@ -252,6 +253,7 @@
 	name = "Frost Oil"
 	description = "A special oil that chemically chills the body. Extracted from Ice Peppers."
 	reagent_state = LIQUID
+	pharmacology_skill_required = SKILL_LEVEL_UNFAMILIAR
 	color = "#005BCC"
 	taste_description = "mint"
 	taste_mult = 1.5
@@ -275,6 +277,7 @@
 	name = "Capsaicin Oil"
 	description = "This is what makes chilis hot."
 	reagent_state = LIQUID
+	pharmacology_skill_required = SKILL_LEVEL_UNFAMILIAR
 	color = "#B31008"
 	taste_description = "hot peppers"
 	taste_mult = 1.5
@@ -306,11 +309,17 @@
 		if(HAS_TRAIT(H, TRAIT_ORIGIN_IGNORE_CAPSAICIN))
 			return
 
-	if(M.chem_doses[type] >= agony_dose && prob(5))
+	var/effective_agony_dose = agony_dose
+	var/effective_agony_amount = agony_amount
+	if(HAS_TRAIT(M, TRAIT_SPICE_WEAKNESS))
+		effective_agony_dose *= 0.5
+		effective_agony_amount *= 2
+
+	if(M.chem_doses[type] >= effective_agony_dose && prob(5))
 		to_chat(M, discomfort_message)
 
 		M.visible_message("<b>[M]</b> [pick("dry heaves!", "coughs!", "splutters!")]")
-		M.apply_effect(agony_amount, DAMAGE_PAIN, 0)
+		M.apply_effect(effective_agony_amount, DAMAGE_PAIN, 0)
 
 	if(istype(M, /mob/living/carbon/slime))
 		M.bodytemperature += rand(0, 15) + slime_temp_adj
@@ -556,6 +565,7 @@
 	name = "Universal Enzyme"
 	description = "A universal enzyme used in the preparation of certain chemicals and foods."
 	reagent_state = LIQUID
+	pharmacology_skill_required = SKILL_LEVEL_UNFAMILIAR
 	color = "#365E30"
 	overdose = REAGENTS_OVERDOSE
 	taste_description = "sweetness"

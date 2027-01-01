@@ -30,6 +30,6 @@
 
 /obj/effect/visual/Destroy()
 	STOP_VISUAL(src)
-	// BYOND animations retain their target until the sequence is explicitly stopped.
+	// Calling animate with only its target stops all animation on that target.
 	animate(src)
 	return ..()

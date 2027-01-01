@@ -9,7 +9,7 @@
 
 /obj/outfit/admin/generic/cryo_outpost_crew/get_id_access()
 	return list(
-		ACCESS_EXTERNAL_AIRLOCKS, ACCESS_CRYO_OUTPOST,
+		/datum/access/horizon/external_airlocks::id, /datum/access/away/cryo_outpost_access::id,
 	)
 
 // ------------------ merc
@@ -22,8 +22,7 @@
 	gloves = /obj/item/clothing/gloves/swat/ert
 	belt = /obj/item/storage/belt/military
 	back = /obj/item/storage/backpack/satchel
-	l_hand = /obj/item/clothing/suit/space/void/freelancer
-	r_hand = /obj/item/clothing/head/helmet/space/void/freelancer
+	hands = list(/obj/item/clothing/suit/space/void/freelancer, /obj/item/clothing/head/helmet/space/void/freelancer)
 	accessory = /obj/item/clothing/accessory/holster/thigh
 	accessory_contents = list(/obj/item/gun/projectile/colt)
 	id = /obj/item/card/id/syndicate
@@ -117,8 +116,7 @@
 /obj/outfit/admin/generic/cryo_outpost_crew/mercenary/leader
 	name = "Clone Facility Mercenary Leader"
 
-	l_hand = /obj/item/gun/projectile/automatic/rifle/shorty
-	r_hand = null
+	hands = list(/obj/item/gun/projectile/automatic/rifle/shorty)
 	back = /obj/item/rig/merc/distress
 	suit_store = null
 	suit = null
@@ -226,6 +224,8 @@
 	)
 	species_gloves = list(
 		SPECIES_UNATHI = /obj/item/clothing/gloves/yellow/specialu,
+		SPECIES_UNATHI_URAWANI = /obj/item/clothing/gloves/yellow/specialu,
+		SPECIES_UNATHI_ZIRALIXI = /obj/item/clothing/gloves/yellow/specialu,
 		SPECIES_TAJARA = /obj/item/clothing/gloves/yellow/specialt,
 		SPECIES_TAJARA_MSAI = /obj/item/clothing/gloves/yellow/specialt,
 		SPECIES_TAJARA_ZHAN = /obj/item/clothing/gloves/yellow/specialt,

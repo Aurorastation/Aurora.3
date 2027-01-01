@@ -1,45 +1,49 @@
-// -- Spark Datum --
+// One processing pass emits one burst. Bound emitters can be queued again.
 /datum/effect_system/sparks
-	var/amount = 1 				// How many sparks should we make
-	var/list/spread = list()	// Which directions we should create sparks.
+	var/amount = 1
+	var/list/spread = list()
 
-// Using the spark procs is preferred to directly instancing this.
-/datum/effect_system/sparks/New(var/atom/movable/loc, var/start_immediately = TRUE, var/amt = 1, var/list/spread_dirs = list())
-	if(QDELETED(loc))
-		return
+/datum/effect_system/sparks/New(atom/movable/loc, start_immediately = TRUE, amt = 1, list/spread_dirs = list())
+	// Configure everything before the emitter can enter the processing queue.
+	..(FALSE)
+	if(!QDELETED(loc))
+		set_loc(loc)
+	amount = max(0, round(amt))
+	spread = spread_dirs ? spread_dirs.Copy() : list()
+	if(start_immediately && location)
+		queue()
 
-	set_loc(loc)
+// Map effect emitters use the older effect-system interface.
+/datum/effect_system/sparks/proc/attach(atom/target)
+	bind(target)
 
-	if (amt)
-		amount = amt
-
-	if (spread_dirs)
-		spread = spread_dirs
+/datum/effect_system/sparks/proc/set_up(n = 1, cardinals_only = FALSE, turf/spawn_at, direction = NONE)
+	amount = max(0, round(n))
+	set_loc(spawn_at)
+	if(direction)
+		spread = list(direction)
 	else
-		spread = list()
+		spread = cardinals_only ? GLOB.cardinals.Copy() : GLOB.alldirs.Copy()
 
-	..(start_immediately)
+/datum/effect_system/sparks/proc/start()
+	queue()
+
 
 /datum/effect_system/sparks/process()
+	if(holder && QDELETED(holder))
+		return EFFECT_DESTROY
 	. = ..()
+	var/turf/spawn_at = location
+	if(!spawn_at || amount <= 0)
+		return .
+	// Sound belongs to the burst, rather than stacking once per particle.
+	playsound(spawn_at, SFX_SPARKS, 100, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
+	for(var/index = 1, index <= amount, index++)
+		// The first particle remains on the source tile, as before.
+		var/direction = index > 1 && length(spread) ? pick(spread) : NONE
+		emit_particle(spawn_at, direction)
 
-	var/total_sparks = 1
-	if (location)
-		var/obj/effect/visual/sparks/S = new(location, src, 0) //Trigger one on the tile it's on
-		S.start()
-		playsound(location, SFX_SPARKS, 100, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
-		QUEUE_VISUAL(S)	// Queue it.
-
-		while (total_sparks <= src.amount)
-			playsound(location, SFX_SPARKS, 100, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE)
-			var/direction = 0
-
-			if (LAZYLEN(src.spread))
-				direction = pick(src.spread)
-			else
-				direction = 0
-
-			S = new /obj/effect/visual/sparks(location, src)
-			S.start(direction)
-			QUEUE_VISUAL(S)
-			total_sparks++
+/datum/effect_system/sparks/proc/emit_particle(turf/spawn_at, direction)
+	var/obj/effect/visual/sparks/particle = new(spawn_at)
+	particle.start(direction)
+	return particle

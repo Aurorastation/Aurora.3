@@ -1,9 +1,11 @@
 /turf
-	icon = 'icons/turf/floors.dmi'
+	icon = 'icons/turf/flooring/plating.dmi'
+	icon_state = "plating"
 	level = 1
+	luminosity = 1
 
 	layer = TURF_LAYER
-	vis_flags = VIS_INHERIT_PLANE
+	vis_flags = VIS_INHERIT_ID // Important for interaction with and visualization of openspace.
 
 	var/holy = 0
 
@@ -29,10 +31,20 @@
 
 	var/list/decals
 	var/list/blueprints
+	/// Cellular automata currently occupying this turf.
+	var/list/datum/automata_cell/autocells
 
 	/// If true, turf will be treated as space or a hole
 	var/is_hole
 	var/tmp/turf/baseturf
+	/// Cached open turf above this turf.
+	var/tmp/turf/above
+	/// Cached turf below this turf.
+	var/tmp/turf/below
+	/// If this Z-turf leads to space, uninterrupted.
+	var/tmp/z_eventually_space = FALSE
+	/// Multiz turf flags used by nonvisual systems such as ZAS.
+	var/z_flags
 
 	/// The turf type we spawn as a roof.
 	var/roof_type = null
@@ -51,6 +63,9 @@
 	/// How far the tracks last
 	var/track_distance = 12
 
+	/// tgstation-style underfloor visibility and interaction state for this turf's contents.
+	var/underfloor_accessibility = UNDERFLOOR_HIDDEN
+
 	//Mining resources (for the large drills).
 	var/has_resources
 	var/list/resources
@@ -66,14 +81,14 @@
 	///Lumcount added by sources other than lighting datum objects, such as the overlay lighting component.
 	var/dynamic_lumcount = 0
 
+	/// Hybrid masks affecting this turf; each mask holds a reverse link.
+	var/tmp/list/hybrid_lights_affecting
+
 	///List of light sources affecting this turf.
 	///Which directions does this turf block the vision of, taking into account both the turf's opacity and the movable opacity_sources.
 	var/directional_opacity = NONE
 	///Lazylist of movable atoms providing opacity sources.
 	var/list/atom/movable/opacity_sources
-
-	///hybrid lights affecting this turf
-	var/tmp/list/atom/movable/lighting_mask/hybrid_lights_affecting
 
 	///for clean log spam.
 	var/last_clean
@@ -110,6 +125,23 @@
 	var/tmp/is_outside = OUTSIDE_AREA
 	var/tmp/last_outside_check = OUTSIDE_UNCERTAIN
 
+/turf/proc/update_plane_from_z()
+	if(!SSmapping.max_plane_offset || z < 1 || !SSmapping.z_level_to_plane_offset || z > length(SSmapping.z_level_to_plane_offset))
+		return
+
+	var/plane_offset = SSmapping.z_level_to_plane_offset[z]
+	if(isnull(plane_offset))
+		return
+
+	var/true_plane = PLANE_TO_TRUE(plane)
+	if(!isnull(true_plane))
+		SET_PLANE_W_SCALAR(src, true_plane, plane_offset)
+
+/turf/reset_plane_and_layer()
+	. = ..()
+	update_plane_from_z()
+	return .
+
 // Parent code is duplicated in here instead of ..() for performance reasons.
 // There's ALSO a copy of this in mine_turfs.dm!
 /turf/Initialize(mapload, ...)
@@ -118,6 +150,15 @@
 	if(flags_1 & INITIALIZED_1)
 		stack_trace("Warning: [src]([type]) initialized multiple times!")
 	flags_1 |= INITIALIZED_1
+
+	update_plane_from_z()
+
+	if(SSmapping.max_plane_offset)
+		notify_multiz_turf_new()
+
+	// By default, vis_contents is inherited from the turf that was here before.
+	if(length(vis_contents))
+		vis_contents.Cut()
 
 	for(var/atom/movable/content as anything in src)
 		Entered(content, src)
@@ -132,6 +173,9 @@
 
 	if(A.base_turf)
 		baseturf = A.base_turf
+	else if(!baseturf)
+		// Hard-coding this for performance reasons.
+		baseturf = SSatlas.current_map.base_turf_by_z["[z]"] || /turf/space
 
 	update_starlight()
 
@@ -140,34 +184,35 @@
 
 	//Get area light
 	var/area/current_area = loc
-	if(current_area?.lighting_effect)
-		overlays += current_area.lighting_effect
+	var/offset = GET_TURF_PLANE_OFFSET(src)
+	if(offset && current_area?.lighting_effects && length(current_area.lighting_effects) >= offset + 1)
+		overlays += current_area.lighting_effects[offset + 1]
 
 	if(opacity)
 		directional_opacity = ALL_CARDINALS
 
-	else if(!baseturf)
-		// Hard-coding this for performance reasons.
-		baseturf = SSatlas.current_map.base_turf_by_z["[z]"] || /turf/space
-
 	if (A.area_flags & AREA_FLAG_SPAWN_ROOF)
 		spawn_roof()
-
-	if (z_flags & ZM_MIMIC_BELOW)
-		setup_zmimic(mapload)
 
 	return INITIALIZE_HINT_NORMAL
 
 /turf/Destroy()
-	if(hybrid_lights_affecting)
-		for(var/atom/movable/lighting_mask/mask as anything in hybrid_lights_affecting)
-			LAZYREMOVE(mask.affecting_turfs, src)
-		hybrid_lights_affecting.Cut()
-
+	for(var/atom/movable/lighting_mask/mask as anything in hybrid_lights_affecting?.Copy())
+		mask.unlink_turf_from_light(src)
+		mask.queue_mask_update()
+	hybrid_lights_affecting = null
 	if (!changing_turf)
 		crash_with("Improper turf qdeletion.")
 
 	changing_turf = FALSE
+
+	if(SSmapping.max_plane_offset)
+		var/turf/above_turf = GET_TURF_ABOVE(src)
+		if(above_turf)
+			above_turf.multiz_turf_del(src, DOWN)
+		var/turf/below_turf = GET_TURF_BELOW(src)
+		if(below_turf)
+			below_turf.multiz_turf_del(src, UP)
 
 	if (is_station_level(z))
 		GLOB.station_turfs -= src
@@ -175,15 +220,11 @@
 	remove_cleanables(TRUE)
 	cleanup_roof()
 
-	if (z_flags & ZM_MIMIC_BELOW)
-		cleanup_zmimic()
-
-	if (z_flags & ZM_MIMIC_BELOW)
-		cleanup_zmimic()
-
 	resource_indicator = null
 
 	..()
+	if(length(vis_contents))
+		vis_contents.Cut()
 	return QDEL_HINT_IWILLGC
 
 /turf/proc/get_smooth_underlay_icon(mutable_appearance/underlay_appearance, turf/asking_turf, adjacency_dir)
@@ -209,7 +250,7 @@
 	// We do this prior to the unique space logic so this also covers space turfs within a needs_starlight area.
 	var/area/A = get_area(src)
 	if(A.needs_starlight)
-		set_light(SSatlas.current_sector.starlight_range, SSatlas.current_sector.starlight_power, SSskybox.background_color)
+		set_light(SSatlas.current_sector.starlight_range, SSatlas.current_sector.starlight_power, SSparallax.starlight_color)
 		return TRUE
 	else // If we aren't assigning starlight lighting, set the lighting to default so it's possible to undo starlight lighting if an area changes.
 		set_default_lighting()
@@ -222,6 +263,14 @@
 /turf/ex_act(severity)
 	return 0
 
+/turf/IsObscured(ignore_window_cover = FALSE)
+	for(var/atom/movable/cover as anything in contents)
+		if(ignore_window_cover && istype(cover, /obj/structure/window))
+			continue
+		if(cover.density && (cover.atom_flags & ATOM_FLAG_OBSCURES_BELOW))
+			return TRUE
+	return FALSE
+
 /turf/proc/is_solid_structure()
 	return !(turf_flags & TURF_FLAG_BACKGROUND) || locate(/obj/structure/lattice, src)
 
@@ -231,22 +280,16 @@
 /turf/proc/is_intact()
 	return 0
 
+/turf/grab_attack(obj/item/grab/G, mob/user)
+	if(G.grabbed != user && !G.has_grab_flags(GRAB_SHARE_TILE))
+		user.setClickCooldown(DEFAULT_QUICK_COOLDOWN)
+		step(G.grabbed, get_dir(G.grabbed.loc, src))
+	return TRUE
+
 /turf/attack_hand(mob/user)
+	. = ..()
 	if(!(user.canmove) || user.restrained())
 		return FALSE
-	if(user.pulling)
-		if(user.pulling.anchored || !isturf(user.pulling.loc))
-			return FALSE
-		if(user.pulling.loc != user.loc && get_dist(user, user.pulling) > 1)
-			return FALSE
-		if(ismob(user.pulling))
-			var/mob/M = user.pulling
-			var/atom/movable/t = M.pulling
-			M.stop_pulling()
-			step(user.pulling, get_dir(user.pulling.loc, src))
-			M.start_pulling(t)
-		else
-			step(user.pulling, get_dir(user.pulling.loc, src))
 
 	// Check if objects in the turf want to intercept the click.
 	var/datum/component/turf_hand/best_interceptor
@@ -257,6 +300,8 @@
 
 	if(best_interceptor)
 		best_interceptor.OnHandInterception(user)
+	else if(isliving(user) && is_fortification_snow())
+		gather_snow_by_hand(user)
 
 	return TRUE
 
@@ -268,7 +313,9 @@
 
 	//move the turf
 
+	old_area?.remove_turf_from_z_cache(src)
 	new_area.contents += src
+	new_area?.add_turf_to_z_cache(src)
 
 	/* START AURORA SNOWFLAKE */
 	var/old_outside = is_outside()
@@ -282,7 +329,8 @@
 
 		if(is_new_area_valid)
 			new_area.Entered(AM)
-			if(istype(AM, /obj/structure/machinery))
+			// The loc is due to multi-tile doors moving otherwise because they occupy multiple places.
+			if(AM.loc == src && istype(AM, /obj/structure/machinery))
 				var/obj/structure/machinery/M = AM
 				M.shuttle_move(src)
 
@@ -297,6 +345,22 @@
 /// Allows for reactions to an area change without inherently requiring change_area() be called (I hate maploading)
 /turf/proc/on_change_area(area/old_area, area/new_area)
 	transfer_area_lighting(old_area, new_area)
+
+/turf/proc/multiz_turf_del(turf/changed_turf, direction)
+	SEND_SIGNAL(src, COMSIG_TURF_MULTIZ_DEL, changed_turf, direction)
+
+/// During world expansion get_step() can return a turf reference before BYOND
+/// constructs its target. It passes a truth check and isturf(), but fails istype().
+/turf/proc/notify_multiz_turf_new()
+	var/turf/above_turf = GET_TURF_ABOVE(src)
+	if(istype(above_turf))
+		above_turf.multiz_turf_new(src, DOWN)
+	var/turf/below_turf = GET_TURF_BELOW(src)
+	if(istype(below_turf))
+		below_turf.multiz_turf_new(src, UP)
+
+/turf/proc/multiz_turf_new(turf/changed_turf, direction)
+	SEND_SIGNAL(src, COMSIG_TURF_MULTIZ_NEW, changed_turf, direction)
 
 // /turf/Enter(atom/movable/mover as mob|obj, atom/forget as mob|obj|turf|area)
 // 	if(movement_disabled && usr.ckey != movement_disabled_exception)
@@ -403,11 +467,16 @@
 	return TRUE
 
 /turf/Entered(atom/movable/arrived, atom/old_loc)
+	SEND_SIGNAL(arrived, COMSIG_TURF_ENTERED, src, old_loc)
 	if(movement_disabled)
 		to_chat(usr, SPAN_WARNING("Movement is admin-disabled.")) //This is to identify lag problems)
 		return
 
 	ASSERT(istype(arrived))
+
+	var/obj/arrived_obj = arrived
+	if(istype(arrived_obj) && arrived_obj.uses_undertile())
+		arrived_obj.update_underfloor_from_turf()
 
 	if(ismob(arrived))
 		var/mob/M = arrived
@@ -430,12 +499,7 @@
 
 	if(does_footprint && footprint_color && ishuman(arrived))
 		var/mob/living/carbon/human/H = arrived
-		var/obj/item/organ/external/l_foot = H.get_organ(BP_L_FOOT)
-		var/obj/item/organ/external/r_foot = H.get_organ(BP_R_FOOT)
-		var/has_feet = TRUE
-		if((!l_foot || l_foot.is_stump()) && (!r_foot || r_foot.is_stump()))
-			has_feet = FALSE
-		if(!H.buckled_to && !H.lying && has_feet)
+		if(H.can_make_footfall())
 			if(H.shoes) //Adding ash to shoes
 				var/obj/item/clothing/shoes/S = H.shoes
 				if(istype(S))
@@ -457,7 +521,9 @@
 
 	if(tracks_footprint && ishuman(arrived))
 		var/mob/living/carbon/human/H = arrived
-		H.species?.deploy_trail(H, src)
+		// Prone movement can still leave a body trail without producing a footfall.
+		if(H.can_make_footfall() || (H.lying && !H.buckled_to && !HAS_TRAIT(H, TRAIT_NO_FOOTFALL)))
+			H.species?.deploy_trail(H, src)
 
 	..()
 
@@ -470,9 +536,6 @@
 
 			if (oAM.simulated && (oAM.movable_flags & MOVABLE_FLAG_PROXMOVE))
 				arrived.proximity_callback(oAM)
-
-	if(!(arrived.bound_overlay || (arrived.z_flags & ZMM_IGNORE) || !TURF_IS_MIMICING(above)))
-		above.update_mimic()
 
 	//Items that are in phoron, but not on a mob, can still be contaminated.
 	var/obj/item/I = arrived
@@ -515,12 +578,32 @@
 	return FALSE
 
 /turf/proc/can_lay_cable()
-	return can_have_cabling()
+	return can_have_cabling() && underfloor_accessibility >= UNDERFLOOR_INTERACTABLE
+
+/turf/proc/get_base_underfloor_accessibility()
+	return is_plating() ? UNDERFLOOR_INTERACTABLE : UNDERFLOOR_HIDDEN
+
+/turf/proc/get_cover_underfloor_accessibility()
+	for(var/obj/structure/lattice/catwalk/indoor/cover in src)
+		if(QDELETED(cover))
+			continue
+		var/obj/structure/lattice/catwalk/indoor/grate/grate = cover
+		if(istype(grate))
+			if(grate.cover_open)
+				return UNDERFLOOR_INTERACTABLE
+			// Mesh blocks tools, but leaves pipes and wires on exposed plating visible.
+			return min(get_base_underfloor_accessibility(), UNDERFLOOR_VISIBLE)
+		return UNDERFLOOR_VISIBLE
+
+/turf/proc/recalculate_underfloor_accessibility()
+	var/cover_accessibility = get_cover_underfloor_accessibility()
+	if(!isnull(cover_accessibility))
+		underfloor_accessibility = cover_accessibility
+	else
+		underfloor_accessibility = get_base_underfloor_accessibility()
+	return underfloor_accessibility
 
 /turf/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/grab))
-		var/obj/item/grab/grab = attacking_item
-		step(grab.affecting, get_dir(grab.affecting, src))
 	if (can_lay_cable() && attacking_item.tool_behaviour == TOOL_CABLECOIL)
 		var/obj/item/stack/cable_coil/coil = attacking_item
 		coil.turf_place(src, user)
@@ -536,7 +619,7 @@
 			M.inertia_dir = 0
 			return
 		spawn(5)
-			if((M && !(M.anchored) && !(M.pulledby) && (M.loc == src)))
+			if((M && !(M.anchored) && !(LAZYLEN(M.grabbed_by)) && (M.loc == src)))
 				if(M.inertia_dir)
 					step(M, M.inertia_dir)
 					return
@@ -545,8 +628,9 @@
 	return
 
 /turf/proc/levelupdate()
+	recalculate_underfloor_accessibility()
 	for(var/obj/O in src)
-		O.hide(O.hides_under_flooring() && !is_plating())
+		SEND_SIGNAL(O, COMSIG_OBJ_HIDE, underfloor_accessibility)
 
 /turf/proc/AdjacentTurfs(var/check_blockage = TRUE)
 	. = list()
@@ -614,8 +698,6 @@
 				// Only show message for visible runes
 				if(!R.invisibility)
 					to_chat(user, SPAN_WARNING("No matter how well you wash, the bloody symbols remain!"))
-		if(src.is_open())
-			update_mimic();
 	else
 		if(!(last_clean && world.time < last_clean + 100))
 			to_chat(user, SPAN_WARNING("\The [source] is too dry to wash that."))
@@ -718,8 +800,8 @@
 	if(density)
 		return OUTSIDE_NO
 
-	for(var/obj/structure/S in src) // Dense structures like full windows should probably also block weather.
-		if(S.density || istype(S, /obj/structure/component/tent_canvas))
+	for(var/obj/structure/S in src)
+		if(istype(S, /obj/structure/component/tent_canvas))
 			return OUTSIDE_NO
 
 	if(last_outside_check != OUTSIDE_UNCERTAIN)
@@ -781,14 +863,14 @@
 	if(istype(new_weather) && is_outside())
 		if(weather != new_weather)
 			if(weather)
-				remove_vis_contents(weather.vis_contents_additions)
+				remove_vis_contents(weather.get_vis_contents_additions(src))
 			weather = new_weather
-			add_vis_contents(weather.vis_contents_additions)
+			add_vis_contents(weather.get_vis_contents_additions(src))
 			. = TRUE
 
 	// We are indoors or there is no local weather system, clear our vis contents.
 	else if(weather)
-		remove_vis_contents(weather.vis_contents_additions)
+		remove_vis_contents(weather.get_vis_contents_additions(src))
 		weather = null
 		. = TRUE
 
@@ -813,3 +895,51 @@
 
 /turf/proc/IgniteTurf(power, fire_color)
 	return
+
+/// A snow-covered tile has enough loose material for one berm.
+/turf/var/fortification_snow_remaining = 5
+
+/turf/proc/is_fortification_snow()
+	return istype(src, /turf/simulated/floor/exoplanet/snow) || istype(src, /turf/simulated/floor/exoplanet/plating/snow) || istype(src, /turf/simulated/floor/snow) || istype(src, /turf/simulated/floor/plating/snow) || istype(src, /turf/unsimulated/floor/xmas)
+
+/turf/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	if(is_fortification_snow())
+		. += "Click with an empty hand to scoop up a pile of snow, or gather it in bulk with a shovel."
+
+/turf/proc/can_gather_snow_by_hand(mob/living/user)
+	if(!Adjacent(user) || !user.canmove || user.restrained() || !user.can_use_hands() || !user.can_use_hand() || !user.can_fine_manipulate() || user.get_held_type(/obj/item/grab))
+		return FALSE
+	var/list/empty_slots = user.get_empty_hand_slots(active_pair_only = TRUE)
+	return (user.get_active_held_item_slot() in empty_slots)
+
+/turf/proc/gather_snow_by_hand(mob/living/user)
+	if(!can_gather_snow_by_hand(user))
+		return FALSE
+	if(!is_fortification_snow() || fortification_snow_remaining <= 0)
+		balloon_alert(user, "no loose snow left")
+		return FALSE
+	balloon_alert_to_viewers("scooping snow...")
+	if(!do_after(user, 1 SECOND, src, DO_REPAIR_CONSTRUCT) || QDELETED(src) || QDELETED(user) || !is_fortification_snow() || !can_gather_snow_by_hand(user))
+		return FALSE
+	if(fortification_snow_remaining <= 0)
+		balloon_alert(user, "no loose snow left")
+		return FALSE
+	fortification_snow_remaining--
+	var/obj/item/stack/snow/pile = new(get_turf(user))
+	pile.add_fingerprint(user)
+	for(var/obj/item/stack/snow/held_snow in user.get_inactive_held_items())
+		if(pile.transfer_to(held_snow))
+			return TRUE
+	user.put_in_hands(pile)
+	return TRUE
+
+/turf/proc/is_fortification_fill()
+	if(is_fortification_snow())
+		return TRUE
+	if(istype(src, /turf/simulated/floor/beach/sand))
+		return TRUE
+	if(istype(src, /turf/simulated/floor/exoplanet))
+		var/turf/simulated/floor/exoplanet/terrain = src
+		return terrain.diggable && (istype(src, /turf/simulated/floor/exoplanet/desert) || istype(src, /turf/simulated/floor/exoplanet/grass) || istype(src, /turf/simulated/floor/exoplanet/dirt_konyang))
+	return FALSE

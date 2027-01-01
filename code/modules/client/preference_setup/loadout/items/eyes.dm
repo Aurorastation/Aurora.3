@@ -2,8 +2,7 @@
 /datum/gear/eyes
 	display_name = "eyepatch"
 	path = /obj/item/clothing/glasses/eyepatch
-	slot = slot_glasses
-	sort_category = "Glasses and Eyewear"
+	slot = slot_glasses_str
 
 /datum/gear/eyes/whitepatch
 	display_name = "simple eyepatch (colorable)"

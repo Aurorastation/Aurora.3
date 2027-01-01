@@ -73,13 +73,13 @@
 		icon_state = door_closed
 		if(!stat)
 			var/image/ovenclosed_on = image('icons/obj/machinery/cooking_machines.dmi', door_closed_overlay)
-			ovenclosed_on.plane = ABOVE_LIGHTING_PLANE
+			SET_PLANE_EXPLICIT(ovenclosed_on, ABOVE_LIGHTING_PLANE, src)
 			AddOverlays(ovenclosed_on)
 	else
 		icon_state = door_open
 		if(!stat)
 			var/image/ovenopen_on = image('icons/obj/machinery/cooking_machines.dmi', door_open_overlay)
-			ovenopen_on.plane = ABOVE_LIGHTING_PLANE
+			SET_PLANE_EXPLICIT(ovenopen_on, ABOVE_LIGHTING_PLANE, src)
 			AddOverlays(ovenopen_on)
 	..()
 
@@ -139,8 +139,9 @@
 //If a combine target is set the oven will do it instead of checking recipes
 /obj/structure/machinery/appliance/cooker/oven/finish_cooking(var/datum/cooking_item/CI)
 	if(CI.combine_target)
-		visible_message("<b>[src]</b> pings!", intent_message = PING_SOUND)
+		visible_message("<b>[src]</b> pings!", intent_message = PING_SOUND, visible_message_flags = LOCAL_MESSAGE)
 		combination_cook(CI)
+		apply_cooking_skill(CI)
 		return
 	..()
 

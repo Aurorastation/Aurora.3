@@ -16,6 +16,8 @@
 		SPECIES_TAJARA_ZHAN,
 		SPECIES_TAJARA,
 		SPECIES_UNATHI,
+		SPECIES_UNATHI_URAWANI,
+		SPECIES_UNATHI_ZIRALIXI,
 	)
 	var/sensitivity_modifier = 1
 
@@ -24,20 +26,20 @@
 	if(!owner)
 		return
 
-	RegisterSignal(owner, COMSIG_PSI_CHECK_SENSITIVITY, PROC_REF(modify_sensitivity), override = TRUE)
+	REGISTER_PSI_CHECK(owner, PROC_REF(modify_sensitivity))
 
 /obj/item/organ/internal/augment/bioaug/psi/replaced()
 	. = ..()
 	if(!owner)
 		return
 
-	RegisterSignal(owner, COMSIG_PSI_CHECK_SENSITIVITY, PROC_REF(modify_sensitivity), override = TRUE)
+	REGISTER_PSI_CHECK(owner, PROC_REF(modify_sensitivity))
 
 /obj/item/organ/internal/augment/bioaug/psi/removed()
 	if(!owner)
 		return ..()
 
-	UnregisterSignal(owner, COMSIG_PSI_CHECK_SENSITIVITY)
+	UNREGISTER_PSI_CHECK(owner)
 	return ..()
 
 /obj/item/organ/internal/augment/bioaug/psi/proc/modify_sensitivity(var/implantee, var/effective_sensitivity)

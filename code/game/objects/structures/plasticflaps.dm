@@ -27,12 +27,13 @@
 	update_icon()
 
 /obj/structure/plasticflaps/update_icon()
-	. = ..()
 	icon_state = "plasticflaps"
+	. = ..()
+	ClearOverlays()
 	var/image/plasticflaps_overlay = overlay_image(icon, "plasticflaps_overlay", null, RESET_COLOR)
 	if(dir == WEST || dir == EAST)
 		plasticflaps_overlay.pixel_y = -13
-	AddOverlays(plasticflaps_overlay)
+	AddOverlaysWithEmissiveBlocker(plasticflaps_overlay)
 
 /obj/structure/plasticflaps/Destroy()
 	ClearOverlays()
@@ -102,11 +103,11 @@
 	if(attacking_item.tool_behaviour == TOOL_WIRECUTTER || attacking_item.sharp && !attacking_item.noslice)
 		manipulating = TRUE
 		visible_message(SPAN_NOTICE("[user] begins cutting down \the [src]."),
-					SPAN_NOTICE("You begin cutting down \the [src]."))
+					SPAN_NOTICE("You begin cutting down \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		if(!attacking_item.use_tool(src, user, 30, volume = 50))
 			manipulating = FALSE
 			return
-		visible_message(SPAN_NOTICE("[user] cuts down \the [src]."), SPAN_NOTICE("You cut down \the [src]."))
+		visible_message(SPAN_NOTICE("[user] cuts down \the [src]."), SPAN_NOTICE("You cut down \the [src]."), visible_message_flags = LOCAL_MESSAGE)
 		dismantle()
 
 /obj/structure/plasticflaps/mining //A specific type for mining that doesn't allow airflow because of them damn crates
@@ -130,3 +131,7 @@
 
 /obj/structure/plasticflaps/airtight/CanPass(atom/A, turf/T)
 	return 1//Blocks nothing except air
+
+/obj/structure/plasticflaps/airtight/invisible
+	invisibility = INVISIBILITY_MAXIMUM
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
