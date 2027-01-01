@@ -503,7 +503,7 @@
 	can_size_overrides = list("x" = 1, "y" = -2)
 
 /obj/item/reagent_containers/food/drinks/cans/dyn
-	name = "Cooling Breeze"
+	name = "\improper Cooling Breeze"
 	desc = "The most refreshing thing you can find on the market, based on a Skrell medicinal plant. No salt or sugar."
 	icon_state = "dyncan"
 	item_state = "dyncan"
@@ -519,7 +519,7 @@
 	reagents_to_add = list(/singleton/reagent/alcohol/butanol/threetownscider = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/hrozamal_soda
-	name = "Hro'zamal Soda"
+	name = "\improper Hro'zamal Soda"
 	desc = "A can of Hro'zamal Soda. Made with Hro'zamal Ras'Nifs powder and canned in the People's Republic of Adhomai."
 	desc_extended = "Hro'zamal Soda is a soft drink made from the seed's powder of a plant native to Hro'zamal, the sole Hadiist colony. While initially consumed as a herbal tea by the \
 	colonists, it was introduced to Adhomai by the Army Expeditionary Force and transformed into a carbonated drink. The beverage is popular with factory workers and university \
@@ -530,6 +530,17 @@
 
 	reagents_to_add = list(/singleton/reagent/drink/hrozamal_soda = 30)
 
+/obj/item/reagent_containers/food/drinks/cans/arclight
+	name = "\improper Arclight Energy can"
+	desc = "A potent energy drink created from San'rhimy Shaan in the People's Republic of Adhomai. The slogan reads, \"Arclight. The future burns bright.\""
+	desc_extended = "A potent energy drink created from San'rhimy Shaan in the People's Republic of Adhomai. Infamous for its high caffeine content, alcohol content, and divisive taste. Commonly distributed as a stronger stimulant than Hro'zamal Ras'nif drinks, albeit at a higher price."
+	icon_state = "ArcLight_drink"
+	item_state = "ArcLight_drink"
+	center_of_mass = list("x"=16, "y"=10)
+	volume = 50
+
+	reagents_to_add = list(/singleton/reagent/alcohol/arclight = 45)
+
 /obj/item/reagent_containers/food/drinks/cans/diet_cola
 	name = "diet cola can"
 	desc = "Comet Cola! Now in diet!"
@@ -539,7 +550,7 @@
 	reagents_to_add = list(/singleton/reagent/drink/diet_cola = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/peach_soda
-	name = "Xanu Rush!"
+	name = "\improper Xanu Rush!"
 	desc = "Made from the NEW Xanu Prime peaches."
 	desc_extended = "The rehabilitating environment of Xanu has allowed for small-scale agriculture to bloom. Xanu Rush! Is the number one Coalition soda, despite its dull taste."
 	icon_state = "xanu_rush"
@@ -591,26 +602,26 @@
 	item_state = "whistlingforest"
 
 /obj/item/reagent_containers/food/drinks/cans/melon_soda
-	name = "Kansumi Melon Soda"
+	name = "\improper Kansumi Melon Soda"
 	desc = "Konyang's favourite melon soda, now available in can form!"
 	icon_state = "melon_soda"
 	item_state = "melon_soda"
 	reagents_to_add = list(/singleton/reagent/drink/melon_soda = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/himeokvass
-	name = "Dorshafen Deluxe"
+	name = "\improper Dorshafen Deluxe"
 	desc = "A can of Himean mushroom kvass. Non-alcoholic, unlike its Fisanduhian cousin, which makes it a workday favorite of railyard workers."
 	icon_state = "dorshdeluxe"
 	reagents_to_add = list(/singleton/reagent/drink/mushroom_kvass = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/galatea
-	name = "Svarog Presents: Gala-Tea!"
+	name = "\improper Svarog Presents: Gala-Tea!"
 	desc = "A Galatean energy drink, highly regarded among college students. A warning on the can notes that the maximum dosage of this beverage is forty-five units per cycle."
 	icon_state = "galateadrink"
 	reagents_to_add = list(/singleton/reagent/drink/galatea = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/boch
-	name = "Boch Brew Berry Bounty"
+	name = "\improper Boch Brew Berry Bounty"
 	desc = "A can of Vysokan energy drink, derived from the digestive sac of the boch-zivir. This one is in the typical berry flavor."
 	icon = 'icons/obj/item/reagent_containers/food/drinks/bottle.dmi' // we're not animals
 	icon_state = "bochbrew"
@@ -629,33 +640,32 @@
 	. = ..()
 
 /obj/item/reagent_containers/food/drinks/cans/boch/buckthorn
-	name = "Boch Brew Buckthorn Buckwild"
+	name = "\improper Boch Brew Buckthorn Buckwild"
 	desc = "A can of Vysokan energy drink, derived from the digestive sac of the boch-zivir. This one is buckthorn flavored."
 	icon = 'icons/obj/item/reagent_containers/food/drinks/bottle.dmi' // if it looks like a bottle it's a bottle
 	icon_state = "bochbrew_buck"
 	reagents_to_add = list(/singleton/reagent/drink/bochbrew/buckthorn = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/xanuchai
-	name = "Brown Palace Champion Chai"
+	name = "\improper Brown Palace Champion Chai"
 	desc = "A Xanan brand of canned chai tea. This one is the standard chai flavor."
 	icon_state = "xanuchai"
 	reagents_to_add = list(/singleton/reagent/drink/tea/chaitea = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/xanuchai/creme
-	name = "Brown Palace Champion Chai Creme"
+	name = "\improper Brown Palace Champion Chai Creme"
 	desc = "A Xanan brand of canned chai tea. This one is a chai latte flavor."
 	icon_state = "xanucreme"
 	reagents_to_add = list(/singleton/reagent/drink/tea/chaitealatte = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/xanuchai/chocolate
-	name = "Brown Palace Champion Chocolate Chai"
+	name = "\improper Brown Palace Champion Chocolate Chai"
 	desc = "A Xanan brand of canned chai tea. This one is a chocolate chai flavor."
 	icon_state = "xanuchoc"
 	reagents_to_add = list(/singleton/reagent/drink/tea/coco_chaitea = 30)
 
 /obj/item/reagent_containers/food/drinks/cans/xanuchai/neapolitan
-	name = "Brown Palace New Neapolitan"
+	name = "\improper Brown Palace New Neapolitan"
 	desc = "A Xanan brand of canned chai tea. This one is neapolitan flavored; vanilla, chocolate, and strawberry."
 	icon_state = "xanuneap"
 	reagents_to_add = list(/singleton/reagent/drink/tea/neapolitan_chaitea = 30)
-

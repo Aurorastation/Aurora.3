@@ -556,7 +556,8 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	/client/proc/event_manager_panel,
 	/client/proc/toggle_random_events,
 	/client/proc/toggle_random_radio_transmissions,
-	/client/proc/radio_transmission
+	/client/proc/radio_transmission,
+	/client/proc/dsay
 ))
 
 
