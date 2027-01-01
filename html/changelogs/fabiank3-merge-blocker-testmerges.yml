@@ -1,0 +1,4 @@
+author: ChangeMe
+delete-after: True
+changes:
+  - code_imp: "The label test merge candidate on pull requests now blocks merges using the CI check to enforce blockers."
