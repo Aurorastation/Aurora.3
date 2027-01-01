@@ -1,0 +1,3 @@
+author: kano
+changes:
+  - bugfix: "Fixed a runtime preventing non-staff storytellers from using dsay."
