@@ -424,7 +424,7 @@
 /singleton/cargo_item/tacticalhud
 	category = "security"
 	name = "tactical hud"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A tactical hud for tactical operations that ensures they proceed tactically."
 	price = 200
 	items = list(
@@ -452,7 +452,7 @@
 /singleton/cargo_item/bandolier
 	category = "security"
 	name = "bandolier"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A pocketed belt designated to hold shotgun shells."
 	price = 300
 	items = list(
@@ -466,7 +466,7 @@
 /singleton/cargo_item/combatbelt
 	category = "security"
 	name = "combat belt"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "The only utility belt you will ever need."
 	price = 300
 	items = list(
@@ -480,7 +480,7 @@
 /singleton/cargo_item/tacticaljumpsuit
 	category = "security"
 	name = "tactical jumpsuit"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "Tactical fatigues guaranteed to bring out the space marine in you."
 	price = 200
 	items = list(
@@ -508,7 +508,7 @@
 /singleton/cargo_item/bayonet
 	category = "security"
 	name = "bayonet"
-	supplier = "zharkov"
+	supplier = "zephyr"
 	description = "A sharp military knife, can be attached to a rifle."
 	price = 300
 	items = list(

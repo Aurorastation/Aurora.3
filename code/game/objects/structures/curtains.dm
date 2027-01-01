@@ -4,7 +4,7 @@
 	name = "curtain"
 	icon = 'icons/obj/curtain.dmi'
 	icon_state = "closed"
-	layer = ABOVE_WINDOW_LAYER
+	layer = ABOVE_HUMAN_LAYER
 	opacity = 1
 	density = 0
 	anchored = TRUE //curtains start secured in place
@@ -19,7 +19,7 @@
 
 /obj/structure/curtain/open
 	icon_state = "open"
-	layer = ABOVE_HUMAN_LAYER
+	layer = ABOVE_WINDOW_LAYER
 	opacity = 0
 
 /obj/structure/curtain/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
@@ -72,6 +72,7 @@
 	else
 		icon_state = "open"
 		layer = ABOVE_WINDOW_LAYER
+	update_emissive_block()
 
 /obj/structure/curtain/black
 	CRAFTING_RECIPE(black_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
@@ -128,13 +129,9 @@
 /obj/structure/curtain/open/bar
 	name = "curtain"
 	color = "#792f27"
-	icon_state = "open"
+	layer = ABOVE_ABOVE_HUMAN_LAYER
 
 /obj/structure/curtain/open/bar/toggle()
-	src.set_opacity(!src.opacity)
-	if(opacity)
-		icon_state = "closed"
-		layer = ABOVE_ABOVE_HUMAN_LAYER
-	else
-		icon_state = "open"
-		layer = ABOVE_ABOVE_HUMAN_LAYER
+	set_opacity(!opacity)
+	icon_state = opacity ? "closed" : "open"
+	update_emissive_block()

@@ -322,6 +322,10 @@
 	icon_state = "pool_chair"
 	held_item = null
 
+/obj/structure/bed/stool/chair/pool/Initialize()
+	. = ..()
+	AddElement(/datum/element/elevation, -6, affects_walkers = FALSE)
+
 /obj/structure/bed/stool/chair/pool/update_icon()
 	return
 
@@ -329,13 +333,6 @@
 	if(!iscarbon(M))
 		return FALSE
 	return ..()
-
-/obj/structure/bed/stool/chair/pool/post_buckle(mob/living/M)
-	. = ..()
-	if(M == buckled)
-		M.pixel_y = -6
-	else
-		M.pixel_y = initial(M.pixel_y)
 
 /obj/structure/bed/stool/chair/folding
 	name = "folding chair"
@@ -413,6 +410,7 @@
 	icon = 'icons/obj/handrail.dmi'
 	icon_state = "handrail"
 	base_icon = "handrail"
+	surface_height = 0
 	material_alteration = MATERIAL_ALTERATION_NONE
 	buckle_dir = FALSE
 	buckle_lying = FALSE

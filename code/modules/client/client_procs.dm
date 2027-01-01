@@ -409,6 +409,8 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		src.InitPrefs()
 		src.InitUI()
 		mob.LateLogin()
+		if(isnewplayer(mob) || isobserver(mob))
+			SSodyssey?.restore_disconnected_storyteller(src)
 
 	send_resources()
 
@@ -518,6 +520,26 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 
 	is_initialized = TRUE
 
+/client/proc/set_eye(atom/new_eye)
+	if(new_eye == eye)
+		return
+	var/atom/old_eye = eye
+	eye = new_eye
+	SEND_SIGNAL(src, COMSIG_CLIENT_SET_EYE, old_eye, new_eye)
+
+/client/proc/change_view(new_size)
+	if(isnull(new_size))
+		CRASH("change_view called without argument.")
+	if(view == new_size)
+		return
+	view = new_size
+	for(var/atom/movable/screen/fullscreen/lighting_backdrop/backdrop in screen)
+		backdrop.update_for_view(new_size)
+	SEND_SIGNAL(src, COMSIG_VIEW_SET, new_size)
+
+/client/proc/set_view(new_view)
+	change_view(new_view)
+
 //////////////
 //DISCONNECT//
 //////////////
@@ -531,6 +553,8 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	return ..()
 
 /client/Destroy(force)
+	SEND_SIGNAL(src, COMSIG_CLIENT_DISCONNECT)
+
 	SScursor.unregister_client(src)
 	GLOB.ticket_panels -= src
 	GLOB.staff -= src
@@ -544,6 +568,11 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		mob.clear_important_client_contents()
 
 	SSping.currentrun -= src
+
+	clear_parallax_animate_timers()
+	QDEL_NULL(parallax_rock)
+	previous_turf = null
+	movingmob = null
 
 	QDEL_NULL(tooltips)
 
@@ -1121,6 +1150,10 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	set name = "Set View Zoom"
 	set desc = "Lets you zoom in."
 	set category = "OOC"
+
+	if(eye != mob)
+		to_chat(src, SPAN_WARNING("You cannot change view zoom while using a camera."))
+		return
 
 	var/list/zoom_options = list("Default" = 0, "Low" = 3, "Medium" = 6, "High" = 10, "Extreme" = 15)
 	var/selected_zoom = tgui_input_list(usr, "Please select a zoom level for your view.", "Set View Zoom", zoom_options, zoom_options[1])

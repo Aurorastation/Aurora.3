@@ -1,6 +1,13 @@
 // Okay, these verbs are a lot of ugly copypaste. The issue is that we don't really have any other choice.
 // The alternative (and the first thing I tried) was to make the Storyteller into basically admin perms, but that introduces way too many issues.
 
+/mob/abstract/ghost/storyteller/verb/leave_storyteller()
+	set name = "Leave Storyteller"
+	set category = "Storyteller"
+
+	if(tgui_alert(src, "Leave the role and open the slot to another player?", "Leave Storyteller", list("Leave", "Stay")) == "Leave")
+		ghostize(FALSE, FALSE)
+
 /mob/abstract/ghost/storyteller/verb/storyteller_panel()
 	set name = "Storyteller Panel"
 	set category = "Storyteller"
