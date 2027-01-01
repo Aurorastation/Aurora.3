@@ -2,10 +2,21 @@
 	set category = "Special Verbs"
 	set name = "Create Poll"
 
-	if(!check_rights(R_DEV))
+	if(!can_create_custom_poll())
 		return
 	var/datum/tgui_module/poll_creator/creator = new(src)
 	creator.ui_interact(mob)
+
+/client/proc/storyteller_create_poll()
+	set category = "Storyteller"
+	set name = "Create Custom Poll"
+
+	if(has_storyteller_access())
+		create_poll()
+
+/// Checks access to the poll creator for staff and active storytellers.
+/client/proc/can_create_custom_poll()
+	return has_storyteller_access() || check_rights(R_DEV, FALSE, mob)
 
 /datum/tgui_module/poll_creator
 	var/client/owner
@@ -22,11 +33,8 @@
 	owner = null
 	return ..()
 
-/datum/tgui_module/poll_creator/ui_state(mob/user)
-	return GLOB.staff_state
-
 /datum/tgui_module/poll_creator/ui_status(mob/user, datum/ui_state/state)
-	if(user.client != owner || !check_rights(R_DEV, FALSE, user=user))
+	if(user?.client != owner || !owner?.can_create_custom_poll())
 		return UI_CLOSE
 	return ..()
 
@@ -45,7 +53,7 @@
 
 /datum/tgui_module/poll_creator/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
-	if(. || ui.user.client != owner || !check_rights(R_DEV, FALSE, user=ui.user))
+	if(. || usr != ui.user || ui_status(ui.user, state) != UI_INTERACTIVE)
 		return
 	if(action == "cancel")
 		ui.close()

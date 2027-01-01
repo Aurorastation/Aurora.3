@@ -58,3 +58,4 @@ changes:
   - soundadd: "Storytellers and actors have a new sound for spawning in."
   - qol: "The storyteller panel is now a TGUI panel."
   - admin: "Storytellers can now modify the round canonicity of any round, not just odyssey rounds."
+  - admin: "Storytellers can now create custom polls."
