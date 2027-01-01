@@ -45,6 +45,8 @@
 	return
 
 /obj/item/cane
+	CRAFTING_RECIPE(cane, list(/obj/item/stack/rods = 1), time = 6, tool = TOOL_HAMMER)
+	crafting_category = CRAFTING_CATEGORY_TOOLS
 	name = "cane"
 	desc = "A cane used by a true gentlemen. Or a clown."
 	icon = 'icons/obj/weapons.dmi'
@@ -481,7 +483,7 @@
 			break
 	if (user.stat == 2) return
 
-	user.client.eye = target
+	user.client.set_eye(target)
 
 /obj/item/pai_cable
 	desc = "A flexible coated cable with a universal jack on one end."

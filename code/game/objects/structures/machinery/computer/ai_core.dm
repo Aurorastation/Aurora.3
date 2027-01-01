@@ -1,4 +1,6 @@
 /obj/structure/AIcore
+	CRAFTING_RECIPE(ai_core, list(MATERIAL_PLASTEEL), title = "AI core", time = 50, one_per_turf = TRUE, tool = /obj/item/weldingtool, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	crafting_category = CRAFTING_CATEGORY_MACHINES_DEVICES
 	name = "\improper AI core"
 	desc = "A large machine that can store an AI, give it power, and protection. Additionally, it provides site-wide camera access."
 	icon = 'icons/mob/AI.dmi'

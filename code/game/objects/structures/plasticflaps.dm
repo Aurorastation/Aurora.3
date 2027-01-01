@@ -1,4 +1,6 @@
 /obj/structure/plasticflaps //HOW DO YOU CALL THOSE THINGS ANYWAY
+	CRAFTING_RECIPE(plastic_flaps, list(MATERIAL_PLASTIC = 1), title = "plastic flaps", tool = CRAFTING_TOOL_SHARP)
+	crafting_category = CRAFTING_CATEGORY_DOORS_WINDOWS
 	name = "\improper plastic flaps"
 	desc = "Completely impassable - or are they?"
 	icon = 'icons/obj/structure/plasticflaps.dmi'
@@ -27,12 +29,13 @@
 	update_icon()
 
 /obj/structure/plasticflaps/update_icon()
-	. = ..()
 	icon_state = "plasticflaps"
+	. = ..()
+	ClearOverlays()
 	var/image/plasticflaps_overlay = overlay_image(icon, "plasticflaps_overlay", null, RESET_COLOR)
 	if(dir == WEST || dir == EAST)
 		plasticflaps_overlay.pixel_y = -13
-	AddOverlays(plasticflaps_overlay)
+	AddOverlaysWithEmissiveBlocker(plasticflaps_overlay)
 
 /obj/structure/plasticflaps/Destroy()
 	ClearOverlays()

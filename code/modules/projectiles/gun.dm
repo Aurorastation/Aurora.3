@@ -45,6 +45,7 @@
 
 /// Parent gun type. Guns are weapons that can be aimed at mobs and act over a distance.
 ABSTRACT_TYPE(/obj/item/gun)
+	crafting_category = CRAFTING_CATEGORY_WEAPONS
 	name = "gun"
 	desc = "It's a gun. It's pretty terrible, though."
 	icon = 'icons/obj/guns/faction/zavodskoi_interstellar/pistol.dmi'
@@ -152,6 +153,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 	var/knife_x_offset = 0
 	var/knife_y_offset = 0
 
+	///The world time at which the gun can be fired again.
 	var/next_fire_time = 0
 
 	/// Index of the currently selected mode.
@@ -163,8 +165,11 @@ ABSTRACT_TYPE(/obj/item/gun)
 
 	// Wielding information
 	var/fire_delay_wielded
+	///How much the screen shakes when a gun is fired while wielded. Overwrites base recoil.
 	var/recoil_wielded
+	///The accuracy of a gun when held in two hands. Overwrites base accuracy.
 	var/accuracy_wielded
+	///If the gun is being held in two hands.
 	var/wielded = 0
 	/// Optional controller whose accuracy signals should be used when this gun is fired by a vehicle or other proxy mob.
 	var/tmp/mob/living/accuracy_user_override
@@ -478,6 +483,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 		for(var/obj/item/gun/SG in user.get_inactive_held_items())
 			if(SG.w_class <= w_class)
 				var/decreased_accuracy = SG.w_class - SG.offhand_accuracy
+				SEND_SIGNAL(user, COMSIG_GUN_OFFHAND_ACCURACY, SG, &decreased_accuracy)
 				addtimer(CALLBACK(SG, PROC_REF(fire_gun), target, user, clickparams, pointblank, FALSE, decreased_accuracy, TRUE), 1)
 
 	/// The amount of extra degrees of firing arc the gun will have from the effects of a signal raised on the user.
@@ -576,7 +582,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 
 //called after successfully firing
 /obj/item/gun/proc/post_fire(mob/user, atom/target, var/pointblank = FALSE, var/announce_reflex = FALSE)
-	SEND_SIGNAL(user, COMSIG_GUN_FIRED)
+	SEND_SIGNAL(user, COMSIG_GUN_FIRED, src)
 	play_fire_sound()
 	if(!suppressed)
 		if(user && announce_reflex)
@@ -1030,6 +1036,19 @@ ABSTRACT_TYPE(/obj/item/gun)
 /obj/item/offhand/dropped(mob/user)
 	. = ..()
 	unwield()
+
+/obj/item/offhand/resolve_attackby(atom/A, mob/user, click_parameters)
+	return TRUE
+
+/obj/item/offhand/forceMove(atom/destination)
+	if(QDELETED(src))
+		return FALSE
+	return ..()
+
+/obj/item/offhand/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
+	. = ..()
+	if(!QDELETED(src) && !reservation)
+		unwield()
 
 /obj/item/offhand/Destroy()
 	if(reservation)

@@ -3,6 +3,7 @@
 #define ABOVE_TABLE 1
 #define UNDER_TABLE -1
 /obj/structure/closet/crate
+	CRAFTING_RECIPE(steel_crate, list(MATERIAL_STEEL), title = "steel crate", time = 50, one_per_turf = TRUE, tool = TOOL_WRENCH)
 	name = "crate"
 	desc = "A rectangular steel crate."
 	mass = 50
@@ -164,16 +165,20 @@
 		tablestatus = target
 
 	spawn(3)//Short spawn prevents things popping up where they shouldnt
-		switch (target)
-			if (ABOVE_TABLE)
-				layer = ABOVE_TABLE_LAYER
+		if(QDELETED(src) || tablestatus != target || istype(loc, /obj/structure/crate_shelf))
+			return
+		var/new_layer = initial(layer)
+		switch(target)
+			if(ABOVE_TABLE)
+				new_layer = ABOVE_TABLE_LAYER
 				pixel_y = 8
-			if (FALSE)
-				layer = initial(layer)
+			if(FALSE)
 				pixel_y = 0
-			if (UNDER_TABLE)
-				layer = BELOW_TABLE_LAYER
+			if(UNDER_TABLE)
+				new_layer = BELOW_TABLE_LAYER
 				pixel_y = -4
+		if(layer != new_layer)
+			update_closet_appearance(new_layer)
 
 //For putting on tables
 /obj/structure/closet/crate/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
@@ -221,11 +226,13 @@
 		return FALSE
 
 	var/obj/item/package/carried_crate/carrier = new(get_turf(src))
+	if(!carrier.wield(user))
+		qdel(carrier)
+		return FALSE
 	carrier.store_crate(src)
 	if(!user.put_in_active_hand(carrier))
 		qdel(carrier)
 		return FALSE
-	carrier.wield(user)
 	user.visible_message(SPAN_NOTICE("\The [user] lifts \the [src]."), SPAN_NOTICE("You lift \the [src]."))
 	return TRUE
 
@@ -240,6 +247,10 @@
 	mass_based_slowdown = TRUE
 	slowdown = 0
 	var/obj/structure/closet/crate/stored_crate
+
+/// Crates always require a supporting hand, unlike strength-scaled delivery packages.
+/obj/item/package/carried_crate/requires_two_hands(mob/user)
+	return TRUE
 
 /obj/item/package/carried_crate/proc/store_crate(obj/structure/closet/crate/crate)
 	stored_crate = crate
@@ -271,6 +282,9 @@
 	var/obj/structure/closet/crate/crate = stored_crate
 	stored_crate = null
 	crate.forceMove(destination)
+	// Direct placement bypasses Move(), which normally updates the crate's table state.
+	var/obj/structure/table/table = locate() in destination
+	crate.set_tablestatus(table && table.get_surface_height() > 0 ? ABOVE_TABLE : FALSE)
 	qdel(src)
 	return TRUE
 
@@ -355,12 +369,14 @@
 	)
 
 /obj/structure/closet/crate/plastic
+	CRAFTING_RECIPE(plastic_crate, list(MATERIAL_PLASTIC), one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH)
 	mass = 25
 	name = "plastic crate"
 	desc = "A rectangular plastic crate."
 	icon_state = "plastic_crate"
 
 /obj/structure/closet/crate/coffin
+	CRAFTING_RECIPE(coffin, list(MATERIAL_WOOD), time = 15, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_HAMMER)
 	name = "coffin"
 	desc = "It's a burial receptacle for the dearly departed."
 	icon_state = "coffin"
@@ -943,6 +959,9 @@
 	new /obj/item/storage/box/skrellbeerdyn(src)
 	new /obj/item/storage/box/khlibnyz(src)
 	new /obj/item/storage/box/hrozamal_soda(src)
+	new /obj/item/storage/box/fancy/yoke/arclight(src)
+	new /obj/item/reagent_containers/food/drinks/nirmel_tincture(src)
+	new /obj/item/reagent_containers/food/drinks/nirmel_tincture(src)
 	new /obj/item/storage/box/xuizijuice(src)
 	new /obj/item/storage/box/midynhr_water(src)
 	new /obj/item/storage/box/fancy/yoke/grape_juice(src)

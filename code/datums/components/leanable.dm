@@ -133,7 +133,7 @@
 	if(direction == NORTH && !border_lean)
 		src.appearance_flags |= KEEP_TOGETHER
 		src.add_filter("cutout", 1, alpha_mask_filter(y = 0, icon = icon('icons/effects/effects.dmi', "white")))
-		animate(src.get_filter("cutout"), y = 10, time = 1, flags = ANIMATION_PARALLEL)
+		transition_filter("cutout", list("y" = 10), time = 1)
 	if(direction == SOUTH && !border_lean)
 		src.layer = ABOVE_DOOR_LAYER
 	if(direction == SOUTH && border_lean)

@@ -1,4 +1,5 @@
 ABSTRACT_TYPE(/obj/structure/cart)
+	crafting_category = CRAFTING_CATEGORY_STORAGE
 	name = "cart parent item"
 	desc = DESC_PARENT
 	icon_state = "cart"

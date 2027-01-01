@@ -27,6 +27,12 @@
 	/// Multiplies the amount this item is worth with the following calculation: material.value * worth_multiplier
 	var/worth_multiplier = 1
 
+ABSTRACT_TYPE(/datum/crafting_recipe/material_part)
+
+/datum/crafting_recipe/material_part/make_item(mob/living/user, list/parts)
+	var/obj/item/material/tip = parts[1]
+	return new result(user.loc, tip.material.type)
+
 /obj/item/material/Initialize(var/newloc, var/material_key)
 	. = ..()
 	if(!material_key)

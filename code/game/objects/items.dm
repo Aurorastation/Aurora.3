@@ -1081,9 +1081,6 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	if(M.stat || !(ishuman(M)))
 		to_chat(M, SPAN_WARNING("You are unable to focus through \the [devicename]!"))
 		cannotzoom = 1
-	else if(!zoom && (GLOB.global_hud.darkMask[1] in M.client.screen))
-		to_chat(M, SPAN_WARNING("Your visor gets in the way of looking through the [devicename]!"))
-		cannotzoom = 1
 	else if(do_device_check && !zoom && M.get_active_hand() != src)
 		to_chat(M, SPAN_WARNING("You are too distracted to look through the [devicename], perhaps if it was in your active hand this might work better."))
 		cannotzoom = 1
@@ -1091,7 +1088,7 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	if(!zoom && !cannotzoom)
 		if(M.hud_used.hud_shown)
 			M.toggle_zoom_hud()	// If the user has already limited their HUD this avoids them having a HUD when they zoom in
-		M.client.view = viewsize
+		M.client.change_view(viewsize)
 		zoom = 1
 
 		var/tilesize = 32
@@ -1115,7 +1112,7 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 			M.visible_message("<b>[M]</b> peers through \the [zoomdevicename ? "[zoomdevicename] of \the [src.name]" : "[src.name]"].")
 
 	else
-		M.client.view = world.view
+		M.client.change_view(world.view)
 		if(!M.hud_used.hud_shown)
 			M.toggle_zoom_hud()
 		zoom = 0
@@ -1289,7 +1286,7 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 				return
 
 		else
-			if(!do_after(user, delay, target, extra_checks = tool_check))
+			if(!do_after(user, delay, target, DO_REPAIR_CONSTRUCT, extra_checks = tool_check))
 				return
 	else
 		// Invoke the extra checks once, just in case.
@@ -1497,6 +1494,37 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 	if(outline_filter)
 		filters -= outline_filter
 		outline_filter = null
+
+/// Number of units this item contributes to a recipe.
+/obj/item/proc/crafting_units()
+	return 1
+
+/obj/item/proc/consume_for_crafting(mob/living/user, quantity)
+	if(loc == user)
+		user.drop_from_inventory(src)
+	qdel(src)
+
+/// Assembly outputs go into the crafter's hands when possible.
+/obj/item/proc/on_assembled(mob/living/user)
+	user.put_in_hands(src)
+
+/singleton/crafting_tool/sharp
+	requirement = CRAFTING_TOOL_SHARP
+
+/singleton/crafting_tool/sharp/matches(obj/item/item, datum/crafting_recipe/recipe)
+	return recipe.stack ? (item.sharp && !item.noslice) : is_sharp(item)
+
+/singleton/crafting_tool/blade
+	requirement = CRAFTING_TOOL_BLADE
+
+/singleton/crafting_tool/blade/matches(obj/item/item, datum/crafting_recipe/recipe)
+	return item.sharp && item.edge && !item.noslice && item.tool_behaviour != TOOL_WIRECUTTER
+
+/singleton/crafting_tool/woodcut
+	requirement = CRAFTING_TOOL_WOODCUT
+
+/singleton/crafting_tool/woodcut/matches(obj/item/item, datum/crafting_recipe/recipe)
+	return item.can_woodcut()
 
 /**
  * Determines if the item can be used to cut down wood (trees and the likes)

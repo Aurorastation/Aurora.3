@@ -46,7 +46,7 @@
 	src.whitelist = species_whitelist
 	src.blacklist = species_blacklist
 	culture_restrictions = culture_restriction
-	origin_restrictions = culture_restriction
+	origin_restrictions = origin_restriction
 	generate_data(check_whitelist, whitelist, blacklist)
 
 /datum/tgui_module/appearance_changer/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -162,8 +162,9 @@
 				if(new_culture_id in valid_cultures)
 					var/singleton/origin_item/culture/new_culture = culture_map[new_culture_id]
 					owner.set_culture(new_culture)
-					if(!(owner.origin in new_culture.possible_origins))
-						owner.set_origin(GET_SINGLETON(pick(new_culture.possible_origins)))
+					var/list/possible_origins = new_culture.get_possible_origins(owner.species.name, origin_restrictions)
+					if(!(owner.origin.type in possible_origins))
+						owner.set_origin(GET_SINGLETON(pick(possible_origins)))
 					clear_and_generate_data()
 				. = TRUE
 		if("origin")
@@ -387,21 +388,12 @@
 			if(length(culture_restrictions))
 				if(!(CI.type in culture_restrictions))
 					continue
+			if(length(origin_restrictions) && !length(CI.get_possible_origins(owner.species.name, origin_restrictions)))
+				continue
 			valid_cultures += CI.name
 			culture_map[CI.name] = CI
-		if(length(culture_restrictions))
-			for(var/culture in culture_restrictions)
-				var/singleton/origin_item/culture/CL = GET_SINGLETON(culture)
-				for(var/origin in CL.possible_origins)
-					var/singleton/origin_item/origin/OI = GET_SINGLETON(origin)
-					valid_origins += OI.name
-					origin_map[OI.name] = OI
-		var/singleton/origin_item/culture/OC = owner.culture
-		for(var/origin in OC.possible_origins)
+		for(var/origin in owner.culture.get_possible_origins(owner.species.name, origin_restrictions))
 			var/singleton/origin_item/origin/OI = GET_SINGLETON(origin)
-			if(length(origin_restrictions))
-				if(!(OI.type in origin_restrictions))
-					continue
 			valid_origins += OI.name
 			origin_map[OI.name] = OI
 		valid_citizenships = owner.origin.possible_citizenships

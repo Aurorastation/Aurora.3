@@ -1,4 +1,5 @@
 /obj/item/grenade
+	crafting_category = CRAFTING_CATEGORY_WEAPONS
 	name = "grenade"
 	desc = "A hand held grenade, with an adjustable timer."
 	w_class = WEIGHT_CLASS_SMALL

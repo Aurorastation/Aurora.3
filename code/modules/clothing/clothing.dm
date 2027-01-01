@@ -1,4 +1,5 @@
 ABSTRACT_TYPE(/obj/item/clothing)
+	crafting_category = CRAFTING_CATEGORY_CLOTHING_JEWELRY
 	name = "clothing"
 	siemens_coefficient = 0.9
 	drop_sound = 'sound/items/drop/clothing.ogg'
@@ -890,6 +891,7 @@ ABSTRACT_TYPE(/obj/item/clothing/head)
 	valid_accessory_slots = list(ACCESSORY_SLOT_HEAD)
 
 	light_system = DIRECTIONAL_LIGHT
+	light_on = FALSE
 
 	/// In case if you want to allow someone to switch the BLOCKHEADHAIR var from the helmet or not
 	var/allow_hair_covering = TRUE

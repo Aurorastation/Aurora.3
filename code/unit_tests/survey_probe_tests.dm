@@ -285,8 +285,8 @@
 		qdel(P)
 		return 1
 
-	// Advance 0.5 IRL days: child loses 50% of its cost, parent loses 0
-	P.apply_decay(1000000 + (0.5 DAYS))
+	// Advance 18 IRL hours (half of 36h decay period): child loses 50% of its cost, parent loses 0
+	P.apply_decay(1000000 + (18 HOURS))
 	if(P.node_investments[parent.id] != parent.cost)
 		fail("Non-outermost parent node decayed unexpectedly")
 		qdel(P)
@@ -294,7 +294,7 @@
 
 	var/expected_half = child.cost - round(child.cost * 0.5)
 	if(P.node_investments[child.id] != expected_half)
-		fail("Expected child node to have [expected_half] pts after 0.5 days, got [P.node_investments[child.id]]")
+		fail("Expected child node to have [expected_half] pts after 18 hours, got [P.node_investments[child.id]]")
 		qdel(P)
 		return 1
 
@@ -314,8 +314,8 @@
 		return 1
 	qdel(R)
 
-	// Advance another 1.0 IRL day on P: child loses all remaining points and re-locks
-	P.apply_decay(P.last_decay_time + (1 DAYS))
+	// Advance another 36 IRL hours on P: child loses all remaining points and re-locks
+	P.apply_decay(P.last_decay_time + (36 HOURS))
 	if(child.id in P.node_investments)
 		fail("Child node should have been re-locked after losing all invested points")
 		qdel(P)
@@ -354,6 +354,71 @@
 
 	qdel(S)
 	pass("Tech processor logarithmic scaling verified")
+	return 1
+
+/datum/unit_test/research_tech_processor_console_trickle
+	name = "RESEARCH: Tech Processor Trickle Distribution"
+	groups = list("generic")
+
+/datum/unit_test/research_tech_processor_console_trickle/start_test()
+	var/turf/T = locate(1, 1, 1)
+	if(!T)
+		pass("Skipped tech processor console trickle test (no turf at 1,1,1)")
+		return 1
+
+	var/obj/structure/machinery/r_n_d/server/S = new(T)
+	var/obj/structure/machinery/r_n_d/tech_processor/TP = new(T)
+	var/obj/structure/machinery/computer/rdconsole/synced_console = new(T)
+	var/obj/structure/machinery/computer/rdconsole/unsynced_console = new(T)
+
+	S.stat = 0
+	TP.stat = 0
+	synced_console.stat = 0
+	synced_console.sync = TRUE
+	unsynced_console.stat = 0
+	unsynced_console.sync = FALSE
+	TP.set_server(S)
+
+	var/initial_server_pts = S.files.research_points
+	var/initial_synced_pts = synced_console.files.research_points
+	var/initial_unsynced_pts = unsynced_console.files.research_points
+
+	S.processor_tick_counter = 14
+	S.upgrade_techs()
+
+	var/gained_server = S.files.research_points - initial_server_pts
+	var/gained_synced = synced_console.files.research_points - initial_synced_pts
+	var/gained_unsynced = unsynced_console.files.research_points - initial_unsynced_pts
+
+	if(gained_server <= 0)
+		fail("Server did not generate points from linked tech processor")
+		qdel(unsynced_console)
+		qdel(synced_console)
+		qdel(TP)
+		qdel(S)
+		return 1
+
+	if(gained_synced != gained_server)
+		fail("Synced console did not receive processor trickle ([gained_synced] vs [gained_server])")
+		qdel(unsynced_console)
+		qdel(synced_console)
+		qdel(TP)
+		qdel(S)
+		return 1
+
+	if(gained_unsynced != 0)
+		fail("Unsynced console should not receive processor trickle (got [gained_unsynced])")
+		qdel(unsynced_console)
+		qdel(synced_console)
+		qdel(TP)
+		qdel(S)
+		return 1
+
+	qdel(unsynced_console)
+	qdel(synced_console)
+	qdel(TP)
+	qdel(S)
+	pass("Tech processor trickle points distribute to synced R&D consoles")
 	return 1
 
 /datum/unit_test/xenoarch_artifact_persistence

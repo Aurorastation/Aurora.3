@@ -1,4 +1,5 @@
 /obj/item/flashlight
+	crafting_category = CRAFTING_CATEGORY_LIGHTING
 	name = "flashlight"
 	desc = "A hand-held emergency light."
 	icon = 'icons/obj/lighting.dmi'
@@ -11,6 +12,7 @@
 	light_color = LIGHT_COLOR_HALOGEN
 	light_system = DIRECTIONAL_LIGHT
 	light_range = 4
+	light_on = FALSE
 
 	matter = list(MATERIAL_PLASTIC = 50, MATERIAL_GLASS = 20)
 

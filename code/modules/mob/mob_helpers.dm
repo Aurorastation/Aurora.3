@@ -1254,15 +1254,29 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 	return TRUE
 
 /mob/proc/get_accumulated_vision_handlers()
-	var/result[2]
+	var/result[4]
 	var/asight = 0
 	var/ainvis = 0
+	var/alighting_cutoff = null
+	var/list/alighting_color_cutoffs
 	for(var/atom/vision_handler in additional_vision_handlers)
 		//Grab their flags
 		asight |= vision_handler.additional_sight_flags()
 		ainvis = max(ainvis, vision_handler.additional_see_invisible())
+		var/handler_lighting_cutoff = vision_handler.additional_lighting_cutoff()
+		if(!isnull(handler_lighting_cutoff))
+			var/current_lighting_cutoff = isnull(alighting_cutoff) ? 0 : alighting_cutoff
+			alighting_cutoff = max(current_lighting_cutoff, handler_lighting_cutoff)
+		var/list/handler_color_cutoffs = vision_handler.additional_lighting_color_cutoffs()
+		if(length(handler_color_cutoffs))
+			if(length(alighting_color_cutoffs))
+				alighting_color_cutoffs = blend_cutoff_colors(alighting_color_cutoffs, handler_color_cutoffs)
+			else
+				alighting_color_cutoffs = handler_color_cutoffs.Copy()
 	result[1] = asight
 	result[2] = ainvis
+	result[3] = alighting_cutoff
+	result[4] = alighting_color_cutoffs
 
 	return result
 
@@ -1275,11 +1289,9 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 /mob/living/carbon/human/proc/equip_wheelchair()
 	var/obj/structure/bed/stool/chair/office/wheelchair/W = new(get_turf(src))
 	if(isturf(loc))
-		buckled_to = W
-		update_canmove()
 		W.set_dir(dir)
-		W.buckled = src
-		W.add_fingerprint(src)
+		if(W.buckle(src, src))
+			W.add_fingerprint(src)
 
 /mob/proc/set_intent(var/set_intent)
 	a_intent = set_intent
@@ -1325,7 +1337,7 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 		if(ismob(AM))
 			var/mob/M = AM
 			if(M.client)
-				M.client.eye = M.client.mob
+				M.client.set_eye(M.client.mob)
 				M.client.perspective = MOB_PERSPECTIVE
 
 /mob/get_cell()
@@ -1460,7 +1472,7 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 				new_pixel_y += grab.current_grab.shift
 			new_pixel_y += grab.current_grab.shift_y
 
-	apply_pixel_offsets(new_pixel_x, new_pixel_y, default_pixel_z, anim_time)
+	apply_pixel_offsets(new_pixel_x, new_pixel_y, default_pixel_z + surface_elevation, anim_time)
 
 /// Subtypes add their offsets before calling parent so the whole pose animates once.
 /mob/proc/apply_pixel_offsets(new_pixel_x, new_pixel_y, new_pixel_z, anim_time)
@@ -1495,3 +1507,9 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 	if(load_mass <= lift_capacity)
 		return 0
 	return load_mass / max(lift_capacity, 1)
+
+/// Pushing always costs movement time, with heavier loads retaining their mass-based penalty.
+/mob/proc/get_push_movement_delay(atom/movable/load)
+	if(!load)
+		return 0
+	return max(MINIMUM_PUSH_DELAY, get_load_movement_delay(load))

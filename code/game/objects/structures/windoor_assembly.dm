@@ -10,6 +10,7 @@
 
 
 /obj/structure/windoor_assembly
+	crafting_category = CRAFTING_CATEGORY_DOORS_WINDOWS
 	name = "windoor assembly"
 	icon = 'icons/obj/doors/windoor.dmi'
 	icon_state = "l_windoor_assembly01"

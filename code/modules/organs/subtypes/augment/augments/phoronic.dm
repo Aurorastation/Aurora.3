@@ -193,7 +193,7 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	name = "MagAttract distortion"
 	icon = 'icons/effects/light_overlays/shockwave.dmi'
 	icon_state = "shockwave"
-	plane = DISPLACEMENT_PLATE_RENDER_LAYER
+	plane = DISPLACEMENT_PLANE
 	pixel_x = -496
 	pixel_y = -496
 	vis_flags = 0
@@ -205,9 +205,14 @@ ABSTRACT_TYPE(/obj/item/organ/internal/augment/phoronic)
 	if(!isturf(loc) || !destination)
 		return INITIALIZE_HINT_QDEL
 
+	update_displacement_source()
 	var/turf/origin = loc
 	transform = matrix().Scale(40 / 1024)
 	animate(src, pixel_x = pixel_x + (destination.x - origin.x) * ICON_SIZE_X, pixel_y = pixel_y + (destination.y - origin.y) * ICON_SIZE_Y, transform = matrix().Scale(85 / 1024), alpha = 0, time = duration, easing = QUAD_EASING | EASE_OUT)
+
+/obj/effect/temp_visual/magattract_trace/Destroy()
+	clear_displacement_source()
+	return ..()
 
 /obj/item/organ/internal/augment/phoronic/neural_wiring
 	name = "NT PhoronBoost Neural Wiring"

@@ -21,7 +21,7 @@
 	respawn_flag = null
 
 	culture_restriction = list(/singleton/origin_item/culture/coalition)
-	origin_restriction = list(/singleton/origin_item/origin/coa_spacer)
+	origin_restriction = list(/singleton/origin_item/origin/coa_spacer/scarab)
 
 
 /obj/outfit/admin/sadar_crew

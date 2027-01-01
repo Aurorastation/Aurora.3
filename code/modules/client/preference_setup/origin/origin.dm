@@ -79,14 +79,15 @@
 		pref.culture = "[CI.type]"
 
 	var/singleton/origin_item/culture/our_culture = GET_SINGLETON(text2path(pref.culture))
+	var/list/possible_origins = our_culture.get_possible_origins(pref.species)
 	if(!istext(pref.origin) || !ispath(text2path(pref.origin), /singleton/origin_item/origin))
-		var/singleton/origin_item/origin/OI = pick(our_culture.possible_origins)
+		var/singleton/origin_item/origin/OI = pick(possible_origins)
 		pref.origin = "[OI.type]"
 	else
 		var/singleton/origin_item/origin/origin_check = text2path(pref.origin)
-		if(!(origin_check in our_culture.possible_origins))
-			to_client_chat(SPAN_WARNING("Your origin has been reset due to it being incompatible with your culture!"))
-			var/singleton/origin_item/origin/OI = pick(our_culture.possible_origins)
+		if(!(origin_check in possible_origins))
+			to_client_chat(SPAN_WARNING("Your origin has been reset due to it being incompatible with your culture or species!"))
+			var/singleton/origin_item/origin/OI = pick(possible_origins)
 			pref.origin = "[OI.type]"
 
 	var/singleton/origin_item/origin/our_origin = GET_SINGLETON(text2path(pref.origin))
@@ -115,12 +116,6 @@
 		)
 	var/singleton/origin_item/culture/CL = GET_SINGLETON(text2path(pref.culture))
 	var/singleton/origin_item/origin/OR = GET_SINGLETON(text2path(pref.origin))
-	var/culture_description = CL.desc
-	if(length(CL.origin_traits_descriptions))
-		culture_description += " Characters from this culture [english_list(CL.origin_traits_descriptions)]."
-	var/origin_description = OR.desc
-	if(length(OR.origin_traits_descriptions))
-		origin_description += " Characters from this origin [english_list(OR.origin_traits_descriptions)]."
 	return list(
 		"kind" = "form",
 		"name" = name,
@@ -128,7 +123,7 @@
 		"sections" = list(
 			list(
 				"title" = "Culture",
-				"description" = culture_description,
+				"description" = CL.get_description(),
 				"description_html" = TRUE,
 				"warning" = CL.important_information,
 				"warning_html" = TRUE,
@@ -136,7 +131,7 @@
 			),
 			list(
 				"title" = "Origin",
-				"description" = origin_description,
+				"description" = OR.get_description(),
 				"description_html" = TRUE,
 				"warning" = OR.important_information,
 				"warning_html" = TRUE,
@@ -166,9 +161,7 @@
 		var/result = tgui_input_list(user, "Choose your character's culture.", "Culture", options)
 		var/singleton/origin_item/culture/chosen_culture = options[result]
 		if(chosen_culture)
-			var/culture_summary = html_decode(strip_html(chosen_culture.desc))
-			if(chosen_culture.important_information)
-				culture_summary += "\n\nImportant: [html_decode(strip_html(chosen_culture.important_information))]"
+			var/culture_summary = chosen_culture.get_description(for_confirmation = TRUE)
 			if(tgui_alert(user, culture_summary, chosen_culture.name, list("Select", "Cancel")) != "Select")
 				return TOPIC_NOACTION
 			pref.culture = "[chosen_culture.type]"
@@ -179,16 +172,14 @@
 	if(href_list["open_origin_menu"])
 		var/list/options = list()
 		var/singleton/origin_item/culture/our_culture = GET_SINGLETON(text2path(pref.culture)) //plutonians be like
-		var/list/singleton/origin_item/origin/origins_list = GLOB.Singletons.GetMap(our_culture.possible_origins)
+		var/list/singleton/origin_item/origin/origins_list = GLOB.Singletons.GetMap(our_culture.get_possible_origins(pref.species))
 		for(var/decl_type in origins_list)
 			var/singleton/origin_item/origin/OR = origins_list[decl_type]
 			options[OR.name] = OR
 		var/result = tgui_input_list(user, "Choose your character's origin.", "Origins", options)
 		var/singleton/origin_item/origin/chosen_origin = options[result]
 		if(chosen_origin)
-			var/origin_summary = html_decode(strip_html(chosen_origin.desc))
-			if(chosen_origin.important_information)
-				origin_summary += "\n\nImportant: [html_decode(strip_html(chosen_origin.important_information))]"
+			var/origin_summary = chosen_origin.get_description(for_confirmation = TRUE)
 			if(tgui_alert(user, origin_summary, chosen_origin.name, list("Select", "Cancel")) != "Select")
 				return TOPIC_NOACTION
 			pref.origin = "[chosen_origin.type]"

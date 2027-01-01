@@ -1,4 +1,5 @@
 /obj/structure
+	crafting_category = CRAFTING_CATEGORY_CONSTRUCTION
 	icon = 'icons/obj/structures.dmi'
 	w_class = WEIGHT_CLASS_GIGANTIC
 	layer = STRUCTURE_LAYER
@@ -54,6 +55,11 @@
 	if (smoothing_flags)
 		QUEUE_SMOOTH(src)
 		QUEUE_SMOOTH_NEIGHBORS(src)
+	// Dynamic way to ensure that /structures that live on the ground don't block the emissives of objects that (logically) are overtop them.
+	if(PLANE_TO_TRUE(plane) == FLOOR_PLANE && layer <= PLANT_LAYER)
+		blocks_emissive = EMISSIVE_BLOCK_NONE
+		if(generic_emissive_blocker)
+			update_emissive_block()
 
 /obj/structure/Destroy()
 	if(parts)
@@ -71,6 +77,13 @@
 
 /obj/structure/proc/get_surface_height()
 	return surface_height
+
+/obj/structure/vv_edit_var(var_name, var_value)
+	if(var_name == NAMEOF(src, surface_height) && (!isnum(var_value) || var_value < 0))
+		return FALSE
+	. = ..()
+	if(. && var_name == NAMEOF(src, surface_height))
+		update_surface_height()
 
 /obj/structure/proc/update_surface_height()
 	var/new_height = get_surface_height()

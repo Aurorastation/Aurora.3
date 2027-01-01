@@ -132,6 +132,7 @@
 	light_range = 3
 	light_power = 1
 	light_color = LIGHT_COLOR_FIRE
+	light_on = FALSE
 	var/lit = FALSE
 
 /obj/item/nullrod/azubarre/attack_self(mob/user)
@@ -392,6 +393,8 @@
 	spray_sound = 'sound/effects/jingle.ogg'
 
 /obj/item/material/urn
+	CRAFTING_RECIPE(urn, list(CRAFTING_STRUCTURAL = 10), time = 30, one_per_turf = FALSE, on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
+	crafting_category = CRAFTING_CATEGORY_HOUSEWARES
 	name = "urn"
 	desc = "A vase used to store the ashes of the deceased."
 	desc_extended = "To store ashes in an urn, click on the ash pile with the urn in your active hand. To empty an urn, use the urn in your active hand. Make sure you've labeled the urn so you know who's ashes are inside!"

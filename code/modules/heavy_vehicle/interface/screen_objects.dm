@@ -14,7 +14,7 @@
 /atom/movable/screen/mecha/radio
 	name = "radio"
 	icon_state = "base"
-	maptext = "<div style='text-align: center'><span style='font-family: \"Spess Font\"; font-size: 6pt; line-height: 1.4; -dm-text-outline: 1px black'><span class='mecha_label'>RADIO</span></span></div>"
+	maptext = "<div style='text-align: center'><span class='mecha_label'>RADIO</span></div>"
 	maptext_x = 0
 	maptext_y = 11
 
@@ -29,6 +29,8 @@
 	if(!istype(newowner))
 		return INITIALIZE_HINT_QDEL
 	owner = newowner
+	if(maptext)
+		maptext = MAPTEXT_SPESSFONT(maptext)
 
 /atom/movable/screen/mecha/Destroy(force)
 	owner = null
@@ -89,7 +91,7 @@
 
 	if(ui_damage)
 		value = -1
-		maptext = "ERROR"
+		maptext = MAPTEXT_SPESSFONT("ERROR")
 	else
 		if((owner.emp_damage>EMP_GUI_DISRUPT) && prob(owner.emp_damage*2))
 			if(prob(10))
@@ -166,7 +168,7 @@
 /atom/movable/screen/mecha/eject
 	name = "eject"
 	icon_state = "large_base"
-	maptext = "<div style='text-align: center'><span style='font-family: \"Spess Font\"; font-size: 6pt; line-height: 1.4; -dm-text-outline: 1px black'><span class='mecha_label'>EJECT</span></span></div>"
+	maptext = "<div style='text-align: center'><span class='mecha_label'>EJECT</span></div>"
 	maptext_x = 0
 	maptext_y = 10
 
@@ -177,7 +179,7 @@
 /atom/movable/screen/mecha/rename
 	name = "rename"
 	icon_state = "base"
-	maptext = "<div style='text-align: center'><span style='font-family: \"Spess Font\"; font-size: 6pt; line-height: 1.4; -dm-text-outline: 1px black'><span class='mecha_label'>RENAME</span></span></div>"
+	maptext = "<div style='text-align: center'><span class='mecha_label'>RENAME</span></div>"
 	maptext_x = 0
 	maptext_y = 12
 
@@ -207,7 +209,7 @@
 /atom/movable/screen/mecha/toggle/air
 	name = "air"
 	icon_state = "base"
-	maptext = "<div style='text-align: center'><span style='font-family: \"Spess Font\"; font-size: 6pt; line-height: 1.4; -dm-text-outline: 1px black'><span class='mecha_label'><span class='mecha_inactive'>AIR</span></span></span></div>"
+	maptext = "<div style='text-align: center'><span class='mecha_label'><span class='mecha_inactive'>AIR</span></span></div>"
 	maptext_x = 0
 
 /atom/movable/screen/mecha/toggle/air/toggled()
@@ -223,7 +225,7 @@
 /atom/movable/screen/mecha/toggle/maint
 	name = "toggle maintenance protocol"
 	icon_state = "large_base"
-	maptext = "<div style='text-align: center'><span style='font-family: \"Spess Font\"; font-size: 6pt; line-height: 1.4; -dm-text-outline: 1px black'><span class='mecha_label'><span class='mecha_inactive'>MAINT</span></span></span></div>"
+	maptext = "<div style='text-align: center'><span class='mecha_label'><span class='mecha_inactive'>MAINT</span></span></div>"
 	maptext_x = 0
 	maptext_y = 10
 
@@ -238,24 +240,23 @@
 /atom/movable/screen/mecha/toggle/power_control
 	name = "power control"
 	icon_state = "large_base"
-	maptext = "<div style='text-align: center'><span style='font-family: \"Spess Font\"; font-size: 6pt; line-height: 1.4; -dm-text-outline: 1px black'><span class='mecha_label'><span class='mecha_inactive'>POWER</span></span></span></div>"
+	maptext = "<div style='text-align: center'><span class='mecha_label'><span class='mecha_inactive'>POWER</span></span></div>"
 	maptext_x = 0
 	maptext_y = 11
 
 /atom/movable/screen/mecha/toggle/power_control/toggled(var/remote = FALSE)
-	toggled = !toggled
 	owner.toggle_power(usr, remote)
-	var/main_style = toggled ? "mecha_active" : "mecha_inactive"
-	maptext = "<div style='text-align: center'>" + MAPTEXT_SPESSFONT(SPAN_MECHA(span(main_style, "POWER"))) + "</div>"
 
 /atom/movable/screen/mecha/toggle/power_control/update_icon()
 	toggled = (owner.power == MECH_POWER_ON)
+	var/main_style = toggled ? "mecha_active" : "mecha_inactive"
+	maptext = "<div style='text-align: center'>" + MAPTEXT_SPESSFONT(SPAN_MECHA(span(main_style, "POWER"))) + "</div>"
 	return ..()
 
 /atom/movable/screen/mecha/toggle/hardpoint
 	name = "toggle hardpoint lock"
 	icon_state = "base"
-	maptext = "<div style='text-align: center'><span style='font-family: \"Spess Font\"; font-size: 6pt; line-height: 1.4; -dm-text-outline: 1px black'><span class='mecha_label'><span class='mecha_inactive'>GEAR</span></span></span></div>"
+	maptext = "<div style='text-align: center'><span class='mecha_label'><span class='mecha_inactive'>GEAR</span></span></div>"
 	maptext_x = 0
 
 /atom/movable/screen/mecha/toggle/hardpoint/toggled()
@@ -272,7 +273,7 @@
 /atom/movable/screen/mecha/toggle/hatch
 	name = "toggle hatch lock"
 	icon_state = "base"
-	maptext = "<div style='text-align: center'><span style='font-family: \"Spess Font\"; font-size: 6pt; line-height: 1.4; -dm-text-outline: 1px black'><span class='mecha_label'>LOCK</span></span></div>"
+	maptext = "<div style='text-align: center'><span class='mecha_label'>LOCK</span></div>"
 	maptext_x = 0
 
 /atom/movable/screen/mecha/toggle/hatch/toggled()
@@ -298,7 +299,7 @@
 /atom/movable/screen/mecha/toggle/hatch_open
 	name = "open or close hatch"
 	icon_state = "base"
-	maptext = "<div style='text-align: center'><span style='font-family: \"Spess Font\"; font-size: 6pt; line-height: 1.4; -dm-text-outline: 1px black'><span class='mecha_label'>CLOSE</span></span></div>"
+	maptext = "<div style='text-align: center'><span class='mecha_label'>CLOSE</span></div>"
 	maptext_x = 0
 
 /atom/movable/screen/mecha/toggle/hatch_open/update_icon()
@@ -338,7 +339,7 @@
 /atom/movable/screen/mecha/toggle/sensor
 	name = "toggle sensor matrix"
 	icon_state = "base"
-	maptext = "<div style='text-align: center'><span style='font-family: \"Spess Font\"; font-size: 6pt; line-height: 1.4; -dm-text-outline: 1px black'><span class='mecha_label'><span class='mecha_inactive'>SENSOR</span></span></span></div>"
+	maptext = "<div style='text-align: center'><span class='mecha_label'><span class='mecha_inactive'>SENSOR</span></span></div>"
 	maptext_x = 0
 	maptext_y = 12
 
@@ -358,7 +359,7 @@
 /atom/movable/screen/mecha/toggle/megaspeakers
 	name = "toggle integrated megaspeakers"
 	icon_state = "base" // based
-	maptext = "<div style='text-align: center'><span style='font-family: \"Spess Font\"; font-size: 6pt; line-height: 1.4; -dm-text-outline: 1px black'><span class='mecha_label'><span class='mecha_inactive'>VOLUME</span></span></span></div>"
+	maptext = "<div style='text-align: center'><span class='mecha_label'><span class='mecha_inactive'>VOLUME</span></span></div>"
 	maptext_x = 0
 	maptext_y = 12
 

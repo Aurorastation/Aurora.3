@@ -301,8 +301,7 @@
 		new_machine.internal_organs -= tag
 		qdel(tag)
 	if(player.prefs.machine_custom_model) // In check_tag() because why bother making a new proc for ONE assignment
-		var/obj/item/organ/internal/machine/posibrain/ipcbrain = new_machine.internal_organs_by_name[BP_BRAIN]
-		ipcbrain.custom_model = player.prefs.machine_custom_model
+		new_machine.ipc_custom_model = player.prefs.machine_custom_model
 
 /datum/species/machine/proc/update_tag(var/mob/living/carbon/human/target, var/client/player)
 	if (!target || !player)
