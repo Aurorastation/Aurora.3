@@ -1,4 +1,5 @@
 /obj/item/material/kitchen
+	crafting_category = CRAFTING_CATEGORY_HOUSEWARES
 	icon = 'icons/obj/kitchen.dmi'
 	contained_sprite = TRUE
 	worth_multiplier = 1.1
@@ -104,6 +105,7 @@
 	applies_material_colour = TRUE
 
 /obj/item/material/kitchen/utensil/fork/plastic
+	CRAFTING_RECIPE(fork, list(CRAFTING_VERY_HARD = 1), on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	icon_state = "plastic_fork"
 	item_state = "fork"
 	default_material = MATERIAL_PLASTIC
@@ -176,6 +178,7 @@
 	applies_material_colour = TRUE
 
 /obj/item/material/kitchen/utensil/spoon/plastic
+	CRAFTING_RECIPE(spoon, list(CRAFTING_VERY_HARD = 1), on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	icon_state = "plastic_spoon"
 	item_state = "spoon"
 	default_material = MATERIAL_PLASTIC
@@ -223,6 +226,7 @@
 	applies_material_colour = TRUE
 
 /obj/item/material/kitchen/utensil/knife/plastic
+	CRAFTING_RECIPE(knife, list(CRAFTING_VERY_HARD = 1), on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	icon_state = "plastic_knife"
 	item_state = "knife"
 	default_material = MATERIAL_PLASTIC

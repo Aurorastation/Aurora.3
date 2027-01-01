@@ -1,4 +1,5 @@
 /obj/structure/bed/stool/chair	//YES, chairs are a type of bed, which are a type of stool. This works, believe me.	-Pete // Not anymore. - Wezzy
+	CRAFTING_RECIPE(chair, list(CRAFTING_STRUCTURAL), one_per_turf = TRUE, on_floor = TRUE, tool = CRAFTING_TOOL_ASSEMBLY, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "chair"
 	desc = "You sit in this. Either by will or force."
 	icon_state = "chair_preview"
@@ -56,6 +57,7 @@
 	return ..()
 
 /obj/structure/bed/stool/chair/fancy
+	CRAFTING_RECIPE(steel_chair_fancy, list(MATERIAL_STEEL), title = "steel chair (fancy)", one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "fancy chair"
 	desc = "The armrests give you a signature feeling of superiority."
 	icon_state = "chair_fancy"
@@ -116,10 +118,12 @@
 	can_pad = FALSE
 
 /obj/structure/bed/stool/chair/office/light
+	CRAFTING_RECIPE(light_office_chair, list(MATERIAL_STEEL), title = "light office chair", one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	icon_state = "officechair_white"
 	base_icon = "officechair_white"
 
 /obj/structure/bed/stool/chair/office/dark
+	CRAFTING_RECIPE(dark_office_chair, list(MATERIAL_STEEL), title = "dark office chair", one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	icon_state = "officechair_dark"
 	base_icon = "officechair_dark"
 
@@ -185,6 +189,7 @@
 		anchored = FALSE
 
 /obj/structure/bed/stool/chair/wood
+	CRAFTING_RECIPE(wooden_chair, list(MATERIAL_WOOD), title = "wooden chair", time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_HAMMER)
 	name = "classic chair"
 	desc = "Old is never too old to not be in fashion."
 	icon_state = "wooden_chair"

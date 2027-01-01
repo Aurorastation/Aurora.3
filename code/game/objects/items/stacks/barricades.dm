@@ -10,7 +10,7 @@
 	var/barricade_type = /obj/structure/barricade/metal
 	var/build_sound = 'sound/effects/clang.ogg'
 
-/// Shared deployment path for kits, bag stacks and snow. Consume materials only after placement is revalidated.
+/// Shared deployment path for kits and bag stacks. Consume materials only after placement is revalidated.
 /obj/item/stack/proc/deploy_barricade(mob/living/user, barricade_path, required_amount, delay, build_sound, bag_amount = null)
 	var/turf/T = get_turf(user)
 	var/direction = user.dir
@@ -20,15 +20,10 @@
 	if(!can_use(required_amount))
 		balloon_alert(user, "not enough materials")
 		return FALSE
-	if(ispath(barricade_path, /obj/structure/barricade/snow) && !T.is_fortification_snow())
-		balloon_alert(user, "needs snow-covered ground")
-		return FALSE
 
 	SEND_SIGNAL(user, COMSIG_GET_CRAFTING_MODIFIERS, &delay)
 	balloon_alert_to_viewers("assembling barricade...")
 	if(!do_after(user, delay, T, DO_REPAIR_CONSTRUCT) || QDELETED(src) || user.loc != T || user.get_active_hand() != src || !user.can_use_held_item(src) || !can_place_barricade(T, direction))
-		return FALSE
-	if(ispath(barricade_path, /obj/structure/barricade/snow) && !T.is_fortification_snow())
 		return FALSE
 	if(!use(required_amount))
 		return FALSE
@@ -127,6 +122,8 @@ ABSTRACT_TYPE(/obj/item/stack/fortification_bag)
 	amount = 50
 
 /obj/item/stack/sandbags_empty
+	CRAFTING_RECIPE(empty_sandbags_5, list(MATERIAL_CLOTH = 1), title = "empty sandbags (5)", res_amount = 5, max_res_amount = 50, time = 2 SECONDS)
+	crafting_category = CRAFTING_CATEGORY_CONSTRUCTION
 	name = "empty sandbags"
 	desc = "Empty cloth bags for filling with loose sand, earth or snow."
 	singular_name = "empty sandbag"
@@ -235,10 +232,3 @@ ABSTRACT_TYPE(/obj/item/stack/fortification_bag)
 /obj/item/stack/snow/assembly_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Craft a snowball from one pile of snow, or build a snow berm from five piles while standing on snow-covered ground."
-
-/obj/item/stack/snow/produce_recipe(datum/stack_recipe/recipe, quantity, mob/user)
-	if(recipe.result_type == /obj/structure/barricade/snow)
-		if(quantity == 1)
-			deploy_barricade(user, recipe.result_type, recipe.req_amount, recipe.time, SFX_SHOVEL)
-		return
-	return ..()

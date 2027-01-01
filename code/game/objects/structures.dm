@@ -1,4 +1,5 @@
 /obj/structure
+	crafting_category = CRAFTING_CATEGORY_CONSTRUCTION
 	icon = 'icons/obj/structures.dmi'
 	w_class = WEIGHT_CLASS_GIGANTIC
 	layer = STRUCTURE_LAYER

@@ -1,6 +1,8 @@
 //AMMUNITION
 
 /obj/item/arrow
+	CRAFTING_RECIPE(bolt, list(/obj/item/stack/rods = 1), time = 6, tool = TOOL_HAMMER)
+	crafting_category = CRAFTING_CATEGORY_WEAPONS
 	name = "bolt"
 	desc = "It's got a tip for you - get the point?"
 	icon = 'icons/obj/weapons.dmi'
@@ -196,15 +198,47 @@
 
 // Crossbow construction.
 /obj/item/crossbowframe
+	CRAFTING_RECIPE(crossbow_frame, list(MATERIAL_WOOD = 5), time = 25, tool = CRAFTING_TOOL_BLADE, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "crossbow frame"
 	desc = "A half-finished crossbow."
 	icon_state = "crossbowframe0"
 	item_state = "crossbow-solid"
 	icon = 'icons/obj/weapons.dmi'
-	var/buildstate = 0
+	parent_type = /obj/item/crafting_frame
+	stage_icon_prefix = "crossbowframe"
 
-/obj/item/crossbowframe/update_icon()
-	icon_state = "crossbowframe[buildstate]"
+/datum/crafting_recipe/frame/crossbowframe_1
+	title = "Crossbow 1/6 - Fit rod backbone"
+	stage = 0
+	requirements = list(/obj/item/crossbowframe = 1, /obj/item/stack/rods = 3)
+
+/datum/crafting_recipe/frame/crossbowframe_2
+	title = "Crossbow 2/6 - Weld backbone"
+	stage = 1
+	requirements = list(/obj/item/crossbowframe = 1)
+	tool = /obj/item/weldingtool
+
+/datum/crafting_recipe/frame/crossbowframe_3
+	title = "Crossbow 3/6 - Wire cell mount"
+	stage = 2
+	requirements = list(/obj/item/crossbowframe = 1, /obj/item/stack/cable_coil = 5)
+
+/datum/crafting_recipe/frame/crossbowframe_4
+	title = "Crossbow 4/6 - Fit plastic limbs"
+	stage = 3
+	requirements = list(/obj/item/crossbowframe = 1, MATERIAL_PLASTIC = 3)
+
+/datum/crafting_recipe/frame/crossbowframe_5
+	title = "Crossbow 5/6 - String cable"
+	stage = 4
+	requirements = list(/obj/item/crossbowframe = 1, /obj/item/stack/cable_coil = 5)
+
+/datum/crafting_recipe/frame/crossbowframe_6
+	title = "Crossbow 6/6 - Secure parts"
+	stage = 5
+	requirements = list(/obj/item/crossbowframe = 1)
+	tool = TOOL_SCREWDRIVER
+	result = /obj/item/gun/launcher/crossbow
 
 /obj/item/crossbowframe/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
 	. = ..()
@@ -219,66 +253,6 @@
 			. += "It has a steel backbone, plastic limbs and a cell mount installed."
 		if(5)
 			. += "It has a steel cable loosely strung across the limbs."
-
-/obj/item/crossbowframe/attackby(obj/item/attacking_item, mob/user)
-	if(istype(attacking_item, /obj/item/stack/rods))
-		if(buildstate == 0)
-			var/obj/item/stack/rods/R = attacking_item
-			if(R.use(3))
-				to_chat(user, SPAN_NOTICE("You assemble a backbone of rods around the wooden stock."))
-				buildstate++
-				update_icon()
-			else
-				to_chat(user, SPAN_NOTICE("You need at least three rods to complete this task."))
-			return
-	else if(attacking_item.tool_behaviour == TOOL_WELDER)
-		if(buildstate == 1)
-			var/obj/item/weldingtool/T = attacking_item
-			if(T.use(0,user))
-				if(!src || !T.isOn()) return
-				playsound(src.loc, 'sound/items/welder_pry.ogg', 100, 1)
-				to_chat(user, SPAN_NOTICE("You weld the rods into place."))
-			buildstate++
-			update_icon()
-		return
-	else if(attacking_item.tool_behaviour == TOOL_CABLECOIL)
-		var/obj/item/stack/cable_coil/C = attacking_item
-		if(buildstate == 2)
-			if(C.use(5))
-				to_chat(user, SPAN_NOTICE("You wire a crude cell mount into the top of the crossbow."))
-				buildstate++
-				update_icon()
-			else
-				to_chat(user, SPAN_NOTICE("You need at least five segments of cable coil to complete this task."))
-			return
-		else if(buildstate == 4)
-			if(C.use(5))
-				to_chat(user, SPAN_NOTICE("You string a steel cable across the crossbow's limbs."))
-				buildstate++
-				update_icon()
-			else
-				to_chat(user, SPAN_NOTICE("You need at least five segments of cable coil to complete this task."))
-			return
-	else if(istype(attacking_item,/obj/item/stack/material))
-		var/obj/item/stack/material/P = attacking_item
-		var/singleton/material/P_material = P.get_material()
-		if(buildstate == 3 && P_material.type == MATERIAL_PLASTIC)
-			if(P.use(3))
-				to_chat(user, SPAN_NOTICE("You assemble and install heavy plastic limbs onto the crossbow."))
-				buildstate++
-				update_icon()
-			else
-				to_chat(user, SPAN_NOTICE("You need at least three plastic sheets to complete this task."))
-			return
-		return ..()
-	else if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER)
-		if(buildstate == 5)
-			to_chat(user, SPAN_NOTICE("You secure the crossbow's various parts."))
-			new /obj/item/gun/launcher/crossbow(get_turf(src))
-			qdel(src)
-		return
-	else
-		..()
 
 /*////////////////////
 //	RFD Crossbow	//

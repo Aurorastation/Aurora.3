@@ -24,6 +24,7 @@
 	return TRUE
 
 ABSTRACT_TYPE(/obj/structure/barricade)
+	stack_recipe_type = /datum/stack_recipe/barricade
 	climbable = TRUE
 	anchored = TRUE
 	density = TRUE
@@ -46,6 +47,18 @@ ABSTRACT_TYPE(/obj/structure/barricade)
 	var/is_wired = FALSE
 	/// Nonzero for structures that can be collected using a shovel.
 	var/shovel_disassembly_time = 0
+
+/datum/stack_recipe/barricade
+	lock_placement = TRUE
+
+/datum/stack_recipe/barricade/check_placement(mob/living/user, direction)
+	var/turf/site = get_turf(user)
+	if(user.loc != site || !can_place_barricade(site, direction))
+		return "Blocked edge"
+	return ..()
+
+/datum/stack_recipe/barricade/create_product(loc, dir, mob/user)
+	return new result_type(loc, user, dir)
 
 /obj/structure/barricade/Initialize(mapload, mob/user, direction)
 	if(direction)

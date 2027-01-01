@@ -1,4 +1,5 @@
 /obj/structure/machinery/portable_atmospherics/hydroponics/soil
+	CRAFTING_RECIPE(planting_bed, list(MATERIAL_SANDSTONE = 3), title = "planting bed", time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_SHOVEL)
 	name = "soil"
 	desc = "A mound of earth. You could plant some seeds here."
 	icon_state = "soil"

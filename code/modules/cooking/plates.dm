@@ -248,6 +248,8 @@ Plates that can hold your cooking stuff
  * This avoids needing to track the individual food and lets it mix easier with other reagents.
 */
 /obj/item/reagent_containers/bowl/takeout_box
+	CRAFTING_RECIPE(takeout_box, list(MATERIAL_CARDBOARD = 1))
+	crafting_category = CRAFTING_CATEGORY_STORAGE
 	name = "takeout box"
 	desc = "A disposable takeout box for packing away a meal."
 	icon_state = "takeout_box"

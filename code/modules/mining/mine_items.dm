@@ -287,6 +287,7 @@
 /*****************************Shovel********************************/
 
 /obj/item/shovel
+	crafting_category = CRAFTING_CATEGORY_TOOLS
 	name = "shovel"
 	desc = "A large tool for digging and moving dirt."
 	icon = 'icons/obj/tools.dmi'
@@ -309,6 +310,12 @@
 	drop_sound = 'sound/items/drop/shovel.ogg'
 	pickup_sound = 'sound/items/pickup/shovel.ogg'
 	usesound = SFX_SHOVEL
+
+/singleton/crafting_tool/shovel
+	requirement = TOOL_SHOVEL
+
+/singleton/crafting_tool/shovel/matches(obj/item/item, datum/crafting_recipe/recipe)
+	return item.is_shovel()
 
 /obj/item/shovel/is_shovel()
 	return TRUE
@@ -339,6 +346,7 @@
 	return TRUE
 
 /obj/item/shovel/spade
+	CRAFTING_RECIPE(spade, list(/obj/item/stack/rods = 2), time = 12, tool = TOOL_HAMMER)
 	name = "spade"
 	desc = "A small tool for digging and moving dirt."
 	item_icons = list(
@@ -467,6 +475,7 @@
 // RRF refactored into RFD-M, found in RFD.dm
 
 /obj/structure/track
+	CRAFTING_RECIPE(mine_track, list(/obj/item/stack/rods = 3), time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH)
 	name = "mine track"
 	desc = "Just like your grandpappy used to lay 'em in 1862."
 	icon = 'icons/obj/smoothtrack.dmi'

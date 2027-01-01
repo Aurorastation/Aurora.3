@@ -91,6 +91,7 @@
 
 //An item that holds casings and can be used to put them inside guns
 /obj/item/ammo_magazine
+	crafting_category = CRAFTING_CATEGORY_WEAPONS
 	name = "magazine"
 	desc = "A magazine for some kind of gun."
 	icon_state = "357"

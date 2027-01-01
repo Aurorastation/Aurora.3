@@ -260,6 +260,11 @@
 	baton_color = "#FFDF00"
 	sheathed = 0
 
+/datum/crafting_recipe/colored_rod/cattleprod
+	title = "Cattle prod"
+	requirements = list(/obj/item/material/wirerod = 1, /obj/item/wirecutters = 1)
+	result = /obj/item/melee/baton/cattleprod
+
 /obj/item/melee/baton/cattleprod/Initialize(mapload, var/cable_color)
 	. = ..()
 	var/image/I = image(icon, null, "stunprod_cable")

@@ -2,6 +2,7 @@
  * Knives. They stab your eyes out, and fit into boots. Copypasted the screwdriver code
  */
 /obj/item/material/knife
+	crafting_category = CRAFTING_CATEGORY_WEAPONS
 	name = "chef's knife"
 	icon = 'icons/obj/kitchen.dmi'
 	contained_sprite = TRUE
@@ -150,6 +151,12 @@
 	force_divisor = 0.25 // 15 when wielded with hardness 60 (steel)
 	thrown_force_divisor = 0.25 // 5 when thrown with weight 20 (steel)
 	worth_multiplier = 8
+
+/datum/crafting_recipe/material_part/knife
+	title = "Concealed knife"
+	requirements = list(/obj/item/material/butterflyconstruction = 1)
+	tool = TOOL_SCREWDRIVER
+	result = /obj/item/material/knife/butterfly
 
 /obj/item/material/knife/butterfly/update_force()
 	if(active)
