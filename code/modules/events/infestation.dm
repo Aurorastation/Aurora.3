@@ -8,12 +8,16 @@
 
 /datum/event/infestation
 	startWhen = 1
-	announceWhen = 10
-	endWhen = 11
-	no_fake = 1
-	var/area/chosen_area
-	var/location_name
+	announceWhen = 40
+	endWhen = 41
+	no_fake = TRUE
+	/// We always populate this w/ two areas, although we may only want to use one.
+	var/list/area/chosen_areas = list()
+	/// Populated at the same time as chosen_areas.
+	/// There will always be two of these, similarly to chosen_areas!
+	var/list/location_names = list()
 	var/event_name = "Slime Leak"
+	/// What kind of mob are we spawning?
 	var/chosen_mob = INFESTATION_SLIMES
 	var/chosen_verb = "have leaked into"
 	var/list/chosen_mob_types = list()
@@ -23,6 +27,8 @@
 		INFESTATION_LIZARDS = 1,
 		INFESTATION_SNAKES = 1
 	)
+	/// If this is enabled, twice the number of mobs will spawn, in two different locations!
+	var/two_spawnpoints = FALSE
 
 /datum/event/infestation/moderate
 	possible_mobs = list(
@@ -33,21 +39,26 @@
 /datum/event/infestation/major/setup()
 	var/player_count = 0
 	var/armory_access = FALSE
+
 	for(var/mob/living/carbon/human/H in GLOB.living_mob_list)
 		if(H.stat == CONSCIOUS && H.client)
 			player_count++
 			if(H.mind.assigned_role in armory_positions)
 				armory_access = TRUE
-	if((player_count >= 15) && armory_access)
+				break
+
+	if((player_count >= 10) && armory_access)
 		possible_mobs = list(
 			INFESTATION_HIVEBOTS = 1,
-			INFESTATION_SLIMES = 1
+			INFESTATION_SPIDERLINGS = 1
 		)
-	else if(player_count >= 8)
+
+	else if(player_count >= 6)
 		possible_mobs = list(
 			INFESTATION_SPIDERLINGS = 1,
-			INFESTATION_SLIMES = 1
+			INFESTATION_SPACE_BATS = 1
 		)
+
 	else
 		possible_mobs = list(
 			INFESTATION_SLIMES = 1
@@ -55,22 +66,38 @@
 	..()
 
 /datum/event/infestation/setup()
-	choose_area()
+	determine_number_of_areas()
+	choose_areas()
 	choose_mobs()
 
 /datum/event/infestation/start()
 	..()
-
 	if(chosen_mob == INFESTATION_HIVEBOTS)
 		hivebot_message()
-
 	spawn_mobs()
 
-/datum/event/infestation/proc/choose_area()
-	chosen_area = random_station_area(TRUE)
+/// We always select two areas, but we may only use one of these if we don't want a double spawn.
+/datum/event/infestation/proc/choose_areas()
+	for(var/i  in 1 to 2)
+		var/area/chosen_area = random_station_area(TRUE)
+		location_names.Add(get_area_display_name(chosen_area))
+		chosen_areas.Add(chosen_area)
+
+/// If we're using both spawnpoints, for every mob we spawn in the first of the two areas,
+/// we spawn another in the second. This means twice the usual number of mobs spawn, as to
+/// avoid individual encounters becoming trivial to resolve.
+/datum/event/infestation/proc/spawn_mobs()
+	for(var/spawned_mob in chosen_mob_types)
+		new spawned_mob(chosen_areas[1].random_space())
+		if(two_spawnpoints)
+			new spawned_mob(chosen_areas[2].random_space())
+
+	if(two_spawnpoints)
+		log_and_message_admins("Major infestation spawned [chosen_mob] at [location_names[1]] and [location_names[2]].")
+	else
+		log_and_message_admins("Major infestation spawned [chosen_mob] at [location_names[1]].")
 
 /datum/event/infestation/proc/choose_mobs()
-
 	chosen_mob = pickweight(possible_mobs)
 
 	switch(chosen_mob)
@@ -87,13 +114,13 @@
 		if(INFESTATION_SPACE_BATS)
 			event_name = "Space Bat Nest"
 			chosen_verb = "have been breeding in"
-			for(var/i = 1, i < rand(3,5),i++)
+			for(var/i = 1, i < rand(5,8), i++)
 				chosen_mob_types += /mob/living/simple_animal/hostile/scarybat
 
 		if(INFESTATION_LIZARDS)
 			event_name = "Lizard Nest"
 			chosen_verb = "have been breeding in"
-			for(var/i = 1, i < rand(6,8),i++)
+			for(var/i = 1, i < rand(6,8), i++)
 				chosen_mob_types += /mob/living/simple_animal/lizard
 
 		if(INFESTATION_SNAKES)
@@ -112,7 +139,7 @@
 				/mob/living/simple_animal/rat/hooded = 1,
 				/mob/living/simple_animal/rat/irish = 2,
 			)
-			for(var/i = 1, i < rand(8,24),i++)
+			for(var/i = 1, i < rand(8,24), i++)
 				chosen_mob_types += pickweight(rat_breeds)
 
 		if(INFESTATION_SLIMES)
@@ -136,27 +163,35 @@
 			var/chosen_slime_type = pick(slime_types)
 			for(var/i = 1, i < rand(5,8),i++)
 				chosen_mob_types += chosen_slime_type
+
 		if(INFESTATION_SPIDERLINGS)
 			event_name = "Greimorian Infestation"
 			chosen_verb = "have burrowed into"
-			for(var/i = 1, i < rand(3,6),i++)
+			for(var/i = 1, i < rand(6,8), i++)
 				chosen_mob_types += /obj/effect/spider/spiderling
-			chosen_mob_types += /obj/effect/spider/eggcluster
+			for(var/i = 1, i < rand(2,3), i++)
+				chosen_mob_types += /obj/effect/spider/eggcluster
 
-/datum/event/infestation/proc/spawn_mobs()
-	for(var/spawned_mob in chosen_mob_types)
-		new spawned_mob(chosen_area.random_space())
+/// Feel free to bolt more onto this if necessary.
+/datum/event/infestation/proc/determine_number_of_areas()
+	if(prob(50))
+		two_spawnpoints = TRUE
 
 /// Sends out a message to all IPCs on the ship warning them that hivebots are present.
+/// This should provide a much earlier warning than the actual announcement!
 /datum/event/infestation/proc/hivebot_message()
 	for(var/mob/living/carbon/human/H in GLOB.player_list)
 		if(isipc(H) && (H.z in affecting_z))
-			to_chat(H, SPAN_CULT("Suddenly, an anomalous pinging makes itself known in your internals. It rises to a shrill high, setting your mind on edge, and it then disappears just as abruptly..."))
+			to_chat(H, SPAN_MACHINE_VISION("Suddenly, an anomalous pinging makes itself known in your internals. It rises to a shrill high, setting your mind on edge, and then disappears just as abruptly..."))
 
 /datum/event/infestation/announce()
-	location_name = get_area_display_name(chosen_area)
-	command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_name]. Clear them out before this starts to affect productivity.", event_name, new_sound = 'sound/AI/vermin.ogg', zlevels = affecting_z)
-
+	if(two_spawnpoints)
+		command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]] and \
+			[pick("one other location", location_names[2])]. Clear them out before this starts to affect productivity.", event_name, new_sound = 'sound/AI/vermin.ogg', zlevels = affecting_z)
+	else
+		command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]]. \
+			Clear them out before this starts to affect productivity.", event_name, new_sound = 'sound/AI/vermin.ogg', \
+			zlevels = affecting_z)
 
 #undef INFESTATION_RATS
 #undef INFESTATION_LIZARDS

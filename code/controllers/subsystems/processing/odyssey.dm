@@ -15,6 +15,8 @@ SUBSYSTEM_DEF(odyssey)
 	var/list/mob/living/carbon/human/actors
 	/// A list of currently spawned storytellers for easy access.
 	var/list/mob/abstract/ghost/storyteller/storytellers
+	/// In case the gamemode is not odyssey, this is how we will spawn a storyteller.
+	var/obj/effect/landmark/normal_round_storyteller/non_odyssey_storyteller_landmark
 	/// Whether or not we've sent the odyssey's roundstart report yet.
 	var/has_sent_roundstart_announcement = FALSE
 	/// The current station map's overmap object. We keep it here for convenience.
@@ -127,6 +129,14 @@ SUBSYSTEM_DEF(odyssey)
  */
 /datum/controller/subsystem/odyssey/proc/add_storyteller(mob/abstract/ghost/storyteller/S)
 	LAZYDISTINCTADD(storytellers, S)
+
+/// Restore a reserved slot when the player reconnects through the lobby or as an observer.
+/datum/controller/subsystem/odyssey/proc/restore_disconnected_storyteller(client/reconnecting_client)
+	for(var/mob/abstract/ghost/storyteller/storyteller as anything in storytellers)
+		if(storyteller.disconnect_timer && !storyteller.client && ckey(storyteller.mind?.key) == reconnecting_client.ckey)
+			reconnecting_client.transfer_key_to_mob(storyteller)
+			reconnecting_client.init_verbs()
+			return
 
 /**
  * Removes an actor from the subsystem actor list.

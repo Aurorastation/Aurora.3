@@ -231,8 +231,8 @@
 	copy.updated_by = updated_by
 	return copy
 
-/// Loads one bounded page of persistent comments for a character.
-/proc/load_record_comment_page(var/char_id, var/record_type, var/requested_page = 1)
+/// Loads a bounded page, placing unsaved round comments before persistent history.
+/proc/load_record_comment_page(var/char_id, var/record_type, var/requested_page = 1, var/list/round_comments = null)
 	var/list/result = list(
 		"comments" = list(),
 		"error" = FALSE,
@@ -263,24 +263,39 @@
 	result["total"] = count_query.NextRow() ? text2num(count_query.item[1]) : 0
 	qdel(count_query)
 
+	var/list/datum/record/record_comment/unsaved_comments = list()
+	for(var/position in 1 to length(round_comments))
+		var/datum/record/record_comment/record_comment = round_comments[length(round_comments) - position + 1]
+		if(!record_comment.db_id)
+			unsaved_comments += record_comment
+	result["total"] += length(unsaved_comments)
+
 	var/total_pages = max(1, CEILING(result["total"], RECORD_COMMENT_PAGE_SIZE) / RECORD_COMMENT_PAGE_SIZE)
 	var/page = clamp(round(requested_page), 1, total_pages)
-	var/sql_offset = (page - 1) * RECORD_COMMENT_PAGE_SIZE
+	var/page_offset = (page - 1) * RECORD_COMMENT_PAGE_SIZE
 	result["page"] = page
+	var/list/comments = result["comments"]
+	var/unsaved_end = min(length(unsaved_comments), page_offset + RECORD_COMMENT_PAGE_SIZE)
+	for(var/position in (page_offset + 1) to unsaved_end)
+		var/datum/record/record_comment/record_comment = unsaved_comments[position]
+		comments += record_comment.copy_comment()
+	var/sql_limit = RECORD_COMMENT_PAGE_SIZE - length(comments)
+	if(!sql_limit)
+		return result
+	var/sql_offset = max(0, page_offset - length(unsaved_comments))
 
 	var/DBQuery/comment_query = GLOB.dbcon.NewQuery({"SELECT
 		id, char_id, UID, record_type, body, author, created_by, updated_by, created_at, updated_at
 		FROM ss13_character_record_comments
 		WHERE char_id = :char_id: AND [sql_filter] AND deleted_at IS NULL
 		ORDER BY created_at DESC, id DESC
-		LIMIT [RECORD_COMMENT_PAGE_SIZE] OFFSET [sql_offset]"})
+		LIMIT [sql_limit] OFFSET [sql_offset]"})
 	if(!comment_query.Execute(sql_args))
 		log_world("ERROR: Failed to load persistent record comments for character #[char_id]: [comment_query.ErrorMsg()]")
 		qdel(comment_query)
 		result["error"] = TRUE
 		return result
 
-	var/list/comments = list()
 	while(comment_query.NextRow())
 		var/datum/record/record_comment/record_comment = new()
 		record_comment.db_id = text2num(comment_query.item[1])

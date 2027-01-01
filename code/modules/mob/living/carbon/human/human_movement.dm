@@ -220,12 +220,22 @@
 			return table
 	return null
 
+/// Crawlers pass beneath the tabletop rather than using it as their walking surface.
+/mob/living/carbon/human/update_surface_elevation(animate_step = FALSE)
+	if(!buckled_to && (crawling_under_table || attempting_table_crawl) && get_crawlable_table())
+		set_surface_elevation(0, animate_step)
+		return
+	return ..()
+
 /mob/living/carbon/human/proc/start_crawling_under_table()
 	if(crawling_under_table || mob_size >= TABLE_CRAWL_MAX_MOB_SIZE)
 		return
 	crawling_under_table = TRUE
 	table_crawl_old_layer = layer
 	layer = HIDING_MOB_LAYER
+	update_surface_elevation()
+	update_body_additional_images()
+	update_icon()
 
 /mob/living/carbon/human/proc/stop_crawling_under_table()
 	if(!crawling_under_table)
@@ -233,6 +243,9 @@
 	crawling_under_table = FALSE
 	layer = table_crawl_old_layer
 	table_crawl_old_layer = MOB_LAYER
+	update_surface_elevation()
+	update_body_additional_images()
+	update_icon()
 
 /mob/living/carbon/human/verb/search_nearby()
 	set name = "Search Nearby"
