@@ -59,3 +59,4 @@ changes:
   - qol: "The storyteller panel is now a TGUI panel."
   - admin: "Storytellers can now modify the round canonicity of any round, not just odyssey rounds."
   - admin: "Storytellers can now create custom polls."
+  - bugfix: "AI and Cyborg law panels, which Storytellers were previously granted, now work without a staff holder."

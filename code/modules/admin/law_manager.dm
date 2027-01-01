@@ -1,6 +1,10 @@
+/// Checks access to the administrative silicon law manager.
+/proc/can_manage_silicon_laws(mob/user)
+	return user?.client?.has_storyteller_access() || check_rights(R_ADMIN, FALSE, user)
+
 /// This is really ugly copypaste, but we are seriously at the point where I don't give a fuck anymore.
 /// Well, it's not the worst copypaste since this and the computer program need to be separate anyway, but it's still ugly.
-/datum/tgui_module/admin/law_manager
+/datum/tgui_module/law_manager
 	var/ion_law	= "IonLaw"
 	var/zeroth_law = "ZerothLaw"
 	var/inherent_law = "InherentLaw"
@@ -13,7 +17,7 @@
 	var/global/list/datum/ai_laws/player_laws
 	var/mob/living/silicon/owner = null
 
-/datum/tgui_module/admin/law_manager/New(var/mob/living/silicon/S)
+/datum/tgui_module/law_manager/New(var/mob/living/silicon/S)
 	..()
 	owner = S
 
@@ -28,15 +32,22 @@
 			if(laws.selectable)
 				player_laws += laws
 
-/datum/tgui_module/admin/law_manager/ui_interact(mob/user, datum/tgui/ui)
+/datum/tgui_module/law_manager/ui_status(mob/user, datum/ui_state/state)
+	if(!QDELETED(owner) && owner.laws && can_manage_silicon_laws(user))
+		return UI_INTERACTIVE
+	return UI_CLOSE
+
+/datum/tgui_module/law_manager/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "LawManager", "Law Manager (Admin)")
+		ui = new(user, src, "LawManager", "Law Manager")
 		ui.autoupdate = FALSE
 		ui.open()
 
-/datum/tgui_module/admin/law_manager/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+/datum/tgui_module/law_manager/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	if(..())
+		return
+	if(usr != ui.user || ui_status(usr, state) != UI_INTERACTIVE)
 		return
 
 	switch(action)
@@ -57,7 +68,7 @@
 			return TRUE
 
 		if("add_zeroth_law")
-			if(zeroth_law && is_admin(usr) && !owner.laws.zeroth_law)
+			if(zeroth_law && can_manage_silicon_laws(usr) && !owner.laws.zeroth_law)
 				owner.set_zeroth_law(zeroth_law)
 			return TRUE
 
@@ -78,31 +89,31 @@
 
 		if("change_zeroth_law")
 			var/new_law = sanitize(input("Enter new law Zero. Leaving the field blank will cancel the edit.", "Edit Law", zeroth_law))
-			if(new_law && new_law != zeroth_law && state.can_use_topic(src, usr))
+			if(new_law && new_law != zeroth_law && ui_status(usr, state) == UI_INTERACTIVE)
 				zeroth_law = new_law
 			return TRUE
 
 		if("change_ion_law")
 			var/new_law = sanitize(input("Enter new ion law. Leaving the field blank will cancel the edit.", "Edit Law", ion_law))
-			if(new_law && new_law != ion_law && state.can_use_topic(src, usr))
+			if(new_law && new_law != ion_law && ui_status(usr, state) == UI_INTERACTIVE)
 				ion_law = new_law
 			return TRUE
 
 		if("change_inherent_law")
 			var/new_law = sanitize(input("Enter new inherent law. Leaving the field blank will cancel the edit.", "Edit Law", inherent_law))
-			if(new_law && new_law != inherent_law && state.can_use_topic(src, usr))
+			if(new_law && new_law != inherent_law && ui_status(usr, state) == UI_INTERACTIVE)
 				inherent_law = new_law
 			return TRUE
 
 		if("change_supplied_law")
 			var/new_law = sanitize(input("Enter new supplied law. Leaving the field blank will cancel the edit.", "Edit Law", supplied_law))
-			if(new_law && new_law != supplied_law && state.can_use_topic(src, usr))
+			if(new_law && new_law != supplied_law && ui_status(usr, state) == UI_INTERACTIVE)
 				supplied_law = new_law
 			return TRUE
 
 		if("change_supplied_law_position")
 			var/new_position = input(usr, "Enter new supplied law position between 1 and [MAX_SUPPLIED_LAW_NUMBER], inclusive. Inherent laws at the same index as a supplied law will not be stated.", "Law Position", supplied_law_position) as num|null
-			if(isnum(new_position) && state.can_use_topic(src, usr))
+			if(isnum(new_position) && ui_status(usr, state) == UI_INTERACTIVE)
 				supplied_law_position = clamp(new_position, 1, MAX_SUPPLIED_LAW_NUMBER)
 			return TRUE
 
@@ -111,7 +122,7 @@
 				var/datum/ai_law/AL = locate(params["edit_law"]) in owner.laws.all_laws()
 				if(AL)
 					var/new_law = sanitize(input(usr, "Enter new law. Leaving the field blank will cancel the edit.", "Edit Law", AL.law))
-					if(new_law && new_law != AL.law && is_malf(usr) && state.can_use_topic(src, usr))
+					if(new_law && ui_status(usr, state) == UI_INTERACTIVE && !QDELETED(AL) && new_law != AL.law && is_malf(usr))
 						log_and_message_admins("has changed a law of [owner] from '[AL.law]' to '[new_law]'")
 						AL.law = new_law
 				return TRUE
@@ -128,14 +139,14 @@
 			return TRUE
 
 		if("state_law_set")
-			var/datum/ai_laws/ALs = locate(params["state_law_set"]) in (is_admin(usr) ? admin_laws : player_laws)
+			var/datum/ai_laws/ALs = locate(params["state_law_set"]) in (can_manage_silicon_laws(usr) ? admin_laws : player_laws)
 			if(ALs)
 				owner.statelaws(ALs)
 			return TRUE
 
 		if("transfer_laws")
 			if(is_malf(usr))
-				var/datum/ai_laws/ALs = locate(params["transfer_laws"]) in (is_admin(usr) ? admin_laws : player_laws)
+				var/datum/ai_laws/ALs = locate(params["transfer_laws"]) in (can_manage_silicon_laws(usr) ? admin_laws : player_laws)
 				if(ALs)
 					log_and_message_admins("has transferred the [ALs.name] laws to [owner].")
 					ALs.sync(owner, 0)
@@ -154,7 +165,7 @@
 				to_chat(usr, SPAN_NOTICE("Laws displayed."))
 			return TRUE
 
-/datum/tgui_module/admin/law_manager/ui_data(mob/user)
+/datum/tgui_module/law_manager/ui_data(mob/user)
 	var/list/data = list()
 	owner.lawsync()
 
@@ -173,7 +184,7 @@
 	data["isAI"] = isAI(owner)
 	data["isMalf"] = is_malf(user)
 	data["isSlaved"] = owner.is_slaved()
-	data["isAdmin"] = is_admin(user)
+	data["isAdmin"] = can_manage_silicon_laws(user)
 	data["view"] = current_view
 
 	var/channels = list()
@@ -185,14 +196,14 @@
 
 	return data
 
-/datum/tgui_module/admin/law_manager/proc/package_laws(var/list/data, var/field, var/list/datum/ai_law/laws)
+/datum/tgui_module/law_manager/proc/package_laws(var/list/data, var/field, var/list/datum/ai_law/laws)
 	var/list/packaged_laws = list()
 	for(var/datum/ai_law/AL in laws)
 		packaged_laws += list(list("law" = AL.law, "index" = AL.get_index(), "state" = owner.laws.get_state_law(AL), "ref" = "[REF(AL)]"))
 	data[field] = packaged_laws
 	data["has_[field]"] = packaged_laws.len
 
-/datum/tgui_module/admin/law_manager/proc/package_multiple_laws(var/list/datum/ai_laws/laws)
+/datum/tgui_module/law_manager/proc/package_multiple_laws(var/list/datum/ai_laws/laws)
 	var/list/law_sets = list()
 	for(var/datum/ai_laws/ALs in laws)
 		var/packaged_laws = list()
@@ -204,10 +215,10 @@
 
 	return law_sets
 
-/datum/tgui_module/admin/law_manager/proc/is_malf(var/mob/user)
-	return (is_admin(user) && !owner.is_slaved()) || owner.is_malf_or_traitor()
+/datum/tgui_module/law_manager/proc/is_malf(var/mob/user)
+	return (can_manage_silicon_laws(user) && !owner.is_slaved()) || owner.is_malf_or_traitor()
 
-/datum/tgui_module/admin/law_manager/proc/sync_laws(var/mob/living/silicon/ai/AI)
+/datum/tgui_module/law_manager/proc/sync_laws(var/mob/living/silicon/ai/AI)
 	if(!AI)
 		return
 	for(var/mob/living/silicon/robot/R in AI.connected_robots)

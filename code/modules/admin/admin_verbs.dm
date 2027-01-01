@@ -1004,8 +1004,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 /client/proc/check_ai_laws()
 	set name = "Check AI Laws"
 	set category = "Admin.Player Info"
-	if(holder || has_storyteller_access())
-		src.holder.output_ai_laws()
+	output_ai_laws(mob)
 
 /client/proc/rename_silicon()
 	set name = "Rename Silicon"
@@ -1026,14 +1025,17 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	set name = "Manage Silicon Laws"
 	set category = "Admin"
 
-	if(check_rights(R_ADMIN) || has_storyteller_access())
-		var/mob/living/silicon/S = input("Select silicon.", "Manage Silicon Laws") as null|anything in GLOB.silicon_mob_list
-		if(!S) return
+	if(usr != mob || !can_manage_silicon_laws(mob))
+		return
 
-		var/datum/tgui_module/admin/law_manager/L = new(S)
-		L.ui_interact(usr)
-		log_and_message_admins("has opened [S]'s law manager.")
-		feedback_add_details("admin_verb","MSL") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
+	var/mob/living/silicon/selected_silicon = input("Select silicon.", "Manage Silicon Laws") as null|anything in GLOB.silicon_mob_list
+	if(QDELETED(selected_silicon) || !selected_silicon.laws || usr != mob || !can_manage_silicon_laws(mob))
+		return
+
+	var/datum/tgui_module/law_manager/law_manager = new(selected_silicon)
+	law_manager.ui_interact(mob)
+	log_and_message_admins("has opened [selected_silicon]'s law manager.")
+	feedback_add_details("admin_verb", "MSL")
 
 /client/proc/change_human_appearance_admin()
 	set name = "Change Mob Appearance - Admin"

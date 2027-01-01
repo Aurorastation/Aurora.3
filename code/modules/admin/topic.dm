@@ -764,7 +764,7 @@
 		ticket.take(usr.client)
 
 	else if(href_list["adminchecklaws"])
-		output_ai_laws()
+		output_ai_laws(usr)
 
 	else if(href_list["adminmoreinfo"])
 		var/mob/M = locate(href_list["adminmoreinfo"])
