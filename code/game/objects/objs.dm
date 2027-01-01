@@ -486,3 +486,65 @@
 /// Finalize a product made by stack construction after setting its direction and fingerprints.
 /obj/proc/on_stack_crafted(quantity, mob/user)
 	return
+
+/obj/vv_get_dropdown()
+	. = ..()
+	VV_DROPDOWN_OPTION("", "--- /obj ---")
+	VV_DROPDOWN_OPTION(VV_HK_MASS_DEL_TYPE, "Delete all of type")
+
+/obj/vv_do_topic(client/admin, action)
+	if(action == VV_HK_MASS_DEL_TYPE)
+		admin.vv_delete_objects_of_type(src)
+		return
+	return ..()
+
+/client/proc/vv_delete_objects_of_type(obj/O)
+	if(!check_rights(R_DEBUG|R_SERVER))	return
+
+	var/O_type = O.type
+	var/action_type = tgui_alert(usr, "Strict type ([O_type]) or type and all subtypes?", , list("Strict type", "Type and subtypes", "Cancel"))
+	if(action_type == "Cancel" || !action_type)
+		return
+
+	var/del_action = tgui_alert(usr, "Are you really sure you want to delete all objects of type [O_type]?", , list("Yes", "No", "Hard Delete"))
+	if (del_action == "No" || !del_action)
+		return
+
+	if(tgui_alert(usr, "Second confirmation required. Delete?", , list("Yes", "No")) != "Yes")
+		return
+
+	if(!check_rights(R_DEBUG|R_SERVER))
+		return
+
+	switch(action_type)
+		if("Strict type")
+			var/i = 0
+			for(var/obj/Obj in world)
+				if(Obj.type == O_type)
+					i++
+					if (del_action == "Hard Delete")
+						Obj.Destroy(TRUE)
+						del(Obj)
+					else
+						qdel(Obj)
+			if(!i)
+				to_chat(usr, "No objects of this type exist")
+				return
+			log_admin("[key_name(usr)] deleted all objects of type [O_type] ([i] objects deleted)")
+			message_admins(SPAN_NOTICE("[key_name(usr)] deleted all objects of type [O_type] ([i] objects deleted)"))
+		if("Type and subtypes")
+			var/i = 0
+			for(var/obj/Obj in world)
+				if(istype(Obj,O_type))
+					i++
+					if (del_action == "Hard Delete")
+						Obj.Destroy(TRUE)
+						del(Obj)
+					else
+						qdel(Obj, TRUE)
+			if(!i)
+				to_chat(usr, "No objects of this type exist")
+				return
+			log_admin("[key_name(usr)] deleted all objects of type or subtype of [O_type] ([i] objects deleted)")
+			message_admins(SPAN_NOTICE("[key_name(usr)] deleted all objects of type or subtype of [O_type] ([i] objects deleted)"))
+	return TRUE

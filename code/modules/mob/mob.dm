@@ -200,7 +200,6 @@
 	// Aurora's overhead renderer needs the perceived sense to avoid revealing the primary text.
 	return list(msg, type)
 
-
 // Designed for mobs contained inside things, where a normal visible message wont actually be visible
 // Useful for visible actions by pAIs, and held mobs
 // Broadcaster is the place the action will be seen/heard from, mobs in sight of THAT will see the message. This is generally the object or mob that src is contained in
@@ -334,7 +333,6 @@
 
 /mob/proc/is_viewing_remote_view()
 	return is_viewing_camera() || is_viewing_overmap()
-
 
 /mob/proc/show_inv(mob/user)
 	user.set_machine(src)
@@ -602,7 +600,6 @@
 				namecounts[name] = 1
 			creatures[name] = O
 
-
 	for(var/mob/M in sortAtom(GLOB.mob_list))
 		var/name = M.name
 		if (names.Find(name))
@@ -613,7 +610,6 @@
 			namecounts[name] = 1
 
 		creatures[name] = M
-
 
 	client.perspective = EYE_PERSPECTIVE
 
@@ -672,7 +668,6 @@
 
 	if(href_list["flavor_change"])
 		update_flavor_text()
-
 
 /mob/proc/pull_damage()
 	return 0
@@ -820,26 +815,21 @@
 	SEND_SIGNAL(src, COMSIG_MOB_FACEDIR, ndir)
 	return 1
 
-
 /mob/verb/eastface()
 	set hidden = 1
 	return facedir(client.client_dir(EAST))
-
 
 /mob/verb/westface()
 	set hidden = 1
 	return facedir(client.client_dir(WEST))
 
-
 /mob/verb/northface()
 	set hidden = 1
 	return facedir(client.client_dir(NORTH))
 
-
 /mob/verb/southface()
 	set hidden = 1
 	return facedir(client.client_dir(SOUTH))
-
 
 /// This might need a rename but it should replace the can this mob use things check
 /mob/proc/IsAdvancedToolUser()
@@ -922,7 +912,6 @@
 	if(!sleeping)
 		recently_slept = 10
 	return
-
 
 /mob/proc/get_species(var/reference = 0)
 	return ""
@@ -1262,7 +1251,6 @@
 
 	return
 
-
 /mob/proc/is_clumsy()
 	return (mutations & CLUMSY)
 
@@ -1429,7 +1417,6 @@
 
 	. = ..()
 
-
 /// Get all items in our possession that should affect our movespeed. Base proc just returns a list of held items.
 /mob/proc/get_equipped_speed_mod_items()
 	return get_held_items()
@@ -1486,3 +1473,231 @@
 		return A.is_open() && neighbor.Adjacent(A)
 
 	return FALSE
+
+/mob/vv_get_dropdown()
+	. = ..()
+	VV_DROPDOWN_OPTION("", "--- /mob ---")
+	if(check_rights(R_FUN, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_REMOVE_SPELL, "Remove Spell")
+	if(check_rights(R_VAREDIT|R_DEV, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_REGEN_ICONS_FULL, "Regenerate Icons & Clear Stuck Overlays")
+	if(check_rights(R_ADMIN|R_SPAWN, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_BUILDMODE, "Toggle Buildmode")
+	if(check_rights(R_ADMIN, FALSE) && isliving(src))
+		VV_DROPDOWN_OPTION(VV_HK_GIVE_DIRECT_CONTROL, "Give Direct Control")
+		VV_DROPDOWN_OPTION(VV_HK_OFFER_GHOSTS, "Offer Control to Ghosts")
+	if(check_rights(R_DEBUG, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_VIEW_PLANES, "View/Edit Planes")
+	VV_DROPDOWN_OPTION(VV_HK_PLAYER_PANEL, "Show player panel")
+	VV_DROPDOWN_OPTION(VV_HK_GIVE_SPELL, "Give Spell")
+	VV_DROPDOWN_OPTION(VV_HK_GODMODE, "Toggle Godmode")
+
+	VV_DROPDOWN_OPTION(VV_HK_MAKE_SKELETON, "Make 2spooky")
+
+	VV_DROPDOWN_OPTION(VV_HK_DIRECT_CONTROL, "Assume Direct Control")
+	VV_DROPDOWN_OPTION(VV_HK_DROP_ALL, "Drop Everything")
+
+	VV_DROPDOWN_OPTION(VV_HK_REGEN_ICONS, "Regenerate Icons")
+	VV_DROPDOWN_OPTION(VV_HK_ADD_LANGUAGE, "Add Language")
+	VV_DROPDOWN_OPTION(VV_HK_REMOVE_LANGUAGE, "Remove Language")
+	VV_DROPDOWN_OPTION(VV_HK_ADD_ORGAN, "Add Organ")
+	VV_DROPDOWN_OPTION(VV_HK_REMOVE_ORGAN, "Remove Organ")
+
+	VV_DROPDOWN_OPTION(VV_HK_ADD_VERB, "Add Verb")
+	VV_DROPDOWN_OPTION(VV_HK_REMOVE_VERB, "Remove Verb")
+	VV_DROPDOWN_OPTION(VV_HK_GIB, "Gib")
+	VV_DROPDOWN_OPTION(VV_HK_DUST, "Turn to dust")
+
+/mob/vv_do_topic(client/admin, action)
+	switch(action)
+		if(VV_HK_PLAYER_PANEL)
+			admin.holder.show_player_panel(src)
+			admin.debug_variables_open(src)
+		if(VV_HK_GIVE_SPELL)
+			admin.give_spell(src)
+			admin.debug_variables_open(src)
+		if(VV_HK_GODMODE)
+			admin.cmd_admin_godmode(src)
+			admin.debug_variables_open(src)
+		if(VV_HK_GIB)
+			admin.cmd_admin_gib(src)
+		if(VV_HK_DUST)
+			admin.cmd_admin_dust(src)
+		if(VV_HK_DROP_ALL)
+			admin.cmd_admin_drop_everything(src)
+		if(VV_HK_DIRECT_CONTROL)
+			admin.cmd_assume_direct_control(src)
+		if(VV_HK_REGEN_ICONS)
+			regenerate_icons()
+		if(VV_HK_REMOVE_SPELL)
+			var/spell/chosen = tgui_input_list(admin.mob, "Select a spell to remove", "Remove Spell", spell_list)
+			if(chosen && !QDELETED(src) && check_rights(R_FUN, FALSE, admin.mob) && (chosen in spell_list))
+				remove_spell(chosen)
+				admin.vv_log_datum_action(src, "removed a spell from")
+		if(VV_HK_REGEN_ICONS_FULL)
+			ClearOverlays()
+			regenerate_icons()
+		if(VV_HK_BUILDMODE)
+			var/datum/click_handler/handler = GetClickHandler()
+			if(istype(handler, /datum/click_handler/build_mode))
+				RemoveClickHandler(/datum/click_handler/build_mode)
+			else
+				PushClickHandler(/datum/click_handler/build_mode)
+			admin.vv_log_datum_action(src, "toggled Build Mode for")
+		if(VV_HK_VIEW_PLANES)
+			admin.edit_plane_masters(src)
+		else
+			return ..()
+	return TRUE
+
+/client/proc/vv_modify_mob_languages_and_verbs(list/href_list)
+	if(href_list[VV_HK_ADD_LANGUAGE])
+		if(!check_rights(R_SPAWN))	return
+
+		var/mob/H = GET_VV_TARGET
+		if(!istype(H))
+			to_chat(usr, "This can only be done to instances of type /mob")
+			return
+
+		var/new_language = input("Please choose a language to add.","Language",null) as null|anything in GLOB.all_languages
+
+		if(!new_language)
+			return
+
+		if(!H)
+			to_chat(usr, "Mob doesn't exist anymore")
+			return
+
+		if(H.add_language(new_language))
+			to_chat(usr, "Added [new_language] to [H].")
+		else
+			to_chat(usr, "Mob already knows that language.")
+
+	else if(href_list[VV_HK_REMOVE_LANGUAGE])
+		if(!check_rights(R_SPAWN))	return
+
+		var/mob/H = GET_VV_TARGET
+		if(!istype(H))
+			to_chat(usr, "This can only be done to instances of type /mob")
+			return
+
+		if(!H.languages.len)
+			to_chat(usr, "This mob knows no languages.")
+			return
+
+		var/datum/language/rem_language = input("Please choose a language to remove.","Language",null) as null|anything in H.languages
+
+		if(!rem_language)
+			return
+
+		if(!H)
+			to_chat(usr, "Mob doesn't exist anymore")
+			return
+
+		if(H.remove_language(rem_language.name))
+			to_chat(usr, "Removed [rem_language] from [H].")
+		else
+			to_chat(usr, "Mob doesn't know that language.")
+
+	else if(href_list[VV_HK_ADD_VERB])
+		if(!check_rights(R_DEBUG|R_DEV))      return
+
+		var/mob/living/H = GET_VV_TARGET
+
+		if(!istype(H))
+			to_chat(usr, "This can only be done to instances of type /mob/living")
+			return
+		var/list/possibleverbs = list()
+		possibleverbs += "Cancel" 								// One for the top...
+		possibleverbs += typesof(/mob/proc,/mob/verb,/mob/living/proc,/mob/living/verb)
+		switch(H.type)
+			if(/mob/living/carbon/human)
+				possibleverbs += typesof(/mob/living/carbon/proc,/mob/living/carbon/verb,/mob/living/carbon/human/verb,/mob/living/carbon/human/proc)
+			if(/mob/living/silicon/robot)
+				possibleverbs += typesof(/mob/living/silicon/proc,/mob/living/silicon/robot/proc,/mob/living/silicon/robot/verb)
+			if(/mob/living/silicon/ai)
+				possibleverbs += typesof(/mob/living/silicon/proc,/mob/living/silicon/ai/proc,/mob/living/silicon/ai/verb)
+		possibleverbs -= H.verbs
+		possibleverbs += "Cancel" 								// ...And one for the bottom
+
+		var/verb = input("Select a verb!", "Verbs",null) as anything in possibleverbs
+		if(!H)
+			to_chat(usr, "Mob doesn't exist anymore")
+			return
+		if(!verb || verb == "Cancel")
+			return
+		else
+			add_verb(H, verb)
+
+	else if(href_list[VV_HK_REMOVE_VERB])
+		if(!check_rights(R_DEBUG|R_DEV))      return
+
+		var/mob/H = GET_VV_TARGET
+
+		if(!istype(H))
+			to_chat(usr, "This can only be done to instances of type /mob")
+			return
+		var/verb = input("Please choose a verb to remove.","Verbs",null) as null|anything in H.verbs
+		if(!H)
+			to_chat(usr, "Mob doesn't exist anymore")
+			return
+		if(!verb)
+			return
+		else
+			remove_verb(H, verb)
+	return TRUE
+
+/**
+ * Opens the modify faction ui.
+ */
+/mob/proc/edit_faction(mob/user)
+	var/was_list = islist(faction)
+	var/current_faction = faction
+	var/prompt = tgui_alert(user, "Would you like to Add or Remove faction?", "Add/Remove?", list("Add", "Remove"))
+	if(!prompt || QDELETED(src) || faction != current_faction || !check_rights(R_ADMIN, FALSE, user))
+		return FALSE
+
+	var/faction_name
+	if(prompt == "Add")
+		var/message = was_list ? "Enter a faction name to add." : "Enter a faction name to set."
+		faction_name = tgui_input_text(user, message, "Add Faction", was_list ? null : faction, max_length = MAX_NAME_LEN, encode = FALSE)
+		faction_name = trim(faction_name)
+		if(!faction_name)
+			return FALSE
+	else if(prompt == "Remove")
+		if(!was_list)
+			faction_name = "neutral"
+		else
+			var/list/current_factions = faction
+			if(!length(current_factions))
+				to_chat(user, SPAN_WARNING("[src] has no factions left to remove!"))
+				return FALSE
+			faction_name = tgui_input_list(user, "Select a faction to remove.", "Remove faction", sortList(current_factions))
+			if(isnull(faction_name))
+				return FALSE
+	else
+		return FALSE
+
+	if(QDELETED(src) || faction != current_faction || !check_rights(R_ADMIN, FALSE, user))
+		return FALSE
+	if(!was_list)
+		return vv_edit_var("faction", faction_name)
+
+	var/list/updated = faction
+	updated = updated.Copy()
+	if(prompt == "Add")
+		updated |= faction_name
+	else
+		updated -= faction_name
+	return vv_edit_var("faction", updated)
+
+/**
+ * Outputs the factions list as text
+ */
+/mob/proc/faction_to_text()
+	if(!length(faction))
+		return "None"
+	var/list/names = list()
+	for(var/faction_name in (islist(faction) ? faction : list(faction)))
+		names += html_encode("[faction_name]")
+	return jointext(names, ", ")

@@ -397,3 +397,21 @@ GLOBAL_LIST_EMPTY(narsie_list)
 	sleep(11)
 	move_self = 1
 	icon = initial(icon)
+
+/obj/singularity/narsie/large/vv_get_dropdown()
+	. = ..()
+	if(check_rights(R_ADMIN, FALSE))
+		VV_DROPDOWN_OPTION("", "--- /narsie ---")
+		VV_DROPDOWN_OPTION(VV_HK_BEGIN_NARSIE_ROUNDEND, "Begin Nar'Sie Roundender")
+
+/obj/singularity/narsie/large/vv_do_topic(client/admin, action)
+	if(action != VV_HK_BEGIN_NARSIE_ROUNDEND)
+		return ..()
+	if(tgui_alert(admin.mob, "This will trigger Nar'Sie's round-ending effects. Continue?", "Begin Nar'Sie Roundender", list("I'm Sure", "Abort")) != "I'm Sure" || QDELETED(src) || !check_rights(R_ADMIN, FALSE, admin.mob))
+		return
+	SetUniversalState(/datum/universal_state/hell)
+	GLOB.narsie_cometh = 1
+	if(GLOB.evacuation_controller)
+		GLOB.evacuation_controller.call_evacuation(null, TRANSFER_EMERGENCY, 1)
+		GLOB.evacuation_controller.evac_no_return = 0
+	admin.vv_log_datum_action(src, "triggered the round-ending effects of")

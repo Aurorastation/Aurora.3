@@ -7,6 +7,8 @@ var/list/admin_datums = list()
 	var/fakekey			= null
 	var/aooc_mute = FALSE
 	var/datum/marked_datum
+	var/list/datum/weakref/tagged_datums
+	var/datum/particle_editor/particle_test
 
 	var/admincaster_screen = 0	//See newscaster.dm under machinery for a full description
 	var/datum/feed_message/admincaster_feed_message = new /datum/feed_message   //These two will act as holders.
@@ -16,6 +18,7 @@ var/list/admin_datums = list()
 
 	var/list/watched_processes	// Processes marked to be shown in Status instead of just Processes.
 	var/datum/plane_master_debug/plane_debug
+	var/datum/appearance_debugger/appearance_debug
 
 /datum/admins/vv_edit_var(var_name, var_value)
 	if(var_name == NAMEOF(src, rights))
@@ -44,6 +47,7 @@ var/list/admin_datums = list()
 		plane_debug = new(src)
 
 /datum/admins/Destroy()
+	QDEL_NULL(appearance_debug)
 	QDEL_NULL(plane_debug)
 	return ..()
 

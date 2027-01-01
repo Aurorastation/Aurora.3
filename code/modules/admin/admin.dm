@@ -17,6 +17,13 @@ var/global/enabled_spooking = 0
 		if(R_CCIAA & C.holder.rights)
 			to_chat(C, msg)
 
+/proc/message_devs(var/msg)
+	msg = "<span class=\"log_message\"><span class=\"prefix\">DEV LOG:</span> <span class=\"message\">[msg]</span></span>"
+	for(var/s in GLOB.staff)
+		var/client/C = s
+		if(R_DEV & C.holder.rights)
+			to_chat(C, msg)
+
 /proc/msg_admin_attack(var/text,var/ckey="",var/ckey_target="") //Toggleable Attack Messages
 	log_attack(text)
 	var/rendered = "<span class=\"log_message\"><span class=\"prefix\">ATTACK:</span> <span class=\"message\">[text]</span></span>"

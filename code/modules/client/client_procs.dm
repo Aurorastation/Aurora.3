@@ -1171,3 +1171,9 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 
 	// Re-set the preserved vars after LateLogin() potentially reset them.
 	src.autohiss_mode = autohiss_mode
+
+///opens the particle editor UI for the in_atom object for this client
+/client/proc/open_particle_editor(atom/movable/in_atom)
+	if(holder)
+		holder.particle_test = new /datum/particle_editor(in_atom)
+		holder.particle_test.ui_interact(mob)

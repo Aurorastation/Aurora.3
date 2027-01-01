@@ -1191,3 +1191,223 @@ default behaviour is:
 
 	var/turf/current_turf = get_turf(src)
 	return !isspaceturf(current_turf) && check_solid_ground() && !CanAvoidGravity()
+
+/mob/living/vv_get_header()
+	. = ..()
+	. += {"
+		<br><font size='1'>
+		<br>[VV_HREF_TARGET_1V(src, VV_HK_BASIC_EDIT, ckey ? ckey : "No ckey", "ckey")] / [VV_HREF_TARGET_1V(src, VV_HK_BASIC_EDIT, "<span id='real_name'>[html_encode(real_name || "No real name")]</span>", "real_name")]
+		<br>
+		BRUTE:<a href='[VV_HREF_TARGET_INTERNAL(src, VV_HK_ADJUST_DAMAGE)];[VV_HK_VARNAME]=brute' id='vv-damage-brute'>[getBruteLoss()]</a>
+		FIRE:<a href='[VV_HREF_TARGET_INTERNAL(src, VV_HK_ADJUST_DAMAGE)];[VV_HK_VARNAME]=fire' id='vv-damage-fire'>[getFireLoss()]</a>
+		ORGAN:<a href='[VV_HREF_TARGET_INTERNAL(src, VV_HK_ADJUST_DAMAGE)];[VV_HK_VARNAME]=toxin' id='vv-damage-toxin'>[getToxLoss()]</a>
+		OXY:<a href='[VV_HREF_TARGET_INTERNAL(src, VV_HK_ADJUST_DAMAGE)];[VV_HK_VARNAME]=oxygen' id='vv-damage-oxygen'>[getOxyLoss()]</a>
+		CLONE:<a href='[VV_HREF_TARGET_INTERNAL(src, VV_HK_ADJUST_DAMAGE)];[VV_HK_VARNAME]=clone' id='vv-damage-clone'>[getCloneLoss()]</a>
+		BRAIN:<a href='[VV_HREF_TARGET_INTERNAL(src, VV_HK_ADJUST_DAMAGE)];[VV_HK_VARNAME]=brain' id='vv-damage-brain'>[getBrainLoss()]</a>
+		</font>
+		"}
+
+/mob/living/vv_get_dropdown()
+	. = ..()
+	VV_DROPDOWN_OPTION("", "--- /living ---")
+	VV_DROPDOWN_OPTION(VV_HK_ADMIN_RENAME, "Force Change Name")
+	if(check_rights(R_FUN, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_GIVE_MOB_ACTION, "Give Mob Ability")
+		VV_DROPDOWN_OPTION(VV_HK_REMOVE_MOB_ACTION, "Remove Mob Ability")
+		VV_DROPDOWN_OPTION(VV_HK_GIVE_SPEECH_IMPEDIMENT, "Impede Speech (Slurring, stuttering, etc)")
+		if(GetComponent(/datum/component/morale))
+			VV_DROPDOWN_OPTION(VV_HK_ADD_MOOD, "Add Mood Event")
+			VV_DROPDOWN_OPTION(VV_HK_REMOVE_MOOD, "Remove Mood Event")
+		if(iscarbon(src))
+			VV_DROPDOWN_OPTION(VV_HK_GIVE_HALLUCINATION, "Give Hallucination")
+	if(check_rights(R_ADMIN, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_NAVIGATE_TO_MARKED_OBJECT, "Navigate To Marked Object")
+
+/mob/living/vv_do_topic(client/admin, action)
+	switch(action)
+		if(VV_HK_ADMIN_RENAME)
+			admin.vv_force_rename(src)
+		if(VV_HK_GIVE_MOB_ACTION)
+			var/list/abilities = list()
+			abilities = vv_grantable_actions()
+			var/path = tgui_input_list(admin.mob, "Select a mob ability to grant", "Give Mob Ability", sortList(abilities))
+			if(ispath(path, /datum/action) && !QDELETED(src) && check_rights(R_FUN, FALSE, admin.mob))
+				var/datum/action/ability = new path(src)
+				ability.Grant(src)
+				admin.vv_log_datum_action(src, "granted [path] to")
+		if(VV_HK_REMOVE_MOB_ACTION)
+			var/datum/action/ability = tgui_input_list(admin.mob, "Select a mob ability to remove", "Remove Mob Ability", actions)
+			if(!QDELETED(ability) && !QDELETED(src) && check_rights(R_FUN, FALSE, admin.mob) && (ability in actions))
+				ability.Remove(src)
+				admin.vv_log_datum_action(src, "removed [ability] from")
+		if(VV_HK_GIVE_SPEECH_IMPEDIMENT)
+			var/static/list/effects = list("Slurring" = "slurring", "Stuttering" = "stuttering")
+			var/choice = tgui_input_list(admin.mob, "Choose a speech impediment", "Impede Speech", effects)
+			var/effect = effects[choice]
+			if(!(effect in vars))
+				return
+			var/duration = tgui_input_number(admin.mob, "Enter the duration", "Impede Speech", 20)
+			if(!isnull(duration) && !QDELETED(src) && check_rights(R_FUN, FALSE, admin.mob) && vv_edit_var(effect, duration))
+				admin.vv_log_datum_action(src, "set [effect] to [duration] on")
+		if(VV_HK_ADD_MOOD, VV_HK_REMOVE_MOOD)
+			vv_modify_moodlet(admin, action == VV_HK_ADD_MOOD)
+		if(VV_HK_GIVE_HALLUCINATION)
+			var/mob/living/carbon/target = src
+			if(!istype(target) || !target.client)
+				return
+			var/path = tgui_input_list(admin.mob, "Select a hallucination", "Give Hallucination", sortList(subtypesof(/datum/hallucination)))
+			if(ispath(path, /datum/hallucination) && !QDELETED(src) && target.client && check_rights(R_FUN, FALSE, admin.mob))
+				var/datum/hallucination/effect = new path
+				effect.holder = target
+				effect.activate()
+				admin.vv_log_datum_action(src, "gave [path] to")
+		if(VV_HK_GIVE_DIRECT_CONTROL, VV_HK_OFFER_GHOSTS)
+			vv_give_control(admin, action == VV_HK_OFFER_GHOSTS)
+		if(VV_HK_NAVIGATE_TO_MARKED_OBJECT)
+			vv_navigate_to_marked(admin)
+		else
+			return ..()
+	return TRUE
+
+/mob/living/proc/vv_modify_moodlet(client/admin, adding)
+	var/datum/component/morale/morale = GetComponent(/datum/component/morale)
+	if(!morale)
+		return
+	var/list/options = adding ? sortList(subtypesof(/datum/moodlet)) : morale.moodlets.Copy()
+	var/choice = tgui_input_list(admin.mob, "Choose a mood event", "Modify Mood", options)
+	if(!choice || QDELETED(src) || QDELETED(morale) || !check_rights(R_FUN, FALSE, admin.mob))
+		return
+	if(adding)
+		var/points = tgui_input_number(admin.mob, "Choose the morale modifier", "Add Mood Event", 5, min_value = -100, max_value = 100)
+		if(isnull(points) || QDELETED(src) || QDELETED(morale) || !check_rights(R_FUN, FALSE, admin.mob))
+			return
+		var/datum/moodlet/moodlet = morale.load_moodlet(choice, points)
+		moodlet.set_moodlet(points)
+	else if(choice in morale.moodlets)
+		qdel(choice)
+	admin.vv_log_datum_action(src, "modified a mood event on")
+
+/mob/living/proc/vv_give_control(client/admin, poll)
+	if(stat == DEAD || key)
+		to_chat(admin, SPAN_WARNING("Only a living, unoccupied mob can be assigned to a ghost."))
+		return
+	var/list/eligible = list()
+	for(var/mob/abstract/ghost/observer/candidate in GLOB.dead_mob_list)
+		if(candidate.client && candidate.MayRespawn())
+			eligible += candidate
+	if(!length(eligible))
+		to_chat(admin, SPAN_WARNING("There are no eligible ghosts."))
+		return
+	var/mob/abstract/ghost/observer/chosen
+	if(poll)
+		var/list/volunteers = list()
+		for(var/mob/abstract/ghost/observer/candidate as anything in eligible)
+			INVOKE_ASYNC(src, PROC_REF(vv_poll_control), candidate, volunteers)
+		sleep(15 SECONDS)
+		for(var/mob/abstract/ghost/observer/candidate as anything in volunteers.Copy())
+			if(QDELETED(candidate) || !candidate.client || !candidate.MayRespawn())
+				volunteers -= candidate
+		if(length(volunteers))
+			chosen = pick(volunteers)
+	else
+		chosen = tgui_input_list(admin.mob, "Choose a ghost to control [src]", "Give Direct Control", eligible)
+	if(QDELETED(src) || stat == DEAD || key || !chosen?.client || !chosen.MayRespawn() || !check_rights(R_ADMIN, FALSE, admin.mob))
+		return
+	admin.vv_log_datum_action(src, "gave [key_name(chosen)] control of")
+	key = chosen.key
+
+/mob/living/proc/vv_poll_control(mob/abstract/ghost/observer/candidate, list/volunteers)
+	if(tgui_alert(candidate, "Take control of [src]?", "Offer Control to Ghosts", list("Yes", "No"), 15 SECONDS) == "Yes")
+		volunteers |= candidate
+
+/mob/living/proc/vv_navigate_to_marked(client/admin)
+	var/atom/target = admin.holder?.marked_datum
+	var/client/viewer = client
+	if(!istype(target) || !viewer || !get_turf(target))
+		to_chat(admin, SPAN_WARNING("Mark an atom in the world and select a mob with a client."))
+		return
+	var/list/turf/path = get_path_to(src, target, max_distance = 60)
+	if(!length(path) || QDELETED(src) || client != viewer || !check_rights(R_ADMIN, FALSE, admin.mob))
+		return
+	var/list/markers = list()
+	for(var/turf/tile as anything in path)
+		var/image/marker = image('icons/effects/alphacolors.dmi', tile, "white")
+		marker.color = COLOR_GREEN
+		marker.alpha = 90
+		marker.plane = GET_NEW_PLANE(GAME_PLANE, GET_TURF_PLANE_OFFSET(tile))
+		markers += marker
+	viewer.images += markers
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(vv_clear_navigation), viewer, markers), 15 SECONDS)
+
+/proc/vv_clear_navigation(client/viewer, list/markers)
+	if(viewer)
+		viewer.images -= markers
+
+// For admin renaming mobs (updates their name, real_name, mind.name, their ID/PDA and datacore records)
+/client/proc/vv_force_rename(mob/living/mob_to_rename)
+	if(!check_rights(R_VAREDIT|R_DEV|R_MOD))
+		return
+
+	var/new_name = sanitize(input(usr,"What would you like to name this mob?","Input a name", mob_to_rename.real_name) as text|null, MAX_NAME_LEN)
+	if(!new_name || QDELETED(mob_to_rename) || !check_rights(R_VAREDIT|R_DEV|R_MOD))
+		return
+
+	message_admins("Admin [key_name_admin(usr)] renamed [key_name_admin(mob_to_rename)] to [new_name].")
+	mob_to_rename.fully_replace_character_name(mob_to_rename.real_name, new_name)
+
+	if (issilicon(mob_to_rename) && tgui_alert(usr, "Synth detected. Would you like to run rename silicon verb automatically?", , list("Yes", "No")) == "Yes")
+		var/mob/living/silicon/S = mob_to_rename
+		S.SetName(new_name)
+		to_chat(usr, SPAN_NOTICE("Silicon properly renamed."))
+
+	vv_update_variable(mob_to_rename, "name")
+	vv_update_variable(mob_to_rename, "real_name")
+	return TRUE
+
+/client/proc/vv_adjust_mob_damage(list/href_list)
+	if(!check_rights(R_DEBUG|R_ADMIN|R_FUN))
+		return
+
+	var/mob/living/target = GET_VV_TARGET
+	if(!adjust_mob_damage(target, GET_VV_VAR_TARGET) || QDELETED(target))
+		return
+	var/list/damage = list(
+		"brute" = target.getBruteLoss(),
+		"fire" = target.getFireLoss(),
+		"toxin" = target.getToxLoss(),
+		"oxygen" = target.getOxyLoss(),
+		"clone" = target.getCloneLoss(),
+		"brain" = target.getBrainLoss(),
+	)
+	for(var/damage_type in damage)
+		vv_update_display(target, "vv-damage-[damage_type]", "[damage[damage_type]]")
+	vv_update_variable(target, "health")
+	return TRUE
+
+/client/proc/adjust_mob_damage(mob/living/target, damage_type)
+	var/mob/user = mob
+	if(!istype(target) || QDELETED(target) || !(isstoryteller(user) || check_rights(R_DEBUG|R_ADMIN|R_FUN, FALSE, user)))
+		return FALSE
+
+	var/amount = tgui_input_number(user, "Enter a positive amount to damage [target] or a negative amount to heal. Current health: [target.health] / [target.maxhealth].", "Edit Health - [capitalize(damage_type)]", default = 0, min_value = -10000, round_value = FALSE)
+	if(!amount || QDELETED(target) || mob != user || !(isstoryteller(user) || check_rights(R_DEBUG|R_ADMIN|R_FUN, FALSE, user)))
+		return FALSE
+
+	switch(damage_type)
+		if("brute")
+			target.adjustBruteLoss(amount)
+		if("fire")
+			target.adjustFireLoss(amount)
+		if("toxin")
+			target.adjustToxLoss(amount)
+		if("oxygen")
+			target.adjustOxyLoss(amount)
+		if(BP_BRAIN)
+			target.adjustBrainLoss(amount)
+		if("clone")
+			target.adjustCloneLoss(amount)
+		else
+			return FALSE
+
+	vv_log_datum_action(target, "adjusted [damage_type] damage by [amount] on")
+	return TRUE

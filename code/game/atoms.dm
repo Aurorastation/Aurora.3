@@ -619,3 +619,14 @@
 */
 /atom/proc/grab_attack(obj/item/grab/G, mob/user)
 	return FALSE
+
+/// Animate a given filter on this atom. All params after the first are passed to animate().
+/atom/proc/animate_filter(filter_name, list/params)
+	var/live_filter = get_filter(filter_name)
+	if(!live_filter)
+		return
+
+	var/list/monkeypatched_params = params.Copy()
+	monkeypatched_params.Insert(1, live_filter)
+	animate(arglist(monkeypatched_params))
+	return list("monkeypatched_params" = monkeypatched_params, "index" = get_filter_index(filter_name))

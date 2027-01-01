@@ -165,14 +165,12 @@
 			this_relay["blend_mode"] = GLOB.blend_names["[relay.blend_mode]"]
 			relays += list(this_relay)
 
-		for (var/filter_name in plane.filter_data)
-			var/list/filter = plane.filter_data[filter_name]
-			if(!islist(filter) || !filter["render_source"])
+		for (var/list/filter as anything in plane.filter_data)
+			if(!filter["render_source"])
 				continue
 
 			var/list/filter_info = filter.Copy()
-			filter_info["name"] = filter_name
-			filter_info["our_ref"] = "[plane.plane]-[filter_name]"
+			filter_info["our_ref"] = "[plane.plane]-[filter["name"]]"
 			filters += list(filter_info)
 
 		this_plane["relays"] = relays

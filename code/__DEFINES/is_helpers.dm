@@ -1,5 +1,8 @@
 #define is_multi_tile_object(atom) (atom.bound_width > world.icon_size || atom.bound_height > world.icon_size)
 
+#define isgenerator(A) istype(A, /generator)
+#define isalist(A) (istype(A, /alist))
+#define isfilter(thing) (!hascall(thing, "Cut") && GET_TYPEID("\ref[thing]") == GLOB.refid_filter)
 
 #define isAI(A) istype(A, /mob/living/silicon/ai)
 #define isDrone(A) istype(A, /mob/living/silicon/robot/drone)

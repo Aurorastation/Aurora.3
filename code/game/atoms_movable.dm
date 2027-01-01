@@ -1554,7 +1554,7 @@
  */
 /atom/movable/proc/add_point_filter()
 	add_filter("pointglow", 1, list(type = "drop_shadow", x = 0, y = -1, offset = 1, size = 1, color = "#F00"))
-	addtimer(CALLBACK(src, PROC_REF(remove_filter), "pointglow"), 2 SECONDS)
+	addtimer(CALLBACK(src, TYPE_PROC_REF(/datum, remove_filter), "pointglow"), 2 SECONDS)
 
 ///Keeps track of the sources of dynamic luminosity and updates our visibility with the highest.
 /atom/movable/proc/update_dynamic_luminosity()
@@ -1611,3 +1611,70 @@
 		return 1.0
 	return effective_mass
 
+/atom/movable/vv_get_dropdown()
+	. = ..()
+	VV_DROPDOWN_OPTION("", "--- /movable ---")
+	if(check_rights(R_FUN, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_ATOM_SAY, "Atom Say")
+	if(check_rights(R_ADMIN, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_OBSERVE_FOLLOW, "Observe Follow")
+		VV_DROPDOWN_OPTION(VV_HK_GET_MOVABLE, "Get Movable")
+		if(ismob(src))
+			VV_DROPDOWN_OPTION(VV_HK_GET_FACTIONS, "Get Factions")
+			VV_DROPDOWN_OPTION(VV_HK_ADD_REMOVE_FACTION, "Add/Remove Faction")
+	if(check_rights(R_VAREDIT|R_DEV, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_EDIT_PARTICLES, "Edit Particles")
+
+/atom/movable/vv_do_topic(client/admin, action)
+	if(action == VV_HK_ATOM_SAY)
+		var/message = tgui_input_text(admin.mob, "What should [src] say?", "Atom Say", max_length = MAX_MESSAGE_LEN, encode = FALSE)
+		if(message && !QDELETED(src) && check_rights(R_FUN, FALSE, admin.mob) && say(message))
+			admin.vv_log_datum_action(src, "sent speech ([message]) through")
+		return TRUE
+	if(action == VV_HK_EDIT_PARTICLES)
+		if(check_rights(R_VAREDIT|R_DEV))
+			admin.open_particle_editor(src)
+		return TRUE
+	if(!(action in list(VV_HK_OBSERVE_FOLLOW, VV_HK_GET_MOVABLE, VV_HK_ADD_REMOVE_FACTION, VV_HK_GET_FACTIONS)))
+		return ..()
+	if(!check_rights(R_ADMIN, FALSE, admin.mob))
+		return TRUE
+	switch(action)
+		if(VV_HK_OBSERVE_FOLLOW)
+			admin.admin_follow(src)
+		if(VV_HK_GET_MOVABLE)
+			if(!GLOB.config.allow_admin_jump)
+				tgui_alert(admin.mob, "Admin jumping disabled")
+				return TRUE
+			var/turf/destination = get_turf(admin.mob)
+			if(!destination)
+				return TRUE
+			if(ismob(src))
+				var/mob/moved_mob = src
+				moved_mob.on_mob_jump()
+			src.forceMove(destination)
+			admin.vv_log_datum_action(src, "retrieved")
+		if(VV_HK_GET_FACTIONS, VV_HK_ADD_REMOVE_FACTION)
+			if(ismob(src))
+				var/mob/faction_target = src
+				if(action == VV_HK_GET_FACTIONS)
+					to_chat(admin.mob, SPAN_NOTICE("Factions for [html_encode("[src]")]: [faction_target.faction_to_text()]"))
+				else if(faction_target.edit_faction(admin.mob))
+					to_chat(admin.mob, SPAN_NOTICE("Factions updated for [html_encode("[src]")]: [faction_target.faction_to_text()]"))
+					admin.vv_log_datum_action(src, "modified the faction of")
+	return TRUE
+
+/// Attempts to make the client orbit the given object, for administrative purposes.
+/// If they are not an observer, will try to aghost them.
+/client/proc/admin_follow(atom/movable/target)
+	if(QDELETED(target) || !get_turf(target) || target == mob)
+		return
+	if(!GLOB.config.allow_admin_jump)
+		tgui_alert(mob, "Admin jumping disabled")
+		return
+	if(!isobserver(mob))
+		admin_ghost()
+		if(!isobserver(mob) || QDELETED(target))
+			return
+	var/mob/abstract/ghost/observer/observer = mob
+	observer.ManualFollow(target)

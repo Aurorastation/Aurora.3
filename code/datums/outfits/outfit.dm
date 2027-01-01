@@ -713,3 +713,33 @@
 
 /obj/outfit/proc/get_id_rank(mob/living/carbon/human/H)
 	return GetAssignment(H)
+
+/obj/outfit/vv_get_dropdown()
+	. = ..()
+	if(check_rights(R_VAREDIT|R_DEV, FALSE))
+		VV_DROPDOWN_OPTION("", "--- /outfit ---")
+		VV_DROPDOWN_OPTION(VV_HK_TO_OUTFIT_EDITOR, "Outfit Editor")
+
+/obj/outfit/vv_do_topic(client/admin, action)
+	if(action != VV_HK_TO_OUTFIT_EDITOR)
+		return ..()
+	edit_outfit(admin)
+
+/obj/outfit/proc/edit_outfit(client/admin)
+	if(QDELETED(src) || !admin || !(isstoryteller(admin.mob) || check_rights(R_VAREDIT|R_DEV, FALSE, admin.mob)))
+		return
+	var/static/list/fields = list("head", "mask", "glasses", "l_ear", "r_ear", "uniform", "suit", "gloves", "shoes", "back", "backpack", "belt", "wrist", "pants", "l_pocket", "r_pocket", "suit_store", "id", "pda")
+	var/field = tgui_input_list(admin.mob, "Choose an outfit slot", "Outfit Editor", fields)
+	while(field && !QDELETED(src) && (isstoryteller(admin.mob) || check_rights(R_VAREDIT|R_DEV, FALSE, admin.mob)))
+		var/obj/item/current_item = vars[field]
+		var/default_path = ispath(current_item, /obj/item) ? "[current_item]" : ""
+		var/value = tgui_input_text(admin.mob, "Enter an item type path, or enter null to clear this slot.", "Outfit Editor", default_path)
+		if(isnull(value) || QDELETED(src) || !(isstoryteller(admin.mob) || check_rights(R_VAREDIT|R_DEV, FALSE, admin.mob)))
+			return
+		var/path = text2path(value)
+		if(ispath(path, /obj/item) || value == "null")
+			if(vv_edit_var(field, path))
+				admin.vv_log_datum_action(src, "changed outfit slot [field] on")
+		else
+			to_chat(admin, SPAN_WARNING("Enter a valid item type path."))
+		field = tgui_input_list(admin.mob, "Choose another outfit slot", "Outfit Editor", fields)

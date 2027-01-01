@@ -98,10 +98,10 @@
 	if(armor_flags & ARMOR_TYPE_RIG)
 		if(key == BIO && sealed)
 			return 100
-	return min(armor_values[key], 100)
+	return min(armor_values[key], ARMOR_RATING_MAX)
 
 /datum/component/armor/proc/set_value(key, newval)
-	armor_values[key] = clamp(newval, 0, 100)
+	armor_values[key] = clamp(newval, 0, ARMOR_RATING_MAX)
 
 /// Refresh or remove the quirk's bonus without stacking it or deleting natural armor.
 /datum/component/armor/proc/set_quirk_radiation_resistance(enabled)
