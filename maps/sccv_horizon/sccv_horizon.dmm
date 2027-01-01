@@ -20410,17 +20410,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/obj/structure/machinery/light_switch{
-	dir = 8;
-	pixel_x = -24;
-	pixel_y = 7
-	},
-/obj/structure/machinery/button/switch/windowtint{
-	dir = 8;
-	id = "sec_autopsy";
-	pixel_x = -24;
-	pixel_y = -2
-	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/security/autopsy_laboratory)
 "cDH" = (
@@ -52975,6 +52964,15 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hangar/auxiliary)
+"gJl" = (
+/obj/effect/floor_decal/corner/dark_blue{
+	dir = 10
+	},
+/obj/structure/machinery/light_switch/south{
+	pixel_x = 6
+	},
+/turf/simulated/floor/tiled/dark,
+/area/horizon/security/evidence_storage)
 "gJp" = (
 /obj/structure/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/effect/floor_decal/corner/dark_blue{
@@ -80284,7 +80282,9 @@
 /area/horizon/operations/mining_main/refinery)
 "khp" = (
 /obj/effect/floor_decal/corner/beige/diagonal,
-/obj/item/radio/intercom/south,
+/obj/structure/machinery/light_switch/south{
+	pixel_x = -6
+	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/security/forensic_laboratory)
 "khq" = (
@@ -94652,6 +94652,12 @@
 	},
 /obj/effect/floor_decal/corner/blue/full,
 /obj/structure/machinery/light,
+/obj/structure/machinery/button/switch/windowtint{
+	dir = 8;
+	id = "sec_autopsy";
+	pixel_x = -24;
+	pixel_y = -2
+	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/security/autopsy_laboratory)
 "lXu" = (
@@ -134992,7 +134998,11 @@
 /obj/effect/floor_decal/corner/blue{
 	dir = 9
 	},
-/obj/item/radio/intercom/west,
+/obj/structure/machinery/light_switch{
+	dir = 8;
+	pixel_x = -24;
+	pixel_y = 7
+	},
 /turf/simulated/floor/tiled/white,
 /area/horizon/security/autopsy_laboratory)
 "rcM" = (
@@ -138931,11 +138941,6 @@
 "rCZ" = (
 /obj/structure/table/wood,
 /obj/structure/machinery/controlhub/sec_hos,
-/obj/structure/machinery/light_switch{
-	pixel_y = 2;
-	dir = 1;
-	pixel_x = 15
-	},
 /turf/simulated/floor/carpet/darkblue,
 /area/horizon/command/heads/hos)
 "rDi" = (
@@ -151939,6 +151944,7 @@
 	pixel_y = 10
 	},
 /obj/effect/floor_decal/corner/beige/diagonal,
+/obj/item/radio/intercom/west,
 /turf/simulated/floor/tiled/white,
 /area/horizon/security/forensic_laboratory)
 "tjy" = (
@@ -162492,6 +162498,13 @@
 	},
 /turf/simulated/floor/tiled,
 /area/horizon/hallway/primary/deck_1/central)
+"uBw" = (
+/obj/effect/floor_decal/corner/blue{
+	dir = 6
+	},
+/obj/item/radio/intercom/east,
+/turf/simulated/floor/tiled/white,
+/area/horizon/security/autopsy_laboratory)
 "uBz" = (
 /obj/effect/floor_decal/spline/plain/grey,
 /obj/effect/floor_decal/spline/plain/grey{
@@ -180139,7 +180152,12 @@
 /turf/simulated/floor/tiled/white,
 /area/horizon/medical/hallway/upper)
 "wMX" = (
-/obj/structure/machinery/firealarm/west,
+/obj/structure/machinery/firealarm/west{
+	pixel_y = -9
+	},
+/obj/structure/machinery/light_switch/west{
+	pixel_y = 7
+	},
 /turf/simulated/floor/wood,
 /area/horizon/command/heads/hos)
 "wNh" = (
@@ -363114,7 +363132,7 @@ nEU
 xxm
 nEU
 guK
-gpI
+tQu
 mTx
 sLV
 hUv
@@ -363371,7 +363389,7 @@ nEU
 vga
 nEU
 tsr
-tQu
+gJl
 mTx
 axb
 buW
@@ -367996,7 +368014,7 @@ gZB
 jlH
 cYn
 cYn
-cYn
+uBw
 cZm
 bLd
 xsV
