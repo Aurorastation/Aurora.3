@@ -2,13 +2,13 @@
 	name = "ghost"
 	desc = "It's a g-g-g-g-ghooooost!" //jinkies!
 	icon = 'icons/mob/mob.dmi'
-	icon_state = "ghost"
+	icon_state = "ghost2"
 	density = FALSE
 	canmove = FALSE
 	blinded = FALSE
 	anchored = TRUE	//  don't get pushed around
 	invisibility = INVISIBILITY_OBSERVER
-	lighting_alpha = LIGHTING_PLANE_ALPHA_SOMEWHAT_INVISIBLE
+	lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
 	simulated = FALSE
 	universal_speak = TRUE
 	incorporeal_move = INCORPOREAL_GHOST
@@ -247,9 +247,11 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 			return
 	QDEL_NULL(orbiting)
 	mind.current.ajourn=0
-	client.transfer_key_to_mob(mind.current)
-	mind.current.teleop = null
-	mind.current.client.init_verbs()
+	var/mob/reentered_body = mind.current
+	client.transfer_key_to_mob(reentered_body)
+	reentered_body.teleop = null
+	reentered_body.client.init_verbs()
+	reentered_body.client?.refresh_parallax_skybox_layers()
 	if(!admin_ghosted)
 		announce_ghost_joinleave(mind, 0, "They now occupy their body again.")
 	return 1
@@ -595,7 +597,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 		appearance = human.get_grouped_appearance()
 	else
 		appearance = body.appearance
-	plane = GHOST_PLANE
+	SET_PLANE_IMPLICIT(src, GHOST_PLANE)
 
 /mob/abstract/ghost/observer/MayRespawn(var/feedback = 0, var/respawn_type = null)
 	if(!client)

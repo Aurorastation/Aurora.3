@@ -201,6 +201,28 @@
 
 	return 1	// return 1 to show we're done and don't want to recheck the result.
 
+/datum/unit_test/organ_night_vision
+	name = "MOB: Night eyes brighten darkness and restore normal vision when disabled"
+	groups = list("mob")
+
+/datum/unit_test/organ_night_vision/start_test()
+	var/turf/site = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(site, "No test turf is available.")
+	for(var/species_name in list(SPECIES_TAJARA, SPECIES_VAURCA_WORKER))
+		var/mob/living/carbon/human/user = new(site, species_name)
+		var/obj/item/organ/internal/eyes/night/eyes = user.get_eyes()
+		TEST_ASSERT(istype(eyes), "[species_name] spawned without night eyes.")
+		user.update_sight()
+		var/original_cutoff = user.lighting_cutoff
+		eyes.enable_night_vision()
+		user.update_sight()
+		TEST_ASSERT_EQUAL(user.lighting_cutoff, LIGHTING_CUTOFF_VERY_HIGH, "[species_name] lost night vision on sight refresh.")
+		eyes.disable_night_vision()
+		TEST_ASSERT_EQUAL(user.lighting_cutoff, original_cutoff, "[species_name] retained night vision after disabling it.")
+		qdel(user)
+	TEST_PASS("Both species retain night vision across sight updates and can switch it off.")
+	return TRUE
+
 /datum/unit_test/closed_eyes
 	name = "MOB: Closing eyes blinds and protects from flashes"
 	groups = list("mob")
@@ -289,6 +311,153 @@
 	TEST_PASS("Closed eyes blind their owner and prevent flash effects.")
 	qdel(H)
 	return TRUE
+
+/datum/unit_test/eye_emissive_blockers
+	name = "MOB: Hair, worn items and tables block eye glow in visible layer order"
+	groups = list("mob")
+
+/datum/unit_test/eye_emissive_blockers/start_test()
+	var/turf/site = get_turf(pick(GLOB.tdome1))
+	var/mob/living/carbon/human/wearer = new(site)
+	// This fringe covers one eye and has partially transparent pixels in profile.
+	wearer.h_style = "80's Ponytail"
+	wearer.f_style = "Full Beard"
+	wearer.update_hair()
+	var/image/hair = wearer.overlays_raw[HAIR_LAYER]
+	TEST_ASSERT_EQUAL(length(hair.plane_overlay_siblings), 1, "The composed hairstyle needs one blocker.")
+	var/mutable_appearance/hair_blocker = hair.plane_overlay_siblings[1]
+	TEST_ASSERT(hair_blocker.icon == hair.icon && hair_blocker.icon_state == hair.icon_state, "The blocker must use the finished hair sprite.")
+
+	var/obj/item/clothing/glasses/sunglasses/glasses = new(site)
+	glasses.alpha = 128
+	var/obj/item/clothing/head/hardhat/atmos/helmet = new(site)
+	helmet.flags_inv = BLOCKHEADHAIR
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(glasses, slot_glasses_str), "Could not equip glasses.")
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(helmet, slot_head_str), "Could not equip helmet.")
+	wearer.update_icon()
+
+	hair = wearer.overlays_raw[HAIR_LAYER]
+	TEST_ASSERT_EQUAL(length(hair.plane_overlay_siblings), 1, "Facial hair alone must still block glow.")
+	hair_blocker = hair.plane_overlay_siblings[1]
+	var/image/lenses = wearer.overlays_raw[GLASSES_LAYER]
+	TEST_ASSERT_EQUAL(length(lenses.plane_overlay_siblings), 1, "Glasses need one blocker after rebuilding.")
+	var/mutable_appearance/lens_blocker = lenses.plane_overlay_siblings[1]
+	// BYOND folds the blocker matrix into the overlay's alpha when it is attached.
+	var/image/worn_blocker
+	for(var/image/overlay as anything in wearer.overlays)
+		if(overlay.plane == lens_blocker.plane && overlay.layer == lens_blocker.layer && overlay.icon == lens_blocker.icon && overlay.icon_state == lens_blocker.icon_state)
+			worn_blocker = overlay
+			break
+	TEST_ASSERT_NOTNULL(worn_blocker, "The glasses' blocker must be on the wearer.")
+	TEST_ASSERT_EQUAL(worn_blocker.alpha, glasses.alpha, "The blocker must retain the glasses' opacity.")
+	TEST_ASSERT(color_to_full_rgba_matrix(worn_blocker.color) ~= GLOB.em_block_color, "The attached blocker must not scale alpha twice.")
+	TEST_ASSERT(lens_blocker.layer > MOB_EMISSIVE_LAYER && hair_blocker.layer > lens_blocker.layer, "Glasses and facial hair must cover the eyes in draw order.")
+
+	var/image/headgear = wearer.overlays_raw[HEAD_LAYER]
+	TEST_ASSERT_EQUAL(length(headgear.plane_overlay_siblings), 2, "Rebuilding must preserve one helmet blocker and one light.")
+	var/mutable_appearance/helmet_blocker
+	var/mutable_appearance/helmet_light
+	for(var/mutable_appearance/part in headgear.plane_overlay_siblings)
+		TEST_ASSERT_EQUAL(part.plane, MUTATE_PLANE(EMISSIVE_PLANE, wearer), "Helmet and eyes must use the same plane.")
+		if(part.icon_state == helmet.emissive_state)
+			helmet_light = part
+		else if(part.icon_state == headgear.icon_state)
+			helmet_blocker = part
+	TEST_ASSERT(helmet_blocker && helmet_light, "Missing helmet silhouette or light.")
+	TEST_ASSERT(helmet_blocker.layer > hair_blocker.layer && helmet_light.layer > helmet_blocker.layer, "The helmet must cover facial hair and leave its own light visible.")
+
+	wearer.drop_from_inventory(glasses)
+	qdel(glasses)
+	var/obj/item/clothing/glasses/eyepatch/hud/patch = new(site)
+	TEST_ASSERT(wearer.equip_to_slot_if_possible(patch, slot_glasses_str), "Could not equip the HUD patch.")
+	wearer.update_icon()
+	var/image/patch_image = wearer.overlays_raw[GLASSES_LAYER]
+	var/mutable_appearance/patch_glow
+	var/mutable_appearance/patch_blocker
+	for(var/mutable_appearance/part in patch_image.plane_overlay_siblings)
+		if(patch_image.plane_overlay_siblings[part] == "emissive")
+			patch_glow = part
+		else if(patch_image.plane_overlay_siblings[part] == "blocker")
+			patch_blocker = part
+	TEST_ASSERT(patch_blocker && patch_glow, "The HUD patch needs both a light and a blocker.")
+	TEST_ASSERT(patch_blocker.layer < patch_glow.layer && patch_glow.layer < helmet_blocker.layer, "The patch must light up under the helmet without blocking itself.")
+
+	wearer.mob_size = TABLE_CRAWL_MAX_MOB_SIZE - 1
+	var/obj/structure/table/crawl_table = new(site)
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, site.get_surface_elevation(), "A mob on top of a table did not inherit its elevation.")
+	// Moved() updates elevation before Move() finishes entering the crawl state.
+	wearer.attempting_table_crawl = TRUE
+	wearer.update_surface_elevation()
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, 0, "The crawl entry step applied the tabletop's elevation.")
+	wearer.attempting_table_crawl = FALSE
+	wearer.update_surface_elevation()
+	wearer.start_crawling_under_table()
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, 0, "Crawling underneath a table applied the tabletop's elevation.")
+	TEST_ASSERT_EQUAL(wearer.pixel_z, wearer.default_pixel_z, "The crawler retained the tabletop's pixel offset.")
+	site.refresh_elevation()
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, 0, "A surface refresh raised the crawler onto the tabletop.")
+	TEST_ASSERT(patch_glow.layer < TABLE_LAYER && helmet_light.layer < TABLE_LAYER, "The table must cover both worn lights.")
+	wearer.stop_crawling_under_table()
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, site.get_surface_elevation(), "Leaving the crawl state did not restore normal surface elevation.")
+	qdel(crawl_table)
+	TEST_ASSERT(patch_glow.layer > MOB_EMISSIVE_LAYER && helmet_light.layer > patch_glow.layer, "Leaving the table must restore the worn layers.")
+	patch.attack_self(wearer)
+	patch_image = wearer.overlays_raw[GLASSES_LAYER]
+	TEST_ASSERT_EQUAL(length(patch_image.plane_overlay_siblings), 1, "Switching off the patch must leave only its blocker.")
+	qdel(wearer)
+	return TEST_PASS("Eye glow and worn lights follow hair, clothing and table layers.")
+
+/datum/unit_test/emissive_blocker_transitions
+	name = "OBJECTS: Blockers follow initialization and door transitions"
+	groups = list("mob", "machinery")
+
+/datum/unit_test/emissive_blocker_transitions/start_test()
+	var/turf/site = get_turf(pick(GLOB.tdome1))
+	// Other test mobs on the spawn tiles can trigger the airlock's safety sensor.
+	var/turf/door_site
+	for(var/turf/simulated/floor/candidate in range(5, site))
+		if((candidate in GLOB.tdome1) || candidate.contains_dense_objects() || (locate(/mob/living) in candidate))
+			continue
+		door_site = candidate
+		break
+	TEST_ASSERT_NOTNULL(door_site, "No clear floor for the airlock test.")
+	var/obj/structure/machinery/door/airlock/glass/airlock = new(door_site)
+	airlock.autoclose = FALSE
+	// Force the motor so the test does not depend on area power. Let both animations finish.
+	airlock.open(forced = TRUE)
+	var/timeout = world.time + 2 SECONDS
+	UNTIL(!airlock.operating || world.time >= timeout)
+	var/mutable_appearance/open_blocker = airlock.generic_emissive_blocker
+	var/open_ok = !airlock.operating && !airlock.density && open_blocker && open_blocker.icon_state == airlock.icon_state && open_blocker.layer < MOB_EMISSIVE_LAYER
+
+	airlock.close(forced = TRUE)
+	timeout = world.time + 2 SECONDS
+	UNTIL(!airlock.operating || world.time >= timeout)
+	var/mutable_appearance/closed_blocker = airlock.generic_emissive_blocker
+	var/closed_ok = !airlock.operating && airlock.density && closed_blocker && closed_blocker.icon_state == airlock.icon_state && closed_blocker.layer > MOB_EMISSIVE_LAYER
+	qdel(airlock)
+
+	TEST_ASSERT(open_ok, "An open airlock must leave eye glow visible.")
+	TEST_ASSERT(closed_ok, "Closing the airlock must restore the closed blocker above the eyes.")
+
+	var/obj/structure/machinery/door/blast/shutters/open/shutter = new(door_site)
+	TEST_ASSERT_EQUAL(shutter.generic_emissive_blocker?.layer, OPEN_DOOR_LAYER, "An initially open shutter must not block eyes.")
+	shutter.force_close()
+	TEST_ASSERT_EQUAL(shutter.generic_emissive_blocker?.icon_state, shutter.icon_state_closed, "A closed shutter needs its closed silhouette.")
+	TEST_ASSERT_EQUAL(shutter.generic_emissive_blocker?.layer, shutter.closed_layer, "The shutter must use its own closed layer.")
+	shutter.force_open()
+	TEST_ASSERT_EQUAL(shutter.generic_emissive_blocker?.layer, OPEN_DOOR_LAYER, "Reopening the shutter must lower its blocker.")
+	qdel(shutter)
+
+	var/obj/structure/machinery/light/floor/fixture = new(door_site)
+	fixture.UpdateOverlays()
+	TEST_ASSERT_EQUAL(fixture.blocks_emissive, EMISSIVE_BLOCK_NONE, "The floor fixture should disable blocking.")
+	TEST_ASSERT(!fixture.generic_emissive_blocker, "The fixture must not retain a map-preview blocker after initialization.")
+	for(var/image/overlay as anything in fixture.overlays)
+		if(overlay.plane == MUTATE_PLANE(EMISSIVE_PLANE, fixture))
+			TEST_ASSERT(overlay.icon_state != "floortube_example", "The map-preview blocker must also be absent from the attached overlays.")
+	qdel(fixture)
+	return TEST_PASS("Door blockers follow their owners and floor lights do not block themselves.")
 
 // ============================================================================
 
@@ -752,6 +921,157 @@
 #undef SUCCESS
 #undef FAILURE
 
+/datum/unit_test/item_offer
+	name = "MOB: Item offers require an available hand in the selected pair"
+	groups = list("mob")
+
+/datum/unit_test/item_offer/proc/click_offer(atom/movable/screen/item_offer/offer, params = "left=1")
+	offer.Click(null, null, params)
+
+/datum/unit_test/item_offer/start_test()
+	var/turf/origin = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(origin, "No test turf is available.")
+	var/mob/living/carbon/human/giver = new(origin)
+	var/mob/living/carbon/human/recipient = new(origin, SPECIES_VAURCA_BREEDER)
+	var/obj/item/stack/material/steel/full/item = new(origin)
+	var/obj/item/first = new(origin)
+	var/obj/item/second = new(origin)
+	TEST_ASSERT(giver.put_in_active_hand(item), "Could not hold the stack.")
+	TEST_ASSERT(recipient.select_held_item_slot(BP_R_HAND), "Could not select the primary pair.")
+	TEST_ASSERT(recipient.put_in_active_hand(first) && recipient.put_in_inactive_hand(second), "Could not fill the selected hands.")
+
+	giver.give(recipient)
+	var/atom/movable/screen/item_offer/offer = giver.item_offer
+	TEST_ASSERT(offer && (offer in giver.vis_contents), "Give did not display an offer.")
+	TEST_ASSERT(length(offer.filters) > length(item.filters), "The clickable offer lacked a highlight separate from the held stack.")
+	world.push_usr(recipient, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(giver.is_holding(item) && giver.item_offer == offer, "An empty hand outside the selected pair allowed a transfer.")
+
+	recipient.drop_from_inventory(second)
+	item.canremove = FALSE
+	world.push_usr(recipient, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(giver.is_holding(item), "An item that became non-removable was transferred.")
+	item.canremove = TRUE
+	giver.swap_hand()
+	world.push_usr(recipient, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(recipient.is_holding(item) && !giver.is_holding(item), "Clicking did not transfer the original stack.")
+	TEST_ASSERT_EQUAL(recipient.get_active_hand(), first, "The recipient's held item was displaced.")
+	TEST_ASSERT_EQUAL(item.amount, item.max_amount, "Giving split the stack.")
+	TEST_ASSERT(!giver.item_offer && !(offer in giver.vis_contents), "Accepting left a visible or pending offer.")
+
+	qdel(item)
+	qdel(first)
+	qdel(second)
+	qdel(giver)
+	qdel(recipient)
+	TEST_PASS("The recipient can take the original stack into a free hand of the selected pair.")
+	return TRUE
+
+/datum/unit_test/item_offer/snatch
+	name = "MOB: Hovering and snatching a public item offer"
+
+/datum/unit_test/item_offer/snatch/start_test()
+	var/turf/origin = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(origin, "No test turf is available.")
+	var/mob/living/carbon/human/giver = new(origin)
+	var/mob/living/carbon/human/recipient = new(origin)
+	var/mob/living/carbon/human/bystander = new(get_step(get_step(origin, EAST), EAST))
+	var/obj/item/storage/toolbox/item = new(origin)
+	TEST_ASSERT(giver.put_in_active_hand(item), "Could not hold the toolbox.")
+	giver.give(recipient)
+	var/atom/movable/screen/item_offer/offer = giver.item_offer
+	TEST_ASSERT(offer, "The toolbox offer did not appear.")
+	TEST_ASSERT_EQUAL(offer.plane, MUTATE_PLANE(GAME_PLANE, giver), "The offer was on the wrong plane for the giver's deck.")
+	for(var/mob/viewer in list(giver, recipient, bystander))
+		TEST_ASSERT(offer.available_to(viewer), "[viewer] could not hover over the offer.")
+	var/image/highlight = offer.create_highlight()
+	TEST_ASSERT_EQUAL(highlight.plane, offer.plane, "The hover glow was on a different plane from the offer.")
+	TEST_ASSERT(!highlight.maptext && length(highlight.filters) > length(item.filters), "Hovering should show a glow without text.")
+	TEST_ASSERT_EQUAL(highlight.loc, offer, "The hover redirected clicks to the giver instead of the offer.")
+	TEST_ASSERT_EQUAL(highlight.pixel_x, 0, "The hover applied the offer's horizontal offset twice.")
+	TEST_ASSERT_EQUAL(highlight.pixel_y, 0, "The hover applied the offer's vertical offset twice.")
+	var/offer_glow = offer.filters[length(offer.filters)]
+	var/hover_glow = highlight.filters[length(highlight.filters)]
+	TEST_ASSERT_EQUAL(offer_glow:color, "[COLOR_RED]cc", "The offer lost its soft red glow.")
+	TEST_ASSERT_EQUAL(hover_glow:color, COLOR_RED, "Hovering changed the glow away from red.")
+	qdel(highlight)
+	TEST_ASSERT(!offer.maptext && offer.mouse_opacity == MOUSE_OPACITY_ICON, "Hovering changed the shared offer.")
+
+	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(giver.is_holding(item) && giver.item_offer == offer, "A distant bystander took or cancelled the offer.")
+	bystander.forceMove(origin)
+	var/obj/item/first = new(origin)
+	var/obj/item/second = new(origin)
+	TEST_ASSERT(bystander.put_in_active_hand(first) && bystander.put_in_inactive_hand(second), "Could not fill the bystander's hands.")
+	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(giver.is_holding(item) && giver.item_offer == offer, "A bystander with full hands interrupted the offer.")
+	bystander.drop_from_inventory(second)
+	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer, "left=1;ctrl=1"))
+	TEST_ASSERT(giver.item_offer == offer, "A bystander could decline someone else's offer.")
+	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(bystander.is_holding(item) && !giver.is_holding(item) && !recipient.is_holding(item), "A bystander could not snatch the original toolbox.")
+	TEST_ASSERT(!giver.item_offer && !(offer in giver.vis_contents), "Snatching left the offer open.")
+
+	qdel(item)
+	qdel(first)
+	qdel(second)
+	qdel(giver)
+	qdel(recipient)
+	qdel(bystander)
+	TEST_PASS("Public offers glow without labels and can be snatched in reach with a free hand.")
+	return TRUE
+
+/datum/unit_test/item_offer/cleanup
+	name = "MOB: Help throws, cancelling offers and breaking reach"
+
+/datum/unit_test/item_offer/cleanup/start_test()
+	var/turf/origin = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(origin, "No test turf is available.")
+	var/mob/living/carbon/human/giver = new(origin)
+	var/mob/living/carbon/human/recipient = new(origin)
+	var/obj/item/pen/item = new(origin)
+	TEST_ASSERT(giver.put_in_active_hand(item), "Could not hold the pen.")
+	giver.a_intent = I_HELP
+	recipient.a_intent = I_HELP
+	giver.throw_item(recipient)
+	TEST_ASSERT(giver.item_offer && giver.is_holding(item), "A Help throw bypassed the offer.")
+	world.push_usr(giver, CALLBACK(src, PROC_REF(click_offer), giver.item_offer))
+	TEST_ASSERT(!giver.item_offer && giver.is_holding(item), "Clicking did not withdraw the offer.")
+
+	COOLDOWN_RESET(giver, item_offer_cooldown)
+	giver.give(recipient)
+	TEST_ASSERT(giver.item_offer, "Could not create the decline test offer.")
+	world.push_usr(recipient, CALLBACK(src, PROC_REF(click_offer), giver.item_offer, "left=1;ctrl=1"))
+	TEST_ASSERT(!giver.item_offer && giver.is_holding(item), "Declining failed to leave the pen with its owner.")
+
+	COOLDOWN_RESET(giver, item_offer_cooldown)
+	giver.give(recipient)
+	TEST_ASSERT(giver.item_offer, "Could not create the movement test offer.")
+	recipient.forceMove(get_step(get_step(origin, EAST), EAST))
+	TEST_ASSERT(!giver.item_offer && giver.is_holding(item), "An offer survived separation.")
+	recipient.forceMove(origin)
+	COOLDOWN_RESET(giver, item_offer_cooldown)
+	giver.give(recipient)
+	TEST_ASSERT(giver.item_offer, "Could not create the drop test offer.")
+	giver.drop_from_inventory(item)
+	TEST_ASSERT_NULL(giver.item_offer, "Dropping the item left the offer open.")
+	TEST_ASSERT(giver.put_in_active_hand(item), "Could not recover the pen.")
+	COOLDOWN_RESET(giver, item_offer_cooldown)
+	giver.give(recipient)
+	TEST_ASSERT(giver.item_offer, "Could not create the stow test offer.")
+	TEST_ASSERT(giver.transfer_to_slot(item, slot_l_ear_str), "Could not tuck the pen behind the ear.")
+	TEST_ASSERT_NULL(giver.item_offer, "Stowing the item on the same mob left the offer open.")
+	TEST_ASSERT(giver.transfer_to_slot(item, giver.get_active_held_item_slot()), "Could not retrieve the pen.")
+	recipient.throw_mode_on()
+	giver.throw_item(recipient)
+	TEST_ASSERT(!giver.item_offer && recipient.is_holding(item), "The mutual Help handoff failed.")
+
+	qdel(item)
+	qdel(giver)
+	qdel(recipient)
+	TEST_PASS("Withdrawing, declining, separating, dropping and stowing cancel offers. A ready recipient still catches a Help throw.")
+	return TRUE
+
 /datum/unit_test/hand_slot_lifecycle
 	name = "MOB: Hand slots preserve equipment and survive removal"
 	groups = list("mob")
@@ -877,17 +1197,45 @@
 	TEST_ASSERT(T, "No test turf is available.")
 	var/mob/living/carbon/human/user = new(T)
 	var/mob/living/carbon/human/victim = new(T)
+	var/datum/component/drift/old_drift = victim.AddComponent(/datum/component/drift, EAST)
+	TEST_ASSERT(!QDELETED(old_drift), "Could not establish an existing drift loop.")
 	var/obj/item/grab/grip = user.make_grab(victim, /singleton/grab/normal/passive)
 	TEST_ASSERT(!QDELETED(grip), "Could not establish the passive grip.")
+	TEST_ASSERT(QDELETED(old_drift) && !victim.GetComponent(/datum/component/drift), "Catching a drifting victim did not stop its loop.")
+	TEST_ASSERT(SEND_SIGNAL(victim, COMSIG_MOVABLE_SPACEMOVE, NORTHEAST, TRUE) & COMSIG_MOVABLE_STOP_SPACEMOVE, "A held victim was allowed to drift independently.")
+	var/obj/item/grab/reciprocal = victim.make_grab(user, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(reciprocal) && !QDELETED(grip), "Mutual passive holds were not preserved.")
 	victim.weakened = 2
 	victim.update_canmove()
 	TEST_ASSERT(!victim.canmove && victim.lying, "A passive grip bypassed knockdown and movement restrictions.")
+	TEST_ASSERT(QDELETED(reciprocal), "Knockdown did not release the victim's outgoing grip.")
 	victim.weakened = 0
 	victim.resting = FALSE
 	victim.update_canmove()
 	TEST_ASSERT(victim.canmove && !victim.lying, "A passive grip preserved stale knockdown effects.")
+	reciprocal = victim.make_grab(user, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(reciprocal) && !QDELETED(grip), "Could not reestablish mutual passive holds after knockdown.")
+	TEST_ASSERT(grip.transfer(/singleton/grab/normal/struggle), "Could not tighten the mutual passive hold.")
+	TEST_ASSERT(!QDELETED(reciprocal) && victim.is_holding(reciprocal), "An earlier grab stage forcibly released the victim's grip.")
+	var/obj/item/non_removable_item = new(T)
+	non_removable_item.canremove = FALSE
+	TEST_ASSERT(victim.put_in_inactive_hand(non_removable_item), "Could not equip the non-removable item.")
 	TEST_ASSERT(grip.transfer(/singleton/grab/normal/neck), "Could not enter a chokehold.")
 	TEST_ASSERT(victim.restrained() && !victim.canmove, "A chokehold did not immediately restrain the victim.")
+	grip.current_grab.process_effect(grip)
+	TEST_ASSERT(QDELETED(reciprocal) && !length(victim.get_active_grabs()), "A chokehold did not release the victim's outgoing grab.")
+	TEST_ASSERT(victim.is_holding(non_removable_item), "A chokehold bypassed an ordinary item's unequip restriction.")
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "Dropping the victim's outgoing grip released the incoming chokehold.")
+	// Bypass creation checks to simulate acquiring another grip during strangling.
+	reciprocal = new(victim, user, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(reciprocal), "Could not construct the stranglehold fixture.")
+	TEST_ASSERT(grip.transfer(/singleton/grab/normal/kill), "Could not enter a stranglehold.")
+	grip.choking = TRUE
+	grip.current_grab.process_effect(grip)
+	TEST_ASSERT(QDELETED(reciprocal) && !length(victim.get_active_grabs()), "An active stranglehold did not release a newly acquired grab.")
+	TEST_ASSERT(victim.is_holding(non_removable_item), "An active stranglehold bypassed an ordinary item's unequip restriction.")
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "Releasing the victim's grab released the incoming stranglehold.")
+	qdel(non_removable_item)
 	TEST_ASSERT(grip.transfer(/singleton/grab/normal/passive), "Could not relax the grip.")
 	TEST_ASSERT(!victim.restrained() && victim.canmove, "Relaxing the grip left stale restraint or movement restrictions.")
 	grip.transfer(/singleton/grab/normal/aggressive)
@@ -895,6 +1243,14 @@
 	qdel(grip)
 	TEST_ASSERT(victim.canmove && !victim.restrained(), "Releasing the grip did not immediately restore movement.")
 	TEST_ASSERT(!length(victim.grabbed_by), "The released grip remained in the victim's incoming grips.")
+	TEST_ASSERT(!(SEND_SIGNAL(victim, COMSIG_MOVABLE_SPACEMOVE, EAST, TRUE) & COMSIG_MOVABLE_STOP_SPACEMOVE), "Releasing the grab left its drift blocker registered.")
+	var/datum/component/drift/self_drift = user.AddComponent(/datum/component/drift, EAST)
+	grip = user.make_grab(user, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the self-grab fixture.")
+	TEST_ASSERT(!QDELETED(self_drift), "A self-grab stopped its owner's drift loop.")
+	TEST_ASSERT(!(SEND_SIGNAL(user, COMSIG_MOVABLE_SPACEMOVE, EAST, TRUE) & COMSIG_MOVABLE_STOP_SPACEMOVE), "A self-grab could be used to brake in space.")
+	qdel(grip)
+	qdel(self_drift)
 	qdel(victim)
 	qdel(user)
 	TEST_PASS("Passive grips preserve natural posture and restrictive grips update immediately on entry and exit.")
@@ -926,7 +1282,7 @@
 	return TRUE
 
 /datum/unit_test/grab_participant_deletion
-	name = "MOB: Deleting a grabbed participant releases the occupied hand"
+	name = "MOB: Grab cleanup releases hands on participant deletion or invalid movement"
 	groups = list("mob")
 
 /datum/unit_test/grab_participant_deletion/start_test()
@@ -947,7 +1303,57 @@
 	TEST_ASSERT(QDELETED(grip), "Deleting the grabber left the grip alive.")
 	TEST_ASSERT(!QDELETED(target) && !length(target.grabbed_by), "Deleting the grabber destroyed its target or left a stale incoming grip.")
 	qdel(target)
-	TEST_PASS("Participant deletion immediately releases the hand and removes the active grip.")
+	var/obj/structure/machinery/disposal/small/bin = new(T)
+	for(var/release_mode in list("move_to_floor", "move_to_disposal", "drop_into_disposal", "move_without_slot", "equip_other_holder"))
+		user = new(T)
+		target = new(T)
+		grip = user.make_grab(target, /singleton/grab/simple)
+		TEST_ASSERT(!QDELETED(grip), "Could not establish the [release_mode] fixture.")
+		switch(release_mode)
+			if("move_to_floor")
+				grip.forceMove(T)
+			if("move_to_disposal")
+				TEST_ASSERT(bin.attackby(grip, user), "Direct disposal attackby did not consume the grab interaction.")
+				TEST_ASSERT(!QDELETED(grip) && user.is_holding(grip), "Direct disposal attackby inserted an object grab token.")
+				grip.forceMove(bin)
+			if("drop_into_disposal")
+				user.drop_from_inventory(grip, bin)
+			if("move_without_slot")
+				user.u_equip(grip)
+				grip.forceMove(user)
+			if("equip_other_holder")
+				var/mob/living/carbon/human/recipient = new(T)
+				TEST_ASSERT(!recipient.put_in_active_hand(grip), "Equipping a grab onto another holder reported success.")
+				TEST_ASSERT_NULL(recipient.get_active_hand(), "Equipping a grab onto another holder left a deleted token in their hand.")
+				qdel(recipient)
+		TEST_ASSERT(QDELETED(grip), "[release_mode] left its grip alive until a later life tick.")
+		TEST_ASSERT_NULL(grip.loc, "[release_mode] left a grab token in the world.")
+		TEST_ASSERT_NULL(user.get_active_hand(), "[release_mode] left a phantom grip in the hand.")
+		TEST_ASSERT(!length(target.grabbed_by) && !length(user.get_active_grabs()), "[release_mode] left stale grab references.")
+		TEST_ASSERT_EQUAL(target.loc, T, "[release_mode] moved the grabbed target unexpectedly.")
+		TEST_ASSERT(!grip.forceMove(bin), "A stale movement reference resurrected a deleted grab.")
+		TEST_ASSERT(!user.put_in_active_hand(grip), "A deleted grab could be equipped again.")
+		TEST_ASSERT_NULL(grip.loc, "A stale movement or equip reference returned a grab to the world.")
+		qdel(target)
+		qdel(user)
+	user = new(T)
+	var/mob/living/carbon/human/victim = new(T)
+	grip = user.make_grab(victim, /singleton/grab/normal/passive)
+	TEST_ASSERT(!QDELETED(grip), "Could not establish the rejected disposal fixture.")
+	TEST_ASSERT(grip.resolve_attackby(bin, user), "A rejected disposal insertion fell through to ordinary item insertion.")
+	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "A rejected disposal insertion released the held grip.")
+	TEST_ASSERT_EQUAL(victim.loc, T, "An oversized victim was placed in the small disposal.")
+	TEST_ASSERT(!(grip in bin.contents), "A rejected disposal insertion placed the grab token in the bin.")
+	TEST_ASSERT(grip.transfer(/singleton/grab/normal/neck), "Could not establish a throwable grip.")
+	TEST_ASSERT_EQUAL(grip.throw_held(), victim, "A valid throw did not resolve to the grabbed mob.")
+	user.u_equip(grip)
+	TEST_ASSERT_NULL(grip.throw_held(), "An unheld grab still returned a victim to throw.")
+	TEST_ASSERT(QDELETED(grip) && isnull(grip.loc), "Throw validation left an unheld grab alive.")
+	TEST_ASSERT(!length(victim.grabbed_by) && victim.canmove, "Throw validation left stale restraints.")
+	qdel(victim)
+	qdel(user)
+	qdel(bin)
+	TEST_PASS("Deletion and invalid movement clean up grabs immediately, and disposal insertion never inserts grab tokens.")
 	return TRUE
 
 /datum/unit_test/grab_stale_resistance
@@ -992,17 +1398,130 @@
 	TEST_ASSERT(grip.complete_fireman_carry(), "A valid two-hand carry failed its buckle permission check.")
 	TEST_ASSERT_EQUAL(victim.buckled_to, user, "The passenger did not buckle to the carrier.")
 	TEST_ASSERT_EQUAL(user.buckled, victim, "The carrier did not record the passenger.")
+	TEST_ASSERT(istype(victim.alerts[ALERT_BUCKLED], /atom/movable/screen/alert/buckled), "Carrying did not show the buckle alert.")
+	user.set_surface_elevation(user.surface_elevation + 8)
+	TEST_ASSERT_EQUAL(victim.surface_elevation, user.surface_elevation, "The passenger did not inherit the carrier's height.")
 	TEST_ASSERT_EQUAL(length(user.get_held_items()), 2, "The carry did not occupy both hands.")
 	TEST_ASSERT_EQUAL(length(user.get_active_grabs()), 1, "The supporting hand was counted as a separate grab.")
 	TEST_ASSERT(grip.transfer(/singleton/grab/normal/passive), "Could not relax the carry grip.")
 	TEST_ASSERT_NULL(victim.buckled_to, "Leaving the carry left the passenger buckled.")
 	TEST_ASSERT_NULL(user.buckled, "Leaving the carry left a phantom passenger on the carrier.")
+	TEST_ASSERT_NULL(victim.alerts[ALERT_BUCKLED], "Leaving the carry retained the buckle alert.")
+	TEST_ASSERT_EQUAL(victim.surface_elevation, T.get_surface_elevation(), "Leaving the carry did not restore walking elevation.")
 	TEST_ASSERT_EQUAL(length(user.get_active_grabs()), 1, "Leaving the carry did not release its support hand.")
 	TEST_ASSERT(user.is_holding(grip) && victim.canmove, "Leaving the carry destroyed the main grip or retained movement restrictions.")
 	qdel(grip)
 	qdel(victim)
 	qdel(user)
 	TEST_PASS("A carry requires both hand grips and releases its support grip and buckle when relaxed.")
+	return TRUE
+
+/datum/unit_test/buckle_support_elevation
+	name = "MOB: Buckled patients use their support's elevation"
+	groups = list("mob")
+
+/datum/unit_test/buckle_support_elevation/start_test()
+	var/turf/test_turf = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(test_turf, "No test turf is available.")
+	var/mob/living/carbon/human/patient = new(test_turf)
+	var/obj/structure/machinery/optable/robotics/chair = new(test_turf)
+	TEST_ASSERT_NULL(chair.find_patient(), "The machinery chair recognized an unbuckled passerby as a patient.")
+	var/obj/structure/machinery/optable/table = new(test_turf)
+	var/obj/structure/bed/roller/roller = new(test_turf)
+	var/obj/structure/closet/body_bag/bag = new(test_turf)
+	var/walking_height = test_turf.get_surface_elevation()
+	var/original_table_height = table.surface_height
+
+	patient.resting = TRUE
+	patient.update_canmove()
+	table.suppressing = TRUE
+	table.check_occupant(1)
+	TEST_ASSERT_NULL(table.get_valid_occupant(), "The operating table accepted an unbuckled patient who was lying down.")
+	TEST_ASSERT(!table.suppressing, "The neural suppressor remained active without a buckled patient.")
+
+	patient.resting = FALSE
+	patient.update_canmove()
+	patient.anchored = TRUE
+	TEST_ASSERT(!table.take_occupant(patient, patient), "The operating table accepted a patient it could not buckle.")
+	TEST_ASSERT(!patient.lying, "The operating table laid the patient down before buckling succeeded.")
+	patient.anchored = FALSE
+
+	TEST_ASSERT(table.take_occupant(patient, patient), "The operating table rejected the patient.")
+	TEST_ASSERT_EQUAL(patient.buckled_to, table, "Placing the patient did not buckle them to the operating table.")
+	TEST_ASSERT(patient.lying, "The operating table did not lay the patient down after buckling.")
+	TEST_ASSERT_EQUAL(table.get_valid_occupant(), patient, "The operating table did not register the secured patient.")
+	TEST_ASSERT_EQUAL(patient.surface_elevation, table.surface_height, "The table did not retain its surface height when buckled.")
+	TEST_ASSERT(table.vv_edit_var(NAMEOF(table, surface_height), 16), "View Variables rejected a valid table height.")
+	TEST_ASSERT_EQUAL(patient.surface_elevation, 16, "Editing the table height did not update its buckled patient.")
+	TEST_ASSERT(table.vv_edit_var(NAMEOF(table, surface_height), original_table_height), "View Variables could not restore the table height.")
+	table.suppressing = TRUE
+	table.unbuckle()
+	TEST_ASSERT_NULL(table.get_valid_occupant(), "The operating table kept its released patient registered.")
+	TEST_ASSERT(!table.suppressing, "The neural suppressor stayed on after unbuckling.")
+	TEST_ASSERT(chair.buckle(patient, patient), "The machinery chair rejected the patient.")
+	TEST_ASSERT_EQUAL(chair.get_valid_occupant(), patient, "The machinery chair did not register its buckled patient.")
+	TEST_ASSERT_EQUAL(patient.surface_elevation, 0, "The machinery chair lifted its patient to the neighboring table.")
+	chair.unbuckle()
+	TEST_ASSERT_NULL(chair.get_valid_occupant(), "The machinery chair retained a released patient.")
+
+	TEST_ASSERT(roller.buckle(bag), "The roller bed rejected a body bag.")
+	TEST_ASSERT_EQUAL(bag.surface_elevation, 9, "The roller bed did not lift its occupant.")
+	TEST_ASSERT_EQUAL(patient.surface_elevation, walking_height, "The roller bed's lift changed the walking surface.")
+	roller.unbuckle()
+	TEST_ASSERT_EQUAL(bag.surface_elevation, 0, "The roller bed left its unloaded body bag elevated.")
+
+	qdel(bag)
+	qdel(roller)
+	qdel(table)
+	qdel(chair)
+	qdel(patient)
+	TEST_PASS("Buckled height follows the support and the roller bed lifts only its occupant.")
+	return TRUE
+
+/obj/vehicle/buckle_rollback_test
+	var/reject_rider = TRUE
+
+/obj/vehicle/buckle_rollback_test/buckle(atom/movable/buckling_atom, mob/user)
+	. = ..()
+	if(reject_rider)
+		return FALSE
+
+/datum/unit_test/vehicle_load_buckle_rollback
+	name = "MOB: Failed vehicle buckling restores the rider"
+	groups = list("mob")
+
+/datum/unit_test/vehicle_load_buckle_rollback/start_test()
+	var/turf/vehicle_turf = get_turf(pick(GLOB.tdome1))
+	var/turf/rider_turf = get_step(vehicle_turf, NORTH)
+	TEST_ASSERT(vehicle_turf && rider_turf, "Adjacent test turfs are required.")
+	var/obj/vehicle/buckle_rollback_test/vehicle = new(vehicle_turf)
+	var/mob/living/carbon/human/rider = new(rider_turf)
+	rider.set_dir(WEST)
+	rider.facing_dir = WEST
+	rider.pixel_x = 3
+	rider.pixel_y = -2
+	rider.layer = MOB_LAYER + 0.1
+	var/original_layer = rider.layer
+
+	TEST_ASSERT(!vehicle.load(rider), "The vehicle reported that a rejected rider loaded.")
+	TEST_ASSERT_NULL(vehicle.load, "The vehicle retained the rejected load.")
+	TEST_ASSERT_NULL(vehicle.buckled, "The vehicle retained a buckle after the failed load.")
+	TEST_ASSERT_NULL(rider.buckled_to, "The rejected rider remained buckled.")
+	TEST_ASSERT_NULL(rider.alerts[ALERT_BUCKLED], "The rejected rider retained the buckle alert.")
+	TEST_ASSERT_EQUAL(rider.loc, rider_turf, "The rejected rider was not returned to their starting turf.")
+	TEST_ASSERT(!rider.anchored, "The rejected rider remained anchored.")
+	TEST_ASSERT_EQUAL(rider.dir, WEST, "The rejected rider did not regain their original direction.")
+	TEST_ASSERT_EQUAL(rider.facing_dir, WEST, "The rejected rider lost their facing lock.")
+	TEST_ASSERT_EQUAL(rider.layer, original_layer, "The rejected rider's original layer was lost.")
+	TEST_ASSERT_EQUAL(rider.pixel_x, 3, "The rejected rider's horizontal offset was lost.")
+	TEST_ASSERT_EQUAL(rider.pixel_y, -2, "The rejected rider's vertical offset was lost.")
+
+	vehicle.reject_rider = FALSE
+	TEST_ASSERT(vehicle.load(rider), "The vehicle could not load the rider after rollback.")
+	TEST_ASSERT_EQUAL(rider.buckled_to, vehicle, "The successful retry did not buckle the rider.")
+	qdel(vehicle)
+	qdel(rider)
+	TEST_PASS("A failed rider buckle rolls back the load and allows a successful retry.")
 	return TRUE
 
 // Extra slots exist only in this fixture; playable species keep their current hand counts.
@@ -1262,7 +1781,7 @@
 	anchored = TRUE
 
 /datum/unit_test/grab_vertical_movement
-	name = "MOB: Vertical grabs follow once, respect obstacles, and handle chains"
+	name = "MOB: Hoists, anchored restraints, vertical grabs, and space swaps"
 	groups = list("mob")
 	map_path = list("runtime")
 	var/list/movement_test_atoms
@@ -1277,18 +1796,22 @@
 			break
 	TEST_ASSERT(upper, "No connected decks are available.")
 	var/turf/side_lower = get_step(lower, EAST)
+	var/turf/north_lower = get_step(lower, NORTH)
+	var/turf/diagonal_lower = get_step(side_lower, NORTH)
 	var/turf/side_upper = GET_TURF_ABOVE(side_lower)
 	TEST_ASSERT(side_upper, "No neighboring vertical crossing is available.")
 	// East-facing stairs also open the tile above their western bound.
 	var/turf/west_upper = GET_TURF_ABOVE(get_step(lower, WEST))
-	var/list/original_types = list(lower.type, upper.type, side_lower.type, side_upper.type, west_upper.type)
+	var/list/original_types = list(lower.type, upper.type, side_lower.type, side_upper.type, west_upper.type, north_lower.type, diagonal_lower.type)
 	lower = lower.ChangeTurf(/turf/space)
 	upper = upper.ChangeTurf(/turf/space)
 	side_lower = side_lower.ChangeTurf(/turf/space)
 	side_upper = side_upper.ChangeTurf(/turf/space)
+	north_lower = north_lower.ChangeTurf(/turf/space)
+	diagonal_lower = diagonal_lower.ChangeTurf(/turf/space)
 	movement_test_atoms = list()
 	// Always clean up and restore the test turfs, even when an assertion fails.
-	var/result = check_movement(lower, upper, side_lower, side_upper)
+	var/result = check_space_swap(lower, side_lower, diagonal_lower) && check_movement(lower, upper, side_lower, side_upper)
 	for(var/atom/movable/AM as anything in movement_test_atoms)
 		if(!QDELETED(AM))
 			qdel(AM)
@@ -1298,11 +1821,124 @@
 	side_lower.ChangeTurf(original_types[3])
 	side_upper.ChangeTurf(original_types[4])
 	west_upper.ChangeTurf(original_types[5])
+	north_lower.ChangeTurf(original_types[6])
+	diagonal_lower.ChangeTurf(original_types[7])
 	if(result)
-		TEST_PASS("Vertical following runs once per target, respects both turfs and obstacles, and terminates at cycles.")
+		TEST_PASS("Hoists and anchored restraints suspend and release loads correctly, while grabs follow across decks and preserve space swaps without drifting.")
 	return result
 
+/datum/unit_test/grab_vertical_movement/proc/check_space_swap(turf/start, turf/destination, turf/diagonal)
+	for(var/prone in list(FALSE, TRUE))
+		var/mob/living/carbon/human/holder = new(start)
+		var/mob/living/carbon/human/passer = new(destination)
+		var/mob/living/carbon/human/victim = new(diagonal)
+		movement_test_atoms += list(holder, passer, victim)
+		holder.a_intent = I_HELP
+		passer.a_intent = I_HELP
+		victim.handcuffed = new /obj/item/handcuffs(victim)
+		if(prone)
+			victim.Weaken(10)
+		victim.density = !prone
+		var/obj/item/grab/grip = holder.make_grab(victim, /singleton/grab/normal/passive)
+		TEST_ASSERT(!QDELETED(grip), "Could not establish the diagonal space grip.")
+		TEST_ASSERT(!victim.has_gravity(), "The swap fixture requires zero gravity.")
+		TEST_ASSERT(!victim.newtonian_move(NORTHEAST), "A held victim started drifting before the swap.")
+		TEST_ASSERT(holder.can_swap_with(passer) && holder.swap_with_grabs(passer), "Could not swap past another person while holding a diagonal victim.")
+		holder.handle_grabs_after_move(start, EAST, holder.glide_size)
+		TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "The space swap broke the victim's grab.")
+		if(prone)
+			TEST_ASSERT(step(victim, NORTHEAST), "The prone victim's diagonal follow step failed.")
+			TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "The diagonal follow step broke the grab.")
+		TEST_ASSERT_NULL(victim.GetComponent(/datum/component/drift), "The space swap or diagonal follow started an independent drift loop.")
+		qdel(holder)
+		qdel(passer)
+		qdel(victim)
+	var/obj/item/grab_movement_test/free_target = new(start)
+	movement_test_atoms += free_target
+	for(var/list/route in list(
+		list(start, NORTHEAST),
+		list(diagonal, SOUTHWEST),
+		list(destination, NORTHWEST),
+		list(get_step(start, NORTH), SOUTHEAST),
+	))
+		free_target.forceMove(route[1])
+		TEST_ASSERT(step(free_target, route[2]), "An unheld target's diagonal step failed.")
+		var/datum/component/drift/free_drift = free_target.GetComponent(/datum/component/drift)
+		TEST_ASSERT(free_drift?.drifting_loop?.direction == route[2], "A diagonal step passed an angle instead of a direction to space drift.")
+		qdel(free_drift)
+	qdel(free_target)
+	return TRUE
+
 /datum/unit_test/grab_vertical_movement/proc/check_movement(turf/lower, turf/upper, turf/side_lower, turf/side_upper)
+	upper = upper.ChangeTurf(/turf/simulated/open)
+	side_upper = side_upper.ChangeTurf(/turf/simulated/open)
+	for(var/load_type in list(/obj/item, /mob/living/carbon/human, /mob/living/silicon/robot))
+		var/obj/structure/hoist/hoist = new(upper, EAST)
+		var/atom/movable/load = new load_type(side_lower)
+		movement_test_atoms += list(hoist, load)
+		hoist.source_hook.forceMove(side_lower)
+		TEST_ASSERT(hoist.attach_hoistee(load, null), "Could not clamp the [load_type] load.")
+		TEST_ASSERT(hoist.move_dir(UP), "Could not raise the [load_type] load.")
+		TEST_ASSERT_EQUAL(load.loc, side_upper, "The hoist left its load below the raised clamp.")
+		TEST_ASSERT(!load.can_fall(side_lower), "The clamped [load_type] load could fall immediately after being raised.")
+		// Model the falling subsystem removing a supported load from its queue.
+		SSfalling.falling -= load
+		load.multiz_falling = FALSE
+		hoist.release_hoistee()
+		TEST_ASSERT(!load.anchored && !load.buckled_to && load.can_fall(side_lower), "Detaching the [load_type] load left it suspended.")
+		TEST_ASSERT(load in SSfalling.falling, "Detaching the [load_type] load did not resume falling checks.")
+		if(ismob(load))
+			TEST_ASSERT(hoist.attach_hoistee(load, null), "Could not reclamp the [load_type] load.")
+			hoist.source_hook.unbuckle()
+			TEST_ASSERT(!hoist.hoistee && !load.anchored && !load.buckled_to, "Self-unbuckling left a load clamped or anchored.")
+		qdel(hoist)
+		qdel(load)
+	for(var/release_mode in list("detach", "move_load", "delete_hook", "delete_hoist", "break_hoist", "delete_load"))
+		var/obj/structure/hoist/hoist = new(upper, EAST)
+		// This type starts anchored, but this particular load was unanchored before use.
+		var/obj/grab_movement_blocker/load = new(side_lower)
+		load.anchored = FALSE
+		movement_test_atoms += list(hoist, load)
+		hoist.source_hook.forceMove(side_lower)
+		TEST_ASSERT(hoist.attach_hoistee(load, null) && hoist.move_dir(UP), "Could not raise the [release_mode] fixture.")
+		SSfalling.falling -= load
+		load.multiz_falling = FALSE
+		switch(release_mode)
+			if("detach")
+				hoist.release_hoistee()
+			if("move_load")
+				load.forceMove(upper)
+			if("delete_hook")
+				qdel(hoist.source_hook)
+			if("delete_hoist")
+				qdel(hoist)
+			if("break_hoist")
+				hoist.break_hoist()
+			if("delete_load")
+				qdel(load)
+		if(!QDELETED(hoist))
+			TEST_ASSERT_NULL(hoist.hoistee, "[release_mode] left a stale hoist load.")
+		if(!QDELETED(load))
+			TEST_ASSERT(!load.anchored && load.can_fall(GET_TURF_BELOW(get_turf(load))), "[release_mode] restored the type's anchoring instead of the load's previous state.")
+			TEST_ASSERT(load in SSfalling.falling, "[release_mode] left an unsupported load outside falling checks.")
+		qdel(hoist)
+		qdel(load)
+	var/obj/structure/bed/stool/chair/restraint = new(side_upper)
+	var/mob/living/carbon/human/occupant = new(side_upper)
+	movement_test_atoms += list(restraint, occupant)
+	TEST_ASSERT(restraint.buckle(occupant), "Could not buckle the anchored-restraint fixture.")
+	TEST_ASSERT(!occupant.anchored && !occupant.can_fall(side_lower), "A buckled occupant could fall away from an anchored restraint.")
+	restraint.anchored = FALSE
+	TEST_ASSERT(occupant.can_fall(side_lower), "An unanchored restraint provided false support.")
+	restraint.anchored = TRUE
+	SSfalling.falling -= occupant
+	occupant.multiz_falling = FALSE
+	restraint.unbuckle()
+	TEST_ASSERT(occupant.can_fall(side_lower) && (occupant in SSfalling.falling), "Unbuckling from an anchored restraint did not resume falling.")
+	qdel(restraint)
+	qdel(occupant)
+	upper = upper.ChangeTurf(/turf/space)
+	side_upper = side_upper.ChangeTurf(/turf/space)
 	var/mob/living/carbon/human/user = new(lower)
 	var/obj/item/grab_movement_test/target = new(side_lower)
 	movement_test_atoms += list(user, target)
@@ -1427,6 +2063,189 @@
 	TEST_ASSERT_EQUAL(passenger.carry_moves, 1, "The staircase moved an attached passenger again.")
 	TEST_ASSERT(!QDELETED(grip) && grip.validate_grab(), "The stair ascent broke the carry.")
 	return TRUE
+
+/datum/unit_test/mech_stair_ascent
+	name = "MOB: Piloted mechs climb stairs onto clear landings"
+	groups = list("map", "mob")
+	map_path = list("runtime")
+
+/datum/unit_test/mech_stair_ascent/start_test()
+	var/area/hall = locate(/area/runtime/floor_one/main)
+	var/obj/structure/stairs/staircase = locate() in hall
+	TEST_ASSERT(staircase, "No staircase found in the lower hallway.")
+	var/turf/top_step = get_turf(staircase)
+	var/turf/landing = get_step(GET_TURF_ABOVE(top_step), staircase.dir)
+	TEST_ASSERT(istype(landing, /turf/simulated/floor), "The stairs need a solid upper landing.")
+
+	var/mob/living/heavy_vehicle/premade/ripley/loader/mech = new(get_step(top_step, REVERSE_DIR(staircase.dir)))
+	var/mob/living/carbon/human/pilot = new(mech.loc)
+	mech.hatch_closed = FALSE
+	mech.power = MECH_POWER_ON
+	mech.set_dir(staircase.dir)
+	var/boarded = mech.enter(pilot, instant = TRUE)
+
+	// Forward throttle follows the mech's facing, regardless of the stair direction.
+	mech.relaymove(pilot, NORTH)
+	var/reached_top = mech.loc == top_step
+	var/obj/grab_movement_blocker/blocker = new(landing)
+	mech.next_mecha_move = 0
+	mech.relaymove(pilot, NORTH)
+	var/stayed_on_stairs = mech.loc == top_step
+	qdel(blocker)
+
+	mech.next_mecha_move = 0
+	mech.relaymove(pilot, NORTH)
+	var/ascended = mech.loc == landing
+	var/pilot_aboard = pilot.loc == mech && (pilot in mech.pilots)
+	qdel(mech)
+	qdel(pilot)
+
+	var/obj/vehicle/unicycle/cycle = new(top_step)
+	cycle.set_dir(staircase.dir)
+	var/cycle_ascended = staircase.stair_ascend(cycle) && cycle.loc == landing
+	var/turf/opening = GET_TURF_ABOVE(top_step)
+	var/cycle_can_fall = cycle.can_fall(top_step, opening)
+	cycle.flying = TRUE
+	var/flying_can_fall = cycle.can_fall(top_step, opening)
+	qdel(cycle)
+
+	TEST_ASSERT(cycle_ascended, "An ordinary vehicle could not ascend onto a solid landing.")
+	TEST_ASSERT(cycle_can_fall && !flying_can_fall, "An ordinary vehicle ignored the opening or its flight state.")
+	TEST_ASSERT(boarded, "The pilot could not enter the loader.")
+	TEST_ASSERT(reached_top, "The loader could not drive onto the top step.")
+	TEST_ASSERT(stayed_on_stairs, "The loader moved through a blocked landing.")
+	TEST_ASSERT(ascended, "The loader could not ascend onto the cleared landing.")
+	TEST_ASSERT(pilot_aboard, "The pilot was lost during the ascent.")
+	return TEST_PASS("The loader and its pilot ascended once the landing was clear.")
+
+/datum/unit_test/mech_controls
+	name = "MOB: Mech controls respect thrusters, charge, turn delays and damage types"
+	groups = list("map", "mob")
+	map_path = list("runtime")
+	priority = 1100 // Run timed interactions after the checks of the initial map layout.
+
+/datum/unit_test/mech_controls/start_test()
+	var/area/hall = locate(/area/runtime/floor_one/main)
+	var/obj/structure/stairs/staircase = locate() in hall
+	TEST_ASSERT(staircase, "No staircase found in the lower hallway.")
+	var/turf/below = get_turf(staircase)
+	var/turf/simulated/open/opening = GET_TURF_ABOVE(below)
+	TEST_ASSERT(istype(opening) && opening.is_hole, "No opening above the staircase.")
+	var/mob/living/heavy_vehicle/premade/light/salvage/mech = new(get_step(opening, staircase.dir))
+	var/mob/living/carbon/human/pilot = new(mech.loc)
+	pilot.disconnect_time = world.realtime
+	var/result = check_controls(mech, pilot, below, opening)
+	qdel(mech)
+	qdel(pilot)
+	if(result)
+		TEST_PASS("The salvage mech respected power, turning, hover and damage checks.")
+	return result
+
+/datum/unit_test/mech_controls/proc/check_controls(mob/living/heavy_vehicle/mech, mob/living/carbon/human/pilot, turf/below, turf/simulated/open/opening)
+	mech.hatch_closed = FALSE
+	TEST_ASSERT(mech.enter(pilot, instant = TRUE), "The pilot could not board the salvage mech.")
+	var/obj/item/cell/cell = mech.body.cell
+	mech.body.cell = null
+	mech.toggle_power(pilot)
+	mech.body.cell = cell
+	TEST_ASSERT_EQUAL(mech.power, MECH_POWER_OFF, "The mech started without a cell.")
+	cell.charge = 1
+	mech.toggle_power(pilot)
+	TEST_ASSERT(!mech.hud_power_control.toggled && mech.power == MECH_POWER_OFF, "Low charge indicated a successful startup.")
+	TEST_ASSERT(mech.can_fall(below, opening), "The powered-off thrusters stopped a fall.")
+
+	cell.charge = cell.maxcharge
+	mech.toggle_power(pilot)
+	TEST_ASSERT(mech.hud_power_control.toggled && mech.power == MECH_POWER_ON, "The charged mech failed to start.")
+	cell.charge = 1
+	TEST_ASSERT(mech.can_fall(below, opening), "Undercharged thrusters stopped a fall.")
+	var/arm_cost = mech.arms.power_use * CELLRATE
+	TEST_ASSERT(!mech.checked_use_cell(arm_cost), "Undercharged manipulators could operate.")
+	cell.charge = cell.maxcharge
+	TEST_ASSERT(mech.checked_use_cell(arm_cost), "Charged manipulators could not operate.")
+	TEST_ASSERT_EQUAL(cell.charge, cell.maxcharge - arm_cost, "The manipulators drew the wrong charge.")
+	var/before_hover = cell.charge
+	TEST_ASSERT(!mech.can_fall(below, opening), "Working thrusters failed to arrest a fall.")
+	TEST_ASSERT_EQUAL(cell.charge, before_hover - (mech.legs.power_use * CELLRATE) / 2, "Hovering drew the wrong charge.")
+
+	mech.set_dir(EAST)
+	var/turf/start = get_turf(mech)
+	pilot.facedir(NORTH)
+	TEST_ASSERT(mech.dir == NORTH && mech.loc == start, "Facing north applied throttle or failed to turn.")
+	TEST_ASSERT_EQUAL(mech.next_mecha_turn, world.time + mech.legs.turn_delay, "Movement delay overrode the faster turn delay.")
+	mech.next_mecha_turn = 0
+	pilot.facedir(SOUTH)
+	TEST_ASSERT(mech.dir == SOUTH && mech.loc == start, "Facing south applied reverse throttle or failed to turn.")
+
+	mech.adjustFireLoss(5, mech.arms)
+	mech.adjustBruteLoss(3)
+	TEST_ASSERT_EQUAL(mech.arms.burn_damage, 5, "Targeted burns did not damage the wiring.")
+	TEST_ASSERT_EQUAL(mech.getBruteLoss(), 3, "Untargeted impacts did not inflict brute damage.")
+	mech.forceMove(opening)
+	var/deadline = world.time + 5 SECONDS
+	UNTIL(!mech.multiz_falling || world.time >= deadline)
+	TEST_ASSERT(mech.loc == opening && !mech.multiz_falling, "The powered mech did not stabilize over the opening.")
+	QDEL_NULL(mech.legs.motivator)
+	TEST_ASSERT(mech.can_fall(below, opening), "Thrusters without an actuator stopped a fall.")
+	deadline = world.time + 5 SECONDS
+	UNTIL(mech.loc != opening || world.time >= deadline)
+	TEST_ASSERT_EQUAL(mech.loc, below, "The stationary mech remained suspended after losing its actuator.")
+	return TRUE
+
+/datum/unit_test/mech_hardpoints
+	name = "MOB: Mech hardpoints preserve equipment on rejected or interrupted changes"
+	groups = list("map", "mob")
+	map_path = list("runtime")
+	priority = 1100 // Run timed interactions after the checks of the initial map layout.
+	var/mob/living/heavy_vehicle/premade/ripley/loader/sol/damaged/mech
+	var/mob/living/carbon/human/technician
+	var/obj/item/mecha_equipment/clamp/clamp
+	var/obj/item/mecha_equipment/mounted_system/combat/gauss/weapon
+
+/datum/unit_test/mech_hardpoints/start_test()
+	var/area/hall = locate(/area/runtime/floor_one/main)
+	var/turf/site = locate(/turf/simulated/floor) in hall
+	TEST_ASSERT(site, "No floor for the hardpoint test.")
+	mech = new(site)
+	technician = new(site)
+	// A clientless human otherwise falls asleep during the timed interactions.
+	technician.disconnect_time = world.realtime
+	clamp = new(site)
+	weapon = new(site)
+	var/result = check_hardpoints()
+	qdel(weapon)
+	qdel(clamp)
+	qdel(mech)
+	qdel(technician)
+	return result
+
+/datum/unit_test/mech_hardpoints/proc/lock_hardpoints()
+	SIGNAL_HANDLER
+	mech.hardpoints_locked = TRUE
+
+/datum/unit_test/mech_hardpoints/proc/check_hardpoints()
+	TEST_ASSERT(technician.put_in_active_hand(weapon), "The technician could not hold the weapon.")
+	TEST_ASSERT(!mech.install_system(weapon, HARDPOINT_LEFT_HAND, technician), "The Ripley accepted a weapon without combat software.")
+	TEST_ASSERT_EQUAL(technician.get_active_hand(), weapon, "The failed installation dropped the weapon.")
+	technician.drop_from_inventory(weapon, get_turf(technician))
+	TEST_ASSERT(technician.put_in_active_hand(clamp), "The technician could not hold the clamp.")
+	TEST_ASSERT(!mech.install_system(clamp, HARDPOINT_BACK, technician), "A clamp fit in the back slot.")
+	RegisterSignal(technician, COMSIG_DO_AFTER_BEGAN, PROC_REF(lock_hardpoints))
+	TEST_ASSERT(!mech.install_system(clamp, HARDPOINT_LEFT_HAND, technician), "A lock applied during installation was ignored.")
+	UnregisterSignal(technician, COMSIG_DO_AFTER_BEGAN)
+	TEST_ASSERT(mech.hardpoints_locked, "Installation did not reach the timed action.")
+	TEST_ASSERT_EQUAL(technician.get_active_hand(), clamp, "The interrupted installation lost the clamp.")
+	mech.hardpoints_locked = FALSE
+	TEST_ASSERT(mech.install_system(clamp, HARDPOINT_LEFT_HAND, technician), "The compatible clamp failed to install.")
+
+	RegisterSignal(technician, COMSIG_DO_AFTER_BEGAN, PROC_REF(lock_hardpoints))
+	TEST_ASSERT(!mech.remove_system_interact(HARDPOINT_LEFT_HAND, technician), "A lock applied during removal was ignored.")
+	UnregisterSignal(technician, COMSIG_DO_AFTER_BEGAN)
+	TEST_ASSERT(clamp.loc == mech && clamp.owner == mech && mech.hardpoints[HARDPOINT_LEFT_HAND] == clamp && mech.hardpoints_locked, "A locked clamp left its hardpoint.")
+	mech.hardpoints_locked = FALSE
+	TEST_ASSERT(mech.remove_system_interact(HARDPOINT_LEFT_HAND, technician), "The unlocked removal reported failure.")
+	TEST_ASSERT(!clamp.owner && !mech.hardpoints[HARDPOINT_LEFT_HAND] && clamp.loc == technician, "The removed clamp was not handed back.")
+	return TEST_PASS("The Ripley rejected unsupported equipment and respected a mid-removal lock.")
 
 /datum/unit_test/grab_ladder_object
 	name = "MOB: Ladder grip checks use the same lift capacity for objects and mobs"
@@ -1559,7 +2378,9 @@
 
 	prefs.height = "170"
 	basic.sanitize_character()
-	TEST_ASSERT_EQUAL(prefs.height, prefs.getAvgHeight(), "An invalid saved height should use the Offworlder average.")
+	prefs.sanitize_height()
+	TEST_ASSERT_EQUAL(prefs.height, prefs.getMinHeight(), "An invalid saved height should be clamped after species and quirk validation.")
+	prefs.height = prefs.getAvgHeight()
 	basic.OnTopic(null, list("height_step" = 1), null)
 	TEST_ASSERT_EQUAL(prefs.height, 215, "The next taller sprite above the Offworlder average should be at 215 cm.")
 	body.OnTopic(null, list("show_species" = TRUE), null)
@@ -1726,13 +2547,22 @@
 	victim.confused = 0
 	victim.mob_strength = 100
 	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 100, "High strength did not clamp to the final chance entry.")
+	victim.AddElement(/datum/element/dwarfism)
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 97, "Dwarfism did not reduce the final escape chance by 3%.")
+	victim.mob_strength = 1.8
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), equal_size - 3, "Dwarfism did not modify the ordinary resistance chance.")
+	victim.mob_strength = 0
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 0, "Dwarfism allowed escape from an otherwise inescapable grab.")
+	victim.RemoveElement(/datum/element/dwarfism)
+	victim.mob_strength = 1.8
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), equal_size, "Removing Dwarfism left its resistance penalty behind.")
 	qdel(user)
 	qdel(victim)
 	TEST_PASS("Resistance produces bounded probabilities for fractional strength and signed size differences.")
 	return TRUE
 
 /datum/unit_test/grab_load_accounting
-	name = "MOB: Several grips count each physical load once"
+	name = "MOB: Physical loads count once and successful pushes allow following"
 	groups = list("mob")
 
 /datum/unit_test/grab_load_accounting/start_test()
@@ -1762,7 +2592,101 @@
 	qdel(user)
 	qdel(first_target)
 	qdel(second_target)
-	TEST_PASS("Mass delay counts distinct targets once, ignores self-grips, and handles zero lift capacity.")
+	if(!check_push_following(T))
+		return FALSE
+	TEST_PASS("Mass delay counts distinct loads once and successful pushes let the pusher follow safely.")
+	return TRUE
+
+/datum/unit_test/grab_load_accounting/proc/check_push_following(turf/site)
+	var/list/lane
+	for(var/turf/simulated/floor/candidate in range(5, site))
+		var/list/candidate_lane = list(candidate)
+		var/turf/next_tile = candidate
+		for(var/step_index in 1 to 3)
+			next_tile = get_step(next_tile, EAST)
+			if(!next_tile)
+				break
+			candidate_lane += next_tile
+		if(length(candidate_lane) != 4)
+			continue
+		var/clear = TRUE
+		for(var/turf/tile as anything in candidate_lane)
+			if(!istype(tile, /turf/simulated/floor) || tile.density || tile.contains_dense_objects() || (locate(/mob) in tile))
+				clear = FALSE
+				break
+		if(clear)
+			lane = candidate_lane
+			break
+	TEST_ASSERT(lane, "No clear four-tile lane is available for pushing.")
+	var/mob/living/carbon/human/pusher = new(lane[1])
+	var/obj/item/pushed = new(lane[2])
+	pushed.density = TRUE
+	pushed.mass = pusher.get_lift_capacity() / 2
+	var/light_push_delay = pusher.get_push_movement_delay(pushed)
+	TEST_ASSERT(light_push_delay > 0, "Pushing a light object did not impose any movement penalty.")
+	TEST_ASSERT_EQUAL(pusher.get_load_movement_delay(pushed), 0, "The pushing penalty changed ordinary carrying rules.")
+	pushed.mass = pusher.get_lift_capacity() * 3
+	var/heavy_push_delay = pusher.get_push_movement_delay(pushed)
+	TEST_ASSERT(heavy_push_delay > light_push_delay, "A heavy object was no slower to push than a light one.")
+	pusher.mob_strength *= 2
+	TEST_ASSERT(pusher.get_push_movement_delay(pushed) < heavy_push_delay, "Greater strength did not reduce the heavy object's pushing penalty.")
+	pusher.mob_strength /= 2
+	pushed.mass = pusher.get_lift_capacity() * 2
+	pusher.set_glide_size(initial(pusher.glide_size) / 2)
+	TEST_ASSERT(pusher.Move(lane[2], EAST), "A successful object push still blocked the walking step.")
+	TEST_ASSERT(pusher.loc == lane[2] && pushed.loc == lane[3], "The pusher did not follow into the vacated tile.")
+	TEST_ASSERT_EQUAL(pushed.glide_size, pusher.glide_size, "The pushed object did not share the pusher's glide speed.")
+	TEST_ASSERT(pusher.Move(lane[3], EAST), "A second push required a separate walking step.")
+	TEST_ASSERT(pusher.loc == lane[3] && pushed.loc == lane[4], "Continuous pushing did not advance both objects once per step.")
+
+	pusher.forceMove(lane[1])
+	pushed.forceMove(lane[2])
+	var/obj/grab_movement_blocker/blocker = new(lane[3])
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The pusher advanced through an object that could not move.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed.loc == lane[2], "A blocked push moved the pusher or object.")
+	qdel(blocker)
+	pushed.anchored = TRUE
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The pusher advanced through an anchored object.")
+	pushed.anchored = FALSE
+	blocker = new(lane[2])
+	blocker.layer = BELOW_OBJ_LAYER
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "Following a push bypassed a second obstacle on the tile.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed.loc == lane[3], "The blocked follow-up did not leave the successful push intact.")
+	TEST_ASSERT(!pusher.now_pushing && !pusher.push_follow_target, "A failed follow-up left stale pushing state.")
+	qdel(blocker)
+	TEST_ASSERT(pusher.Move(lane[2], EAST), "A blocked follow-up prevented the next ordinary walking step.")
+	qdel(pushed)
+
+	pusher.forceMove(lane[1])
+	pusher.set_intent(I_HURT)
+	var/mob/living/carbon/human/pushed_person = new(lane[2])
+	pushed_person.set_intent(I_HURT)
+	TEST_ASSERT(!pusher.can_swap_with(pushed_person), "The shove fixture would swap instead of pushing.")
+	TEST_ASSERT(pusher.get_push_movement_delay(pushed_person) >= MINIMUM_PUSH_DELAY, "Pushing a person did not impose the minimum movement penalty.")
+	TEST_ASSERT(pusher.Move(lane[2], EAST), "A successful shove did not let the pusher follow.")
+	TEST_ASSERT(pusher.loc == lane[2] && pushed_person.loc == lane[3], "The pusher did not follow into the person's vacated tile.")
+	TEST_ASSERT_EQUAL(pushed_person.glide_size, pusher.glide_size, "The pushed person did not share the pusher's glide speed.")
+	TEST_ASSERT(pusher.Move(lane[3], EAST), "A second shove required a separate walking step.")
+	TEST_ASSERT(pusher.loc == lane[3] && pushed_person.loc == lane[4], "Continuous shoving did not advance both people once per step.")
+
+	pusher.forceMove(lane[1])
+	pushed_person.forceMove(lane[2])
+	blocker = new(lane[3])
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The pusher advanced through a person whose movement was blocked.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed_person.loc == lane[2], "A blocked shove moved either person.")
+	qdel(blocker)
+	pushed_person.status_flags &= ~CANPUSH
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The follow-up movement bypassed the target's push immunity.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed_person.loc == lane[2], "An immune target or its pusher changed tiles.")
+	pushed_person.status_flags |= CANPUSH
+	pusher.set_intent(I_HELP)
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "Help intent shoved a person who was not willing to swap.")
+	pushed_person.set_intent(I_HELP)
+	pusher.Move(lane[2], EAST)
+	TEST_ASSERT(pusher.loc == lane[2] && pushed_person.loc == lane[1], "An ordinary help-intent swap became a shove.")
+	TEST_ASSERT(!pusher.now_pushing && !pusher.push_follow_target, "Shoving or swapping left stale pushing state.")
+	qdel(pushed_person)
+	qdel(pusher)
 	return TRUE
 
 /datum/unit_test/prosthetic_hand_selection
@@ -1831,6 +2755,16 @@
 			locations += inv_slot.ui_loc
 		TEST_ASSERT_EQUAL(user.get_held_item_slot_side(BP_L_HAND_UPPER), BP_L_HAND, "The upper left grasper is not mapped to left-hand sprites.")
 		TEST_ASSERT_EQUAL(user.get_held_item_slot_side(BP_R_HAND_UPPER), BP_R_HAND, "The upper right grasper is not mapped to right-hand sprites.")
+		var/obj/item/reagent_containers/food/drinks/drinkingglass/glass = new(T)
+		glass.reagents.add_reagent(/singleton/reagent/drink/toothpaste/sedantian_firestorm, 20)
+		TEST_ASSERT(user.equip_to_slot_if_possible(glass, BP_L_HAND_UPPER), "Could not hold a glass in the upper hand.")
+		glass.update_icon()
+		TEST_ASSERT_EQUAL(glass.icon_state, "sedantian_firestorm", "Refreshing a held glass lost its drink sprite.")
+		glass.reagents.clear_reagents()
+		TEST_ASSERT_EQUAL(glass.icon_state, initial(glass.icon_state), "Emptying the glass retained its drink sprite.")
+		user.drop_from_inventory(glass)
+		qdel(glass)
+
 		var/obj/item/reservation_test/first = new(T)
 		var/obj/item/reservation_test/second = new(T)
 		TEST_ASSERT(user.equip_to_slot_if_possible(first, BP_L_HAND) && first.reserve_support_hand(user), "Could not reserve the ordinary pair of hands.")
@@ -1916,13 +2850,13 @@
 	return ..()
 
 /datum/unit_test/offhand_deletion_lifecycle
-	name = "MOB: Offhand destruction does not re-enter deletion or support-loss callbacks"
+	name = "MOB: Offhand cleanup handles deletion, bulk dropping, and movement safely"
 	groups = list("mob")
 
 /datum/unit_test/offhand_deletion_lifecycle/start_test()
 	var/turf/T = get_turf(pick(GLOB.tdome1))
 	TEST_ASSERT(T, "No test turf is available.")
-	for(var/release_mode in list("delete_support", "release_reservation", "delete_primary", "delete_holder"))
+	for(var/release_mode in list("delete_support", "release_reservation", "delete_primary", "delete_holder", "drop_held_items", "drop_support_first", "move_to_floor", "move_to_container", "move_without_slot", "prepare_support", "throw_support", "equip_other_holder"))
 		var/mob/living/carbon/human/user = new(T)
 		var/obj/item/reservation_test/item = new(T)
 		TEST_ASSERT(user.put_in_active_hand(item), "Could not equip the [release_mode] fixture.")
@@ -1938,6 +2872,34 @@
 				qdel(item)
 			if("delete_holder")
 				qdel(user)
+			if("drop_held_items")
+				user.drop_held_items()
+			if("drop_support_first")
+				user.held_item_slots = reverseList(user.held_item_slots)
+				user.drop_held_items()
+			if("move_to_floor")
+				support.forceMove(T)
+			if("move_to_container")
+				var/obj/item/storage/backpack/container = new(T)
+				TEST_ASSERT(support.resolve_attackby(container, user), "An offhand interaction fell through to ordinary item handling.")
+				TEST_ASSERT(!QDELETED(support) && R.validate(), "An offhand interaction damaged its reservation.")
+				support.forceMove(container)
+				TEST_ASSERT_NULL(support.loc, "Moving support into a container did not delete it immediately.")
+				qdel(container)
+			if("move_without_slot")
+				user.u_equip(support)
+				support.forceMove(user)
+			if("prepare_support")
+				TEST_ASSERT(!user.prepare_for_slotmove(support), "Slot preparation reported success after deleting the support.")
+			if("throw_support")
+				TEST_ASSERT(user.select_held_item_slot(R.support_slot), "Could not select the supporting hand.")
+				user.a_intent = I_DISARM
+				TEST_ASSERT(user.throw_item(T), "Throwing the support did not consume the action.")
+			if("equip_other_holder")
+				var/mob/living/carbon/human/recipient = new(T)
+				TEST_ASSERT(!recipient.equip_to_slot(support, recipient.get_active_held_item_slot()), "Equipping support onto another holder reported success.")
+				TEST_ASSERT_NULL(recipient.get_active_hand(), "Equipping support onto another holder left a deleted token in their hand.")
+				qdel(recipient)
 		TEST_ASSERT(QDELETED(R) && QDELETED(support), "[release_mode] left a reservation or support alive.")
 		TEST_ASSERT_EQUAL(support.destroy_calls, 1, "[release_mode] entered the offhand destructor more than once.")
 		TEST_ASSERT_NULL(support.reservation, "[release_mode] left ownership on the deleted support.")
@@ -1945,13 +2907,22 @@
 		TEST_ASSERT_NULL(support.loc, "[release_mode] returned the deleted support to the world.")
 		if(!QDELETED(item))
 			TEST_ASSERT_NULL(item.hand_reservation, "[release_mode] retained the primary's reservation.")
-			var/expected_notifications = (release_mode == "delete_support" || release_mode == "release_reservation") ? 1 : 0
+			var/expected_notifications = (release_mode == "delete_primary" || release_mode == "delete_holder") ? 0 : 1
 			TEST_ASSERT_EQUAL(item.support_losses, expected_notifications, "[release_mode] notified support loss an unexpected number of times.")
 		if(!QDELETED(user))
 			TEST_ASSERT(!user.is_holding(support), "[release_mode] left a phantom held support.")
+			user.drop_from_inventory(support, T)
+			TEST_ASSERT_NULL(support.loc, "Dropping a stale support reference returned it to the world.")
+			TEST_ASSERT(!user.put_in_active_hand(support), "A deleted support could be equipped again.")
+		TEST_ASSERT(!support.forceMove(T), "A stale movement reference resurrected a deleted support.")
+		TEST_ASSERT_NULL(support.loc, "A stale movement reference returned support to the world.")
 		qdel(item)
 		qdel(user)
-	TEST_PASS("Deleting either item or its owner releases support exactly once without recursive qdel.")
+	var/obj/item/offhand/orphan = new(T)
+	orphan.forceMove(T)
+	TEST_ASSERT(QDELETED(orphan), "An unowned offhand survived movement.")
+	TEST_ASSERT_NULL(orphan.loc, "An unowned offhand remained in the world after movement.")
+	TEST_PASS("Deletion, bulk dropping, and invalid movement release support exactly once without returning it to the world.")
 	return TRUE
 
 /datum/unit_test/wielded_axe_hand_swap

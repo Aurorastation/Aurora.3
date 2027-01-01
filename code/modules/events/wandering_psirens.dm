@@ -29,9 +29,9 @@
 	..()
 
 	if(severity == EVENT_LEVEL_MAJOR)
-		spawn_psirens(length(GLOB.landmarks_list))
+		spawn_psirens(length(GLOB.landmarks_list) / 2)
 	else if(severity == EVENT_LEVEL_MODERATE)
-		spawn_psirens(rand(4, 6))			//12 to 30 psirens
+		spawn_psirens(rand(2, 4))			//10 to 20 psirens
 	else
 		spawn_psirens(rand(1, 3), 1, 2)	//1 to 6 psirens, alone or in pairs
 

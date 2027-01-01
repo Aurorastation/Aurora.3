@@ -38,6 +38,8 @@ This calls [atom/proc/tool_act], among others.
 		return TRUE
 	if(!isturf(A) && A?.IsObscured())
 		return TRUE
+	if(user.a_intent != I_HELP)
+		user.reset_pixel_shift()
 	pre_attack(A, user)
 	add_fingerprint(user)
 	log_attack("[A] at [A?.loc]/[A.x]-[A.y]-[A.z] got ITEM attacked by [usr]/[usr?.ckey] on INTENT [usr?.a_intent] with [src]")
@@ -149,7 +151,7 @@ This calls [atom/proc/tool_act], among others.
 	if(target_mob?.IsObscured())
 		return TRUE
 
-	var/signal_return = SEND_SIGNAL(src, COMSIG_ITEM_ATTACK, target_mob, user) || SEND_SIGNAL(user, COMSIG_MOB_ITEM_ATTACK, target_mob, user)
+	var/signal_return = SEND_SIGNAL(src, COMSIG_ITEM_ATTACK, target_mob, user) || SEND_SIGNAL(user, COMSIG_MOB_ITEM_ATTACK, target_mob, user, src)
 	if(signal_return & COMPONENT_CANCEL_ATTACK_CHAIN)
 		return TRUE
 	if(signal_return & COMPONENT_SKIP_ATTACK)
@@ -168,6 +170,8 @@ This calls [atom/proc/tool_act], among others.
 		to_chat(user, SPAN_WARNING("You don't want to harm other living beings!"))
 		return 0
 
+	if(force)
+		user.reset_pixel_shift()
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	user.do_attack_animation(target_mob, used_item = src)
 	if(!user.aura_check(AURA_TYPE_WEAPON, src, user))

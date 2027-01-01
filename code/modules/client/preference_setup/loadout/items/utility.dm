@@ -136,7 +136,7 @@
 	display_name = "new gibsonite voidsuit kit"
 	path = /obj/item/voidsuit_modkit/newgibson
 	allowed_roles = list("Shaft Miner", "Operations Manager", "Ship Engineer", "Atmospheric Technician", "Chief Engineer", "Engineering Apprentice", "Engineering Personnel", "Operations Personnel")
-	origin_restriction = list(/singleton/origin_item/origin/new_gibson, /singleton/origin_item/origin/skrell_biesel) //A New Gibsonite tajara origin will also need to be added here if/when one is made.
+	origin_restriction = list(/singleton/origin_item/origin/new_gibson, /singleton/origin_item/origin/skrell_biesel, /singleton/origin_item/origin/new_gibson_tajara, /singleton/origin_item/origin/new_gibson_tajara/zhan, /singleton/origin_item/origin/new_gibson_tajara/msai)
 
 // See the IPC-exclusive tab for the human variant.
 /datum/gear/utility/assunzione_kit

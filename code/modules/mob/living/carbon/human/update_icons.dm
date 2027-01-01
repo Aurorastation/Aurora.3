@@ -87,12 +87,12 @@ There are several things that need to be remembered:
 #define GET_TAIL_LAYER (dir == NORTH ? TAIL_NORTH_LAYER : TAIL_SOUTH_LAYER)
 #define GET_TAIL_ACC_LAYER (dir == NORTH ? TAIL_NORTH_ACC_LAYER : TAIL_SOUTH_ACC_LAYER)
 
-/proc/overlay_image(icon, icon_state,color, flags, plane, layer)
+/proc/overlay_image(icon, icon_state,color, flags, plane, layer, atom/plane_context = null)
 	var/image/ret = image(icon,icon_state)
 	ret.color = color
 	ret.appearance_flags = PIXEL_SCALE | flags
 	if(plane)
-		ret.plane = plane
+		SET_PLANE_EXPLICIT(ret, plane, plane_context)
 	if(layer)
 		ret.layer = layer
 	return ret
@@ -183,6 +183,25 @@ There are several things that need to be remembered:
 		adjusted += apply_height(part, overlay_index)
 	return adjusted
 
+/proc/append_overlay_with_plane_siblings(list/target, overlay, list/plane_sibling_order = null, var/mob/living/carbon/human/H = null, overlay_index = null)
+	if(!target || !overlay)
+		return
+	if(islist(overlay))
+		for(var/entry in overlay)
+			append_overlay_with_plane_siblings(target, entry, plane_sibling_order, H, overlay_index)
+		return
+	if(!istype(overlay, /image))
+		target += H ? H.apply_height(overlay, overlay_index) : overlay
+		return
+	var/image/I = overlay
+	if(I.generate_mob_emissive_blocker && H)
+		I.ReplacePlaneOverlayBlocker(H)
+	var/ordered = order_worn_overlay(I, plane_sibling_order, H)
+	target += H ? H.apply_height(ordered, overlay_index) : ordered
+	if(LAZYLEN(I.plane_overlay_siblings))
+		for(var/sibling in I.plane_overlay_siblings)
+			append_overlay_with_plane_siblings(target, sibling, plane_sibling_order, H, overlay_index)
+
 // Updates overlays from overlays_raw.
 /mob/living/carbon/human/update_icon()
 	if (QDELETED(src))
@@ -199,12 +218,14 @@ There are several things that need to be remembered:
 	if(cloaked)
 		icon = 'icons/mob/human.dmi'
 		icon_state = "body_cloaked"
-		var/list/hand_overlays = list()
-		hand_overlays += overlays_raw[L_HAND_LAYER] || list()
-		hand_overlays += overlays_raw[R_HAND_LAYER] || list()
-		SetOverlays(height_offset ? apply_height_to_overlays(hand_overlays, L_HAND_LAYER) : hand_overlays)
+		var/list/cloaked_overlays = list()
+		var/list/plane_sibling_order = list("order" = 0)
+		append_overlay_with_plane_siblings(cloaked_overlays, overlays_raw[L_HAND_LAYER], plane_sibling_order, src, L_HAND_LAYER)
+		append_overlay_with_plane_siblings(cloaked_overlays, overlays_raw[R_HAND_LAYER], plane_sibling_order, src, R_HAND_LAYER)
+		SetOverlays(cloaked_overlays)
 	else
 		var/list/ovr = list()
+		var/list/plane_sibling_order = list("order" = 0)
 		if (icon != stand_icon)
 			icon = stand_icon
 
@@ -212,14 +233,7 @@ There are several things that need to be remembered:
 		for(var/overlay_index in 1 to length(overlays_raw))
 			var/item = overlays_raw[overlay_index]
 			if (item)
-				// Emissives use a separate plane, so give their blockers and glow
-				// the same clothing order as the visible sprites.
-				var/emissive_layer = MOB_SHADOW_UPPER_LAYER + overlay_index * 0.001
-				if(islist(item))
-					for(var/part in item)
-						ovr += apply_height(layer_worn_emissives(part, emissive_layer), overlay_index)
-				else
-					ovr += apply_height(layer_worn_emissives(item, emissive_layer), overlay_index)
+				append_overlay_with_plane_siblings(ovr, item, plane_sibling_order, src, overlay_index)
 
 		if(species.has_floating_eyes)
 			ovr += apply_height(species.get_eyes(src), GLASSES_LAYER)
@@ -463,14 +477,7 @@ There are several things that need to be remembered:
 		SSicon_cache.human_icon_cache[icon_key] = base_icon
 
 	update_body_height()
-	for(var/obj/item/organ/external/part in organs)
-		part.cut_additional_images(src)
-		var/list/add_images = part.get_additional_images(src)
-		if(add_images)
-			part.additional_images = height_offset ? apply_height_to_overlays(add_images) : add_images.Copy()
-			AddOverlays(part.additional_images, ATOM_ICON_CACHE_PROTECTED)
-	UpdateOverlays()
-
+	update_body_additional_images()
 	//END CACHED ICON GENERATION.
 	stand_icon.Blend(base_icon,ICON_OVERLAY)
 
@@ -479,6 +486,28 @@ There are several things that need to be remembered:
 
 	if(update_icons)
 		update_icon()
+
+/mob/living/carbon/human/proc/update_body_additional_images()
+	for(var/obj/item/organ/external/part in organs)
+		if(isnull(part))
+			continue
+		part.cut_additional_images(src)
+		var/list/add_images = part.get_additional_images(src)
+		if(add_images)
+			part.additional_images = height_offset ? apply_height_to_overlays(add_images) : add_images.Copy()
+			AddOverlays(part.additional_images, ATOM_ICON_CACHE_PROTECTED)
+	UpdateOverlays()
+
+/mob/living/carbon/human/proc/reoffset_mob_overlays_for_z()
+	reoffset_mob_overlay_for_z(overlays_raw, src)
+
+/mob/living/carbon/human/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents = TRUE)
+	if(!same_z_layer && !QDELETED(src))
+		reoffset_mob_overlays_for_z()
+	. = ..()
+	if(!same_z_layer && !QDELETED(src))
+		// Limb/internal-organ emissives live in the protected overlay cache, outside the normal update_icon() rebuild.
+		update_body_additional_images()
 
 /mob/living/carbon/human/proc/update_underwear(update_icons = TRUE)
 	overlays_raw[UNDERWEAR_LAYER] = list()
@@ -550,8 +579,6 @@ There are several things that need to be remembered:
 	//Reset our hair
 	overlays_raw[HAIR_LAYER] = null
 	overlays_raw[HAIR_LAYER_ALT] = null
-	overlays_raw[HAIR_LAYER_EMISSIVE] = null
-	overlays_raw[HAIR_LAYER_ALT_EMISSIVE] = null
 
 	var/obj/item/organ/external/head/head_organ = get_organ(BP_HEAD)
 	if(!head_organ || head_organ.is_stump() )
@@ -580,13 +607,9 @@ There are several things that need to be remembered:
 	var/hair_layer = species.use_alt_hair_layer ? HAIR_LAYER_ALT : HAIR_LAYER
 	var/image/hair_overlay = image(hair_icon)
 	hair_overlay.appearance_flags = PIXEL_SCALE
+	// The finished icon includes facial hair even when head hair is hidden.
+	hair_overlay.ReplacePlaneOverlayBlocker(src)
 	overlays_raw[hair_layer] = hair_overlay
-
-	if(has_visible_hair)
-		var/datum/sprite_accessory/hair_style = GLOB.hair_styles_list[h_style]
-		if(hair_style)
-			var/hair_emissive_layer = species.use_alt_hair_layer ? HAIR_LAYER_ALT_EMISSIVE : HAIR_LAYER_EMISSIVE
-			overlays_raw[hair_emissive_layer] = emissive_blocker(hair_icon, hair_style.icon_state, MOB_SHADOW_UPPER_LAYER)
 
 	if(update_icons)
 		update_icon()

@@ -163,8 +163,6 @@
 	if(!is_in_playable_species)
 		pref.species = SPECIES_HUMAN
 
-	var/datum/species/S = pref.get_species_datum()
-	pref.height = S.sanitize_height(pref.height)
 	pref.age                = sanitize_integer(text2num(pref.age), pref.getMinAge(), pref.getMaxAge(), initial(pref.age))
 
 	var/calculated_age = birthdate_to_age(pref.birthdate)
@@ -223,10 +221,12 @@
 	fields += list(list("label" = "Birthdate", "value" = display_birthdate(pref.birthdate), "action" = "birthdate"))
 	var/list/height_field = list("label" = "Height", "value" = "[pref.height] cm", "action" = "height")
 	if(S.supports_sprite_height())
+		var/shorter = S.get_next_height(pref.height, -1)
+		var/taller = S.get_next_height(pref.height, 1)
 		height_field["height_steps"] = list(
 			"offset" = S.get_height_offset(pref.height),
-			"shorter" = S.get_next_height(pref.height, -1),
-			"taller" = S.get_next_height(pref.height, 1)
+			"shorter" = !isnull(shorter) && shorter >= pref.getMinHeight() && shorter <= pref.getMaxHeight() ? shorter : null,
+			"taller" = !isnull(taller) && taller >= pref.getMinHeight() && taller <= pref.getMaxHeight() ? taller : null
 		)
 	fields += list(height_field)
 	fields += list(list("label" = "Spawn Point", "value" = pref.spawnpoint, "action" = "spawnpoint"))
@@ -396,16 +396,17 @@
 	else if(href_list["height_step"])
 		var/datum/species/char_spec = GLOB.all_species[pref.species]
 		var/new_height = char_spec.get_next_height(pref.height, href_list["height_step"])
-		if(isnull(new_height))
+		if(isnull(new_height) || new_height < pref.getMinHeight() || new_height > pref.getMaxHeight())
 			return TOPIC_NOACTION
 		pref.height = new_height
 		return TOPIC_REFRESH_UPDATE_PREVIEW
 
 	else if(href_list["height"])
 		var/datum/species/char_spec = GLOB.all_species[pref.species]
-		var/new_height = input(user, "Choose your character's height in centimetres ([char_spec.name], [char_spec.height_min] to [char_spec.height_max] cm).", "Character Preference", pref.height) as num|null
+		var/new_height = tgui_input_number(user, "Choose your character's height in centimetres. [char_spec.name] height range: [pref.getMinHeight()] - [pref.getMaxHeight()].", "Character Height", pref.height, max_value = pref.getMaxHeight(), min_value = pref.getMinHeight())
 		if(isnum(new_height) && char_spec == GLOB.all_species[pref.species] && CanUseTopic(user))
-			pref.height = clamp(round(new_height), pref.getMinHeight(), pref.getMaxHeight())
+			pref.height = new_height
+			pref.sanitize_height()
 			return TOPIC_REFRESH_UPDATE_PREVIEW
 
 	else if(href_list["spawnpoint"])

@@ -51,6 +51,7 @@
 		if (!entry || !entry.bubble)
 			continue
 
+		LAZYREMOVE(update_on_z, entry.bubble)
 		for(var/mob/listener as anything in entry.listeners)
 			if (!listener || !listener.client)
 				continue
@@ -85,7 +86,7 @@
 
 	var/image/bubble = image(null, src)
 	bubble.layer = 20
-	bubble.plane = RUNECHAT_PLANE
+	SET_PLANE_EXPLICIT(bubble, RUNECHAT_PLANE, src)
 	bubble.appearance_flags = NO_CLIENT_COLOR|KEEP_APART|RESET_COLOR|RESET_TRANSFORM
 	bubble.maptext_y = langchat_height - LANGCHAT_MESSAGE_POP_Y_SINK
 	bubble.maptext_height = measured_height * 1.25
@@ -105,6 +106,7 @@
 			listener.client.images += bubble
 
 	animate_style(bubble, animation_style)
+	LAZYADD(update_on_z, bubble)
 	LAZYADD(langchat_images, new /datum/langchat_bubble(bubble, listeners))
 
 /// Per-type appearance tweaks applied to a freshly built bubble.
@@ -190,6 +192,10 @@
 			group = list()
 			groups[perceived] = group
 		group += listener
+	langchat_show_groups(groups, override_color, animation_style, additional_styles)
+
+/// Display the text each group actually perceived after the caller has cleared old bubbles.
+/atom/proc/langchat_show_groups(list/groups, override_color, animation_style = LANGCHAT_DEFAULT_POP, list/additional_styles = list("langchat"))
 	if(!length(groups))
 		return
 
