@@ -1,0 +1,4 @@
+author: kano
+changes:
+  - rscadd: "Added pencode support, persistency and a radial menu to whiteboards."
+  - bugfix: "Fixed text sanitization issues for whiteboards."
