@@ -12,6 +12,7 @@
 	economic_modifier = 1
 
 	job_access = list()	//See /datum/job/assistant/get_access()
+	skeleton_access = list(/datum/access/horizon/maint_tunnels::id)
 	outfit = /obj/outfit/job/assistant
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 	alt_ages = list(
@@ -28,6 +29,36 @@
 		SPECIES_IPC = 0
 	))
 	alt_titles = list("Lab Assistant", "Technical Assistant", "Medical Orderly", "Wait Staff")
+	alt_disability_limits = list(
+		"Lab Assistant" = list(
+			"mobility" = JOB_MOBILITY_IMPAIRED,
+			"eyesight" = JOB_EYESIGHT_FLAWED,
+			"speech" = JOB_SPEECH_IMPEDIMENT,
+			"hearing" = JOB_HEARING_HEALTHY,
+			"limbs" = JOB_LIMBS_UNIMPAIRED,
+		),
+		"Technical Assistant" = list(
+			"mobility" = JOB_MOBILITY_UNIMPAIRED,
+			"eyesight" = JOB_EYESIGHT_PERFECT,
+			"speech" = JOB_SPEECH_IMPEDIMENT,
+			"hearing" = JOB_HEARING_HEALTHY,
+			"limbs" = JOB_LIMBS_UNIMPAIRED,
+		),
+		"Medical Orderly" = list(
+			"mobility" = JOB_MOBILITY_IMPAIRED,
+			"eyesight" = JOB_EYESIGHT_FLAWED,
+			"speech" = JOB_SPEECH_IMPEDIMENT,
+			"hearing" = JOB_HEARING_HEALTHY,
+			"limbs" = JOB_LIMBS_UNIMPAIRED,
+		),
+		"Wait Staff" = list(
+			"mobility" = JOB_MOBILITY_HEAVILY_IMPAIRED,
+			"eyesight" = JOB_EYESIGHT_FLAWED,
+			"speech" = JOB_SPEECH_MUTE,
+			"hearing" = JOB_HEARING_IMPAIRED,
+			"limbs" = JOB_LIMBS_IMPAIRED,
+		),
+	)
 	alt_outfits = list("Lab Assistant" = /obj/outfit/job/assistant/lab_assistant, "Technical Assistant" = /obj/outfit/job/assistant/tech_assistant, "Medical Orderly" = /obj/outfit/job/assistant/med_assistant, "Wait Staff" = /obj/outfit/job/assistant/waiter)
 	alt_factions = list(
 		"Assistant" = list("NanoTrasen", "Idris Incorporated", "Hephaestus Industries", "Orion Express", "Zavodskoi Interstellar", "Zeng-Hu Pharmaceuticals", "Private Military Contracting Group"),
@@ -122,6 +153,8 @@
 	outfit = /obj/outfit/job/visitor
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
 
+	max_limb_impairment = JOB_LIMBS_BILATERAL_LOSS
+
 /obj/outfit/job/visitor
 	name = "Off-Duty Crew Member"
 	jobtype = /datum/job/visitor
@@ -148,3 +181,5 @@
 	job_access = list()
 	outfit = /obj/outfit/job/visitor/passenger
 	blacklisted_species = list(SPECIES_VAURCA_BREEDER)
+
+	max_limb_impairment = JOB_LIMBS_BILATERAL_LOSS

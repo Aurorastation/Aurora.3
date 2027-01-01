@@ -264,6 +264,10 @@
 /mob/living/heavy_vehicle/proc/eject(var/mob/user, var/silent)
 	if(!user || !(user in src.contents))
 		return
+	var/obj/structure/supply_pod/personnel/pod = loc
+	if(istype(pod) && pod.pod_state != SUPPLY_POD_DOCKED)
+		to_chat(user, SPAN_WARNING("The pod must touch down before you can leave."))
+		return
 	if(remote)
 		usr.body_return()
 	if(hatch_closed)
@@ -278,6 +282,8 @@
 		if(!silent)
 			to_chat(user, SPAN_NOTICE("You climb out of \the [src]."))
 
+	if(istype(pod) && !pod.eject_person(src))
+		return
 	user.forceMove(get_turf(src))
 	remove_pilot(user)
 
@@ -286,7 +292,7 @@
 	LAZYREMOVE(user.additional_vision_handlers, src)
 	if(user.client)
 		user.client.screen -= hud_elements
-		user.client.eye = user
+		user.client.set_eye(user)
 	if(user in pilots)
 		set_intent(I_HURT)
 		remove_verb(user, /mob/proc/toggle_exosuit_camera)
@@ -393,12 +399,23 @@
 
 /mob/living/heavy_vehicle/relaymove(mob/living/user, direction, var/turn_only = FALSE)
 	. = ..()
+	if(istype(loc, /obj/structure/supply_pod/personnel))
+		if(!turn_only && user?.loc == src && (user in pilots) && !user.incapacitated() && !user.restrained())
+			var/obj/structure/supply_pod/personnel/pod = loc
+			pod.relaymove(src, direction)
+		return
 
 	var/delay_modifier = 0
 	SEND_SIGNAL(user, COMSIG_MECH_MOVE_WASD, &direction, &delay_modifier)
 
 	if(hallucination >= EMP_MOVE_DISRUPT && prob(30))
 		direction = pick(GLOB.cardinals)
+
+	// Face commands specify an absolute direction, even when the pilot presses north or south.
+	if(turn_only)
+		if(direction != dir)
+			rotate_by_angle(user, direction, delay_modifier)
+		return
 
 	// Convert keyboard inputs to Battletech-style controls.
 	switch (direction)
@@ -491,6 +508,9 @@
 	Move(src.loc, direction, 0, TRUE)
 
 /mob/living/heavy_vehicle/Move(atom/newloc, direct, glide_size_override = 0, update_dir = TRUE)
+	// Contained exosuits must use their carrier's exit controls, including when strafing.
+	if(istype(loc, /obj/structure/supply_pod/personnel))
+		return FALSE
 	// They shouldn't get to this proc without legs in the first place, but its okay to guard here.
 	if (!legs || !legs.motivator)
 		return
@@ -588,18 +608,19 @@
 			to_chat(user, SPAN_WARNING("Hardpoint system access is disabled."))
 			return
 
-		var/obj/item/mecha_equipment/realThing = attacking_item
-		if(realThing.owner)
+		var/list/free_hardpoints = list()
+		for(var/hardpoint in hardpoints)
+			if(can_install_system(attacking_item, hardpoint))
+				free_hardpoints += hardpoint
+		if(!length(free_hardpoints))
+			to_chat(user, SPAN_WARNING("\The [src] has no free hardpoint compatible with \the [attacking_item]."))
 			return
 
-		var/free_hardpoints = list()
-		for(var/hardpoint in hardpoints)
-			if(hardpoints[hardpoint] == null)
-				free_hardpoints += hardpoint
-		var/to_place = tgui_input_list(user, "Where would you like to install it?", "Install Hardpoint", (realThing.restricted_hardpoints & free_hardpoints))
-		if(install_system(attacking_item, to_place, user))
+		var/to_place = tgui_input_list(user, "Where would you like to install it?", "Install Hardpoint", free_hardpoints)
+		if(!to_place || !CanInteract(user, GLOB.physical_state) || user.get_active_hand() != attacking_item)
 			return
-		to_chat(user, SPAN_WARNING("\The [attacking_item] could not be installed in that hardpoint."))
+		if(!install_system(attacking_item, to_place, user))
+			to_chat(user, SPAN_WARNING("\The [attacking_item] could not be installed in that hardpoint."))
 		return
 
 	else
@@ -638,11 +659,15 @@
 					if(hardpoints[hardpoint])
 						parts += hardpoint
 
-				var/to_remove = tgui_input_list(user, "Which component would you like to remove?", "Remove Component", parts)
-
-				if(remove_system_interact(to_remove, user))
+				if(!length(parts))
+					to_chat(user, SPAN_WARNING("\The [src] has no hardpoint systems to remove."))
 					return
-				to_chat(user, SPAN_WARNING("\The [src] has no hardpoint systems to remove."))
+
+				var/to_remove = tgui_input_list(user, "Which component would you like to remove?", "Remove Component", parts)
+				if(!to_remove || !CanInteract(user, GLOB.physical_state) || user.get_active_hand() != attacking_item)
+					return
+				if(!remove_system_interact(to_remove, user))
+					to_chat(user, SPAN_WARNING("You could not remove the system from \the [src]'s [to_remove]."))
 				return
 
 			else if(attacking_item.tool_behaviour == TOOL_WRENCH)
@@ -709,6 +734,7 @@
 				attacking_item.play_tool_sound(get_turf(src), 50)
 				visible_message(SPAN_NOTICE("\The [user] pries out \the [body.cell] using the \the [attacking_item]."))
 				power = MECH_POWER_OFF
+				update_emp_protection()
 				hud_power_control.update_icon()
 				UnregisterSignal(body.cell, COMSIG_CELL_CHARGE)
 				body.cell = null

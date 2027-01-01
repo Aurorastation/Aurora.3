@@ -37,8 +37,6 @@
 		name = real_name
 		if(mind)
 			mind.name = real_name
-		if(get_hearing_sensitivity())
-			add_verb(src, /mob/living/carbon/human/proc/listening_close)
 		if(!height)
 			height = species.species_height
 
@@ -106,6 +104,8 @@
 		set_default_attack(species.unarmed_attacks[1])
 
 /mob/living/carbon/human/Destroy(force)
+	invalidate_quirk_circulation_cache()
+	quirk_circulation_sources = null
 	QDEL_NULL(strip_menu)
 	ghost_spawner = null
 	QDEL_NULL(pending_skills_menu)
@@ -238,7 +238,7 @@
 		area_name = get_area_display_name(A)
 		. += "[area_name]"
 		. += ""
-	if(A.area_blurb)
+	if(A?.area_blurb)
 		. += "[A.area_blurb]"
 		. += ""
 
@@ -267,7 +267,7 @@
 	var/obj/item/organ/internal/machine/internal_diagnostics/diagnostics = internal_organs_by_name[BP_DIAGNOSTICS_SUITE]
 	if(diagnostics)
 		if((diagnostics.get_integrity() < IPC_INTEGRITY_THRESHOLD_HIGH) || !diagnostics.is_broken())
-			. += "Temperature: [round(bodytemperature - T0C, 1)]°C"
+			. += "Temperature: [round(bodytemperature - T0C, 1)]Â°C"
 		else
 			. += "Temperature: E#RR"
 
@@ -324,7 +324,7 @@
 			b_loss = 60
 			f_loss = 60
 
-			if (!istype(l_ear, /obj/item/clothing/ears/earmuffs) && !istype(r_ear, /obj/item/clothing/ears/earmuffs))
+			if (get_hearing_protection() < EAR_PROTECTION_MAJOR)
 				adjustEarDamage(30, 120)
 
 			if (prob(70))
@@ -332,7 +332,7 @@
 
 		if(3.0)
 			b_loss = 30
-			if (!istype(l_ear, /obj/item/clothing/ears/earmuffs) && !istype(r_ear, /obj/item/clothing/ears/earmuffs))
+			if (get_hearing_protection() < EAR_PROTECTION_MAJOR)
 				adjustEarDamage(15, 60)
 			if (prob(50))
 				Paralyse(10)
@@ -525,20 +525,27 @@
 		shock_damage *= 0.4
 		playsound(loc, SFX_SPARKS, 50, 1, -1)
 
-	if (effective_shock_damage > 15)
+	if (effective_shock_damage > 32) //32 because baton headshots deal extra damage, and IPCs take extra burn.
 		visible_message(
 		SPAN_WARNING("[src] was shocked by the [source]!"),
 		SPAN_DANGER("You feel a powerful shock course through your body!"),
 		SPAN_WARNING("You hear a heavy electrical crack.")
 		)
-		Stun(10)//This should work for now, more is really silly and makes you lay there forever
-		Weaken(10)
+		Stun(2) //Just long enough to stop you electrocuting yourself twice on a grille.
+		Weaken(2)
 
-	else
+	else if (effective_shock_damage > 1)
 		visible_message(
 		SPAN_WARNING("[src] was mildly shocked by the [source]."),
 		SPAN_WARNING("You feel a mild shock course through your body."),
 		SPAN_WARNING("You hear a light zapping.")
+		)
+
+	else
+		visible_message(
+		SPAN_WARNING("[src] resisted the shock from the [source]."),
+		SPAN_WARNING("You feel a tingle where the [source] touched your body."),
+		SPAN_WARNING("You hear a tiny spark.")
 		)
 
 	spark(loc, 5, GLOB.alldirs)
@@ -629,7 +636,11 @@
 					read = 1
 					if(R.security.comments.len > 0)
 						for(var/comment in R.security.comments)
-							message += comment + "\n\n"
+							if(istype(comment, /datum/record/record_comment))
+								var/datum/record/record_comment/record_comment = comment
+								message += record_comment.as_html() + "\n\n"
+							else
+								message += comment + "\n\n"
 					else
 						message += "No comments found.\n"
 					message += "<a href='byond://?src=[REF(src)];secrecordadd=`'>\[Add Comment\]</a>"
@@ -653,10 +664,11 @@
 					return
 				if(istype(usr,/mob/living/carbon/human))
 					var/mob/living/carbon/human/U = usr
-					R.security.comments += "Made by [U.get_authentification_name()] ([U.get_assignment()]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOB.game_year]<BR>[t1]"
+					R.add_comment("security", t1, "[U.get_authentification_name()] ([U.get_assignment()])", U.ckey, get_id_card_character_id(U.GetIdCard()))
 				if(istype(usr,/mob/living/silicon/robot))
 					var/mob/living/silicon/robot/U = usr
-					R.security.comments += "Made by [U.name] ([U.mod_type] [U.braintype]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOB.game_year]<BR>[t1]"
+					R.add_comment("security", t1, "[U.name] ([U.mod_type] [U.braintype])", U.ckey)
+				SSrecords.onModify(R)
 
 	if (href_list["medical"])
 		if(hasHUD(usr,"medical"))
@@ -729,7 +741,11 @@
 					read = 1
 					if(R.medical.comments.len > 0)
 						for(var/comment in R.medical.comments)
-							message += comment + "\n\n"
+							if(istype(comment, /datum/record/record_comment))
+								var/datum/record/record_comment/record_comment = comment
+								message += record_comment.as_html() + "\n\n"
+							else
+								message += comment + "\n\n"
 					else
 						message += "No comments found.\n"
 					message += "<a href='byond://?src=[REF(src)];medrecordadd=`'>\[Add Comment\]</a>"
@@ -753,10 +769,11 @@
 					return
 				if(ishuman(usr))
 					var/mob/living/carbon/human/U = usr
-					R.medical.comments += "Made by [U.get_authentification_name()] ([U.get_assignment()]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOB.game_year]<BR>[t1]"
+					R.add_comment("medical", t1, "[U.get_authentification_name()] ([U.get_assignment()])", U.ckey, get_id_card_character_id(U.GetIdCard()))
 				if(isrobot(usr))
 					var/mob/living/silicon/robot/U = usr
-					R.medical.comments += "Made by [U.name] ([U.mod_type] [U.braintype]) on [time2text(world.realtime, "DDD MMM DD hh:mm:ss")], [GLOB.game_year]<BR>[t1]"
+					R.add_comment("medical", t1, "[U.name] ([U.mod_type] [U.braintype])", U.ckey)
+				SSrecords.onModify(R)
 
 	if(href_list["triagetag"])
 		if(hasHUD(usr, "medical"))
@@ -1042,7 +1059,7 @@
 	if(!check_has_mouth() || isSynthetic() || !timevomit || !level || stat == DEAD || lastpuke)
 		return
 
-	if(chem_effects[CE_ANTIEMETIC])
+	if(chem_effects[CE_ANTIEMETIC] || (!deliberate && HAS_TRAIT(src, TRAIT_IRON_STOMACH)))
 		to_chat(src, SPAN_WARNING("You feel a very brief wave of nausea, but it quickly disapparates."))
 		return
 
@@ -1480,9 +1497,19 @@
 			remove_language(species.default_language)
 		// Clear out their species abilities.
 		species.remove_inherent_verbs(src)
+		if(species.name == SPECIES_REVENANT)
+			REMOVE_TRAIT(src, TRAIT_IGNORE_ELEVATION, SPECIES_REVENANT)
 		holder_type = null
 
 	species = GLOB.all_species[new_species]
+	if(get_hearing_sensitivity())
+		add_verb(src, /mob/living/carbon/human/proc/listening_close)
+	else
+		stop_listening()
+		remove_verb(src, /mob/living/carbon/human/proc/listening_close)
+
+	if(!isipc(src))
+		ipc_custom_model = null
 
 	if(species.language)
 		add_language(species.language)
@@ -1546,7 +1573,7 @@
 	nutrition_loss = HUNGER_FACTOR * species.nutrition_loss_factor
 	hydration_loss = THIRST_FACTOR * species.hydration_loss_factor
 
-	default_lighting_alpha = species.default_lighting_alpha
+	default_lighting_cutoff = species.default_lighting_cutoff
 
 	speech_bubble_type = species.possible_speech_bubble_types[1]
 	if(typing_indicator)
@@ -2225,14 +2252,15 @@
 // Sensitive_only: If yes, only those with sensitive hearing are affected
 // Listening_pain: Increases the intensity by the listed amount if the person is listening in
 /mob/living/carbon/human/proc/earpain(var/intensity, var/sensitive_only = FALSE, var/listening_pain = 0)
-	if (ear_deaf)
+	if (ear_deaf || get_hearing_protection() >= EAR_PROTECTION_MAJOR)
 		return
 	if (sensitive_only && !get_hearing_sensitivity())
 		return
 	if (listening_pain && is_listening())
 		intensity += listening_pain
-	else if (sensitive_only)
+	if (intensity <= 0)
 		return
+	intensity = min(intensity, 5)
 
 	var/obj/item/organ/external/E = organs_by_name[BP_HEAD]
 	switch (intensity)
@@ -2265,7 +2293,7 @@
 		if(was_looking_up)
 			return
 		var/turf/above = GET_TURF_ABOVE(T)
-		if(TURF_IS_MIMICING(above))
+		if(above?.can_look_through())
 			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_up(T, src, T)
 			if(QDELETED(observer))
 				return
@@ -2291,7 +2319,7 @@
 		clear_z_eye()
 		if(was_looking_down)
 			return
-		if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
+		if(T?.can_look_through() && GET_TURF_BELOW(T))
 			var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
 			if(QDELETED(observer))
 				return
@@ -2302,7 +2330,7 @@
 			return
 		else
 			T = get_step(T, dir)
-			if(TURF_IS_MIMICING(T) && GET_TURF_BELOW(T))
+			if(T?.can_look_through() && GET_TURF_BELOW(T))
 				var/atom/movable/z_observer/observer = new /atom/movable/z_observer/z_down(T, src, T)
 				if(QDELETED(observer))
 					return

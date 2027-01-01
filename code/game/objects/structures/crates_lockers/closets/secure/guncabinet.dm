@@ -48,12 +48,17 @@
 	icon_state = "sci"
 
 /obj/structure/closet/secure_closet/guncabinet/peac
-	name = "anti-materiel weapons platform cabinet"
+	name = "heavy weapons platform cabinet"
 
 /obj/structure/closet/secure_closet/guncabinet/peac/fill()
 	new /obj/item/gun/projectile/peac/unloaded(src)
 	for(var/i = 1 to 4)
 		new /obj/item/ammo_casing/peac(src)
+	new /obj/item/gun/projectile/heavy_machinegun/pyrenees(src)
+	new /obj/item/wrench(src)
+	new /obj/item/weapon_mount(src)
+	for(var/i = 1 to 2)
+		new /obj/item/ammo_magazine/heavy_machinegun(src)
 
 /obj/structure/closet/secure_closet/guncabinet/station/lessthanlethals
 	name = "Less than Lethal Ammunitions"

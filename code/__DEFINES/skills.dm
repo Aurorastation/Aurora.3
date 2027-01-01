@@ -21,8 +21,8 @@
 	#define SKILL_SUBCATEGORY_OPERATIONS    "Operations"
 
 	#define PILOTING_CLASS_SHUTTLE 1
-	#define PILOTING_CLASS_TWO 2 //Most ships
-	#define PILOTING_CLASS_MAX 3 //Only the SCCV Horizon normally
+	#define PILOTING_CLASS_TWO 	2 // Most overmap ships
+	#define PILOTING_CLASS_MAX 	3 // Only the SCCV Horizon normally
 
 ///A combat skill is a skill that has a direct effect in combat. These have an increased cost.
 #define SKILL_CATEGORY_COMBAT			"Combat"
@@ -33,6 +33,10 @@
 #define BASE_SKILL_POINTS_COMBAT					4
 #define BASE_SKILL_POINTS_OCCUPATIONAL				8
 #define BASE_SKILL_POINTS_EVERYDAY					8
+
+/// Skill domain flags indicating whether a skill is mental, physical, or both.
+#define SKILL_FLAG_MENTAL				(1<<0)
+#define SKILL_FLAG_PHYSICAL				(1<<1)
 
 /// How much morale each rank of the Cooking skill adds to the moodlet provided by food that character prepares.
 #define COOKING_MOODLET_VALUE_PER_RANK 5
@@ -48,3 +52,9 @@
 #define ROLL_RESULT_FAILURE 0
 /// Critical failure on a difficulty class. Obtained by rolling a nat 1 or -10 under the DC. Used for skills at the moment, will be used for more later.
 #define ROLL_RESULT_CRITICAL_FAILURE -1
+
+/// Magazine retention preferences for Professional Firearms tactical reloads and unloads.
+#define MAG_RETENTION_DROP		"Drop"
+#define MAG_RETENTION_TOSS		"Toss"
+#define MAG_RETENTION_HOLD		"Hold"
+#define MAG_RETENTION_RETAIN	"Retain"

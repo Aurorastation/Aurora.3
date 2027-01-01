@@ -35,6 +35,8 @@
 		/obj/item/reagent_containers/food/drinks/cans/peach_soda = 10,
 		/obj/item/reagent_containers/food/drinks/cans/beetle_milk = 10,
 		/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda = 10,
+		/obj/item/reagent_containers/food/drinks/cans/arclight = 10,
+		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 3,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk = 10,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk/choco = 10,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk/strawberry = 10,
@@ -66,6 +68,8 @@
 		/obj/item/reagent_containers/food/drinks/cans/koispunch = 5.00,
 		/obj/item/reagent_containers/food/drinks/cans/beetle_milk = 2.25,
 		/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda = 3.00,
+		/obj/item/reagent_containers/food/drinks/cans/arclight = 4.00,
+		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 3.00,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk = 1.80,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk/choco = 1.80,
 		/obj/item/reagent_containers/food/drinks/carton/small/milk/strawberry = 1.80,
@@ -91,7 +95,9 @@
 		/obj/item/reagent_containers/food/drinks/cans/dyn = 1,
 		/obj/item/reagent_containers/food/drinks/cans/space_up = 2,
 		/obj/item/reagent_containers/food/drinks/cans/beetle_milk = 8,
-		/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda = 2
+		/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda = 2,
+		/obj/item/reagent_containers/food/drinks/cans/arclight = 2,
+		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 2
 	)
 
 /obj/structure/machinery/vending/cola/konyang
@@ -149,6 +155,7 @@
 	persistent_stock = TRUE
 	icon_state = "zoda"
 	icon_vend = "zoda-vend"
+	light_mask = "cola_machine-lightmask"
 	product_slogans = "Safe for consumption by all species!;Made by hard-working bound drones!;The most refreshing energy drink around!;A product of two thousand years!"
 	product_ads = "Tired? Try some Zo'ra Soda!;Thirsty? Why not Zo'ra Soda?;Bored? Have some Zo'ra Soda!;Zo'ra Soda. Drink up!;ZZZOOO'RRRAAA SSSOOODDDAAA!"
 	vend_id = "zora"

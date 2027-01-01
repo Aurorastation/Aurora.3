@@ -275,6 +275,7 @@
 			)
 			if(istype(contained_organ, /obj/item/organ/internal/machine))
 				var/obj/item/organ/internal/machine/machine_organ = contained_organ
+				organ_data["destroyed"] = !!(machine_organ.status & ORGAN_DEAD)
 				organ_data["wiring_status"] = machine_organ.wiring.get_status()
 				organ_data["plating_status"] = machine_organ.plating.get_status()
 				organ_data["electronics_status"] = machine_organ.electronics.get_status()
@@ -302,8 +303,10 @@
 			var/list/organ_data = list()
 			if(istype(organ, /obj/item/organ/internal/machine))
 				var/obj/item/organ/internal/machine/machine_organ = organ
-				if(!machine_organ.diagnostics_suite_visible)
+				// Dead components lose telemetry, but remain installed and must be reported.
+				if(!machine_organ.diagnostics_suite_visible && (!(machine_organ.status & ORGAN_DEAD) || !initial(machine_organ.diagnostics_suite_visible)))
 					continue
+				organ_data["destroyed"] = !!(machine_organ.status & ORGAN_DEAD)
 				organ_data["wiring_status"] = machine_organ.wiring.get_status()
 				organ_data["plating_status"] = machine_organ.plating.get_status()
 				organ_data["electronics_status"] = machine_organ.electronics.get_status()

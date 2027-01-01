@@ -26,6 +26,7 @@
 /// Override to allow us to process our eye cache
 /mob/living/silicon/robot/drone/proc/on_hide()
 	SIGNAL_HANDLER
+	update_emissive_block()
 	setup_eye_cache()
 
 /mob/living/silicon/robot/drone/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)

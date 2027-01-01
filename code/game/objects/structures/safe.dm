@@ -12,6 +12,8 @@ FLOOR SAFES
 	icon_state = "safe"
 	anchored = 1
 	density = 1
+	climbable = TRUE
+	surface_height = 22
 	var/broken = FALSE	//is the tumbler broken into
 	var/open = 0		//is the safe open?
 	var/tumbler_1_pos	//the tumbler position- from 0 to 71
@@ -264,20 +266,18 @@ FLOOR SAFES
 	density = 0
 	level = 1	//underfloor
 	layer = BELOW_OBJ_LAYER
+	climbable = FALSE
+	surface_height = 0
 	drill_x_offset = -1
 	drill_y_offset = 20
 
 /obj/structure/safe/floor/Initialize()
 	. = ..()
-	var/turf/T = loc
-	if(istype(T) && !T.is_plating())
-		hide(1)
+	AddElement(/datum/element/undertile, TRAIT_T_RAY_VISIBLE)
+	update_underfloor_from_turf()
 	update_icon()
 
-/obj/structure/safe/floor/hide(var/intact)
-	set_invisibility(intact ? 101 : 0)
-
-/obj/structure/safe/floor/hides_under_flooring()
+/obj/structure/safe/floor/uses_undertile()
 	return 1
 
 //random station safe, may come with some different loot

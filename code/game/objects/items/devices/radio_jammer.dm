@@ -6,9 +6,11 @@ GLOBAL_LIST_INIT_TYPED(active_radio_jammers, /obj/item/radiojammer, list())
 /proc/within_jamming_range(var/atom/test, var/need_all_blocked = TRUE)
 	if(length(GLOB.active_radio_jammers))
 		var/turf/our_turf = get_turf(test)
+		if(!our_turf)
+			return FALSE
 		for(var/obj/item/radiojammer/J in GLOB.active_radio_jammers)
 			var/turf/jammer_turf = get_turf(J)
-			if(our_turf.z != jammer_turf.z)
+			if(!jammer_turf || our_turf.z != jammer_turf.z)
 				continue
 			if(get_dist(our_turf, jammer_turf) <= J.radius)
 				if(need_all_blocked && J.active != JAMMER_ALL)
