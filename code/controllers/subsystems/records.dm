@@ -390,7 +390,8 @@ SUBSYSTEM_DEF(records)
 		return_value = H.mind.assigned_role
 	else if(H.job)
 		return_value = H.job
-	return "[return_value][include_faction_prefix ? " ([H.mind.selected_faction.title_suffix])" : ""]"
+	var/faction_suffix = H.mind?.selected_faction?.title_suffix
+	return "[return_value][include_faction_prefix && faction_suffix ? " ([faction_suffix])" : ""]"
 
 /proc/generate_record_id()
 	return num2hex(rand(1, 65535), 4)

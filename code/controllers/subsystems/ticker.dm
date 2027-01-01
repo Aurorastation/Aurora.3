@@ -880,13 +880,19 @@ SUBSYSTEM_DEF(ticker)
 
 /datum/controller/subsystem/ticker/proc/equip_characters()
 	for(var/mob/living/carbon/human/player in GLOB.player_list)
-		if(player && player.mind && player.mind.assigned_role)
+		if(player && player.mind && player.mind.assigned_role && player.client?.prefs)
+			var/datum/preferences/preferences = player.client.prefs
+			var/mob/living/equipped_character = player
 			if(!player_is_antag(player.mind, only_offstation_roles = 1))
 				equip_custom_items(player, body_only = TRUE) // Equips body-related custom items, like augments and prosthetics.
-				SSjobs.EquipAugments(player, player.client.prefs)
-				SSjobs.EquipRank(player, player.mind.assigned_role, 0)
-				equip_custom_items(player, body_only = FALSE) // Equips all other custom items.
-			player.client.prefs.apply_quirks(player)
+				if(QDELETED(player) || !player.client)
+					continue
+				SSjobs.EquipAugments(player, preferences)
+				equipped_character = SSjobs.EquipRank(player, player.mind.assigned_role, 0)
+				if(ishuman(equipped_character) && !QDELETED(equipped_character))
+					equip_custom_items(equipped_character, body_only = FALSE) // Equips all other custom items.
+			if(!QDELETED(equipped_character))
+				preferences.apply_quirks(equipped_character)
 
 		CHECK_TICK
 
