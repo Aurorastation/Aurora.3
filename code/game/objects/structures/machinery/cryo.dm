@@ -7,7 +7,11 @@
 	icon_state = "pod_preview"
 	density = TRUE
 	anchored = TRUE
+	plane = GAME_PLANE
 	layer = ABOVE_HUMAN_LAYER
+	// The 32x64 sprite extends into the northern turf; do not tile-bound its appearance.
+	appearance_flags = DEFAULT_APPEARANCE_FLAGS | LONG_GLIDE
+	bound_height = 64
 	interact_offline = TRUE
 
 	var/on = 0
@@ -71,6 +75,13 @@
 	. = ..()
 	update_icon()
 	atmos_init()
+
+// The underfloor refresh must keep the tall chamber on its own plane and layer.
+/obj/structure/machinery/atmospherics/unary/cryo_cell/undertile_restored_plane()
+	return initial(plane)
+
+/obj/structure/machinery/atmospherics/unary/cryo_cell/undertile_restored_layer()
+	return initial(layer)
 
 /obj/structure/machinery/atmospherics/unary/cryo_cell/Destroy()
 	var/turf/T = src.loc
@@ -342,7 +353,7 @@
 				warn_state = "warn"
 		I = overlay_image(icon, "lights_[warn_state]")
 		AddOverlays(I)
-		AddOverlays(emissive_appearance(icon, "lights_mask"))
+		AddOverlays(emissive_appearance(icon, "lights_mask", src))
 
 	if(occupant && !only_pickle)
 		I = image(icon, "pod_liquid")

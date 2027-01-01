@@ -16,19 +16,20 @@ type NTOSClientData = {
   enrollment: number;
   available_presets: { [name: string]: string };
   ntnet_status: BooleanLike;
+  ntnet_error: string | null;
 };
 
 const DeviceEnrollment = (props) => {
   const { act, data } = useBackend<NTOSClientData>();
-  const { available_presets, ntnet_status } = data;
+  const { available_presets, ntnet_status, ntnet_error } = data;
   const [deviceType, setDeviceType] = useLocalState('setDeviceType', 1);
   const [devicePreset, setDevicePreset] = useLocalState('setDevicePreset', '');
   if (!ntnet_status) {
     return (
       <Section title="Device Enrollment">
         <NoticeBox danger>
-          NTNet download servers are currently unavailable. Enrollment is not
-          possible at this time.
+          Cannot connect to NTNet download servers: {ntnet_error}. Enrollment is
+          not possible at this time.
         </NoticeBox>
       </Section>
     );

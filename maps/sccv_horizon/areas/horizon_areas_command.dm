@@ -140,14 +140,6 @@
 	area_blurb = "The full expanse of space lies beyond a thick pane of reinforced glass, all that protects you from a cold and painful death. The computers hum, showing various displays and holographic signs. The sight would be overwhelming to one unused to such an environment. Even at full power, the sensors fail to map even a fraction of the dots of light making up the cosmic filament."
 	area_flags = AREA_FLAG_RAD_SHIELDED
 
-//Teleporter
-/area/horizon/command/teleporter
-	name = "Teleporter"
-	area_lighting = LIGHT_CLINICAL_COLORS
-	icon_state = "teleporter"
-	horizon_deck = 1
-	area_blurb = "The air in here always feels charged with the subdued crackle of electricity, tasting faintly of ozone."
-
 /// GUNNERY_AREAS
 /area/horizon/gunnery
 	name = "Gunnery Wing"

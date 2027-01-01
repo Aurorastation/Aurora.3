@@ -1,19 +1,24 @@
-## Jest
+## Bun tests
 
-You can now write and run unit tests in tgui.
+TGUI uses Bun's test runner. Create a file ending in `.test.ts`, `.spec.ts`,
+or `.test.tsx` alongside the code being tested, and import the test helpers:
 
-It's quite simple: create a file ending in `.test.ts` or `.spec.ts` (usually with the same filename as the file you're testing), and create a test case:
+```ts
+import { expect, test } from 'bun:test';
 
-```js
 test('something', () => {
 	expect('a').toBe('a');
 });
 ```
 
-Refer to [README](../README.md) to learn how to run tests.
+Run `bun tgui:test` from the `tgui` directory, or use the `tgui-test` build target
+from the repository root. Refer to [README](../README.md) for platform-specific
+commands.
 
-There is an example test in `packages/common/react.spec.ts`.
+For examples, see [redux.test.ts](../packages/common/redux.test.ts) and
+[StripMenu.test.tsx](../packages/tgui/__mocks__/StripMenu.test.tsx).
 
-You can read more about Jest here: https://jestjs.io/docs/en/getting-started
+Read more about the runner in the [Bun test documentation](https://bun.sh/docs/test).
 
-Note, that there is still no real solution to test UIs for now, even though a lot of the support is here (jest + jsdom). That will come later.
+UI tests can use React Testing Library. The test configuration preloads
+[happydom.ts](../happydom.ts), which registers Happy DOM and the shared TGUI mocks.

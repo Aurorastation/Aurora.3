@@ -31,8 +31,8 @@
 	for(var/i = 1 to length(cans))
 		var/mutable_appearance/can = mutable_appearance(cans[i].icon, cans[i].icon_state)
 		var/list/positions = can_positions[i]
-		can.pixel_x = positions[1]
-		can.pixel_y = positions[2]
+		can.pixel_w = positions[1]
+		can.pixel_z = positions[2]
 		underlays += can
 
 	// Calling this here so the appended names change when cans are removed from the yoke.
@@ -147,6 +147,9 @@
 
 /obj/item/storage/box/fancy/yoke/thirteenloko
 	starts_with = list(/obj/item/reagent_containers/food/drinks/cans/thirteenloko = 6)
+
+/obj/item/storage/box/fancy/yoke/arclight
+	starts_with = list(/obj/item/reagent_containers/food/drinks/cans/arclight = 6)
 
 /obj/item/storage/box/fancy/yoke/dr_gibb
 	starts_with = list(/obj/item/reagent_containers/food/drinks/cans/dr_gibb = 6)

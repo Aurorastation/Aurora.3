@@ -82,15 +82,23 @@
 /datum/unit_test/vision_cone_layers/start_test()
 	var/mob/living/first = new
 	var/mob/living/second = new
-	. = check_layers(first, second)
+	var/datum/plane_master_group/hudless/planes = new("vision_cone_layers")
+	. = check_layers(first, second, planes)
+	qdel(planes)
 	qdel(first)
 	qdel(second)
 
-/datum/unit_test/vision_cone_layers/proc/check_layers(mob/living/first, mob/living/second)
+/datum/unit_test/vision_cone_layers/proc/check_layers(mob/living/first, mob/living/second, datum/plane_master_group/planes)
 	TEST_ASSERT_NOTNULL(first.vision_cone_layer, "Living mobs must join a rendering pass.")
 	TEST_ASSERT_EQUAL(first.vision_cone_layer, second.vision_cone_layer, "Mobs on the same layer must share one pass.")
 	TEST_ASSERT_EQUAL(first.layer, MOB_LAYER, "The mob's gameplay layer must remain unchanged.")
 	TEST_ASSERT_EQUAL(first.vision_cone_layer.target_layer, MOB_LAYER, "Standing mobs must relay at their original layer.")
+	for(var/offset in 0 to SSmapping.max_plane_offset)
+		var/plane = GET_NEW_PLANE(first.vision_cone_layer.source_plane, offset)
+		var/atom/movable/screen/plane_master/vision_cone_mobs/pass = planes.get_plane(plane)
+		TEST_ASSERT_NOTNULL(pass, "Each deck must own its occupied mob-layer pass.")
+		TEST_ASSERT_EQUAL(PLANE_TO_TRUE(plane), first.vision_cone_layer.source_plane, "Mob passes must retain their canonical plane across decks.")
+		TEST_ASSERT_EQUAL(pass.world_relay.plane, GET_NEW_PLANE(GAME_PLANE, offset), "Mob passes must return to their own deck's game plane.")
 	first.set_layer(HIDING_MOB_LAYER)
 	TEST_ASSERT_EQUAL(first.vision_cone_layer.target_layer, HIDING_MOB_LAYER, "Hiding must change the output layer immediately.")
 	TEST_ASSERT(first.plane != second.plane, "Different layers need separate masked passes.")
@@ -100,7 +108,7 @@
 	TEST_ASSERT_EQUAL(first.vision_cone_layer, second.vision_cone_layer, "Resetting appearance must restore the original pass.")
 	// Use a unique layer so removal can be checked regardless of mobs on the test map.
 	first.set_layer(123.456)
-	var/source_plane = first.plane
+	var/source_plane = first.vision_cone_layer.source_plane
 	TEST_ASSERT_NOTNULL(GLOB.vision_cone_planes["[source_plane]"], "The occupied pass must be registered.")
 	first.set_layer(MOB_LAYER)
 	TEST_ASSERT_NULL(GLOB.vision_cone_planes["[source_plane]"], "An unused pass must be released.")

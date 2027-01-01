@@ -90,6 +90,8 @@
 		if(primary != held && !istype(primary, /obj/item/grab) && !primary.can_swap_hands(src))
 			return FALSE
 	held_item_slot_selected = slot
+	if(client)
+		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
 	for(var/atom/movable/screen/inventory/hand in hud_used?.hand_hud_objects)
 		hand.update_icon()
 	hud_used?.update_gun_actions()
@@ -225,6 +227,8 @@
 			var/obj/item/item = W
 			if(istype(item))
 				item.hand_reservation?.release()
+				var/obj/item/offhand/support = astype(item)
+				support?.reservation?.release()
 			update_inv_hands()
 
 /// Ownership of a primary hand and its supporting hand. Stored on the primary item.
@@ -240,7 +244,7 @@
 	if(QDELETED(holder) || QDELETED(primary) || QDELETED(support))
 		release()
 		return FALSE
-	if(holder.get_equipped_item(primary_slot) != primary || holder.get_equipped_item(support_slot) != support)
+	if(primary.loc != holder || support.loc != holder || holder.get_equipped_item(primary_slot) != primary || holder.get_equipped_item(support_slot) != support)
 		release()
 		return FALSE
 	pending_pickup = FALSE
@@ -255,6 +259,9 @@
 
 /datum/hand_reservation/proc/on_support_moved()
 	SIGNAL_HANDLER
+	if(support.loc != holder || holder.get_equipped_item(support_slot) != support)
+		release()
+		return
 	addtimer(CALLBACK(src, PROC_REF(validate)), 1)
 
 /datum/hand_reservation/proc/on_participant_deleted()
@@ -282,6 +289,11 @@
 	if(old_support)
 		UnregisterSignal(old_support, COMSIG_MOVABLE_MOVED)
 		old_support.reservation = null
+		if(holder)
+			holder.u_equip(old_support)
+			if(holder.client)
+				holder.client.screen -= old_support
+		old_support.screen_loc = null
 		if(!QDELETED(old_support))
 			qdel(old_support)
 	primary = null

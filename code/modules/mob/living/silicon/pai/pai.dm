@@ -143,7 +143,7 @@
 	else
 		set_light(0)
 
-/mob/living/silicon/pai/set_light(l_range, l_power, l_color)
+/mob/living/silicon/pai/set_light(l_range, l_power, l_color = NONSENSICAL_VALUE)
 	..()
 	if(istype(loc, /obj/item/holder/pai))
 		var/obj/item/holder/pai/P = loc

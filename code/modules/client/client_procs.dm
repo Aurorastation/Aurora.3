@@ -383,6 +383,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	stat_panel.subscribe(src, PROC_REF(on_stat_panel_message))
 	GLOB.clients += src
 	GLOB.round_connected_ckeys |= ckey
+	SScursor.register_client(src)
 	// Instantiate tgui panel
 	tgui_panel = new(src, "browseroutput")
 	tgui_say = new(src, "tgui_say")
@@ -408,6 +409,8 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		src.InitPrefs()
 		src.InitUI()
 		mob.LateLogin()
+		if(isnewplayer(mob) || isobserver(mob))
+			SSodyssey?.restore_disconnected_storyteller(src)
 
 	send_resources()
 
@@ -517,6 +520,31 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 
 	is_initialized = TRUE
 
+/client/proc/set_eye(atom/new_eye, new_perspective)
+	if(!isnull(new_perspective))
+		perspective = new_perspective
+	if(new_eye == eye)
+		mob?.update_vision_cone()
+		return
+	var/atom/old_eye = eye
+	eye = new_eye
+	SEND_SIGNAL(src, COMSIG_CLIENT_SET_EYE, old_eye, new_eye)
+	mob?.update_vision_cone()
+
+/client/proc/change_view(new_size)
+	if(isnull(new_size))
+		CRASH("change_view called without argument.")
+	if(view == new_size)
+		return
+	view = new_size
+	for(var/atom/movable/screen/fullscreen/lighting_backdrop/backdrop in screen)
+		backdrop.update_for_view(new_size)
+	SEND_SIGNAL(src, COMSIG_VIEW_SET, new_size)
+	mob?.update_vision_cone()
+
+/client/proc/set_view(new_view)
+	change_view(new_view)
+
 //////////////
 //DISCONNECT//
 //////////////
@@ -530,6 +558,9 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	return ..()
 
 /client/Destroy(force)
+	SEND_SIGNAL(src, COMSIG_CLIENT_DISCONNECT)
+
+	SScursor.unregister_client(src)
 	GLOB.ticket_panels -= src
 	GLOB.staff -= src
 	GLOB.directory -= ckey
@@ -542,6 +573,11 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		mob.clear_important_client_contents()
 
 	SSping.currentrun -= src
+
+	clear_parallax_animate_timers()
+	QDEL_NULL(parallax_rock)
+	previous_turf = null
+	movingmob = null
 
 	QDEL_NULL(tooltips)
 
@@ -950,11 +986,13 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	..()
 
 /client/MouseDrag(src_object, over_object, src_location, over_location, src_control, over_control, params)
+	SEND_SIGNAL(src, COMSIG_CLIENT_MOUSEDRAG, src_object, over_object, src_location, over_location, src_control, over_control, params)
 	var/list/modifiers = params2list(params)
 
 	if(!drag_start) // If we're just starting to drag
 		drag_start = world.time
 		drag_details = modifiers.Copy()
+		SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_DRAG, TRUE)
 
 	. = ..()
 
@@ -976,14 +1014,15 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 /client/MouseDrop(atom/src_object, atom/over_object, atom/src_location, atom/over_location, src_control, over_control, params)
 	SHOULD_NOT_OVERRIDE(TRUE)
 
+	SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_DRAG, FALSE)
 	..()
 	drag_start = 0
 	drag_details = null
 
 /client/MouseDown(datum/object, location, control, params)
+	SEND_SIGNAL(src, COMSIG_CLIENT_MOUSEDOWN, object, location, control, params)
 	if(QDELETED(object)) //Yep, you can click on qdeleted things before they have time to nullspace. Fun.
 		return
-	SEND_SIGNAL(src, COMSIG_CLIENT_MOUSEDOWN, object, location, control, params)
 
 	var/obj/item/I = mob.get_active_hand()
 	var/obj/O = object
@@ -1050,6 +1089,11 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		src = src //This doesn't do shit, when you implement click interception change this
 	autofire_aiming_at[1] = null
 
+/client/verb/cursor_shift(held as num)
+	set name = ".cursor_shift"
+	set instant = TRUE
+	SEND_SIGNAL(src, COMSIG_CLIENT_CURSOR_SHIFT, !!held)
+
 /atom/proc/is_auto_clickable()
 	return TRUE
 
@@ -1111,6 +1155,10 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	set name = "Set View Zoom"
 	set desc = "Lets you zoom in."
 	set category = "OOC"
+
+	if(eye != mob)
+		to_chat(src, SPAN_WARNING("You cannot change view zoom while using a camera."))
+		return
 
 	var/list/zoom_options = list("Default" = 0, "Low" = 3, "Medium" = 6, "High" = 10, "Extreme" = 15)
 	var/selected_zoom = tgui_input_list(usr, "Please select a zoom level for your view.", "Set View Zoom", zoom_options, zoom_options[1])

@@ -78,6 +78,7 @@
 			icon_state = "[initial(icon_state)]-closed"
 		else
 			icon_state = "[initial(icon_state)]-working"
+			AddOverlays(emissive_appearance(icon, "[icon_state]-e", src))
 		return
 	else
 		name = initial(name)
@@ -285,7 +286,7 @@
 	if(connected)
 		if(connected.stat & BROKEN || connected.stat & NOPOWER)
 			return
-		AddOverlays(emissive_appearance(icon, "[icon_state]_lights"))
+		AddOverlays(emissive_appearance(icon, "[icon_state]_lights", src))
 		AddOverlays("[icon_state]_lights")
 
 /obj/structure/machinery/body_scanconsole/Initialize()
@@ -387,6 +388,8 @@
 		"name" = null,
 		"species" = null,
 		"brain_activity" = null,
+		"hearing" = null,
+		"hearing_color" = null,
 		"pulse" = null,
 		"blood_pressure" = null,
 		"blood_pressure_level" = null,
@@ -459,6 +462,8 @@
 		data["name"] = occupant.name
 		data["species"] = occupant.get_species()
 		data["brain_activity"] = brain_result
+		data["hearing"] = occupant.get_hearing_scan_result()
+		data["hearing_color"] = occupant.get_hearing_scan_color()
 		data["pulse"] = text2num(pulse_result)
 		data["blood_pressure"] = occupant.get_blood_pressure()
 		data["blood_pressure_level"] = occupant.get_blood_pressure_alert()
@@ -764,6 +769,8 @@
 		"species" = H.get_species(),
 
 		"brain_activity" = H.get_brain_status(),
+		"hearing" = H.get_hearing_scan_result(),
+		"hearing_color" = H.get_hearing_scan_color(),
 		"pulse" = text2num(pulse_result),
 		"blood_volume" = H.get_blood_volume(),
 		"blood_oxygenation" = H.get_blood_oxygenation(),
@@ -832,7 +839,7 @@
 		dat += "Other:				[occ["other_amount"]] units<BR>"
 
 	dat += "<b><br>Symptom Status</b><br><HR>"
-	dat += "Radiation Level:  [round(occ["rads"])] Gy<br>"
+	dat += "Radiation Level:  [round(occ["rads"])] mGy<br>"
 	dat += "Genetic Damage:   [occ["cloneloss"]]<br>"
 	if(occ["paralysis"])
 		dat += "Est Paralysis Level:	[round(occ["paralysis"] / 4)] Seconds Left<br>"
@@ -844,6 +851,8 @@
 	dat += "Burn Severity:      [occ["fireloss"]]<br>"
 	dat += "Oxygen Deprivation: [occ["oxyloss"]]<br>"
 	dat += "Toxin Exposure:     [occ["toxloss"]]<br>"
+
+	dat += "Hearing: <font color='[occ["hearing_color"]]'>[occ["hearing"]]</font><br>"
 
 	dat += "<br><b>Body Status</b><HR>"
 

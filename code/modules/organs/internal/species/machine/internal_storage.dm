@@ -1,4 +1,5 @@
 /obj/item/organ/internal/machine/internal_storage
+	default_action_type = /datum/action/item_action/organ/prone_allowed
 	name = "internal storage system"
 	desc = "A simple internal casing used by G2 frames for internal storage."
 	icon = 'icons/obj/organs/augments.dmi'
@@ -36,7 +37,7 @@
 
 	if(get_integrity() < IPC_INTEGRITY_THRESHOLD_LOW)
 		to_chat(user, SPAN_NOTICE("You struggle to pry open the hatch to the internal storage..."))
-		if(!do_after(1 SECOND, src))
+		if(!do_after(user, 1 SECOND, src, incapacitation_flags = INCAPACITATION_DEFAULT & ~INCAPACITATION_FORCELYING))
 			return
 
 	storage.open(user)

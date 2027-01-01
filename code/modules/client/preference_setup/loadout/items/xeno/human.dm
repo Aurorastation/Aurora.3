@@ -83,6 +83,37 @@
 	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
 	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
 
+/datum/gear/offworlder_rig_advanced
+	display_name = "advanced exo-stellar skeleton"
+	path = /obj/item/rig/light/offworlder/advanced
+	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
+
+/datum/gear/offworlder_rig_advanced/New()
+	..()
+	var/list/rig = list()
+	rig["advanced ESS, standard"] = /obj/item/rig/light/offworlder/advanced
+	rig["advanced ESS, heph"] = /obj/item/rig/light/offworlder/advanced/heph
+	rig["advanced ESS, idris"] = /obj/item/rig/light/offworlder/advanced/idris
+	rig["advanced ESS, nt"] = /obj/item/rig/light/offworlder/advanced/nt
+	rig["advanced ESS, orion"] = /obj/item/rig/light/offworlder/advanced/orion
+	rig["advanced ESS, pmcg"] = /obj/item/rig/light/offworlder/advanced/pmcg
+	rig["advanced ESS, scc"] = /obj/item/rig/light/offworlder/advanced/scc
+	rig["advanced ESS, zavod"] = /obj/item/rig/light/offworlder/advanced/zavod
+	rig["advanced ESS, zeng"] = /obj/item/rig/light/offworlder/advanced/zeng
+	gear_tweaks += new /datum/gear_tweak/path(rig)
+
+/datum/gear/offworlder_rig_advanced/colorable
+	display_name = "colorable advanced exo-stellar skeleton"
+	path = /obj/item/rig/light/offworlder/advanced/colorable
+	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
+	flags = GEAR_HAS_NAME_SELECTION | GEAR_HAS_DESC_SELECTION | GEAR_HAS_COLOR_SELECTION
+
+/datum/gear/offworlder_rig_scarab
+	display_name = "scarab exo-stellar skeleton"
+	path = /obj/item/rig/light/offworlder/scarab
+	whitelisted = list(SPECIES_HUMAN_OFFWORLD)
+	origin_restriction = list(/singleton/origin_item/origin/coa_spacer)
+
 /datum/gear/accessory/offworlder_card
 	display_name = "scarab passblade"
 	path = /obj/item/clothing/accessory/badge/passcard/scarab
@@ -100,7 +131,7 @@
 /datum/gear/head/human/conical
 	display_name = "non la conical hat"
 	path = /obj/item/clothing/head/nonla
-	origin_restriction = list(/singleton/origin_item/origin/konyang, /singleton/origin_item/origin/ipc_konyang, /singleton/origin_item/origin/new_hai_phong)
+	origin_restriction = list(/singleton/origin_item/origin/konyang, /singleton/origin_item/origin/ipc_konyang, /singleton/origin_item/origin/new_hai_phong, /singleton/origin_item/origin/earth, /singleton/origin_item/origin/skrell_alliance)
 
 /datum/gear/head/human/konyanger
 	display_name = "konyanger hat selection"

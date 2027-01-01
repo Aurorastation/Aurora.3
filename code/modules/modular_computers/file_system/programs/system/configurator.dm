@@ -39,24 +39,24 @@
 
 	data["max_message_range"] = initial(computer.message_output_range) + 3
 
-	data["hardware"] = list()
-	for(var/obj/item/computer_hardware/H in computer.get_all_components())
-		var/list/hardware_data = list()
-		for(var/v in list("name", "desc", "enabled", "critical", "power_usage"))
-			if(v == "power_usage")
-				var/watt_usage = H.vars[v] * (CELLRATE / 2)
-				hardware_data[v] = watt_usage
-			else
-				hardware_data[v] = H.vars[v]
-		if(hardware_data.len)
-			data["hardware"] += list(hardware_data)
-
 	return data
 
 /datum/computer_file/program/computerconfig/ui_data(mob/user)
 	var/list/data = list()
 	data["power_usage"] = computer.last_power_usage * (CELLRATE / 2)
 	data["message_range"] = computer.message_output_range
+
+	data["hardware"] = list()
+	for(var/obj/item/computer_hardware/hardware in computer.get_all_components())
+		var/list/hardware_data = list()
+		for(var/v in list("name", "desc", "enabled", "critical", "power_usage"))
+			if(v == "power_usage")
+				var/watt_usage = hardware.vars[v] * (CELLRATE / 2)
+				hardware_data[v] = watt_usage
+			else
+				hardware_data[v] = hardware.vars[v]
+		if(hardware_data.len)
+			data["hardware"] += list(hardware_data)
 
 	data["battery"] = computer.battery_module ? list("rating" = computer.battery_module.battery_rating, "percent" = computer.battery_module.battery.percent()) : null
 

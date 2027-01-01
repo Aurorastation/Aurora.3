@@ -116,8 +116,6 @@
 
 	return 1
 
-#define ID_CARD_UNSET "\[UNSET\]"
-
 /obj/item/card/id
 	name = "identification card"
 	desc = "A card used to identify people and determine access."
@@ -128,6 +126,8 @@
 	pickup_sound = 'sound/items/pickup/id_card.ogg'
 
 	var/list/access = list()
+	/// Job-issued access active only during skeleton crew staffing.
+	var/list/skeleton_access
 	/// The name registered_name on the card.
 	var/registered_name = ID_CARD_UNSET
 	var/datum/weakref/mob_id
@@ -361,6 +361,8 @@
 	. = ..()
 
 /obj/item/card/id/GetAccess()
+	if(SSjobs.skeleton_crew && LAZYLEN(skeleton_access))
+		return access | skeleton_access
 	return access
 
 /obj/item/card/id/GetID()
@@ -818,5 +820,3 @@
 		if(ID)
 			pilot_access |= ID.GetAccess()
 	return pilot_access
-
-#undef ID_CARD_UNSET

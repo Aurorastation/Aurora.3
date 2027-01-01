@@ -102,6 +102,7 @@
  * * border_lean - use a small shift towards the edge without wall occlusion
  */
 /mob/living/proc/start_leaning(atom/lean_target, leaning_offset, lean_direction = null, border_lean = FALSE)
+	reset_pixel_shift()
 	var/direction = isnull(lean_direction) ? get_dir(lean_target, src) : lean_direction
 	var/shift_pixel_x = 0
 	var/shift_pixel_y = 0
@@ -127,7 +128,7 @@
 	if(direction == NORTH && !border_lean)
 		src.appearance_flags |= KEEP_TOGETHER
 		src.add_filter("cutout", 1, alpha_mask_filter(y = 0, icon = icon('icons/effects/effects.dmi', "white")))
-		animate(src.get_filter("cutout"), y = 10, time = 1, flags = ANIMATION_PARALLEL)
+		transition_filter("cutout", list("y" = 10), time = 1)
 	if(direction == SOUTH && !border_lean)
 		set_layer(ABOVE_DOOR_LAYER)
 	if(direction == SOUTH && border_lean)
