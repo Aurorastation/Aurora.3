@@ -103,9 +103,15 @@
 		if(!(src in mech.pilots) || incapacitated())
 			return FALSE
 		return mech.zMove(direction)
-	// The vertical movement keys must also follow the hull instead of pushing off into space.
-	if(!eyeobj && wall_grip && wall_grip.opening.is_weightless_for_climbing(src))
+	if(eyeobj)
+		return ..()
+	if(wall_grip)
 		return climb(direction, direction == UP ? wall_grip.wall : wall_grip.opening)
+	// From a solid ledge the descent starts through the opening in front of us.
+	if(direction == DOWN && istype(loc, /turf/simulated/floor) && has_gravity(loc) && !incorporeal_move && !(movement_type & FLYING))
+		var/turf/edge = get_step(src, dir)
+		if(isopenturf(edge) && edge.needs_wall_grip(src))
+			return climb(DOWN, edge)
 	return ..()
 
 /mob/living/heavy_vehicle/zMove(direction)

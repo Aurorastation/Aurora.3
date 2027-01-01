@@ -253,6 +253,11 @@
 		for(var/turf/T = GET_TURF_BELOW(current_turf); isopenspace(T); T = GET_TURF_BELOW(T))
 			depth += 1
 		. += "It is about [depth] level\s deep."
+	if(ishuman(user))
+		var/mob/living/carbon/human/climber = user
+		if(climber.has_climb_route(src, DOWN))
+			var/climb_tooltip = SPAN_TOOLTIP("Face the opening from the ledge or cling to a wall over the drop. Use Move Downwards (.) to descend one level.", "climb")
+			. += "You can [climb_tooltip] down this safely."
 
 
 /turf/simulated/open/is_open()
@@ -300,17 +305,11 @@
 		return
 	return
 
-/turf/simulated/open/attack_hand(var/mob/user)
-	. = ..()
-	if(ishuman(user) && user.a_intent == I_GRAB)
-		var/mob/living/carbon/human/climber = user
-		climber.climb(DOWN, src)
-
 /turf/simulated/open/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Click with Grab intent to climb down one level. If there's a wall below, you can hang on to it."
-	. += "Drag yourself onto adjacent open space beside a wall to cling or move along it. You need a free hand and, under gravity, light gear."
-	. += "While hanging, use your wall grip to climb down, step onto solid ground to let go safely, or drop the grip to fall."
+	. += "Face the opening from the ledge and use Move Downwards to climb down one level. If there's a wall below, you can hang on to it."
+	. += "Drag yourself onto adjacent open space beside a wall to cling to it. You need a free hand and, under gravity, light gear."
+	. += "While hanging, use Move Upwards or Move Downwards to climb. Move along the wall, step onto solid ground, or drop the grip to fall."
 
 //Most things use is_plating to test if there is a cover tile on top (like regular floors)
 /turf/simulated/open/is_plating()

@@ -71,10 +71,10 @@
 
 /turf/simulated/wall/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Click with Grab intent to climb up one level where there's room overhead. If the wall continues, you'll hang on with one hand."
+	. += "Click with Grab intent and a free hand to grip the wall. Use Move Upwards or Move Downwards to climb one level."
 	. += "Standing on a table or chair gives you a head start."
-	. += "Drag yourself onto adjacent open space alongside a wall to cling to it. Hanging on drains stamina."
-	. += "In space or zero gravity, click with Grab intent to hold on with a free hand. Move along the wall without slipping, or drop your grip to let go."
+	. += "Use the movement keys to follow the wall or swing around its end. Hanging on drains stamina."
+	. += "In space or zero gravity, your grip prevents slipping. Drop the grip to let go."
 	if(reinf_material)
 		. += "Under gravity, moving sideways along reinforced walls requires Familiar Conditioning or a natural climbing ability."
 	. += "Click with Disarm or Harm intent to check for false walls."

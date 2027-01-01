@@ -671,17 +671,16 @@ GLOBAL_LIST_INIT(mineral_can_smooth_with, list(
 
 	if(ishuman(user) && user.a_intent == I_GRAB)
 		var/mob/living/carbon/human/climber = user
-		var/turf/start = climber.loc
-		if(!climber.wall_grip && isturf(start) && start.is_weightless_for_climbing(climber))
+		if(!climber.wall_grip)
 			climber.climb(NONE, src)
-		else
-			climber.climb(UP, src)
+
+/turf/simulated/mineral/examine_descriptor(mob/user)
+	return "rock face"
 
 /turf/simulated/mineral/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Click with Grab intent to climb up one level. Rough rock is easier to climb than a finished wall."
-	. += "Drag yourself onto adjacent open space alongside the rock to cling to it. Hanging on drains stamina."
-	. += "In zero gravity, click the rock with Grab intent to hold on. Use the movement keys to follow it without slipping."
+	. += "Click with Grab intent and a free hand to grip the rock. Use Move Upwards or Move Downwards to climb. Rough rock is easier to climb than a finished wall."
+	. += "Use the movement keys to follow the rock or swing around its end. Hanging on drains stamina. In zero gravity, your grip prevents slipping."
 
 /** Preset mineral walls.
  * These are used to spawn specific types of mineral walls in the map.

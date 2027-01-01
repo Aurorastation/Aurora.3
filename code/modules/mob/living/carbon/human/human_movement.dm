@@ -102,7 +102,7 @@
 
 /// Only voluntary movement can transfer a grip. A shove or teleport still pulls us free.
 /mob/living/carbon/human/SelfMove(turf/n, direct)
-	if(wall_grip && n?.is_weightless_for_climbing(src))
+	if(wall_grip && (n?.can_hold_wall_grip(src) || n == wall_grip.wall))
 		return climb(NONE, n)
 	return ..()
 

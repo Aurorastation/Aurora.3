@@ -12,6 +12,50 @@
 /turf/proc/is_climbable_wall()
 	return density && (istype(src, /turf/simulated/wall) || istype(src, /turf/simulated/mineral))
 
+/turf/simulated/examine_tags(mob/user)
+	. = ..()
+	if(!is_climbable_wall() || !ishuman(user))
+		return
+
+	var/mob/living/carbon/human/climber = user
+	if(climber.has_climb_route(src, UP))
+		.["climbable"] = "Click with Grab intent and a free hand to grip it, then use Move Upwards."
+
+/// Examine the face beside us, or any usable approach when looking from farther away.
+/mob/living/carbon/human/proc/has_climb_route(turf/target, direction)
+	if(!isturf(loc) || target.z != z || (direction == DOWN && !target.needs_wall_grip(src)))
+		return FALSE
+	var/near_side = get_dir(target, src)
+	if(loc == target)
+		near_side = wall_grip?.dir
+	else if(get_dist(src, target) > 1 || ISDIAGONALDIR(near_side))
+		near_side = NONE
+
+	for(var/side in GLOB.cardinals)
+		if(near_side && side != near_side)
+			continue
+		var/turf/edge = get_step(target, side)
+		if(!edge || !target.Adjacent(edge))
+			continue
+		var/turf/start = edge
+		if(direction == UP)
+			if(!edge.can_grip_in_place())
+				continue
+		else if(edge.is_climbable_wall())
+			// Descend while gripping this wall from the opening itself.
+			start = target
+		else if(!istype(edge, /turf/simulated/floor) || !has_gravity(edge))
+			continue
+		if(start != loc && !start.clear_for_climb(src))
+			continue
+		var/turf/destination = get_vertical_climb_destination(direction, target, start)
+		if(!destination)
+			continue
+		var/support_side = direction == UP ? REVERSE_DIR(side) : side
+		if(!destination.needs_wall_grip(src) || destination.climb_support_on_side(support_side))
+			return TRUE
+	return FALSE
+
 /// Space can share a gravity-enabled area with the hull. Indoors, check gravity on the actual tile.
 /turf/proc/is_weightless_for_climbing(mob/living/carbon/human/climber)
 	return isspaceturf(src) || ((isopenturf(src) || istype(src, /turf/simulated/floor)) && !climber.has_gravity(src))
@@ -46,7 +90,49 @@
 		return FALSE
 	return TRUE
 
-/// NONE targets a sideways step, or the wall itself to take hold in place in zero gravity.
+/// A stationary grip can start on solid ground. Stepping back onto it still releases the grip.
+/turf/proc/can_grip_in_place()
+	return istype(src, /turf/simulated/floor) || isopenturf(src) || isspaceturf(src)
+
+/// An exposed corner connects a ledge and a handhold across an open tile.
+/mob/living/carbon/human/proc/get_wall_corner(turf/wall, turf/target)
+	var/turf/start = loc
+	if(!has_gravity(start))
+		return
+	var/from_ledge = istype(start, /turf/simulated/floor)
+	if(!from_ledge && !isopenturf(start))
+		return
+
+	var/turf/landing
+	var/wall_dir = get_dir(start, wall)
+	for(var/angle in list(90, -90))
+		var/side = turn(wall_dir, angle)
+		var/turf/gap = get_step(start, side)
+		if(target != wall && target != gap)
+			continue
+		if(!isopenturf(gap) || !gap.needs_wall_grip(src) || !has_gravity(gap))
+			continue
+		var/turf/far_side = get_step(wall, side)
+		if(!far_side || !has_gravity(far_side))
+			continue
+		if(from_ledge)
+			if(!isopenturf(far_side) || !far_side.needs_wall_grip(src))
+				continue
+		else if(!istype(far_side, /turf/simulated/floor))
+			continue
+
+		// The wall blocks the other diagonal route. Check both the gap and the destination.
+		if(!far_side.Adjacent(src) || !gap.clear_for_climb(src) || !far_side.clear_for_climb(src))
+			continue
+		if(!from_ledge && target == gap && find_climb_support(gap, NONE, gap))
+			continue
+		// Pressing into the wall must not pick an arbitrary side.
+		if(landing)
+			return
+		landing = far_side
+	return landing
+
+/// NONE targets a sideways step, a corner landing, or a stationary grip.
 /mob/living/carbon/human/proc/get_climb_destination(direction, turf/target)
 	var/turf/start = loc
 	if(!isturf(start) || !target || !target.Adjacent(src))
@@ -55,12 +141,22 @@
 		return
 
 	if(direction == NONE)
-		if(!wall_grip && target.is_climbable_wall() && start.is_weightless_for_climbing(src))
+		if(wall_grip)
+			var/turf/landing = get_wall_corner(wall_grip.wall, target)
+			if(landing)
+				return landing
+		else if(target.is_climbable_wall() && start.can_grip_in_place())
 			return start
 		if(target != start && target.can_hold_wall_grip(src) && target.clear_for_climb(src))
 			return target
 		return
 
+	if(direction == DOWN && wall_grip && target != start)
+		return
+	return get_vertical_climb_destination(direction, target, start)
+
+/// Only checks the vertical path. Actual movement checks reach from the climber's tile first.
+/mob/living/carbon/human/proc/get_vertical_climb_destination(direction, turf/target, turf/start)
 	var/turf/opening
 	var/turf/destination
 	if(direction == UP)
@@ -74,7 +170,7 @@
 		if(destination?.is_climbable_wall())
 			return opening
 	else if(direction == DOWN)
-		if(!(isopenturf(target) || (wall_grip && isspaceturf(target))) || (wall_grip && target != start))
+		if(!(isopenturf(target) || (wall_grip && isspaceturf(target))))
 			return
 		opening = target
 		destination = GET_TURF_BELOW(opening)
@@ -88,20 +184,28 @@
 	if(destination?.clear_for_climb(src))
 		return destination
 
+/turf/proc/climb_support_on_side(side)
+	var/turf/wall = get_step(src, side)
+	if(wall?.is_climbable_wall() && wall.Adjacent(src))
+		return wall
+
 /// Vertical transfers must follow the wall we clicked or the edge we stepped off.
 /mob/living/carbon/human/proc/find_climb_support(turf/opening, direction, turf/target)
 	var/wall_direction
-	if(direction == UP || (direction == NONE && target != opening))
+	if(direction == UP)
 		wall_direction = get_dir(src, target)
+	else if(direction == NONE && target != opening)
+		// After a swing the same wall supports us from a different direction.
+		wall_direction = get_dir(opening, wall_grip ? wall_grip.wall : target)
 	else if(direction == DOWN)
 		wall_direction = wall_grip ? wall_grip.dir : get_dir(target, src)
 	for(var/side in GLOB.cardinals)
 		if(wall_direction && side != wall_direction)
 			continue
-		var/turf/wall = get_step(opening, side)
-		if(!wall?.is_climbable_wall() || !wall.Adjacent(opening))
+		var/turf/wall = opening.climb_support_on_side(side)
+		if(!wall)
 			continue
-		if(direction == NONE && !opening.is_weightless_for_climbing(src) && istype(wall, /turf/simulated/wall))
+		if(direction == NONE && opening != loc && !opening.is_weightless_for_climbing(src) && istype(wall, /turf/simulated/wall))
 			var/turf/simulated/wall/finished_wall = wall
 			if(finished_wall.reinf_material && !species.natural_climbing && get_conditioning_skill_level() < SKILL_LEVEL_FAMILIAR)
 				continue
@@ -130,7 +234,7 @@
 	var/base_delay = 3 SECONDS
 	if(direction == UP)
 		base_delay = istype(target, /turf/simulated/mineral) ? 4 SECONDS : 6 SECONDS
-		if(!wall_grip && (locate(/obj/structure/table, loc) || locate(/obj/structure/bed/stool/chair, loc)))
+		if(locate(/obj/structure/table, loc) || locate(/obj/structure/bed/stool/chair, loc))
 			base_delay -= 1 SECOND
 	else if(direction == NONE)
 		base_delay = 1.5 SECONDS
@@ -145,7 +249,7 @@
 		to_chat(src, SPAN_WARNING("There's no clear path to climb there."))
 		return FALSE
 
-	var/hanging = direction == NONE || destination.needs_wall_grip(src)
+	var/hanging = direction == NONE ? (destination == loc || destination.can_hold_wall_grip(src)) : destination.needs_wall_grip(src)
 	var/turf/support
 	if(hanging)
 		support = find_climb_support(destination, direction, target)
@@ -153,14 +257,20 @@
 			to_chat(src, SPAN_WARNING("You need a reachable wall and a free hand to cling. Heavy gear prevents hanging under gravity."))
 			return FALSE
 
+	var/taking_hold = direction == NONE && destination == loc
 	var/action = "down"
 	if(direction == UP)
 		action = "up"
+	else if(direction == NONE && destination != target && !taking_hold)
+		action = hanging ? "around the corner of \the [support]" : "around the corner onto \the [destination]"
 	else if(direction == NONE)
-		action = destination == loc ? "onto \the [support]" : "along \the [support]"
+		action = "along \the [support]"
 	var/delay = get_wall_climb_delay(direction, target)
 	var/obj/item/wall_grip/previous_grip = wall_grip
-	visible_message(SPAN_NOTICE("\The [src] starts climbing [action]."), SPAN_NOTICE("You start climbing [action]."))
+	if(taking_hold)
+		visible_message(SPAN_NOTICE("\The [src] reaches for \the [support]."), SPAN_NOTICE("You reach for \the [support]."))
+	else
+		visible_message(SPAN_NOTICE("\The [src] starts climbing [action]."), SPAN_NOTICE("You start climbing [action]."))
 	if(!do_after(src, delay, target, DO_DEFAULT | DO_USER_UNIQUE_ACT))
 		return FALSE
 	if(!can_wall_climb() || previous_grip != wall_grip || get_climb_destination(direction, target) != destination)
@@ -189,7 +299,10 @@
 	var/cost = direction == NONE ? CLIMB_SIDEWAYS_COST : CLIMB_VERTICAL_COST
 	if(!exert_for_climb(cost))
 		return FALSE
-	visible_message(SPAN_NOTICE("\The [src] climbs [action]."), SPAN_NOTICE("You climb [action]."))
+	if(taking_hold)
+		visible_message(SPAN_NOTICE("\The [src] grips \the [support]."), SPAN_NOTICE("You grip \the [support]."))
+	else if(direction == NONE)
+		visible_message(SPAN_NOTICE("\The [src] climbs [action]."), SPAN_NOTICE("You climb [action]."))
 	return TRUE
 
 /// Pay for both movement and time spent hanging through the species' stamina or power system.
@@ -204,7 +317,7 @@
 /// One physical grip occupies one hand across a series of climbs. It only supports the current opening.
 /obj/item/wall_grip
 	name = "wall grip"
-	desc = "Your hold on the wall. In zero gravity, use the movement keys to follow the wall without slipping. Over a drop, activate it to climb down. Drop it to let go."
+	desc = "Use Move Upwards or Move Downwards to climb. Use the movement keys to follow the wall or swing around its end. Your grip prevents slipping in zero gravity. Drop it to let go."
 	icon = 'icons/mob/screen/grab.dmi'
 	icon_state = "grab_base"
 	item_state = "nothing"
@@ -242,8 +355,10 @@
 	var/mob/living/carbon/human/user = climber
 	opening = new_opening
 	if(user.loc != new_opening)
-		if(direction == NONE)
-			user.Move(new_opening, get_dir(user, new_opening))
+		// A normal diagonal Move would step into the unsupported gap first.
+		var/step_dir = get_dir(user, new_opening)
+		if(direction == NONE && !ISDIAGONALDIR(step_dir))
+			user.Move(new_opening, step_dir)
 		else
 			user.forceMove(new_opening)
 	if(QDELETED(src) || user.loc != new_opening)
@@ -277,7 +392,7 @@
 	qdel(src)
 
 /obj/item/wall_grip/proc/maintain_grip(seconds_per_tick)
-	if(!opening.can_hold_wall_grip(climber))
+	if(!opening.can_grip_in_place())
 		qdel(src)
 		return
 	if(!climber.can_wall_climb() || !climber.can_hang_from_wall() || !wall.is_climbable_wall() || !wall.Adjacent(opening))
@@ -287,14 +402,12 @@
 	climber.exert_for_climb(CLIMB_HOLD_COST_PER_SECOND * seconds_per_tick)
 
 /obj/item/wall_grip/attack_self(mob/user)
-	if(user == climber && user.can_use_held_item(src) && (isopenturf(opening) || isspaceturf(opening)))
-		climber.climb(DOWN, opening)
+	if(user == climber)
+		to_chat(user, SPAN_NOTICE("Use Move Upwards or Move Downwards to climb. Drop your grip to let go."))
 
 /obj/item/wall_grip/resolve_attackby(atom/A, mob/user, click_parameters)
-	if(user == climber && user.a_intent == I_GRAB && user.can_use_held_item(src) && isturf(A) && A.Adjacent(user))
-		var/turf/target = A
-		if(target.is_climbable_wall() || target == opening)
-			target.attack_hand(user)
+	if(A == wall || A == opening)
+		attack_self(user)
 	return TRUE
 
 /obj/item/wall_grip/dropped(mob/user)

@@ -49,13 +49,9 @@
 
 	if(ishuman(user) && user.a_intent == I_GRAB)
 		var/mob/living/carbon/human/climber = user
-		var/turf/start = climber.loc
-		if(!climber.wall_grip && isturf(start) && start.is_weightless_for_climbing(climber))
+		if(!climber.wall_grip)
 			climber.climb(NONE, src)
-			return
-		if(climber.get_climb_destination(UP, src))
-			climber.climb(UP, src)
-			return
+		return
 
 	if(user.a_intent != I_HELP || rotting)
 		try_touch(user, rotting)
