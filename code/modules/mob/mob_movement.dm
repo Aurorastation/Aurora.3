@@ -25,6 +25,7 @@
 	else
 		REMOVE_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_PIXEL_SHIFT)
 	reset_offsets(0)
+	SEND_SIGNAL(src, COMSIG_MOB_PIXEL_SHIFTED)
 
 /mob/proc/reset_pixel_shift()
 	SIGNAL_HANDLER
@@ -36,6 +37,7 @@
 	UnregisterSignal(src, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_RESISTED, COMSIG_MOB_LYING_DOWN, COMSIG_GUN_FIRED))
 	REMOVE_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_PIXEL_SHIFT)
 	reset_offsets(0)
+	SEND_SIGNAL(src, COMSIG_MOB_PIXEL_SHIFTED)
 
 #undef PIXEL_SHIFT_MAXIMUM
 #undef PIXEL_SHIFT_PASSABLE_THRESHOLD
@@ -201,16 +203,6 @@
 				if(item.zoom)
 					item.zoom(mob)
 					break
-		if(istype(mob.machine,/obj/structure/machinery/computer/security))
-			// Has to be here specfically to allow WASD/arrow movement of cameras while buckled.
-			// TODO: Remove when machinery/computer finally dies.
-			var/obj/structure/machinery/computer/security/console = mob.machine
-			if(console.current_camera)
-				var/turf/T = get_turf(console.current_camera)
-				for(var/i;i<10;i++)
-					T = get_step(T,direct)
-				console.jump_on_click(mob,T)
-				return
 
 	if(!mob.canmove || mob.paralysis)
 		return

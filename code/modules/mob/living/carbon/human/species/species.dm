@@ -831,6 +831,7 @@
 	cost *= H.sprint_cost_factor
 	if(H.is_drowsy())
 		cost *= 1.25
+	cost = H.get_stamina_cost(cost)
 	if (H.stamina == -1)
 		stack_trace("Error: Species with special sprint mechanics has not overridden cost function.")
 		return 0
@@ -1104,7 +1105,7 @@
 
 /datum/species/proc/drain_stamina(var/mob/living/carbon/human/human, var/stamina_cost)
 	SEND_SIGNAL(human, COMSIG_STAMINA_DRAIN_MODIFIERS, &stamina_cost)
-	human.stamina -= stamina_cost
+	human.stamina -= human.get_stamina_cost(stamina_cost)
 	human.hud_used.move_intent.update_move_icon(human)
 
 /datum/species/proc/handle_middle_mouse_click(var/atom/target)

@@ -14,6 +14,9 @@
 #define DAY *864000
 #define DAYS *864000
 
+/// Grace period for a player to reconnect before disconnect cleanup takes effect.
+#define SSD_GRACE_PERIOD (5 MINUTES)
+
 
 #define TICKS *world.tick_lag
 

@@ -804,7 +804,7 @@
 		recently_slept -= 1
 
 	//SSD check, if a logged player is awake put them back to sleep!
-	if(species.show_ssd && (!client && !vr_mob) && !teleop && ((world.realtime - disconnect_time) >= 5 MINUTES)) //only sleep after 5 minutes, should help those with intermittent internet connections
+	if(species.show_ssd && (!client && !vr_mob) && !teleop && ((world.realtime - disconnect_time) >= SSD_GRACE_PERIOD))
 		Sleeping(2)
 	if(stat == DEAD)	//DEAD. BROWN BREAD. SWIMMING WITH THE SPESS CARP
 		blinded = 1
@@ -1297,6 +1297,7 @@
 
 	if(traumatic_shock >= max(30, 0.8*shock_stage))
 		shock_stage += 1
+		SEND_SIGNAL(src, COMSIG_HUMAN_SHOCK_CHECK, &shock_stage, null)
 	else if (!is_asystole)
 		shock_stage = min(shock_stage, 160)
 		var/recovery = 1
@@ -1304,6 +1305,7 @@
 			recovery++
 		if(traumatic_shock < 0.25 * shock_stage)
 			recovery++
+		SEND_SIGNAL(src, COMSIG_HUMAN_SHOCK_CHECK, &shock_stage, &recovery)
 		shock_stage = max(shock_stage - recovery, 0)
 		return
 

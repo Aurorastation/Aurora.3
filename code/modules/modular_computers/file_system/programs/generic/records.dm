@@ -10,7 +10,7 @@
 	size = 6
 
 	requires_ntnet = TRUE
-	requires_ntnet_feature = "NTNET_SYSTEMCONTROL"
+	requires_ntnet_feature = NTNET_SYSTEMCONTROL
 	requires_access_to_run = FALSE
 	requires_access_to_download = FALSE
 	usage_flags = PROGRAM_ALL_REGULAR | PROGRAM_STATIONBOUND
@@ -24,15 +24,8 @@
 	var/authenticated_name
 	var/authenticated_character_id
 	var/default_screen = "Public"
-	var/list/datum/record/record_comment/comment_results = list()
-	var/comments_character_id
-	var/comments_record_type
-	var/comments_page = 1
-	var/comments_total = 0
-	var/comments_loading = FALSE
-	var/comments_error = FALSE
-	var/comments_loaded = FALSE
-	var/comments_request_id = 0
+	/// Viewer reference strings mapped to their independently loaded comment pages.
+	var/list/comment_pages = list()
 	var/list/medical_access = list(/datum/access/horizon/medical_equip::id, /datum/access/horizon/forensics_lockers::id, /datum/access/horizon/robotics::id, /datum/access/horizon/hop::id)
 	var/list/security_access = list(/datum/access/horizon/security::id, /datum/access/horizon/forensics_lockers::id, /datum/access/horizon/lawyer::id, /datum/access/horizon/hop::id)
 	var/list/employment_access = list(/datum/access/horizon/heads::id, /datum/access/horizon/lawyer::id, /datum/access/horizon/consular::id)
@@ -49,7 +42,7 @@
 
 /datum/computer_file/program/records/Destroy()
 	active = null
-	QDEL_LIST(comment_results)
+	clear_comment_page()
 	QDEL_NULL(listener)
 	. = ..()
 
@@ -110,14 +103,15 @@
 	data["mental_status_options"] = typechoices["mental_status"]
 	data["blood_type_options"] = typechoices["blood_type"]
 	data["medical_options"] = typechoices["medical"]
+	var/datum/record_comment_page/comment_page = get_comment_page(user)
 	data["record_comments"] = list()
-	data["record_comments_type"] = comments_record_type
-	data["record_comments_page"] = comments_page
-	data["record_comments_total"] = comments_total
+	data["record_comments_type"] = comment_page.record_type
+	data["record_comments_page"] = comment_page.page
+	data["record_comments_total"] = comment_page.total
 	data["record_comments_page_size"] = RECORD_COMMENT_PAGE_SIZE
-	data["record_comments_loading"] = comments_loading
-	data["record_comments_error"] = comments_error
-	for(var/datum/record/record_comment/record_comment in comment_results)
+	data["record_comments_loading"] = comment_page.loading
+	data["record_comments_error"] = comment_page.error
+	for(var/datum/record/record_comment/record_comment in comment_page.results)
 		var/list/comment_data = record_comment.Listify(decode_html = TRUE)
 		comment_data["editable"] = can_modify_comment(record_comment)
 		data["record_comments"] += list(comment_data)
@@ -184,6 +178,7 @@
 	if(!authenticated)
 		return
 
+	var/datum/record_comment_page/comment_page = get_comment_page(ui.user)
 	switch(action)
 		if("setactive")
 			active = SSrecords.find_record("id", params["setactive"])
@@ -193,14 +188,14 @@
 		if("loadcomments")
 			var/record_type = params["record_type"]
 			if(active && can_view_comments(record_type))
-				request_comment_page(record_type, 1)
+				request_comment_page(comment_page, record_type, 1)
 			. = TRUE
 
 		if("commentpage")
 			var/record_type = params["record_type"]
 			var/new_page = text2num(params["page"])
 			if(active && can_view_comments(record_type) && new_page >= 1)
-				request_comment_page(record_type, new_page, TRUE)
+				request_comment_page(comment_page, record_type, new_page, TRUE)
 			. = TRUE
 
 		//Key is the variable we want to edit. Value is what we set it to.
@@ -224,14 +219,16 @@
 
 		if("deleterecord")
 			if(active && canEdit("name"))
+				var/datum/record/general/selected_record = active
 				var/confirm = tgui_alert(usr, "Are you sure you want to delete this record?", "Confirm Deletion", list("No", "Yes"))
-				if(confirm == "Yes")
-					SSrecords.remove_record(active)
+				if(confirm == "Yes" && !QDELETED(selected_record) && active == selected_record && authenticated && canEdit("name"))
+					SSrecords.remove_record(selected_record)
 					active = null
 				. = TRUE
 
 		if("newrecord")
 			if(edit_type & RECORD_GENERAL)
+				clear_comment_page()
 				active = new /datum/record/general()
 				SSrecords.add_record(active)
 				. = TRUE
@@ -243,19 +240,21 @@
 			var/datum/record/general/selected_record = active
 			var/comment_text = tgui_input_text(usr, "Enter the new comment.", "[capitalize(record_type)] Record Comment", multiline = TRUE, encode = FALSE)
 			comment_text = sanitize(comment_text, MAX_MESSAGE_LEN, encode = 0, extra = 0)
-			if(!comment_text || active != selected_record || !can_manage_comments(record_type))
+			if(!comment_text || QDELETED(comment_page) || active != selected_record || !can_manage_comments(record_type))
 				return
 			var/datum/record/record_comment/record_comment = selected_record.add_comment(record_type, comment_text, authenticated_name, usr.ckey, authenticated_character_id)
 			if(selected_record.character_id && !record_comment.db_id)
 				to_chat(usr, SPAN_WARNING("The comment was added for this round, but could not be saved to the persistent database."))
 			if(record_comment.db_id)
-				request_comment_page(record_type, 1, TRUE)
+				request_comment_page(comment_page, record_type, 1, TRUE)
 			else
-				clear_comment_page()
-				comments_record_type = record_type
-				comments_character_id = selected_record.character_id
-				load_round_comment_page(record_type, 1)
-				comments_loaded = TRUE
+				comment_page.request_id++
+				QDEL_LIST(comment_page.results)
+				comment_page.record = selected_record
+				comment_page.record_type = record_type
+				load_round_comment_page(comment_page, record_type, 1)
+				comment_page.loading = FALSE
+				comment_page.loaded = TRUE
 			. = TRUE
 
 		if("editcomment")
@@ -263,12 +262,12 @@
 			if(!active || !can_manage_comments(record_type))
 				return
 			var/datum/record/general/selected_record = active
-			var/datum/record/record_comment/record_comment = find_comment(record_type, params["comment_id"])
+			var/datum/record/record_comment/record_comment = find_comment(comment_page, record_type, params["comment_id"])
 			if(!can_modify_comment(record_comment))
 				return
 			var/comment_text = tgui_input_text(usr, "Edit this comment.", "[capitalize(record_type)] Record Comment", default = html_decode(record_comment.comment), multiline = TRUE, encode = FALSE)
 			comment_text = sanitize(comment_text, MAX_MESSAGE_LEN, encode = 0, extra = 0)
-			if(!comment_text || active != selected_record || !can_manage_comments(record_type) || record_comment != find_comment(record_type, params["comment_id"]) || !can_modify_comment(record_comment))
+			if(!comment_text || active != selected_record || !can_manage_comments(record_type) || record_comment != find_comment(comment_page, record_type, params["comment_id"]) || !can_modify_comment(record_comment))
 				return
 			var/old_comment = record_comment.comment
 			var/old_updated_by = record_comment.updated_by
@@ -293,10 +292,10 @@
 			var/record_type = params["record_type"]
 			if(!active || !can_manage_comments(record_type))
 				return
-			var/datum/record/record_comment/record_comment = find_comment(record_type, params["comment_id"])
+			var/datum/record/record_comment/record_comment = find_comment(comment_page, record_type, params["comment_id"])
 			if(!can_modify_comment(record_comment) || tgui_alert(usr, "Delete this record comment?", "Delete Comment", list("Cancel", "Delete")) != "Delete")
 				return
-			if(!active || !can_manage_comments(record_type) || record_comment != find_comment(record_type, params["comment_id"]) || !can_modify_comment(record_comment))
+			if(!active || !can_manage_comments(record_type) || record_comment != find_comment(comment_page, record_type, params["comment_id"]) || !can_modify_comment(record_comment))
 				return
 			if(record_comment.db_id && !record_comment.delete_from_db(usr.ckey))
 				to_chat(usr, SPAN_WARNING("The comment could not be deleted from the persistent database."))
@@ -305,13 +304,13 @@
 			if(round_comment)
 				var/list/round_comments = active.get_comments(record_type)
 				round_comments -= round_comment
-			comment_results -= record_comment
+			comment_page.results -= record_comment
 			if(round_comment && round_comment != record_comment)
 				qdel(round_comment)
 			qdel(record_comment)
-			comments_total = max(0, comments_total - 1)
+			comment_page.total = max(0, comment_page.total - 1)
 			if(active.character_id)
-				request_comment_page(record_type, comments_page, TRUE)
+				request_comment_page(comment_page, record_type, comment_page.page, TRUE)
 			. = TRUE
 
 		if("print")
@@ -378,8 +377,8 @@
 			if(print_scope == "all")
 				INVOKE_ASYNC(src, PROC_REF(print_all_records), out, print_title, active, records_type, usr)
 				return TRUE
-			if(print_scope != "public" && comments_loaded && !comments_error && comments_character_id == active.character_id && can_view_comments(comments_record_type) && print_scope == comments_record_type)
-				out += format_printed_comments(comments_record_type, comment_results, comments_page, comments_total)
+			if(print_scope != "public" && comment_page.loaded && comment_page.record == active && can_view_comments(comment_page.record_type) && print_scope == comment_page.record_type)
+				out += format_printed_comments(comment_page.record_type, comment_page.results, comment_page.page, comment_page.total)
 			if(!computer.nano_printer.print_text(out, print_title))
 				to_chat(usr, SPAN_WARNING("The printer could not complete the print job. Check that it is enabled, functional, and has paper."))
 			return TRUE
@@ -410,9 +409,11 @@
 		var/list/result
 		var/delete_comments = FALSE
 		if(printed_record.character_id)
-			result = load_record_comment_page(printed_record.character_id, record_type, 1)
+			result = load_record_comment_page(printed_record.character_id, record_type, 1, printed_record.get_comments(record_type))
 			delete_comments = !result["error"]
 		if(!result || result["error"])
+			var/list/failed_comments = result?["comments"]
+			QDEL_LIST(failed_comments)
 			var/list/round_comments = printed_record.get_comments(record_type)
 			var/list/page_comments = list()
 			var/round_total = length(round_comments)
@@ -480,76 +481,75 @@
 	var/datum/record/record_comment/round_comment = find_round_comment(record_comment.record_type, record_comment.id)
 	return round_comment?.creator_character_id == authenticated_character_id
 
+/datum/computer_file/program/records/proc/get_comment_page(mob/user)
+	var/viewer_ref = REF(user)
+	if(!comment_pages[viewer_ref])
+		comment_pages[viewer_ref] = new /datum/record_comment_page()
+	return comment_pages[viewer_ref]
+
 /datum/computer_file/program/records/proc/clear_comment_page()
-	comments_request_id++
-	QDEL_LIST(comment_results)
-	comment_results = list()
-	comments_character_id = null
-	comments_record_type = null
-	comments_page = 1
-	comments_total = 0
-	comments_loading = FALSE
-	comments_error = FALSE
-	comments_loaded = FALSE
+	QDEL_LIST_ASSOC_VAL(comment_pages)
 
-/datum/computer_file/program/records/proc/request_comment_page(var/record_type, var/page, var/force = FALSE)
-	if(!active || !can_view_comments(record_type))
+/datum/computer_file/program/records/proc/request_comment_page(datum/record_comment_page/comment_page, record_type, page, force = FALSE)
+	if(QDELETED(comment_page) || !active || !can_view_comments(record_type))
 		return
-	if(!force && comments_loaded && comments_character_id == active.character_id && comments_record_type == record_type && comments_page == page)
+	if(!force && (comment_page.loaded || comment_page.loading) && comment_page.record == active && comment_page.record_type == record_type && comment_page.page == page)
 		return
 
-	comments_request_id++
-	QDEL_LIST(comment_results)
-	comment_results = list()
-	comments_character_id = active.character_id
-	comments_record_type = record_type
-	comments_page = max(1, round(page))
-	comments_total = 0
-	comments_loading = TRUE
-	comments_error = FALSE
-	comments_loaded = FALSE
-	if(!comments_character_id)
-		load_round_comment_page(record_type, comments_page)
-		comments_loading = FALSE
-		comments_loaded = TRUE
+	comment_page.request_id++
+	QDEL_LIST(comment_page.results)
+	comment_page.record = active
+	comment_page.record_type = record_type
+	comment_page.page = max(1, round(page))
+	comment_page.total = 0
+	comment_page.loading = TRUE
+	comment_page.error = FALSE
+	comment_page.loaded = FALSE
+	if(!active.character_id)
+		load_round_comment_page(comment_page, record_type, comment_page.page)
+		comment_page.loading = FALSE
+		comment_page.loaded = TRUE
 		return
-	INVOKE_ASYNC(src, PROC_REF(async_load_comment_page), comments_character_id, record_type, comments_page, comments_request_id)
+	INVOKE_ASYNC(src, PROC_REF(async_load_comment_page), comment_page, comment_page.request_id)
 
-/datum/computer_file/program/records/proc/async_load_comment_page(var/character_id, var/record_type, var/page, var/request_id)
-	var/list/result = load_record_comment_page(character_id, record_type, page)
-	if(request_id != comments_request_id || active?.character_id != character_id || comments_record_type != record_type)
+/datum/computer_file/program/records/proc/async_load_comment_page(datum/record_comment_page/comment_page, request_id)
+	var/datum/record/general/selected_record = comment_page.record
+	var/record_type = comment_page.record_type
+	var/page = comment_page.page
+	var/list/result = load_record_comment_page(selected_record.character_id, record_type, page, selected_record.get_comments(record_type))
+	if(QDELETED(src) || QDELETED(comment_page) || request_id != comment_page.request_id || active != selected_record)
 		var/list/stale_comments = result["comments"]
 		QDEL_LIST(stale_comments)
 		return
 	if(result["error"])
 		var/list/failed_comments = result["comments"]
 		QDEL_LIST(failed_comments)
-		load_round_comment_page(record_type, page)
-		comments_error = TRUE
+		load_round_comment_page(comment_page, record_type, page)
+		comment_page.error = TRUE
 	else
-		comment_results = result["comments"]
-		comments_page = result["page"]
-		comments_total = result["total"]
-		comments_error = FALSE
-	comments_loading = FALSE
-	comments_loaded = TRUE
-	SStgui.update_uis(src)
+		comment_page.results = result["comments"]
+		comment_page.page = result["page"]
+		comment_page.total = result["total"]
+		comment_page.error = FALSE
+	comment_page.loading = FALSE
+	comment_page.loaded = TRUE
+	SStgui.update_uis(computer)
 
-/datum/computer_file/program/records/proc/load_round_comment_page(var/record_type, var/page)
+/datum/computer_file/program/records/proc/load_round_comment_page(datum/record_comment_page/comment_page, record_type, page)
 	var/list/round_comments = active?.get_comments(record_type)
-	comments_total = length(round_comments)
-	var/total_pages = max(1, CEILING(comments_total, RECORD_COMMENT_PAGE_SIZE) / RECORD_COMMENT_PAGE_SIZE)
-	comments_page = clamp(round(page), 1, total_pages)
-	var/start = ((comments_page - 1) * RECORD_COMMENT_PAGE_SIZE) + 1
-	var/end = min(comments_total, start + RECORD_COMMENT_PAGE_SIZE - 1)
+	comment_page.total = length(round_comments)
+	var/total_pages = max(1, CEILING(comment_page.total, RECORD_COMMENT_PAGE_SIZE) / RECORD_COMMENT_PAGE_SIZE)
+	comment_page.page = clamp(round(page), 1, total_pages)
+	var/start = ((comment_page.page - 1) * RECORD_COMMENT_PAGE_SIZE) + 1
+	var/end = min(comment_page.total, start + RECORD_COMMENT_PAGE_SIZE - 1)
 	for(var/position = start, position <= end, position++)
-		var/datum/record/record_comment/record_comment = round_comments[comments_total - position + 1]
-		comment_results += record_comment.copy_comment()
+		var/datum/record/record_comment/record_comment = round_comments[comment_page.total - position + 1]
+		comment_page.results += record_comment.copy_comment()
 
-/datum/computer_file/program/records/proc/find_comment(var/record_type, var/comment_id)
-	if(comments_record_type != record_type || comments_character_id != active?.character_id)
+/datum/computer_file/program/records/proc/find_comment(datum/record_comment_page/comment_page, record_type, comment_id)
+	if(QDELETED(comment_page) || comment_page.record_type != record_type || comment_page.record != active)
 		return
-	for(var/datum/record/record_comment/record_comment in comment_results)
+	for(var/datum/record/record_comment/record_comment in comment_page.results)
 		if(record_comment.id == comment_id && record_comment.record_type == record_type)
 			return record_comment
 
@@ -557,6 +557,23 @@
 	for(var/datum/record/record_comment/record_comment in active?.get_comments(record_type))
 		if(record_comment.id == comment_id)
 			return record_comment
+
+/// A viewer's comment page. Cached comments are copies owned by this datum.
+/datum/record_comment_page
+	var/datum/record/general/record
+	var/record_type
+	var/list/datum/record/record_comment/results = list()
+	var/page = 1
+	var/total = 0
+	var/loading = FALSE
+	var/error = FALSE
+	var/loaded = FALSE
+	var/request_id = 0
+
+/datum/record_comment_page/Destroy()
+	QDEL_LIST(results)
+	record = null
+	return ..()
 
 /*
  * Listener for record changes
@@ -571,10 +588,10 @@
 			t.clear_comment_page()
 			. = TRUE
 		if(.)
-			SStgui.update_uis(t)
+			SStgui.update_uis(t.computer)
 
 /listener/record/rconsole/on_modify(var/datum/record/r)
 	var/datum/computer_file/program/records/t = target
 	if(istype(t))
 		if(t.active == r)
-			SStgui.update_uis(t)
+			SStgui.update_uis(t.computer)

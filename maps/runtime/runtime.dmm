@@ -2072,6 +2072,7 @@
 /obj/effect/floor_decal/corner/grey{
 	dir = 6
 	},
+/obj/item/communicator_landline/service,
 /turf/simulated/floor/tiled/white,
 /area/runtime/floor_one/main)
 "io" = (
@@ -2308,7 +2309,7 @@
 /obj/effect/floor_decal/spline/plain/paleblue{
 	dir = 1
 	},
-/obj/structure/machinery/atmospherics/unary/heater,
+/obj/structure/machinery/atmospherics/unary/temperature/heater,
 /turf/simulated/floor/tiled/dark/full,
 /area/runtime/floor_one/main)
 "jz" = (
@@ -4587,9 +4588,7 @@
 /turf/simulated/floor/tiled/dark/full,
 /area/runtime/floor_two/main)
 "wq" = (
-/obj/structure/machinery/atmospherics/unary/freezer{
-	icon_state = "freezer"
-	},
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/effect/floor_decal/corner_wide/paleblue{
 	dir = 5
 	},
@@ -5249,6 +5248,7 @@
 "Ag" = (
 /obj/effect/floor_decal/industrial/outline/operations,
 /obj/structure/table/steel,
+/obj/item/communicator_landline/operations,
 /turf/simulated/floor/tiled/full,
 /area/runtime/floor_one/warehouse)
 "Am" = (
@@ -8441,6 +8441,7 @@
 "Sn" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/table/reinforced/steel,
+/obj/item/communicator_landline/security,
 /turf/simulated/floor/tiled/dark/full,
 /area/runtime/floor_one/main)
 "Sr" = (
@@ -8461,7 +8462,7 @@
 /obj/effect/floor_decal/spline/plain/paleblue{
 	dir = 1
 	},
-/obj/structure/machinery/atmospherics/unary/freezer,
+/obj/structure/machinery/atmospherics/unary/temperature/freezer,
 /obj/random/pottedplant_small{
 	pixel_x = -9;
 	pixel_y = 4

@@ -148,7 +148,7 @@
 /singleton/cargo_item/blankvaurcadrone
 	category = "science"
 	name = "Surplus Vaurca Drone"
-	supplier = "zora"
+	supplier = "zeng_hu"
 	description = "A surplus Vaurca drone body with functioning organs but a defective brain. Thousands of these are thrown at the wayside every day. The everyman's relatively-ethical solution to organ harvesting."
 	price = 500
 	items = list(

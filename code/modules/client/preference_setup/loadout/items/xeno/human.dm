@@ -131,7 +131,7 @@
 /datum/gear/head/human/conical
 	display_name = "non la conical hat"
 	path = /obj/item/clothing/head/nonla
-	origin_restriction = list(/singleton/origin_item/origin/konyang, /singleton/origin_item/origin/ipc_konyang, /singleton/origin_item/origin/new_hai_phong)
+	origin_restriction = list(/singleton/origin_item/origin/konyang, /singleton/origin_item/origin/ipc_konyang, /singleton/origin_item/origin/new_hai_phong, /singleton/origin_item/origin/earth, /singleton/origin_item/origin/skrell_alliance)
 
 /datum/gear/head/human/konyanger
 	display_name = "konyanger hat selection"

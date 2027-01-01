@@ -65,6 +65,8 @@
 /// Object moves with shuttle transition even if turf below is a background turf.
 #define OBJ_FLAG_MOVES_UNSUPPORTED FLAG(4)
 #define OBJ_FLAG_CONDUCTABLE FLAG(5)
+/// This object remains interactable even when another object obscures it.
+#define OBJ_FLAG_IGNORES_ISOBSCURED FLAG(6)
 
 // Item flags
 /// When an item has this it produces no "X has been hit by Y with Z" message with the default handler.
