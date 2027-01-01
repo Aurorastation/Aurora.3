@@ -330,3 +330,25 @@ ABSTRACT_TYPE(/obj/structure/machinery/controlhub)
 		"Grauwolf Viewport Blast Doors" = list("type" = "blast_door", "id" = "gunnery_bulkhead_window_grauwolf"),
 		"Grauwolf Loading Access Shutter" = list("type" = "blast_door", "id" = "gunnery_shutter_loading_grauwolf")
 	)
+
+/obj/structure/machinery/controlhub/sec_warden
+	name = "warden's office control hub"
+	icon_state = "holocontrol"
+	req_access = list(/datum/access/horizon/armory::id)
+	controls = list(
+		"Armory Access" = list("type" = "blast_door", "id" = "armory"),
+		"Cell A Communal" = list("type" = "blast_door", "id" = "shutters_deck1_security_cell_1"),
+		"Cell B Communal" = list("type" = "blast_door", "id" = "shutters_deck1_security_cell_2"),
+		"Cell C Communal" = list("type" = "blast_door", "id" = "shutters_deck1_security_cell_3")
+	)
+
+/obj/structure/machinery/controlhub/sec_hos
+	name = "Head of Security's Office control hub"
+	icon_state = "holocontrol"
+	req_access = list(/datum/access/horizon/hos::id)
+	controls = list(
+		"Armory Access" = list("type" = "blast_door", "id" = "armory"),
+		"office door control" = list("type" = "airlock", "id" = "hos_office", "functions" = 1),
+		"window tint" = list("type" = "windowtint", "id" = "Hos Windows"),
+		"department lockdown" = list("type" = "blast_door", "id" = "Security Lockdown")
+	)

@@ -138752,6 +138752,7 @@
 /area/horizon/medical/exam)
 "rCZ" = (
 /obj/structure/table/wood,
+/obj/structure/machinery/controlhub/sec_hos,
 /turf/simulated/floor/carpet/darkblue,
 /area/horizon/command/heads/hos)
 "rDi" = (
@@ -158432,6 +158433,7 @@
 	dir = 8
 	},
 /obj/structure/machinery/firealarm/north,
+/obj/structure/machinery/controlhub/sec_warden,
 /turf/simulated/floor/tiled,
 /area/horizon/security/warden)
 "ueh" = (
