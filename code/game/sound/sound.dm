@@ -145,9 +145,10 @@
 	listening_mob.playsound_local(turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, S, maxdistance, falloff_distance, 1, use_reverb, volume_channel)
 
 
+/// Returns the transmitted volume, or zero when the listener cannot hear the sound.
 /mob/proc/playsound_local(turf/turf_source, soundin, vol as num, vary, frequency, falloff_exponent = SOUND_FALLOFF_EXPONENT, channel = 0, pressure_affected = TRUE, sound/sound_to_use, max_distance, falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE, distance_multiplier = 1, use_reverb = TRUE, volume_channel)
 	if(!client || !can_hear())
-		return
+		return 0
 
 	if (client.prefs)
 		switch (volume_channel)
@@ -196,7 +197,7 @@
 			//End Atmosphere affecting sound
 
 		if(sound_to_use.volume <= 0)
-			return //No sound
+			return 0 //No sound
 
 		var/dx = turf_source.x - turf_loc.x // Hearing from the right/left
 		sound_to_use.x = dx * distance_multiplier
@@ -221,6 +222,7 @@
 			sound_to_use.echo[4] = 0 //RoomHF setting, 0 means normal reverb.
 
 	SEND_SOUND(src, sound_to_use)
+	return sound_to_use.volume
 
 /proc/sound_to_playing_players(soundin, volume = 100, vary = FALSE, frequency = 0, channel = 0, pressure_affected = FALSE, sound/S)
 	if(!S)

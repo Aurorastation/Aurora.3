@@ -265,7 +265,9 @@ ABSTRACT_TYPE(/singleton/grab)
 	if(break_strength < 1)
 		return 0
 	// Species strength can be fractional. BYOND list indices must be whole numbers.
-	return clamp(break_chance_table[clamp(round(break_strength), 1, length(break_chance_table))], 0, 100)
+	var/break_chance = clamp(break_chance_table[clamp(round(break_strength), 1, length(break_chance_table))], 0, 100)
+	SEND_SIGNAL(grabbed, COMSIG_GRAB_RESIST_CHANCE, &break_chance)
+	return clamp(break_chance, 0, 100)
 
 /singleton/grab/proc/moved_effect(obj/item/grab/G)
 	return

@@ -9,6 +9,7 @@
 	light_system = DIRECTIONAL_LIGHT
 	light_range = 6
 	light_color = LIGHT_COLOR_TUNGSTEN
+	light_on = FALSE
 	component_types = list(
 		/obj/item/circuitboard/floodlight,
 		/obj/item/cell

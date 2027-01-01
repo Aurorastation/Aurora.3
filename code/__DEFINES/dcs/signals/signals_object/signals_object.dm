@@ -2,9 +2,14 @@
 // When the signal is called: (signal arguments)
 // All signals send the source datum of the signal as the first argument
 
+/// From /turf/proc/levelupdate(): (underfloor_accessibility)
+#define COMSIG_OBJ_HIDE "obj_hide"
+
+/// From /datum/element/undertile/hide(): ()
+#define COMSIG_UNDERTILE_UPDATED "undertile_updated"
+
 /// Sent to the ship by /obj/structure/machinery/bluespacedrive/proc/move_ship() before a successful jump: ()
 #define COMSIG_SHIP_BLUESPACE_JUMP "ship_bluespace_jump"
-
 
 // /obj/item signals
 
@@ -86,6 +91,10 @@
 
 /// From code\modules\shieldgen\energy_field.dm, the energy field datum uses this to tell shields when to turn dense or not
 #define COMSIG_SHIELDS_UPDATE_STRENGTH_STATUS "update_strength_status"
+
+// (this should be moved to /atom/movable, pending a saycode rework)
+/// From the base of /obj/proc/hear_talk(): (mob/M, text, verb, datum/language/speaking)
+#define COMSIG_OBJ_HEAR_TALK "obj_hear_talk"
 
 /// Sent to a mob when it becomes a gun's user: (obj/item/gun/gun).
 #define COMSIG_GUN_USER_SET "gun_user_set"

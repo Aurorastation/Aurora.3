@@ -66,7 +66,7 @@
 
 
 	var/walk_multiplier = (user?.m_intent == M_WALK) ? 2 : 1
-	var/turn_delay = max(legs.move_delay, delay_modifier + legs.turn_delay + (legs.damaged_delay * (legs.total_damage / legs.max_damage) * legs.damaged_delay_slope))
+	var/turn_delay = max(legs.turn_delay, delay_modifier + legs.turn_delay + (legs.damaged_delay * (legs.total_damage / legs.max_damage) * legs.damaged_delay_slope))
 	next_mecha_turn = world.time + (turn_delay * walk_multiplier)
 	return TRUE
 
@@ -196,7 +196,7 @@
 	return power_used
 
 /mob/living/heavy_vehicle/proc/checked_use_cell(var/power_to_drain)
-	var/can_use = get_cell()?.checked_use(0, 0, power_to_drain)
+	var/can_use = get_cell()?.checked_use(power_to_drain)
 	if(!get_cell()?.charge)
 		for(var/hardpoint in hardpoints)
 			var/obj/item/mecha_equipment/ME = hardpoints[hardpoint]

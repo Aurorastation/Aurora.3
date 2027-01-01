@@ -30,11 +30,6 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
 	max_hearing_impairment = JOB_HEARING_HEALTHY
 	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
-
-	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_TRAINED
-	)
-
 /obj/outfit/job/captain
 	name = "Captain"
 	jobtype = /datum/job/captain
@@ -117,7 +112,7 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 		/datum/access/horizon/sec_doors::id, /datum/access/horizon/medical::id, /datum/access/horizon/ship_weapons::id, /datum/access/horizon/engine::id, /datum/access/horizon/change_ids::id, /datum/access/horizon/eva::id, /datum/access/horizon/heads::id, /datum/access/horizon/all_personal_lockers::id,
 		/datum/access/horizon/maint_tunnels::id, /datum/access/horizon/bar::id, /datum/access/horizon/janitor::id, /datum/access/horizon/construction::id, /datum/access/horizon/crematorium::id, /datum/access/horizon/galley::id, /datum/access/horizon/hydroponics::id, /datum/access/horizon/chapel_office::id,
 		/datum/access/horizon/library::id, /datum/access/horizon/research::id, /datum/access/horizon/mining::id, /datum/access/horizon/mailsorting::id, /datum/access/horizon/janitor::id, /datum/access/horizon/hop::id, /datum/access/horizon/RC_announce::id, /datum/access/horizon/keycard_auth::id, /datum/access/horizon/gateway::id,
-		/datum/access/horizon/weapons::id, /datum/access/horizon/journalist::id, /datum/access/horizon/bridge_crew::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id, /datum/access/horizon/teleporter::id, /datum/access/horizon/external_airlocks
+		/datum/access/horizon/weapons::id, /datum/access/horizon/journalist::id, /datum/access/horizon/bridge_crew::id, /datum/access/horizon/intrepid::id, /datum/access/horizon/spark::id, /datum/access/horizon/quark::id, /datum/access/horizon/canary::id, /datum/access/horizon/teleporter::id, /datum/access/horizon/external_airlocks::id
 	)
 
 	blacklisted_species = list(SPECIES_TAJARA_ZHAN, SPECIES_VAURCA_WORKER, SPECIES_VAURCA_WARRIOR, SPECIES_VAURCA_ATTENDANT, SPECIES_VAURCA_BULWARK, SPECIES_VAURCA_BREEDER)
@@ -127,11 +122,6 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 	max_speech_impairment = JOB_SPEECH_MINIMAL_IMPEDIMENT
 	max_hearing_impairment = JOB_HEARING_HEALTHY
 	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
-
-	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_PROFESSIONAL
-	)
-
 /obj/outfit/job/xo
 	name = "Executive Officer"
 	jobtype = /datum/job/xo
@@ -193,9 +183,7 @@ GLOBAL_DATUM_INIT(captain_announcement, /datum/announcement/minor, new(do_newsca
 	max_hearing_impairment = JOB_HEARING_HEALTHY
 	max_limb_impairment = JOB_LIMBS_UNIMPAIRED
 
-	skill_requirements = alist(
-		/singleton/skill/pilot_spacecraft = SKILL_LEVEL_PROFESSIONAL
-	)
+	can_pilot_ships = TRUE
 
 /obj/outfit/job/bridge_crew
 	name = "Bridge Crew"
