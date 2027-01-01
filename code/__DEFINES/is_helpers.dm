@@ -2,7 +2,7 @@
 
 #define isgenerator(A) istype(A, /generator)
 #define isalist(A) (istype(A, /alist))
-#define isfilter(thing) (!hascall(thing, "Cut") && GET_TYPEID("\ref[thing]") == GLOB.refid_filter)
+#define isfilter(thing) (!hascall(thing, "Cut") && GET_TYPEID(text_ref(thing)) == GLOB.refid_filter)
 
 #define isAI(A) istype(A, /mob/living/silicon/ai)
 #define isDrone(A) istype(A, /mob/living/silicon/robot/drone)
