@@ -343,6 +343,14 @@
 	else
 		return FALSE
 
+/// Describes a failed NTNet connection. Call after the relevant connection check fails.
+/obj/item/modular_computer/proc/get_ntnet_error()
+	if(!network_card)
+		return "No network card"
+	if(!network_card.enabled)
+		return "Network card disabled"
+	return "No signal available"
+
 /obj/item/modular_computer/proc/add_log(var/text)
 	if(!get_ntnet_status())
 		return FALSE
@@ -432,7 +440,7 @@
 		return
 
 	if(P.requires_ntnet && !get_ntnet_status(P.requires_ntnet_feature) && !forced) // The program requires NTNet connection, but we are not connected to NTNet.
-		to_chat(user, FONT_SMALL(SPAN_WARNING("\The [src] displays, \"NETWORK ERROR - Unable to connect to NTNet. Please retry. If problem persists contact your system administrator.\".")))
+		to_chat(user, FONT_SMALL(SPAN_WARNING("\The [src] displays, \"NETWORK ERROR - Unable to connect to NTNet: [get_ntnet_error()].\".")))
 		return
 
 	if(active_program)
