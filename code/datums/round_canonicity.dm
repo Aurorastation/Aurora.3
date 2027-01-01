@@ -50,22 +50,32 @@
 	data["away_site_canon_info"] = away_site_canon_info()
 	data["offship_canon_info"] = offship_canon_info()
 
-	data["is_storyteller"] = isstoryteller(user)
-	data["is_admin"] = check_rights(R_ADMIN, FALSE, user)
+	data["can_edit"] = can_edit_round_canon(user)
 
 	return data
 
+/// Checks who can change the current round's canonicity.
+/singleton/canonicity/proc/can_edit_round_canon(mob/user)
+	return user?.client?.has_storyteller_access() || check_rights(R_ADMIN, FALSE, user)
+
 /singleton/canonicity/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
-	switch(action)
-		if("edit_round_canon_type")
-			var/singleton/canonicity/canon_types = GET_SINGLETON_SUBTYPE_LIST(/singleton/canonicity)
-			var/singleton/canonicity/selected_canon = tgui_input_list(ui.user, "Select a new canonicity for this round.", "Canon Panel", canon_types)
-			if(istype(selected_canon))
-				var/changer = ui.user
-				SSticker.set_round_canon(selected_canon.type, FALSE, TRUE)
-				SStgui.close_all_uis(src)
-				message_admins(SPAN_DANGER("[changer] has changed the round canonicity to [SSticker.round_canon.name]."))
+	if(. || action != "edit_round_canon_type")
+		return
+
+	var/mob/changer = ui.user
+	if(usr != changer || !can_edit_round_canon(changer))
+		return
+
+	var/list/canon_types = GET_SINGLETON_SUBTYPE_LIST(/singleton/canonicity)
+	var/singleton/canonicity/selected_canon = tgui_input_list(changer, "Select a new canonicity for this round.", "Canon Panel", canon_types)
+	if(!istype(selected_canon) || !can_edit_round_canon(changer) || SSticker.round_canon != src)
+		return
+
+	SSticker.set_round_canon(selected_canon.type, FALSE, TRUE)
+	SStgui.close_all_uis(src)
+	message_admins(SPAN_DANGER("[changer] has changed the round canonicity to [SSticker.round_canon.name]."))
+	return TRUE
 
 /singleton/canonicity/proc/round_canon_info()
 	. = list()

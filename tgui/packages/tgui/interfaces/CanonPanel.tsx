@@ -19,8 +19,7 @@ export type CanonData = {
   away_site_canon_info: string[];
   offship_canon_info: string[];
 
-  is_storyteller: BooleanLike;
-  is_admin: BooleanLike;
+  can_edit: BooleanLike;
 };
 
 export const CanonPanel = (props) => {
@@ -31,11 +30,10 @@ export const CanonPanel = (props) => {
         <Section
           title="Canon Panel"
           buttons={
-            data.is_admin ? (
+            data.can_edit ? (
               <Button
                 content="Edit"
                 icon="pencil"
-                disabled={!data.is_admin && !data.is_storyteller}
                 onClick={() => act('edit_round_canon_type')}
               />
             ) : undefined

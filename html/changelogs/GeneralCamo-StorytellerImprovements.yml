@@ -57,3 +57,4 @@ changes:
   - rscadd: "Storytellers can now spawn actors to assist them in any round."
   - soundadd: "Storytellers and actors have a new sound for spawning in."
   - qol: "The storyteller panel is now a TGUI panel."
+  - admin: "Storytellers can now modify the round canonicity of any round, not just odyssey rounds."
