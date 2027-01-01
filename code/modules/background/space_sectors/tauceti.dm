@@ -7,8 +7,6 @@
 		"nanotrasen" = 0.8,
 		"orion" = 1,
 		"getmore" = 0.7,
-		"arizi" = 1.2,
-		"vysoka" = 1.2,
 		)
 
 	guaranteed_exoplanets = list(/obj/effect/overmap/visitable/sector/exoplanet/biesel)
@@ -29,6 +27,8 @@
 	lobby_tracks = list(
 		'sound/music/lobby/event/christmas-lofi.ogg'
 	)
+
+	random_radio_transmissions = 'texts/random_radio_transmissions/megacorp/tau_ceti.txt'
 
 /datum/space_sector/romanovich
 	name = SECTOR_ROMANOVICH
@@ -122,6 +122,8 @@
 		/obj/effect/meteor/flaming=10,\
 		/obj/effect/meteor/supermatter=1\
 		)
+
+	random_radio_transmissions = 'texts/random_radio_transmissions/megacorp/romanovich_cloud.txt'
 
 /datum/space_sector/corp_zone
 	name = SECTOR_CORP_ZONE

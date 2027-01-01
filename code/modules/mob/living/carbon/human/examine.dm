@@ -78,11 +78,7 @@
 
 	msg += "<EM>[src.name]</EM>"
 
-	var/ipcmodel
-	if(isipc(src))
-		var/obj/item/organ/internal/machine/posibrain/ipcbrain = internal_organs_by_name[BP_BRAIN]
-		var/modelmsg = ipcbrain.custom_model
-		ipcmodel = "[modelmsg]"
+	var/ipcmodel = isipc(src) ? ipc_custom_model : null
 	if(!species.hide_name || ipcmodel)
 		msg += ", a <b><font color='[species.examine_color || species.flesh_color]'>[ipcmodel ? "[ipcmodel] ":""][species.name]</font></b>"
 	msg += "!\n"
@@ -289,7 +285,7 @@
 			msg += "<span class='deadsay'>[get_pronoun("He")] [get_pronoun("is")] [species.show_ssd].</span>\n"
 		if(have_client && ((inactivity / 600) > 10)) // inactivity/10/60 > 10 MINUTES
 			msg += "<span class='deadsay'>\[Inactive for [round(inactivity / 600)] minutes.\]\n</span>"
-		else if(!have_client && (world.realtime - disconnect_time) >= 5 MINUTES)
+		else if(!have_client && (world.realtime - disconnect_time) >= SSD_GRACE_PERIOD)
 			msg += "<span class='deadsay'>\[Disconnected/ghosted [(world.realtime - disconnect_time)/600] minutes ago.\]\n</span>"
 
 	var/list/wound_flavor_text = list()

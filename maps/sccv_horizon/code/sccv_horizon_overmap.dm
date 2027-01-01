@@ -15,8 +15,8 @@
 	vessel_mass = 70000
 	burn_delay = 2 SECONDS
 	base = TRUE
-	var/obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/tethered_asteroid
-	var/datum/beam/asteroid_beam
+	var/obj/effect/overmap/visitable/sector/tethered_sector
+	var/datum/beam/tether_beam
 
 	scanimage = "horizon.png"
 	designer = "Stellar Corporate Conglomerate, Vickers Shipwright Dock - Valkyrie"
@@ -62,29 +62,29 @@
 	skybox_image.pixel_y = rand(128,256)
 	return skybox_image
 
-/obj/effect/overmap/visitable/ship/sccv_horizon/proc/connect_asteroid_tether(obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/connected_asteroid, obj/structure/machinery/asteroid_tether_beacon/beacon)
-	if(!connected_asteroid)
+/obj/effect/overmap/visitable/ship/sccv_horizon/proc/connect_sector_tether(obj/effect/overmap/visitable/sector/connected_sector, obj/structure/machinery/asteroid_tether_beacon/beacon)
+	if(!connected_sector)
 		return FALSE
 
-	if(tethered_asteroid)
+	if(tethered_sector)
 		return FALSE
 
 	if(!beacon)
-		beacon = connected_asteroid.tether_beacon
-	return connected_asteroid.connect_tether(src, beacon)
+		beacon = connected_sector.tether_beacon
+	return connected_sector.connect_tether(src, beacon)
 
-/obj/effect/overmap/visitable/ship/sccv_horizon/proc/announce_asteroid_tether_loss(obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/asteroid, reason)
-	GLOB.global_announcer.autosay("Gravitational tether to [asteroid.name] disengaged: [reason]. Last asteroid overmap position: ([asteroid.x], [asteroid.y]).", "Gravitational Tether Oversight", "Operations")
+/obj/effect/overmap/visitable/ship/sccv_horizon/proc/announce_sector_tether_loss(obj/effect/overmap/visitable/sector/sector, reason)
+	GLOB.global_announcer.autosay("Gravitational tether to [sector.name] disengaged: [reason]. Last sector overmap position: ([sector.x], [sector.y]).", "Gravitational Tether Oversight", "Operations")
 
-/obj/effect/overmap/visitable/ship/sccv_horizon/proc/disconnect_asteroid_tether()
-	if(!tethered_asteroid)
+/obj/effect/overmap/visitable/ship/sccv_horizon/proc/disconnect_sector_tether()
+	if(!tethered_sector)
 		return FALSE
 
-	return tethered_asteroid.disconnect_tether()
+	return tethered_sector.disconnect_tether()
 
 /obj/effect/overmap/visitable/ship/sccv_horizon/Destroy()
-	if(tethered_asteroid)
-		tethered_asteroid.disconnect_tether("Horizon no longer available")
+	if(tethered_sector)
+		tethered_sector.disconnect_tether("Horizon no longer available")
 
 	. = ..()
 

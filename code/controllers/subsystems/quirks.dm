@@ -10,6 +10,14 @@ SUBSYSTEM_DEF(quirks)
 	var/list/legacy_quirks = list()
 
 /datum/controller/subsystem/quirks/Initialize()
+	ensure_quirks_loaded()
+	return SS_INIT_SUCCESS
+
+/// Preferences can be loaded by clients before subsystem initialization.
+/datum/controller/subsystem/quirks/proc/ensure_quirks_loaded()
+	if(length(quirk_tree))
+		return
+
 	for(var/singleton/quirk_category/quirk_category as anything in GET_SINGLETON_SUBTYPE_LIST(/singleton/quirk_category))
 		quirk_tree[quirk_category] = list()
 
@@ -25,8 +33,6 @@ SUBSYSTEM_DEF(quirks)
 		quirk_tree[quirk_category] += quirk
 		for(var/legacy_name in quirk.legacy_names)
 			legacy_quirks[legacy_name] = quirk
-
-	return SS_INIT_SUCCESS
 
 /datum/controller/subsystem/quirks/Destroy()
 	quirk_tree.Cut()

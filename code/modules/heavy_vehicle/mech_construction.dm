@@ -113,40 +113,33 @@
 		if(pilot && pilot.client)
 			pilot.client.screen -= module_to_forget
 
-/mob/living/heavy_vehicle/proc/install_system(var/obj/item/system, var/system_hardpoint, var/mob/user)
-	if(hardpoints_locked || hardpoints[system_hardpoint])
-		return 0
+/mob/living/heavy_vehicle/proc/can_install_system(obj/item/mecha_equipment/system, system_hardpoint)
+	if(!istype(system) || QDELETED(system) || system.owner || hardpoints_locked)
+		return FALSE
+	if(!(system_hardpoint in hardpoints) || hardpoints[system_hardpoint])
+		return FALSE
+	if(system.restricted_hardpoints && !(system_hardpoint in system.restricted_hardpoints))
+		return FALSE
+	if(system.restricted_software)
+		return head?.software && length(system.restricted_software & head.software.installed_software)
+	return TRUE
+
+/mob/living/heavy_vehicle/proc/install_system(obj/item/mecha_equipment/system, system_hardpoint, mob/user)
+	if(!can_install_system(system, system_hardpoint))
+		return FALSE
 
 	if(user)
-		var/delay = 30
-		if(delay > 0)
-			user.visible_message(SPAN_NOTICE("\The [user] begins trying to install \the [system] into \the [src]."))
-			if(!do_after(user, delay, src) || user.get_active_hand() != system)
-				return FALSE
-
-			if(user.unEquip(system))
-				to_chat(user, SPAN_NOTICE("You install \the [system] in \the [src]'s [system_hardpoint]."))
-				playsound(user.loc, 'sound/items/Screwdriver.ogg', 100, 1)
-			else return FALSE
-	var/obj/item/mecha_equipment/ME = system
-	if(istype(ME))
-		if(ME.restricted_hardpoints && !(system_hardpoint in ME.restricted_hardpoints))
+		user.visible_message(SPAN_NOTICE("\The [user] begins trying to install \the [system] into \the [src]."))
+		if(!do_after(user, 3 SECONDS, src) || user.get_active_hand() != system)
 			return FALSE
-		if(ME.restricted_software)
-			if(!head || !head.software)
-				return FALSE
-			var/found
-			for(var/software in ME.restricted_software)
-				if(software in head.software.installed_software)
-					found = TRUE
-					break
-			if(!found)
-				return FALSE
-		ME.installed(src)
-		RegisterSignal(system, COMSIG_QDELETING, PROC_REF(forget_module))
+		// The slot, lock or software may have changed during installation.
+		if(!can_install_system(system, system_hardpoint) || !user.unEquip(system, target = src) || system.loc != src)
+			return FALSE
+	else if(system.loc != src)
+		system.forceMove(src)
 
-
-	system.forceMove(src)
+	system.installed(src)
+	RegisterSignal(system, COMSIG_QDELETING, PROC_REF(forget_module))
 	hardpoints[system_hardpoint] = system
 
 	var/atom/movable/screen/mecha/hardpoint/H = hardpoint_hud_elements[system_hardpoint]
@@ -159,27 +152,30 @@
 	refresh_hud()
 	queue_icon_update()
 
-	return 1
+	if(user)
+		to_chat(user, SPAN_NOTICE("You install \the [system] in \the [src]'s [system_hardpoint]."))
+		playsound(user.loc, 'sound/items/Screwdriver.ogg', 100, TRUE)
+	return TRUE
 
-/mob/living/heavy_vehicle/proc/remove_system_interact(var/system_hardpoint, var/mob/user, var/force)
+/mob/living/heavy_vehicle/proc/remove_system_interact(system_hardpoint, mob/user, force)
 	if((hardpoints_locked && !force) || !hardpoints[system_hardpoint])
-		return 0
+		return FALSE
 
 	var/obj/item/system = hardpoints[system_hardpoint]
 	if(user)
-		var/delay = 30
-		if(delay > 0)
-			user.visible_message(SPAN_NOTICE("\The [user] begins trying to remove \the [system] from \the [src]."))
-			if(!do_after(user, delay, src) || hardpoints[system_hardpoint] != system)
-				return FALSE
+		user.visible_message(SPAN_NOTICE("\The [user] begins trying to remove \the [system] from \the [src]."))
+		if(!do_after(user, 3 SECONDS, src) || hardpoints[system_hardpoint] != system)
+			return FALSE
 
-	remove_system(system_hardpoint, force)
+	if(!remove_system(system_hardpoint, force))
+		return FALSE
 
 	if(user)
 		system.forceMove(get_turf(user))
 		user.put_in_hands(system)
-		to_chat(user, SPAN_NOTICE("You remove \the [system] in \the [src]'s [system_hardpoint]."))
-		playsound(get_turf(user), 'sound/items/Screwdriver.ogg', 100, 1)
+		to_chat(user, SPAN_NOTICE("You remove \the [system] from \the [src]'s [system_hardpoint]."))
+		playsound(get_turf(user), 'sound/items/Screwdriver.ogg', 100, TRUE)
+	return TRUE
 
 /mob/living/heavy_vehicle/proc/remove_system(var/system_hardpoint, var/force)
 	if((hardpoints_locked && !force) || !hardpoints[system_hardpoint])

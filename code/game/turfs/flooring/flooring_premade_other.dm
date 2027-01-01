@@ -6,6 +6,10 @@
 	icon = 'icons/turf/flooring/lava.dmi'
 	icon_state = "lava"
 	desc = "Liquid rock; it can melt flesh from bone in seconds."
+	lava = TRUE
+	light_range = 2
+	light_power = 1
+	light_color = LIGHT_COLOR_LAVA
 
 /turf/simulated/floor/airless/lava/Entered(atom/movable/AM, atom/oldloc)
 	if(istype(AM, /mob/living))
