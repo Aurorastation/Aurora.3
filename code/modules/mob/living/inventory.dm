@@ -391,16 +391,20 @@
 /mob/living/proc/has_usable_empty_hand()
 	return !!get_usable_empty_hand_slot()
 
+/mob/living/proc/can_use_gripper(slot)
+	return can_fine_manipulate(slot)
+
+/mob/living/carbon/human/can_use_gripper(slot)
+	if(!slot || !..())
+		return FALSE
+	var/obj/item/organ/external/gripper = GET_EXTERNAL_ORGAN(src, slot)
+	return gripper?.is_usable() && !ORGAN_IS_DISLOCATED(gripper)
+
 /mob/living/proc/get_usable_empty_hand_slot()
 	var/active_slot = get_active_held_item_slot()
 	for(var/slot in get_empty_hand_slots())
-		if(!can_fine_manipulate(slot))
+		if(!can_use_gripper(slot))
 			continue
-		if(ishuman(src))
-			var/mob/living/carbon/human/human = src
-			var/obj/item/organ/external/gripper = human.get_organ(slot)
-			if(!gripper || !gripper.is_usable() || ORGAN_IS_DISLOCATED(gripper))
-				continue
 		if(slot == active_slot)
 			return slot
 		if(isnull(.))

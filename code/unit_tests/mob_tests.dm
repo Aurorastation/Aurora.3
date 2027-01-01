@@ -1507,6 +1507,11 @@
 	rock.attack_hand(climber)
 	var/obj/item/wall_grip/grip = climber.wall_grip
 	TEST_ASSERT(grip && climber.loc == base && grip.wall == rock && climber.is_holding(grip), "Grab-clicking rock should grip it without climbing.")
+	climber.set_surface_elevation(6)
+	climber.reset_offsets(0)
+	TEST_ASSERT_EQUAL(climber.pixel_y, climber.default_pixel_y + 16, "Resetting the pose lost or doubled the north wall offset.")
+	TEST_ASSERT_EQUAL(climber.pixel_z, climber.default_pixel_z + 6, "The wall grip overwrote the surface elevation.")
+	climber.set_surface_elevation(0)
 	grip.maintain_grip(1)
 	grip.resolve_attackby(rock, climber)
 	TEST_ASSERT(climber.loc == base && climber.wall_grip == grip, "Clicking the rock again moved the climber or lost the grip.")
@@ -1534,10 +1539,14 @@
 	for(var/step_dir in list(WEST, NORTH))
 		TEST_ASSERT(climber.SelfMove(get_step(climber, step_dir), step_dir), "Could not round the corner toward [dir2text(step_dir)].")
 		TEST_ASSERT(climber.loc == landing && !climber.wall_grip && !LAZYACCESS(opening.climbers, climber), "Rounding the wall did not release the grip on the landing.")
+		climber.reset_offsets(0)
+		TEST_ASSERT_EQUAL(climber.pixel_y, climber.default_pixel_y, "Landing left the climber shifted toward the north wall.")
 		climber.stamina = climber.max_stamina
 		upper_wall.attack_hand(climber)
 		grip = climber.wall_grip
 		TEST_ASSERT(grip && grip.wall == upper_wall && climber.loc == landing, "Grab-clicking the wall from the ledge did not secure a handhold.")
+		climber.reset_offsets(0)
+		TEST_ASSERT_EQUAL(climber.pixel_x, climber.default_pixel_x + 10, "The ledge grip did not shift the climber toward the east wall.")
 		grip.maintain_grip(1)
 		TEST_ASSERT(climber.wall_grip == grip, "The ledge grip did not survive a life tick.")
 		blocker = new(opening)
@@ -1642,9 +1651,13 @@
 	climber.a_intent = I_GRAB
 	TEST_ASSERT_EQUAL(climber.Allow_Spacemove(), -1, "An unanchored spacesuit should still risk a slip.")
 	climber.inertia_dir = WEST
+	climber.stamina = climber.max_stamina
 	hull.attack_hand(climber)
 	var/obj/item/wall_grip/grip = climber.wall_grip
 	TEST_ASSERT(grip && climber.loc == start && grip.wall == hull, "Grab-click did not secure the climber to the hull in place.")
+	TEST_ASSERT_EQUAL(climber.stamina, climber.max_stamina, "Gripping the hull in space cost stamina.")
+	grip.maintain_grip(5)
+	TEST_ASSERT_EQUAL(climber.stamina, climber.max_stamina, "Holding onto the hull in space cost stamina.")
 	TEST_ASSERT_EQUAL(climber.Allow_Spacemove(), TRUE, "The wall grip left a chance to slip.")
 	TEST_ASSERT(!climber.inertia_dir && !climber.newtonian_move(EAST), "The wall grip allowed inertial drift.")
 	grip.resolve_attackby(hull, climber)
@@ -1653,19 +1666,25 @@
 	TEST_ASSERT(climber.loc == start && climber.wall_grip == grip, "Activating the grip unexpectedly moved the climber in space.")
 	TEST_ASSERT(climber.zMove(UP) && climber.loc == GET_TURF_ABOVE(start) && climber.wall_grip == grip, "Moving up pushed the climber off the hull.")
 	TEST_ASSERT(climber.zMove(DOWN) && climber.loc == start && climber.wall_grip == grip, "Moving down pushed the climber off the hull.")
-	climber.stamina = climber.max_stamina
+	TEST_ASSERT_EQUAL(climber.stamina, climber.max_stamina, "Climbing between decks in space cost stamina.")
 	TEST_ASSERT(climber.SelfMove(middle, EAST) && climber.wall_grip == grip, "Could not move along the reinforced hull in space.")
 	TEST_ASSERT(!climber.zMove(UP) && climber.loc == middle && climber.wall_grip == grip, "Moving up into unsupported space lost the handhold.")
 	TEST_ASSERT(!("climbable" in reinforced.examine_tags(climber)), "The hull looked climbable without a handhold above.")
 	hull.ChangeTurf(/turf/space, ignore_override = TRUE)
 	TEST_ASSERT(!climber.SelfMove(start, WEST) && climber.loc == middle && climber.wall_grip == grip, "Moving into a gap lost the handhold.")
 	TEST_ASSERT(climber.SelfMove(deck, EAST) && climber.wall_grip == grip && grip.wall == rock, "The grip did not follow onto a weightless floor.")
+	grip.maintain_grip(5)
+	TEST_ASSERT_EQUAL(climber.stamina, climber.max_stamina, "Traversing or holding a wall in zero gravity cost stamina.")
+	climber.stamina = 0
+	grip.maintain_grip(1)
+	TEST_ASSERT_EQUAL(climber.wall_grip, grip, "Exhaustion broke the grip in zero gravity.")
 	climber.select_held_item_slot(climber.get_bp_holding(grip))
 	TEST_ASSERT(climber.drop_item() && !climber.wall_grip, "Dropping the grip did not let go in zero gravity.")
 	TEST_ASSERT_EQUAL(climber.Allow_Spacemove(), -1, "Dropping the grip retained slip immunity.")
 	TEST_ASSERT(!climber.Process_Spacemove(EAST, TRUE), "Dropping the grip retained drift immunity.")
 	rock.attack_hand(climber)
-	TEST_ASSERT(climber.wall_grip && climber.loc == deck, "Could not grip rock directly from a weightless floor.")
+	TEST_ASSERT(climber.wall_grip && climber.loc == deck, "An exhausted climber could not grip rock from a weightless floor.")
+	climber.stamina = climber.max_stamina
 
 	// One keypress away from the wall should carry us across the gap to the opposite wall.
 	var/turf/first_step = get_step(deck, SOUTH)

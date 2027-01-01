@@ -106,6 +106,9 @@
 	/// Current contribution from the walking surface to pixel_z.
 	var/surface_elevation = 0
 
+/mob/living/apply_pixel_offsets(new_pixel_x, new_pixel_y, new_pixel_z, anim_time)
+	return ..(new_pixel_x, new_pixel_y, new_pixel_z + surface_elevation, anim_time)
+
 /mob/living/proc/update_surface_elevation(animate_step = FALSE)
 	var/turf/surface = loc
 	if(HAS_TRAIT(src, TRAIT_IGNORE_ELEVATION))

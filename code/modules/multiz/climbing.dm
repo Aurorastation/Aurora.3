@@ -9,8 +9,26 @@
 	/// The hand supporting us over a drop or anchoring us in zero gravity.
 	var/obj/item/wall_grip/wall_grip
 
+/mob/living/carbon/human/apply_pixel_offsets(new_pixel_x, new_pixel_y, new_pixel_z, anim_time)
+	switch(wall_grip?.dir)
+		if(NORTH)
+			new_pixel_y += 16
+		if(SOUTH)
+			new_pixel_y -= 10
+		if(EAST)
+			new_pixel_x += 10
+		if(WEST)
+			new_pixel_x -= 10
+	return ..(new_pixel_x, new_pixel_y, new_pixel_z, anim_time)
+
 /turf/proc/is_climbable_wall()
-	return density && (istype(src, /turf/simulated/wall) || istype(src, /turf/simulated/mineral))
+	return FALSE
+
+/turf/simulated/wall/is_climbable_wall()
+	return density
+
+/turf/simulated/mineral/is_climbable_wall()
+	return density
 
 /turf/simulated/examine_tags(mob/user)
 	. = ..()
@@ -56,13 +74,27 @@
 			return TRUE
 	return FALSE
 
+/// Only openings between levels support climbing. Abysses also report is_open().
+/turf/proc/is_climb_opening()
+	return FALSE
+
+/turf/simulated/open/is_climb_opening()
+	return TRUE
+
+/turf/space/is_climb_opening()
+	return TRUE
+
+/// A stationary grip can start on solid ground. Stepping back onto it still releases the grip.
+/turf/proc/can_grip_in_place()
+	return is_floor() || is_climb_opening()
+
 /// Space can share a gravity-enabled area with the hull. Indoors, check gravity on the actual tile.
 /turf/proc/is_weightless_for_climbing(mob/living/carbon/human/climber)
-	return isspaceturf(src) || ((isopenturf(src) || istype(src, /turf/simulated/floor)) && !climber.has_gravity(src))
+	return is_space() || (can_grip_in_place() && !climber.has_gravity(src))
 
 /// A vertical climb onto a solid deck or catwalk ends the grip even when the deck is weightless.
 /turf/proc/needs_wall_grip(mob/living/carbon/human/climber)
-	return (isopenturf(src) || isspaceturf(src)) && is_hole && !has_footing(climber)
+	return is_hole && is_climb_opening() && !has_footing(climber)
 
 /turf/proc/can_hold_wall_grip(mob/living/carbon/human/climber)
 	return is_weightless_for_climbing(climber) || needs_wall_grip(climber)
@@ -89,10 +121,6 @@
 			continue
 		return FALSE
 	return TRUE
-
-/// A stationary grip can start on solid ground. Stepping back onto it still releases the grip.
-/turf/proc/can_grip_in_place()
-	return istype(src, /turf/simulated/floor) || isopenturf(src) || isspaceturf(src)
 
 /// An exposed corner connects a ledge and a handhold across an open tile.
 /mob/living/carbon/human/proc/get_wall_corner(turf/wall, turf/target)
@@ -211,12 +239,12 @@
 				continue
 		return wall
 
-/mob/living/carbon/human/proc/can_wall_climb()
+/mob/living/carbon/human/proc/can_wall_climb(turf/position = loc)
 	if(!isturf(loc) || !canmove || incapacitated() || lying || buckled_to || anchored || throwing || length(pinned))
 		return FALSE
 	if(length(grabbed_by) || length(get_active_grabs()))
 		return FALSE
-	return species.has_stamina_for_exertion(src)
+	return position.is_weightless_for_climbing(src) || species.has_stamina_for_exertion(src)
 
 /// A spacesuit's weight matters only when the hand is bearing it against gravity.
 /mob/living/carbon/human/proc/can_hang_from_wall(turf/position = loc)
@@ -226,8 +254,7 @@
 		return FALSE
 	if(!wall_grip)
 		return has_usable_empty_hand()
-	var/obj/item/organ/external/hand = get_organ_holding(wall_grip)
-	return hand?.is_usable() && !ORGAN_IS_DISLOCATED(hand) && can_fine_manipulate(hand.organ_tag)
+	return can_use_gripper(get_bp_holding(wall_grip))
 
 /// Natural handholds and stable furniture make the initial ascent easier.
 /mob/living/carbon/human/proc/get_wall_climb_delay(direction, turf/target)
@@ -241,12 +268,12 @@
 	return get_conditioning_action_delay(base_delay * species.climb_coeff)
 
 /mob/living/carbon/human/proc/climb(direction, turf/target)
-	if(!can_wall_climb())
-		to_chat(src, SPAN_WARNING("You need to be free to move, rested and unencumbered by grabs to climb."))
-		return FALSE
 	var/turf/destination = get_climb_destination(direction, target)
 	if(!destination)
 		to_chat(src, SPAN_WARNING("There's no clear path to climb there."))
+		return FALSE
+	if(!can_wall_climb(destination))
+		to_chat(src, SPAN_WARNING("You need to be free to move, unencumbered by grabs and rested when climbing in gravity."))
 		return FALSE
 
 	var/hanging = direction == NONE ? (destination == loc || destination.can_hold_wall_grip(src)) : destination.needs_wall_grip(src)
@@ -273,7 +300,7 @@
 		visible_message(SPAN_NOTICE("\The [src] starts climbing [action]."), SPAN_NOTICE("You start climbing [action]."))
 	if(!do_after(src, delay, target, DO_DEFAULT | DO_USER_UNIQUE_ACT))
 		return FALSE
-	if(!can_wall_climb() || previous_grip != wall_grip || get_climb_destination(direction, target) != destination)
+	if(!can_wall_climb(destination) || previous_grip != wall_grip || get_climb_destination(direction, target) != destination)
 		return FALSE
 	if(direction != NONE && hanging != destination.needs_wall_grip(src))
 		return FALSE
@@ -297,7 +324,7 @@
 			return FALSE
 
 	var/cost = direction == NONE ? CLIMB_SIDEWAYS_COST : CLIMB_VERTICAL_COST
-	if(!exert_for_climb(cost))
+	if(!exert_for_climb(destination, cost))
 		return FALSE
 	if(taking_hold)
 		visible_message(SPAN_NOTICE("\The [src] grips \the [support]."), SPAN_NOTICE("You grip \the [support]."))
@@ -305,8 +332,10 @@
 		visible_message(SPAN_NOTICE("\The [src] climbs [action]."), SPAN_NOTICE("You climb [action]."))
 	return TRUE
 
-/// Pay for both movement and time spent hanging through the species' stamina or power system.
-/mob/living/carbon/human/proc/exert_for_climb(cost)
+/// Only supporting weight costs stamina or power. Check the current gravity on each hold tick.
+/mob/living/carbon/human/proc/exert_for_climb(turf/position, cost)
+	if(position.is_weightless_for_climbing(src))
+		return TRUE
 	species.drain_stamina(src, get_conditioning_action_delay(cost))
 	if(!wall_grip || species.has_stamina_for_exertion(src))
 		return TRUE
@@ -399,7 +428,7 @@
 		to_chat(climber, SPAN_DANGER("You lose your grip on the wall!"))
 		qdel(src)
 		return
-	climber.exert_for_climb(CLIMB_HOLD_COST_PER_SECOND * seconds_per_tick)
+	climber.exert_for_climb(opening, CLIMB_HOLD_COST_PER_SECOND * seconds_per_tick)
 
 /obj/item/wall_grip/attack_self(mob/user)
 	if(user == climber)
