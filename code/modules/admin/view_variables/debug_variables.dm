@@ -242,99 +242,110 @@ GLOBAL_LIST_INIT(vv_bitfields, list(
 			flags += bit_name
 	return flags
 
-/proc/make_view_variables_value(datum/D, value, varname = "*", list/active_alists)
-	var/vtext = ""
-	var/debug_type = get_debug_type(value, FALSE)
-	var/extra = list()
+/proc/make_view_variables_value(datum/owner, value, varname = "*", list/active_collections)
+	if(isnull(value))
+		return "<span class='value'>null</span>"
+
 	if(istext(value))
-		debug_type = null // it's kinda annoying here; we can tell the type by the quotes
-		vtext = "\"[html_encode(value)]\""
-	else if(isicon(value))
-		vtext = "[value]"
-	else if(isfilter(value))
+		return "<span class='value'>\"[html_encode(value)]\"</span>"
+
+	if(isicon(value))
+		return "<span class='type'>icon</span> <span class='value'>[value]</span>"
+
+	if(isfilter(value))
 		var/datum/filter_value = value
 		return "/filter (<span class='value'>[filter_value.type] [REF(filter_value)]</span>)"
-	else if(isfile(value))
-		vtext = "'[value]'"
-	else if(isappearance(value) || isimage(value))
-		vtext = vv_appearance_value(value)
-	else if(istype(value, /matrix))
-		var/matrix/transform = value
-		return {"<span class='value'>
-			<table class='matrixbrak'><tbody><tr><td class='lbrak'>&nbsp;</td><td>
-			<table class='matrix'>
-			<tbody>
-				<tr><td>[transform.a]</td><td>[transform.d]</td><td>0</td></tr>
-				<tr><td>[transform.b]</td><td>[transform.e]</td><td>0</td></tr>
-				<tr><td>[transform.c]</td><td>[transform.f]</td><td>1</td></tr>
-			</tbody>
-			</table></td><td class='rbrak'>&nbsp;</td></tr></tbody></table></span>"}
-	else if(isalist(value))
+
+	if(isfile(value))
+		return "<span class='type'>file</span> <span class='value'>'[html_encode("[value]")]'</span>"
+
+	if(isappearance(value) || isimage(value))
+		return "<span class='type'>[get_debug_type(value, FALSE)]</span> <span class='value'>[vv_appearance_value(value)]</span>"
+
+	if(istype(value, /datum))
+		var/datum/datum_value = value
+		return datum_value.debug_variable_value()
+
+	if(isclient(value))
+		var/client/client_value = value
+		return "<span class='type'>client</span> <span class='value'><a href='byond://?_src_=vars;Vars=[REF(client_value)]'>[REF(client_value)]</a> - [html_encode("[client_value]")] ([client_value.type])</span>"
+
+	if(isalist(value))
 		var/alist/alist_value = value
 		var/refid = REF(alist_value)
 		var/link = "<a href='byond://?_src_=vars;Vars=[refid]'>/alist ([alist_value.len])</a>"
-		if(!alist_value.len || alist_value.len > VV_NORMAL_LIST_NO_EXPAND_THRESHOLD || (varname in view_variables_dont_expand) || (refid in active_alists))
+		if(!alist_value.len || alist_value.len > VV_NORMAL_LIST_NO_EXPAND_THRESHOLD || (varname in view_variables_dont_expand) || (refid in active_collections))
 			return link
 
-		LAZYINITLIST(active_alists)
-		active_alists += refid
+		LAZYINITLIST(active_collections)
+		active_collections += refid
 		var/list/items = list()
 		for(var/key, entry in alist_value)
-			items += "<li>[vv_collection_value(key, active_alists = active_alists)] = [vv_collection_value(entry, active_alists = active_alists)]</li>"
-		active_alists -= refid
+			items += "<li>[vv_collection_value(key, active_collections = active_collections)] = [vv_collection_value(entry, active_collections = active_collections)]</li>"
+		active_collections -= refid
 		return "[link]<ul>[items.Join()]</ul>"
-	else if(istype(value, /datum))
-		var/datum/DA = value
-		if("[DA]" == "[DA.type]" || !"[DA]")
-			vtext = "<a href='byond://?_src_=vars;Vars=[REF(DA)]'>[REF(DA)]</a> - [DA.type]"
-		else
-			vtext = "<a href='byond://?_src_=vars;Vars=[REF(DA)]'>[REF(DA)]</a> - [DA] ([DA.type])"
-		if(istype(DA, /datum/weakref) && check_rights(R_VAREDIT|R_DEV, FALSE))
-			vtext += " [VV_HREF_TARGET(DA, VV_HK_WEAKREF_RESOLVE, "(Resolve)")]"
-	else if(istype(value, /client))
-		var/client/C = value
-		vtext = "<a href='byond://?_src_=vars;Vars=[REF(C)]'>[REF(C)]</a> - [C] ([C.type])"
-	else if(vv_is_list(value))
-		var/list/L = value
-		vtext = "/list ([L.len])"
-		if(D && varname != "*" && usr?.client?.vv_get_list_var(D, varname))
-			var/link = vv_list_needs_owner(L) ? vv_special_list_link(D, varname) : "[VV_HREF_TARGET_INTERNAL(L, VV_HK_VIEW_LIST)];[VV_HK_VARNAME]=[url_encode(varname)];original_datum=[REF(D)]"
-			vtext += " <a href='[link]'>View List</a>"
 
-		//Let's just compute it once instead of for every element
-		var/is_normal_list = IS_NORMAL_LIST(L)
+	if(vv_is_list(value))
+		var/list/list_value = value
+		var/refid = REF(list_value)
+		if(refid in active_collections)
+			return vv_collection_value(list_value)
 
-		if(!(varname in view_variables_dont_expand) && L.len > 0 && (is_normal_list ? L.len < 100 : L.len <= VV_SPECIAL_LIST_NO_EXPAND_THRESHOLD))
-			extra += "<ul>"
+		var/label = "/list ([list_value.len])"
+		if(owner && varname != "*" && usr?.client?.vv_get_list_var(owner, varname))
+			var/link = vv_list_needs_owner(list_value) ? vv_special_list_link(owner, varname) : "[VV_HREF_TARGET_INTERNAL(list_value, VV_HK_VIEW_LIST)];[VV_HK_VARNAME]=[url_encode(varname)];original_datum=[REF(owner)]"
+			label += " <a href='[link]'>View List</a>"
+		label = "<span class='type'>[get_debug_type(value, FALSE)]</span> <span class='value'>[label]</span>"
 
-			//Loop through the list and make the elements into html
-			for(var/index in 1 to L.len)
-				var/entry = L[index]
+		var/is_normal_list = IS_NORMAL_LIST(list_value)
+		if(!list_value.len || (varname in view_variables_dont_expand) || list_value.len > (is_normal_list ? 99 : VV_SPECIAL_LIST_NO_EXPAND_THRESHOLD))
+			return label
 
-				//If the key is a valid associative key (not a number)
-				if(is_normal_list && IS_VALID_ASSOC_KEY(entry))
+		LAZYINITLIST(active_collections)
+		active_collections += refid
+		var/list/items = list()
+		for(var/index in 1 to list_value.len)
+			var/key = list_value[index]
+			var/entry
+			if(is_normal_list && IS_VALID_ASSOC_KEY(key))
+				entry = list_value[key]
+			var/key_text = make_view_variables_value(null, key, active_collections = active_collections)
+			if(isnull(entry)) // we still want to display non-null false values, such as 0 or ""
+				items += "<li>[index]: [key_text]</li>"
+			else
+				items += "<li>[index]: [key_text] -> [make_view_variables_value(null, entry, active_collections = active_collections)]</li>"
+		active_collections -= refid
+		return "[label]<ul>[items.Join()]</ul>"
 
-					//The possibly associative key is actually referencing something, now we know the list is associative
-					if(!isnull(L[entry]))
-						extra += "<li>[index]: [make_view_variables_value(D, entry)] -> [make_view_variables_value(D, L[entry])]</li>"
-					//The possibly associative key is not referencing anything, so it's just a normal element in the list
-					else
-						extra += "<li>[index]: [make_view_variables_value(D, entry)]</li>"
+	// if it's a number, is it a bitflag?
+	var/list/matching_bitflags = get_matching_bitflags(varname, value)
+	var/value_text = html_encode("[value]")
+	if(!isnull(matching_bitflags))
+		value_text = length(matching_bitflags) ? html_encode(matching_bitflags.Join(", ")) : "NONE"
+	return "<span class='type'>[get_debug_type(value, FALSE)]</span> <span class='value'>[value_text]</span>"
 
-				//The list is a list with numbers as keys
-				else
-					extra += "<li>[index]: [make_view_variables_value(D, entry)]</li>"
+/datum/proc/debug_variable_value()
+	var/refid = REF(src)
+	var/link = "<a href='byond://?_src_=vars;Vars=[refid]'>[refid]</a>"
+	var/display = "[src]"
+	var/label = display && display != "[type]" ? "[html_encode(display)] ([type])" : "[type]"
+	return "<span class='type'>[get_debug_type(src, FALSE)]</span> <span class='value'>[link] - [label]</span>"
 
-			extra += "</ul>"
+/datum/weakref/debug_variable_value()
+	. = ..()
+	if(check_rights(R_VAREDIT|R_DEV, FALSE))
+		. += " [VV_HREF_TARGET(src, VV_HK_WEAKREF_RESOLVE, "(Resolve)")]"
 
-	else
-		var/list/matching_bitflags = get_matching_bitflags(varname, value)
-		if(!isnull(matching_bitflags))
-			vtext = length(matching_bitflags) ? html_encode(matching_bitflags.Join(", ")) : "NONE"
-		else
-			vtext = "[value]"
-
-	return "<span class=type>[debug_type]</span> <span class=value>[vtext]</span>[jointext(extra, "")]"
+/matrix/debug_variable_value()
+	return {"<span class='value'>
+		<table class='matrixbrak'><tbody><tr><td class='lbrak'>&nbsp;</td><td>
+		<table class='matrix'>
+		<tbody>
+			<tr><td>[a]</td><td>[d]</td><td>0</td></tr>
+			<tr><td>[b]</td><td>[e]</td><td>0</td></tr>
+			<tr><td>[c]</td><td>[f]</td><td>1</td></tr>
+		</tbody>
+		</table></td><td class='rbrak'>&nbsp;</td></tr></tbody></table></span>"}
 
 /proc/make_view_variables_var_entry(datum/D, varname, value, level=0)
 	var/ecm = null
@@ -351,7 +362,7 @@ GLOBAL_LIST_INIT(vv_bitfields, list(
 
 	return "<li>[ecm]<span class='key'>[varname]</span> = <span id='vv-variable-[url_encode(varname)]'>[valuestr]</span></li>"
 
-/proc/vv_collection_value(value, nested_link, list/active_alists)
+/proc/vv_collection_value(value, nested_link, list/active_collections)
 	if(vv_is_list(value))
 		var/list/list_value = value
 		var/label = "/list ([list_value.len])"
@@ -359,7 +370,7 @@ GLOBAL_LIST_INIT(vv_bitfields, list(
 		if(!link && !vv_list_needs_owner(list_value))
 			link = "byond://?_src_=vars;Vars=[REF(list_value)]"
 		return link ? "<a href='[link]'>[label]</a>" : label
-	return make_view_variables_value(null, value, active_alists = active_alists)
+	return make_view_variables_value(null, value, active_collections = active_collections)
 
 /proc/vv_collection_rows(target, start, end, edit_link, nested_link_prefix)
 	. = list()
