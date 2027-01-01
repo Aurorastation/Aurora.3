@@ -336,6 +336,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/controlhub)
 	icon_state = "holocontrol"
 	req_access = list(/datum/access/horizon/armory::id)
 	controls = list(
+		"Brig Lockdown" = list("type" = "blast_door", "id" = "Brig Lockdown"),
 		"Armory Access" = list("type" = "blast_door", "id" = "armory"),
 		"Cell A Communal" = list("type" = "blast_door", "id" = "shutters_deck1_security_cell_1"),
 		"Cell B Communal" = list("type" = "blast_door", "id" = "shutters_deck1_security_cell_2"),
@@ -349,6 +350,6 @@ ABSTRACT_TYPE(/obj/structure/machinery/controlhub)
 	controls = list(
 		"Armory Access" = list("type" = "blast_door", "id" = "armory"),
 		"office door control" = list("type" = "airlock", "id" = "hos_office", "functions" = 1),
-		"window tint" = list("type" = "windowtint", "id" = "Hos Windows"),
+		"window tint" = list("type" = "windowtint", "id" = "HoS Windows"),
 		"department lockdown" = list("type" = "blast_door", "id" = "Security Lockdown")
 	)
