@@ -72,16 +72,7 @@
 	possible_accents = list(ACCENT_DOMINIA_CARIA)
 	possible_citizenships = CITIZENSHIPS_DOMINIA
 	possible_religions = list(RELIGION_MOROZ)
-	origin_traits_descriptions = list("are able to see slightly better in the dark.")
-	mandatory_quirks = list(/singleton/quirk/photosensitivity)
-
-/singleton/origin_item/origin/caria/on_apply(mob/living/carbon/human/H)
-	. = ..()
-	H.default_lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
-
-/singleton/origin_item/origin/caria/on_remove(mob/living/carbon/human/H)
-	. = ..()
-	H.default_lighting_cutoff = H.species.default_lighting_cutoff
+	mandatory_quirks = list(/singleton/quirk/photosensitivity, /singleton/quirk/dark_vision)
 
 /singleton/origin_item/origin/imperial_frontier
 	name = "Imperial Frontier"

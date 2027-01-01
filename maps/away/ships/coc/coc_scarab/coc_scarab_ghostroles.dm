@@ -18,6 +18,7 @@
 	special_role = "Scarab Salvager"
 
 	culture_restriction = list(/singleton/origin_item/culture/coalition)
+	origin_restriction = list(/singleton/origin_item/origin/coa_spacer/scarab)
 
 /obj/outfit/admin/scarab
 	name = "Scarab Salvager"

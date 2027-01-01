@@ -15,6 +15,9 @@
 		/singleton/origin_item/origin/salamasian,
 		/singleton/origin_item/origin/other_coalition
 	)
+	species_origins = list(
+		SPECIES_HUMAN_OFFWORLD = list(/singleton/origin_item/origin/coa_spacer/scarab)
+	)
 
 /singleton/origin_item/origin/xanu_prime
 	name = "All-Xanu Republic"
@@ -29,16 +32,7 @@
 	possible_accents = list(ACCENT_HIMEO)
 	possible_citizenships = CITIZENSHIPS_COALITION
 	possible_religions = RELIGIONS_COALITION
-	mandatory_quirks = list(/singleton/quirk/cold_resistance, /singleton/quirk/photosensitivity)
-	origin_traits_descriptions = list("can see slightly better in the dark")
-
-/singleton/origin_item/origin/himeo/on_apply(mob/living/carbon/human/H)
-	. = ..()
-	H.default_lighting_cutoff = LIGHTING_CUTOFF_VERY_HIGH
-
-/singleton/origin_item/origin/himeo/on_remove(mob/living/carbon/human/H)
-	. = ..()
-	H.default_lighting_cutoff = H.species.default_lighting_cutoff
+	mandatory_quirks = list(/singleton/quirk/cold_resistance, /singleton/quirk/photosensitivity, /singleton/quirk/dark_vision)
 
 /singleton/origin_item/origin/vysoka
 	name = "Free System of Vysoka"
@@ -62,6 +56,19 @@
 	possible_accents = list(ACCENT_NCF, ACCENT_SCARAB, ACCENT_COC, ACCENT_BURZSIA)
 	possible_citizenships = CITIZENSHIPS_COALITION
 	possible_religions = list(RELIGION_NONE, RELIGION_CHRISTIANITY, RELIGION_ISLAM, RELIGION_BUDDHISM, RELIGION_HINDU, RELIGION_TAOISM, RELIGION_JUDAISM, RELIGION_OTHER, RELIGION_TRINARY, RELIGION_SCARAB)
+
+/singleton/origin_item/origin/coa_spacer/scarab
+	name = "Scarab Fleet (Solarian Frontier Expedition 528)"
+	desc = "<p>A fleet that launched in 2268, quickly becoming lost in their travels due to extreme budget cuts in the design of the fleet, and the first Interstellar War knocking external navigation systems offline. Limping \
+	along, they arrived in the settled spur in 2418, all members of the fleet changed by multiple generations in microgravity. They developed a culture of many superstitions, of collectivism over individuals in entire, \
+	and of ultra utilitarianism. The Fleet is at a tipping point in history, the Conclave of Captains divided over staying in the Spur, or leaving it for good.</p>\
+	<p>Many Scarabs find trouble in fitting into worlder societies, as they have diverged so quickly over nearly their two hundred years of isolation in a desperate struggle to survive.</p>"
+	important_information = "<p><b>Scarabs traditionally have two surnames, with the first being a family name and the second being the vessel the Scarab originates upon. In terms of an on-server, your character should have a name \
+	formatted like \[Firstname\] \[Surname\]-\[Shipname\]</b></p>\
+	<p><b>All Scarabs grow up in the dimmest ships in space, their eyes over generations have adapted to dim lights, and are photosensitive to bright lights. Their bodies do not handle the gravity of planets \
+	well, and can make them ill.</b></p>"
+	possible_accents = list(ACCENT_SCARAB)
+	mandatory_quirks = list(/singleton/quirk/photosensitivity, /singleton/quirk/dark_vision)
 
 /singleton/origin_item/origin/gadpathur
 	name = "United Planetary Defense Council of Gadpathur"
