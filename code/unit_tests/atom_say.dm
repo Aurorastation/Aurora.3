@@ -75,6 +75,73 @@
 /mob/living/atom_say_test_listener/on_hear_message(message)
 	messages += message
 
+// Capture the action before delivery and the attributed sentence after chat formatting.
+/mob/living/emote_runechat_test_mob
+	name = "Marlon Kapitan"
+	gender = MALE
+	var/overhead_message
+
+/mob/living/emote_runechat_test_mob/visible_message(message, self_message, blind_message, vision_distance, list/ignored_mobs, visible_message_flags, intent_message, intent_range, emote_message)
+	overhead_message = message
+	return ..()
+
+/mob/living/emote_runechat_test_mob/audible_message(message, self_message, deaf_message, hearing_distance, audible_message_flags, intent_message, intent_range, emote_message)
+	overhead_message = message
+	return ..()
+
+/obj/emote_runechat_test_receiver
+	var/chat_message
+
+/obj/emote_runechat_test_receiver/Initialize(mapload, ...)
+	. = ..()
+	become_hearing_sensitive()
+
+/obj/emote_runechat_test_receiver/see_emote(mob/M, text, emote_type)
+	chat_message = text
+
+/obj/emote_runechat_test_receiver/show_message(msg, type, alt, alt_type, avoid_highlighting = FALSE)
+	chat_message = msg
+
+/datum/unit_test/emote_runechat
+	name = "SPEECH: Predefined emotes omit speaker names from runechat"
+	groups = list("mob", "speech")
+
+/datum/unit_test/emote_runechat/start_test()
+	var/turf/location = length(GLOB.tdome1) ? get_turf(pick(GLOB.tdome1)) : locate(/turf/simulated/floor)
+	TEST_ASSERT(location, "An emote test turf must exist.")
+	var/mob/living/emote_runechat_test_mob/speaker = new(location)
+	var/obj/emote_runechat_test_receiver/receiver = new(location)
+	var/failures_before = GLOB.unit_tests_failures
+	var/singleton/emote/emote = GET_SINGLETON(/singleton/emote/audible/scream)
+	emote.do_emote(speaker)
+	if(speaker.overhead_message != "screams!" || receiver.chat_message != span("emote", "<b>[speaker]</b> screams!"))
+		TEST_FAIL("Scream must use an action-only overhead message while chat delivery adds attribution once.")
+	emote = GET_SINGLETON(/singleton/emote/visible/nod)
+	emote.do_emote(speaker)
+	if(speaker.overhead_message != "nods his head." || receiver.chat_message != span("emote", "<b>[speaker]</b> nods his head."))
+		TEST_FAIL("Manual nod must omit its speaker's name and preserve pronouns and chat attribution.")
+	emote = GET_SINGLETON(/singleton/emote/visible/flick)
+	emote.do_emote(speaker)
+	if(speaker.overhead_message != "flicks his ears." || receiver.chat_message != span("emote", "<b>[speaker]</b> flicks his ears."))
+		TEST_FAIL("Possessive emotes must use an action-only template and receive chat attribution during delivery.")
+	emote = GET_SINGLETON(/singleton/emote/visible/flash)
+	emote.do_emote(speaker)
+	if(speaker.overhead_message != "flashes his lights quickly." || receiver.chat_message != span("emote", "<b>[speaker]</b> flashes his lights quickly."))
+		TEST_FAIL("Emotes previously naming the speaker inside the sentence must use action-only templates too.")
+	var/obj/target = new(location)
+	target.name = "USER test target"
+	emote = GET_SINGLETON(/singleton/emote/visible/nod)
+	emote.do_emote(speaker, target.name)
+	if(speaker.overhead_message != "nods his head at <b>\the [target]</b>." || receiver.chat_message != span("emote", "<b>[speaker]</b> [speaker.overhead_message]"))
+		TEST_FAIL("Targeted emotes must retain target names without treating their contents as speaker tokens.")
+	qdel(target)
+	qdel(receiver)
+	qdel(speaker)
+	if(GLOB.unit_tests_failures != failures_before)
+		return FALSE
+	TEST_PASS("Audible, visible, possessive, and targeted emotes keep speaker names in chat only.")
+	return TRUE
+
 /datum/unit_test/automated_radio
 	name = "SPEECH: Automated announcers start connected to Common"
 	groups = list("generic", "speech")

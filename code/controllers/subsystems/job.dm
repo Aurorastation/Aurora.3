@@ -933,7 +933,6 @@ SUBSYSTEM_DEF(jobs)
 /proc/show_location_blurb(client/C, duration)
 	set waitfor = 0
 
-	var/style = "font-family: 'Fixedsys'; -dm-text-outline: 1 black; font-size: 11px;"
 	var/text = "[worlddate2text()] [worldtime2text()]\n[station_name()], [SSatlas.current_sector.name]"
 	text = uppertext(text)
 
@@ -949,7 +948,7 @@ SUBSYSTEM_DEF(jobs)
 	C.screen += T
 	animate(T, alpha = 255, time = 10)
 	for(var/i = 1 to length(text)+1)
-		T.maptext = "<span style=\"[style]\">[copytext(text,1,i)] </span>"
+		T.maptext = MAPTEXT_PIXELLARI(copytext(text,1,i))
 		sleep(1)
 
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(fade_location_blurb), C, T), duration)
