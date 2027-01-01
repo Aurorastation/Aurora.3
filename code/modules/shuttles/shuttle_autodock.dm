@@ -113,6 +113,7 @@
 
 	next_location = null
 	in_use = null	//release lock
+	pilot_skill_level = null
 	set_process_state(WAIT_FINISH)
 
 /datum/shuttle/autodock/proc/get_travel_time()
@@ -170,6 +171,7 @@
 	moving_status = SHUTTLE_IDLE
 	set_process_state(WAIT_FINISH)
 	in_use = null
+	pilot_skill_level = null
 
 	// Do not time out against the previous dock attempt while waiting to redock.
 	last_dock_attempt_time = world.time

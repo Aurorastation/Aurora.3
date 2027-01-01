@@ -331,7 +331,7 @@ AURORA_ESCAPE_POD(4)
 	warmup_time = 10
 	shuttle_area = /area/shuttle/merchant
 	move_time = 20
-	dock_target = "merchant_shuttle"
+	dock_target = "airlock_shuttle_merchant"
 	waypoint_station = "nav_merchant_dock"
 	landmark_transition = "nav_merchant_interim"
 	waypoint_offsite = "nav_merchant_start"
@@ -354,6 +354,16 @@ AURORA_ESCAPE_POD(4)
 	docking_controller = "merchant_shuttle_dock"
 	base_turf = /turf/space
 	base_area = /area/space
+
+/obj/effect/map_effect/marker/airlock/shuttle/merchant
+	name = "ICV Enterprise"
+	shuttle_tag = "ICV Enterprise"
+	master_tag = "airlock_shuttle_merchant"
+
+/obj/effect/map_effect/marker/airlock/docking/merchant
+	name = "Shuttle Dock"
+	landmark_tag = "nav_merchant_start"
+	master_tag = "merchant_station"
 
 //-// CCIA Shuttle //-//
 

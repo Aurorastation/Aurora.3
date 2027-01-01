@@ -529,6 +529,7 @@
 	update_nearby_tiles()
 	sleep(2)
 	src.layer = open_layer
+	update_emissive_block()
 	explosion_resistance = 0
 	finish_operation()
 
@@ -569,6 +570,7 @@
 	update_nearby_tiles()
 	sleep(2)
 	update_icon()
+	update_emissive_block()
 	if(visible && !glass)
 		set_opacity(1)	//caaaaarn!
 	finish_operation()

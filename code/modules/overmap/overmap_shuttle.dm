@@ -53,7 +53,7 @@
 	..()
 	// Start the normal takeoff cue while the port secures its doors.
 	start_warmup(next_location, landmark_transition && get_travel_time())
-	warmup_timer = addtimer(CALLBACK(src, PROC_REF(finish_warmup)), warmup_time SECONDS, TIMER_STOPPABLE)
+	warmup_timer = addtimer(CALLBACK(src, PROC_REF(finish_warmup)), get_effective_warmup_time(), TIMER_STOPPABLE)
 
 /datum/shuttle/autodock/overmap/proc/finish_warmup()
 	warmup_timer = null
@@ -154,8 +154,15 @@
 		return "None"
 	return "[get_map_sector(next_location)] - [next_location]"
 
+/datum/shuttle/autodock/overmap/proc/get_effective_fuel_consumption()
+	if(isnull(pilot_skill_level))
+		return fuel_consumption
+	var/mod = max(0.5, 1 - (pilot_skill_level - SKILL_LEVEL_FAMILIAR) * 0.1)
+	return fuel_consumption * mod
+
 /datum/shuttle/autodock/overmap/proc/try_consume_fuel(var/check_only = FALSE) //returns 1 if sucessful, returns 0 if error (like insufficient fuel)
-	if(!fuel_consumption)
+	var/required_fuel = get_effective_fuel_consumption()
+	if(!required_fuel)
 		return 1 //shuttles with zero fuel consumption are magic and can always launch
 	if(!fuel_ports.len)
 		return 0 //Nowhere to get fuel from
@@ -169,10 +176,10 @@
 	var/total_flammable_gas_moles = 0
 	for(var/obj/item/tank/FT in fuel_tanks)
 		total_flammable_gas_moles += FT.air_contents.get_by_flag(XGM_GAS_FUEL)
-	if(total_flammable_gas_moles < fuel_consumption) //not enough fuel
+	if(total_flammable_gas_moles < required_fuel) //not enough fuel
 		return 0
 	// We are going to succeed if we got to here, so start consuming that fuel
-	var/fuel_to_consume = fuel_consumption
+	var/fuel_to_consume = required_fuel
 	for(var/obj/item/tank/FT in fuel_tanks) //loop through tanks, consume their fuel one by one
 		var/fuel_available = FT.air_contents.get_by_flag(XGM_GAS_FUEL)
 		if(!fuel_available) // Didn't even have fuel.

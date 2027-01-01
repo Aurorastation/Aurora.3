@@ -3,6 +3,7 @@
 /datum/shuttle
 	var/name = ""
 	var/warmup_time = 0
+	var/pilot_skill_level = null
 	var/moving_status = SHUTTLE_IDLE
 
 	/// Can be both a single area type or a list of areas.
@@ -101,14 +102,14 @@
 	if(moving_status != SHUTTLE_IDLE || !fuel_check(TRUE))
 		return
 	start_warmup(destination, FALSE)
-	spawn(warmup_time SECONDS)
+	spawn(get_effective_warmup_time())
 		complete_jump(destination)
 
 /datum/shuttle/proc/long_jump(obj/effect/shuttle_landmark/destination, obj/effect/shuttle_landmark/interim, travel_time)
 	if(moving_status != SHUTTLE_IDLE || !fuel_check(TRUE))
 		return
 	start_warmup(destination, TRUE)
-	spawn(warmup_time SECONDS)
+	spawn(get_effective_warmup_time())
 		complete_jump(destination, interim, travel_time)
 
 /datum/shuttle/proc/start_warmup(obj/effect/shuttle_landmark/destination, long_trip)
@@ -147,6 +148,12 @@
 				attempt_move(start_location)
 
 	moving_status = SHUTTLE_IDLE
+
+/datum/shuttle/proc/get_effective_warmup_time()
+	if(isnull(pilot_skill_level))
+		return warmup_time * 10
+	var/mod = max(0.5, 1 - (pilot_skill_level - SKILL_LEVEL_FAMILIAR) * 0.15)
+	return warmup_time * 10 * mod
 
 /datum/shuttle/proc/fuel_check()
 	return 1 //fuel check should always pass in non-overmap shuttles (they have magic engines)
@@ -265,7 +272,6 @@
 	if(GET_TURF_ABOVE(T))
 		for(var/area/A in shuttle_area)
 			for(var/turf/TD in A.contents)
-				TD.update_above()
 				TD.update_icon()
 				var/turf/TA = GET_TURF_ABOVE(TD)
 				if(istype(TA, get_base_turf_by_area(TA)) || (istype(TA) && TA.is_open()))

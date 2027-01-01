@@ -73,11 +73,12 @@
 
 	if (GLOB.config.allow_admin_jump)
 		if(src.mob)
+			var/turf/destination = locate(tx, ty, tz)
+			if(!destination)
+				return
 			var/mob/A = src.mob
 			A.on_mob_jump()
-			A.x = tx
-			A.y = ty
-			A.z = tz
+			A.forceMove(destination)
 			feedback_add_details("admin_verb","JC") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		message_admins("[key_name_admin(usr)] jumped to coordinates [tx], [ty], [tz]")
 
@@ -91,7 +92,7 @@
 	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || isstoryteller(src.mob))
 		if(GLOB.config.allow_admin_jump)
 			var/list/zlevels = list()
-			for(var/z=0, z<world.maxz, z++)
+			for(var/z in 1 to world.maxz)
 				zlevels += z
 			var/selection = input("Select z-level to jump to.", "Admin Jumping", null, null) as null|anything in zlevels
 			if(!selection)
@@ -100,9 +101,7 @@
 			if(src && src.mob)
 				var/mob/A = src.mob
 				A.on_mob_jump()
-				A.x = world.maxx/2
-				A.y = world.maxy/2
-				A.z = selection
+				A.forceMove(locate(world.maxx / 2, world.maxy / 2, selection))
 				message_admins("[key_name_admin(usr)] jumped to z-level [selection]", 1)
 				feedback_add_details("admin_verb","JZ") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		else
@@ -169,9 +168,7 @@
 			if(src && src.mob && sector && sector.map_z && sector.map_z[1])
 				var/mob/A = src.mob
 				A.on_mob_jump()
-				A.x = world.maxx/2
-				A.y = world.maxy/2
-				A.z = sector.map_z[1]
+				A.forceMove(locate(world.maxx / 2, world.maxy / 2, sector.map_z[1]))
 				message_admins("[key_name_admin(usr)] jumped to sector [selection]", 1)
 				feedback_add_details("admin_verb","JSEC") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 		else
