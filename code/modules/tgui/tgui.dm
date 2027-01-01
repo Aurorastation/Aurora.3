@@ -327,6 +327,8 @@
 /datum/tgui/proc/process_status()
 	var/prev_status = status
 	status = src_object.ui_status(user, state)
+	if(prev_status == UI_INTERACTIVE && status < UI_INTERACTIVE)
+		SEND_SIGNAL(src, COMSIG_TGUI_NOT_INTERACTIVE)
 	return prev_status != status
 
 /**

@@ -278,8 +278,8 @@
 	if(!mob || isnewplayer(mob) || isghost(mob) || isobserver(mob) || isstoryteller(mob))
 		return
 
-	if(!istype(SSticker?.mode, /datum/game_mode/odyssey))
-		to_chat(src, SPAN_WARNING("You can only ping storytellers during an Odyssey round."))
+	if(!SSticker?.round_canon?.should_spawn_storyteller)
+		to_chat(src, SPAN_WARNING("You can only ping storytellers during a round that allows for Storytellers."))
 		return
 
 	if(!COOLDOWN_FINISHED(src, storyteller_ping_cooldown))

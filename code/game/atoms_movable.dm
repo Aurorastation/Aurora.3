@@ -88,15 +88,20 @@
 	/// Either [EMISSIVE_BLOCK_NONE], [EMISSIVE_BLOCK_GENERIC], or [EMISSIVE_BLOCK_UNIQUE]
 	var/blocks_emissive = EMISSIVE_BLOCK_NONE
 	///Internal holder for emissive blocker object, DO NOT USE DIRECTLY. Use blocks_emissive
-	var/mutable_appearance/em_block
+	var/atom/movable/render_step/emissive_blocker/em_block
 
 	///Lazylist to keep track on the sources of illumination.
-	var/list/affected_movable_lights
+	var/list/affected_dynamic_lights
 	///Highest-intensity light affecting us, which determines our visibility.
 	var/affecting_dynamic_lumi = 0
 
-	/// Holds a reference to the emissive blocker overlay
+	/// Optional light overlay owned by the subtype, independent of the blocker.
 	var/emissive_overlay
+	/// Generic blocker kept separate from machinery's emissive light overlays.
+	var/mutable_appearance/generic_emissive_blocker
+
+	/// Cached result of COMSIG_PSI_CHECK_SENSITIVITY; nulled when listeners are added or removed.
+	var/cached_psi_sensitivity
 
 	/// Whether this atom should have its dir automatically changed when it moves. Setting this to FALSE allows for things such as directional windows to retain dir on moving without snowflake code all of the place.
 	var/set_dir_on_move = TRUE
@@ -125,7 +130,9 @@
 	var/tmp/last_airflow = 0
 
 	var/can_be_unanchored = 0
-	var/obj/buckled_to
+	var/atom/movable/buckled_to
+	/// Lets a seat move its occupant with collision checks while keeping the buckle link intact.
+	var/tmp/moving_with_buckle = FALSE
 	var/can_be_buckled = FALSE
 
 	/** Used to check wether or not an atom is being handled by SSfalling. */
@@ -136,11 +143,6 @@
 	var/tmp/airflow_od
 	var/tmp/airflow_process_delay
 	var/tmp/airflow_skip_speedcheck
-
-	/// The mimic (if any) that's *directly* copying us.
-	var/tmp/atom/movable/openspace/mimic/bound_overlay
-	/// If TRUE, this atom is ignored by Z-Mimic.
-	var/z_flags
 
 	var/atmos_canpass = CANPASS_ALWAYS
 
@@ -160,22 +162,52 @@
 /atom/movable/Initialize(mapload, ...)
 	. = ..()
 	ENFORCE_POSITIVE_MASS(mass)
-	update_emissive_blocker()
-
-	// Spawning directly on a turf doesn't call Entered() like movement does.
-	if(!mapload && isturf(loc) && !(z_flags & ZMM_IGNORE))
-		loc.update_above()
+	// Generic blockers are created by InitAtom once the entire Initialize chain has run.
+	if(blocks_emissive == EMISSIVE_BLOCK_UNIQUE)
+		update_emissive_block()
+	update_plane_from_z()
 
 	if(opacity)
 		AddElement(/datum/element/light_blocking)
-	if(light_system == MOVABLE_LIGHT)
-		AddComponent(/datum/component/overlay_lighting)
-	if(light_system == DIRECTIONAL_LIGHT)
-		AddComponent(/datum/component/overlay_lighting, is_directional = TRUE)
+	switch(light_system)
+		if(MOVABLE_LIGHT)
+			AddComponent(/datum/component/overlay_lighting)
+		if(DIRECTIONAL_LIGHT)
+			AddComponent(/datum/component/overlay_lighting, is_directional = TRUE)
+
+/// Atoms, on init, need to understand what z-level they're on and therefore what plane to live on (or appear to live on).
+/atom/movable/proc/update_plane_from_z()
+	var/true_plane = PLANE_TO_TRUE(plane)
+	if(!isnull(true_plane))
+		SET_PLANE_EXPLICIT(src, true_plane, src)
+
+/atom/movable/proc/update_underfloor_from_turf()
+	var/turf/turf = get_turf(src)
+	if(turf)
+		SEND_SIGNAL(src, COMSIG_OBJ_HIDE, turf.underfloor_accessibility)
+
+/atom/movable/proc/undertile_layer()
+	return BELOW_CATWALK_LAYER
+
+/atom/movable/proc/undertile_restored_plane()
+	return initial(plane)
+
+/atom/movable/proc/undertile_restored_layer()
+	return initial(layer)
+
+/atom/movable/reset_plane_and_layer()
+	. = ..()
+	update_plane_from_z()
+	return .
 
 /atom/movable/Destroy(force)
+	if(buckled_to?.buckled == src)
+		buckled_to.unbuckle()
+	if(buckled)
+		unbuckle()
 	orbiting?.end_orbit(src)
 	QDEL_NULL(emissive_overlay)
+	generic_emissive_blocker = null
 	particles = null
 
 	if(move_packet)
@@ -208,11 +240,9 @@
 
 	screen_loc = null
 
-	QDEL_NULL(bound_overlay)
 	QDEL_NULL(em_block)
 	airflow_dest = null
 	loc = null
-	buckled_to?.buckled = null
 	buckled_to = null
 	return ..()
 
@@ -234,6 +264,9 @@
 			old_area.Exited(src, NONE)
 
 	RESOLVE_ACTIVE_MOVEMENT
+
+	if(oldloc)
+		Moved(oldloc, NONE, TRUE)
 
 // Make sure you know what you're doing if you call this
 // You probably want CanPass()
@@ -312,9 +345,12 @@
 /atom/movable/attack_hand(mob/user)
 	. = ..()
 	if(!.)
-		if(buckled)
+		if(buckled && can_click_unbuckle(user))
 			user_unbuckle(user)
 			return TRUE
+
+/atom/movable/proc/can_click_unbuckle(mob/user)
+	return TRUE
 
 /atom/movable/mouse_drop_receive(atom/dropped, mob/user, params)
 	. = ..()
@@ -334,7 +370,7 @@
 
 /atom/movable/proc/buckle(atom/movable/buckling_atom, mob/user)
 
-	if(!buckling_atom || buckled || !buckling_atom.can_be_buckled || buckling_atom.buckled_to)
+	if(QDELETED(src) || QDELETED(buckling_atom) || src == buckling_atom || buckled || !buckling_atom.can_be_buckled || buckling_atom.buckled_to)
 		return FALSE
 
 	if(!can_buckle_target(buckling_atom))
@@ -354,12 +390,21 @@
 		if(!buckling_mob.lying && !isnull(user) && !do_mob(user, buckling_mob, 3 SECONDS))
 			return FALSE
 
+	if(QDELETED(src) || QDELETED(buckling_atom) || buckled || buckling_atom.buckled_to || buckling_atom.loc != loc || !buckling_atom.can_be_buckled || !can_buckle_target(buckling_atom))
+		return FALSE
+	var/atom/movable/support = buckled_to
+	while(support)
+		if(support == buckling_atom)
+			return FALSE
+		support = support.buckled_to
+
 	if(isliving(buckling_atom))
 		var/mob/living/buckling_mob = buckling_atom
 		if(length(buckling_mob.pinned) || (buckle_require_restraints && !buckling_mob.restrained()))
 			return FALSE
 	buckling_atom.buckled_to = src
 	buckled = buckling_atom
+	buckled_original_layer = buckling_atom.layer
 
 	if(istype(buckling_atom, /mob/living))
 		var/mob/living/buckling_mob = buckling_atom
@@ -371,9 +416,13 @@
 	else
 		buckling_atom.anchored = TRUE
 
+	if(QDELETED(buckling_atom) || buckling_atom.buckled_to != src)
+		return FALSE
 	post_buckle(buckling_atom)
-	buckled_original_layer = buckling_atom.layer
+	if(QDELETED(buckling_atom) || buckling_atom.buckled_to != src)
+		return FALSE
 	buckling_atom.layer = layer + 0.1
+	buckling_atom.update_buckle_state()
 	return TRUE
 
 /atom/movable/proc/unbuckle()
@@ -381,15 +430,40 @@
 	if(MA && MA.buckled_to == src)
 		. = MA
 		MA.buckled_to = null
-		if(buckled_original_layer)
+		if(!isnull(buckled_original_layer))
 			MA.layer = buckled_original_layer
 			buckled_original_layer = null
 		MA.anchored = initial(MA.anchored)
 		buckled = null
-		if(istype(MA, /mob/living))
+		if(istype(MA, /mob/living) && !QDELETED(MA))
 			var/mob/living/M = MA
 			M.update_canmove()
 		post_buckle(.)
+		if(!MA.buckled_to)
+			MA.update_buckle_state()
+		if(anchored && !QDELETED(MA) && !MA.buckled_to && isopenturf(MA.loc))
+			ADD_FALLING_ATOM(MA)
+
+/atom/movable/proc/update_buckle_state()
+	if(QDELETED(src))
+		return
+	update_surface_elevation()
+	if(!isliving(src))
+		return
+	var/mob/living/occupant = src
+	if(buckled_to)
+		occupant.throw_alert(ALERT_BUCKLED, /atom/movable/screen/alert/buckled)
+	else
+		occupant.clear_alert(ALERT_BUCKLED)
+	SEND_SIGNAL(src, COMSIG_LIVING_SET_BUCKLED, buckled_to)
+
+/// Moves an occupant with normal collision checks without releasing it from the seat.
+/atom/movable/proc/move_with_buckle(turf/destination, direction)
+	if(!destination)
+		return
+	moving_with_buckle = TRUE
+	Move(destination, direction)
+	moving_with_buckle = FALSE
 
 /atom/movable/proc/post_buckle(atom/movable/MA)
 	return
@@ -397,6 +471,7 @@
 /atom/movable/proc/user_buckle(atom/movable/MA, mob/user)
 	if(!ROUND_IS_STARTED)
 		to_chat(user, SPAN_WARNING("You can't buckle anything in before the game starts."))
+		return
 	if(!user.Adjacent(MA) || user.restrained() || user.stat || istype(user, /mob/living/silicon/pai))
 		return
 	if(!MA.can_be_buckled)
@@ -522,7 +597,7 @@
 
 	return TRUE
 
-/atom/movable/proc/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE)
+/atom/movable/proc/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, force = MOVE_FORCE_STRONG, gentle = FALSE, quickstart = TRUE, check_armor = null)
 	. = FALSE
 
 	if(QDELETED(src))
@@ -567,6 +642,7 @@
 		target_zone = thrower.zone_sel
 
 	var/datum/thrownthing/thrown_thing = new(src, target, get_dir(src, target), range, speed, thrower, diagonals_first, force, gentle, callback, target_zone)
+	thrown_thing.check_armor = check_armor
 
 	var/dist_x = abs(target.x - src.x)
 	var/dist_y = abs(target.y - src.y)
@@ -612,33 +688,34 @@
 		turfs -= get_turf(src)
 	src.throw_at(pick(turfs), maxrange, speed)
 
-/atom/movable/proc/update_emissive_blocker()
-	if(emissive_overlay)
-		CutOverlays(emissive_overlay)
+/atom/movable/proc/update_emissive_block()
+	if(generic_emissive_blocker)
+		CutOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+		generic_emissive_blocker = null
+	if(em_block)
+		CutOverlays(em_block)
 
 	switch(blocks_emissive)
-		if(EMISSIVE_BLOCK_GENERIC)
-			var/mutable_appearance/gen_emissive_blocker = mutable_appearance(icon, icon_state, plane = EMISSIVE_PLANE, alpha = src.alpha)
-			gen_emissive_blocker.color = GLOB.em_block_color
-			gen_emissive_blocker.dir = dir
-			gen_emissive_blocker.appearance_flags |= appearance_flags
-			emissive_overlay = gen_emissive_blocker
-			AddOverlays(emissive_overlay)
-
+		if(EMISSIVE_BLOCK_NONE)
+			return
 		if(EMISSIVE_BLOCK_UNIQUE)
-			render_target = REF(src)
-			em_block = new(src, render_target)
-			emissive_overlay = em_block
-			AddOverlays(emissive_overlay)
+			if(em_block)
+				SET_PLANE(em_block, EMISSIVE_PLANE, src)
+			else if(!QDELETED(src))
+				if(!render_target)
+					render_target = REF(src)
+				em_block = new(null, src)
+			if(em_block)
+				AddOverlays(em_block)
+			return em_block
+		if(EMISSIVE_BLOCK_GENERIC)
+			generic_emissive_blocker = fast_emissive_blocker(src)
+			AddOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+			return generic_emissive_blocker
 
 /atom/movable/update_icon()
 	..()
-	UPDATE_OO_IF_PRESENT
-	if (em_block)
-		CutOverlays(em_block)
-	update_emissive_blocker()
-	if (em_block)
-		AddOverlays(em_block)
+	update_emissive_block()
 
 //Overlays
 /atom/movable/overlay
@@ -758,9 +835,6 @@
 	// Resolve the packet here so the final cleanup cannot notify listeners twice.
 	RESOLVE_ACTIVE_MOVEMENT
 
-	if(bound_overlay)
-		move_bound_overlay()
-
 	if(opacity)
 		updateVisibility(src)
 
@@ -787,11 +861,20 @@
 
 	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, forced)
 
+	var/turf/old_turf = get_turf(old_loc)
+	var/turf/new_turf = get_turf(src)
+	if(old_turf?.z != new_turf?.z)
+		var/same_z_layer = (GET_TURF_PLANE_OFFSET(old_turf) == GET_TURF_PLANE_OFFSET(new_turf))
+		on_changed_z_level(old_turf, new_turf, same_z_layer)
+
+	// Lighting refresh must run even on movables without spatial-grid contents.
+	for(var/datum/dynamic_light_source/source as anything in hybrid_light_sources?.Copy())
+		source.source_atom?.update_light()
+	for(var/datum/static_light_source/source as anything in static_light_sources?.Copy())
+		source.source_atom?.static_update_light()
+
 	/* START Spatial grid stuffs */
 	if(HAS_SPATIAL_GRID_CONTENTS(src) && SSspatial_grid.initialized)
-		var/turf/old_turf = get_turf(old_loc)
-		var/turf/new_turf = get_turf(src)
-
 		if(old_turf && new_turf && (old_turf.z != new_turf.z \
 			|| ROUND_UP(old_turf.x / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.x / SPATIAL_GRID_CELLSIZE) \
 			|| ROUND_UP(old_turf.y / SPATIAL_GRID_CELLSIZE) != ROUND_UP(new_turf.y / SPATIAL_GRID_CELLSIZE)))
@@ -806,22 +889,34 @@
 			SSspatial_grid.enter_cell(src, new_turf)
 	/* END Spatial grid stuffs */
 
-	for(var/datum/dynamic_light_source/light as anything in hybrid_light_sources)
-		if(!light) // datum was deleted but list entry not yet pruned
-			LAZYREMOVE(hybrid_light_sources, light)
-			continue
-		if(!light.source_atom)
-			continue
-		light.source_atom.update_light()
-		if(QDELETED(light))
-			continue
-		if(!isturf(loc))
-			light.find_containing_atom()
-	for(var/datum/static_light_source/L as anything in static_light_sources) // Cycle through the light sources on this atom and tell them to update.
-		if(!L) // datum was deleted but list entry not yet pruned
-			LAZYREMOVE(static_light_sources, L)
-			continue
-		L.source_atom?.static_update_light()
+/atom/movable/proc/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents = TRUE)
+	SHOULD_CALL_PARENT(TRUE)
+
+	if(!same_z_layer && !QDELETED(src))
+		SET_PLANE(src, PLANE_TO_TRUE(src.plane), new_turf)
+		update_icon()
+
+		// Some update_icon overrides only rebuild normal overlays (e.g. intercoms).
+		if(generic_emissive_blocker && generic_emissive_blocker.plane != MUTATE_PLANE(EMISSIVE_PLANE, new_turf))
+			CutOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+			SET_PLANE(generic_emissive_blocker, EMISSIVE_PLANE, new_turf)
+			AddOverlays(generic_emissive_blocker, ATOM_ICON_CACHE_PROTECTED)
+
+		if(update_on_z)
+			for(var/image/update as anything in update_on_z)
+				SET_PLANE(update, PLANE_TO_TRUE(update.plane), new_turf)
+
+		if(update_overlays_on_z)
+			CutOverlays(update_overlays_on_z)
+			for(var/mutable_appearance/update as anything in update_overlays_on_z)
+				SET_PLANE(update, PLANE_TO_TRUE(update.plane), new_turf)
+			AddOverlays(update_overlays_on_z)
+
+	if(notify_contents)
+		for(var/atom/movable/content as anything in src)
+			content.on_changed_z_level(old_turf, new_turf, same_z_layer)
+
+	SEND_SIGNAL(src, COMSIG_MOVABLE_Z_CHANGED, old_turf, new_turf, same_z_layer)
 
 /atom/movable/Exited(atom/movable/gone, direction)
 	. = ..()
@@ -1254,7 +1349,7 @@
 /atom/movable/proc/can_attach_sticker(var/mob/user, var/obj/item/sticker/S)
 	return TRUE
 
-/atom/movable/proc/too_heavy_to_throw()
+/atom/movable/proc/too_heavy_to_throw(mob/user)
 	return FALSE
 
 /atom/movable/proc/begin_falling(var/lastloc, var/below)
@@ -1336,6 +1431,8 @@
 	if(!direction)
 		direction = get_dir(src, newloc)
 
+	SEND_SIGNAL(src, COMSIG_MOVABLE_PRE_MOVE_DIRECTION, newloc, direction, update_dir)
+
 	// TEMPORARY OFF because i remember this giving some issues on something i don't quite remember
 	if(set_dir_on_move && dir != direction && update_dir)
 		set_dir(direction)
@@ -1366,9 +1463,6 @@
 	newloc.Entered(src, oldloc) //This is different from TG because we don't have multitile movement (yet)
 	if(oldarea != newarea)
 		newarea.Entered(src, oldarea)
-
-	if(bound_overlay)
-		move_bound_overlay()
 
 	if(opacity)
 		updateVisibility(src)
@@ -1445,7 +1539,7 @@
 				if(!. && set_dir_on_move && update_dir)
 					set_dir(first_step_dir)
 				else if(!inertia_moving)
-					newtonian_move(dir2angle(direct))
+					newtonian_move(direct)
 
 			moving_diagonally = 0
 			return
@@ -1465,10 +1559,10 @@
 ///Keeps track of the sources of dynamic luminosity and updates our visibility with the highest.
 /atom/movable/proc/update_dynamic_luminosity()
 	var/highest = 0
-	for(var/i in affected_movable_lights)
-		if(affected_movable_lights[i] <= highest)
+	for(var/i in affected_dynamic_lights)
+		if(affected_dynamic_lights[i] <= highest)
 			continue
-		highest = affected_movable_lights[i]
+		highest = affected_dynamic_lights[i]
 	if(highest == affecting_dynamic_lumi)
 		return
 	luminosity -= affecting_dynamic_lumi
@@ -1476,7 +1570,7 @@
 	luminosity += affecting_dynamic_lumi
 
 
-///Helper to change several lighting overlay settings.
+///Helper to change several lighting overlay settings. This needs to be replaced EVERYWHERE with /atom/proc/set_light().
 /atom/movable/proc/set_light_range_power_color(range, power, color)
 	set_light_range(range)
 	set_light_power(power)
@@ -1516,3 +1610,4 @@
 		stack_trace("[caller.name] requested an Effective Mass and got a non-positive number")
 		return 1.0
 	return effective_mass
+

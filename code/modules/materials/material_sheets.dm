@@ -18,6 +18,8 @@
 
 /obj/item/stack/material/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
+	if(!length(recipes))
+		return
 	. += "Use in your hand to bring up the crafting menu."
 	. += "If you have enough sheets, click on something on the list to build it."
 
@@ -111,6 +113,11 @@
 	apply_colour = TRUE
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/iron/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/iron/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -122,6 +129,11 @@
 	default_type = MATERIAL_ALUMINIUM
 	apply_colour = TRUE
 	icon_has_variants = TRUE
+
+/obj/item/stack/material/aluminium/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/aluminium/full/Initialize()
 	. = ..()
@@ -135,7 +147,26 @@
 	apply_colour = TRUE
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/lead/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/lead/full/Initialize()
+	. = ..()
+	amount = max_amount
+	update_icon()
+
+/obj/item/stack/material/sand
+	name = "handful of sand"
+	icon = 'icons/obj/item/ore.dmi'
+	icon_state = "ore_glass"
+	default_type = MATERIAL_SAND
+	force = 0
+	throwforce = 0
+	w_class = WEIGHT_CLASS_SMALL
+
+/obj/item/stack/material/sand/full/Initialize()
 	. = ..()
 	amount = max_amount
 	update_icon()
@@ -145,6 +176,11 @@
 	icon_state = "sheet-sandstone"
 	default_type = MATERIAL_SANDSTONE
 	icon_has_variants = TRUE
+
+/obj/item/stack/material/sandstone/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/sandstone/full/Initialize()
 	. = ..()
@@ -157,6 +193,11 @@
 	default_type = MATERIAL_MARBLE
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/marble/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/marble/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -167,6 +208,11 @@
 	icon_state = "sheet-diamond"
 	default_type = MATERIAL_DIAMOND
 	icon_has_variants = TRUE
+
+/obj/item/stack/material/diamond/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/diamond/full/Initialize()
 	. = ..()
@@ -179,6 +225,11 @@
 	default_type = MATERIAL_URANIUM
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/uranium/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/uranium/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -189,6 +240,11 @@
 	icon_state = "sheet-phoron"
 	default_type = MATERIAL_PHORON
 	icon_has_variants = TRUE
+
+/obj/item/stack/material/phoron/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/phoron/full/Initialize()
 	. = ..()
@@ -201,6 +257,11 @@
 	item_state = "sheet-plastic"
 	default_type = MATERIAL_PLASTIC
 	icon_has_variants = TRUE
+
+/obj/item/stack/material/plastic/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/plastic/full/Initialize()
 	. = ..()
@@ -221,6 +282,11 @@
 	default_type = MATERIAL_GOLD
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/gold/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/gold/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -231,6 +297,11 @@
 	icon_state = "sheet-silver"
 	default_type = MATERIAL_SILVER
 	icon_has_variants = TRUE
+
+/obj/item/stack/material/silver/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/silver/full/Initialize()
 	. = ..()
@@ -244,6 +315,11 @@
 	default_type = MATERIAL_PLATINUM
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/platinum/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/platinum/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -255,6 +331,11 @@
 	icon_state = "sheet-metalhydrogen"
 	default_type = MATERIAL_HYDROGEN_METALLIC
 	icon_has_variants = TRUE
+
+/obj/item/stack/material/mhydrogen/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/mhydrogen/full/Initialize()
 	. = ..()
@@ -286,6 +367,11 @@
 	apply_colour = TRUE
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/osmium/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/osmium/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -312,6 +398,11 @@
 			user.put_in_hands(SW)
 			use(5)
 
+/obj/item/stack/material/steel/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/steel/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -326,6 +417,11 @@
 
 /obj/item/stack/material/plasteel/Destroy()
 	return ..()
+
+/obj/item/stack/material/plasteel/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/plasteel/full/Initialize()
 	. = ..()
@@ -343,6 +439,11 @@
 	. = ..()
 	stacktype = /obj/item/stack/material/shuttle
 
+/obj/item/stack/material/shuttle/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/shuttle/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -353,6 +454,11 @@
 	icon_state = "sheet-wood"
 	default_type = MATERIAL_WOOD
 	icon_has_variants = TRUE
+
+/obj/item/stack/material/wood/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/wood/full/Initialize()
 	. = ..()
@@ -426,6 +532,11 @@
 	icon_has_variants = TRUE
 	var/chopping
 
+/obj/item/stack/material/wood/log/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/wood/log/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -455,6 +566,11 @@
 	max_amount = 25
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/wood/branch/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/wood/branch/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -467,6 +583,11 @@
 	default_type = MATERIAL_CLOTH
 	icon_has_variants = TRUE
 	apply_colour = TRUE
+
+/obj/item/stack/material/cloth/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/cloth/full/Initialize()
 	. = ..()
@@ -491,6 +612,11 @@
 	default_type = MATERIAL_CARDBOARD
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/cardboard/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/cardboard/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -502,6 +628,11 @@
 	icon_state = "sheet-leather"
 	default_type = MATERIAL_LEATHER
 	icon_has_variants = TRUE
+
+/obj/item/stack/material/leather/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/leather/full/Initialize()
 	. = ..()
@@ -519,6 +650,11 @@
 	default_type = MATERIAL_GLASS
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/glass/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/glass/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -530,6 +666,11 @@
 	icon_state = "glass_wire"
 	default_type = MATERIAL_GLASS_WIRED
 
+/obj/item/stack/material/glass/wired/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/glass/wired/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -540,6 +681,11 @@
 	icon_state = "sheet-rglass"
 	item_state = "sheet-rglass"
 	default_type = MATERIAL_GLASS_REINFORCED
+
+/obj/item/stack/material/glass/reinforced/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/glass/reinforced/full/Initialize()
 	. = ..()
@@ -554,6 +700,11 @@
 	item_state = "sheet-pglass"
 	default_type = MATERIAL_GLASS_PHORON
 
+/obj/item/stack/material/glass/phoronglass/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/glass/phoronglass/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -567,6 +718,11 @@
 	item_state = "sheet-prglass"
 	default_type = MATERIAL_GLASS_REINFORCED_PHORON
 
+/obj/item/stack/material/glass/phoronrglass/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/glass/phoronrglass/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -577,6 +733,11 @@
 	icon_state = "sheet-brass"
 	default_type = MATERIAL_BRONZE
 	icon_has_variants = TRUE
+
+/obj/item/stack/material/bronze/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/bronze/full/Initialize()
 	. = ..()
@@ -589,6 +750,11 @@
 	default_type = MATERIAL_TITANIUM
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/titanium/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/titanium/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -600,6 +766,11 @@
 	default_type = MATERIAL_GRAPHITE
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/graphite/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/graphite/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -610,6 +781,11 @@
 	name = "deuterium"
 	icon_state = "puck"
 	default_type = MATERIAL_DEUTERIUM
+
+/obj/item/stack/material/deuterium/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/deuterium/full/Initialize()
 	. = ..()
@@ -624,6 +800,11 @@
 	color = COLOR_YELLOW
 	icon_has_variants = TRUE
 
+/obj/item/stack/material/supermatter/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
+
 /obj/item/stack/material/supermatter/full/Initialize()
 	. = ..()
 	amount = max_amount
@@ -634,6 +815,11 @@
 	name = "boron"
 	icon_state = "puck"
 	default_type = MATERIAL_BORON
+
+/obj/item/stack/material/boron/ten/Initialize()
+	. = ..()
+	amount = 10
+	update_icon()
 
 /obj/item/stack/material/boron/full/Initialize()
 	. = ..()

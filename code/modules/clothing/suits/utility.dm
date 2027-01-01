@@ -28,7 +28,9 @@
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|FEET|ARMS|HANDS
 	siemens_coefficient = 0.5
 	allowed = list(/obj/item/flashlight,/obj/item/tank/emergency_oxygen,/obj/item/tank/oxygen,/obj/item/extinguisher,/obj/item/crowbar,/obj/item/material/twohanded/fireaxe)
-	slowdown = 0.8 // slightly better than voidsuits
+	slowdown = 0.55 // slightly better than voidsuits
+	mass = 22
+	mass_based_slowdown = TRUE
 	flags_inv = HIDEWRISTS|HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT|HIDETAIL
 	max_pressure_protection = FIRESUIT_MAX_PRESSURE
 	min_pressure_protection = FIRESUIT_MIN_PRESSURE
@@ -42,17 +44,15 @@
 	///Special variable to handle the firesuit's emissive overlay
 	var/emissive_state
 
-/obj/item/clothing/suit/fire/get_mob_overlay(mob/living/carbon/human/H, mob_icon, mob_state, slot)
-	var/image/I = ..()
+/obj/item/clothing/suit/fire/get_mob_emissive_overlays(mob/living/carbon/human/H, mob_icon, mob_state, slot)
+	if(slot != slot_wear_suit_str)
+		return
 	emissive_state = initial_emissive_state
 	if(icon_auto_adapt)
 		if(H && length(icon_supported_species_tags))
 			if(H.species.short_name in icon_supported_species_tags)
 				emissive_state = "[H.species.short_name]_[initial_emissive_state]"
-	if(slot == slot_wear_suit_str)
-		var/image/emissive_overlay = emissive_appearance(mob_icon, emissive_state, alpha = src.alpha)
-		I.AddOverlays(emissive_overlay)
-	return I
+	return emissive_appearance(mob_icon, emissive_state, H, alpha = src.alpha)
 
 /obj/item/clothing/suit/fire/atmos
 	name = "atmospheric technician firesuit"
@@ -79,7 +79,7 @@
 	item_flags = ITEM_FLAG_THICK_MATERIAL|ITEM_FLAG_BLOCK_GAS_SMOKE_EFFECT
 	armor = list(
 		MELEE = ARMOR_MELEE_VERY_HIGH,
-		BULLET = ARMOR_BALLISTIC_MINOR,
+		BULLET = ARMOR_BALLISTIC_CARBINE,
 		LASER = ARMOR_LASER_SMALL,
 		ENERGY = ARMOR_ENERGY_RESISTANT,
 		BOMB = ARMOR_BOMB_SHIELDED
@@ -107,10 +107,12 @@
 	w_class = WEIGHT_CLASS_HUGE //bulky item
 	gas_transfer_coefficient = 0.01
 	permeability_coefficient = 0.01
-	slowdown = 4
+	slowdown = 2.5
+	mass = 130
+	mass_based_slowdown = TRUE
 	armor = list(
 		MELEE = ARMOR_MELEE_VERY_HIGH,
-		BULLET = ARMOR_BALLISTIC_MINOR,
+		BULLET = ARMOR_BALLISTIC_CARBINE,
 		LASER = ARMOR_LASER_SMALL,
 		ENERGY = ARMOR_ENERGY_RESISTANT,
 		BOMB = ARMOR_BOMB_SHIELDED
@@ -243,7 +245,9 @@
 	permeability_coefficient = 0.50
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS|HANDS|FEET
 	allowed = list(/obj/item/flashlight,/obj/item/tank,/obj/item/suit_cooling_unit,/obj/item/storage/bag/inflatable,/obj/item/t_scanner,/obj/item/rfd/construction,/obj/item/material/twohanded/fireaxe,/obj/item/storage/backpack/cell,/obj/item/clothing/head/radiation,/obj/item/clothing/mask/gas,/obj/item/reagent_containers/hypospray/autoinjector)
-	slowdown = 0.75
+	slowdown = 0.5
+	mass = 22
+	mass_based_slowdown = TRUE
 	armor = list(
 		BIO = ARMOR_BIO_RESISTANT,
 		RAD = ARMOR_RAD_SHIELDED

@@ -6,7 +6,6 @@ SUBSYSTEM_DEF(records)
 	var/list/records_locked
 
 	var/list/warrants
-	var/list/viruses
 	var/list/shuttle_assignments
 	var/list/shuttle_manifests
 
@@ -38,7 +37,6 @@ SUBSYSTEM_DEF(records)
 	records = list()
 	records_locked = list()
 	warrants = list()
-	viruses = list()
 	shuttle_assignments = list()
 	shuttle_manifests = list()
 	excluded_fields = list()
@@ -74,9 +72,6 @@ SUBSYSTEM_DEF(records)
 		"_parent" = /datum/record,
 		"blood_type" = "Blood type",
 		"blood_dna" = "DNA",
-		"disabilities" = "Disabilities",
-		"allergies" = "Allergies",
-		"diseases" = "Diseases",
 		"comments" = "Comments"
 	)
 	localized_fields[/datum/record/security] = list(
@@ -86,13 +81,6 @@ SUBSYSTEM_DEF(records)
 		"incidents" = "Incidents",
 		"comments" = "Comments"
 	)
-	localized_fields[/datum/record/virus] = list(
-		"_parent" = /datum/record,
-		"description" = "Description",
-		"antigen" = "",
-		"spread_type" = "",
-	)
-
 /datum/controller/subsystem/records/proc/generate_record(var/mob/living/carbon/human/H)
 	if(H.mind && SSjobs.ShouldCreateRecords(H.mind))
 		var/datum/record/general/r = new(H)
@@ -110,8 +98,6 @@ SUBSYSTEM_DEF(records)
 			reset_manifest()
 		if(/datum/record/warrant)
 			warrants += record
-		if(/datum/record/virus)
-			viruses += record
 		if(/datum/record/shuttle_manifest)
 			shuttle_manifests += record
 			reset_manifest()
@@ -128,8 +114,6 @@ SUBSYSTEM_DEF(records)
 			reset_manifest()
 		if(/datum/record/warrant)
 			warrants |= record
-		if(/datum/record/virus)
-			viruses |= record
 		if(/datum/record/shuttle_manifest)
 			shuttle_manifests |= record
 			reset_manifest()
@@ -146,8 +130,6 @@ SUBSYSTEM_DEF(records)
 			reset_manifest()
 		if(/datum/record/warrant)
 			warrants -= record
-		if(/datum/record/virus)
-			viruses *= record
 		if(/datum/record/shuttle_manifest)
 			shuttle_manifests -= record
 			reset_manifest()
@@ -169,13 +151,6 @@ SUBSYSTEM_DEF(records)
 		searchedList = records_locked
 	if(record_type & RECORD_WARRANT)
 		for(var/datum/record/warrant/r in warrants)
-			if(r.excluded_fields[field])
-				continue
-			if(r.vars[field] == value)
-				return r
-		return
-	if(record_type & RECORD_VIRUS)
-		for(var/datum/record/virus/r in viruses)
 			if(r.excluded_fields[field])
 				continue
 			if(r.vars[field] == value)
@@ -352,20 +327,21 @@ SUBSYSTEM_DEF(records)
 	/* ----- START OF CASE FOR GHOSTROLES ----- */
 	// Build the list of off-ships too. These will be hidden for anyone in-game.
 	for (var/mob/ghostrole_mob in SSghostroles.get_ghostrole_mobs())
+		var/is_storyteller = isstoryteller(ghostrole_mob)
 		manifest[DEPARTMENT_OFFSHIP][++manifest[DEPARTMENT_OFFSHIP].len] = list(\
 			"name" = ghostrole_mob.name \
 			/* It's possible for a ghostrole to spawn with no name,
 				so we fact check it here and provide a fallback if needed. */
 				? ghostrole_mob.name \
 				: "Unknown",\
-			"rank" = ghostrole_mob.mind && ghostrole_mob.mind.assigned_role \
+			"rank" = is_storyteller ? "Storyteller" : (ghostrole_mob.mind && ghostrole_mob.mind.assigned_role \
 				/* Use the mind's role if they have one. */
 				? ghostrole_mob.mind.assigned_role \
 				: ishuman(ghostrole_mob) \
 				/* Or a fallback if they don't. */
 					? "Independent Spacer" \
-					: "Non-Humanoid Role",\
-			"active" = ghostrole_mob.stat == DEAD ? "*Deceased*" : "Active",\
+					: "Non-Humanoid Role"),\
+			"active" = !is_storyteller && ghostrole_mob.stat == DEAD ? "*Deceased*" : "Active",\
 			"head" = FALSE,\
 			"ooc_role" = TRUE)
 	/* ----- END OF CASE FOR GHOSTROLES ----- */

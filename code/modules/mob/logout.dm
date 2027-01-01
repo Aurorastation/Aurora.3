@@ -11,7 +11,7 @@
 	SSstatistics.update_status()
 	clear_important_client_contents()
 
-	my_client = null
+	canon_client = null
 
 	if(GLOB.admin_datums[src.ckey])
 		var/datum/admins/A = GLOB.admin_datums[src.ckey]

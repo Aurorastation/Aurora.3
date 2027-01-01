@@ -183,6 +183,8 @@
 	..()
 
 /obj/item/organ/internal/augment/hiveshield
+	default_action_type = /datum/action/item_action/organ/internal_control
+	activation_incapacitation_flags = INCAPACITATION_DEFAULT & ~(INCAPACITATION_FORCELYING|INCAPACITATION_RESTRAINED)
 	name = BP_HIVENET_SHIELD
 	organ_tag = BP_HIVENET_SHIELD
 	parent_organ = BP_HEAD

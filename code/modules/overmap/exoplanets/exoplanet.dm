@@ -502,53 +502,63 @@
 			remove_verb(A, /mob/living/simple_animal/proc/name_species)
 	return TRUE
 
-//This tries to generate "num" landing spots on the map.
-// A landing spot is a 20x20 zone where the shuttle can land where each tile has a area of /area/exoplanet and no ruins on top of it
-// It makes num*20 attempts to pick a landing spot, during which it attempts to find a area which meets the above criteria.
-// If it that does not work, it tries to clear the area
-//There is also a sanity check to ensure that the map isnt too small to handle the landing spot
+#define LANDING_ZONE_PLACEMENT_ATTEMPTS 20
+#define LANDING_ZONE_OPEN_ATTEMPTS 10
+
+/**
+ * Tries to place num landing spots, checking the same southward footprint used by clearing landmarks.
+ * Each spot gets a bounded search: first for open terrain, then for terrain that can be cleared.
+ * Ruins and protected turfs are excluded throughout the search.
+ */
 /obj/effect/overmap/visitable/sector/exoplanet/proc/generate_landing(num = 1)
 	var/places = list()
-	var/attempts = 20
-	var/new_type = landmark_type
+	var/attempts = LANDING_ZONE_PLACEMENT_ATTEMPTS
 
-	//sanity-check map size
+	// The beacon sits at the north edge of the footprint, which extends two radii south.
 	var/lm_min_x = TRANSITIONEDGE+LANDING_ZONE_RADIUS
 	var/lm_max_x = maxx-TRANSITIONEDGE-LANDING_ZONE_RADIUS
-	var/lm_min_y = TRANSITIONEDGE+LANDING_ZONE_RADIUS
-	var/lm_max_y = maxy-TRANSITIONEDGE-LANDING_ZONE_RADIUS
+	var/lm_min_y = TRANSITIONEDGE+2*LANDING_ZONE_RADIUS
+	var/lm_max_y = maxy-TRANSITIONEDGE
 	if (lm_max_x < lm_min_x || lm_max_y < lm_min_y)
 		log_and_message_admins("Map Size is too small to Support Away Mission Shuttle Landmark. [lm_min_x] [lm_max_x] [lm_min_y] [lm_max_y]")
 		return
 
-	while(num)
+	while(num > 0)
+		if(attempts <= 0)
+			log_and_message_admins("Unable to place [num] remaining landing spot(s) on [src] without overlapping ruins or protected terrain.")
+			return
+
 		attempts--
 		var/turf/T = locate(rand(lm_min_x, lm_max_x), rand(lm_min_y, lm_max_y),map_z[map_z.len])
 		if(!T || (T in places)) // Two landmarks on one turf is forbidden as the landmark code doesn't work with it.
 			continue
-		if(attempts >= 0) // While we have the patience, try to find better spawn points. If out of patience, put them down wherever, so long as there are no repeats.
-			var/valid = TRUE
-			var/list/block_to_check = block(locate(T.x - LANDING_ZONE_RADIUS, T.y - LANDING_ZONE_RADIUS, T.z), locate(T.x + LANDING_ZONE_RADIUS, T.y + LANDING_ZONE_RADIUS, T.z))
-			// Ruins check - try to avoid blowing up ruins with our LZ
-			// We do this until we run out of attempts
-			for(var/turf/check in block_to_check)
-				if(!istype(get_area(check), /area/exoplanet) || check.turf_flags & TURF_NORUINS)
-					valid = FALSE
-					break
-			// Landability check - try to find an already-open space for an LZ
-			if(attempts >= 10)
-				if(check_collision(block_to_check))
-					valid = FALSE
-			else // If we're running low on attempts we try to make our own LZ, ignoring landability but still checking for ruins
-				new_type = /obj/effect/shuttle_landmark/automatic/clearing
 
-			if(!valid)
+		var/list/block_to_check = get_exoplanet_landing_zone_turfs(T)
+		if(!length(block_to_check))
+			continue
+
+		var/valid = TRUE
+		for(var/turf/check in block_to_check)
+			if(!istype(get_area(check), /area/exoplanet) || (check.turf_flags & TURF_NORUINS) || GLOB.landing_zone_borders[check])
+				valid = FALSE
+				break
+		if(!valid)
+			continue
+
+		var/new_type = landmark_type
+		if(attempts >= LANDING_ZONE_PLACEMENT_ATTEMPTS - LANDING_ZONE_OPEN_ATTEMPTS)
+			if(check_collision(block_to_check))
 				continue
+		else
+			new_type = /obj/effect/shuttle_landmark/automatic/clearing
 
 		num--
 		places += T
 		new new_type(T)
-		attempts = 20
+		attempts = LANDING_ZONE_PLACEMENT_ATTEMPTS
+
+#undef LANDING_ZONE_PLACEMENT_ATTEMPTS
+#undef LANDING_ZONE_OPEN_ATTEMPTS
 
 /obj/effect/overmap/visitable/sector/exoplanet/proc/generate_atmosphere()
 	atmosphere = new

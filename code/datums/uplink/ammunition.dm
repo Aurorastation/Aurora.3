@@ -101,6 +101,12 @@
 	path = /obj/item/ammo_magazine/a762
 	desc = "Contains 50 rounds of 7.62."
 
+/datum/uplink_item/item/ammo/lmg_drum
+	name = "12.5mm HMG drum"
+	telecrystal_cost = 5
+	path = /obj/item/ammo_magazine/heavy_machinegun
+	desc = "Contains 100 rounds of 12.5mm."
+
 /datum/uplink_item/item/ammo/peac
 	name = "Anti-materiel Cannon Cartridge"
 	path = /obj/item/ammo_casing/peac

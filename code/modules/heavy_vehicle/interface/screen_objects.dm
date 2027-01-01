@@ -243,13 +243,12 @@
 	maptext_y = 11
 
 /atom/movable/screen/mecha/toggle/power_control/toggled(var/remote = FALSE)
-	toggled = !toggled
 	owner.toggle_power(usr, remote)
-	var/main_style = toggled ? "mecha_active" : "mecha_inactive"
-	maptext = "<div style='text-align: center'>" + MAPTEXT_SPESSFONT(SPAN_MECHA(span(main_style, "POWER"))) + "</div>"
 
 /atom/movable/screen/mecha/toggle/power_control/update_icon()
 	toggled = (owner.power == MECH_POWER_ON)
+	var/main_style = toggled ? "mecha_active" : "mecha_inactive"
+	maptext = "<div style='text-align: center'>" + MAPTEXT_SPESSFONT(SPAN_MECHA(span(main_style, "POWER"))) + "</div>"
 	return ..()
 
 /atom/movable/screen/mecha/toggle/hardpoint

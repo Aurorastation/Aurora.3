@@ -121,6 +121,8 @@
 
 	hardpoints = null
 
+	var/obj/structure/supply_pod/personnel/carrier = loc
+	var/atom/pilot_destination = istype(carrier) ? carrier : get_turf(src)
 	for(var/thing in pilots)
 		var/mob/pilot = thing
 		if(pilot.client)
@@ -129,7 +131,10 @@
 		if (!QDELETED(pilot)) // Forcemove doesn't accept QDELETED inputs.
 			remove_verb(pilot, /mob/proc/toggle_exosuit_camera)
 			remove_verb(pilot, /mob/proc/change_exosuit_camera_network)
-			pilot.forceMove(get_turf(src))
+			pilot.forceMove(pilot_destination)
+			if(istype(carrier))
+				LAZYREMOVE(pilot.additional_vision_handlers, src)
+				carrier.update_passenger_view(pilot, boarding = TRUE)
 	pilots = null
 
 	QDEL_LIST(hud_elements)
@@ -299,12 +304,17 @@
 	var/reciever = user
 	if(remote)
 		reciever = src
+	var/obj/item/cell/cell = get_cell(TRUE)
 	if(power == MECH_POWER_TRANSITION)
 		to_chat(reciever, SPAN_NOTICE("Power transition in progress. Please wait."))
 	else if(power == MECH_POWER_ON) //Turning it off is instant
 		power = MECH_POWER_OFF
 		update_emp_protection()
-	else if(get_cell(TRUE).check_charge(1000)) //Check if we have enough charge to power on
+	else if(!cell)
+		to_chat(reciever, SPAN_WARNING("Error: No power cell was detected."))
+	else if(!cell.check_charge(1000))
+		to_chat(reciever, SPAN_WARNING("Error: Insufficient charge to power on."))
+	else
 		//Start power up sequence
 		power = MECH_POWER_TRANSITION
 		playsound(src, 'sound/mecha/powerup.ogg', 50, 0)
@@ -317,10 +327,7 @@
 			to_chat(reciever, SPAN_WARNING("You abort the powerup sequence."))
 			power = MECH_POWER_OFF
 			update_emp_protection()
-		if(hud_power_control)
-			SSicon_update.add_to_queue(hud_power_control)
-	else
-		to_chat(reciever, SPAN_WARNING("Error: No power cell was detected."))
+	hud_power_control?.update_icon()
 
 /obj/item/radio/exosuit
 	uses_device_cell = FALSE

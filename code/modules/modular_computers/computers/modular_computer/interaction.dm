@@ -166,6 +166,8 @@
 	eject_item()
 
 /obj/item/modular_computer/attack(mob/living/target_mob, mob/living/user, target_zone)
+	if(active_program?.event_afterattack(target_mob, user, TRUE, null))
+		return
 	if(scan_mode == SCANNER_MEDICAL)
 		var/datum/component/health_analyzer/h_analyzer = src.GetComponent(/datum/component/health_analyzer)
 		if(!h_analyzer)
@@ -174,6 +176,8 @@
 
 /obj/item/modular_computer/afterattack(atom/A, mob/user, proximity_flag, click_parameters)
 	. = ..()
+	if(active_program?.event_afterattack(A, user, proximity_flag, click_parameters))
+		return
 	if(!proximity_flag)
 		return
 	if(scan_mode == SCANNER_REAGENT)
@@ -386,7 +390,8 @@
 		return card_slot.stored_card
 
 /obj/item/modular_computer/hear_talk(atom/movable/M, text, verb, datum/language/speaking, datum/say_message/say_message = null)
-	if(Adjacent(M) && hard_drive)
+	. = ..()
+	if(ismob(M) && Adjacent(M) && hard_drive)
 		var/datum/computer_file/program/chat_client/P = hard_drive.find_file_by_name("ntnrc_client")
 		if(!P || (P.program_state == PROGRAM_STATE_KILLED && P.service_state == PROGRAM_STATE_KILLED))
 			return

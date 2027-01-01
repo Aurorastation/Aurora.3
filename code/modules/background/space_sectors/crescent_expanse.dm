@@ -20,23 +20,15 @@
 	cargo_price_coef = list( //very high coefs due to distance from civilised spur
 		"arisi" = 2.0,
 		"bishop" = 2.0,
-		"blam" = 2.0,
-		"eckharts" = 2.0,
-		"einstein" = 2.0,
 		"getmore" = 2.0,
 		"hephaestus" = 2.0,
-		"iac" = 2.0,
 		"idris" = 2.0,
-		"molinaris" = 2.0,
 		"nanotrasen" = 2.0,
 		"orion" = 1.5,
-		"virgo" = 2.0,
-		"vysoka" = 2.0,
 		"xion" = 2.0,
 		"zavodskoi" = 2.0,
 		"zeng_hu" = 2.0,
-		"zharkov" = 2.0,
-		"zora" = 2.0,
+		"zephyr" = 2.0
 		)
 
 	lore_radio_stations = list(
@@ -55,23 +47,15 @@
 	cargo_price_coef = list( //even higher, we are very far away!
 		"arisi" = 4.0,
 		"bishop" = 4.0,
-		"blam" = 4.0,
-		"eckharts" = 4.0,
-		"einstein" = 4.0,
 		"getmore" = 4.0,
 		"hephaestus" = 4.0,
-		"iac" = 4.0,
 		"idris" = 4.0,
-		"molinaris" = 4.0,
 		"nanotrasen" = 4.0,
 		"orion" = 3.5,
-		"virgo" = 4.0,
-		"vysoka" = 4.0,
 		"xion" = 4.0,
 		"zavodskoi" = 4.0,
 		"zeng_hu" = 4.0,
-		"zharkov" = 4.0,
-		"zora" = 4.0,
+		"zephyr" = 4.0
 		)
 
 	ccia_link = FALSE

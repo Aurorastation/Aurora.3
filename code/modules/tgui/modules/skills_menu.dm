@@ -45,10 +45,27 @@
 /datum/tgui_module/skills_menu/ui_state(mob/user)
 	return GLOB.always_state
 
+/datum/tgui_module/skills_menu/ui_status(mob/user, datum/ui_state/state)
+	var/mob/living/carbon/human/owner = target_human?.resolve()
+	if(!istype(owner) || !user?.client)
+		return UI_CLOSE
+	if(admin_mode)
+		return check_rights(R_SPAWN, FALSE, user) ? UI_INTERACTIVE : UI_CLOSE
+	return user == owner ? UI_INTERACTIVE : UI_CLOSE
+
 /datum/tgui_module/skills_menu/ui_close(mob/user)
 	. = ..()
 	if(admin_mode)
 		qdel(src)
+
+/// Recover a lost browser without replacing the pending skills, education or point budget.
+/datum/tgui_module/skills_menu/proc/reopen(mob/user)
+	if(admin_mode || ui_status(user, ui_state(user)) != UI_INTERACTIVE)
+		return
+	var/datum/tgui/old_ui = SStgui.get_open_ui(user, src)
+	if(old_ui)
+		old_ui.close(can_be_suspended = FALSE)
+	ui_interact(user)
 
 /datum/tgui_module/skills_menu/ui_interact(mob/user, datum/tgui/ui)
 	var/mob/living/carbon/human/owner = target_human?.resolve()
@@ -306,4 +323,4 @@
 	if(!pending_skills_menu)
 		remove_verb(src, /mob/living/carbon/human/proc/configure_skills_verb)
 		return
-	pending_skills_menu.ui_interact(src)
+	pending_skills_menu.reopen(src)

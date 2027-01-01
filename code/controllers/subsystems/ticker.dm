@@ -707,6 +707,7 @@ SUBSYSTEM_DEF(ticker)
 	Master.SetRunLevel(RUNLEVEL_GAME)
 	GLOB.real_round_start_time = REALTIMEOFDAY
 	GLOB.round_start_time = world.time
+	SSjobs.check_skeleton_crew()
 
 	callHook("roundstart")
 	INVOKE_ASYNC(src, PROC_REF(roundstart))
@@ -885,6 +886,7 @@ SUBSYSTEM_DEF(ticker)
 				SSjobs.EquipAugments(player, player.client.prefs)
 				SSjobs.EquipRank(player, player.mind.assigned_role, 0)
 				equip_custom_items(player, body_only = FALSE) // Equips all other custom items.
+			player.client.prefs.apply_quirks(player)
 
 		CHECK_TICK
 
@@ -932,7 +934,8 @@ SUBSYSTEM_DEF(ticker)
 		round_canon.pre_game_setup()
 
 	if(announce)
-		var/announcement = SPAN_NOTICE("The round canonicity has been set to [SPAN_DANGER(round_canon.name)].<br> For more information, press the [round_canon.name] button in your Status panel.")
+		var/announcement = SPAN_NOTICE("The round canonicity has been set to [SPAN_DANGER(round_canon.name)].<br> For more information, press the [round_canon.name] button in your Status panel. \
+			[round_canon.should_spawn_storyteller ? SPAN_DANGER("A storyteller will be present this round.") : SPAN_DANGER("A storyteller will not be present this round.")]")
 		to_world(EXAMINE_BLOCK_ODYSSEY(FONT_LARGE(announcement)))
 
 #undef SETUP_OK

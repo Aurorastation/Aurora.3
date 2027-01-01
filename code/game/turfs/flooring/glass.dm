@@ -3,6 +3,11 @@
 	desc = "A clear, load-bearing glass panel in a metal frame."
 	icon = 'icons/turf/flooring/glass.dmi'
 	icon_base = "glass"
+	footstep_sound = SFX_FOOTSTEP_PLATING
+	wall_smooth = SMOOTH_NONE
+	space_smooth = SMOOTH_NONE
+	floor_layer = GLASS_FLOOR_LAYER
+	underfloor_accessibility_override = UNDERFLOOR_VISIBLE
 	descriptor = "glass panel"
 	build_type = /obj/item/stack/material
 	build_material = MATERIAL_GLASS
@@ -20,22 +25,22 @@
 /singleton/flooring/glass/get_base_icon_state(turf/simulated/floor/floor)
 	var/junction = 0
 	var/turf/simulated/floor/neighbor
-	CALCULATE_NEIGHBORS(floor, junction, neighbor, istype(neighbor) && neighbor.flooring == src)
+	if(floor)
+		CALCULATE_NEIGHBORS(floor, junction, neighbor, istype(neighbor) && neighbor.flooring?.icon == icon)
 	return "[icon_base]-[junction]"
 
 /singleton/flooring/glass/on_install(turf/simulated/floor/floor)
 	..()
-	ADD_TRAIT(floor, TURF_Z_TRANSPARENT_TRAIT, TRAIT_SOURCE_FLOORING)
-	floor.enable_zmimic()
+	ADD_TURF_TRANSPARENCY(floor, TRAIT_SOURCE_FLOORING)
 
 /singleton/flooring/glass/on_remove(turf/simulated/floor/floor)
 	..()
-	REMOVE_TRAIT(floor, TURF_Z_TRANSPARENT_TRAIT, TRAIT_SOURCE_FLOORING)
-	floor.disable_zmimic()
+	REMOVE_TURF_TRANSPARENCY(floor, TRAIT_SOURCE_FLOORING)
 
-/singleton/flooring/glass/get_zmimic_backdrop(turf/simulated/floor/floor)
-	if(istype(SSatlas.current_map, /datum/map/sccv_horizon) && is_station_level(floor.z) && istype(floor.loc, /area/horizon) && !istype(floor.loc, /area/horizon/exterior))
-		var/static/mutable_appearance/plating = mutable_appearance('icons/turf/flooring/plating.dmi', "plating", TURF_LAYER, OPEN_SPACE_PLANE_END)
+/singleton/flooring/glass/get_transparency_backdrop(turf/simulated/floor/floor, area/floor_area)
+	if(istype(SSatlas.current_map, /datum/map/sccv_horizon) && is_station_level(floor.z) && istype(floor_area, /area/horizon) && !istype(floor_area, /area/horizon/exterior))
+		var/mutable_appearance/plating = mutable_appearance('icons/turf/flooring/plating.dmi', "plating", layer = LOW_FLOOR_LAYER, offset_spokesman = floor, plane = FLOOR_PLANE)
+		plating.appearance_flags = RESET_ALPHA | RESET_COLOR
 		return plating
 
 /singleton/flooring/glass/reinforced
@@ -45,6 +50,18 @@
 	icon_base = "reinf_glass"
 	build_material = MATERIAL_GLASS_REINFORCED
 	blast_reinforcement = 1
+
+/singleton/flooring/glass/tile
+	build_type = /obj/item/stack/tile/glass
+	build_material = null
+	covers_open_space = FALSE
+	build_time = 0
+
+/singleton/flooring/glass/reinforced/tile
+	build_type = /obj/item/stack/tile/glass/reinforced
+	build_material = null
+	covers_open_space = FALSE
+	build_time = 0
 
 /singleton/flooring/glass/borosilicate
 	name = "borosilicate glass floor"
