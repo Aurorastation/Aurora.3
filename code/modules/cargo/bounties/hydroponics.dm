@@ -167,5 +167,6 @@
 		/obj/item/toy/plushie/xana,
 		/obj/item/toy/plushie/ipc,
 		/obj/item/toy/plushie/domadice,
-		/obj/item/toy/plushie/squid
+		/obj/item/toy/plushie/squid,
+		/obj/item/toy/plushie/hakhma
 		)

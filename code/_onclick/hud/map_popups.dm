@@ -57,11 +57,10 @@
 
 	for(var/atom/movable/screen/screen_obj as anything in screen_maps[map_name].Copy())
 		screen_maps[map_name] -= screen_obj
-		if(QDELETED(screen_obj))
-			continue
+		// A view can clear its own map during Destroy and still be on the client's screen.
 		if(screen_obj in screen)
 			remove_from_screen(screen_obj)
-		if(screen_obj.del_on_map_removal)
+		if(!QDELETED(screen_obj) && screen_obj.del_on_map_removal)
 			qdel(screen_obj)
 
 	screen_maps -= map_name

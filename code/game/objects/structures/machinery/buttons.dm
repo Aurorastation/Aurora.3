@@ -4,7 +4,7 @@
 	icon = 'icons/obj/machinery/button.dmi'
 	icon_state = "launcherbtt"
 	desc = "A remote control switch for something."
-	obj_flags = OBJ_FLAG_MOVES_UNSUPPORTED
+	obj_flags = OBJ_FLAG_MOVES_UNSUPPORTED|OBJ_FLAG_IGNORES_ISOBSCURED
 	var/id = null
 	var/active = 0
 	var/operating = 0

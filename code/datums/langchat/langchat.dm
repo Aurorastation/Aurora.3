@@ -192,6 +192,10 @@
 			group = list()
 			groups[perceived] = group
 		group += listener
+	langchat_show_groups(groups, override_color, animation_style, additional_styles)
+
+/// Display the text each group actually perceived after the caller has cleared old bubbles.
+/atom/proc/langchat_show_groups(list/groups, override_color, animation_style = LANGCHAT_DEFAULT_POP, list/additional_styles = list("langchat"))
 	if(!length(groups))
 		return
 

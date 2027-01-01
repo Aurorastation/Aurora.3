@@ -20,9 +20,9 @@
 		TEST_ASSERT(!plate.get_filter("multizblur"), "Depth blur reached the main view.")
 		TEST_ASSERT(plate.get_relay_to(preview_plane) == preview && length(plate.relays) == 1, "Crossing decks replaced or duplicated the preview.")
 		if(eye_offset == plate.offset)
-			TEST_ASSERT(!plate.render_target && !preview.alpha, "The current deck must draw directly with its preview hidden.")
+			TEST_ASSERT(!plate.render_target && !preview.alpha && !(plate.appearance_flags & NO_CLIENT_COLOR), "The current deck must draw directly with client colors applied and its preview hidden.")
 			continue
-		TEST_ASSERT(preview.alpha == 255 && plate.render_target && preview.render_source == plate.render_target, "The lower deck did not resume rendering through the floor.")
+		TEST_ASSERT(preview.alpha == 255 && plate.render_target && preview.render_source == plate.render_target && (plate.appearance_flags & NO_CLIENT_COLOR), "The lower deck must render through the floor with client colors deferred to the current deck.")
 		TEST_ASSERT(preview.get_filter("multizblur"), "The lower deck lost its depth blur.")
 		var/expected_size = eye_offset == 0 ? 0.375 : 0.5
 		TEST_ASSERT_EQUAL(preview.filter_data["multizblur"]["size"], expected_size, "The blur contribution changed.")
@@ -61,7 +61,17 @@
 	effects.apply_skybox_layer_data(TRUE, list())
 	TEST_ASSERT(!length(effects.overlays) && effects.invisibility == INVISIBILITY_ABSTRACT, "Expired effects must clear and hide the layer.")
 	qdel(effects)
-	TEST_PASS("Storm layers switch between large, regular and empty content.")
+
+	var/atom/movable/screen/parallax_home/skybox = new
+	var/turf/origin = locate(1, 1, 1)
+	TEST_ASSERT(skybox.sync_map_view(origin, 7, TRUE), "A camera without a client eye must load its own skybox.")
+	var/atom/movable/screen/parallax_layer/skybox/events/storm = locate() in skybox.parallax_layers
+	TEST_ASSERT(skybox.current_sector_z == origin.z && skybox.has_valid_layers(), "The popup needs the complete skybox for the camera's deck.")
+	TEST_ASSERT(storm.working_view == 7 && storm.pixel_w == -origin.x && storm.pixel_z == -origin.y, "A popup storm must use the camera's position and range.")
+	skybox.sync_map_view(origin, 2, FALSE)
+	TEST_ASSERT((storm in skybox.parallax_layers) && storm.working_view == 2, "Short-range cameras should resize and reuse the same skybox layers.")
+	qdel(skybox)
+	TEST_PASS("Skybox layers handle storm changes and independent camera views.")
 	return TRUE
 
 /datum/unit_test/icon_test/tradeshelves

@@ -36,27 +36,23 @@
 		LAZYADD(above, new_overlay)
 	return src
 
+/// Maps each sibling appearance to its category, preserving insertion order.
 /image/var/list/plane_overlay_siblings
-/image/var/list/plane_overlay_sibling_categories
 /// Generate a current-shape emissive blocker when this image is flattened into a human mob overlay list.
 /image/var/generate_mob_emissive_blocker = FALSE
 
 /image/proc/AddPlaneOverlaySibling(source, category)
 	if(!source)
 		return
-	LAZYADD(plane_overlay_siblings, source)
-	if(category)
-		LAZYINITLIST(plane_overlay_sibling_categories)
-		plane_overlay_sibling_categories["REF[source]"] = category
+	LAZYSET(plane_overlay_siblings, source, category)
 
 /image/proc/CutPlaneOverlaySiblingsByCategory(category)
 	if(!category || !LAZYLEN(plane_overlay_siblings))
 		return
 	for(var/sibling in plane_overlay_siblings.Copy())
-		if(plane_overlay_sibling_categories?["REF[sibling]"] != category)
+		if(plane_overlay_siblings[sibling] != category)
 			continue
 		LAZYREMOVE(plane_overlay_siblings, sibling)
-		plane_overlay_sibling_categories -= "REF[sibling]"
 
 /image/proc/ReplacePlaneOverlayBlocker(atom/offset_spokesman)
 	if(!offset_spokesman)
@@ -139,7 +135,7 @@
 			if(appearance.layer == FLOAT_LAYER)
 				appearance.layer = MOB_EMISSIVE_LAYER
 		else
-			if(appearance.plane != FLOAT_PLANE && !PLANE_IS_CRITICAL(PLANE_TO_TRUE(appearance.plane)))
+			if(appearance.plane != FLOAT_PLANE)
 				SET_PLANE_EXPLICIT(appearance, PLANE_TO_TRUE(appearance.plane), H)
 
 	if(category != "base")
@@ -154,16 +150,43 @@
 			reoffset_mob_overlay_for_z(entry, H)
 		return
 
-	if(istype(source, /mutable_appearance))
-		var/mutable_appearance/appearance = source
-		if(appearance.plane != FLOAT_PLANE && !PLANE_IS_CRITICAL(PLANE_TO_TRUE(appearance.plane)))
-			SET_PLANE_EXPLICIT(appearance, PLANE_TO_TRUE(appearance.plane), H)
+	if(!istype(source, /image))
+		return
+	var/image/worn_overlay = source
+	// Critical planes (including emissives) still have a separate plane for each deck.
+	// SET_PLANE_EXPLICIT already preserves planes that forbid offsetting.
+	if(worn_overlay.plane != FLOAT_PLANE)
+		SET_PLANE_EXPLICIT(worn_overlay, PLANE_TO_TRUE(worn_overlay.plane), H)
 
-	if(istype(source, /image))
-		var/image/I = source
-		if(LAZYLEN(I.plane_overlay_siblings))
-			for(var/sibling in I.plane_overlay_siblings)
-				reoffset_mob_overlay_for_z(sibling, H)
+	var/list/overlays = list()
+	for(var/overlay in worn_overlay.overlays)
+		overlays += reoffset_nested_mob_appearance(overlay, H)
+	worn_overlay.overlays = overlays
+	var/list/underlays = list()
+	for(var/underlay in worn_overlay.underlays)
+		underlays += reoffset_nested_mob_appearance(underlay, H)
+	worn_overlay.underlays = underlays
+
+	if(LAZYLEN(worn_overlay.plane_overlay_siblings))
+		for(var/sibling in worn_overlay.plane_overlay_siblings)
+			reoffset_mob_overlay_for_z(sibling, H)
+
+/// Copy nested immutable appearances onto the wearer's deck without modifying cached originals.
+/proc/reoffset_nested_mob_appearance(image/appearance, mob/living/carbon/human/wearer)
+	RETURN_TYPE(/mutable_appearance)
+	var/mutable_appearance/offset_appearance = new(appearance)
+	if(appearance.plane != FLOAT_PLANE)
+		SET_PLANE_EXPLICIT(offset_appearance, PLANE_TO_TRUE(appearance.plane), wearer)
+
+	var/list/overlays = list()
+	for(var/overlay in appearance.overlays)
+		overlays += reoffset_nested_mob_appearance(overlay, wearer)
+	offset_appearance.overlays = overlays
+	var/list/underlays = list()
+	for(var/underlay in appearance.underlays)
+		underlays += reoffset_nested_mob_appearance(underlay, wearer)
+	offset_appearance.underlays = underlays
+	return offset_appearance
 
 /proc/overlay_bundle_first_image(sources)
 	RETURN_TYPE(/image)
@@ -176,12 +199,19 @@
 				return found
 	return null
 
+/// Keep body, eyes and worn lights in the same order when a table covers the wearer.
+/mob/living/carbon/human/proc/mob_emissive_layer(normal_layer)
+	if(crawling_under_table)
+		return HIDING_MOB_LAYER + (normal_layer - MOB_SHADOW_LAYER)
+	return normal_layer
+
 /// Order nested accessory glow and Plane Cube siblings together, leaving cached images intact.
-/proc/order_worn_overlay(image/parent, list/layer_state)
+/proc/order_worn_overlay(image/parent, list/layer_state, mob/living/carbon/human/wearer)
 	if(!layer_state || (!length(parent.overlays) && !LAZYLEN(parent.plane_overlay_siblings)))
 		return parent
 
-	var/base_layer = MOB_SHADOW_UPPER_LAYER + layer_state["order"] * 0.00002
+	var/base_layer = wearer ? wearer.mob_emissive_layer(MOB_SHADOW_UPPER_LAYER) : MOB_SHADOW_UPPER_LAYER
+	base_layer += layer_state["order"] * 0.00002
 	var/ordered = parent
 	if(length(parent.overlays) && PLANE_TO_TRUE(parent.plane) != EMISSIVE_PLANE)
 		ordered = layer_worn_emissives(parent, base_layer)
@@ -193,7 +223,7 @@
 		var/mutable_appearance/sibling_appearance = sibling
 		if(sibling_appearance.layer == EMISSIVE_LAYER_UNBLOCKABLE)
 			continue
-		switch(parent.plane_overlay_sibling_categories?["REF[sibling]"])
+		switch(parent.plane_overlay_siblings[sibling])
 			if("blocker")
 				sibling_appearance.layer = base_layer
 				used_layer = TRUE

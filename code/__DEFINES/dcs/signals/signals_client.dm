@@ -21,3 +21,6 @@
 
 /// Fired when the client starts a drag or drops its target: (dragging)
 #define COMSIG_CLIENT_CURSOR_DRAG "client_cursor_drag"
+
+/// Sent at the start of /client/Destroy(), before the client is detached: ()
+#define COMSIG_CLIENT_DISCONNECT "client_disconnect"

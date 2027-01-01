@@ -104,6 +104,11 @@
 	/// Allow overriding rad resistance.
 	var/rad_resistance_modifier = 1
 
+/obj/IsObscured(ignore_window_cover = FALSE)
+	if(obj_flags & OBJ_FLAG_IGNORES_ISOBSCURED)
+		return FALSE
+	return ..()
+
 /obj/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()
 	if(SSpersistence.map_supports_persistence)
@@ -307,6 +312,8 @@
 	return FALSE
 
 /obj/proc/hear_talk(atom/movable/M, text, verb, datum/language/speaking, datum/say_message/say_message = null)
+	if(ismob(M))
+		SEND_SIGNAL(src, COMSIG_OBJ_HEAR_TALK, M, text, verb, speaking)
 	if(talking_atom)
 		talking_atom.catchMessage(text, M)
 

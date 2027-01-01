@@ -409,6 +409,8 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		src.InitPrefs()
 		src.InitUI()
 		mob.LateLogin()
+		if(isnewplayer(mob) || isobserver(mob))
+			SSodyssey?.restore_disconnected_storyteller(src)
 
 	send_resources()
 
@@ -551,6 +553,8 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	return ..()
 
 /client/Destroy(force)
+	SEND_SIGNAL(src, COMSIG_CLIENT_DISCONNECT)
+
 	SScursor.unregister_client(src)
 	GLOB.ticket_panels -= src
 	GLOB.staff -= src
@@ -1146,6 +1150,10 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	set name = "Set View Zoom"
 	set desc = "Lets you zoom in."
 	set category = "OOC"
+
+	if(eye != mob)
+		to_chat(src, SPAN_WARNING("You cannot change view zoom while using a camera."))
+		return
 
 	var/list/zoom_options = list("Default" = 0, "Low" = 3, "Medium" = 6, "High" = 10, "Extreme" = 15)
 	var/selected_zoom = tgui_input_list(usr, "Please select a zoom level for your view.", "Set View Zoom", zoom_options, zoom_options[1])

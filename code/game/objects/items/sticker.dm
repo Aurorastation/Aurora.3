@@ -5,7 +5,7 @@
 	icon_state = "sticker"
 	item_flags = ITEM_FLAG_NO_BLUDGEON
 	w_class = WEIGHT_CLASS_TINY
-	vis_flags = VIS_INHERIT_LAYER | VIS_INHERIT_DIR
+	vis_flags = VIS_INHERIT_LAYER | VIS_INHERIT_DIR | VIS_INHERIT_PLANE
 	persistent_objects_expiration_time_days = 2
 
 	var/datum/weakref/attached

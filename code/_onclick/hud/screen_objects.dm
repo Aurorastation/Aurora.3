@@ -383,7 +383,7 @@
 					if(!isopenturf(above_turf))
 						continue
 					var/image/point_up = image(icon = 'icons/hud/mob/generic.dmi', icon_state = "arrow_up", loc = T)
-					point_up.plane = GAME_PLANE
+					SET_PLANE_EXPLICIT(point_up, ABOVE_LIGHTING_PLANE, T)
 					point_up.layer = POINTER_LAYER
 					viewer_client?.images += point_up
 					addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(remove_image_from_client), point_up, viewer_client), 3 SECONDS)
