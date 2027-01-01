@@ -10069,14 +10069,6 @@
 /area/horizon/gunnery/weapon_systems/casemate/longbow)
 "bpg" = (
 /obj/structure/table/rack,
-/obj/item/storage/briefcase/crimekit{
-	pixel_x = 5;
-	pixel_y = 5
-	},
-/obj/item/storage/briefcase/crimekit{
-	pixel_x = 5;
-	pixel_y = 9
-	},
 /turf/simulated/floor/lino,
 /area/horizon/security/investigators_office)
 "bph" = (
@@ -89079,6 +89071,10 @@
 "lmm" = (
 /obj/structure/table/rack,
 /obj/effect/floor_decal/corner/beige/diagonal,
+/obj/item/storage/briefcase/crimekit{
+	pixel_y = 12
+	},
+/obj/item/storage/briefcase/crimekit,
 /turf/simulated/floor/tiled/white,
 /area/horizon/security/forensic_laboratory)
 "lms" = (
@@ -91377,7 +91373,9 @@
 /turf/simulated/floor/tiled/dark,
 /area/horizon/maintenance/deck_2/wing/starboard/near)
 "lCi" = (
-/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/obj/effect/map_effect/window_spawner/full/reinforced/polarized/firedoor{
+	id = "sec_autopsy"
+	},
 /turf/simulated/floor/tiled/full,
 /area/horizon/security/autopsy_laboratory)
 "lCm" = (
@@ -107977,6 +107975,10 @@
 /obj/structure/disposalpipe/segment/mainline,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
+	},
+/obj/structure/filingcabinet/chestdrawer{
+	pixel_x = -6;
+	pixel_y = 1
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/security/evidence_storage)
@@ -172108,6 +172110,15 @@
 	dir = 4
 	},
 /obj/structure/machinery/firealarm/east,
+/obj/structure/table/reinforced,
+/obj/item/stack/material/cardboard/full,
+/obj/item/hand_labeler{
+	pixel_x = -7
+	},
+/obj/item/storage/box/evidence{
+	pixel_x = 5;
+	pixel_y = 12
+	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/security/evidence_storage)
 "vOs" = (
@@ -173743,6 +173754,10 @@
 /obj/structure/closet/secure_closet/personal,
 /turf/unsimulated/floor,
 /area/centcom/legion)
+"vXK" = (
+/obj/effect/map_effect/window_spawner/full/reinforced/firedoor,
+/turf/simulated/floor/tiled/dark/full,
+/area/horizon/security/meeting_room)
 "vXM" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/platform_stairs/full{
@@ -186196,6 +186211,13 @@
 	icon_state = "dark_preview"
 	},
 /area/centcom/holding)
+"xyM" = (
+/obj/structure/table/wood,
+/obj/structure/machinery/power/outlet{
+	pixel_y = 3
+	},
+/turf/simulated/floor/carpet,
+/area/horizon/security/investigators_office)
 "xyS" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/disposalpipe/segment/blue,
@@ -362086,7 +362108,7 @@ xqb
 bCA
 bCO
 gyV
-bCA
+xyM
 osd
 eZO
 ruF
@@ -364128,8 +364150,8 @@ hDJ
 aSv
 lRh
 olj
-kVB
-kVB
+vXK
+vXK
 olj
 gCv
 cBH
@@ -366184,8 +366206,8 @@ vEc
 hUw
 aBn
 olj
-kVB
-kVB
+vXK
+vXK
 olj
 rmt
 olj
