@@ -102,7 +102,16 @@
 
 /// Only voluntary movement can transfer a grip. A shove or teleport still pulls us free.
 /mob/living/carbon/human/SelfMove(turf/n, direct)
-	if(wall_grip && (n?.can_hold_wall_grip(src) || n == wall_grip.wall))
+	if(!wall_grip)
+		return ..()
+	if(direct == REVERSE_DIR(wall_grip.dir) && wall_grip.opening.is_weightless_for_climbing(src) && n?.is_weightless_for_climbing(src))
+		// Seed drift before Entered checks last_move. The grip releases on Moved, so a blocked push keeps it.
+		last_move = direct
+		. = ..()
+		if(!.)
+			last_move = NONE
+		return
+	if(n?.can_hold_wall_grip(src) || n == wall_grip.wall)
 		return climb(NONE, n)
 	return ..()
 

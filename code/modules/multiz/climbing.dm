@@ -317,7 +317,7 @@
 /// One physical grip occupies one hand across a series of climbs. It only supports the current opening.
 /obj/item/wall_grip
 	name = "wall grip"
-	desc = "Use Move Upwards or Move Downwards to climb. Use the movement keys to follow the wall or swing around its end. Your grip prevents slipping in zero gravity. Drop it to let go."
+	desc = "Use Move Upwards or Move Downwards to climb. Use the movement keys to follow the wall or swing around its end. In zero gravity, move directly away from the wall to push off. Drop the grip to let go."
 	icon = 'icons/mob/screen/grab.dmi'
 	icon_state = "grab_base"
 	item_state = "nothing"

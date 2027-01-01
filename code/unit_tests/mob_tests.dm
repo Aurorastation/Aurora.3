@@ -1453,7 +1453,7 @@
 	TEST_ASSERT(test_area?.has_gravity(), "The climbing test needs gravity.")
 	var/area/exterior = locate(/area/space)
 	TEST_ASSERT(exterior && !exterior.has_gravity(), "The hull test needs a weightless area.")
-	var/list/course = block(get_step(base, SOUTHWEST), get_step(upper, NORTHEAST))
+	var/list/course = block(locate(base.x - 1, base.y - 3, base.z), get_step(upper, NORTHEAST))
 	for(var/turf/tile as anything in course)
 		original_types[tile] = tile.type
 		original_areas[tile] = get_area(tile)
@@ -1666,6 +1666,25 @@
 	TEST_ASSERT(!climber.Process_Spacemove(EAST, TRUE), "Dropping the grip retained drift immunity.")
 	rock.attack_hand(climber)
 	TEST_ASSERT(climber.wall_grip && climber.loc == deck, "Could not grip rock directly from a weightless floor.")
+
+	// One keypress away from the wall should carry us across the gap to the opposite wall.
+	var/turf/first_step = get_step(deck, SOUTH)
+	first_step = first_step.ChangeTurf(/turf/simulated/floor/airless)
+	var/turf/last_step = get_step(first_step, SOUTH)
+	last_step = last_step.ChangeTurf(/turf/simulated/floor/airless)
+	var/turf/opposite = get_step(last_step, SOUTH)
+	opposite.ChangeTurf(/turf/simulated/wall)
+	var/obj/grab_movement_blocker/blocker = new(first_step)
+	grip = climber.wall_grip
+	var/blocked = !climber.SelfMove(first_step, SOUTH) && climber.loc == deck && climber.wall_grip == grip
+	qdel(blocker)
+	TEST_ASSERT(blocked, "Pushing against an obstruction released the grip.")
+	TEST_ASSERT(climber.SelfMove(first_step, SOUTH) && climber.loc == first_step && !climber.wall_grip, "Moving away from the wall did not push off.")
+	sleep(1 SECOND)
+	TEST_ASSERT_EQUAL(climber.loc, last_step, "The push did not carry the climber to the opposite wall.")
+	climber.forceMove(deck)
+	rock.attack_hand(climber)
+	TEST_ASSERT(climber.wall_grip, "Could not take hold again after pushing off.")
 	rock.ChangeTurf(/turf/space, ignore_override = TRUE)
 	TEST_ASSERT_NULL(climber.wall_grip, "The climber remained secured to a removed wall.")
 	return TRUE
