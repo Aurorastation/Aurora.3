@@ -104,7 +104,7 @@
 
 /// Returns a list of all the plane master types we want to create
 /datum/plane_master_group/proc/get_plane_types()
-	return subtypesof(/atom/movable/screen/plane_master) - /atom/movable/screen/plane_master/rendering_plate
+	return subtypesof(/atom/movable/screen/plane_master) - /atom/movable/screen/plane_master/rendering_plate - /atom/movable/screen/plane_master/vision_cone_mobs
 
 /// Actually generate our plane masters, in some offset range (where offset is the z layers to render to, because each "layer" in a multiz stack gets its own plane master cube)
 /datum/plane_master_group/proc/build_plane_masters(starting_offset, ending_offset)
@@ -117,6 +117,8 @@
 				continue
 			plane_masters["[instance.plane]"] = instance
 			prep_plane_instance(instance)
+	for(var/key in GLOB.vision_cone_layers)
+		add_vision_cone_layer(GLOB.vision_cone_layers[key], starting_offset, ending_offset)
 
 /// Similarly, exists so subtypes can do unique behavior to planes on creation
 /datum/plane_master_group/proc/prep_plane_instance(atom/movable/screen/plane_master/instance)

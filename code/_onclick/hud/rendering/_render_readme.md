@@ -55,4 +55,19 @@ Through these this allows us to treat planes as single objects, and lets us dist
 
 The rendering system uses two objects to unify planes: render_relay and render_plates. Render relays use render_target/source and the relay_render_to_plane proc to replicate the plane master on the render relay. This render relay is then rendered onto a render_plate, which is a plane master that renders the render_relays onto itself. This plate can then be hierarchically rendered with the same process until it reaches the master render_plate, which is the plate that will actually render to the player. These plates naturally in the byond style have quirks. For example, rendering to two plates will double any effects such as color or filters, and as such you need to carefully manage how you render them. Keep in mind as well that when sorting the layers for rendering on a plane that they should not be negative, this is handled automatically in relay_render_to_plane. When debugging note that mouse_opacity can act bizarrely with this method, such as only allowing you to click things that are layered over objects on a certain plane but automatically setting the mouse_opacity should be handling this. Note that if you decide to manipulate a plane with internal byond objects that you will have to manually extrapolate the vars that are set if you want to render them to another plane (See blackness plane for example), and that this is not documented anywhere.
 
-Good luck and godspeed with coding - Just another contributor
+
+Goodluck and godspeed with coding
+	- Just another contributor
+
+
+## Vision-cone mob passes
+
+Living mobs share an off-screen source plane for each occupied drawing layer. Each plane group creates a pass for that source on every deck. On the main map, the cone blocker masks each pass, then a client image returns its output to that deck's `GAME_PLANE` at the original layer. This lets tables, railings and camera concealment cover mobs in their normal order. Popup camera groups use their own unmasked relays, independent of the viewer's cone.
+
+The images attach to a client-specific world anchor which follows the camera eye and its containers, including gliding. It must not inherit sprite offsets from the eye: leaning, floating or attack animations would otherwise displace every relayed mob. The anchor needs `MOUSE_OPACITY_ICON` so `PASS_MOUSE` can forward hits through its images to the source mobs.
+
+Use `set_layer()` for runtime layer changes and `copy_visual_appearance()` for living mob disguises. Empty passes are released from every owning group. Use `client.set_eye()`, `client.change_view()` (or its `set_view_size()` wrapper) and `client.set_view_offset()` when changing the camera; these preserve upstream signals and refresh the anchor and cone. None of these operations scans nearby mobs or decides their visibility on the server.
+
+Self and pulled-mob exceptions use live render targets as silhouettes to clear the blocker. Body, equipment, transform and alpha changes therefore render without copying appearances. The terrain shading and typing-indicator planes remain separate.
+
+Objects that need to interleave with mobs should use distinct drawing layers. Equal-layer ties between a flattened mob pass and ordinary world atoms cannot preserve each original atom's creation-order tie-breaker. Explicit non-game planes remain independent, while mob passes on lower decks retain the plane cube's normal compositing and depth effects.

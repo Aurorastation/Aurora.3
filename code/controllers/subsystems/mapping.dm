@@ -364,6 +364,12 @@ SUBSYSTEM_DEF(mapping)
 
 /datum/controller/subsystem/mapping/proc/create_plane_offsets(gen_from, new_offset)
 	for(var/plane_offset in gen_from to new_offset)
+		// Dynamically allocated mob passes still need canonical deck lookups.
+		for(var/source_plane in FOV_MOB_PLANE_START to FOV_MOB_PLANE_END)
+			var/offset_plane = GET_NEW_PLANE(source_plane, plane_offset)
+			plane_offset_to_true["[offset_plane]"] = source_plane
+			plane_to_offset["[offset_plane]"] = plane_offset
+			LAZYOR(true_to_offset_planes["[source_plane]"], offset_plane)
 		for(var/atom/movable/screen/plane_master/master_type as anything in subtypesof(/atom/movable/screen/plane_master) - /atom/movable/screen/plane_master/rendering_plate)
 			var/plane_to_use = initial(master_type.plane)
 			var/string_real = "[plane_to_use]"

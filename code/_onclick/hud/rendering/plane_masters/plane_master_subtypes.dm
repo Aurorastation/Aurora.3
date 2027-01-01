@@ -13,26 +13,8 @@
 	// This is safe because we will ALWAYS be on the top z layer, so it DON'T MATTER
 	multiz_scaled = FALSE
 
-/atom/movable/screen/plane_master/field_of_vision_blocker/show_to(mob/mymob)
-	. = ..()
-	if(!. || !mymob)
-		return .
-	RegisterSignal(mymob, SIGNAL_ADDTRAIT(TRAIT_FOV_APPLIED), PROC_REF(fov_enabled), override = TRUE)
-	RegisterSignal(mymob, SIGNAL_REMOVETRAIT(TRAIT_FOV_APPLIED), PROC_REF(fov_disabled), override = TRUE)
-	if(HAS_TRAIT(mymob, TRAIT_FOV_APPLIED))
-		fov_enabled(mymob)
-	else
-		fov_disabled(mymob)
-
-/atom/movable/screen/plane_master/field_of_vision_blocker/proc/fov_enabled(mob/source)
-	SIGNAL_HANDLER
-	if(force_hidden == FALSE)
-		return
-	unhide_plane(source)
-
-/atom/movable/screen/plane_master/field_of_vision_blocker/proc/fov_disabled(mob/source)
-	SIGNAL_HANDLER
-	hide_plane(source)
+// The cone screen object's alpha controls whether the blocker is active.
+// Keep the source plane available even when no terrain-wide FOV trait is applied.
 
 /atom/movable/screen/plane_master/clickcatcher
 	name = "Click Catcher"

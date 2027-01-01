@@ -314,6 +314,7 @@
 		old_victim.update_canmove()
 	if(!QDELETED(old_grabber))
 		old_grabber.update_equipment_speed_mods()
+		old_grabber.update_vision_cone()
 
 /obj/item/grab/proc/on_participant_deleted(datum/source)
 	SIGNAL_HANDLER
@@ -468,6 +469,7 @@
 		victim.update_canmove()
 	if(!QDELETED(grabber))
 		grabber.update_equipment_speed_mods()
+		grabber.update_vision_cone()
 
 /obj/item/grab/proc/upgrade(bypass_cooldown = FALSE)
 	if(!validate_grab())

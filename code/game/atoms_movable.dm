@@ -421,7 +421,7 @@
 	post_buckle(buckling_atom)
 	if(QDELETED(buckling_atom) || buckling_atom.buckled_to != src)
 		return FALSE
-	buckling_atom.layer = layer + 0.1
+	buckling_atom.set_layer(layer + 0.1)
 	buckling_atom.update_buckle_state()
 	return TRUE
 
@@ -431,7 +431,7 @@
 		. = MA
 		MA.buckled_to = null
 		if(!isnull(buckled_original_layer))
-			MA.layer = buckled_original_layer
+			MA.set_layer(buckled_original_layer)
 			buckled_original_layer = null
 		MA.anchored = initial(MA.anchored)
 		buckled = null
@@ -1161,7 +1161,7 @@
 		return
 
 	var/image/attack_image = image(icon = 'icons/effects/effects.dmi', icon_state = visual_effect_icon)
-	attack_image.plane = attacked_atom.plane + 1
+	attack_image.plane = attacked_atom.get_render_plane() + 1
 	// Scale the icon.
 	attack_image.transform *= 0.4
 	// The icon should not rotate.
@@ -1200,7 +1200,7 @@
 	if (length(angle_override))
 		used_icon_angle = angle_override[1]
 
-	attack_image.plane = attacked_atom.plane + 1
+	attack_image.plane = attacked_atom.get_render_plane() + 1
 	attack_image.pixel_w = attacker.get_standard_pixel_x() + attacker.pixel_w - attacked_atom.get_standard_pixel_x() - attacked_atom.pixel_w
 	attack_image.pixel_z = attacker.get_standard_pixel_y() + attacker.pixel_z - attacked_atom.get_standard_pixel_y() - attacked_atom.pixel_z
 	// Scale the icon.
@@ -1610,4 +1610,3 @@
 		stack_trace("[caller.name] requested an Effective Mass and got a non-positive number")
 		return 1.0
 	return effective_mass
-

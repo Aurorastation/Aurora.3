@@ -1337,8 +1337,7 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 		if(ismob(AM))
 			var/mob/M = AM
 			if(M.client)
-				M.client.set_eye(M.client.mob)
-				M.client.perspective = MOB_PERSPECTIVE
+				M.client.set_eye(M.client.mob, MOB_PERSPECTIVE)
 
 /mob/get_cell()
 	return FALSE

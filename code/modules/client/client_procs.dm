@@ -520,12 +520,16 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 
 	is_initialized = TRUE
 
-/client/proc/set_eye(atom/new_eye)
+/client/proc/set_eye(atom/new_eye, new_perspective)
+	if(!isnull(new_perspective))
+		perspective = new_perspective
 	if(new_eye == eye)
+		mob?.update_vision_cone()
 		return
 	var/atom/old_eye = eye
 	eye = new_eye
 	SEND_SIGNAL(src, COMSIG_CLIENT_SET_EYE, old_eye, new_eye)
+	mob?.update_vision_cone()
 
 /client/proc/change_view(new_size)
 	if(isnull(new_size))
@@ -536,6 +540,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	for(var/atom/movable/screen/fullscreen/lighting_backdrop/backdrop in screen)
 		backdrop.update_for_view(new_size)
 	SEND_SIGNAL(src, COMSIG_VIEW_SET, new_size)
+	mob?.update_vision_cone()
 
 /client/proc/set_view(new_view)
 	change_view(new_view)

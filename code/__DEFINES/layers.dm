@@ -17,7 +17,18 @@
 */
 
 // NEVER HAVE ANYTHING BELOW THIS PLANE ADJUST IF YOU NEED MORE SPACE
-#define LOWEST_EVER_PLANE -50
+#define LOWEST_EVER_PLANE -150
+
+// Reserved source planes are offset with their deck, just like GAME_PLANE.
+#define FOV_EXEMPT_PLANE -149
+#define FOV_EXEMPT_RENDER_TARGET "*fov_exempt"
+#define FOV_MOB_PLANE_START -148
+#define FOV_MOB_PLANE_END -51
+#define FOV_OVERLAY_PLANE 54
+
+#define FOV_RESTRICT_BEHIND (1<<0)
+#define FOV_RESTRICT_LEFT (1<<1)
+#define FOV_RESTRICT_RIGHT (1<<2)
 
 // Does not really layer, just throwing this in here because it is the best place.
 #define FIELD_OF_VISION_BLOCKER_PLANE -45
@@ -407,7 +418,7 @@
 
 /atom/proc/reset_plane_and_layer()
 	plane = initial(plane)
-	layer = initial(layer)
+	set_layer(initial(layer))
 	return layer
 
 /atom/proc/reset_offsets(anim_time = 2)

@@ -267,8 +267,7 @@
 		if(QDELETED(src) || QDELETED(G) || !G.action_is_valid(user, victim, version, zone) || !Adjacent(user) || !check_mob_size(victim))
 			return TRUE
 		if(victim.client)
-			victim.client.perspective = EYE_PERSPECTIVE
-			victim.client.set_eye(src)
+			victim.client.set_eye(src, EYE_PERSPECTIVE)
 		victim.forceMove(src)
 		visible_message(SPAN_WARNING("[victim] has been placed in \the [src] by [user]!"), vision_distance = 3)
 		qdel(G)
@@ -331,8 +330,7 @@
 	else
 		return
 	if (target.client)
-		target.client.perspective = EYE_PERSPECTIVE
-		target.client.set_eye(src)
+		target.client.set_eye(src, EYE_PERSPECTIVE)
 
 	target.forceMove(src)
 
@@ -364,8 +362,7 @@
 /obj/structure/machinery/disposal/proc/go_out(mob/user)
 
 	if (user.client)
-		user.client.set_eye(user.client.mob)
-		user.client.perspective = MOB_PERSPECTIVE
+		user.client.set_eye(user.client.mob, MOB_PERSPECTIVE)
 	user.forceMove(src.loc)
 	update()
 	return
@@ -1747,8 +1744,7 @@
  */
 /mob/pipe_eject(var/direction)
 	if (src.client)
-		src.client.perspective = MOB_PERSPECTIVE
-		src.client.set_eye(src)
+		src.client.set_eye(src, MOB_PERSPECTIVE)
 
 	return
 

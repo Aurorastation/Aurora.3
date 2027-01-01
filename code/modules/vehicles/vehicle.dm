@@ -463,7 +463,7 @@
 	if(istype(closet))
 		closet.update_closet_appearance(VEHICLE_LOAD_LAYER)
 	else
-		thing_to_load.layer = VEHICLE_LOAD_LAYER
+		thing_to_load.set_layer(VEHICLE_LOAD_LAYER)
 	if(load_item_visible)
 		thing_to_load.pixel_x += load_offset_x
 		if(ismob(thing_to_load))
@@ -491,7 +491,7 @@
 			rider.facing_dir = null
 			rider.set_dir(original_dir)
 			rider.facing_dir = original_facing_dir
-			rider.layer = original_layer
+			rider.set_layer(original_layer)
 			rider.pixel_x = original_pixel_x
 			rider.pixel_y = original_pixel_y
 			if(!isnull(original_move_delay) && rider.client)
@@ -592,7 +592,7 @@
 			var/mob/living/carbon/human/H = load
 			H.update_body()
 
-	load.layer = initial(load.layer)
+	load.set_layer(initial(load.layer))
 	if(isobj(load))
 		if(!isnull(load_original_glide_size))
 			load.set_glide_size(load_original_glide_size)

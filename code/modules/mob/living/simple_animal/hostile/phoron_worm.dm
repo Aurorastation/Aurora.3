@@ -124,7 +124,7 @@
 	update_icon()
 	pass_flags = PASSTABLE | PASSMOB
 	SET_PLANE_IMPLICIT(src, FLOOR_PLANE)
-	layer = MID_TURF_LAYER
+	set_layer(MID_TURF_LAYER)
 	ADD_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_WORM_BURROW)
 	visible_message(SPAN_DANGER("\The [src] burrows into the ground!"))
 
@@ -137,7 +137,7 @@
 	update_icon()
 	pass_flags = initial(pass_flags)
 	SET_PLANE_IMPLICIT(src, initial(plane))
-	layer = initial(layer)
+	set_layer(initial(layer))
 	REMOVE_TRAIT(src, TRAIT_UNDENSE, TRAIT_SOURCE_WORM_BURROW)
 	visible_message(SPAN_DANGER("\The [src] emerges from the ground!"))
 	if(mob_size > 15)

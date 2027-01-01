@@ -113,6 +113,14 @@ GLOBAL_LIST(global_huds)
 	var/atom/movable/screen/hurt_intent
 	var/atom/movable/screen/disarm_intent
 	var/atom/movable/screen/help_intent
+	var/atom/movable/screen/fov/fov
+	var/atom/movable/screen/fov_blocker/fov_blocker
+	/// Off-screen passes indexed by source plane; each relays at its original mob layer.
+	var/list/fov_planes = list()
+	var/atom/movable/vision_cone_relay_anchor/fov_anchor
+	var/list/fov_eye_containers = list()
+	/// Live silhouettes which exempt ourselves and a pulled mob from the blocker.
+	var/list/fov_exemptions = list()
 
 	var/list/adding
 	var/list/other
@@ -149,6 +157,8 @@ GLOBAL_LIST(global_huds)
 	update_sightflags(mymob, mymob.sight, NONE)
 
 	instantiate()
+	for(var/key in GLOB.vision_cone_layers)
+		add_vision_cone_layer(GLOB.vision_cone_layers[key])
 	..()
 
 /datum/hud/Destroy()
@@ -159,7 +169,10 @@ GLOBAL_LIST(global_huds)
 		if(mymob.hud_used == src)
 			mymob.hud_used = null
 	if(mymob?.client)
+		mymob.client.screen -= fov
+		mymob.client.screen -= fov_blocker
 		mymob.client.screen -= gun_actions
+	clear_vision_cone_rendering()
 	QDEL_LIST(gun_actions)
 	if(mymob?.client)
 		mymob.client.screen -= hand_hud_objects
@@ -172,6 +185,8 @@ GLOBAL_LIST(global_huds)
 	QDEL_NULL(hurt_intent)
 	QDEL_NULL(disarm_intent)
 	QDEL_NULL(help_intent)
+	QDEL_NULL(fov)
+	QDEL_NULL(fov_blocker)
 
 	adding?.Cut()
 	other?.Cut()
@@ -348,6 +363,7 @@ GLOBAL_LIST(global_huds)
 		var/datum/plane_master_group/group = master_groups[group_key]
 		group.refresh_hud()
 	SEND_SIGNAL(mymob, COMSIG_MOB_HUD_REFRESHED)
+	update_vision_cone_relays()
 
 // what the fuck am i doing in this terrible place???
 
