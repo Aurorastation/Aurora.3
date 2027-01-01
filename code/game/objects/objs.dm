@@ -104,6 +104,11 @@
 	/// Allow overriding rad resistance.
 	var/rad_resistance_modifier = 1
 
+/obj/IsObscured(ignore_window_cover = FALSE)
+	if(obj_flags & OBJ_FLAG_IGNORES_ISOBSCURED)
+		return FALSE
+	return ..()
+
 /obj/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()
 	if(SSpersistence.map_supports_persistence)

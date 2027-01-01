@@ -215,7 +215,7 @@
 
 	// Following actions require signal
 	if(!get_signal(NTNET_COMMUNICATION))
-		to_chat(usr, FONT_SMALL(SPAN_WARNING("\The [src] displays, \"NETWORK ERROR - Unable to connect to NTNet. Please retry. If problem persists, contact your system administrator.\".")))
+		to_chat(usr, FONT_SMALL(SPAN_WARNING("\The [src] displays, \"NETWORK ERROR - Unable to connect to NTNet: [computer.get_ntnet_error()].\".")))
 		return
 
 	if(action == "send")

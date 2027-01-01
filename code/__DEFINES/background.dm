@@ -233,7 +233,8 @@
 	/singleton/origin_item/origin/valkyrie, /singleton/origin_item/origin/biesel_grown, /singleton/origin_item/origin/diona_district_11,\
 	/singleton/origin_item/origin/titan_prime, /singleton/origin_item/origin/biesel_wildborn, /singleton/origin_item/origin/ipc_tau_ceti,\
 	/singleton/origin_item/origin/skrell_biesel, /singleton/origin_item/origin/little_adhomai, /singleton/origin_item/origin/little_adhomai/zhan,\
-	/singleton/origin_item/origin/little_adhomai/msai, /singleton/origin_item/origin/zoleth, /singleton/origin_item/origin/scay,\
+	/singleton/origin_item/origin/little_adhomai/msai, /singleton/origin_item/origin/new_gibson_tajara, /singleton/origin_item/origin/new_gibson_tajara/zhan, /singleton/origin_item/origin/new_gibson_tajara/msai,\
+	/singleton/origin_item/origin/zoleth, /singleton/origin_item/origin/scay,\
 	/singleton/origin_item/origin/vaur, /singleton/origin_item/origin/xakt, /singleton/origin_item/origin/athvur,\
 	/singleton/origin_item/origin/queenless_zora)
 
@@ -245,6 +246,7 @@
 
 #define RELIGIONS_SOLARIAN list(RELIGION_NONE, RELIGION_CHRISTIANITY, RELIGION_ISLAM, RELIGION_SHINTO, RELIGION_BUDDHISM, RELIGION_HINDU, RELIGION_TAOISM, RELIGION_JUDAISM, RELIGION_SIKHISM, RELIGION_OTHER, RELIGION_TRINARY)
 #define CITIZENSHIPS_SOLARIAN list(CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_ERIDANI, CITIZENSHIP_COALITION)
+#define CITIZENSHIPS_SOLARIAN_SKRELL list(CITIZENSHIP_NRALAKK, CITIZENSHIP_SOL, CITIZENSHIP_BIESEL, CITIZENSHIP_ERIDANI, CITIZENSHIP_COALITION, CITIZENSHIP_CONSORTIUM)
 
 #define CITIZENSHIPS_NRALAKK list(CITIZENSHIP_NRALAKK)
 #define RELIGIONS_NRALAKK list(RELIGION_QEBLAK, RELIGION_WEISHII, RELIGION_SUURKA, RELIGION_KIRGUL, RELIGION_UNIVALVISM, RELIGION_OTHER, RELIGION_NONE)

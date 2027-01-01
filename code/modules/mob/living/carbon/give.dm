@@ -164,8 +164,6 @@
 	var/offset_y = giver.loc == recipient.loc ? half_tile : (recipient.y - giver.y) * half_tile + 4
 	var/offset_x = (recipient.x - giver.x) * half_tile
 	animate(src, pixel_x = offset_x, pixel_y = offset_y, time = 0.2 SECONDS)
-	for(var/client/viewer in hover_images)
-		animate(hover_images[viewer], pixel_x = offset_x, pixel_y = offset_y, time = 0.2 SECONDS)
 
 /atom/movable/screen/item_offer/proc/available_to(mob/user)
 	if(QDELETED(src) || QDELETED(user) || world.time >= expires_at || giver.item_offer != src)
@@ -187,10 +185,13 @@
 	. = ..()
 	clear_hover(usr?.client)
 
-/// Anchor the preview to the giver like the offer, and let clicks pass through to the original.
+/// Images use their anchor's mouse identity, so hovering must keep clicks on the offer.
 /atom/movable/screen/item_offer/proc/create_highlight()
-	var/image/highlight = image(null, giver)
+	var/image/highlight = image(null, src)
 	highlight.appearance = appearance
+	// The offer already supplies the position; copying its offsets would apply them twice.
+	highlight.pixel_x = 0
+	highlight.pixel_y = 0
 	highlight.layer = ABOVE_ABOVE_HUMAN_LAYER
 	highlight.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	highlight.filters = offered_item.filters

@@ -1,0 +1,7 @@
+2027-01-01:
+  TheGreyWolf:
+  - bugfix: Fixed that sometimes components would not properly show their enabled/disabled
+      status in modular computers.
+  - rscadd: Made the failure reason for NTNet clearer.
+  kano:
+  - bugfix: Fixed a runtime preventing non-staff storytellers from using dsay.
