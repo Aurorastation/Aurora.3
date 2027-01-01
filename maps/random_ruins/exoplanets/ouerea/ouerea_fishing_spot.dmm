@@ -71,6 +71,7 @@
 	},
 /area/exoplanet/ouerea)
 "Q" = (
+/obj/item/fishing_rod/improvised,
 /obj/item/material/twohanded/spear/steel{
 	name = "fishing spear"
 	},

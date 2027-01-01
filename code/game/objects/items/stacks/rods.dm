@@ -12,6 +12,9 @@ GLOBAL_LIST_INIT_TYPED(rod_recipes, /datum/stack_recipe, list(
 	new /datum/stack_recipe("wrench", /obj/item/wrench, 1, time = 6),
 	new /datum/stack_recipe("spade", /obj/item/shovel/spade, 2, time = 12),
 	new /datum/stack_recipe("bolt", /obj/item/arrow, 1, time = 6),
+	new /datum/stack_recipe("fishing cage", /obj/item/fishing_cage, 6, time = 3 SECONDS),
+	new /datum/stack_recipe("weighted fishing hook", /obj/item/fishing_tackle/hook, 1, time = 1 SECOND),
+	new /datum/stack_recipe("fishing sinker", /obj/item/fishing_tackle/rig/sinker, 1, time = 1 SECOND),
 	new /datum/stack_recipe("small animal trap", /obj/item/trap/animal, 6, time = 10),
 	new /datum/stack_recipe("medium animal trap", /obj/item/trap/animal/medium, 12, time = 20)
 ))

@@ -216,8 +216,29 @@
 /obj/item/material/twohanded/spear/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	if(!explosive)
+		. += "On help intent, click adjacent water to try spearfishing."
 		. += "You can strap a grenade of any type to head of this spear, which will explode on thrown impact."
 	. += "You can impale a severed head on a spear, if you're into that sort of thing. Most people don't like this."
+
+/obj/item/material/twohanded/spear/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
+	if(!proximity_flag || !isturf(target) || explosive || user.a_intent != I_HELP)
+		return ..()
+	var/turf/water = target
+	var/datum/fishing_ground/ground = water.fishing_ground()
+	if(!ground || !water.Adjacent(user) || use_check(user))
+		return ..()
+	user.visible_message(SPAN_NOTICE("[user] watches the water, spear poised."), SPAN_NOTICE("You wait for a fish to come within reach."))
+	if(!do_after(user, 10 SECONDS, water) || QDELETED(src) || user.get_active_hand() != src || explosive)
+		return
+	if(!water.Adjacent(user) || water.fishing_ground() != ground)
+		return
+	user.do_attack_animation(water)
+	playsound(water, 'sound/effects/slosh.ogg', 50, TRUE)
+	var/fish = ground.roll_catch()
+	if(fish)
+		ground.land(user, fish)
+	else
+		to_chat(user, SPAN_NOTICE("Your spear comes up empty."))
 
 /obj/item/material/twohanded/spear/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
