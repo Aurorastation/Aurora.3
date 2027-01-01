@@ -9,7 +9,10 @@
 		"getmore" = 0.7,
 		)
 
-	guaranteed_exoplanets = list(/obj/effect/overmap/visitable/sector/exoplanet/biesel)
+	guaranteed_exoplanets = list(
+		/obj/effect/overmap/visitable/sector/exoplanet/biesel,
+		/obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid,
+	)
 	possible_exoplanets = list(/obj/effect/overmap/visitable/sector/exoplanet/lava/caprice, /obj/effect/overmap/visitable/sector/exoplanet/desert/luthien, /obj/effect/overmap/visitable/sector/exoplanet/barren/valkyrie,
 							/obj/effect/overmap/visitable/sector/exoplanet/snow/new_gibson, /obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/ice/chandras, /obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/dumas)
 	ports_of_call = list("the city of Mendell, Republic's Landing")
