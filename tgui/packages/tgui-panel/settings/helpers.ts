@@ -48,11 +48,11 @@ function setGlobalFontSize(
   // Used solution from theme.ts
   clearInterval(statFontTimer);
   Byond.command(
-    `.output statbrowser:set_font_size ${statLinked ? fontSize : statFontSize}px`,
+    `.output hud_stats:set_font_size ${statLinked ? fontSize : statFontSize}px`,
   );
   statFontTimer = setTimeout(() => {
     Byond.command(
-      `.output statbrowser:set_font_size ${statLinked ? fontSize : statFontSize}px`,
+      `.output hud_stats:set_font_size ${statLinked ? fontSize : statFontSize}px`,
     );
   }, 1500);
 }
@@ -63,9 +63,9 @@ function setGlobalFontFamily(fontFamily: string): void {
 
 function setStatTabsStyle(style: string): void {
   clearInterval(statTabsTimer);
-  Byond.command(`.output statbrowser:set_tabs_style ${style}`);
+  Byond.command(`.output hud_stats:set_tabs_style ${style}`);
   statTabsTimer = setTimeout(() => {
-    Byond.command(`.output statbrowser:set_tabs_style ${style}`);
+    Byond.command(`.output hud_stats:set_tabs_style ${style}`);
   }, 1500);
 }
 

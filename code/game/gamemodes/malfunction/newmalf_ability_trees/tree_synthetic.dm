@@ -95,7 +95,6 @@
 			log_ability_use(user, "reset cyborg", target)
 			target.uneq_all()
 			target.mod_type = initial(target.mod_type)
-			target.hands.icon_state = initial(target.hands.icon_state)
 			target.module.Reset(target)
 			qdel(target.module)
 			target.module = null

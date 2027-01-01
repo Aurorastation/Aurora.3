@@ -128,6 +128,25 @@
 /datum/action/proc/get_unavailable_label()
 	return null
 
+/// Shared by native action buttons and the sidebar, which has no screen object.
+/datum/action/proc/get_button_status()
+	var/unavailable_label = get_unavailable_label()
+	if(unavailable_label)
+		return list("label" = unavailable_label, "color" = "#FF8383", "dim" = TRUE)
+	var/active_remaining = get_active_effect_remaining()
+	var/recharge_remaining = active_remaining ? 0 : get_recharge_remaining()
+	var/timer_remaining = active_remaining || recharge_remaining || get_safe_activation_remaining()
+	if(!timer_remaining)
+		return
+	var/seconds_left = CEILING(timer_remaining / (1 SECOND), 1)
+	var/status_color = active_remaining ? "#8DEEFF" : (recharge_remaining ? "#FFDA87" : "#A6FF91")
+	return list(
+		"label" = "[round(seconds_left / 60)]:[add_zero(num2text(seconds_left % 60), 2)]",
+		"color" = status_color,
+		"dim" = !!recharge_remaining,
+		"refresh" = timer_remaining - ((seconds_left - 1) SECONDS)
+	)
+
 /datum/action/proc/Checks()// returns 1 if all checks pass
 	if(!owner)
 		return 0
@@ -153,6 +172,27 @@
 /datum/action/proc/UpdateName()
 	return name
 
+/datum/action/proc/is_item_action()
+	return isitem(target)
+
+/datum/action/proc/item_action_sprite(mob/viewer)
+	if(action_type == AB_ITEM)
+		return hud_sprite(target, viewer)
+	if(!button_icon || !button_icon_state)
+		return
+	var/static/list/sprite_cache = list()
+	var/key = "[button_icon]:[button_icon_state]"
+	if(!sprite_cache[key])
+		var/icon/sprite = icon(button_icon, button_icon_state, SOUTH, 1)
+		sprite_cache[key] = icon2base64html(sprite, sourceonly = TRUE)
+	return sprite_cache[key]
+
+/datum/action/proc/press()
+	if(usr.next_move >= world.time)
+		return
+	Trigger()
+	return TRUE
+
 /atom/movable/screen/movable/action_button
 	var/datum/action/owner
 	var/recharge_refresh_timer
@@ -167,10 +207,7 @@
 	if(modifiers["shift"])
 		moved = 0
 		return 1
-	if(usr.next_move >= world.time) // Is this needed ?
-		return
-	owner.Trigger()
-	return 1
+	return owner.press()
 
 /atom/movable/screen/movable/action_button/update_icon()
 	if(!owner)
@@ -178,12 +215,7 @@
 	icon = owner.background_icon || owner.button_icon
 	icon_state = owner.background_icon_state
 
-	var/unavailable_label = owner.get_unavailable_label()
-	var/active_remaining = unavailable_label ? 0 : owner.get_active_effect_remaining()
-	var/recharge_remaining = (unavailable_label || active_remaining) ? 0 : owner.get_recharge_remaining()
-	var/timer_remaining = active_remaining
-	if(!unavailable_label && !timer_remaining)
-		timer_remaining = recharge_remaining ? recharge_remaining : owner.get_safe_activation_remaining()
+	var/list/status = owner.get_button_status()
 	if(maptext)
 		maptext = null
 	ClearOverlays()
@@ -197,31 +229,24 @@
 	img.pixel_y = 0
 	if(owner.button_icon_color)
 		img.color = owner.button_icon_color
-	if(unavailable_label || recharge_remaining)
+	if(status?["dim"])
 		img.alpha = 85
-	var/status_label = unavailable_label
-	var/status_color = "#FF8383"
-	if(timer_remaining)
-		var/seconds_left = CEILING(timer_remaining / (1 SECOND), 1)
-		status_label = "[round(seconds_left / 60)]:[add_zero(num2text(seconds_left % 60), 2)]"
-		if(active_remaining)
-			status_color = "#8DEEFF"
-		else
-			status_color = recharge_remaining ? "#FFDA87" : "#A6FF91"
+	if(status?["refresh"])
 		if(!recharge_refresh_timer)
-			var/next_digit_change = timer_remaining - ((seconds_left - 1) SECONDS)
-			recharge_refresh_timer = addtimer(CALLBACK(src, PROC_REF(refresh_recharge_countdown)), next_digit_change, TIMER_STOPPABLE)
+			recharge_refresh_timer = addtimer(CALLBACK(src, PROC_REF(refresh_recharge_countdown)), status["refresh"], TIMER_STOPPABLE)
 	else if(recharge_refresh_timer)
 		deltimer(recharge_refresh_timer)
 		recharge_refresh_timer = null
 	AddOverlays(img)
-	if(status_label)
+	if(status)
+		var/status_label = status["label"]
+		var/status_color = status["color"]
 		var/image/status_overlay = image(null)
 		status_overlay.layer = HUD_ABOVE_ITEM_LAYER
 		status_overlay.maptext = "<div class='maptext center' style='color: [status_color];'>[status_label]</div>"
 		AddOverlays(status_overlay)
 
-	if(!unavailable_label && !timer_remaining && !owner.IsAvailable())
+	if(!status && !owner.IsAvailable())
 		color = rgb(128,0,0,128)
 	else
 		color = rgb(255,255,255,255)

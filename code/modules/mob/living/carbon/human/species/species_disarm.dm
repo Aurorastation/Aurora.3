@@ -17,7 +17,7 @@
 		if(skill_difference < 0)
 			disarm_cost = max(0, disarm_cost - (skill_difference * 5))
 		disarm_cost = user.get_stamina_cost(disarm_cost)
-		user.stamina = clamp(user.stamina - disarm_cost, 0, user.max_stamina)
+		user.set_stamina(clamp(user.stamina - disarm_cost, 0, user.max_stamina))
 	else
 		disarm_cost = user.max_nutrition / 6
 		if(user.nutrition <= disarm_cost)

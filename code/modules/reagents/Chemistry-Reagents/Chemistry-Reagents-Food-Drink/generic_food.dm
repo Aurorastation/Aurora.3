@@ -65,7 +65,7 @@
 	M.adjustNutritionLoss(-nutriment_factor * removed)
 	M.nutrition_attrition_rate = clamp(M.nutrition_attrition_rate + attrition_factor, 1, 2)
 	M.add_chemical_effect(CE_BLOODRESTORE, blood_factor * removed)
-	M.intoxication -= min(M.intoxication,nutriment_factor*removed*0.05) //Nutrients can absorb alcohol.
+	M.set_intoxication(M.intoxication - min(M.intoxication,nutriment_factor*removed*0.05)) //Nutrients can absorb alcohol.
 
 /// Parent singleton. Provides fallback specific heat value to condiments unused in recipes.
 /singleton/reagent/condiment

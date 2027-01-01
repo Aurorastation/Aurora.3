@@ -19,24 +19,7 @@
 // Description: Adds or subtracts instability to the mob, then updates the hud.
 /mob/living/carbon/human/adjust_instability(var/amount)
 	..()
-	instability_update_hud()
-
-// Proc: instability_update_hud()
-// Parameters: 0
-// Description: Sets the HUD icon to the correct state.
-/mob/living/carbon/human/proc/instability_update_hud()
-	if(client && hud_used)
-		switch(instability)
-			if(0 to 10)
-				instability_display.icon_state = "instability-1"
-			if(10 to 30)
-				instability_display.icon_state = "instability0"
-			if(30 to 50)
-				instability_display.icon_state = "instability1"
-			if(50 to 100)
-				instability_display.icon_state = "instability2"
-			if(100 to 200)
-				instability_display.icon_state = "instability3"
+	hud_used?.toolbar?.queue_update()
 
 // Proc: handle_instability()
 // Parameters: 0
@@ -58,7 +41,7 @@
 
 /mob/living/carbon/human/handle_instability()
 	..()
-	instability_update_hud()
+	hud_used?.toolbar?.queue_update()
 
 /*
 [16:18:08] <PsiOmegaDelta> Sparks

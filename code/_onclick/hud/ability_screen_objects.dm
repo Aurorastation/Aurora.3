@@ -75,6 +75,8 @@
 
 	for(var/i = 1; i <= ability_objects.len; i++)
 		var/atom/movable/screen/ability/A = ability_objects[i]
+		if(my_mob?.hud_used?.uses_human_sidebar())
+			A.set_invisibility(INVISIBILITY_ABSTRACT)
 		var/xpos = x_position + (x_position < 8 ? 1 : -1)*(i%7)
 		var/ypos = y_position + (y_position < 8 ? round(i/7) : -round(i/7))
 		A.screen_loc = "[encode_screen_X(xpos, user)]:[x_pix],[encode_screen_Y(ypos, user)]:[y_pix]"
@@ -94,7 +96,7 @@
 		i++
 
 /atom/movable/screen/movable/ability_master/update_icon()
-	if(ability_objects.len)
+	if(ability_objects.len && !my_mob?.hud_used?.uses_human_sidebar())
 		set_invisibility(0)
 	else
 		set_invisibility(101)
@@ -190,13 +192,14 @@
 	activate()
 
 /atom/movable/screen/ability/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
-	if(!over || over == src)
-		return
 	if(istype(over, /atom/movable/screen/ability))
-		var/atom/movable/screen/ability/ability = over
-		if(ability.ability_master && ability.ability_master == src.ability_master)
-			ability_master.ability_objects.Swap(src.index, ability.index)
-			ability_master.toggle_open(2) // To update the UI.
+		swap_with(over)
+
+/atom/movable/screen/ability/proc/swap_with(atom/movable/screen/ability/target)
+	if(!target || target == src || !ability_master || ability_master != target.ability_master)
+		return
+	ability_master.ability_objects.Swap(index, target.index)
+	ability_master.toggle_open(2)
 
 
 // Makes the ability be triggered.  The subclasses of this are responsible for carrying it out in whatever way it needs to.

@@ -4,7 +4,7 @@
  * @license MIT
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { Box } from 'tgui-core/components';
 import { addScrollableNode, removeScrollableNode } from 'tgui-core/events';
 import { classes } from 'tgui-core/react';
@@ -17,13 +17,27 @@ type Props = Partial<{
 }> &
   BoxProps;
 
+// CSS opacity alone cannot expose the map behind a native browser window.
+export function windowAlpha() {
+  const value = getComputedStyle(document.documentElement).getPropertyValue('--window-opacity');
+  const opacity = parseFloat(value);
+  return Number.isFinite(opacity) ? Math.round(255 * Math.min(1, Math.max(0, opacity))) : 255;
+}
+
 export function Layout(props: Props) {
   const { className, theme = 'scc', children, ...rest } = props;
 
   const themeClass = `theme-${theme}`;
 
-  useEffect(() => {
-    document.documentElement.className = themeClass;
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.className = themeClass;
+    const alpha = windowAlpha();
+    if (alpha === 255) return;
+    Byond.winset(Byond.windowId, { alpha });
+    return () => {
+      Byond.winset(Byond.windowId, { alpha: 255 });
+    };
   }, [themeClass]);
 
   return (

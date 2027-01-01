@@ -96,8 +96,7 @@
 	emergency_reserve_until = world.time + emergency_reserve_duration
 	H.shock_stage = min(H.shock_stage, 100)
 	if(H.max_stamina > 0)
-		H.stamina = clamp(H.stamina + 15, 0, H.max_stamina)
-		H.hud_used?.move_intent?.update_move_icon(H)
+		H.set_stamina(clamp(H.stamina + 15, 0, H.max_stamina))
 	H.visible_message(
 		SPAN_WARNING("[H] grits [H.get_pronoun("his")] teeth, refusing to go down just yet!"),
 		SPAN_GOOD("You grit your teeth through the agony, clinging to consciousness!")

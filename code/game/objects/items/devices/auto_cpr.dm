@@ -399,8 +399,6 @@
 			src.visible_message(SPAN_WARNING("\The [src] beeps, activating it's [EPP]!"), visible_message_flags = LOCAL_MESSAGE)
 			tank.forceMove(H)
 			H.internal = tank
-			if(H.internals)
-				H.internals.icon_state = "internal1"
 			playsound(H, 'sound/machines/windowdoor.ogg', 50)
 			epp_active = TRUE
 		tank.distribute_pressure = safe_pressure_min
@@ -438,8 +436,6 @@
 	src.visible_message(SPAN_WARNING("\The [src] automatically retracts \the [breath_mask]!"), visible_message_flags = LOCAL_MESSAGE)
 	if(epp_active)
 		tank.forceMove(src)
-		if(breather.internals)
-			breather.internals.icon_state = "internal0"
 		breather.internal = null
 		epp_active = FALSE
 	if(breath_mask.hanging)

@@ -88,6 +88,10 @@ GLOBAL_LIST_EMPTY(radial_menus)
 //If we swap to vis_contens inventory these will need a redo
 /datum/radial_menu/proc/check_screen_border(mob/user)
 	var/atom/movable/AM = anchor
+	// Held items in the sidebar no longer have a map screen_loc.
+	if(isitem(AM) && AM.loc == user && !AM.screen_loc)
+		anchor = user
+		return
 	if(!istype(AM) || !AM.screen_loc)
 		return
 	if(AM in user.client.screen)

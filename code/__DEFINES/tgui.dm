@@ -45,8 +45,11 @@
 // This is {"type":type,"payload":payload}, but pre-encoded. This is much faster
 // than doing it the normal way.
 // To ensure this is correct, this is unit tested in tgui_create_message.
-#define TGUI_CREATE_MESSAGE(type, payload) ( \
-	"%7b%22type%22%3a%22[type]%22%2c%22payload%22%3a[url_encode(json_encode(payload))]%7d" \
+#define TGUI_CREATE_MESSAGE(type, payload) TGUI_CREATE_MESSAGE_FROM_JSON(type, json_encode(payload))
+
+/// Reuse the serialized payload when checking an update against the last one.
+#define TGUI_CREATE_MESSAGE_FROM_JSON(type, serialized) ( \
+	"%7b%22type%22%3a%22[type]%22%2c%22payload%22%3a[url_encode(serialized)]%7d" \
 )
 
 /// Creates a message packet for sending via output() specifically for opening tgsay using an embedded winget

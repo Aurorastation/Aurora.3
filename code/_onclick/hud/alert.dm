@@ -213,8 +213,15 @@
 		for(var/i = 1, i <= length(alerts), i++)
 			screenmob.client.screen -= alerts[alerts[i]]
 		return TRUE
+	if(toolbar?.active)
+		toolbar.update_statuses(screenmob)
+	var/native_index = 0
 	for(var/i = 1, i <= length(alerts), i++)
 		var/atom/movable/screen/alert/alert = alerts[alerts[i]]
+		if(toolbar?.status_alert_id(alert))
+			screenmob.client.screen -= alert
+			continue
+		native_index++
 		if(alert.icon_state != "default" && alert.icon_state != "template")
 			var/mutable_appearance/alert_underlay = mutable_appearance(ui_style2icon(mymob.client.prefs.UI_style), "template", FLOAT_LAYER, alpha = mymob.client.prefs.UI_style_alpha)
 			alert_underlay.color = mymob.client.prefs.UI_style_color
@@ -226,7 +233,7 @@
 			alert.icon = ui_style2icon(mymob.client.prefs.UI_style)
 			alert.color = mymob.client.prefs.UI_style_color
 			alert.alpha = mymob.client.prefs.UI_style_alpha
-		switch(i)
+		switch(native_index)
 			if(1)
 				. = ui_alert1
 			if(2)

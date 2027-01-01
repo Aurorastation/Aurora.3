@@ -1323,14 +1323,6 @@ window "output_browser"
 		anchor2 = -1,-1
 		saved-params = "pos;size;is-minimized;is-maximized"
 		is-pane = true
-	elem "browseroutput"
-		type = BROWSER
-		pos = 0,0
-		size = 640x456
-		anchor1 = 0,0
-		anchor2 = 100,100
-		background-color = none
-		saved-params = ""
 
 window "popupwindow"
 	elem "popupwindow"
@@ -1353,14 +1345,6 @@ window "statwindow"
 		anchor2 = -1,-1
 		saved-params = "pos;size;is-minimized;is-maximized"
 		is-pane = true
-	elem "statbrowser"
-		type = BROWSER
-		pos = 0,0
-		size = 640x480
-		anchor1 = 0,0
-		anchor2 = 100,100
-		is-visible = false
-		saved-params = ""
 
 window "tgui_say"
 	elem "tgui_say"

@@ -158,10 +158,7 @@
 			var/mob/living/carbon/location = loc
 			if(location.internal == src)
 				location.internal = null
-				location.internals.icon_state = "internal0"
 				to_chat(usr, SPAN_NOTICE("You close the tank release valve."))
-				if (location.internals)
-					location.internals.icon_state = "internal0"
 			else
 				var/can_open_valve
 				if(location.wear_mask && (location.wear_mask.item_flags & ITEM_FLAG_AIRTIGHT))
@@ -174,8 +171,6 @@
 				if(can_open_valve)
 					location.internal = src
 					to_chat(usr, SPAN_NOTICE("You open \the [src] valve."))
-					if (location.internals)
-						location.internals.icon_state = "internal1"
 				else
 					to_chat(usr, SPAN_WARNING("You need something to connect to \the [src]."))
 			. = TRUE

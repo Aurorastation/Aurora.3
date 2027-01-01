@@ -32,7 +32,6 @@
 
 	R.uneq_all()
 	R.mod_type = initial(R.mod_type)
-	R.hands.icon_state = initial(R.hands.icon_state)
 
 	R.notify_ai(ROBOT_NOTIFICATION_MODULE_RESET, R.module.name)
 	R.module.Reset(R)

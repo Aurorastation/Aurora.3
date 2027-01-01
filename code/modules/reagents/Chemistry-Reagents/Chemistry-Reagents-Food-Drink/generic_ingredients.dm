@@ -19,7 +19,7 @@
 	M.adjustNutritionLoss(-nut_fact * removed)
 	M.nutrition_attrition_rate = clamp(M.nutrition_attrition_rate + attrition_factor, 1, 2)
 	M.add_chemical_effect(CE_BLOODRESTORE, blood_factor * removed)
-	M.intoxication -= min(M.intoxication,nut_fact*removed*0.05) //Nutrients can absorb alcohol.
+	M.set_intoxication(M.intoxication - min(M.intoxication,nut_fact*removed*0.05)) //Nutrients can absorb alcohol.
 
 /singleton/reagent/nutriment/coating/affect_ingest(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
 	if (!holder.reagent_data[type]["cooked"])
@@ -69,7 +69,7 @@
 
 /singleton/reagent/nutriment/coating/beerbatter/affect_ingest(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
 	..()
-	M.intoxication += removed*0.02 //Very slightly alcoholic
+	M.set_intoxication(M.intoxication + removed*0.02) //Very slightly alcoholic
 
 //
 //Instant Juice
@@ -220,14 +220,14 @@
 	value = 0.11
 
 /singleton/reagent/sodiumchloride/affect_ingest(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
-	M.intoxication -= min(M.intoxication,removed*2) //Salt absorbs alcohol
+	M.set_intoxication(M.intoxication - min(M.intoxication,removed*2)) //Salt absorbs alcohol
 	M.adjustHydrationLoss(2*removed)
 
 /singleton/reagent/sodiumchloride/affect_blood(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
 	overdose(M, alien, removed, holder)
 
 /singleton/reagent/sodiumchloride/overdose(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
-	M.intoxication -= min(M.intoxication,removed*20)
+	M.set_intoxication(M.intoxication - min(M.intoxication,removed*20))
 	M.adjustHydrationLoss(20*removed)
 	M.adjustToxLoss(removed*2)
 	M.confused = max(M.confused, 20)

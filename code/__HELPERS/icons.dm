@@ -1139,7 +1139,7 @@ lighting determines lighting capturing (optional), suppress_errors suppreses err
 		return SSassets.transport.get_asset_url(key)
 	return "<img class='[extra_classes] icon icon-[icon_state]' src='[SSassets.transport.get_asset_url(key)]'>"
 
-/proc/icon2base64html(thing)
+/proc/icon2base64html(thing, sourceonly = FALSE)
 	if (!thing)
 		return
 	var/static/list/bicon_cache = list()
@@ -1154,6 +1154,8 @@ lighting determines lighting capturing (optional), suppress_errors suppreses err
 				bicon_cache[icon_md5] = icon_base64 = icon2base64(I)
 
 
+		if(sourceonly)
+			return "data:image/png;base64,[icon_base64]"
 		return "<img class='icon icon-misc' src='data:image/png;base64,[icon_base64]'>"
 
 	// Either an atom or somebody fucked up and is gonna get a runtime, which I'm fine with.
@@ -1170,6 +1172,8 @@ lighting determines lighting capturing (optional), suppress_errors suppreses err
 
 		bicon_cache[key] = icon2base64(I)
 
+	if(sourceonly)
+		return "data:image/png;base64,[bicon_cache[key]]"
 	return "<img class='icon icon-[A.icon_state]' src='data:image/png;base64,[bicon_cache[key]]'>"
 
 //Costlier version of icon2html() that uses getFlatIcon() to account for overlays, underlays, etc. Use with extreme moderation, ESPECIALLY on mobs.

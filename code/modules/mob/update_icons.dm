@@ -20,6 +20,20 @@
 	SHOULD_CALL_PARENT(TRUE)
 	if(client)
 		SEND_SIGNAL(client, COMSIG_CLIENT_CURSOR_UPDATE)
+		queue_hand_ui_update()
+
+/mob/proc/queue_hand_ui_update()
+	if(client && length(tgui_open_uis))
+		// Finish the inventory transfer before sending the new hand and storage state.
+		addtimer(CALLBACK(src, PROC_REF(update_hand_uis)), world.tick_lag, TIMER_UNIQUE)
+
+/mob/proc/update_hand_uis()
+	if(!client)
+		return
+	for(var/i = length(tgui_open_uis); i > 0; i--)
+		var/datum/tgui/ui = tgui_open_uis[i]
+		if(ui?.initialized && !ui.closing && (ui.interface in list("HumanToolbar", "EquipmentMenu", "ItemStorage")))
+			ui.process(0, force = TRUE)
 
 /mob/proc/update_inv_wear_mask()
 	return

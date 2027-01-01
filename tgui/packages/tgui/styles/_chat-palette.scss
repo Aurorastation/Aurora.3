@@ -1,0 +1,12 @@
+@mixin dark {
+  --chat-text-color: hsl(210, 50%, 80%);
+  --color-base: hsl(0, 0%, 12.5%);
+  --color-section: hsl(from var(--color-base) h s calc(l - 4.2));
+  --base-gradient-spread: 0;
+}
+
+@mixin light {
+  --chat-text-color: var(--color-black);
+  --color-base: hsl(0, 0%, 93%);
+  --color-section: var(--color-white);
+}

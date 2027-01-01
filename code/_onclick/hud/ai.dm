@@ -5,22 +5,44 @@
 	myai.computer.screen_loc = ui_ai_crew_monitor
 	myai.computer.layer = HUD_BASE_LAYER
 
-	adding = list(
-		new /atom/movable/screen/ai/core,
-		new /atom/movable/screen/ai/camera_list,
-		new /atom/movable/screen/ai/camera_track,
-		new /atom/movable/screen/ai/camera_light,
-		new /atom/movable/screen/ai/crew_manifest,
-		new /atom/movable/screen/ai/announcement,
-		new /atom/movable/screen/ai/call_shuttle,
-		new /atom/movable/screen/ai/state_laws,
-		new /atom/movable/screen/ai/take_image,
-		new /atom/movable/screen/ai/view_image,
-		new /atom/movable/screen/ai/sensor_aug,
-		new /atom/movable/screen/ai/remote_mech,
-		new /atom/movable/screen/ai/move_up,
-		new /atom/movable/screen/ai/move_down,
-		myai.computer
-	)
+	adding = list(myai.computer)
+	mymob.client.screen += adding
 
-	mymob.client.screen += adding + other
+/mob/living/silicon/ai/proc/run_ai_command(command)
+	switch(command)
+		if("core")
+			src.view_core()
+		if("camera_list")
+			var/camera = tgui_input_list(src, "Select a camera.", "Show Camera List", src.get_camera_list())
+			if (camera)
+				src.ai_camera_list(camera)
+		if("camera_track")
+			var/target_name = tgui_input_list(src, "Select a mob to track.", "Track With Camera", src.trackable_mobs())
+			if (target_name)
+				src.ai_camera_track(target_name)
+		if("camera_light")
+			src.toggle_camera_light()
+		if("crew_manifest")
+			SSrecords.open_manifest_tgui(src)
+		if("announcement")
+			src.ai_announcement()
+		if("call_shuttle")
+			src.ai_call_shuttle()
+		if("state_laws")
+			src.computer.ui_interact(src)
+			src.computer.run_program("lawmanager")
+		if("take_image")
+			src.ai_camera.toggle_camera_mode()
+		if("view_image")
+			src.ai_camera.viewpictures()
+		if("sensor_aug")
+			src.sensor_mode()
+		if("remote_mech")
+			if(src.anchored)
+				src.remote_control()
+			else
+				to_chat(src, SPAN_WARNING("You are unable to get a good connection while unanchored from your systems."))
+		if("move_up")
+			src.up()
+		if("move_down")
+			src.down()

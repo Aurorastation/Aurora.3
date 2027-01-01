@@ -16,6 +16,11 @@
 	rustle_sound = 'sound/items/pickup/pillbottle.ogg'
 	max_storage_space = DEFAULT_BOX_STORAGE
 
+/obj/item/storage/pill_bottle/storage_ui_group_key(obj/item/item)
+	if(istype(item, /obj/item/reagent_containers/pill) && item.type != /obj/item/reagent_containers/pill && item.name == initial(item.name))
+		return "pill:[item.type]:[item.icon_state]:[item.color]"
+	return ..()
+
 /obj/item/storage/pill_bottle/attack_self(mob/living/user)
 	if(!user.get_empty_hand_slot(active_pair_only = TRUE))
 		to_chat(user, SPAN_NOTICE("You need an empty hand to take something out."))

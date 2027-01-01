@@ -630,6 +630,9 @@
 	if(!hud_used) return
 	if(!client) return
 
+	var/datum/human_toolbar/toolbar = hud_used.toolbar
+	toolbar?.queue_update()
+
 	if(hud_used.hud_shown != 1)	//Hud toggled to minimal
 		return
 
@@ -638,24 +641,14 @@
 		if(A.button)
 			client.screen -= A.button
 
-	if(hud_used.action_buttons_hidden)
-		if(!hud_used.hide_actions_toggle)
-			hud_used.hide_actions_toggle = new(hud_used)
-			hud_used.hide_actions_toggle.update_icon()
-
-		if(!hud_used.hide_actions_toggle.moved)
-			hud_used.hide_actions_toggle.screen_loc = hud_used.ButtonNumberToScreenCoords(1)
-			//hud_used.SetButtonCoords(hud_used.hide_actions_toggle,1)
-
-		client.screen += hud_used.hide_actions_toggle
-		return
-
 	var/button_number = 0
 	for(var/datum/action/A in actions)
-		if(QDELETED(A))
+		if(QDELETED(A) || (hud_used.uses_human_sidebar() && A.is_item_action()))
 			continue
 
 		button_number++
+		if(hud_used.action_buttons_hidden)
+			break
 		if(A.button == null)
 			var/atom/movable/screen/movable/action_button/N = new(hud_used)
 			N.owner = A
@@ -678,6 +671,5 @@
 			hud_used.hide_actions_toggle = new(hud_used)
 			hud_used.hide_actions_toggle.InitialiseIcon(src)
 		if(!hud_used.hide_actions_toggle.moved)
-			hud_used.hide_actions_toggle.screen_loc = hud_used.ButtonNumberToScreenCoords(button_number+1)
-			//hud_used.SetButtonCoords(hud_used.hide_actions_toggle,button_number+1)
+			hud_used.hide_actions_toggle.screen_loc = hud_used.ButtonNumberToScreenCoords(hud_used.action_buttons_hidden ? 1 : button_number + 1)
 		client.screen += hud_used.hide_actions_toggle

@@ -108,32 +108,6 @@
 /mob/living/heavy_vehicle/get_standard_pixel_x()
 	return offset_x
 
-/mob/living/heavy_vehicle/proc/toggle_maintenance_protocols()
-	var/atom/movable/screen/mecha/toggle/maint/M = locate() in hud_elements
-	if(M)
-		M.toggled()
-		return TRUE
-
-/mob/living/heavy_vehicle/proc/toggle_hatch()
-	var/atom/movable/screen/mecha/toggle/hatch_open/H = locate() in hud_elements
-	if(H)
-		H.toggled()
-		return TRUE
-
-/// Called by voice command
-/// Ensures the hud element for power is updated, and sends special condition to have messages not be sent to the user
-/mob/living/heavy_vehicle/proc/toggle_power_remote()
-	var/atom/movable/screen/mecha/toggle/power_control/P = locate() in hud_elements
-	if(P)
-		P.toggled(TRUE)
-		return TRUE
-
-/mob/living/heavy_vehicle/proc/toggle_lock()
-	var/atom/movable/screen/mecha/toggle/hatch/L = locate() in hud_elements
-	if(L)
-		L.toggled()
-		return TRUE
-
 /mob/living/heavy_vehicle/proc/can_listen()
 	return TRUE
 
@@ -170,8 +144,7 @@
 				playsound(src, 'sound/mecha/mech-shutdown.ogg', 100, 0)
 				power = MECH_POWER_OFF
 				update_emp_protection()
-				if(hud_power_control)
-					SSicon_update.add_to_queue(hud_power_control)
+				refresh_hud()
 	return power_used
 
 /mob/living/heavy_vehicle/proc/drain_cell_power(var/power_to_drain)
@@ -185,8 +158,7 @@
 				playsound(src, 'sound/mecha/mech-shutdown.ogg', 100, 0)
 				power = MECH_POWER_OFF
 				update_emp_protection()
-				if(hud_power_control)
-					SSicon_update.add_to_queue(hud_power_control)
+				refresh_hud()
 	return power_used
 
 /mob/living/heavy_vehicle/proc/checked_use_cell(var/power_to_drain)

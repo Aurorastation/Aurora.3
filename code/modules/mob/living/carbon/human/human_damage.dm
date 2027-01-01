@@ -1,5 +1,6 @@
 //Updates the mob's health from organs and mob damage variables
 /mob/living/carbon/human/updatehealth()
+	SEND_SIGNAL(src, COMSIG_HUMAN_HEALTH_UPDATED)
 	if(is_diona())
 		return ..()
 

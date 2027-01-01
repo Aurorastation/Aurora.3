@@ -82,9 +82,13 @@
 				I.color = painted_colour
 			AddOverlays(I)
 
+/obj/item/stack/material/can_transfer_to(obj/item/stack/target)
+	var/obj/item/stack/material/other = astype(target)
+	return other && material && other.material && material.type == other.material.type
+
 /obj/item/stack/material/transfer_to(obj/item/stack/S, var/tamount=null, var/type_verified)
 	var/obj/item/stack/material/M = S
-	if(!istype(M) || material.type != M.material.type)
+	if(!can_transfer_to(M))
 		return 0
 	var/transfer = ..(S,tamount,1)
 	if(src)

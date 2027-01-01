@@ -1,0 +1,48 @@
+@use '../chat-palette';
+@use '../interfaces/FactionColors' as faction;
+
+.theme-inventory {
+  @include chat-palette.dark;
+
+  --window-opacity: 0.8;
+  --color-text: var(--chat-text-color);
+  --titlebar-background: var(--color-base);
+
+  .Layout__content {
+    --inventory-accent: var(--color-blue);
+
+    @each $name, $color in faction.$company-colors {
+      &[data-faction='#{$name}'] {
+        --inventory-accent: #{$color};
+      }
+    }
+
+    --inventory-tint: color-mix(in srgb, var(--inventory-accent) 18%, transparent);
+    --inventory-fill: color-mix(in srgb, var(--inventory-accent) 36%, var(--color-base));
+    --inventory-hover: color-mix(in srgb, var(--inventory-accent) 60%, var(--color-base));
+    --inventory-edge: color-mix(in srgb, var(--inventory-accent) 72%, var(--color-white));
+    --inventory-preview: color-mix(in srgb, var(--inventory-accent) 38%, transparent);
+
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-scrollbar-thumb);
+    background: var(--color-section);
+    color: var(--color-text);
+  }
+}
+
+:where(.theme-inventory .Layout__content) {
+  button {
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    border: 0;
+    border-radius: var(--tab-border-radius);
+    background: transparent;
+  }
+
+  button:focus-visible { outline: 2px solid var(--inventory-edge); outline-offset: -2px; }
+  button:disabled { opacity: 0.48; cursor: default; }
+  img { object-fit: contain; image-rendering: pixelated; }
+}

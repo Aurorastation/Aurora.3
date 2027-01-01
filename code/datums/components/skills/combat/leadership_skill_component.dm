@@ -218,8 +218,7 @@
 			var/mob/living/carbon/human/H = target
 			leadership_skill.next_second_wind = world.time + leadership_skill.second_wind_cooldown
 			if (H.max_stamina > 0)
-				H.stamina = clamp(H.stamina + 25, 0, H.max_stamina)
-				H.hud_used?.move_intent?.update_move_icon(H)
+				H.set_stamina(clamp(H.stamina + 25, 0, H.max_stamina))
 			H.adjustHalLoss(-10)
 			H.balloon_alert(H, "Second wind!")
 			to_chat(H, SPAN_GOOD("You catch your second wind from [owner]'s encouragement!"))
@@ -303,7 +302,7 @@
 		var/datum/component/morale/ally_morale = ally.GetComponent(MORALE_COMPONENT)
 		if (!ally_morale || !(locate(/datum/moodlet/leadership_rally) in ally_morale.moodlets))
 			continue
-		ally.stamina = clamp(ally.stamina + (1.5 * seconds_per_tick), 0, ally.max_stamina)
+		ally.set_stamina(clamp(ally.stamina + (1.5 * seconds_per_tick), 0, ally.max_stamina))
 		applied_any = TRUE
 
 	if (stale_refs)

@@ -150,17 +150,25 @@
 	allow_quick_empty = TRUE // this function is superceded
 	use_deferred = FALSE
 
-/obj/item/storage/bag/sheetsnatcher/can_be_inserted(obj/item/W as obj, stop_messages = 0)
+/obj/item/storage/bag/sheetsnatcher/can_be_inserted(obj/item/W as obj, stop_messages = 0, check_grid = TRUE)
 	if(!istype(W,/obj/item/stack/material))
 		return 0
+	var/obj/item/stack/material/incoming = W
 	var/current = 0
+	var/can_merge = FALSE
 	for(var/obj/item/stack/material/S in contents)
 		current += S.amount
-	if(capacity == current)//If it's full, you're done
+		if(S.material == incoming.material)
+			can_merge = TRUE
+	if(current >= capacity || (!can_merge && current + incoming.amount > capacity))
 		if(!stop_messages)
 			to_chat(usr, SPAN_WARNING("The snatcher is full."))
 		return 0
-	return 1
+	return !check_grid || !!storage_ui_placement(W, storage_ui_requests?[REF(W)], min(capacity - current, storage_ui_item_usage(W)))
+
+/obj/item/storage/bag/sheetsnatcher/item_exceeds_size_limit(obj/item/item)
+	// Sheet snatchers limit the total number of sheets, independent of stack size.
+	return FALSE
 
 // This is pretty much a copy of it, but sends it to handle_item_insertion instead.
 /obj/item/storage/bag/sheetsnatcher/handle_item_insertion_deferred(obj/item/W, mob/user)
@@ -181,28 +189,27 @@
 	var/obj/item/stack/material/S = W
 	if(!istype(S)) return 0
 
-	var/amount
-	var/inserted = 0
+	var/obj/item/stack/material/matching
 	var/current = 0
-	for(var/obj/item/stack/material/S2 in contents)
-		current += S2.amount
-	if(capacity < current + S.amount)//If the stack will fill it up
-		amount = capacity - current
-	else
-		amount = S.amount
-
 	for(var/obj/item/stack/material/sheet in contents)
-		if(S.material == sheet.material) // we are violating the amount limitation because these are not sane objects
-			sheet.amount += amount	// they should only be removed through procs in this file, which split them up.
-			S.amount -= amount
-			sheet.update_icon()
-			inserted = TRUE
-			break
+		current += sheet.amount
+		if(sheet.material == S.material)
+			matching = sheet
 
-	if(!inserted || !S.amount)
+	// Partial transfers require an existing stack to receive the sheets.
+	var/amount = min(capacity - current, S.amount)
+	if((amount < S.amount && !matching) || !reserve_storage_cells(S, amount))
+		return FALSE
+
+	if(matching)
+		matching.amount += amount
+		S.amount -= amount
+		matching.update_icon()
+
+	if(!matching || !S.amount)
 		usr.remove_from_mob(S)
 		usr.update_icon()	//update our overlays
-		if (usr.client && usr.s_active != src)
+		if(usr.client && !is_open_for(usr))
 			usr.client.screen -= S
 		S.dropped(usr)
 		if(!S.amount)
@@ -210,35 +217,20 @@
 		else
 			S.forceMove(src)
 
-	orient2hud(usr)
-	if(usr.s_active)
-		usr.s_active.show_to(usr)
+	update_storage_ui()
 	update_icon()
 	return TRUE
 
 
-// Sets up numbered display to show the stack size of each stored mineral
-// NOTE: numbered display is turned off currently because it's broken
-/obj/item/storage/bag/sheetsnatcher/orient2hud(mob/user as mob)
-	var/adjusted_contents = contents.len
+/obj/item/storage/bag/sheetsnatcher/storage_ui_capacity(used)
+	return list("used" = used, "limit" = capacity)
 
-	//Numbered contents display
-	var/list/datum/numbered_display/numbered_contents
-	if(display_contents_with_number)
-		numbered_contents = list()
-		adjusted_contents = 0
-		for(var/obj/item/stack/material/I in contents)
-			adjusted_contents++
-			var/datum/numbered_display/D = new/datum/numbered_display(I)
-			D.number = I.amount
-			numbered_contents.Add( D )
+/obj/item/storage/bag/sheetsnatcher/storage_ui_item_usage(obj/item/item)
+	var/obj/item/stack/material/sheet = item
+	return istype(sheet) ? sheet.amount : 0
 
-	var/row_num = 0
-	var/col_count = min(7,storage_slots) -1
-	if (adjusted_contents > 7)
-		row_num = round((adjusted_contents-1) / 7) // 7 is the maximum allowed width.
-	src.slot_orient_objs(row_num, col_count, numbered_contents)
-	return
+/obj/item/storage/bag/sheetsnatcher/storage_ui_usage_unit()
+	return "sheet"
 
 // Modified quick_empty verb drops appropriate sized stacks
 /obj/item/storage/bag/sheetsnatcher/quick_empty()
@@ -250,9 +242,7 @@
 			S.amount -= stacksize
 		if(!S.amount)
 			qdel(S) // todo: there's probably something missing here
-	orient2hud(usr)
-	if(usr.s_active)
-		usr.s_active.show_to(usr)
+	update_storage_ui()
 	update_icon()
 
 // Instead of removing

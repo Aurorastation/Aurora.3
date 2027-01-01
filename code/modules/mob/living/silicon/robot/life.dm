@@ -182,42 +182,6 @@
 		if(MED_HUD)
 			process_med_hud(src, TRUE)
 
-	if(healths)
-		if(stat != DEAD)
-			if(istype(src, /mob/living/silicon/robot/drone))
-				switch(health)
-					if(35 to INFINITY)
-						healths.icon_state = "health0"
-					if(25 to 34)
-						healths.icon_state = "health1"
-					if(15 to 24)
-						healths.icon_state = "health2"
-					if(5 to 14)
-						healths.icon_state = "health3"
-					if(0 to 4)
-						healths.icon_state = "health4"
-					if(-35 to 0)
-						healths.icon_state = "health5"
-					else
-						healths.icon_state = "health6"
-			else
-				if(health >= 200)
-					healths.icon_state = "health0"
-				else if(health >= 150)
-					healths.icon_state = "health1"
-				else if(health >= 100)
-					healths.icon_state = "health2"
-				else if(health >= 50)
-					healths.icon_state = "health3"
-				else if(health >= 0)
-					healths.icon_state = "health4"
-				else if(health >= GLOB.config.health_threshold_dead)
-					healths.icon_state = "health5"
-				else
-					healths.icon_state = "health6"
-		else
-			healths.icon_state = "health7"
-
 	if(syndicate && client)
 		for(var/datum/mind/tra in GLOB.traitors.current_antagonists)
 			if(tra.current)
@@ -230,36 +194,6 @@
 			if(!mind.special_role)
 				mind.special_role = "traitor"
 				GLOB.traitors.current_antagonists |= mind
-
-	if(cells)
-		if(cell)
-			var/cellcharge = cell.charge / cell.maxcharge
-			switch(cellcharge)
-				if(0.75 to INFINITY)
-					cells.icon_state = "charge4"
-				if(0.5 to 0.75)
-					cells.icon_state = "charge3"
-				if(0.25 to 0.5)
-					cells.icon_state = "charge2"
-				if(0 to 0.25)
-					cells.icon_state = "charge1"
-				else
-					cells.icon_state = "charge0"
-		else
-			cells.icon_state = "charge-empty"
-
-	if(bodytemp)
-		switch(bodytemperature) //310.055 optimal body temp
-			if(335 to INFINITY)
-				bodytemp.icon_state = "temp2"
-			if(320 to 335)
-				bodytemp.icon_state = "temp1"
-			if(300 to 320)
-				bodytemp.icon_state = "temp0"
-			if(260 to 300)
-				bodytemp.icon_state = "temp-1"
-			else
-				bodytemp.icon_state = "temp-2"
 
 	if(stat != DEAD)
 		if(blinded)

@@ -142,6 +142,9 @@ ABSTRACT_TYPE(/obj/item/storage/secure)
 	if (!locked)
 		return ..()
 
+/obj/item/storage/secure/storage_ui_unlocked()
+	return !locked
+
 // -----------------------------
 //        Secure Briefcase
 // -----------------------------
@@ -165,7 +168,7 @@ ABSTRACT_TYPE(/obj/item/storage/secure)
 	else
 		..()
 		for(var/mob/M in range(1))
-			if(M.s_active == src)
+			if(is_open_for(M))
 				src.close(M)
 	src.add_fingerprint(user)
 	return

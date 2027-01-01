@@ -242,7 +242,7 @@
 	. = ..()
 	if(exhaust_threshold && (H.stamina) < (exhaust_threshold * 0.8))
 		H.m_intent = M_WALK
-		H.hud_used.move_intent.update_move_icon(H)
+		H.hud_used?.toolbar?.queue_update()
 		to_chat(H, SPAN_DANGER("You're too exhausted to run anymore!"))
 		return FALSE
 

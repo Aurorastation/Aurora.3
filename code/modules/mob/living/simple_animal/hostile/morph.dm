@@ -67,28 +67,8 @@
 
 /mob/living/simple_animal/hostile/morph/Life(seconds_per_tick, times_fired)
 	. = ..()
-	if(stat == DEAD && healths)
-		healths.icon_state = "health6"
-	if(.)
-		if(healths)
-			switch(health / maxhealth * 100)
-				if(100 to INFINITY)
-					healths.icon_state = "health0"
-				if(80 to 100)
-					healths.icon_state = "health1"
-				if(60 to 80)
-					healths.icon_state = "health2"
-				if(40 to 60)
-					healths.icon_state = "health3"
-				if(20 to 40)
-					healths.icon_state = "health4"
-				if(0 to 20)
-					healths.icon_state = "health5"
-				else
-					healths.icon_state = "health6"
-
-		if((stat == UNCONSCIOUS || resting) && locate(/obj/structure/gore/tendrils) in loc)
-			health = min(maxhealth, health + 1)
+	if(. && (stat == UNCONSCIOUS || resting) && locate(/obj/structure/gore/tendrils) in loc)
+		health = min(maxhealth, health + 1)
 
 /mob/living/simple_animal/hostile/morph/verb/toggle_darkview()
 	set name = "Toggle Darkvision"

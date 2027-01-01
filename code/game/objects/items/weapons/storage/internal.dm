@@ -91,7 +91,7 @@
 		return 0
 
 	for(var/mob/M in range(1, real_master_item.loc))
-		if (M.s_active == src)
+		if(is_open_for(M))
 			src.close(M)
 	return 1
 
@@ -127,6 +127,10 @@
 /obj/item/storage/internal/skrell/Initialize()
 	. = ..()
 	name = initial(name)
+
+/obj/item/storage/internal/skrell/storage_ui_accessible(mob/user)
+	var/mob/living/carbon/human/H = user
+	return istype(H) && H.get_headtail_storage() == src && ..()
 
 // Helmet Slots
 /obj/item/storage/internal/helmet

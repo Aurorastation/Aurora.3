@@ -385,7 +385,7 @@
 		M.dizziness = max(0, M.dizziness - 5)
 		M.drowsiness = max(0, M.drowsiness - 3)
 		M.sleeping = max(0, M.sleeping - 2)
-		M.intoxication = max(0, (M.intoxication - (removed*0.25)))
+		M.set_intoxication(max(0, (M.intoxication - (removed*0.25))))
 		//copied from coffee
 
 /singleton/reagent/nutriment/coffeegrounds/overdose(var/mob/living/carbon/M, var/alien, var/datum/reagents/holder)
@@ -411,7 +411,7 @@
 		M.dizziness = max(0, M.dizziness - 5)
 		M.drowsiness = max(0, M.drowsiness - 3)
 		M.sleeping = max(0, M.sleeping - 2)
-		M.intoxication = max(0, (M.intoxication - (removed*0.25)))
+		M.set_intoxication(max(0, (M.intoxication - (removed*0.25))))
 		//copied from coffee
 
 /singleton/reagent/nutriment/darkcoffeegrounds/overdose(var/mob/living/carbon/M, var/alien, var/datum/reagents/holder)
@@ -1004,7 +1004,7 @@
 		M.dizziness = max(0, M.dizziness - 5)
 		M.drowsiness = max(0, M.drowsiness - 3)
 		M.sleeping = max(0, M.sleeping - 2)
-		M.intoxication = max(0, (M.intoxication - (removed*0.25)))
+		M.set_intoxication(max(0, (M.intoxication - (removed*0.25))))
 
 /singleton/reagent/drink/coffee/overdose(var/mob/living/carbon/M, var/alien, var/datum/reagents/holder)
 	if(alien != IS_DIONA)

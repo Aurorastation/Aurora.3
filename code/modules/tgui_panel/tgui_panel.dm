@@ -52,7 +52,7 @@
 	window.send_asset(get_asset_datum(/datum/asset/spritesheet/chat))
 	// Other setup
 	request_telemetry()
-	addtimer(CALLBACK(src, PROC_REF(on_initialize_timed_out)), 5 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(on_initialize_timed_out), initialized_at), 5 SECONDS)
 	window.send_message("testTelemetryCommand")
 
 /**
@@ -60,8 +60,9 @@
  *
  * Called when initialization has timed out.
  */
-/datum/tgui_panel/proc/on_initialize_timed_out()
-	// Currently does nothing but sending a message to old chat.
+/datum/tgui_panel/proc/on_initialize_timed_out(attempt)
+	if(attempt != initialized_at || is_ready())
+		return
 	to_target(client, "<span class=\"userdanger\">Failed to load fancy chat, click <a href='byond://?src=[REF(src)];reload_tguipanel=1'>HERE</a> to attempt to reload it.</span>")
 
 /**

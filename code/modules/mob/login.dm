@@ -102,7 +102,8 @@
 	update_client_color(no_animate = TRUE)
 	add_click_catcher()
 
-	if(client) //Should work based on "change_view" but we lack the infrastructure behind to make it useful, for now
+	// Preserve the existing map/chat split on body transfers. A real dock width change fits itself.
+	if(client && !client.toolbar_width)
 		client.attempt_auto_fit_viewport()
 
 	if(isobj(machine))

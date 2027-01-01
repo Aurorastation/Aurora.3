@@ -716,13 +716,8 @@ By design, d1 is the smallest direction and d2 is the highest
 /obj/item/stack/cable_coil/cyborg/can_merge()
 	return TRUE
 
-/obj/item/stack/cable_coil/transfer_to(obj/item/stack/cable_coil/S)
-	if(!istype(S))
-		return
-	if(!can_merge(S))
-		return
-
-	..()
+/obj/item/stack/cable_coil/can_transfer_to(obj/item/stack/target)
+	return istype(target, /obj/item/stack/cable_coil) && can_merge(target) && ..()
 
 /obj/item/stack/cable_coil/use()
 	. = ..()

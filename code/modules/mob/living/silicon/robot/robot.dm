@@ -59,11 +59,7 @@
 	var/overclock_available = FALSE // if the overclock is available for use
 
 	// HUD Stuff
-	var/atom/movable/screen/inv1
-	var/atom/movable/screen/inv2
-	var/atom/movable/screen/inv3
 	var/shown_robot_modules = FALSE //Used to determine whether they have the module menu shown or not
-	var/atom/movable/screen/robot_modules_background
 
 	// Modules and active items
 	var/mod_type = "Default"
@@ -155,9 +151,6 @@
 
 	wires = new(src)
 
-	robot_modules_background = new()
-	robot_modules_background.icon_state = "block"
-	robot_modules_background.layer = HUD_BASE_LAYER
 	updatename(mod_type)
 
 	if(!client)
@@ -366,7 +359,6 @@
 
 	new module_type(src, src) // i have no choice but to do this, due to how funky initialize is
 
-	hands.icon_state = lowertext(mod_type)
 	feedback_inc("cyborg_[lowertext(mod_type)]", 1)
 	updatename()
 	recalculate_synth_capacities()
