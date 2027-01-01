@@ -132,7 +132,8 @@
 	var/custom_model
 
 	if(istype(GLOB.all_species[picked_species], /datum/species/machine))
-		custom_model = tgui_input_text(user, "Enter the name of a custom model name for your examine if desired.", "IPC Custom Model", max_length = 20)
+		custom_model = tgui_input_text(user, "Enter the name of a custom model name for your examine if desired.", "IPC Custom Model", max_length = 20, encode = FALSE)
+		custom_model = copytext_char(trim(replace_characters(custom_model, list("\n" = " ", "\t" = " "))), 1, 21)
 
 	//Spawn in the mob
 	var/mob/living/carbon/human/M = new spawn_mob(GLOB.newplayer_start)

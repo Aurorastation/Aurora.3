@@ -1181,7 +1181,7 @@
 		to_chat(src, SPAN_WARNING("Error: No Tag Found."))
 		return
 	to_chat(src, SPAN_NOTICE("[capitalize_first_letters(tag.name)]:"))
-	to_chat(src, SPAN_NOTICE("<b>Serial Number:</b> [tag.serial_number]"))
+	to_chat(src, SPAN_NOTICE("<b>Serial Number:</b> [html_encode(tag.serial_number)]"))
 	to_chat(src, SPAN_NOTICE("<b>Ownership Status:</b> [tag.ownership_info]"))
 	to_chat(src, SPAN_NOTICE("<b>Citizenship Info:</b> [tag.citizenship_info]"))
 

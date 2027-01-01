@@ -108,7 +108,7 @@
 			var/names = list()
 			for(var/datum/record/general/r in SSrecords.records)
 				names += r.name
-			var/newname = sanitize(tgui_input_list(usr, "Please select name.", "Name select", names, active_record.name))
+			var/newname = tgui_input_list(usr, "Please select name.", "Name select", names, active_record.name)
 			if(!newname)
 				return
 			active_record.name = newname
