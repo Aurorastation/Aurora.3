@@ -331,12 +331,22 @@ SUBSYSTEM_DEF(atlas)
 			return TRUE
 	return FALSE
 
-// Called when there's a fatal, unrecoverable error in mapload. This reboots the server.
+// Called when there's a fatal, unrecoverable error in mapload. This reboots the server (or, in unit tests, fails them and shuts down).
 /world/proc/map_panic(reason)
-	to_chat(world, SPAN_DANGER("Fatal error during map setup, unable to continue! Server will reboot in 60 seconds."))
 	log_subsystem_atlas("-- FATAL ERROR DURING MAP SETUP: [uppertext(reason)] --")
+#if defined(UNIT_TEST)
+	// Rebooting in CI would just fail the mapload again and loop until the job times out,
+	// so fail the unit tests and shut down instead.
+	var/datum/unit_test/UT = SSunit_tests_config?.UT
+	if(!UT)
+		UT = new /datum/unit_test
+	UT.fail("**** !!! Fatal error during map setup: [reason] - shutting down !!! ****", __FILE__, __LINE__)
+	del world
+#else
+	to_chat(world, SPAN_DANGER("Fatal error during map setup, unable to continue! Server will reboot in 60 seconds."))
 	sleep(1 MINUTE)
 	world.Reboot()
+#endif
 
 /// Called to retrieve the name of the station. When short is TRUE, the short name of the station will be provided instead.
 /proc/station_name(var/short = FALSE)

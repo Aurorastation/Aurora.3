@@ -109,6 +109,8 @@ ABSTRACT_TYPE(/atom/movable/screen/new_player)
 		for(var/screen in known_icon_states)
 			if(!LAZYISIN(SSatlas.current_map.lobby_screens, screen))
 				LAZYADD(SSatlas.current_map.lobby_screens, screen)
+	if(SSatlas.current_map.lobby_starmap && SSatlas.current_map.lobby_transitions && !SSatlas.current_sector.sector_lobby_art)
+		SSatlas.current_map.add_lobby_starmap()
 	icon = SSatlas.current_map.lobby_icon
 
 	if(!LAZYLEN(SSatlas.current_map.lobby_screens))

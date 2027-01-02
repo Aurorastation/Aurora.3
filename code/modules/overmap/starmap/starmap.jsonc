@@ -1,0 +1,350 @@
+// Galactic starmap data, shown in the navigation console's Starmap tab, the stargazer hologram and the lobby.
+// Loaded by code/modules/overmap/starmap/starmap.dm
+//
+// Coordinates are 2D, in light-years. Tau Ceti is at [0, 0], +x is trailward (east), +y is coreward (north).
+// Comments (// and /* */) are allowed, trailing commas are NOT.
+//
+// Traced from the Orion Spur community starmap (12-2026 edition).
+{
+	"grid": {
+		// Spacing of minor grid lines, in LY.
+		"spacing": 1,
+		// Every Nth grid line is drawn as a major line, with a coordinate label.
+		"major_every": 5,
+		// Distance rings around the origin, in LY.
+		"rings": [10, 20, 30, 40],
+		// Half-width of the map, in LY; nothing is drawn outside of this.
+		"extent": 50
+	},
+
+	// Optional background image, drawn under everything else.
+	// "image" is the png path from the repo root; x/y are its top-left corner in LY, width/height are in LY.
+	// "opacity" is optional, 1 by default.
+	"background": { "image": "icons/starmap/starmap_background.png", "x": -50, "y": 50, "width": 100, "height": 100, "opacity": 0.4 },
+
+	// Optional darkness over parts of the map, drawn over the background and grid, under everything else.
+	// "edge" darkens everything further than "from" LY from the origin, smoothly up to "opacity" at "to" LY.
+	// "voids" are extra dark patches: at "opacity" within "inner" LY of "pos", fading out by "outer" LY.
+	"vignette": {
+		"edge": { "from": 40, "to": 66, "opacity": 0.65 },
+		"voids": [
+			// Past the Lemurian Sea, where the stars thin out into nothing.
+			{ "pos": [52, -50], "inner": 16, "outer": 36, "opacity": 1 }
+		]
+	},
+
+	// Regions are drawn as closed polygons through "points", in order, so later regions are drawn on top.
+	// "label_at" is optional; the label is put at the average of the points otherwise.
+	// "hatch" is optional; if true, the region is filled with diagonal stripes instead, e.g. for contested space.
+	// "emblem" is optional; an svg drawn over the region, white on transparent, faded out.
+	//   "image" is the svg path from the repo root, x/y are its top-left corner in LY, width/height are in LY,
+	//   and "opacity" is optional, 0.25 by default.
+	// "short_name" is optional; used where space is tight, like the stargazer hologram title.
+	"regions": [
+		{ "id": "coalition", "name": "Coalition of Colonies", "short_name": "Coalition", "color": "#20d890", "label_at": [20.1, 7.3],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_coalition.svg", "x": 19.7, "y": 5.7, "width": 16.7, "height": 9.3 },
+			"points": [[18.2, 25.6], [12.7, 23.5], [12.7, 20.6], [13.8, 14.3], [8.9, 14.0], [6.4, 17.8], [-3.1, 17.6], [-7.4, 16.6], [-7.1, 15.1], [8.7, 11.2], [9.2, 6.2], [8.5, 4.3], [9.3, 1.6], [13.1, 0.5], [13.4, -3.1], [13.0, -6.8], [10.9, -9.0], [10.5, -11.2], [22.6, -13.6], [26.5, -18.4], [27.8, -23.0], [30.2, -25.4], [31.9, -29.0], [35.9, -30.2], [38.5, -28.8], [40.1, -24.3], [37.5, -21.5], [37.3, -13.2], [45.3, -3.8], [43.0, 5.8], [38.1, 13.0], [34.3, 17.6], [28.2, 21.6], [26.3, 24.1]] },
+		{ "id": "sol", "name": "Solarian Alliance", "short_name": "Sol Alliance", "color": "#4a9cff", "label_at": [-12.0, 3.6],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_sol.svg", "x": -18.3, "y": 9.5, "width": 13.0, "height": 9.9 },
+			"points": [[-7.6, 16.6], [-15.7, 15.0], [-19.3, 9.2], [-21.9, 2.7], [-22.0, -4.3], [-21.2, -7.0], [-19.1, -5.7], [-15.5, -5.9], [-12.5, -8.2], [-7.5, -10.0], [-4.9, -10.3], [-2.4, -10.9], [-2.8, -6.2], [-7.5, -5.7], [-8.2, -3.7], [-5.6, 0.1], [-4.1, 3.4], [-1.7, 4.2], [3.4, 5.1], [8.3, 4.5], [9.0, 6.2], [8.4, 11.0], [-7.3, 14.9]] },
+		{ "id": "biesel", "name": "Republic of Biesel", "short_name": "Biesel", "color": "#2e55ff", "label_at": [3.1, -3.7],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_biesel.svg", "x": 1.0, "y": 2.1, "width": 6.9, "height": 8.9 },
+			"points": [[3.4, 4.8], [-3.9, 3.2], [-5.4, 0.0], [-2.5, -6.1], [-2.2, -11.0], [0.6, -11.7], [4.6, -10.0], [10.2, -11.1], [10.7, -8.8], [12.7, -6.7], [13.1, -3.1], [12.8, 0.3], [9.1, 1.4], [8.3, 4.2]] },
+		{ "id": "nralakk", "name": "Nralakk Federation", "short_name": "Nralakk", "color": "#a040ff", "label_at": [-25.5, 9.6],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_nralakk.svg", "x": -40.0, "y": 13.6, "width": 24.1, "height": 12.3 },
+			"points": [[-23.0, 27.3], [-26.4, 26.0], [-27.1, 21.2], [-31.6, 15.9], [-37.5, 11.7], [-38.5, 2.5], [-40.0, -3.4], [-38.8, -6.2], [-30.9, -4.8], [-26.4, -8.4], [-21.4, -7.1], [-22.2, -4.3], [-22.1, 2.8], [-19.5, 9.3], [-15.9, 15.1], [-17.9, 19.2], [-16.9, 24.2]] },
+		{ "id": "hieroaetheria", "name": "Hieroaetheria", "color": "#30c020", "label_at": [-11.9, 24.1],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_hieroaetheria.svg", "x": -12.2, "y": 25.6, "width": 3.7, "height": 5.5 },
+			"points": [[-10.2, 27.3], [-14.2, 25.7], [-14.4, 21.8], [-13.1, 20.1], [-8.7, 19.1], [-6.2, 20.3], [-5.5, 21.9], [-5.4, 23.8]] },
+		{ "id": "golden_deep", "name": "Golden Deep", "color": "#e0a030", "label_at": [5.6, 22.0],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_golden_deep.svg", "x": 4.5, "y": 25.0, "width": 5.0, "height": 4.9 },
+			"points": [[5.6, 29.0], [1.1, 22.5], [2.3, 18.0], [6.4, 18.1], [12.4, 20.6], [12.4, 23.5], [9.9, 26.9]] },
+		{ "id": "tagaloa", "name": "Tagaloa", "color": "#ff6a50", "label_at": [10.2, 16.8],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_tagaloa.svg", "x": 8.8, "y": 18.7, "width": 3.4, "height": 3.0 },
+			"points": [[12.5, 20.4], [6.7, 17.9], [9.0, 14.3], [13.5, 14.5]] },
+		{ "id": "dominia", "name": "Empire of Dominia", "short_name": "Dominia", "color": "#c02828", "label_at": [-18.9, -18.2],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_dominia.svg", "x": -28.4, "y": -11.7, "width": 21.2, "height": 15.8 },
+			"points": [[-18.2, -11.7], [-19.7, -14.0], [-22.5, -13.5], [-26.7, -15.1], [-27.2, -17.9], [-25.5, -19.9], [-28.4, -23.7], [-27.4, -28.3], [-21.6, -31.7], [-18.0, -28.6], [-16.7, -23.8], [-12.9, -24.1], [-12.9, -21.5], [-11.7, -19.0], [-8.5, -18.9], [-7.8, -17.5], [-8.3, -14.1], [-15.1, -13.7]] },
+		{ "id": "elyra", "name": "Republic of Elyra", "short_name": "Elyra", "color": "#f0b020", "label_at": [6.1, -16.1],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_elyra.svg", "x": 5.2, "y": -13.0, "width": 8.4, "height": 7.8 },
+			"points": [[4.6, -10.2], [0.7, -11.9], [-2.9, -14.9], [-2.7, -18.1], [2.9, -21.3], [12.2, -23.7], [15.8, -25.1], [17.4, -23.1], [17.1, -19.6], [19.4, -16.6], [17.2, -12.9]] },
+		{ "id": "hegemony", "name": "Izweski Hegemony", "short_name": "Hegemony", "color": "#d07018", "label_at": [-12.8, -30.2],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_hegemony.svg", "x": -18.2, "y": -20.2, "width": 19.8, "height": 17.5 },
+			"points": [[-8.4, -19.2], [-11.5, -19.3], [-12.7, -21.6], [-12.7, -24.3], [-16.6, -24.0], [-17.8, -28.7], [-17.4, -34.8], [-13.3, -37.7], [-6.9, -37.6], [-3.8, -34.6], [-3.1, -32.4], [-3.7, -29.8], [-6.7, -29.4], [-5.8, -25.7], [-1.1, -26.6], [-0.9, -25.0], [-3.3, -22.6]] },
+		{ "id": "adhomai", "name": "People's Republic of Adhomai", "short_name": "PRA", "color": "#e05a20", "label_at": [7.1, -30.6],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_adhomai.svg", "x": 3.6, "y": -29.8, "width": 5.0, "height": 3.5 },
+			"points": [[7.6, -26.8], [4.0, -28.6], [1.1, -29.3], [-0.9, -31.5], [-0.3, -33.7], [2.3, -35.8], [8.2, -36.1], [13.2, -30.9], [12.0, -27.0]] },
+
+		// Special areas, drawn over the nations around them.
+		{ "id": "pustkowie", "name": "Pustkowie", "color": "#7a90c8", "label_at": [-16.2, -9.3], "hatch": true,
+			"points": [[-19.1, -5.9], [-21.2, -7.1], [-18.3, -11.5], [-15.1, -13.5], [-8.2, -14.0], [-3.0, -14.8], [0.7, -11.8], [-7.5, -10.1], [-12.5, -8.3], [-15.5, -6.0]] },
+		// Warp travel is dangerous or impossible here.
+		{ "id": "hang_tuahs_rest", "name": "Hang Tuah's Rest", "color": "#4a6cff", "label_at": [-5.5, -3.1], "hatch": true,
+			"points": [[-5.5, 0.0], [-8.0, -3.7], [-7.4, -5.5], [-2.6, -6.1]] },
+		{ "id": "gakal_zaal", "name": "Gakal'zaal", "color": "#909090", "label_at": [-4.9, -27.6],
+			"emblem": { "image": "icons/starmap/emblems/starmap_emblem_gakal_zaal.svg", "x": -6.6, "y": -25.8, "width": 5.6, "height": 3.9 },
+			"points": [[-5.6, -26.0], [-6.4, -29.2], [-3.6, -29.6], [-1.5, -29.2], [-1.2, -26.9]] }
+	],
+
+	// Points of interest.
+	// "type" is one of: "planet", "star", "station", "area" (named regions of space, drawn smaller).
+	// For star systems, "name" is the system and "planet" (optional) is its capital world.
+	// "capital" is optional; if true, the POI is a national capital and is drawn as a star.
+	// "region" is optional and must match a region id.
+	"pois": [
+		// Biesel
+		{ "id": "tau_ceti", "name": "Tau Ceti", "planet": "Biesel", "type": "planet", "capital": true, "pos": [0.0, 0.0], "region": "biesel", "desc": "Capital of the Republic of Biesel." },
+		{ "id": "mictlan", "name": "Sankta Tereza", "planet": "Mictlan", "type": "planet", "pos": [10.5, -4.4], "region": "biesel" },
+		{ "id": "port_antillia", "name": "Estrella de las Iselas", "planet": "Port Antillia", "type": "planet", "pos": [0.7, -9.1], "region": "biesel" },
+		{ "id": "sadr", "name": "Sadr", "planet": "Sertão", "type": "planet", "pos": [17.1, -7.2], "region": "coalition" },
+
+		// Sol Alliance
+		{ "id": "sol", "name": "Sol", "type": "planet", "capital": true, "pos": [-11.4, -0.1], "region": "sol", "desc": "Capital of the Solarian Alliance." },
+		{ "id": "eridani", "name": "Epsilon Eridani", "planet": "Eridani I", "type": "planet", "pos": [-9.8, -3.0], "region": "sol" },
+		{ "id": "visegrad", "name": "Danube", "planet": "Visegrad", "type": "planet", "pos": [-8.4, -7.6], "region": "sol" },
+		{ "id": "hang_tuahs_rest", "name": "Hang Tuah's Rest", "type": "planet", "pos": [-6.2, -4.0], "region": "hang_tuahs_rest" },
+		{ "id": "sankt_frederick", "name": "Sankt Frederick", "type": "planet", "pos": [-18.3, -4.6], "region": "sol" },
+		{ "id": "new_hai_phong", "name": "Mau Sang & Tia Sang", "planet": "New Hai Phong", "type": "planet", "pos": [-17.4, -0.5], "region": "sol" },
+		{ "id": "silversun", "name": "Nova Gallia", "planet": "Silversun", "type": "planet", "pos": [-18.5, 5.4], "region": "sol" },
+		{ "id": "lycoris", "name": "Lycoris", "type": "planet", "pos": [-10.4, 7.3], "region": "sol" },
+		{ "id": "lhokgon", "name": "Gangetic", "planet": "Lhokgon", "type": "planet", "pos": [-3.4, 8.5], "region": "sol" },
+		{ "id": "new_atlantica", "name": "New Atlantica", "type": "planet", "pos": [3.5, 9.4], "region": "sol" },
+		{ "id": "san_colette", "name": "Nueva Patria", "planet": "San Colette", "type": "planet", "pos": [-7.5, 12.0], "region": "sol" },
+		{ "id": "new_peoria", "name": "New Peoria", "type": "planet", "pos": [-11.4, 13.5], "region": "sol" },
+		{ "id": "novo_igman", "name": "Novo Igman", "type": "planet", "pos": [-4.5, 11.5], "region": "sol" },
+
+		// Coalition of Colonies
+		{ "id": "konyang", "name": "Haneunim", "planet": "Konyang", "type": "planet", "pos": [-4.5, 15.3], "region": "coalition" },
+		{ "id": "xanu", "name": "Xanu", "planet": "Xanu Prime", "type": "planet", "capital": true, "pos": [29.7, 16.4], "region": "coalition", "desc": "Capital of the Coalition of Colonies." },
+		{ "id": "burzsia", "name": "Burzsia", "type": "planet", "pos": [15.3, 19.1], "region": "coalition" },
+		{ "id": "himeo", "name": "Lintukoto", "planet": "Himeo", "type": "planet", "pos": [23.6, 21.4], "region": "coalition" },
+		{ "id": "gadpathur", "name": "Shpanberg", "planet": "Gadpathur", "type": "planet", "pos": [21.6, 13.4], "region": "coalition" },
+		{ "id": "galatea", "name": "Yggdrasil", "planet": "Galatea", "type": "planet", "pos": [28.0, 11.5], "region": "coalition" },
+		{ "id": "vysoka", "name": "Zeic", "planet": "Vysoka", "type": "planet", "pos": [38.7, 4.5], "region": "coalition" },
+		{ "id": "orezela", "name": "Orezela", "type": "planet", "pos": [20.2, 1.1], "region": "coalition" },
+		{ "id": "tavatimsa", "name": "Tavatimsa", "planet": "Anavatapta", "type": "planet", "pos": [30.0, -2.0], "region": "coalition" },
+		{ "id": "assunzione", "name": "Al-Maqdisi", "planet": "Assunzione", "type": "planet", "pos": [34.8, -24.8], "region": "coalition" },
+		{ "id": "meropis", "name": "Meropis", "type": "planet", "pos": [38.3, -27.2], "region": "coalition" },
+
+		// Golden Deep, Hieroaetheria and Tagaloa
+		{ "id": "pactolus", "name": "Pactolus", "type": "planet", "capital": true, "pos": [5.7, 24.7], "region": "golden_deep" },
+		{ "id": "titans_rapture", "name": "Titan's Rapture", "planet": "Hieroaetheria", "type": "planet", "capital": true, "pos": [-10.4, 22.8], "region": "hieroaetheria", "desc": "Capital of Hieroaetheria." },
+		{ "id": "tagaloa", "name": "Tagaloa", "planet": "Axiom", "type": "planet", "capital": true, "pos": [11.2, 15.4], "region": "tagaloa" },
+
+		// Elyra
+		{ "id": "persepolis", "name": "Tabiti", "planet": "Persepolis", "type": "planet", "capital": true, "pos": [0.0, -16.9], "region": "elyra", "desc": "Capital of the Republic of Elyra." },
+		{ "id": "aemaq", "name": "Al-Wakwak", "planet": "Aemaq", "type": "planet", "pos": [4.9, -12.7], "region": "elyra" },
+		{ "id": "medina", "name": "Jedeed-Isfahan", "planet": "Medina", "type": "planet", "pos": [5.4, -20.1], "region": "elyra" },
+		{ "id": "damascus_ii", "name": "Al-Rashid", "planet": "Damascus II", "type": "planet", "pos": [12.6, -15.7], "region": "elyra" },
+		{ "id": "bursa", "name": "Alaz-Khan", "planet": "Bursa", "type": "planet", "pos": [15.5, -20.6], "region": "elyra" },
+
+		// Hegemony
+		{ "id": "moghes", "name": "Uueoa-Esa", "planet": "Moghes", "type": "planet", "capital": true, "pos": [-9.4, -23.6], "region": "hegemony", "desc": "Capital of the Izweski Hegemony." },
+		{ "id": "iroue", "name": "Iroue", "type": "planet", "pos": [-9.9, -19.5], "region": "hegemony" },
+		{ "id": "kirinyaga", "name": "Kirinyaga", "type": "planet", "pos": [-4.5, -19.6] },
+		{ "id": "gwim_zala", "name": "Gwim'zala", "type": "planet", "pos": [-2.5, -25.3], "region": "hegemony" },
+		{ "id": "gakal_zaal", "name": "Gakal'zaal", "type": "planet", "pos": [-4.0, -28.1], "region": "gakal_zaal" },
+		{ "id": "sakeki", "name": "Sakeki", "type": "planet", "pos": [-4.3, -31.1], "region": "hegemony" },
+		{ "id": "reztek_iii", "name": "Reztek III", "type": "planet", "pos": [-11.5, -27.2], "region": "hegemony" },
+		{ "id": "gekhi", "name": "Gekhi", "type": "planet", "pos": [-16.4, -25.3], "region": "hegemony" },
+		{ "id": "klax_main", "name": "K'lax Main", "type": "planet", "pos": [-11.5, -33.4], "region": "hegemony" },
+
+		// Adhomai
+		{ "id": "adhomai", "name": "S'rand'marr", "planet": "Adhomai", "type": "planet", "capital": true, "pos": [5.4, -32.6], "region": "adhomai", "desc": "Capital of the People's Republic of Adhomai." },
+		{ "id": "hro_zamal", "name": "Nrrahrahul", "planet": "Hro'zamal", "type": "planet", "pos": [1.6, -32.5], "region": "adhomai" },
+		{ "id": "marrkahal", "name": "Mak'sanhal", "planet": "Marrkahal", "type": "planet", "pos": [11.1, -30.1], "region": "adhomai" },
+
+		// Dominia
+		{ "id": "moroz", "name": "Mira Sancta", "planet": "Moroz", "type": "planet", "capital": true, "pos": [-23.5, -22.2], "region": "dominia", "desc": "Capital of the Empire of Dominia." },
+		{ "id": "sun_reach", "name": "Mithra", "planet": "Sun Reach", "type": "planet", "pos": [-16.4, -15.9], "region": "dominia" },
+		{ "id": "caria", "name": "Paegilini", "planet": "Caria", "type": "planet", "pos": [-13.1, -15.6], "region": "dominia" },
+		{ "id": "chaldea", "name": "Chaldea", "type": "planet", "pos": [-9.2, -15.9], "region": "dominia" },
+		{ "id": "hyrcania", "name": "Hyrcania", "type": "planet", "pos": [-9.2, -18.1], "region": "dominia" },
+		{ "id": "xiang_xia", "name": "Xiang Xia", "type": "planet", "pos": [-13.0, -18.6], "region": "dominia" },
+		{ "id": "novi_jadran", "name": "Alatyr", "planet": "Novi Jadran", "type": "planet", "pos": [-17.3, -20.5], "region": "dominia" },
+		{ "id": "zhurong", "name": "Zhurong", "type": "planet", "pos": [-20.1, -25.1], "region": "dominia" },
+		{ "id": "alterim_balteulis", "name": "Alterim Balteulis", "type": "planet", "pos": [-23.8, -18.9], "region": "dominia" },
+		{ "id": "alterim_obrirava", "name": "Alterim Obrirava", "type": "planet", "pos": [-23.4, -25.5], "region": "dominia" },
+
+		// Nralakk
+		{ "id": "qerrbalak", "name": "Nralakk", "planet": "Qerrbalak", "type": "planet", "capital": true, "pos": [-31.4, 2.0], "region": "nralakk", "desc": "Capital of the Nralakk Federation." },
+		{ "id": "aweiji", "name": "Roanuae", "planet": "Aweiji", "type": "planet", "pos": [-27.3, 3.5], "region": "nralakk" },
+		{ "id": "glorashi", "name": "Glorashi", "planet": "Diulszi", "type": "planet", "pos": [-26.0, -1.0], "region": "nralakk" },
+		{ "id": "treq", "name": "Treq", "planet": "Yub'fungop", "type": "planet", "pos": [-25.8, -6.0], "region": "nralakk" },
+		{ "id": "aliose", "name": "Aliose", "type": "planet", "pos": [-33.8, 2.7], "region": "nralakk" },
+		{ "id": "deadspace_spine", "name": "Deadspace Spine", "type": "planet", "pos": [-34.6, -2.9], "region": "nralakk" },
+		{ "id": "ghialok", "name": "Ghialok", "type": "planet", "pos": [-32.6, 8.3], "region": "nralakk" },
+		{ "id": "pluat", "name": "Pluat", "planet": "Ogā-Sivqawi", "type": "planet", "pos": [-25.9, 13.1], "region": "nralakk" },
+		{ "id": "tri_qyu", "name": "Tri'qyu", "type": "planet", "pos": [-29.4, 15.6], "region": "nralakk" },
+		{ "id": "qelpi", "name": "Q'elpi", "planet": "Wesi'ippitaq", "type": "planet", "pos": [-19.9, 16.0], "region": "nralakk" },
+		{ "id": "xrim", "name": "Qux'xrim", "planet": "Xrim", "type": "planet", "pos": [-19.3, 22.0], "region": "nralakk" },
+
+		// Named areas of space.
+		{ "id": "tau_ceti_sector", "name": "Tau Ceti Sector", "type": "area", "pos": [4.2, 2.2], "region": "biesel" },
+		{ "id": "corporate_reconstruction_zone", "name": "Corporate Reconstruction Zone", "type": "area", "pos": [5.8, -7.3], "region": "biesel" },
+		{ "id": "valley_hale", "name": "Valley Hale", "type": "area", "pos": [9.1, -11.8] },
+		{ "id": "weeping_stars", "name": "Weeping Stars", "type": "area", "pos": [23.1, 5.7], "region": "coalition" },
+		{ "id": "gesers_stars", "name": "Geser's Stars", "type": "area", "pos": [37.8, 7.1], "region": "coalition" },
+		{ "id": "libertys_cradle", "name": "Liberty's Cradle", "type": "area", "pos": [23.6, 18.2], "region": "coalition" },
+		{ "id": "lights_edge", "name": "Light's Edge", "type": "area", "pos": [31.9, -18.4] },
+		{ "id": "lemurian_sea", "name": "Lemurian Sea", "type": "area", "pos": [41.8, -42.5] },
+		{ "id": "orions_scar", "name": "Orion's Scar", "type": "area", "pos": [21.2, -28.0] },
+		{ "id": "badlands", "name": "Badlands", "type": "area", "pos": [3.1, -23.9] },
+		{ "id": "sparring_sea", "name": "Sparring Sea", "type": "area", "pos": [-5.1, -17.6] },
+		{ "id": "jewel_worlds", "name": "Jewel Worlds", "type": "area", "pos": [-11.7, 1.1], "region": "sol" },
+		{ "id": "northern_reaches", "name": "Northern Reaches", "type": "area", "pos": [-8.6, 9.5], "region": "sol" },
+		{ "id": "southern_reaches", "name": "Southern Reaches", "type": "area", "pos": [-13.0, -4.9], "region": "sol" },
+		{ "id": "the_clash", "name": "The Clash", "type": "area", "pos": [-13.1, 17.6] },
+		{ "id": "the_core", "name": "The Core", "type": "area", "pos": [-31.5, 3.9], "region": "nralakk" },
+		{ "id": "dependencies", "name": "Dependencies", "type": "area", "pos": [-22.7, 2.1], "region": "nralakk" },
+		{ "id": "the_traverse", "name": "The Traverse", "type": "area", "pos": [-26.6, 11.5], "region": "nralakk" },
+		{ "id": "northern_estuaries", "name": "Northern Estuaries", "type": "area", "pos": [-22.6, 20.3], "region": "nralakk" },
+		{ "id": "southern_estuaries", "name": "Southern Estuaries", "type": "area", "pos": [-26.9, -4.4], "region": "nralakk" },
+		{ "id": "imperial_core", "name": "Imperial Core", "type": "area", "pos": [-22.6, -23.9], "region": "dominia" },
+		{ "id": "arusha", "name": "Arusha", "type": "area", "pos": [13.8, 25.5] },
+		{ "id": "crescent_expanse", "name": "Crescent Expanse", "type": "area", "pos": [-1.9, 26.1] },
+		{ "id": "baltian", "name": "Baltian", "type": "area", "pos": [-2.6, -38.1] },
+		{ "id": "zezuran", "name": "Zezuran", "type": "area", "pos": [-38.7, -23.0] },
+		{ "id": "deadspace_spine_area", "name": "Deadspace Spine", "type": "area", "pos": [-40.0, -0.3] },
+		{ "id": "norma_frontier", "name": "Norma Frontier", "type": "area", "pos": [15.6, 38.7] },
+		{ "id": "scutum_frontier", "name": "Scutum Frontier", "type": "area", "pos": [-17.5, 32.6] }
+	],
+
+	// Travel routes between POIs.
+	// "from" and "to" are POI ids; "to" can instead be a position [x, y] in LY, for routes leading off the map.
+	// "type" is one of:
+	//   "warp" (default) - regular warp route
+	//   "frontier" - warp route into unexplored or unclaimed space, leading off the map
+	//   "bluespace" - bluespace-only route, warp travel is dangerous or impossible
+	//   "gate" - bluespace gate connection
+	"lanes": [
+		{ "from": "tau_ceti", "to": "port_antillia" },
+		{ "from": "mictlan", "to": "tau_ceti" },
+		{ "from": "xanu", "to": "burzsia" },
+		{ "from": "tau_ceti", "to": "lhokgon" },
+		{ "from": "new_atlantica", "to": "lhokgon" },
+		{ "from": "new_peoria", "to": "san_colette" },
+		{ "from": "lhokgon", "to": "san_colette" },
+		{ "from": "novo_igman", "to": "san_colette" },
+		{ "from": "lycoris", "to": "san_colette" },
+		{ "from": "sol", "to": "lycoris" },
+		{ "from": "new_hai_phong", "to": "sol" },
+		{ "from": "eridani", "to": "sol" },
+		{ "from": "sankt_frederick", "to": "new_hai_phong" },
+		{ "from": "visegrad", "to": "eridani" },
+		{ "from": "sun_reach", "to": "visegrad" },
+		{ "from": "hyrcania", "to": "chaldea" },
+		{ "from": "caria", "to": "chaldea" },
+		{ "from": "sun_reach", "to": "caria" },
+		{ "from": "novi_jadran", "to": "sun_reach" },
+		{ "from": "caria", "to": "xiang_xia" },
+		{ "from": "moroz", "to": "novi_jadran" },
+		{ "from": "zhurong", "to": "moroz" },
+		{ "from": "alterim_obrirava", "to": "moroz" },
+		{ "from": "alterim_balteulis", "to": "moroz" },
+		{ "from": "hyrcania", "to": "kirinyaga" },
+		{ "from": "persepolis", "to": "kirinyaga" },
+		{ "from": "iroue", "to": "hyrcania" },
+		{ "from": "reztek_iii", "to": "moghes" },
+		{ "from": "gwim_zala", "to": "moghes" },
+		{ "from": "klax_main", "to": "reztek_iii" },
+		{ "from": "sakeki", "to": "reztek_iii" },
+		{ "from": "gakal_zaal", "to": "gwim_zala" },
+		{ "from": "hro_zamal", "to": "adhomai" },
+		{ "from": "marrkahal", "to": "adhomai" },
+		{ "from": "sakeki", "to": "hro_zamal" },
+		{ "from": "sol", "to": "silversun" },
+		{ "from": "glorashi", "to": "new_hai_phong" },
+		{ "from": "qerrbalak", "to": "glorashi" },
+		{ "from": "aliose", "to": "qerrbalak" },
+		{ "from": "deadspace_spine", "to": "qerrbalak" },
+		{ "from": "aweiji", "to": "qerrbalak" },
+		{ "from": "ghialok", "to": "aliose" },
+		{ "from": "pluat", "to": "ghialok" },
+		{ "from": "tri_qyu", "to": "pluat" },
+		{ "from": "qelpi", "to": "pluat" },
+		{ "from": "xrim", "to": "qelpi" },
+		{ "from": "treq", "to": "glorashi" },
+		{ "from": "aemaq", "to": "port_antillia" },
+		{ "from": "persepolis", "to": "aemaq" },
+		{ "from": "sadr", "to": "mictlan" },
+		{ "from": "orezela", "to": "sadr" },
+		{ "from": "gadpathur", "to": "galatea" },
+		{ "from": "xanu", "to": "galatea" },
+		{ "from": "tagaloa", "to": "gadpathur" },
+		{ "from": "konyang", "to": "tagaloa" },
+		{ "from": "burzsia", "to": "tagaloa" },
+		{ "from": "himeo", "to": "xanu" },
+		{ "from": "pactolus", "to": "tagaloa" },
+		{ "from": "titans_rapture", "to": "xrim" },
+		{ "from": "konyang", "to": "pactolus" },
+		{ "from": "titans_rapture", "to": "pactolus" },
+		{ "from": "galatea", "to": "vysoka" },
+		{ "from": "orezela", "to": "vysoka" },
+		{ "from": "assunzione", "to": "vysoka" },
+		{ "from": "assunzione", "to": "meropis" },
+		{ "from": "hang_tuahs_rest", "to": "visegrad" },
+		{ "from": "san_colette", "to": "konyang" },
+		{ "from": "gadpathur", "to": "xanu" },
+		{ "from": "assunzione", "to": "marrkahal" },
+		{ "from": "sankt_frederick", "to": "visegrad" },
+		{ "from": "silversun", "to": "new_hai_phong" },
+		{ "from": "pluat", "to": "aweiji" },
+		{ "from": "ghialok", "to": "aweiji" },
+		{ "from": "glorashi", "to": "silversun" },
+		{ "from": "deadspace_spine", "to": "treq" },
+		{ "from": "alterim_balteulis", "to": "treq" },
+		{ "from": "sankt_frederick", "to": "treq" },
+		{ "from": "aliose", "to": "deadspace_spine" },
+		{ "from": "pluat", "to": "silversun" },
+		{ "from": "aweiji", "to": "silversun" },
+		{ "from": "glorashi", "to": "aweiji" },
+		{ "from": "new_peoria", "to": "qelpi" },
+		{ "from": "gakal_zaal", "to": "hro_zamal" },
+		{ "from": "burzsia", "to": "pactolus" },
+		{ "from": "mictlan", "to": "orezela" },
+		{ "from": "galatea", "to": "orezela" },
+		{ "from": "iroue", "to": "moghes" },
+		{ "from": "tavatimsa", "to": "vysoka" },
+		{ "from": "orezela", "to": "tavatimsa" },
+		{ "from": "galatea", "to": "tavatimsa" },
+		{ "from": "sadr", "to": "tavatimsa" },
+		{ "from": "assunzione", "to": "tavatimsa" },
+		{ "from": "zhurong", "to": "gekhi" },
+		{ "from": "reztek_iii", "to": "gekhi" },
+		{ "from": "hang_tuahs_rest", "to": "port_antillia" },
+
+		{ "from": "titans_rapture", "to": [-6.8, 27.5], "type": "frontier" },
+		{ "from": "pactolus", "to": [4.3, 28.3], "type": "frontier" },
+		{ "from": "bursa", "to": [18.0, -23.3], "type": "frontier" },
+		{ "from": "assunzione", "to": [33.1, -28.2], "type": "frontier" },
+		{ "from": "marrkahal", "to": [16.3, -30.2], "type": "frontier" },
+		{ "from": "himeo", "to": [20.4, 26.6], "type": "frontier" },
+		{ "from": "tri_qyu", "to": [-34.3, 18.0], "type": "frontier" },
+		{ "from": "deadspace_spine", "to": [-39.0, -3.2], "type": "frontier" },
+		{ "from": "alterim_balteulis", "to": [-27.9, -19.8], "type": "frontier" },
+		{ "from": "klax_main", "to": [-13.1, -35.3], "type": "frontier" },
+		{ "from": "meropis", "to": [39.7, -27.9], "type": "frontier" },
+		{ "from": "vysoka", "to": [43.1, 6.9], "type": "frontier" },
+		{ "from": "assunzione", "to": [39.1, -24.2], "type": "frontier" },
+		{ "from": "adhomai", "to": [6.1, -37.8], "type": "frontier" },
+		{ "from": "xrim", "to": [-22.3, 28.0], "type": "frontier" },
+
+		{ "from": "medina", "to": "persepolis", "type": "bluespace" },
+		{ "from": "damascus_ii", "to": "medina", "type": "bluespace" },
+		{ "from": "bursa", "to": "damascus_ii", "type": "bluespace" },
+		{ "from": "assunzione", "to": "bursa", "type": "bluespace" },
+		{ "from": "tagaloa", "to": "orezela", "type": "bluespace" },
+		{ "from": "adhomai", "to": "persepolis", "type": "bluespace" },
+		{ "from": "moghes", "to": "persepolis", "type": "bluespace" },
+		{ "from": "eridani", "to": "persepolis", "type": "bluespace" },
+		{ "from": "orezela", "to": "assunzione", "type": "bluespace" },
+
+		{ "from": "konyang", "to": "tau_ceti", "type": "gate" },
+		{ "from": "persepolis", "to": "tau_ceti", "type": "gate" },
+		{ "from": "sol", "to": "qerrbalak", "type": "gate" },
+		{ "from": "konyang", "to": "xanu", "type": "gate" },
+		{ "from": "qerrbalak", "to": "konyang", "type": "gate" },
+		{ "from": "adhomai", "to": "tau_ceti", "type": "gate" }
+	]
+}

@@ -1,6 +1,7 @@
 //Orion's Scar
 /datum/space_sector/orions_scar
 	name = SECTOR_ORIONS_SCAR
+	starmap_location = "orions_scar"
 	description = "Orion's Scar is named for the higher density streak of stars running along a rough line thirty light years long, forming a bright scar across the stars, especially for those viewing from the Spur's most rimward planets. The area closer to the nations of the Spur is only sparsely populated, and many local powers look to it for future colonization."
 	skybox_icon = "orions_scar"
 	starlight_color = "#101544"
