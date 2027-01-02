@@ -47,7 +47,7 @@ Exercise Verbs
 	matrix.Turn(270)
 	transform = matrix
 
-	while(species.has_stamina_for_pushup(src))
+	while(species.has_stamina_for_exertion(src))
 		if(!can_do_pushup())
 			stop_pushups()
 			return
@@ -87,7 +87,7 @@ Exercise Verbs
 			to_chat(src, SPAN_WARNING("You can't do pushups with missing limbs."))
 			return FALSE
 
-	if(!species.has_stamina_for_pushup(src))
+	if(!species.has_stamina_for_exertion(src))
 		to_chat(src, SPAN_WARNING("You feel far too weak to do a pushup!"))
 		return FALSE
 

@@ -20,6 +20,10 @@
 
 	var/use_space_appearance = TRUE
 
+/turf/space/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Drag yourself onto adjacent space beside a wall, or click the wall with Grab intent to hold on. Use the movement keys to follow the wall without slipping. Move directly away from it to push off, or drop the grip to let go."
+
 /turf/space/feedback_hints(mob/user, distance, is_adjacent)
 	. = ..()
 	if(SSatlas.current_map.use_overmap && user.GetComponent(PILOT_SPACECRAFT_SKILL_COMPONENT)?.skill_level == SKILL_LEVEL_PROFESSIONAL && user.a_intent == I_HELP)

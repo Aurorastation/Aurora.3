@@ -48,10 +48,10 @@
 			return 1
 
 	if(ishuman(user) && user.a_intent == I_GRAB)
-		var/mob/living/carbon/human/H = user
-		if(H.can_climb_to(UP, src))
-			H.climb(UP, src)
-			return
+		var/mob/living/carbon/human/climber = user
+		if(!climber.wall_grip)
+			climber.climb(NONE, src)
+		return
 
 	if(user.a_intent != I_HELP || rotting)
 		try_touch(user, rotting)

@@ -53,6 +53,11 @@
 	var/mob/living/leaner = dropped
 	var/can_lean = TRUE
 
+	if(ishuman(leaner))
+		var/mob/living/carbon/human/human = leaner
+		if(human.wall_grip)
+			return COMPONENT_CANCEL_MOUSEDROPPED_ONTO
+
 	if (HAS_TRAIT_FROM(leaner, TRAIT_UNDENSE, TRAIT_LEANING))
 		return
 

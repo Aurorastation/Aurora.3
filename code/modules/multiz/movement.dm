@@ -103,6 +103,15 @@
 		if(!(src in mech.pilots) || incapacitated())
 			return FALSE
 		return mech.zMove(direction)
+	if(eyeobj)
+		return ..()
+	if(wall_grip)
+		return climb(direction, direction == UP ? wall_grip.wall : wall_grip.opening)
+	// From a solid ledge the descent starts through the opening in front of us.
+	if(direction == DOWN && istype(loc, /turf/simulated/floor) && has_gravity(loc) && !incorporeal_move && !(movement_type & FLYING))
+		var/turf/edge = get_step(src, dir)
+		if(isopenturf(edge) && edge.needs_wall_grip(src))
+			return climb(DOWN, edge)
 	return ..()
 
 /mob/living/heavy_vehicle/zMove(direction)
@@ -177,102 +186,6 @@
 		if(T.density)
 			if(Check_Shoegrip(FALSE))
 				return TRUE
-
-/// Check the vertical passage beside a wall separately from the landing above/below it.
-/mob/living/carbon/human/proc/can_climb_to(direction, turf/source)
-	if(!isturf(loc) || !source || source.z != z || get_dist(src, source) > 1 || (direction != UP && direction != DOWN))
-		return FALSE
-	var/turf/start = direction == UP ? get_turf(src) : source
-	var/turf/passage = direction == UP ? GET_TURF_ABOVE(start) : GET_TURF_BELOW(start)
-	var/turf/destination = direction == UP ? GET_TURF_ABOVE(source) : passage
-	if(!passage || !destination || destination.density)
-		return FALSE
-	if(!start.CanZPass(src, direction, climbing = TRUE) || !passage.CanZPass(src, direction, climbing = TRUE))
-		return FALSE
-	for(var/obj/O in destination)
-		if(!O.density)
-			continue
-		// Climbable borders are part of the edge being scaled, rather than a solid obstruction.
-		var/obj/structure/S = O
-		if(istype(S) && S.climbable && (S.atom_flags & ATOM_FLAG_CHECKS_BORDER))
-			continue
-		return FALSE
-	return TRUE
-
-/mob/living/carbon/human/proc/climb(var/direction, var/turf/source, var/climb_bonus)
-	var/turf/destination
-	if(direction == UP)
-		destination = GET_TURF_ABOVE(source)
-	else
-		destination = GET_TURF_BELOW(source)
-
-	if(!destination)
-		return
-
-	if(stat || paralysis || stunned || weakened || lying || restrained() || buckled_to)
-		return
-
-	if(!can_climb_to(direction, source))
-		to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
-		return
-
-	visible_message(SPAN_NOTICE("The [src] begins to climb [(direction == UP) ? "upwards" : "downwards"]."),
-		SPAN_NOTICE("You begin to climb [(direction == UP) ? "upwards" : "downwards"]."))
-	var/climb_chance = 50
-	var/climb_speed = 45 SECONDS
-	var/will_succeed = FALSE
-	var/turf/stack_turf = get_turf(src) //turf upon which obejcts must be stacked upon to gain vantage
-	var/speed_bonus = 0
-	if(direction == DOWN)
-		stack_turf = destination
-
-	if(species && !species.natural_climbing)
-		for(var/obj/O in stack_turf)
-			if(O.w_class >= 4.0 || O.anchored) //if an object is anchored it's stable footing
-				climb_chance = min(100, climb_chance + O.w_class) //large items increase your reach
-				speed_bonus = min(15, speed_bonus + 1)
-			else
-				climb_chance = max(0, climb_chance - O.w_class) //small items destabilize your footing
-				speed_bonus = max(0, speed_bonus - 1)
-		if(climb_bonus)
-			climb_chance = min(100, climb_chance + climb_bonus)
-	else
-		climb_chance = 100
-
-	if(species && species.climb_coeff)
-		climb_speed = round(max(1, (species.climb_coeff * climb_speed) - speed_bonus), 1)
-	climb_speed = get_conditioning_action_delay(climb_speed)
-
-	if(prob(climb_chance))
-		will_succeed = TRUE
-
-	if(do_after(src, climb_speed))
-		if(!can_climb_to(direction, source))
-			to_chat(src, SPAN_NOTICE("There is something obstructing your destination!"))
-			return
-		if(will_succeed)
-			visible_message(SPAN_NOTICE("\The [src] climbs [(direction == UP) ? "upwards" : "downwards"]."),
-				SPAN_NOTICE("You climb [(direction == UP) ? "upwards" : "downwards"]."))
-			forceMove(destination)
-			return
-		else
-			visible_message(SPAN_WARNING("\The [src] slips and falls as they climb [(direction == UP) ? "upwards" : "downwards"]!"),
-				SPAN_DANGER("You slip and fall as you climb [(direction == UP) ? "upwards" : "downwards"]!"))
-			if(direction == DOWN)
-				Move(destination)
-			fall_impact(1, damage_mod = min(1, max(0.2, ((100-climb_chance)/100) - 0.2)))
-
-/mob/living/carbon/human/proc/climb_check(var/success, var/climb_chance, var/speed, var/direction, var/turf/destination) //purely for immersion and variety
-	if((last_special < world.time) && !success) //if you will succeed you can't fail
-		last_special = world.time + speed/10
-		if(prob(100 - climb_chance)) //The worse you are the sooner you'll fail.
-			visible_message(SPAN_WARNING("\The [src] slips and falls as they climb [(direction == UP) ? "upwards" : "downwards"]!"),
-				SPAN_DANGER("You slip and fall as you climb [(direction == UP) ? "upwards" : "downwards"]!"))
-			if(direction == DOWN)
-				Move(destination)
-			fall_impact(1, damage_mod = min(1, max(0.2, ((100-climb_chance)/100) - 0.2)))
-			return 0
-	return 1
 
 /mob/living/silicon/robot/can_ztravel(var/direction)
 	if(incapacitated() || (stat == DEAD))
@@ -355,11 +268,7 @@
 	if(is_supported_by_holder(dest))
 		return FALSE
 
-	// Lattices, ladders, and stairs stop things from falling.
-	if(locate(/obj/structure/lattice, dest) || locate(/obj/structure/stairs, dest))
-		return FALSE
-
-	if(ismob(src) && locate(/obj/structure/ladder, dest)) //hmmm how is this locker just floating here?
+	if(dest.has_footing(src))
 		return FALSE
 
 	// The var/climbers API is implemented here.

@@ -84,8 +84,11 @@
 
 		handle_fever()
 
-		//Handles regenerating stamina if we have sufficient air and no oxyloss
-		handle_stamina(shock_value)
+		// Holding a wall consumes stamina in place of normal recovery.
+		if(wall_grip)
+			wall_grip.maintain_grip(seconds_per_tick)
+		else
+			handle_stamina(shock_value)
 
 		if (is_diona())
 			diona_handle_light(DS)

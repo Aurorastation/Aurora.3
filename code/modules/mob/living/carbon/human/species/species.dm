@@ -178,9 +178,9 @@
 	var/eyes_are_impermeable = FALSE
 	/// Used in resist.dm to check if they can break hand/leg cuffs
 	var/break_cuffs = FALSE
-	/// If true, the species always succeeds at climbing.
+	/// Natural climbers can traverse reinforced walls regardless of Conditioning.
 	var/natural_climbing = FALSE
-	/// The coefficient to the climbing speed of the individual = 60 SECONDS * climb_coeff
+	/// Multiplier on the time needed to climb a wall or move along it.
 	var/climb_coeff = 1.25
 
 	/// The species' default grab type.
@@ -1100,13 +1100,13 @@
 /datum/species/proc/can_double_fireman_carry()
 	return FALSE
 
-/datum/species/proc/has_stamina_for_pushup(var/mob/living/carbon/human/human)
+/datum/species/proc/has_stamina_for_exertion(mob/living/carbon/human/human)
 	return human.stamina > (human.max_stamina / 10)
 
 /datum/species/proc/drain_stamina(var/mob/living/carbon/human/human, var/stamina_cost)
 	SEND_SIGNAL(human, COMSIG_STAMINA_DRAIN_MODIFIERS, &stamina_cost)
-	human.stamina -= human.get_stamina_cost(stamina_cost)
-	human.hud_used.move_intent.update_move_icon(human)
+	human.stamina = max(0, human.stamina - human.get_stamina_cost(stamina_cost))
+	human.hud_used?.move_intent?.update_move_icon(human)
 
 /datum/species/proc/handle_middle_mouse_click(var/atom/target)
 	return

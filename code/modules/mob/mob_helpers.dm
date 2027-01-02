@@ -1452,19 +1452,10 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 		else
 			layer = G.grabber.layer + (G.grabber.dir == NORTH ? -0.01 : 0.01)
 
-/**
- * If you ever want to change how a mob offsets by default, you MUST add the offset
- * changes to this proc and call it from your new feature code. This prevents conflicting
- * animations and offsets from getting weird and ovewriting each other.
- */
-/mob/reset_offsets(var/anim_time = 2)
-	var/last_pixel_x = pixel_x
-	var/last_pixel_y = pixel_y
-	var/last_pixel_z = pixel_z
-
+/// Rebuild the pose from the mob's defaults so repeated resets never stack offsets.
+/mob/reset_offsets(anim_time = 2)
 	var/new_pixel_x = default_pixel_x + pixel_shift_x
 	var/new_pixel_y = default_pixel_y + pixel_shift_y
-	var/new_pixel_z = default_pixel_z + surface_elevation
 
 	if(isturf(loc))
 		// One grip owns the pose: carry, then same-tile hold, then strongest shift.
@@ -1481,13 +1472,20 @@ GLOBAL_LIST_INIT(organ_rel_size, list(
 				new_pixel_y += grab.current_grab.shift
 			new_pixel_y += grab.current_grab.shift_y
 
-	if(last_pixel_x != new_pixel_x || last_pixel_y != new_pixel_y || last_pixel_z != new_pixel_z)
-		if(anim_time > 0)
-			animate(src, pixel_x = new_pixel_x, pixel_y = new_pixel_y, pixel_z = new_pixel_z, anim_time, 1, (LINEAR_EASING|EASE_IN))
-		else
-			pixel_x = new_pixel_x
-			pixel_y = new_pixel_y
-			pixel_z = new_pixel_z
+	apply_pixel_offsets(new_pixel_x, new_pixel_y, default_pixel_z + surface_elevation, anim_time)
+
+/// Subtypes add their offsets before calling parent so the whole pose animates once.
+/mob/proc/apply_pixel_offsets(new_pixel_x, new_pixel_y, new_pixel_z, anim_time)
+	PROTECTED_PROC(TRUE)
+	SHOULD_CALL_PARENT(TRUE)
+	if(pixel_x == new_pixel_x && pixel_y == new_pixel_y && pixel_z == new_pixel_z)
+		return
+	if(anim_time > 0)
+		animate(src, pixel_x = new_pixel_x, pixel_y = new_pixel_y, pixel_z = new_pixel_z, anim_time, 1, (LINEAR_EASING|EASE_IN))
+	else
+		pixel_x = new_pixel_x
+		pixel_y = new_pixel_y
+		pixel_z = new_pixel_z
 
 /**
  * Returns the maximum mass, in kilograms, that this mob can comfortably lift.

@@ -1,0 +1,4 @@
+author: geeves
+delete-after: True
+changes:
+  - rscadd: "Added wall-climbing and wall-clinging from Azure Peak. Also added it for 0g / space traversal, to prevent slipping."

@@ -19,6 +19,10 @@
 	var/pixel_shift_x = 0
 	var/pixel_shift_y = 0
 
+/mob/living/carbon/human/shift_pixels(direction)
+	if(!wall_grip)
+		return ..()
+
 /mob/living/carbon/proc/shift_pixels(direction)
 	if(!isturf(loc) || buckled_to || lying || resting || !canmove || incapacitated() || length(pinned) || length(grabbed_by) || length(get_active_grabs()) || HAS_TRAIT(src, TRAIT_LEANING))
 		return
