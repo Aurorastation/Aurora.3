@@ -21,6 +21,20 @@
 			tag.modify_tag_data(TRUE)
 	return 1
 
+/// Apply a height from the appearance changer, including the body's protected limb overlays.
+/mob/living/carbon/human/proc/change_height(new_height)
+	if(!isnum(new_height))
+		return FALSE
+
+	new_height = clamp(round(new_height), species.height_min, species.height_max)
+	if(height == new_height)
+		return FALSE
+
+	height = new_height
+	if(height_offset != species.get_height_offset(height))
+		update_body()
+	return TRUE
+
 /mob/living/carbon/human/proc/change_gender(var/set_gender, var/ignore_gender_check = FALSE)
 	if(gender == set_gender && !ignore_gender_check)
 		return

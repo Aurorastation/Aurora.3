@@ -1502,6 +1502,11 @@
 		holder_type = null
 
 	species = GLOB.all_species[new_species]
+	if(species.spawn_flags & CAN_JOIN)
+		height = species.sanitize_height(height)
+	else if(!height)
+		height = species.species_height
+
 	if(get_hearing_sensitivity())
 		add_verb(src, /mob/living/carbon/human/proc/listening_close)
 	else

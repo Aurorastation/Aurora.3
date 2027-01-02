@@ -51,6 +51,11 @@ type FormField = {
   actions?: PreferenceAction[];
   color?: string;
   font?: string;
+  height_steps?: {
+    offset: number;
+    shorter: number | null;
+    taller: number | null;
+  };
   href?: string;
   inline_actions?: boolean;
   label: string;
@@ -1032,6 +1037,48 @@ export const CharacterSetup = () => {
     </Box>
   );
 
+  const renderHeightSteps = (
+    item: FormPreferenceItem,
+    { offset, shorter, taller }: NonNullable<FormField['height_steps']>,
+  ) => (
+    <Box inline ml={1} verticalAlign="middle">
+      <Stack align="center">
+        <Stack.Item>
+          <Button
+            compact
+            aria-label="Decrease sprite height"
+            disabled={shorter === null}
+            icon="chevron-left"
+            tooltip={
+              shorter === null
+                ? 'Minimum sprite height'
+                : `Jump to ${shorter} cm`
+            }
+            onClick={() => sendPreferenceAction(item, 'height_step', -1)}
+          />
+        </Stack.Item>
+        <Stack.Item>
+          <Box textAlign="center" width="3.5em">
+            {offset > 0 ? '+' : ''}
+            {offset} px
+          </Box>
+        </Stack.Item>
+        <Stack.Item>
+          <Button
+            compact
+            aria-label="Increase sprite height"
+            disabled={taller === null}
+            icon="chevron-right"
+            tooltip={
+              taller === null ? 'Maximum sprite height' : `Jump to ${taller} cm`
+            }
+            onClick={() => sendPreferenceAction(item, 'height_step', 1)}
+          />
+        </Stack.Item>
+      </Stack>
+    </Box>
+  );
+
   const renderForm = (item: FormPreferenceItem) => (
     <Stack className="preference-form" vertical>
       {item.sections.map((section, sectionIndex) => (
@@ -1161,6 +1208,8 @@ export const CharacterSetup = () => {
                   ) : (
                     field.value
                   )}
+                  {field.height_steps &&
+                    renderHeightSteps(item, field.height_steps)}
                   {field.note && (
                     <Box color="label" fontSize={0.9}>
                       {field.note}

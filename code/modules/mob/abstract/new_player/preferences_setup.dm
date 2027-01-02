@@ -282,7 +282,7 @@
 	var/list/directional_appearances = list()
 	for(var/direction in GLOB.cardinals)
 		mannequin.set_dir(direction)
-		var/mutable_appearance/preview = new /mutable_appearance(mannequin)
+		var/mutable_appearance/preview = mannequin.get_grouped_appearance()
 		filter_character_preview_planes(preview, preview.plane)
 		preview.appearance_flags |= KEEP_TOGETHER|PIXEL_SCALE|NO_CLIENT_COLOR
 		if(mannequin.species?.icon_x_offset)
