@@ -13,6 +13,10 @@
 // Admin
 	var/datum/admins/holder = null
 	var/datum/admins/deadmin_holder = null
+	/// The storyteller slot reserved while this client is playing an event mob.
+	var/datum/weakref/storyteller_slot
+	/// Whether the client is on cooldown from spawning a Bluespace Technician.
+	var/bst_cooldown
 
 // Spam Protection
 	var/last_message = "" // Contains the last message sent by this client - used to protect against copy-paste spamming.

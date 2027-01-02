@@ -37,7 +37,7 @@
 	set desc = "Call an immediate supply drop on your location."
 	set name = "Call Supply Drop"
 
-	if(check_rights(R_FUN) || isstoryteller(usr))
+	if(check_rights(R_FUN) || usr.client?.has_storyteller_access())
 		var/chosen_loot_type
 		var/list/chosen_loot_types
 		var/choice = tgui_alert(usr, "Do you wish to supply a custom loot list?", , list("No", "Yes"))

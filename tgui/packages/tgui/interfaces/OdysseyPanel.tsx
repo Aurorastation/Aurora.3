@@ -61,9 +61,7 @@ export const OdysseyPanel = (props) => {
             >
               {data.scenario_canonicity}
             </Box>{' '}
-            scenario. Please remember that the one thing you cannot change about
-            the round is its canonicity! Stay within the bounds of the
-            scenario&apos;s intended canon status.
+            scenario. Follow the current guidance in the Canon Panel.
           </NoticeBox>
         </Section>
         {data.scenario_roles?.length ? (

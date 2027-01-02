@@ -5,6 +5,7 @@
 	short_name = "cult_base_cultist"
 	name = "Cult Base Cultist"
 	tags = list("External")
+	antagonist_role = MODE_CULTIST
 	desc = "\
 		You are a follower of the Geometer of Blood. \
 		You wake up, visitors are coming, and they do not know the word of Nar-Sie yet. \
@@ -231,10 +232,6 @@
 		human.equip_or_collect(new /obj/random/tool, slot_in_backpack_str)
 	if(prob(25))
 		human.equip_or_collect(new /obj/item/crowbar/red, slot_in_backpack_str)
-
-	// make into a cultist
-	if(human.mind)
-		GLOB.cult.add_antagonist(human.mind, do_not_equip=TRUE)
 
 	// add blood
 	if(prob(75))

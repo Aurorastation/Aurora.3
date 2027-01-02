@@ -24,6 +24,8 @@
 	var/show_on_job_select = TRUE // Determines if the ghost spawner role is considered unique or not.
 
 	var/list/tags = list() //Tags associated with that spawner
+	/// Antagonist ID to assign after spawning, or null to disable assignment.
+	var/antagonist_role = GHOSTSPAWNER_DEFAULT_ANTAGONIST
 
 	//Vars regarding the spawnpoints and conditions of the spawner
 	var/list/spawn_atoms = list() // List of atoms you can spawn at - Use loc_type: GS_LOC_ATOM
@@ -72,6 +74,8 @@
 
 /datum/ghostspawner/New()
 	. = ..()
+	if(antagonist_role == GHOSTSPAWNER_DEFAULT_ANTAGONIST)
+		antagonist_role = ("External" in tags) && !("Antagonist" in tags) ? MODE_DEUTERAGONIST : null
 	if(!jobban_job)
 		jobban_job = name
 	if(!isnull(enable_chance))

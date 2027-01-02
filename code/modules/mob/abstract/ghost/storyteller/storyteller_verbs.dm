@@ -12,39 +12,60 @@
 	set name = "Storyteller Panel"
 	set category = "Storyteller"
 
-	open_storyteller_panel()
+	if(usr != src || !client?.has_storyteller_access())
+		return
+	var/static/datum/tgui_module/storyteller_panel/panel = new()
+	panel.ui_interact(src)
 
-/mob/abstract/ghost/storyteller/proc/open_storyteller_panel()
-	var/dat = {"
-		<center><B>Storyteller Panel</B></center><hr>\n
-		"}
-	dat += {"
-		<BR>
-		<A href='byond://?src=[REF(src)];create_object=1'>Create Object</A><br>
-		<A href='byond://?src=[REF(src)];create_turf=1'>Create Turf</A><br>
-		<A href='byond://?src=[REF(src)]];create_mob=1'>Create Mob</A><br>
-		"}
+/datum/tgui_module/storyteller_panel/ui_status(mob/user, datum/ui_state/state)
+	if(isstoryteller(user) && user.client?.has_storyteller_access())
+		return UI_INTERACTIVE
+	return UI_CLOSE
 
-	usr << browse(HTML_SKELETON(dat), "window=storytellerpanel;size=210x280")
+/datum/tgui_module/storyteller_panel/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "StorytellerPanel", "Storyteller Panel")
+		ui.open()
+
+/datum/tgui_module/storyteller_panel/ui_data(mob/user)
+	return list("persistence_saving_enabled" = !SSpersistence.prevent_saving)
+
+/datum/tgui_module/storyteller_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+
+	var/mob/abstract/ghost/storyteller/storyteller = ui.user
+	if(usr != storyteller || ui_status(storyteller, state) != UI_INTERACTIVE)
+		return
+
+	switch(action)
+		if("create_object")
+			storyteller.create_object(storyteller)
+			return TRUE
+		if("create_turf")
+			storyteller.create_turf(storyteller)
+			return TRUE
+		if("create_mob")
+			storyteller.create_mob(storyteller)
+			return TRUE
+		if("open_actor_slot")
+			storyteller.client.storyteller_open_actor_slot()
+			return TRUE
+		if("close_actor_slot")
+			storyteller.close_actor_slot()
+			return TRUE
+		if("dispatch_response_team")
+			storyteller.client.response_team()
+			return TRUE
+		if("disable_persistence_saving")
+			storyteller.client.storyteller_disable_persistence_saving()
+			return TRUE
 
 /mob/abstract/ghost/storyteller/Topic(href, href_list)
 	. = ..()
-	if(href_list["create_object"])
-		if(usr != src)
-			return
-		return create_object(usr)
-
-	else if(href_list["create_turf"])
-		if(usr != src)
-			return
-		return create_turf(usr)
-
-	else if(href_list["create_mob"])
-		if(usr != src)
-			return
-		return create_mob(usr)
-
-	else if(href_list["storyteller_jump_to"])
+	if(href_list["storyteller_jump_to"])
 		if(usr != src)
 			return
 
@@ -60,6 +81,8 @@
 		return
 
 	else if(href_list["object_list"])
+		if(usr != src || !client?.has_storyteller_access())
+			return
 		if(!GLOB.config.allow_admin_spawning)
 			to_chat(usr, "Spawning of items is not allowed.")
 			return
@@ -129,6 +152,39 @@
 									M.set_name(obj_name)
 
 		log_and_message_admins("created [number] [english_list(paths)]")
+
+/// Close a waiting Actor slot without affecting an actor who has already claimed it.
+/mob/abstract/ghost/storyteller/proc/close_actor_slot()
+	var/client/storyteller_client = client
+	if(!storyteller_client?.has_storyteller_access())
+		return
+
+	var/list/slots = list()
+	for(var/obj/item/antag_spawner/ody_actor/slot in SSghostroles.get_spawn_atoms(MODE_ACTOR))
+		if(QDELETED(slot))
+			continue
+		var/turf/spawn_turf = get_turf(slot)
+		var/location = spawn_turf ? "[get_area(spawn_turf)] ([spawn_turf.x], [spawn_turf.y], [spawn_turf.z])" : "Unknown location"
+		slots["Slot [length(slots) + 1] — [location]"] = slot
+
+	if(!length(slots))
+		to_chat(src, SPAN_NOTICE("There are no unclaimed Actor slots."))
+		return
+
+	var/selection = tgui_input_list(src, "Choose an unclaimed Actor slot to close.", "Close Actor Slot", slots)
+	if(!selection || client != storyteller_client || !storyteller_client.has_storyteller_access())
+		return
+
+	var/obj/item/antag_spawner/ody_actor/selected_slot = slots[selection]
+	if(QDELETED(selected_slot) || !(selected_slot in SSghostroles.get_spawn_atoms(MODE_ACTOR)))
+		to_chat(src, SPAN_NOTICE("That Actor slot is no longer available."))
+		return
+
+	var/turf/spawn_turf = get_turf(selected_slot)
+	qdel(selected_slot)
+	SStgui.update_uis(SSghostroles)
+	log_and_message_admins("closed an unclaimed Actor slot at [AREACOORD(spawn_turf)].", src)
+	to_chat(src, SPAN_NOTICE("The Actor slot was closed."))
 
 /mob/abstract/ghost/storyteller/proc/create_object(var/mob/user)
 	if (!create_object_html)

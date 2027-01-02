@@ -186,6 +186,8 @@
 	out += "Factions and special roles:<br><table>"
 	for(var/antag_type in GLOB.all_antag_types)
 		var/datum/antagonist/antag = GLOB.all_antag_types[antag_type]
+		if(antag == GLOB.storytellers && !check_rights(R_ADMIN, FALSE))
+			continue
 		out += "[antag.get_panel_entry(src)]"
 	out += "</table><hr>"
 	out += "<b>Objectives</b></br>"
@@ -210,7 +212,17 @@
 	usr << browse(HTML_SKELETON(out), "window=edit_memory[src]")
 
 /datum/mind/Topic(href, href_list)
-	if(!check_rights(R_ADMIN))	return
+	var/is_admin = check_rights(R_ADMIN, FALSE)
+	if(!is_admin)
+		if(!usr.client?.has_storyteller_access() || !ROUND_IS_STARTED)
+			return
+		// The mind also handles links from other staff tools.
+		if(href_list["implant"] || href_list["silicon"] || href_list["set_psi_rank"] || href_list["set_psi_rank_limitless"])
+			return
+		if(href_list["common"] && href_list["common"] != "crystals")
+			return
+		if(MODE_STORYTELLER in list(href_list["add_antagonist"], href_list["remove_antagonist"], href_list["equip_antagonist"], href_list["unequip_antagonist"], href_list["move_antag_to_spawn"]))
+			return
 
 	if(href_list["add_antagonist"])
 		var/datum/antagonist/antag = GLOB.all_antag_types[href_list["add_antagonist"]]
@@ -238,17 +250,19 @@
 
 	else if (href_list["role_edit"])
 		var/new_role = input("Select new role", "Assigned role", assigned_role) as null|anything in GLOB.joblist
-		if (!new_role) return
+		if (!new_role || (!is_admin && !usr.client?.has_storyteller_access()))
+			return
 		assigned_role = new_role
 
 	else if (href_list["memory_edit"])
 		var/new_memo = sanitize(input("Write new memory", "Memory", memory) as null|message)
-		if (isnull(new_memo)) return
+		if (isnull(new_memo) || (!is_admin && !usr.client?.has_storyteller_access()))
+			return
 		memory = new_memo
 
 	else if (href_list["amb_edit"])
 		var/new_ambition = tgui_input_text("Enter a new ambition", "Memory", html_decode(ambitions))
-		if(isnull(new_ambition))
+		if(isnull(new_ambition) || (!is_admin && !usr.client?.has_storyteller_access()))
 			return
 		src.ambitions = sanitize(new_ambition)
 		to_chat(src.current, SPAN_WARNING("Your ambitions have been changed by higher powers, they are now: [src.ambitions]"))
@@ -366,7 +380,11 @@
 				new_objective.owner = src
 				new_objective.explanation_text = expl
 
-		if (!new_objective) return
+		if (!new_objective)
+			return
+		if(!is_admin && !usr.client?.has_storyteller_access())
+			QDEL_NULL(new_objective)
+			return
 
 		if (objective)
 			objectives -= objective
@@ -381,7 +399,8 @@
 
 	else if(href_list["obj_completed"])
 		var/datum/objective/objective = locate(href_list["obj_completed"])
-		if(!istype(objective))	return
+		if(!istype(objective) || (!is_admin && !(objective in objectives)))
+			return
 		objective.completed = !objective.completed
 
 	else if(href_list["implant"])
@@ -452,13 +471,13 @@
 				take_uplink()
 				memory = null//Remove any memory they may have had.
 			if("crystals")
-				if (usr.client.holder.rights & R_FUN)
+				if (check_rights(R_FUN, FALSE) || usr.client?.has_storyteller_access())
 					var/obj/item/uplink/hidden/suplink = find_syndicate_uplink()
 					var/crystals
 					if (suplink)
 						crystals = suplink.telecrystals + suplink.bluecrystals
 					crystals = input("Amount of telecrystals and bluecrystals for [key]","Operative uplink", crystals) as null|num
-					if (!isnull(crystals))
+					if (!isnull(crystals) && suplink && (check_rights(R_FUN, FALSE) || usr.client?.has_storyteller_access()))
 						if (suplink)
 							suplink.telecrystals = crystals
 							suplink.bluecrystals = crystals

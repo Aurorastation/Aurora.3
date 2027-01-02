@@ -3,7 +3,7 @@
 	set name = "Clear Toxin/Fire in Zone"
 	set desc = "Remove hotspots & fires from your current zone and reset the atmosphere to human-perfect gas mix, pressure, and temp."
 
-	if (!check_rights(R_ADMIN) && !isstoryteller(usr))
+	if (!check_rights(R_ADMIN) && !usr.client?.has_storyteller_access())
 		return
 
 	if(!usr.loc) return

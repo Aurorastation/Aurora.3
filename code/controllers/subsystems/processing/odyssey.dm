@@ -130,10 +130,12 @@ SUBSYSTEM_DEF(odyssey)
 /datum/controller/subsystem/odyssey/proc/add_storyteller(mob/abstract/ghost/storyteller/S)
 	LAZYDISTINCTADD(storytellers, S)
 
-/// Restore a reserved slot when the player reconnects through the lobby or as an observer.
+/// Restore a reserved slot when the player reconnects through the lobby, as an observer, or in their event mob.
 /datum/controller/subsystem/odyssey/proc/restore_disconnected_storyteller(client/reconnecting_client)
 	for(var/mob/abstract/ghost/storyteller/storyteller as anything in storytellers)
 		if(storyteller.disconnect_timer && !storyteller.client && ckey(storyteller.mind?.key) == reconnecting_client.ckey)
+			if(!isnewplayer(reconnecting_client.mob) && !isobserver(reconnecting_client.mob) && reconnecting_client.mob != storyteller.controlled_mob?.resolve())
+				return
 			reconnecting_client.transfer_key_to_mob(storyteller)
 			reconnecting_client.init_verbs()
 			return
@@ -166,7 +168,7 @@ SUBSYSTEM_DEF(odyssey)
 		data["scenario_name"] = SSodyssey.scenario.name
 		data["scenario_desc"] = SSodyssey.scenario.desc
 		data["scenario_canonicity"] = SSticker.round_canon.name
-		data["is_storyteller"] = isstoryteller(user) || check_rights(R_ADMIN, FALSE, user)
+		data["is_storyteller"] = user.client?.has_storyteller_access() || check_rights(R_ADMIN, FALSE, user)
 
 		if(length(scenario.roles))
 			data["scenario_roles"] = list()
@@ -214,7 +216,7 @@ SUBSYSTEM_DEF(odyssey)
 				return TRUE
 
 		if("edit_scenario_name")
-			if(!isstoryteller(odyssey_user) && !is_admin)
+			if(!odyssey_user.client?.has_storyteller_access() && !is_admin)
 				return
 
 			var/new_scenario_name = tgui_input_text(usr, "Insert the new name for your scenario. Remember that this will be visible for anyone in the Stat Panel.", "Odyssey Panel", max_length = MAX_NAME_LEN)
@@ -226,7 +228,7 @@ SUBSYSTEM_DEF(odyssey)
 			return TRUE
 
 		if("edit_scenario_desc")
-			if(!isstoryteller(odyssey_user) && !is_admin)
+			if(!odyssey_user.client?.has_storyteller_access() && !is_admin)
 				return
 
 			var/new_scenario_desc = tgui_input_text(odyssey_user, "Insert the new description for your scenario. This is visible only in the Odyssey Panel.", "Odyssey Panel", max_length = MAX_MESSAGE_LEN)
@@ -238,7 +240,7 @@ SUBSYSTEM_DEF(odyssey)
 			return TRUE
 
 		if("edit_role")
-			if(!isstoryteller(odyssey_user) && !is_admin)
+			if(!odyssey_user.client?.has_storyteller_access() && !is_admin)
 				return
 
 			var/role_path = text2path(params["role_type"])

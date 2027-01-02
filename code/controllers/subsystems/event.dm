@@ -94,7 +94,10 @@ SUBSYSTEM_DEF(events)
 	var/datum/event_container/EC = event_containers[severity]
 	EC.next_event_time += delay
 
-/datum/controller/subsystem/events/proc/Interact(mob/living/user)
+/datum/controller/subsystem/events/proc/Interact(mob/user)
+	if(!user.client?.holder && !user.client?.has_storyteller_access())
+		return
+
 	if (!initialized)
 		to_chat(user, SPAN_ALERT("The [src] subsystem has not initialized yet. Please wait until server init completes before trying to use the Event Manager panel."))
 		return
@@ -238,6 +241,9 @@ SUBSYSTEM_DEF(events)
 	if(..())
 		return
 
+	if(!usr.client?.holder && !usr.client?.has_storyteller_access())
+		return
+
 	if(href_list["toggle_report"])
 		report_at_round_end = !report_at_round_end
 		log_and_message_admins("has [report_at_round_end ? "enabled" : "disabled"] the round end event report.")
@@ -346,6 +352,14 @@ SUBSYSTEM_DEF(events)
 	set name = "Event Manager Panel"
 	set category = "Admin"
 
-	if (holder || isstoryteller(usr))
-		SSevents.Interact(usr)
+	if(holder)
+		SSevents.Interact(mob)
 		feedback_add_details("admin_verb","EMP") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
+
+/client/proc/storyteller_event_manager_panel()
+	set name = "Open Event Manager"
+	set category = "Storyteller"
+
+	if(has_storyteller_access())
+		SSevents.Interact(mob)
+		feedback_add_details("admin_verb", "EMP")

@@ -181,6 +181,9 @@ Works together with spawning an observer, noted above.
 		ghost.ckey = ckey
 		ghost.initialise_postkey(should_set_timer)
 		if(ghost.client)
+			if(stat == DEAD || QDELETED(src))
+				var/mob/abstract/ghost/storyteller/storyteller = ghost.client.storyteller_slot?.resolve()
+				storyteller?.watch_return_observer(src, ghost)
 			if(!ghost.client.holder && !GLOB.config.antag_hud_allowed)		// For new ghosts we remove the verb from even showing up if it's not allowed.
 				remove_verb(ghost, /mob/abstract/ghost/observer/verb/toggle_antagHUD)	// Poor guys, don't know what they are missing!
 			ghost.client.init_verbs()

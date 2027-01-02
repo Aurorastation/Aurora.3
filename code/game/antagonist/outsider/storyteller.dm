@@ -5,6 +5,7 @@ GLOBAL_DATUM(storytellers, /datum/antagonist/storyteller)
 	role_text = "Storyteller"
 	role_text_plural = "Storytellers"
 	welcome_text = "You are a Storyteller. Basically a discount admin."
+	antag_sound = 'sound/effects/antag_notice/actor_alert.ogg'
 	faction = "storyteller"
 	flags = ANTAG_NO_ROUNDSTART_SPAWN | ANTAG_OVERRIDE_JOB
 	mob_path = null

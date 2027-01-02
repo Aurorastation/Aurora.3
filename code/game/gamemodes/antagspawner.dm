@@ -100,11 +100,22 @@
 	outfit_type = /obj/outfit/admin/techomancer/golem
 	preserve_appearance = TRUE
 
+/datum/ghostspawner/actor
+	short_name = MODE_ACTOR
+	name = "Actor"
+	desc = "Join the round as an actor and help bring the storyteller's scenario to life."
+	tags = list("Odyssey")
+	jobban_job = MODE_ACTOR
+	observers_only = TRUE
+	loc_type = GS_LOC_ATOM
+	atom_add_message = "An Actor slot is available!"
+	spawn_mob = /mob/living/carbon/human
+
 /obj/item/antag_spawner/ody_actor
 	name = "actor spawner"
 	desc = "A fabulous device that opens up an Actor ghost role."
 	mob_type = /mob/living/carbon/human
-	ghost_role_id = "actor"
+	ghost_role_id = MODE_ACTOR
 	var/preserve_appearance = FALSE
 
 /obj/item/antag_spawner/ody_actor/Initialize()

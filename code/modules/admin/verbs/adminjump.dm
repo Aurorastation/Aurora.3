@@ -9,7 +9,7 @@
 	set desc = "Area to jump to"
 	set category = "Admin.Jump"
 
-	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || isstoryteller(src.mob))
+	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || has_storyteller_access())
 		if(istype(usr, /mob/abstract/new_player))
 			return
 
@@ -27,7 +27,7 @@
 	set name = "Jump to Turf"
 	set category = "Admin.Jump"
 
-	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || isstoryteller(src.mob))
+	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || has_storyteller_access())
 		if(isnewplayer(usr))
 			return
 
@@ -45,7 +45,7 @@
 	set category = "Admin.Jump"
 	set name = "Jump to Mob Admin"
 
-	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || isstoryteller(src.mob))
+	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || has_storyteller_access())
 		if(isnewplayer(usr))
 			return
 
@@ -89,7 +89,7 @@
 	set category = "Admin.Jump"
 	set name = "Jump to Z-Level"
 
-	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || isstoryteller(src.mob))
+	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || has_storyteller_access())
 		if(GLOB.config.allow_admin_jump)
 			var/list/zlevels = list()
 			for(var/z in 1 to world.maxz)
@@ -111,7 +111,7 @@
 	set category = "Admin.Jump"
 	set name = "Jump to Shuttle"
 
-	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || isstoryteller(src.mob))
+	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || has_storyteller_access())
 		if(GLOB.config.allow_admin_jump)
 			var/list/shuttles = list()
 			for(var/shuttle_tag in SSshuttle.shuttles)
@@ -133,7 +133,7 @@
 	set category = "Admin.Jump"
 	set name = "Jump to Ship"
 
-	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || isstoryteller(src.mob))
+	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || has_storyteller_access())
 		if(GLOB.config.allow_admin_jump)
 			var/list/ships = list()
 			for(var/ship in SSshuttle.ships)
@@ -155,7 +155,7 @@
 	set category = "Admin.Jump"
 	set name = "Jump to Sector"
 
-	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || isstoryteller(src.mob))
+	if(check_rights(R_ADMIN|R_MOD|R_DEBUG|R_DEV) || has_storyteller_access())
 		if(GLOB.config.allow_admin_jump)
 			var/list/sectors = list()
 			for(var/sector in SSshuttle.initialized_sectors)
@@ -202,7 +202,7 @@
 	set category = "Admin.Jump"
 	set name = "Get Mob to Teleport"
 	set desc = "Mob to teleport"
-	if(check_rights(R_ADMIN|R_MOD|R_DEBUG) || isstoryteller(src.mob))
+	if(check_rights(R_ADMIN|R_MOD|R_DEBUG) || has_storyteller_access())
 		if(GLOB.config.allow_admin_jump)
 			if(QDELETED(M))
 				return
@@ -215,7 +215,7 @@
 				// The pilot or admin may have moved or lost access while the prompt was open.
 				if(QDELETED(M) || QDELETED(mech) || M.loc != mech || !(M in mech.pilots) || !GLOB.config.allow_admin_jump)
 					return
-				if(!(check_rights(R_ADMIN|R_MOD|R_DEBUG) || isstoryteller(src.mob)))
+				if(!(check_rights(R_ADMIN|R_MOD|R_DEBUG) || has_storyteller_access()))
 					return
 				if(choice == "Pilot and mech")
 					target = mech

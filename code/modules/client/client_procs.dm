@@ -115,6 +115,11 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 	if(GLOB.config && GLOB.config.logsettings["log_hrefs"] && GLOB.href_logfile)
 		WRITE_LOG(GLOB.config.logfiles["world_href_log"], "<small>[time2text(world.timeofday,"hh:mm")] [src] (usr:[usr])</small> || [hsrc ? "[hsrc] " : ""][href]<br>")
 
+	if(href_list["AdminFaxViewPage"])
+		return view_admin_fax(href_list["paper_bundle"], href_list["AdminFaxViewPage"])
+	if(href_list["AdminFaxView"])
+		return view_admin_fax(href_list["AdminFaxView"])
+
 	switch(href_list["_src_"])
 		if("holder")	hsrc = holder
 		if("usr")		hsrc = mob
@@ -409,8 +414,7 @@ GLOBAL_LIST_INIT(localhost_addresses, list(
 		src.InitPrefs()
 		src.InitUI()
 		mob.LateLogin()
-		if(isnewplayer(mob) || isobserver(mob))
-			SSodyssey?.restore_disconnected_storyteller(src)
+		SSodyssey?.restore_disconnected_storyteller(src)
 
 	send_resources()
 
