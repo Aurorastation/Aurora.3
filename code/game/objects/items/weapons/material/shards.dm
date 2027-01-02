@@ -86,6 +86,9 @@
 			if( H.shoes || ( H.wear_suit && (H.wear_suit.body_parts_covered & FEET) ) )
 				return
 
+			if(HAS_TRAIT(H, TRAIT_SHOE_GRIP) && H.is_diona()) //Coeus Dionae with extended roots aren't affected
+				return
+
 			var/list/check = list(BP_L_FOOT, BP_R_FOOT)
 			while(check.len)
 				var/picked = pick(check)
