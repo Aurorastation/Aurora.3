@@ -223,6 +223,8 @@
 /obj/structure/machinery/door/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
 	if(air_group)
 		return !block_air_zones
+	if(!density)
+		return TRUE
 	if (istype(mover))
 		if(mover.movement_type & PHASING)
 			return TRUE

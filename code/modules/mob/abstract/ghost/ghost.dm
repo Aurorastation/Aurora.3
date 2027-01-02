@@ -40,6 +40,9 @@
 	if(!canClick())
 		return
 	setClickCooldown(4)
+	var/list/modifiers = params2list(params)
+	if(SEND_SIGNAL(src, COMSIG_MOB_CLICKON, A, modifiers) & COMSIG_MOB_CANCEL_CLICKON)
+		return
 	// You are responsible for checking config.ghost_interaction when you override this function
 	// Not all of them require checking, see below
 	A.attack_ghost(src)

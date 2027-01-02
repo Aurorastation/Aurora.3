@@ -79,6 +79,7 @@
 			W.assignment = corpseidjob
 		W.registered_name = M.real_name
 		M.equip_to_slot_or_del(W, slot_wear_id_str)
+	M.regenerate_icons()
 	qdel(src)
 
 
@@ -135,3 +136,21 @@
 
 /obj/effect/landmark/mobcorpse/russian/ranged
 	corpsehelmet = /obj/item/clothing/head/ushanka/grey
+
+/obj/effect/landmark/mobcorpse/solmarine
+	name = "Solarian Marine"
+	corpseuniform = /obj/item/clothing/under/rank/sol
+	corpseshoes = /obj/item/clothing/shoes/magboots
+	corpsegloves = /obj/item/clothing/gloves/combat
+	corpseradio = /obj/item/radio/headset/syndicate
+	corpsepocket1 = /obj/item/tank/emergency_oxygen/double
+	corpsepocket2 = /obj/item/crowbar/red
+	corpseid = /obj/item/card/id/syndicate
+	corpsehelmet = /obj/item/clothing/head/helmet/space/void/sol
+	corpsesuit = /obj/item/clothing/suit/space/void/sol
+	corpsemask = /obj/item/clothing/mask/gas/tactical
+	corpseback = /obj/item/tank/jetpack/carbondioxide
+	corpsebelt = /obj/item/storage/belt/military
+	corpseid = 1
+	corpseidjob = "Marine"
+	corpseidaccess = "Syndicate"

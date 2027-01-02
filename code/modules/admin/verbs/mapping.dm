@@ -164,6 +164,7 @@ GLOBAL_LIST_INIT(debug_verbs, list(
 	,/client/proc/spawn_tanktransferbomb
 	,/client/proc/get_bad_fdoors
 	,/client/proc/get_bad_doors
+	,/client/proc/test_pathfinding
 	))
 
 
@@ -183,6 +184,7 @@ GLOBAL_LIST_INIT(debug_verbs, list(
 
 	if(!check_rights(R_DEBUG|R_DEV)) return
 
+	QDEL_NULL(holder.path_debug)
 	remove_verb(src, GLOB.debug_verbs)
 
 	init_verbs()

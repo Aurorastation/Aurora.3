@@ -100,7 +100,7 @@
 	// Eating
 	if(victim)
 		if (victim == A)
-			Feedstop()
+			stop_consumption()
 		return
 
 	setClickCooldown(DEFAULT_ATTACK_COOLDOWN)

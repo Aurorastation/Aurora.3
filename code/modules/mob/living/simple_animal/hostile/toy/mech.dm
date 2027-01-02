@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/mech
+	ai_holder_type = /datum/ai_holder/simple_animal/hostile/toy_mech
 	icon = 'icons/mob/npc/toy_mech.dmi'
 
 	accent = ACCENT_TTS
@@ -48,11 +49,15 @@
 	target_type_validator_map[/mob/living/simple_animal/hostile/mech] = CALLBACK(src, PROC_REF(validator_rival))
 
 /mob/living/simple_animal/hostile/mech/proc/validator_rival(var/mob/living/rival, var/atom/current)
-	if(!seeking_targets)
+	return seeking_targets && !QDELETED(rival) && rival != src && istype(rival, /mob/living/simple_animal/hostile/mech) && rival.stat == CONSCIOUS
+
+/mob/living/simple_animal/hostile/mech/AICanAttack(atom/target)
+	return validator_rival(target)
+
+/mob/living/simple_animal/hostile/mech/AIIsAlly(atom/target)
+	if(istype(target, /mob/living/simple_animal/hostile/mech))
 		return FALSE
-	if(rival.stat)
-		return FALSE
-	return TRUE
+	return ..()
 
 /mob/living/simple_animal/hostile/mech/on_attack_mob(mob/living/simple_animal/hostile/mech/rival)
 	if(prob(5))

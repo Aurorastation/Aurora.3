@@ -56,13 +56,17 @@
 
 /obj/effect/bmode/mode/New()
 	..()
+	icon = host.current_build_mode.mode_icon
 	icon_state = host.current_build_mode.icon_state
 
 /obj/effect/bmode/mode/OnClick(var/list/parameters)
 	if(parameters["left"])
 		var/datum/build_mode/build_mode = input("Select build mode", "Select build mode", host.current_build_mode) as null|anything in host.build_modes
 		if(build_mode && host && (build_mode in host.build_modes))
+			if(host.current_build_mode != build_mode)
+				host.current_build_mode.Deactivate()
 			host.current_build_mode = build_mode
+			icon = build_mode.mode_icon
 			icon_state = build_mode.icon_state
 			to_chat(usr, SPAN_NOTICE("Build mode '[host.current_build_mode]' selected."))
 	else if(parameters["right"])

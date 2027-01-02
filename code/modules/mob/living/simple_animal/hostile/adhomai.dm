@@ -37,6 +37,7 @@
 	ADD_TRAIT(src, TRAIT_MC_SPACE_FAUNA, TRAIT_SOURCE_MOB_CATEGORY)
 
 /mob/living/simple_animal/hostile/harron
+	ai_holder_type = /datum/ai_holder/simple_animal/passive/hunter/harron
 	name = "ha'rron"
 	desc = "A carnivorous adhomian animal, known as a \"Tundra Hound\" in Basic. Some domesticated breeds make excellent hunting companions."
 
@@ -70,6 +71,9 @@
 	butchering_products = list(/obj/item/stack/material/animalhide = 1)
 	meat_type = /obj/item/reagent_containers/food/snacks/meat/adhomai
 	meat_amount = 5
+
+/mob/living/simple_animal/hostile/harron/AIThreaten(atom/target)
+	audible_emote("growls a warning at \the [target].", 0)
 
 /mob/living/simple_animal/hostile/harron/Initialize()
 	. = ..()

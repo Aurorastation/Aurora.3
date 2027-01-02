@@ -14,7 +14,7 @@
 	aspect = ASPECT_LIGHT
 	cast_methods = CAST_RANGED | CAST_USE
 	var/atom/movable/copied = null
-	var/mob/living/simple_animal/illusion/illusion = null
+	var/mob/living/simple_animal/illusion/technomancer/illusion
 
 /obj/item/spell/illusion/on_ranged_cast(atom/hit_atom, mob/user)
 	. = ..()
@@ -28,15 +28,18 @@
 			return 1
 	else if(istype(hit_atom, /turf))
 		var/turf/T = hit_atom
-		if(!illusion)
+		if(QDELETED(illusion))
 			if(!copied)
 				copied = user
 			if(pay_energy(500))
 				illusion = new(T)
 				illusion.copy_appearance(copied)
+				illusion.realistic = check_for_scepter()
 				to_chat(user, SPAN_NOTICE("An illusion of \the [copied] is made on \the [T]."))
 				sound_to(user, 'sound/effects/pop.ogg')
 				return 1
+		else if(illusion.z == T.z && pay_energy(100))
+			return illusion.ai_holder.give_destination(T, 0)
 
 /obj/item/spell/illusion/on_use_cast(mob/user)
 	. = ..()

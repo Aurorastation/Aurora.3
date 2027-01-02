@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/syndicate
+	ai_holder_type = /datum/ai_holder/simple_animal/humanoid/mercenary/hostile
 	name = "\improper Syndicate operative"
 	desc = "Death to the Company."
 	icon = 'icons/mob/npc/human.dmi'
@@ -14,12 +15,22 @@
 	response_harm = "hits"
 	speed = 4
 	stop_automated_movement_when_pulled = 0
-	maxhealth = 100
-	health = 100
+	maxhealth = 300
+	health = 300
+
+	natural_armor = list(
+		MELEE = ARMOR_MELEE_KNIVES,
+		BULLET = ARMOR_BALLISTIC_PISTOL,
+		LASER = ARMOR_LASER_MEDIUM,
+		ENERGY = ARMOR_ENERGY_MINOR,
+		BOMB = ARMOR_BOMB_PADDED
+	)
+
 	harm_intent_damage = 5
 	melee_damage_lower = 10
 	melee_damage_upper = 10
 	attacktext = "punches"
+	scan_range = 7
 	a_intent = I_HURT
 	var/corpse = /obj/effect/landmark/mobcorpse/syndicatesoldier
 	var/weapon1
@@ -119,7 +130,8 @@
 	projectilesound = 'sound/weapons/gunshot/gunshot_light.ogg'
 	projectiletype = /obj/projectile/bullet/pistol/medium
 
-	weapon1 = /obj/item/gun/projectile/automatic/c20r
+	npc_firearm_type = /obj/item/gun/projectile/automatic/c20r
+	npc_starting_spare_magazines = 1
 
 /mob/living/simple_animal/hostile/syndicate/ranged/space
 	icon_state = "syndicaterangedpsace"
@@ -139,3 +151,21 @@
 
 /mob/living/simple_animal/hostile/syndicate/ranged/space/Allow_Spacemove(var/check_drift = 0)
 	return
+
+/mob/living/simple_animal/hostile/syndicate/ranged/space/solmarine
+	ai_holder_type = /datum/ai_holder/simple_animal/humanoid/solder/hostile
+	icon_state = "sol_marine"
+	icon_living = "sol_marine"
+	name = "Solarian Marine"
+
+	attack_emote = "points their rifle at"
+
+	casingtype = /obj/item/ammo_casing/a762
+	projectilesound = 'sound/weapons/gunshot/gunshot_rifle.ogg'
+	projectiletype = /obj/projectile/bullet/rifle/a762
+
+	npc_firearm_type = /obj/item/gun/projectile/automatic/rifle/sol
+	npc_starting_spare_magazines = 2
+
+	corpse = /obj/effect/landmark/mobcorpse/solmarine
+	speed = 3 //These guys are all on stims.

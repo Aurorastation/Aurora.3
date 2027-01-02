@@ -119,4 +119,6 @@
 			spell_master.toggle_open(1)
 			client.screen -= spell_master
 
+	// Restore the debugger buttons after the client screen has been rebuilt.
+	client?.holder?.path_debug?.hook_client()
 	SEND_SIGNAL(src, COMSIG_MOB_AFTER_LOGIN)

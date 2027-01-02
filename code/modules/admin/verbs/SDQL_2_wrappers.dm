@@ -221,20 +221,33 @@
 /proc/_list_swap(list/L, Index1, Index2)
 	L.Swap(Index1, Index2)
 
-/proc/_walk(ref, dir, lag)
-	walk(ref, dir, lag)
+/proc/_walk(atom/movable/ref, dir, lag = 0)
+	if(!ref)
+		return
+	if(!dir)
+		GLOB.move_manager.stop_looping(ref)
+		return
+	GLOB.move_manager.move(ref, dir, max(1, lag) * world.tick_lag)
 
-/proc/_walk_towards(ref, trg, lag)
-	walk_towards(ref, trg, lag)
+/proc/_walk_towards(atom/movable/ref, atom/trg, lag = 0)
+	if(ref && trg)
+		GLOB.move_manager.move_towards_legacy(ref, trg, max(1, lag) * world.tick_lag)
 
-/proc/_walk_to(ref, trg, min, lag)
-	walk_to(ref, trg, min, lag)
+/proc/_walk_to(atom/movable/ref, atom/trg, min = 0, lag = 0)
+	if(!ref)
+		return
+	if(!trg)
+		GLOB.move_manager.stop_looping(ref)
+		return
+	GLOB.move_manager.move_to(ref, trg, min, max(1, lag) * world.tick_lag)
 
-/proc/_walk_away(ref, trg, max, lag)
-	walk_away(ref, trg, max, lag)
+/proc/_walk_away(atom/movable/ref, atom/trg, max = 5, lag = 0)
+	if(ref && trg)
+		GLOB.move_manager.move_away(ref, trg, max, max(1, lag) * world.tick_lag)
 
-/proc/_walk_rand(ref, lag)
-	walk_rand(ref, lag)
+/proc/_walk_rand(atom/movable/ref, lag = 0)
+	if(ref)
+		GLOB.move_manager.move_to_rand(ref, max(1, lag) * world.tick_lag)
 
 /proc/_step(ref, dir)
 	step(ref, dir)

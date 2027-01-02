@@ -36,7 +36,7 @@
 #define HOSTILE_STANCE_ATTACKING 4
 #define HOSTILE_STANCE_TIRED     5
 
-#define ON_ATTACK_COOLDOWN(hostile_mob) world.time < hostile_mob.hostile_time_between_attacks + hostile_mob.hostile_last_attack
+#define ON_ATTACK_COOLDOWN(hostile_mob) world.time < hostile_mob.get_hostile_attack_delay() + hostile_mob.hostile_last_attack
 
 #define LEFT  1
 #define RIGHT 2
@@ -512,6 +512,7 @@
 #define INCAPACITATION_STUNNED 8
 #define INCAPACITATION_FORCELYING 16
 #define INCAPACITATION_KNOCKOUT 32
+#define INCAPACITATION_WEAKENED 64
 
 #define INCAPACITATION_UNRESISTING (INCAPACITATION_KNOCKOUT|INCAPACITATION_STUNNED)
 #define INCAPACITATION_DISRUPTED   (INCAPACITATION_UNRESISTING|INCAPACITATION_WEAKENED)
@@ -673,6 +674,7 @@
 #define MOB_IS_INCAPACITATED(incapacitation_flags)\
 (\
 	((incapacitation_flags & INCAPACITATION_STUNNED) && stunned) ||\
+	((incapacitation_flags & INCAPACITATION_WEAKENED && weakened)) ||\
 	((incapacitation_flags & INCAPACITATION_FORCELYING) && (weakened || resting)) ||\
 	((incapacitation_flags & INCAPACITATION_KNOCKOUT) && (stat || paralysis || sleeping || (status_flags & FAKEDEATH))) ||\
 	((incapacitation_flags & INCAPACITATION_RESTRAINED) && restrained())\

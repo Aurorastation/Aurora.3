@@ -220,7 +220,7 @@
 
 		for(var/first_step_direction in list(first_step_direction_a,first_step_direction_b))
 			var/turf/midstep_turf = get_step(destination_turf,first_step_direction)
-			var/way_blocked = midstep_turf.density || LinkBlockedWithAccess(midstep_turf, pass_info) || midstep_turf.LinkBlockedWithAccess(destination_turf, pass_info)
+			var/way_blocked = !midstep_turf || midstep_turf.density || LinkBlockedWithAccess(midstep_turf, pass_info) || midstep_turf.LinkBlockedWithAccess(destination_turf, pass_info)
 			if(!way_blocked)
 				return FALSE
 		return TRUE
@@ -238,14 +238,22 @@
 		if(TURF_PATHING_PASS_NO)
 			return TRUE
 
-	var/static/list/directional_blocker_cache = typecacheof(list(/obj/structure/window, /obj/structure/machinery/door/window, /obj/structure/railing))
+	var/static/list/directional_blocker_cache = typecacheof(list(
+		/obj/structure/window,
+		/obj/structure/machinery/door/window,
+		/obj/structure/railing,
+		/obj/structure/barricade,
+		/obj/structure/stairs,
+		/obj/structure/stairs_railing,
+		/obj/structure/platform,
+	))
 	// Source border object checks
 	for(var/obj/border in src)
 		if(!directional_blocker_cache[border.type])
 			continue
 		if(!border.density && border.can_astar_pass == CANASTARPASS_DENSITY)
 			continue
-		if(!border.CanAStarPass(actual_dir, pass_info))
+		if(!border.CanAStarExit(actual_dir, pass_info, src))
 			return TRUE
 
 	// Destination blockers check
@@ -254,7 +262,7 @@
 		// This is an optimization because of the massive call count of this code
 		if(!iter_object.density && iter_object.can_astar_pass == CANASTARPASS_DENSITY)
 			continue
-		if(!iter_object.CanAStarPass(reverse_dir, pass_info))
+		if(!iter_object.CanAStarPass(reverse_dir, pass_info, destination_turf))
 			return TRUE
 	return FALSE
 
@@ -329,7 +337,7 @@
 
 	src.requester_ref = WEAKREF(construct_from)
 	src.pass_flags = construct_from.pass_flags
-	// src.movement_type = construct_from.movement_type
+	src.movement_type = construct_from.movement_type
 
 	//If it's movable, it could have those, otherwise leave them as FALSE
 	if(istype(construct_from, /atom/movable))

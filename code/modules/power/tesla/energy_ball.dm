@@ -35,7 +35,7 @@
 	return
 
 /obj/singularity/energy_ball/Destroy()
-	walk(src, 0) // Stop walking
+	GLOB.move_manager.stop_looping(src)
 
 	for(var/ball in orbiting_balls)
 		var/obj/singularity/energy_ball/EB = ball

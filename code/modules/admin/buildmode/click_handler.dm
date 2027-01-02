@@ -34,17 +34,30 @@
 	. = ..()
 
 /datum/click_handler/build_mode/Enter()
-	user.client.show_popup_menus = FALSE
+	user.client?.show_popup_menus = FALSE
 	for(var/build_button in build_buttons)
-		user.client.screen += build_button
+		user.client?.screen += build_button
 
 /datum/click_handler/build_mode/Exit()
-	user.client.show_popup_menus = TRUE
+	current_build_mode?.Deactivate()
+	user.client?.show_popup_menus = TRUE
 	for(var/build_button in build_buttons)
-		user.client.screen -= build_button
+		user.client?.screen -= build_button
 
 /datum/click_handler/build_mode/OnDblClick(var/atom/A, var/params)
 	OnClick(A, params) // We treat double-clicks as normal clicks
+
+/datum/click_handler/build_mode/proc/OnDrag(atom/drag_start_atom, atom/drag_end_atom, params)
+	var/datum/build_mode/ai_control/ai_mode = astype(current_build_mode)
+	return ai_mode?.select_drag_box(drag_start_atom, drag_end_atom, params2list(params))
+
+/datum/click_handler/build_mode/proc/UpdateDragPreview(atom/drag_start_atom, atom/drag_end_atom, list/parameters)
+	var/datum/build_mode/ai_control/ai_mode = astype(current_build_mode)
+	ai_mode?.update_drag_preview(drag_start_atom, drag_end_atom, parameters)
+
+/datum/click_handler/build_mode/proc/ClearDragPreview()
+	var/datum/build_mode/ai_control/ai_mode = astype(current_build_mode)
+	ai_mode?.clear_drag_preview()
 
 /datum/click_handler/build_mode/OnClick(var/atom/A, var/params)
 	params = params2list(params)

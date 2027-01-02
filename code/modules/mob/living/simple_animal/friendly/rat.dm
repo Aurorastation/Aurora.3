@@ -1,4 +1,5 @@
 /mob/living/simple_animal/rat
+	ai_holder_type = /datum/ai_holder/simple_animal/passive/prey
 	name = "rat"
 	real_name = "rat"
 	desc = "It's a rather large, long-tailed rodent, often found rooting through tunnels, and aiding in the destruction of the culinary arts."
@@ -61,7 +62,7 @@
 	if(..())
 
 		if(client)
-			walk_to(src,0)
+			GLOB.move_manager.stop_looping(src)
 
 			//Player-animals don't do random speech normally, so this is here
 			//Player-controlled rats will still squeak, but less often than NPC rats

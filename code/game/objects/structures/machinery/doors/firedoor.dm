@@ -68,6 +68,9 @@
 
 	can_astar_pass = CANASTARPASS_DENSITY
 
+/obj/structure/machinery/door/firedoor/CanAStarPass(to_dir, datum/can_pass_info/pass_info, turf/entered_turf)
+	return !density || (pass_info.movement_type & PHASING) || (!opacity && (pass_info.pass_flags & PASSGLASS))
+
 /obj/structure/machinery/door/firedoor/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "Firedoors automatically close if the pressure differential on either side of them meets or exceeds 25 kPa, or temperature rises above 50° C or falls below 0° C on either side."
