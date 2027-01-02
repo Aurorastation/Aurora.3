@@ -288,7 +288,7 @@ Pins Below.
 		else
 			protection_mode = "crew"
 	name = "IFF firing pin - [protection_mode]" //Change the name so it shows what mode it is in the gun's examine
-	to_chat(user, SPAN_NOTICE("You set [src] to [protection_mode] mode."))
+	to_chat(user, SPAN_NOTICE("You set the IFF firing pin to [protection_mode] mode."))
 
 /obj/item/firing_pin/friendly_fire/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/card/id))
