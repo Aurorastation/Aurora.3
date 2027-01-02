@@ -56,6 +56,7 @@
 	. += "Click-drag yourself onto the bike to climb onto it."
 	. += "Click-drag it onto yourself to access its mounted storage."
 	. += "Click the bike with a key to put it in, and click the bike with an empty hand to take it out. If the bike is occupied, use disarm intent to take the key instead of unbuckling the rider. The bike won't run without a key."
+	. += "Use a screwdriver to open the maintenance panel while the key is in the ignition."
 	. += "CTRL-click the bike to toggle the engine."
 	. += "ALT-click to toggle the kickstand which prevents movement by driving and dragging."
 	. += "Click the resist button or type \"resist\" in the command bar at the bottom of your screen to get off the bike."
@@ -194,6 +195,15 @@
 			to_chat(load, "You were unbuckled from \the [src] by [user]")
 
 /obj/vehicle/bike/attackby(obj/item/attacking_item, mob/user)
+	if(attacking_item.tool_behaviour == TOOL_SCREWDRIVER && !organic)
+		if(!open && locked && !emagged && !(key && key.key_data == registration_plate))
+			to_chat(user, SPAN_WARNING("Insert the bike's matching key into the ignition to unlock the maintenance panel."))
+			return
+		open = !open
+		update_icon()
+		to_chat(user, SPAN_NOTICE("Maintenance panel is now [open ? "opened" : "closed"]."))
+		return
+
 	if(istype(attacking_item, /obj/item/key))
 		if(!key)
 			if(istype(attacking_item, key_type))
