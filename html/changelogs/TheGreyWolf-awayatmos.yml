@@ -1,0 +1,4 @@
+author: "TheGreyWolf"
+delete-after: True
+changes:
+  - bugfix: "Fixed a bug that would let away sites indefinitely heat up outdoor areas."

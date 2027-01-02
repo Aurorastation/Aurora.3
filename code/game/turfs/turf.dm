@@ -345,6 +345,8 @@
 /// Allows for reactions to an area change without inherently requiring change_area() be called (I hate maploading)
 /turf/proc/on_change_area(area/old_area, area/new_area)
 	transfer_area_lighting(old_area, new_area)
+	last_outside_check = OUTSIDE_UNCERTAIN
+	update_outdoor_atmosphere()
 
 /turf/proc/multiz_turf_del(turf/changed_turf, direction)
 	SEND_SIGNAL(src, COMSIG_TURF_MULTIZ_DEL, changed_turf, direction)
@@ -839,6 +841,7 @@
 		update_weather()
 
 	last_outside_check = OUTSIDE_UNCERTAIN
+	update_outdoor_atmosphere()
 
 	if(!GET_TURF_BELOW(src))
 		return TRUE
@@ -850,11 +853,15 @@
 		if(!isturf(checking))
 			break
 		checking.last_outside_check = OUTSIDE_UNCERTAIN
+		checking.update_outdoor_atmosphere()
 		if(!checking.is_open())
 			break
 	return TRUE
 
 /turf/proc/update_weather(var/obj/abstract/weather_system/new_weather, var/force_update_below = FALSE)
+	// Roof and tent changes also reach this path; refresh exposure before updating the zone.
+	last_outside_check = OUTSIDE_UNCERTAIN
+	update_outdoor_atmosphere()
 
 	if(isnull(new_weather))
 		new_weather = SSweather.weather_by_z["[z]"]
