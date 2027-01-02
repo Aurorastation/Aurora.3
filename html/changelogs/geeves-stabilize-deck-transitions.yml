@@ -1,0 +1,3 @@
+author: geeves
+changes:
+  - bugfix: "Smoothed the effect when you transition z-levels, reduces the weird pop and blur effect."
