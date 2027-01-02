@@ -267,9 +267,6 @@ Pins Below.
 	fail_message = SPAN_WARNING("IFF FAIL.")
 	var/protection_mode = "crew"
 
-/obj/item/firing_pin/friendly_fire/examine_info(mob/user)
-	to_chat(user, SPAN_NOTICE("The friendly-fire prevention pin is set to <b>[protection_mode]</b>."))
-
 /obj/item/firing_pin/friendly_fire/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()
 	to_chat(user, SPAN_NOTICE("This pin checks for an ID card on the target and prevents friendly fire. It can be set to check for crew or security."))
