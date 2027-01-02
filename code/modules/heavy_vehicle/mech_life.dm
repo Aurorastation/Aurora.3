@@ -31,8 +31,11 @@
 		body.update_air(hatch_closed && use_air)
 
 	var/powered = FALSE
-	if(get_cell())
+	var/obj/item/cell/C = get_cell()
+	if(C)
 		powered = drain_cell_power(calc_power_draw()) > 0
+		if(powered && C.percent() <= 15)
+			queue_voice_alarm('sound/mecha/lowpowernano.ogg', 1.9 SECONDS, 30 SECONDS)
 
 	// A hover that stopped a fall is no longer queued for gravity checks.
 	if(legs?.hover && isopenturf(loc) && !can_ztravel())
@@ -53,6 +56,8 @@
 	updatehealth()
 	if(health <= 0 && stat != DEAD)
 		death()
+	else if(damage_visual_tier >= MECH_COMPONENT_DAMAGE_DAMAGED_TOTAL && prob(8))
+		spark(src, 2)
 
 	..()
 
@@ -131,6 +136,7 @@
 	explosion(get_turf(loc), 0, 0, 1, 3)
 
 	// Eject the pilot.
+	spill_cockpit_blood()
 	if(LAZYLEN(pilots))
 		hatch_locked = 0 // So they can get out.
 		for(var/mob/pilot in pilots)

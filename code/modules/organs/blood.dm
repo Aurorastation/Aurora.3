@@ -29,6 +29,11 @@
 		return
 
 	vessel.remove_reagent(/singleton/reagent/blood,amt)
+	if(istype(loc, /mob/living/heavy_vehicle))
+		var/mob/living/heavy_vehicle/mech = loc
+		if(mech.hatch_closed)
+			mech.store_cockpit_blood(amt, src)
+			return
 	blood_splatter(tar, src, spray_dir = spraydir)
 
 /mob/living/carbon/human/proc/blood_squirt(var/amt, var/turf/sprayloc, var/blood_spray_distance)

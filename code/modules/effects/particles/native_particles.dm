@@ -91,6 +91,67 @@
 	count = 600
 	spawning = 35
 
+/particles/mech_damage_light
+	name = "mech damage light"
+	icon = 'icons/effects/particles/smoke.dmi'
+	icon_state = list("smoke_1" = 1, "smoke_2" = 1, "smoke_3" = 2)
+	width = 96
+	height = 96
+	count = 30
+	spawning = 1
+	lifespan = 1.2 SECONDS
+	fade = 0.8 SECONDS
+	fadein = 0.2 SECONDS
+	position = generator("box", list(-8, 8, 0), list(8, 16, 0), UNIFORM_RAND)
+	velocity = list(0, 0.3, 0)
+	gravity = list(0, 0.4)
+	drift = generator("sphere", 0, 0.8, NORMAL_RAND)
+	friction = 0.2
+	color = "#bbbbbb"
+	grow = 0.01
+
+/particles/mech_damage_medium
+	name = "mech damage medium"
+	icon = 'icons/effects/particles/smoke.dmi'
+	icon_state = list("smoke_1" = 1, "smoke_2" = 1, "smoke_3" = 2)
+	width = 112
+	height = 112
+	count = 60
+	spawning = 2
+	lifespan = 1.4 SECONDS
+	fade = 0.8 SECONDS
+	fadein = 0.15 SECONDS
+	position = generator("box", list(-10, 8, 0), list(10, 18, 0), UNIFORM_RAND)
+	velocity = list(0, 0.35, 0)
+	gravity = list(0, 0.65)
+	drift = generator("sphere", 0, 1.1, NORMAL_RAND)
+	friction = 0.2
+	color = "#666666"
+	grow = 0.015
+
+/particles/mech_damage_critical
+	name = "mech damage critical"
+	icon = 'icons/effects/particles/smoke.dmi'
+	icon_state = list("smoke_1" = 1, "smoke_2" = 1, "smoke_3" = 2)
+	width = 128
+	height = 128
+	count = 100
+	spawning = 3
+	lifespan = 1.6 SECONDS
+	fade = 0.9 SECONDS
+	fadein = 0.1 SECONDS
+	position = generator("box", list(-10, 8, 0), list(10, 20, 0), UNIFORM_RAND)
+	velocity = list(0, 0.4, 0)
+	gravity = list(0, 0.85)
+	drift = generator("sphere", 0, 1.4, NORMAL_RAND)
+	friction = 0.2
+	color = "#333333"
+	grow = 0.02
+
+/obj/particle_emitter/mech_damage
+	layer = ABOVE_HUMAN_LAYER
+	particle_type = "mech damage light"
+
 /obj/effect/map_effect/particle_emitter
 	var/particles/particle_type = /particles/bar_smoke
 	invisibility = 0
