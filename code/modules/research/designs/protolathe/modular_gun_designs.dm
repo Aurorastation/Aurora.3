@@ -11,6 +11,11 @@
 	req_tech = list(TECH_MATERIAL = 2, TECH_COMBAT = 2)
 	build_path = /obj/item/firing_pin
 
+/datum/design/item/modular_weapon/firing_pin/friendly_fire
+	name = "IFF firing pin"
+	req_tech = list(TECH_MATERIAL = 2, TECH_COMBAT = 2)
+	build_path = /obj/item/firing_pin/friendly_fire
+
 /datum/design/item/modular_weapon/firing_pin/away
 	build_path = /obj/item/firing_pin/away_site
 
