@@ -26,8 +26,10 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "StorytellerPanel", "Storyteller Panel")
-		ui.autoupdate = FALSE
 		ui.open()
+
+/datum/tgui_module/storyteller_panel/ui_data(mob/user)
+	return list("persistence_saving_enabled" = !SSpersistence.prevent_saving)
 
 /datum/tgui_module/storyteller_panel/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()

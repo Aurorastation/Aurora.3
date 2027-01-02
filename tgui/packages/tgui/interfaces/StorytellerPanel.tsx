@@ -1,9 +1,13 @@
-import { Button, Section } from 'tgui-core/components';
+import { Box, Button, Section } from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 export const StorytellerPanel = () => {
-  const { act } = useBackend();
+  const { act, data } = useBackend<{
+    persistence_saving_enabled: BooleanLike;
+  }>();
+  const savingEnabled = !!data.persistence_saving_enabled;
 
   return (
     <Window theme="admin" width={440} height={265}>
@@ -37,13 +41,21 @@ export const StorytellerPanel = () => {
             onClick={() => act('close_actor_slot')}
           />
         </Section>
-        <Section title="Persistence">
-          <Button
-            content="Disable Persistence Saving"
-            color="bad"
-            icon="toggle-off"
-            onClick={() => act('disable_persistence_saving')}
-          />
+        <Section
+          title="Persistence"
+          buttons={
+            <Button
+              content="Disable Persistence Saving"
+              color={savingEnabled ? 'bad' : undefined}
+              disabled={!savingEnabled}
+              icon={savingEnabled ? 'toggle-on' : 'toggle-off'}
+              onClick={() => act('disable_persistence_saving')}
+            />
+          }
+        >
+          <Box color={savingEnabled ? 'good' : 'bad'}>
+            Round-end saving is {savingEnabled ? 'enabled' : 'disabled'}.
+          </Box>
         </Section>
       </Window.Content>
     </Window>

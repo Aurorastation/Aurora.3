@@ -22,7 +22,7 @@
 
 	SSpersistence.prevent_saving = prevent_saving
 	var/status = enable_saving ? SPAN_GOOD("re-enabled") : SPAN_WARNING("disabled")
-	var/changed_by = check_rights(R_ADMIN, FALSE, requester) ? "an administrator" : "a storyteller"
+	var/changed_by = !enable_saving && has_storyteller_access() ? "a storyteller" : "an administrator"
 	to_world(FONT_LARGE(EXAMINE_BLOCK_RED("Persistence saving at the end of the round has been [SPAN_BOLD(status)] by [changed_by].")))
 	log_and_message_admins("has [enable_saving ? "re-enabled" : "disabled"] persistence saving at round end", requester)
 
