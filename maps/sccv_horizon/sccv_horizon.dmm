@@ -58939,6 +58939,10 @@
 /obj/structure/machinery/light/spot{
 	dir = 8
 	},
+/obj/structure/machinery/door/window/brigdoor/southleft{
+	req_access = null;
+	req_one_access = list(26,29,31,48,67,24,47,73)
+	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/hangar/intrepid)
 "hyD" = (
@@ -60873,11 +60877,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/portable_atmospherics/canister/carbon_dioxide,
-/obj/structure/machinery/door/window/brigdoor/northright{
-	name = "Fuel Access";
-	req_access = null;
-	req_one_access = list(26,29,31,48,67,24,47,73)
-	},
 /obj/structure/machinery/camera/network/first_deck{
 	c_tag = "First Deck - Hangar Fuel Bay";
 	dir = 1
@@ -97473,6 +97472,10 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 6
 	},
+/obj/structure/machinery/door/window/brigdoor/southright{
+	req_one_access = list(26,29,31,48,67,24,47,73);
+	req_access = null
+	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/hangar/intrepid)
 "mqH" = (
@@ -126277,12 +126280,6 @@
 	dir = 1
 	},
 /obj/structure/machinery/portable_atmospherics/canister/phoron,
-/obj/structure/machinery/door/window/brigdoor{
-	dir = 1;
-	name = "Fuel Access";
-	req_access = null;
-	req_one_access = list(26,29,31,48,67,24,47,73)
-	},
 /obj/effect/floor_decal/industrial/outline/red,
 /obj/structure/machinery/alarm/west,
 /turf/simulated/floor/reinforced,
