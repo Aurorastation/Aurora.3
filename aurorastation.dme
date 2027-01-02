@@ -1436,6 +1436,7 @@
 #include "code\game\objects\structures\displaycase.dm"
 #include "code\game\objects\structures\door_assembly.dm"
 #include "code\game\objects\structures\ECD.dm"
+#include "code\game\objects\structures\exercise.dm"
 #include "code\game\objects\structures\extinguisher.dm"
 #include "code\game\objects\structures\fake_walls.dm"
 #include "code\game\objects\structures\fireaxe_cabinet.dm"
