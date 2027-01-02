@@ -1,6 +1,7 @@
 /singleton/skill/medicine
 	name = "Medicine"
-	description = "\[PHYSICAL & MENTAL SKILL\] Governs the user's ability to perform basic first-aid, as well as operate medical equipment."
+	description = "\[PHYSICAL & MENTAL SKILL\] Governs the user's ability to perform basic first-aid, as well as operate medical equipment. " \
+		+ "Higher ranks widen tension and spray sweet spots, steady hand control during treatment, improve bleed reduction, and unlock smart limb targeting."
 	maximum_level = SKILL_LEVEL_PROFESSIONAL
 	uneducated_skill_cap = SKILL_LEVEL_TRAINED
 	category =  /singleton/skill_category/occupational
@@ -9,34 +10,33 @@
 	skill_flags = SKILL_FLAG_PHYSICAL | SKILL_FLAG_MENTAL // First-aid is very physical, but also requires know-how to pull it off
 	component_type = MEDICINE_SKILL_COMPONENT
 	skill_level_descriptions = alist(
-		SKILL_LEVEL_UNFAMILIAR = "You have little to no experience with medical aid, and would likely fail with CPR in emergencies.<BR>" \
-			+ " - You have an 80% chance to fail CPR.<BR>" \
-			+ " - Bandaging wounds takes 32% longer.<BR>" \
-			+ " - Treating burns takes 2 seconds.<BR>" \
-			+ " - Applying splints takes 10 seconds.<BR>" \
-			+ " - It takes 2.5 seconds to inject a syringe between the ribs for re-inflating collapsed lungs.<BR>" \
-			+ " - (With Unfamiliar Pharmacology) Syringe and hypospray injections take 33% longer.<BR>" \
+		SKILL_LEVEL_UNFAMILIAR = "You have little to no experience with medical aid, and would likely fail with CPR in emergencies.<br>" \
+			+ " - You have an 80% chance to fail CPR.<br>" \
+			+ " - Standard tension and spray sweet spots when bandaging or applying ointment.<br>" \
+			+ " - Applying splints takes 10 seconds.<br>" \
+			+ " - It takes 2.5 seconds to inject a syringe between the ribs for re-inflating collapsed lungs.<br>" \
+			+ " - (With Unfamiliar Pharmacology) Syringe and hypospray injections take 33% longer.<br>" \
 			+ " - (With Unfamiliar Pharmacology) Droppers take 3 seconds to use.",
-		SKILL_LEVEL_FAMILIAR = "You have some experience with medical aid and are readily-capable of CPR.<BR>" \
-			+ " - Bandaging wounds takes 25% longer.<BR>" \
-			+ " - Treating burns takes 1.5 seconds.<BR>" \
-			+ " - Applying splints takes 7.5 seconds.<BR>" \
-			+ " - It takes 1.5 seconds to inject a syringe between the ribs for re-inflating collapsed lungs.<BR>" \
-			+ " - (If higher/same as Pharmacology) Syringe and hypospray injections take no extra time.<BR>" \
+		SKILL_LEVEL_FAMILIAR = "You have some experience with medical aid and are readily-capable of CPR.<br>" \
+			+ " - Slightly wider tension/spray sweet spots and steadier hand control.<br>" \
+			+ " - Automatically finds a wounded limb if you apply a bandage to an uninjured body part.<br>" \
+			+ " - Applying splints takes 7.5 seconds.<br>" \
+			+ " - It takes 1.5 seconds to inject a syringe between the ribs for re-inflating collapsed lungs.<br>" \
+			+ " - (If higher/same as Pharmacology) Syringe and hypospray injections take no extra time.<br>" \
 			+ " - (If higher/same as Pharmacology) Droppers take 2 seconds to use.",
-		SKILL_LEVEL_TRAINED = "You have formal training or consistent experience with medical aid.<BR>" \
-			+ " - Bandaging wounds takes no extra time.<BR>" \
-			+ " - Treating burns take you 1 second.<BR>" \
-			+ " - Applying splints takes 5 seconds.<BR>" \
-			+ " - It takes 1.2 seconds to inject a syringe between the ribs for re-inflating collapsed lungs.<BR>" \
-			+ " - (If higher/same as Pharmacology) Syringe and hypospray injections take 25% less time.<BR>" \
+		SKILL_LEVEL_TRAINED = "You have formal training or consistent experience with emergency first aid and medical aid.<br>" \
+			+ " - Noticeably wider tension/spray sweet spots and faster, steadier hand control.<br>" \
+			+ " - Automatically finds a wounded limb if you apply a bandage to an uninjured body part.<br>" \
+			+ " - Applying splints takes 5 seconds.<br>" \
+			+ " - It takes 1.2 seconds to inject a syringe between the ribs for re-inflating collapsed lungs.<br>" \
+			+ " - (If higher/same as Pharmacology) Syringe and hypospray injections take 25% less time.<br>" \
 			+ " - (If higher/same as Pharmacology) Droppers take 1.5 seconds to use.",
-		SKILL_LEVEL_PROFESSIONAL = "You are very experienced and extensively trained in medical aid.<BR>" \
-			+ " - Bandaging wounds takes 10% less time.<BR>" \
-			+ " - Treating burns takes 0.5 seconds.<BR>" \
-			+ " - Applying splints takes 2.5 seconds.<BR>" \
-			+ " - It takes 1 second to inject a syringe between the ribs for re-inflating collapsed lungs.<BR>" \
-			+ " - Syringe and hypospray injections take 50% less time.<BR>" \
+		SKILL_LEVEL_PROFESSIONAL = "You are a seasoned medical responder, very experienced and extensively trained in medical aid.<br>" \
+			+ " - Widest tension/spray sweet spots, fastest hand control, and bonus bleed reduction per wrap.<br>" \
+			+ " - Smart-targets the most severely wounded limb first, and prioritizes the next most severe limb when advancing.<br>" \
+			+ " - Applying splints takes 2.5 seconds.<br>" \
+			+ " - It takes 1 second to inject a syringe between the ribs for re-inflating collapsed lungs.<br>" \
+			+ " - Syringe and hypospray injections take 50% less time.<br>" \
 			+ " - Droppers take 1 second to use."
 	)
 

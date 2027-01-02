@@ -77,6 +77,12 @@
 /mob/living/carbon/human/proc/get_blood_volume()
 	return round((REAGENT_VOLUME(vessel, /singleton/reagent/blood)/species.blood_volume)*100)
 
+/mob/living/carbon/human/proc/get_blood_ml()
+	return round(BLOOD_UNIT_TO_ML(REAGENT_VOLUME(vessel, /singleton/reagent/blood)))
+
+/mob/living/carbon/human/proc/get_max_blood_ml()
+	return round(BLOOD_UNIT_TO_ML(species.blood_volume))
+
 /**
  * Limits the aggregate quirk contribution using a full-blood, undamaged-heart,
  * normal-pulse reference. Actual blood loss, heart damage, pulse changes, and
