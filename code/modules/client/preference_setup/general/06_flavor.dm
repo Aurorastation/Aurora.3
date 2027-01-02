@@ -12,6 +12,8 @@
 	S["flavor_texts_hands"]   >> pref.flavor_texts["hands"]
 	S["flavor_texts_legs"]    >> pref.flavor_texts["legs"]
 	S["flavor_texts_feet"]    >> pref.flavor_texts["feet"]
+	S["portrait_url"]         >> pref.flavor_texts["portrait"]
+	S["flavor_texts_ooc"]     >> pref.flavor_texts["ooc"]
 
 	//Flavour text for robots.
 	S["flavour_texts_robot_Default"] >> pref.flavour_texts_robot["Default"]
@@ -31,6 +33,8 @@
 	S["flavor_texts_hands"]   << pref.flavor_texts["hands"]
 	S["flavor_texts_legs"]    << pref.flavor_texts["legs"]
 	S["flavor_texts_feet"]    << pref.flavor_texts["feet"]
+	S["portrait_url"]         << pref.flavor_texts["portrait"]
+	S["flavor_texts_ooc"]     << pref.flavor_texts["ooc"]
 
 	S["flavour_texts_robot_Default"] << pref.flavour_texts_robot["Default"]
 	for(var/module in GLOB.robot_module_types)
@@ -50,6 +54,8 @@
 		"flavour_hands" = "flavor_texts/hands",
 		"flavour_legs" = "flavor_texts/legs",
 		"flavour_feet" = "flavor_texts/feet",
+		"portrait_url" = "flavor_texts/portrait",
+		"flavour_ooc" = "flavor_texts/ooc",
 		"robot_default" = "flavour_texts_robot/Default",
 		"signature" = "signature",
 		"signature_font" = "signfont"
@@ -79,6 +85,8 @@
 		"flavour_hands",
 		"flavour_legs",
 		"flavour_feet",
+		"portrait_url",
+		"flavour_ooc",
 		"robot_default",
 		"signature",
 		"signature_font",
@@ -102,6 +110,8 @@
 		"flavour_hands" = pref.flavor_texts["hands"],
 		"flavour_legs" = pref.flavor_texts["legs"],
 		"flavour_feet" = pref.flavor_texts["feet"],
+		"portrait_url" = pref.flavor_texts["portrait"],
+		"flavour_ooc" = pref.flavor_texts["ooc"],
 		"robot_default" = pref.flavour_texts_robot["Default"],
 		"signature" = pref.signature,
 		"signature_font" = pref.signfont
@@ -113,6 +123,7 @@
 	return var_list
 
 /datum/category_item/player_setup_item/general/flavor/sanitize_character(var/sql_load = 0)
+	pref.flavor_texts["portrait"] = normalize_character_portrait_url(pref.flavor_texts["portrait"])
 	if (!pref.signature)
 		pref.signature = "<i>[pref.real_name]</i>"
 	if (!pref.signfont)
@@ -122,6 +133,7 @@
 	var/list/character_fields = list()
 	var/list/flavor_labels = list(
 		"general" = "General",
+		"ooc" = "OOC",
 		"head" = "Head",
 		"face" = "Face",
 		"eyes" = "Eyes",
@@ -138,6 +150,12 @@
 			"action" = "flavor_text",
 			"action_value" = region
 		))
+	character_fields += list(list(
+		"label" = "Portrait",
+		"value" = pref.flavor_texts["portrait"] ? TextPreview(pref.flavor_texts["portrait"], 60) : "None",
+		"action" = "portrait_url",
+		"note" = GLOB.config.character_portrait_image_url_prefix ? "Use Copy image address. Allowed source: [GLOB.config.character_portrait_image_url_prefix]" : "Character portraits are disabled on this server."
+	))
 	var/list/robot_fields = list(list(
 		"label" = "Default",
 		"value" = html_decode(TextPreview(pref.flavour_texts_robot["Default"], 60)),
@@ -195,24 +213,48 @@
 	if(href_list["flavor_text"])
 		switch(href_list["flavor_text"])
 			if("general")
-				var/msg = sanitize(input(usr,"Give a general description of your character. This will be shown regardless of clothing.","Flavor Text",html_decode(pref.flavor_texts[href_list["flavor_text"]])) as message, extra = 0)
-				if(CanUseTopic(user))
+				var/msg = tgui_input_text(user, "Give a general description of your character. This will be shown regardless of clothing.", "Flavor Text", html_decode(pref.flavor_texts[href_list["flavor_text"]]), multiline = TRUE)
+				if(!isnull(msg) && CanUseTopic(user))
 					pref.flavor_texts[href_list["flavor_text"]] = msg
+			if("ooc")
+				var/msg = tgui_input_text(user, "Set the OOC notes for your character. This could be anything you want people to know about your character OOCly, such as mentioning that antagonists are free to kill you without escalation, or that your character intentionally behaves a certain way. These will be shown separately from their physical description.", "OOC Notes", html_decode(pref.flavor_texts["ooc"]), multiline = TRUE)
+				if(!isnull(msg) && CanUseTopic(user))
+					pref.flavor_texts["ooc"] = msg
 			else
-				var/msg = sanitize(input(usr,"Set the flavor text for your [href_list["flavor_text"]].","Flavor Text",html_decode(pref.flavor_texts[href_list["flavor_text"]])) as message, extra = 0)
-				if(CanUseTopic(user))
+				var/msg = tgui_input_text(user, "Set the flavor text for your [href_list["flavor_text"]].", "Flavor Text", html_decode(pref.flavor_texts[href_list["flavor_text"]]), multiline = TRUE)
+				if(!isnull(msg) && CanUseTopic(user))
 					pref.flavor_texts[href_list["flavor_text"]] = msg
+		return TOPIC_REFRESH
+
+	else if(href_list["portrait_url"])
+		if(!GLOB.config.character_portrait_image_url_prefix)
+			tgui_alert(user, "Character portraits are not configured on this server.", "Character Portraits Disabled", list("OK"))
+			return TOPIC_NOACTION
+		var/new_portrait_url = tgui_input_text(user, "Paste a direct image address from [GLOB.config.character_portrait_image_url_prefix]. Page links will not work; right-click the full image and use Copy image address. Leave this blank to remove the portrait.", "Character Portrait", pref.flavor_texts["portrait"], max_length = 512, encode = FALSE)
+		if(!CanUseTopic(user))
+			return TOPIC_NOACTION
+		if(isnull(new_portrait_url))
+			return TOPIC_NOACTION
+		new_portrait_url = trim(new_portrait_url)
+		if(!length(new_portrait_url))
+			pref.flavor_texts["portrait"] = null
+			return TOPIC_REFRESH
+		new_portrait_url = normalize_character_portrait_url(new_portrait_url)
+		if(!new_portrait_url)
+			tgui_alert(user, "That is not a supported character portrait address. It must be a direct HTTPS PNG, JPEG, or WebP image under [GLOB.config.character_portrait_image_url_prefix].", "Invalid Portrait URL", list("OK"))
+			return TOPIC_NOACTION
+		pref.flavor_texts["portrait"] = new_portrait_url
 		return TOPIC_REFRESH
 
 	else if(href_list["flavour_text_robot"])
 		switch(href_list["flavour_text_robot"])
 			if("Default")
-				var/msg = sanitize(input(usr,"Set the default flavour text for your robot. It will be used for any module without individual setting.","Flavour Text",html_decode(pref.flavour_texts_robot["Default"])) as message, extra = 0)
-				if(CanUseTopic(user))
+				var/msg = tgui_input_text(user, "Set the default flavour text for your robot. It will be used for any module without individual setting.", "Flavour Text", html_decode(pref.flavour_texts_robot["Default"]), multiline = TRUE)
+				if(!isnull(msg) && CanUseTopic(user))
 					pref.flavour_texts_robot[href_list["flavour_text_robot"]] = msg
 			else
-				var/msg = sanitize(input(usr,"Set the flavour text for your robot with [href_list["flavour_text_robot"]] module. If you leave this empty, default flavour text will be used for this module.","Flavour Text",html_decode(pref.flavour_texts_robot[href_list["flavour_text_robot"]])) as message, extra = 0)
-				if(CanUseTopic(user))
+				var/msg = tgui_input_text(user, "Set the flavour text for your robot with [href_list["flavour_text_robot"]] module. If you leave this empty, default flavour text will be used for this module.", "Flavour Text", html_decode(pref.flavour_texts_robot[href_list["flavour_text_robot"]]), multiline = TRUE)
+				if(!isnull(msg) && CanUseTopic(user))
 					pref.flavour_texts_robot[href_list["flavour_text_robot"]] = msg
 		return TOPIC_REFRESH
 

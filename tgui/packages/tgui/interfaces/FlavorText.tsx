@@ -1,9 +1,11 @@
-import { Box, Divider, Section } from 'tgui-core/components';
+import { Box, Divider, Section, Stack } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 export type FlavorTextData = {
   flavor_text: string;
+  portrait_url?: string;
+  ooc_flavor_text?: string;
 };
 
 // Credits to https://www.js-craft.io/blog/react-detect-url-text-convert-link
@@ -26,22 +28,64 @@ const Linkify = ({ text }) => {
   return <Box key={text} dangerouslySetInnerHTML={{ __html: html }} />;
 };
 
+const FlavorTextBody = ({ text }: { text?: string }) =>
+  text ? (
+    text.split('\n').map((line, index) =>
+      line ? (
+        <Box key={index}>
+          <Linkify text={line} />
+          <Divider />
+        </Box>
+      ) : null,
+    )
+  ) : (
+    <Box color="label">No flavor text provided.</Box>
+  );
+
 export const FlavorText = (props) => {
-  const { act, data } = useBackend<FlavorTextData>();
+  const { data } = useBackend<FlavorTextData>();
+  const hasPortrait = !!data.portrait_url?.trim();
+  const hasOocNotes = !!data.ooc_flavor_text?.trim();
 
   return (
     <Window>
-      <Window.Content scrollable>
-        <Section>
-          {data.flavor_text.split('\n').map((line) =>
-            line ? (
-              <Box key={line}>
-                <Linkify text={line} />
-                <Divider />
-              </Box>
-            ) : null,
+      <Window.Content>
+        <Stack fill>
+          {(hasPortrait || hasOocNotes) && (
+            <Stack.Item basis="320px" shrink={0}>
+              <Stack vertical fill>
+                {hasPortrait && (
+                  <Stack.Item>
+                    <Section title="Character Artwork">
+                      <img
+                        alt="Character artwork"
+                        src={data.portrait_url}
+                        style={{
+                          display: 'block',
+                          margin: '0 auto',
+                          maxHeight: '300px',
+                          maxWidth: '100%',
+                        }}
+                      />
+                    </Section>
+                  </Stack.Item>
+                )}
+                {hasOocNotes && (
+                  <Stack.Item grow>
+                    <Section title="OOC Notes" fill scrollable>
+                      <FlavorTextBody text={data.ooc_flavor_text} />
+                    </Section>
+                  </Stack.Item>
+                )}
+              </Stack>
+            </Stack.Item>
           )}
-        </Section>
+          <Stack.Item grow>
+            <Section title="Flavor Text" fill scrollable>
+              <FlavorTextBody text={data.flavor_text} />
+            </Section>
+          </Stack.Item>
+        </Stack>
       </Window.Content>
     </Window>
   );
