@@ -1,4 +1,0 @@
-author: TheGreyWolf
-
-changes:
-  - bugfix: "Fixed an error that would cause people to stop spawning correctly at roundstart."

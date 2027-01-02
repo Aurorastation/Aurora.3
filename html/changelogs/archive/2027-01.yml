@@ -36,3 +36,6 @@
       open it.
   kano:
   - bugfix: Fixed a runtime preventing non-staff storytellers from using dsay.
+2027-01-02:
+  TheGreyWolf:
+  - bugfix: Fixed an error that would cause people to stop spawning correctly at roundstart.
