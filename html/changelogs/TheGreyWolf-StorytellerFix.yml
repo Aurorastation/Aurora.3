@@ -1,0 +1,4 @@
+author: TheGreyWolf
+
+changes:
+  - bugfix: "Fixed some errors with the storyteller message during roundstart."
