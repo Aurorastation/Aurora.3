@@ -77,7 +77,7 @@
 
 		if (GLOB.arrived_faxes && GLOB.arrived_faxes.len)
 			for (var/obj/item/item in GLOB.arrived_faxes)
-				data += "[item.name] - <a href='byond://?_src_=holder;AdminFaxView=[REF(item)]'>view message</a><br>"
+				data += "[html_encode(item.name)] - <a href='byond://?AdminFaxView=[REF(item)]'>view message</a><br>"
 		else
 			data += "<center>No faxes have been received.</center>"
 
@@ -85,7 +85,7 @@
 
 		if (GLOB.sent_faxes && GLOB.sent_faxes.len)
 			for (var/obj/item/item in GLOB.sent_faxes)
-				data += "[item.name] - <a href='byond://?_src_=holder;AdminFaxView=[REF(item)]'>view message</a><br>"
+				data += "[html_encode(item.name)] - <a href='byond://?AdminFaxView=[REF(item)]'>view message</a><br>"
 		else
 			data += "<center>No faxes have been sent out.</center>"
 
@@ -95,6 +95,41 @@
 		to_chat(usr, SPAN_WARNING("You do not have enough powers to do this."))
 		return
 
+
+/// Display an archived fax or a single page of an archived bundle.
+/client/proc/view_admin_fax(fax_reference, page_reference = null)
+	if(!holder && !has_storyteller_access())
+		return
+
+	var/obj/item/fax = locate(fax_reference)
+	if(QDELETED(fax) || (!(fax in GLOB.arrived_faxes) && !(fax in GLOB.sent_faxes)))
+		to_chat(src, SPAN_WARNING("That fax is no longer available."))
+		return
+
+	var/obj/item/paper_bundle/bundle = fax
+	if(!isnull(page_reference))
+		var/page = text2num(page_reference)
+		if(!istype(bundle) || !isnum(page) || page != round(page) || page < 1 || page > length(bundle.pages))
+			return
+		fax = bundle.pages[page]
+	else if(istype(bundle))
+		var/list/links = list()
+		for(var/page in 1 to length(bundle.pages))
+			var/obj/item/page_item = bundle.pages[page]
+			links += "<a href='byond://?AdminFaxViewPage=[page];paper_bundle=[REF(bundle)]'>Page [page] - [html_encode(page_item.name)]</a>"
+		src << browse(HTML_SKELETON(jointext(links, "<br>")), "window=FaxBundle")
+		return
+
+	if(QDELETED(fax))
+		return
+	if(istype(fax, /obj/item/paper))
+		var/obj/item/paper/paper = fax
+		paper.show_content(mob, TRUE)
+	else if(istype(fax, /obj/item/photo))
+		var/obj/item/photo/photo = fax
+		photo.show(mob)
+	else
+		to_chat(src, SPAN_WARNING("This fax cannot be displayed."))
 
 /client/proc/launch_ccia_shuttle()
 	set name = "Launch CCIA Shuttle"

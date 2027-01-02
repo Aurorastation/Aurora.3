@@ -957,43 +957,6 @@
 		log_admin("[src.owner] replied to [key_name(H)]'s illegal message with the message [input].")
 		to_chat(H, "You hear something crackle in your headset for a moment before a voice speaks.  \"Please stand by for a message from your benefactor.  Message as follows, agent. <b>\"[input]\"</b>  Message ends.\"")
 
-	else if(href_list["AdminFaxView"])
-		var/obj/item/fax = locate(href_list["AdminFaxView"])
-		if (istype(fax, /obj/item/paper))
-			var/obj/item/paper/P = fax
-			P.show_content(usr,1)
-		else if (istype(fax, /obj/item/photo))
-			var/obj/item/photo/H = fax
-			H.show(usr)
-		else if (istype(fax, /obj/item/paper_bundle))
-			//having multiple people turning pages on a paper_bundle can cause issues
-			//open a browse window listing the contents instead
-			var/data = ""
-			var/obj/item/paper_bundle/B = fax
-
-			for (var/page = 1, page <= B.pages.len, page++)
-				var/obj/pageobj = B.pages[page]
-				data += "<A href='byond://?src=[REF(src)];AdminFaxViewPage=[page];paper_bundle=[REF(B)]'>Page [page] - [pageobj.name]</A><BR>"
-
-			usr << browse(HTML_SKELETON(data), "window=[B.name]")
-		else
-			to_chat(usr, SPAN_WARNING("The faxed item is not viewable. This is probably a bug, and should be reported on the tracker: [fax.type]"))
-
-	else if (href_list["AdminFaxViewPage"])
-		var/page = text2num(href_list["AdminFaxViewPage"])
-		var/obj/item/paper_bundle/bundle = locate(href_list["paper_bundle"])
-
-		if (!bundle)
-			return
-
-		if (istype(bundle.pages[page], /obj/item/paper))
-			var/obj/item/paper/P = bundle.pages[page]
-			P.show_content(src.owner.mob, 1)
-		else if (istype(bundle.pages[page], /obj/item/photo))
-			var/obj/item/photo/H = bundle.pages[page]
-			H.show(src.owner.mob)
-		return
-
 	else if(href_list["CentcommFaxReply"])
 
 		var/department = null
