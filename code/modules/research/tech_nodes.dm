@@ -1253,6 +1253,7 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 		/datum/design/item/modular_weapon/firing_pin,
 		/datum/design/item/modular_weapon/firing_pin/standard,
 		/datum/design/item/modular_weapon/firing_pin/away,
+		/datum/design/item/tool/pin_extractor,
 		/datum/design/item/modular_weapon/modular_small,
 		/datum/design/item/modular_weapon/modular_medium,
 		/datum/design/item/modular_weapon/modular_large,
@@ -1418,7 +1419,7 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 /datum/tech_node/restricted/subversion
 	id = "rest_subversion"
 	name = "Covert Subversion & Infiltration"
-	desc = "Binary encryption keys, pin extractors, and covert biometric implants."
+	desc = "Binary encryption keys, and covert biometric implants."
 	branch = "Restricted"
 	tier = 1
 	cost = 3500
@@ -1426,7 +1427,6 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 	antag_tech = TRUE
 	unlocked_designs = list(
 		/datum/design/item/tool/binaryencrypt,
-		/datum/design/item/tool/pin_extractor,
 		/datum/design/item/implant/adrenaline,
 		/datum/design/item/implant/freedom
 	)
