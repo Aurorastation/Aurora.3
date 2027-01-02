@@ -88,6 +88,8 @@ ABSTRACT_TYPE(/datum/gear/computer/handheld/wristbound)
 	communicators["video communicator"] = /obj/item/modular_computer/handheld/communicator/video
 	communicators["basic communicator"] = /obj/item/modular_computer/handheld/communicator
 	communicators["holographic communicator"] = /obj/item/modular_computer/handheld/communicator/holographic
+	communicators["video commwatch"] = /obj/item/modular_computer/handheld/communicator/watch
+	communicators["holographic commwatch"] = /obj/item/modular_computer/handheld/communicator/watch/holographic
 	gear_tweaks += new /datum/gear_tweak/path(communicators)
 	gear_tweaks += new /datum/gear_tweak/communicator_address
 	gear_tweaks += new /datum/gear_tweak/communicator_display_name
