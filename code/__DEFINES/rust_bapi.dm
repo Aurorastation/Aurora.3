@@ -41,3 +41,6 @@
 // Should only call functions ending with `_ffi`.
 
 #define bapi_read_dmm_file(arg) BAPI_CALL(read_dmm_file_ffi, arg)
+
+#define bapi_ntsl_compile(source) BAPI_CALL(ntsl_compile_ffi, source)
+#define bapi_ntsl_run(source, request) BAPI_CALL(ntsl_run_ffi, source, request)

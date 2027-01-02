@@ -1,6 +1,7 @@
 // internal modules
 mod mapmanip;
 mod misc;
+mod ntsl;
 
 use byondapi::prelude::*;
 use eyre::{Context, ContextCompat};

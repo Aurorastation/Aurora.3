@@ -680,7 +680,7 @@ var/global/list/default_interrogation_channels = list(
 	playsound(speaker, 'sound/effects/walkietalkie.ogg', 5, 0, -1, required_asfx_toggles = ASFX_RADIO)
 
 /obj/item/radio/proc/backup_transmission(datum/signal/subspace/vocal/signal)
-	if(!on)
+	if(!on || signal.data["reject"])
 		return
 	var/turf/T = get_turf(src)
 	if (signal.data["done"] && (T.z in signal.levels))

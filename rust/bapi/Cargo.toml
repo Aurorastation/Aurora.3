@@ -30,6 +30,7 @@ fxhash = "0.2.1"
 serde = { version = "1.0", features = ["derive"] }
 # json implementation for serde
 serde_json = { version = "1.0" }
+rhai = { version = "1.27", features = ["serde", "no_module"] }
 # utility function for walking through a dir recursively
 walkdir = "2.5.0"
 # regex
