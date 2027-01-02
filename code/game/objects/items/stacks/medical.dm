@@ -6,6 +6,7 @@ Contains:
 - Advanced Burn Kit
 */
 /obj/item/stack/medical
+	crafting_category = CRAFTING_CATEGORY_MEDICAL
 	name = "medical pack"
 	singular_name = "medical pack"
 	icon = 'icons/obj/item/stacks/medical.dmi'
@@ -423,6 +424,7 @@ Contains:
 		return
 
 /obj/item/stack/medical/splint/makeshift
+	CRAFTING_RECIPE(splint, list(/obj/item/stack/rods = 1), tool = /obj/item/tape_roll, title = "Makeshift splint", assembly = TRUE)
 	name = "makeshift splints"
 	singular_name = "makeshift splint"
 	desc = "For holding your limbs in place with duct tape and scrap metal."

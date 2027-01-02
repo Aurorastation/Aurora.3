@@ -98,9 +98,12 @@
 	/// Elevating objects on this tile and their pixel offsets.
 	var/list/elevation_sources
 
-/turf/proc/get_surface_elevation()
+/// Highest surface on this turf, optionally excluding an object carried by the caller.
+/turf/proc/get_surface_elevation(atom/movable/excluded_source = null)
 	var/height = 0
 	for(var/obj/source as anything in elevation_sources)
+		if(source == excluded_source)
+			continue
 		height = max(height, elevation_sources[source])
 	return height
 
@@ -136,7 +139,9 @@
 
 /obj/vehicle/update_surface_elevation(animate_step = FALSE)
 	var/turf/surface = loc
-	set_surface_elevation(isturf(surface) ? surface.get_surface_elevation() : 0, animate_step)
+	set_surface_elevation(isturf(surface) ? surface.get_surface_elevation(load) : 0, animate_step)
+	if(istype(load, /atom/movable) && load.loc == loc && load.buckled_to != src)
+		load.set_surface_elevation(surface_elevation, animate_step)
 
 /atom/movable/proc/update_surface_elevation(animate_step = FALSE)
 	var/height = 0

@@ -37,8 +37,6 @@
 		name = real_name
 		if(mind)
 			mind.name = real_name
-		if(get_hearing_sensitivity())
-			add_verb(src, /mob/living/carbon/human/proc/listening_close)
 		if(!height)
 			height = species.species_height
 
@@ -106,6 +104,8 @@
 		set_default_attack(species.unarmed_attacks[1])
 
 /mob/living/carbon/human/Destroy(force)
+	invalidate_quirk_circulation_cache()
+	quirk_circulation_sources = null
 	QDEL_NULL(strip_menu)
 	ghost_spawner = null
 	QDEL_NULL(pending_skills_menu)
@@ -324,7 +324,7 @@
 			b_loss = 60
 			f_loss = 60
 
-			if (!istype(l_ear, /obj/item/clothing/ears/earmuffs) && !istype(r_ear, /obj/item/clothing/ears/earmuffs))
+			if (get_hearing_protection() < EAR_PROTECTION_MAJOR)
 				adjustEarDamage(30, 120)
 
 			if (prob(70))
@@ -332,7 +332,7 @@
 
 		if(3.0)
 			b_loss = 30
-			if (!istype(l_ear, /obj/item/clothing/ears/earmuffs) && !istype(r_ear, /obj/item/clothing/ears/earmuffs))
+			if (get_hearing_protection() < EAR_PROTECTION_MAJOR)
 				adjustEarDamage(15, 60)
 			if (prob(50))
 				Paralyse(10)
@@ -525,14 +525,14 @@
 		shock_damage *= 0.4
 		playsound(loc, SFX_SPARKS, 50, 1, -1)
 
-	if (effective_shock_damage > 18)
+	if (effective_shock_damage > 32) //32 because baton headshots deal extra damage, and IPCs take extra burn.
 		visible_message(
 		SPAN_WARNING("[src] was shocked by the [source]!"),
 		SPAN_DANGER("You feel a powerful shock course through your body!"),
 		SPAN_WARNING("You hear a heavy electrical crack.")
 		)
-		Stun(10)//This should work for now, more is really silly and makes you lay there forever
-		Weaken(10)
+		Stun(2) //Just long enough to stop you electrocuting yourself twice on a grille.
+		Weaken(2)
 
 	else if (effective_shock_damage > 1)
 		visible_message(
@@ -1502,6 +1502,12 @@
 		holder_type = null
 
 	species = GLOB.all_species[new_species]
+	if(get_hearing_sensitivity())
+		add_verb(src, /mob/living/carbon/human/proc/listening_close)
+	else
+		stop_listening()
+		remove_verb(src, /mob/living/carbon/human/proc/listening_close)
+
 	if(!isipc(src))
 		ipc_custom_model = null
 
@@ -1621,7 +1627,7 @@
 	var/new_culture_type = pick(species.possible_cultures)
 	var/culture_singleton = GET_SINGLETON(new_culture_type)
 	set_culture(culture_singleton)
-	var/new_origin = pick(culture.possible_origins)
+	var/new_origin = pick(culture.get_possible_origins(species.name))
 	var/origin_singleton = GET_SINGLETON(new_origin)
 	set_origin(origin_singleton)
 	accent = pick(origin.possible_accents)
@@ -2246,14 +2252,15 @@
 // Sensitive_only: If yes, only those with sensitive hearing are affected
 // Listening_pain: Increases the intensity by the listed amount if the person is listening in
 /mob/living/carbon/human/proc/earpain(var/intensity, var/sensitive_only = FALSE, var/listening_pain = 0)
-	if (ear_deaf)
+	if (ear_deaf || get_hearing_protection() >= EAR_PROTECTION_MAJOR)
 		return
 	if (sensitive_only && !get_hearing_sensitivity())
 		return
 	if (listening_pain && is_listening())
 		intensity += listening_pain
-	else if (sensitive_only)
+	if (intensity <= 0)
 		return
+	intensity = min(intensity, 5)
 
 	var/obj/item/organ/external/E = organs_by_name[BP_HEAD]
 	switch (intensity)

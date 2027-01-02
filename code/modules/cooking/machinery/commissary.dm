@@ -465,6 +465,9 @@
 		/obj/item/reagent_containers/food/drinks/cans/dyn = 5,
 		// Tajara
 		/obj/item/reagent_containers/food/drinks/cans/hrozamal_soda = 5,
+		/obj/item/reagent_containers/food/drinks/cans/arclight = 5,
+		/obj/item/storage/box/fancy/yoke/arclight = 1,
+		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 3,
 		/obj/item/reagent_containers/food/drinks/cans/adhomai_milk = 3,
 		/obj/item/reagent_containers/food/drinks/cans/earthen_juice = 3,
 		// Milk

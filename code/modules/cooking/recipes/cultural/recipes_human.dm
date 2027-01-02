@@ -175,7 +175,7 @@
 	appliance = OVEN
 	reagents = list(/singleton/reagent/sugar = 15, /singleton/reagent/nutriment/flour = 10, /singleton/reagent/drink/milk = 10)
 	items = list(
-		/obj/item/reagent_containers/food/snacks/spreads/butter
+		/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter
 	)
 	reagent_mix = RECIPE_REAGENT_REPLACE //Simplify end product
 	result = /obj/item/reagent_containers/food/snacks/bowl/alfajores
@@ -382,7 +382,7 @@
 	items = list(
 		/obj/item/reagent_containers/food/snacks/fish/mollusc,
 		/obj/item/reagent_containers/food/snacks/fish/mollusc,
-		/obj/item/reagent_containers/food/snacks/spreads/butter
+		/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter
 	)
 	result = /obj/item/reagent_containers/food/snacks/imperial_scallops
 	reagent_mix = RECIPE_REAGENT_REPLACE //Simplify and replace
@@ -687,7 +687,7 @@
 	reagents = list(/singleton/reagent/alcohol/wine/assunzione = 5, /singleton/reagent/drink/milk/cream = 5, /singleton/reagent/blackpepper = 1, /singleton/reagent/sodiumchloride = 1)
 	items = list(
 		/obj/item/reagent_containers/food/snacks/rawcutlet,
-		/obj/item/reagent_containers/food/snacks/spreads/butter
+		/obj/item/reagent_containers/food/snacks/butter_slice
 	)
 	reagent_mix = RECIPE_REAGENT_REPLACE
 	result = /obj/item/reagent_containers/food/snacks/filet_cabaret

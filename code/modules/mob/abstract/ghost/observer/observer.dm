@@ -2,7 +2,7 @@
 	name = "ghost"
 	desc = "It's a g-g-g-g-ghooooost!" //jinkies!
 	icon = 'icons/mob/mob.dmi'
-	icon_state = "ghost"
+	icon_state = "ghost2"
 	density = FALSE
 	canmove = FALSE
 	blinded = FALSE

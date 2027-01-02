@@ -1,4 +1,5 @@
 ABSTRACT_TYPE(/obj/item/clothing)
+	crafting_category = CRAFTING_CATEGORY_CLOTHING_JEWELRY
 	name = "clothing"
 	siemens_coefficient = 0.9
 	drop_sound = 'sound/items/drop/clothing.ogg'

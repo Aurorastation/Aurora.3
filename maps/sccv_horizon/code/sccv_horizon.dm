@@ -183,40 +183,17 @@
 			ship.y = horizon_location_generic.content["y"]
 
 			// Make safe space for the Horizon
-			for(var/obj/effect/overmap/hazard in map)
-				if(hazard.x == ship.x && hazard.y == ship.y && istype(hazard, /obj/effect/overmap/event/)) // Ions, dust, carps, meteors, etc.
-					qdel(hazard)
+			for(var/obj/effect/overmap/event/hazard in ship.loc)
+				qdel(hazard)
 
-			// Move mineral asteroid to a nearby location
-			var/obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/mining_asteroid = locate(/obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid) in map
-			if(mining_asteroid)
-				for(var/dir in shuffle(GLOB.cardinals))
-					var/candidate_x = ship.x
-					var/candidate_y = ship.y
-					if(dir & NORTH)
-						candidate_y += 1
-					if(dir & SOUTH)
-						candidate_y -= 1
-					if(dir & EAST)
-						candidate_x += 1
-					if(dir & WEST)
-						candidate_x -= 1
-
-					if(candidate_x < 0 || candidate_y < 0 || candidate_x > overmap_size || candidate_y > overmap_size)
-						continue // Location out of bounds
-
-					for(var/obj/effect/overmap/visitable/sector/exoplanet/exoplanet in map)
-						if(exoplanet.x == candidate_x && exoplanet.y == candidate_y)
-							continue // Location occupied
-
-					mining_asteroid.x = candidate_x
-					mining_asteroid.y = candidate_y
-					break
-
-				// Make safe space for the asteroid
-				for(var/obj/effect/overmap/hazard in map)
-					if(hazard.x == mining_asteroid.x && hazard.y == mining_asteroid.y && istype(hazard, /obj/effect/overmap/event/)) // Ions, dust, carps, meteors, etc.
+			// Named bodies such as Chandras and Dumas are also asteroid subtypes.
+			for(var/obj/effect/overmap/visitable/sector/exoplanet/barren/asteroid/mining_asteroid in map)
+				if(!mining_asteroid.tractorable)
+					continue
+				if(mining_asteroid.place_near_ship(ship))
+					for(var/obj/effect/overmap/event/hazard in mining_asteroid.loc)
 						qdel(hazard)
+				break
 
 	// ##### Send different faxes after slight delay
 	var/faxes_send_delay = rand(60 SECONDS , 180 SECONDS)

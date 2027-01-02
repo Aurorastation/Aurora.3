@@ -1,4 +1,8 @@
 /obj
+	/// Crafting menu category inherited by products of this type.
+	var/crafting_category
+	/// Construction and placement rules shared by this product and its subtypes.
+	var/stack_recipe_type = /datum/stack_recipe
 	layer = OBJ_LAYER
 	animate_movement = 2
 
@@ -103,6 +107,11 @@
 
 	/// Allow overriding rad resistance.
 	var/rad_resistance_modifier = 1
+
+/obj/IsObscured(ignore_window_cover = FALSE)
+	if(obj_flags & OBJ_FLAG_IGNORES_ISOBSCURED)
+		return FALSE
+	return ..()
 
 /obj/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()
@@ -307,6 +316,8 @@
 	return FALSE
 
 /obj/proc/hear_talk(atom/movable/M, text, verb, datum/language/speaking, datum/say_message/say_message = null)
+	if(ismob(M))
+		SEND_SIGNAL(src, COMSIG_OBJ_HEAR_TALK, M, text, verb, speaking)
 	if(talking_atom)
 		talking_atom.catchMessage(text, M)
 
@@ -471,3 +482,7 @@
 
 /obj/get_object_size()
 	return w_class
+
+/// Finalize a product made by stack construction after setting its direction and fingerprints.
+/obj/proc/on_stack_crafted(quantity, mob/user)
+	return

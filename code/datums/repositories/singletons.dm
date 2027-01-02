@@ -56,6 +56,8 @@ GLOBAL_DATUM_INIT(Singletons, /repository/singletons, new())
 */
 
 /repository/singletons/proc/GetInstance(singleton/decl_type)
+	if (!istype(decl_type))
+		return
 	if (resolved_instances[decl_type.type])
 		return instances[decl_type.type]
 	resolved_instances[decl_type.type] = TRUE

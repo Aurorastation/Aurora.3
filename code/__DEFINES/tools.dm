@@ -26,6 +26,11 @@
 #define TOOL_HAMMER "hammer"
 #define TOOL_PEN "pen"
 
+// Crafting accepts any item with the corresponding capability.
+#define CRAFTING_TOOL_SHARP "sharp tool"
+#define CRAFTING_TOOL_BLADE "cutting blade"
+#define CRAFTING_TOOL_WOODCUT "woodcutting tool"
+
 /**
  * The "default value" a tool quality should be. Lower than this means a worse tool, higher than this means a better tool.
  * This is a floating point. I'm not making any more defines than this, tool quality can be any real number between +/- INFINITY.

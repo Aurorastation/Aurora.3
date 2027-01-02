@@ -169,10 +169,12 @@
 	max_storage_space = DEFAULT_LARGEBOX_STORAGE
 
 /obj/item/storage/box/blank
+	CRAFTING_RECIPE(box, list(MATERIAL_CARDBOARD = 1))
 	label = null
 	illustration = null
 
 /obj/item/storage/box/large/blank
+	CRAFTING_RECIPE(large_box, list(MATERIAL_CARDBOARD = 2))
 	label = null
 	illustration = null
 
@@ -1548,6 +1550,7 @@
 	starts_with = list(/obj/item/folder/sec = 5)
 
 /obj/item/storage/box/unique/papersack
+	CRAFTING_RECIPE(papersack, list(MATERIAL_CARDBOARD = 1), title = "papersack")
 	name = "paper sack"
 	desc = "A sack neatly crafted out of paper."
 	icon = 'icons/obj/storage/paperbag.dmi'
@@ -1928,6 +1931,14 @@
 	illustration = "soda"
 	starts_with = list(
 		/obj/item/reagent_containers/food/drinks/bottle/hrozamal_soda = 6
+	)
+
+/obj/item/storage/box/nirmel_tincture
+	name = "three-pack of Nirmel's Energy Tincture"
+	desc = "A box containing three flasks of Nirmel's Energy Tincture."
+	illustration = "soda"
+	starts_with = list(
+		/obj/item/reagent_containers/food/drinks/nirmel_tincture = 3
 	)
 
 /obj/item/storage/box/midynhr_water

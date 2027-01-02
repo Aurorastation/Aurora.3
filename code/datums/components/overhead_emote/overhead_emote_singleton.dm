@@ -9,7 +9,7 @@ ABSTRACT_TYPE(/singleton/overhead_emote)
 	var/image/image = image(icon, icon_state)
 	image.pixel_y = 18 + target.get_floating_chat_y_offset()
 	image.pixel_x = target.get_floating_chat_x_offset()
-	image.plane = ABOVE_GAME_PLANE
+	SET_PLANE_EXPLICIT(image, ABOVE_LIGHTING_PLANE, target)
 	return image
 
 /singleton/overhead_emote/proc/start_emote(var/mob/parent, var/mob/victim)

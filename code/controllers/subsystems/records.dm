@@ -327,20 +327,21 @@ SUBSYSTEM_DEF(records)
 	/* ----- START OF CASE FOR GHOSTROLES ----- */
 	// Build the list of off-ships too. These will be hidden for anyone in-game.
 	for (var/mob/ghostrole_mob in SSghostroles.get_ghostrole_mobs())
+		var/is_storyteller = isstoryteller(ghostrole_mob)
 		manifest[DEPARTMENT_OFFSHIP][++manifest[DEPARTMENT_OFFSHIP].len] = list(\
 			"name" = ghostrole_mob.name \
 			/* It's possible for a ghostrole to spawn with no name,
 				so we fact check it here and provide a fallback if needed. */
 				? ghostrole_mob.name \
 				: "Unknown",\
-			"rank" = ghostrole_mob.mind && ghostrole_mob.mind.assigned_role \
+			"rank" = is_storyteller ? "Storyteller" : (ghostrole_mob.mind && ghostrole_mob.mind.assigned_role \
 				/* Use the mind's role if they have one. */
 				? ghostrole_mob.mind.assigned_role \
 				: ishuman(ghostrole_mob) \
 				/* Or a fallback if they don't. */
 					? "Independent Spacer" \
-					: "Non-Humanoid Role",\
-			"active" = ghostrole_mob.stat == DEAD ? "*Deceased*" : "Active",\
+					: "Non-Humanoid Role"),\
+			"active" = !is_storyteller && ghostrole_mob.stat == DEAD ? "*Deceased*" : "Active",\
 			"head" = FALSE,\
 			"ooc_role" = TRUE)
 	/* ----- END OF CASE FOR GHOSTROLES ----- */
@@ -389,7 +390,8 @@ SUBSYSTEM_DEF(records)
 		return_value = H.mind.assigned_role
 	else if(H.job)
 		return_value = H.job
-	return "[return_value][include_faction_prefix ? " ([H.mind.selected_faction.title_suffix])" : ""]"
+	var/faction_suffix = H.mind?.selected_faction?.title_suffix
+	return "[return_value][include_faction_prefix && faction_suffix ? " ([faction_suffix])" : ""]"
 
 /proc/generate_record_id()
 	return num2hex(rand(1, 65535), 4)

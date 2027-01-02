@@ -383,9 +383,23 @@
 	TEST_ASSERT(patch_blocker.layer < patch_glow.layer && patch_glow.layer < helmet_blocker.layer, "The patch must light up under the helmet without blocking itself.")
 
 	wearer.mob_size = TABLE_CRAWL_MAX_MOB_SIZE - 1
+	var/obj/structure/table/crawl_table = new(site)
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, site.get_surface_elevation(), "A mob on top of a table did not inherit its elevation.")
+	// Moved() updates elevation before Move() finishes entering the crawl state.
+	wearer.attempting_table_crawl = TRUE
+	wearer.update_surface_elevation()
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, 0, "The crawl entry step applied the tabletop's elevation.")
+	wearer.attempting_table_crawl = FALSE
+	wearer.update_surface_elevation()
 	wearer.start_crawling_under_table()
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, 0, "Crawling underneath a table applied the tabletop's elevation.")
+	TEST_ASSERT_EQUAL(wearer.pixel_z, wearer.default_pixel_z, "The crawler retained the tabletop's pixel offset.")
+	site.refresh_elevation()
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, 0, "A surface refresh raised the crawler onto the tabletop.")
 	TEST_ASSERT(patch_glow.layer < TABLE_LAYER && helmet_light.layer < TABLE_LAYER, "The table must cover both worn lights.")
 	wearer.stop_crawling_under_table()
+	TEST_ASSERT_EQUAL(wearer.surface_elevation, site.get_surface_elevation(), "Leaving the crawl state did not restore normal surface elevation.")
+	qdel(crawl_table)
 	TEST_ASSERT(patch_glow.layer > MOB_EMISSIVE_LAYER && helmet_light.layer > patch_glow.layer, "Leaving the table must restore the worn layers.")
 	patch.attack_self(wearer)
 	patch_image = wearer.overlays_raw[GLASSES_LAYER]
@@ -906,6 +920,157 @@
 #undef IMMUNE
 #undef SUCCESS
 #undef FAILURE
+
+/datum/unit_test/item_offer
+	name = "MOB: Item offers require an available hand in the selected pair"
+	groups = list("mob")
+
+/datum/unit_test/item_offer/proc/click_offer(atom/movable/screen/item_offer/offer, params = "left=1")
+	offer.Click(null, null, params)
+
+/datum/unit_test/item_offer/start_test()
+	var/turf/origin = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(origin, "No test turf is available.")
+	var/mob/living/carbon/human/giver = new(origin)
+	var/mob/living/carbon/human/recipient = new(origin, SPECIES_VAURCA_BREEDER)
+	var/obj/item/stack/material/steel/full/item = new(origin)
+	var/obj/item/first = new(origin)
+	var/obj/item/second = new(origin)
+	TEST_ASSERT(giver.put_in_active_hand(item), "Could not hold the stack.")
+	TEST_ASSERT(recipient.select_held_item_slot(BP_R_HAND), "Could not select the primary pair.")
+	TEST_ASSERT(recipient.put_in_active_hand(first) && recipient.put_in_inactive_hand(second), "Could not fill the selected hands.")
+
+	giver.give(recipient)
+	var/atom/movable/screen/item_offer/offer = giver.item_offer
+	TEST_ASSERT(offer && (offer in giver.vis_contents), "Give did not display an offer.")
+	TEST_ASSERT(length(offer.filters) > length(item.filters), "The clickable offer lacked a highlight separate from the held stack.")
+	world.push_usr(recipient, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(giver.is_holding(item) && giver.item_offer == offer, "An empty hand outside the selected pair allowed a transfer.")
+
+	recipient.drop_from_inventory(second)
+	item.canremove = FALSE
+	world.push_usr(recipient, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(giver.is_holding(item), "An item that became non-removable was transferred.")
+	item.canremove = TRUE
+	giver.swap_hand()
+	world.push_usr(recipient, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(recipient.is_holding(item) && !giver.is_holding(item), "Clicking did not transfer the original stack.")
+	TEST_ASSERT_EQUAL(recipient.get_active_hand(), first, "The recipient's held item was displaced.")
+	TEST_ASSERT_EQUAL(item.amount, item.max_amount, "Giving split the stack.")
+	TEST_ASSERT(!giver.item_offer && !(offer in giver.vis_contents), "Accepting left a visible or pending offer.")
+
+	qdel(item)
+	qdel(first)
+	qdel(second)
+	qdel(giver)
+	qdel(recipient)
+	TEST_PASS("The recipient can take the original stack into a free hand of the selected pair.")
+	return TRUE
+
+/datum/unit_test/item_offer/snatch
+	name = "MOB: Hovering and snatching a public item offer"
+
+/datum/unit_test/item_offer/snatch/start_test()
+	var/turf/origin = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(origin, "No test turf is available.")
+	var/mob/living/carbon/human/giver = new(origin)
+	var/mob/living/carbon/human/recipient = new(origin)
+	var/mob/living/carbon/human/bystander = new(get_step(get_step(origin, EAST), EAST))
+	var/obj/item/storage/toolbox/item = new(origin)
+	TEST_ASSERT(giver.put_in_active_hand(item), "Could not hold the toolbox.")
+	giver.give(recipient)
+	var/atom/movable/screen/item_offer/offer = giver.item_offer
+	TEST_ASSERT(offer, "The toolbox offer did not appear.")
+	TEST_ASSERT_EQUAL(offer.plane, MUTATE_PLANE(GAME_PLANE, giver), "The offer was on the wrong plane for the giver's deck.")
+	for(var/mob/viewer in list(giver, recipient, bystander))
+		TEST_ASSERT(offer.available_to(viewer), "[viewer] could not hover over the offer.")
+	var/image/highlight = offer.create_highlight()
+	TEST_ASSERT_EQUAL(highlight.plane, offer.plane, "The hover glow was on a different plane from the offer.")
+	TEST_ASSERT(!highlight.maptext && length(highlight.filters) > length(item.filters), "Hovering should show a glow without text.")
+	TEST_ASSERT_EQUAL(highlight.loc, offer, "The hover redirected clicks to the giver instead of the offer.")
+	TEST_ASSERT_EQUAL(highlight.pixel_x, 0, "The hover applied the offer's horizontal offset twice.")
+	TEST_ASSERT_EQUAL(highlight.pixel_y, 0, "The hover applied the offer's vertical offset twice.")
+	var/offer_glow = offer.filters[length(offer.filters)]
+	var/hover_glow = highlight.filters[length(highlight.filters)]
+	TEST_ASSERT_EQUAL(offer_glow:color, "[COLOR_RED]cc", "The offer lost its soft red glow.")
+	TEST_ASSERT_EQUAL(hover_glow:color, COLOR_RED, "Hovering changed the glow away from red.")
+	qdel(highlight)
+	TEST_ASSERT(!offer.maptext && offer.mouse_opacity == MOUSE_OPACITY_ICON, "Hovering changed the shared offer.")
+
+	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(giver.is_holding(item) && giver.item_offer == offer, "A distant bystander took or cancelled the offer.")
+	bystander.forceMove(origin)
+	var/obj/item/first = new(origin)
+	var/obj/item/second = new(origin)
+	TEST_ASSERT(bystander.put_in_active_hand(first) && bystander.put_in_inactive_hand(second), "Could not fill the bystander's hands.")
+	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(giver.is_holding(item) && giver.item_offer == offer, "A bystander with full hands interrupted the offer.")
+	bystander.drop_from_inventory(second)
+	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer, "left=1;ctrl=1"))
+	TEST_ASSERT(giver.item_offer == offer, "A bystander could decline someone else's offer.")
+	world.push_usr(bystander, CALLBACK(src, PROC_REF(click_offer), offer))
+	TEST_ASSERT(bystander.is_holding(item) && !giver.is_holding(item) && !recipient.is_holding(item), "A bystander could not snatch the original toolbox.")
+	TEST_ASSERT(!giver.item_offer && !(offer in giver.vis_contents), "Snatching left the offer open.")
+
+	qdel(item)
+	qdel(first)
+	qdel(second)
+	qdel(giver)
+	qdel(recipient)
+	qdel(bystander)
+	TEST_PASS("Public offers glow without labels and can be snatched in reach with a free hand.")
+	return TRUE
+
+/datum/unit_test/item_offer/cleanup
+	name = "MOB: Help throws, cancelling offers and breaking reach"
+
+/datum/unit_test/item_offer/cleanup/start_test()
+	var/turf/origin = get_turf(pick(GLOB.tdome1))
+	TEST_ASSERT(origin, "No test turf is available.")
+	var/mob/living/carbon/human/giver = new(origin)
+	var/mob/living/carbon/human/recipient = new(origin)
+	var/obj/item/pen/item = new(origin)
+	TEST_ASSERT(giver.put_in_active_hand(item), "Could not hold the pen.")
+	giver.a_intent = I_HELP
+	recipient.a_intent = I_HELP
+	giver.throw_item(recipient)
+	TEST_ASSERT(giver.item_offer && giver.is_holding(item), "A Help throw bypassed the offer.")
+	world.push_usr(giver, CALLBACK(src, PROC_REF(click_offer), giver.item_offer))
+	TEST_ASSERT(!giver.item_offer && giver.is_holding(item), "Clicking did not withdraw the offer.")
+
+	COOLDOWN_RESET(giver, item_offer_cooldown)
+	giver.give(recipient)
+	TEST_ASSERT(giver.item_offer, "Could not create the decline test offer.")
+	world.push_usr(recipient, CALLBACK(src, PROC_REF(click_offer), giver.item_offer, "left=1;ctrl=1"))
+	TEST_ASSERT(!giver.item_offer && giver.is_holding(item), "Declining failed to leave the pen with its owner.")
+
+	COOLDOWN_RESET(giver, item_offer_cooldown)
+	giver.give(recipient)
+	TEST_ASSERT(giver.item_offer, "Could not create the movement test offer.")
+	recipient.forceMove(get_step(get_step(origin, EAST), EAST))
+	TEST_ASSERT(!giver.item_offer && giver.is_holding(item), "An offer survived separation.")
+	recipient.forceMove(origin)
+	COOLDOWN_RESET(giver, item_offer_cooldown)
+	giver.give(recipient)
+	TEST_ASSERT(giver.item_offer, "Could not create the drop test offer.")
+	giver.drop_from_inventory(item)
+	TEST_ASSERT_NULL(giver.item_offer, "Dropping the item left the offer open.")
+	TEST_ASSERT(giver.put_in_active_hand(item), "Could not recover the pen.")
+	COOLDOWN_RESET(giver, item_offer_cooldown)
+	giver.give(recipient)
+	TEST_ASSERT(giver.item_offer, "Could not create the stow test offer.")
+	TEST_ASSERT(giver.transfer_to_slot(item, slot_l_ear_str), "Could not tuck the pen behind the ear.")
+	TEST_ASSERT_NULL(giver.item_offer, "Stowing the item on the same mob left the offer open.")
+	TEST_ASSERT(giver.transfer_to_slot(item, giver.get_active_held_item_slot()), "Could not retrieve the pen.")
+	recipient.throw_mode_on()
+	giver.throw_item(recipient)
+	TEST_ASSERT(!giver.item_offer && recipient.is_holding(item), "The mutual Help handoff failed.")
+
+	qdel(item)
+	qdel(giver)
+	qdel(recipient)
+	TEST_PASS("Withdrawing, declining, separating, dropping and stowing cancel offers. A ready recipient still catches a Help throw.")
+	return TRUE
 
 /datum/unit_test/hand_slot_lifecycle
 	name = "MOB: Hand slots preserve equipment and survive removal"
@@ -1616,7 +1781,7 @@
 	anchored = TRUE
 
 /datum/unit_test/grab_vertical_movement
-	name = "MOB: Grab movement follows across decks and preserves space swaps"
+	name = "MOB: Hoists, anchored restraints, vertical grabs, and space swaps"
 	groups = list("mob")
 	map_path = list("runtime")
 	var/list/movement_test_atoms
@@ -1659,7 +1824,7 @@
 	north_lower.ChangeTurf(original_types[6])
 	diagonal_lower.ChangeTurf(original_types[7])
 	if(result)
-		TEST_PASS("Grabbed targets follow across decks and stay held without drifting during space swaps.")
+		TEST_PASS("Hoists and anchored restraints suspend and release loads correctly, while grabs follow across decks and preserve space swaps without drifting.")
 	return result
 
 /datum/unit_test/grab_vertical_movement/proc/check_space_swap(turf/start, turf/destination, turf/diagonal)
@@ -1705,6 +1870,75 @@
 	return TRUE
 
 /datum/unit_test/grab_vertical_movement/proc/check_movement(turf/lower, turf/upper, turf/side_lower, turf/side_upper)
+	upper = upper.ChangeTurf(/turf/simulated/open)
+	side_upper = side_upper.ChangeTurf(/turf/simulated/open)
+	for(var/load_type in list(/obj/item, /mob/living/carbon/human, /mob/living/silicon/robot))
+		var/obj/structure/hoist/hoist = new(upper, EAST)
+		var/atom/movable/load = new load_type(side_lower)
+		movement_test_atoms += list(hoist, load)
+		hoist.source_hook.forceMove(side_lower)
+		TEST_ASSERT(hoist.attach_hoistee(load, null), "Could not clamp the [load_type] load.")
+		TEST_ASSERT(hoist.move_dir(UP), "Could not raise the [load_type] load.")
+		TEST_ASSERT_EQUAL(load.loc, side_upper, "The hoist left its load below the raised clamp.")
+		TEST_ASSERT(!load.can_fall(side_lower), "The clamped [load_type] load could fall immediately after being raised.")
+		// Model the falling subsystem removing a supported load from its queue.
+		SSfalling.falling -= load
+		load.multiz_falling = FALSE
+		hoist.release_hoistee()
+		TEST_ASSERT(!load.anchored && !load.buckled_to && load.can_fall(side_lower), "Detaching the [load_type] load left it suspended.")
+		TEST_ASSERT(load in SSfalling.falling, "Detaching the [load_type] load did not resume falling checks.")
+		if(ismob(load))
+			TEST_ASSERT(hoist.attach_hoistee(load, null), "Could not reclamp the [load_type] load.")
+			hoist.source_hook.unbuckle()
+			TEST_ASSERT(!hoist.hoistee && !load.anchored && !load.buckled_to, "Self-unbuckling left a load clamped or anchored.")
+		qdel(hoist)
+		qdel(load)
+	for(var/release_mode in list("detach", "move_load", "delete_hook", "delete_hoist", "break_hoist", "delete_load"))
+		var/obj/structure/hoist/hoist = new(upper, EAST)
+		// This type starts anchored, but this particular load was unanchored before use.
+		var/obj/grab_movement_blocker/load = new(side_lower)
+		load.anchored = FALSE
+		movement_test_atoms += list(hoist, load)
+		hoist.source_hook.forceMove(side_lower)
+		TEST_ASSERT(hoist.attach_hoistee(load, null) && hoist.move_dir(UP), "Could not raise the [release_mode] fixture.")
+		SSfalling.falling -= load
+		load.multiz_falling = FALSE
+		switch(release_mode)
+			if("detach")
+				hoist.release_hoistee()
+			if("move_load")
+				load.forceMove(upper)
+			if("delete_hook")
+				qdel(hoist.source_hook)
+			if("delete_hoist")
+				qdel(hoist)
+			if("break_hoist")
+				hoist.break_hoist()
+			if("delete_load")
+				qdel(load)
+		if(!QDELETED(hoist))
+			TEST_ASSERT_NULL(hoist.hoistee, "[release_mode] left a stale hoist load.")
+		if(!QDELETED(load))
+			TEST_ASSERT(!load.anchored && load.can_fall(GET_TURF_BELOW(get_turf(load))), "[release_mode] restored the type's anchoring instead of the load's previous state.")
+			TEST_ASSERT(load in SSfalling.falling, "[release_mode] left an unsupported load outside falling checks.")
+		qdel(hoist)
+		qdel(load)
+	var/obj/structure/bed/stool/chair/restraint = new(side_upper)
+	var/mob/living/carbon/human/occupant = new(side_upper)
+	movement_test_atoms += list(restraint, occupant)
+	TEST_ASSERT(restraint.buckle(occupant), "Could not buckle the anchored-restraint fixture.")
+	TEST_ASSERT(!occupant.anchored && !occupant.can_fall(side_lower), "A buckled occupant could fall away from an anchored restraint.")
+	restraint.anchored = FALSE
+	TEST_ASSERT(occupant.can_fall(side_lower), "An unanchored restraint provided false support.")
+	restraint.anchored = TRUE
+	SSfalling.falling -= occupant
+	occupant.multiz_falling = FALSE
+	restraint.unbuckle()
+	TEST_ASSERT(occupant.can_fall(side_lower) && (occupant in SSfalling.falling), "Unbuckling from an anchored restraint did not resume falling.")
+	qdel(restraint)
+	qdel(occupant)
+	upper = upper.ChangeTurf(/turf/space)
+	side_upper = side_upper.ChangeTurf(/turf/space)
 	var/mob/living/carbon/human/user = new(lower)
 	var/obj/item/grab_movement_test/target = new(side_lower)
 	movement_test_atoms += list(user, target)
@@ -2180,13 +2414,22 @@
 	victim.confused = 0
 	victim.mob_strength = 100
 	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 100, "High strength did not clamp to the final chance entry.")
+	victim.AddElement(/datum/element/dwarfism)
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 97, "Dwarfism did not reduce the final escape chance by 3%.")
+	victim.mob_strength = 1.8
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), equal_size - 3, "Dwarfism did not modify the ordinary resistance chance.")
+	victim.mob_strength = 0
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), 0, "Dwarfism allowed escape from an otherwise inescapable grab.")
+	victim.RemoveElement(/datum/element/dwarfism)
+	victim.mob_strength = 1.8
+	TEST_ASSERT_EQUAL(grip.current_grab.get_break_chance(grip), equal_size, "Removing Dwarfism left its resistance penalty behind.")
 	qdel(user)
 	qdel(victim)
 	TEST_PASS("Resistance produces bounded probabilities for fractional strength and signed size differences.")
 	return TRUE
 
 /datum/unit_test/grab_load_accounting
-	name = "MOB: Several grips count each physical load once"
+	name = "MOB: Physical loads count once and successful pushes allow following"
 	groups = list("mob")
 
 /datum/unit_test/grab_load_accounting/start_test()
@@ -2216,7 +2459,101 @@
 	qdel(user)
 	qdel(first_target)
 	qdel(second_target)
-	TEST_PASS("Mass delay counts distinct targets once, ignores self-grips, and handles zero lift capacity.")
+	if(!check_push_following(T))
+		return FALSE
+	TEST_PASS("Mass delay counts distinct loads once and successful pushes let the pusher follow safely.")
+	return TRUE
+
+/datum/unit_test/grab_load_accounting/proc/check_push_following(turf/site)
+	var/list/lane
+	for(var/turf/simulated/floor/candidate in range(5, site))
+		var/list/candidate_lane = list(candidate)
+		var/turf/next_tile = candidate
+		for(var/step_index in 1 to 3)
+			next_tile = get_step(next_tile, EAST)
+			if(!next_tile)
+				break
+			candidate_lane += next_tile
+		if(length(candidate_lane) != 4)
+			continue
+		var/clear = TRUE
+		for(var/turf/tile as anything in candidate_lane)
+			if(!istype(tile, /turf/simulated/floor) || tile.density || tile.contains_dense_objects() || (locate(/mob) in tile))
+				clear = FALSE
+				break
+		if(clear)
+			lane = candidate_lane
+			break
+	TEST_ASSERT(lane, "No clear four-tile lane is available for pushing.")
+	var/mob/living/carbon/human/pusher = new(lane[1])
+	var/obj/item/pushed = new(lane[2])
+	pushed.density = TRUE
+	pushed.mass = pusher.get_lift_capacity() / 2
+	var/light_push_delay = pusher.get_push_movement_delay(pushed)
+	TEST_ASSERT(light_push_delay > 0, "Pushing a light object did not impose any movement penalty.")
+	TEST_ASSERT_EQUAL(pusher.get_load_movement_delay(pushed), 0, "The pushing penalty changed ordinary carrying rules.")
+	pushed.mass = pusher.get_lift_capacity() * 3
+	var/heavy_push_delay = pusher.get_push_movement_delay(pushed)
+	TEST_ASSERT(heavy_push_delay > light_push_delay, "A heavy object was no slower to push than a light one.")
+	pusher.mob_strength *= 2
+	TEST_ASSERT(pusher.get_push_movement_delay(pushed) < heavy_push_delay, "Greater strength did not reduce the heavy object's pushing penalty.")
+	pusher.mob_strength /= 2
+	pushed.mass = pusher.get_lift_capacity() * 2
+	pusher.set_glide_size(initial(pusher.glide_size) / 2)
+	TEST_ASSERT(pusher.Move(lane[2], EAST), "A successful object push still blocked the walking step.")
+	TEST_ASSERT(pusher.loc == lane[2] && pushed.loc == lane[3], "The pusher did not follow into the vacated tile.")
+	TEST_ASSERT_EQUAL(pushed.glide_size, pusher.glide_size, "The pushed object did not share the pusher's glide speed.")
+	TEST_ASSERT(pusher.Move(lane[3], EAST), "A second push required a separate walking step.")
+	TEST_ASSERT(pusher.loc == lane[3] && pushed.loc == lane[4], "Continuous pushing did not advance both objects once per step.")
+
+	pusher.forceMove(lane[1])
+	pushed.forceMove(lane[2])
+	var/obj/grab_movement_blocker/blocker = new(lane[3])
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The pusher advanced through an object that could not move.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed.loc == lane[2], "A blocked push moved the pusher or object.")
+	qdel(blocker)
+	pushed.anchored = TRUE
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The pusher advanced through an anchored object.")
+	pushed.anchored = FALSE
+	blocker = new(lane[2])
+	blocker.layer = BELOW_OBJ_LAYER
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "Following a push bypassed a second obstacle on the tile.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed.loc == lane[3], "The blocked follow-up did not leave the successful push intact.")
+	TEST_ASSERT(!pusher.now_pushing && !pusher.push_follow_target, "A failed follow-up left stale pushing state.")
+	qdel(blocker)
+	TEST_ASSERT(pusher.Move(lane[2], EAST), "A blocked follow-up prevented the next ordinary walking step.")
+	qdel(pushed)
+
+	pusher.forceMove(lane[1])
+	pusher.set_intent(I_HURT)
+	var/mob/living/carbon/human/pushed_person = new(lane[2])
+	pushed_person.set_intent(I_HURT)
+	TEST_ASSERT(!pusher.can_swap_with(pushed_person), "The shove fixture would swap instead of pushing.")
+	TEST_ASSERT(pusher.get_push_movement_delay(pushed_person) >= MINIMUM_PUSH_DELAY, "Pushing a person did not impose the minimum movement penalty.")
+	TEST_ASSERT(pusher.Move(lane[2], EAST), "A successful shove did not let the pusher follow.")
+	TEST_ASSERT(pusher.loc == lane[2] && pushed_person.loc == lane[3], "The pusher did not follow into the person's vacated tile.")
+	TEST_ASSERT_EQUAL(pushed_person.glide_size, pusher.glide_size, "The pushed person did not share the pusher's glide speed.")
+	TEST_ASSERT(pusher.Move(lane[3], EAST), "A second shove required a separate walking step.")
+	TEST_ASSERT(pusher.loc == lane[3] && pushed_person.loc == lane[4], "Continuous shoving did not advance both people once per step.")
+
+	pusher.forceMove(lane[1])
+	pushed_person.forceMove(lane[2])
+	blocker = new(lane[3])
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The pusher advanced through a person whose movement was blocked.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed_person.loc == lane[2], "A blocked shove moved either person.")
+	qdel(blocker)
+	pushed_person.status_flags &= ~CANPUSH
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "The follow-up movement bypassed the target's push immunity.")
+	TEST_ASSERT(pusher.loc == lane[1] && pushed_person.loc == lane[2], "An immune target or its pusher changed tiles.")
+	pushed_person.status_flags |= CANPUSH
+	pusher.set_intent(I_HELP)
+	TEST_ASSERT(!pusher.Move(lane[2], EAST), "Help intent shoved a person who was not willing to swap.")
+	pushed_person.set_intent(I_HELP)
+	pusher.Move(lane[2], EAST)
+	TEST_ASSERT(pusher.loc == lane[2] && pushed_person.loc == lane[1], "An ordinary help-intent swap became a shove.")
+	TEST_ASSERT(!pusher.now_pushing && !pusher.push_follow_target, "Shoving or swapping left stale pushing state.")
+	qdel(pushed_person)
+	qdel(pusher)
 	return TRUE
 
 /datum/unit_test/prosthetic_hand_selection

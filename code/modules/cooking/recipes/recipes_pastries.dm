@@ -52,7 +52,7 @@
 	items = list(
 		/obj/item/reagent_containers/food/snacks/dough,
 		/obj/item/reagent_containers/food/snacks/dough,
-		/obj/item/reagent_containers/food/snacks/spreads/butter,
+		/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter,
 	)
 	result = /obj/item/reagent_containers/food/snacks/muffin/butter
 
@@ -418,7 +418,7 @@
 	appliance = OVEN
 	fruit = list("strawberries" = 2)
 	items = list(
-		/obj/item/reagent_containers/food/snacks/spreads/butter
+		/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter
 	)
 	reagents = list(/singleton/reagent/nutriment/flour = 10, /singleton/reagent/sugar = 10)
 	reagent_mix = RECIPE_REAGENT_REPLACE
@@ -427,7 +427,7 @@
 /singleton/recipe/lavacake
 	appliance = OVEN
 	items = list(
-		/obj/item/reagent_containers/food/snacks/spreads/butter,
+		/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter,
 		/obj/item/reagent_containers/food/snacks/chocolatebar,
 		/obj/item/reagent_containers/food/snacks/chocolatebar
 	)
@@ -438,7 +438,7 @@
 /singleton/recipe/lavacake_white
 	appliance = OVEN
 	items = list(
-		/obj/item/reagent_containers/food/snacks/spreads/butter,
+		/obj/item/reagent_containers/food/snacks/spreads/sliceable/butter,
 		/obj/item/reagent_containers/food/snacks/chocolatebar,
 		/obj/item/reagent_containers/food/snacks/whitechocolate
 	)

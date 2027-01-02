@@ -29,20 +29,25 @@
 	return FALSE
 
 /obj/item/canvas
+	CRAFTING_RECIPE(canvas_11x11, list(MATERIAL_CLOTH = 3), title = "canvas 11x11", tool = CRAFTING_TOOL_SHARP)
+	crafting_category = CRAFTING_CATEGORY_HOUSEWARES
 	name = "11px by 11px canvas"
 	desc = "Draw out your soul on this canvas! Only crayons can draw on it."
 	icon = 'icons/obj/canvas.dmi'
 	icon_state = "11x11"
 
 /obj/item/canvas/nineteen_nineteen
+	CRAFTING_RECIPE(canvas_19x19, list(MATERIAL_CLOTH = 5), title = "canvas 19x19", tool = CRAFTING_TOOL_SHARP)
 	name = "19px by 19px canvas"
 	icon_state = "19x19"
 
 /obj/item/canvas/twentythree_nineteen
+	CRAFTING_RECIPE(canvas_23x19, list(MATERIAL_CLOTH = 6), title = "canvas 23x19", tool = CRAFTING_TOOL_SHARP)
 	name = "23px by 19px canvas"
 	icon_state = "23x19"
 
 /obj/item/canvas/twentythree_twentythree
+	CRAFTING_RECIPE(canvas_23x23, list(MATERIAL_CLOTH = 8), title = "canvas 23x23", tool = CRAFTING_TOOL_SHARP)
 	name = "23px by 23px canvas"
 	icon_state = "23x23"
 

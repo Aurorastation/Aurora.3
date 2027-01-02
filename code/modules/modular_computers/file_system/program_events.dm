@@ -53,7 +53,7 @@
 /datum/computer_file/program/proc/event_unregistered()
 	return
 
-// Called when an ID is unregistered from the device.
+// Called when an ID is registered to the device.
 /datum/computer_file/program/proc/event_registered()
 	return
 
@@ -70,6 +70,6 @@
 /datum/computer_file/program/proc/event_networkfailure(var/background)
 	kill_program(TRUE)
 	if(background)
-		computer.output_error(FONT_SMALL(SPAN_WARNING("Process [filename].[filetype] (PID [rand(100,999)]) terminated - Network Error")))
+		computer.output_error(FONT_SMALL(SPAN_WARNING("Process [filename].[filetype] (PID [rand(100,999)]) terminated - Network Error: [computer.get_ntnet_error()].")))
 	else
-		computer.output_error(FONT_SMALL(SPAN_WARNING("NETWORK ERROR - NTNet connection lost. Please retry. If problem persists contact your system administrator.")))
+		computer.output_error(FONT_SMALL(SPAN_WARNING("NETWORK ERROR - NTNet connection lost: [computer.get_ntnet_error()].")))

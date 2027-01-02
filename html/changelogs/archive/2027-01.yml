@@ -1,0 +1,41 @@
+2027-01-01:
+  ChangeMe:
+  - code_imp: The label test merge candidate on pull requests now blocks merges using
+      the CI check to enforce blockers.
+  GeneralCamo:
+  - bugfix: Standardized HUD text to spessfont.
+  - bugfix: Fixed screen text to properly align with the screen, and be properly centered.
+  - bugfix: Fixed initialization of blueprints when overmap is off.
+  - bugfix: Emotes no longer show the user's name in langchat.
+  Kaizrr:
+  - rscadd: Remapped merchant shuttle and station.
+  TheGreyWolf:
+  - bugfix: Fixed that sometimes components would not properly show their enabled/disabled
+      status in modular computers.
+  - rscadd: Made the failure reason for NTNet clearer.
+  - bugfix: Fixed some potential issues with loading record comments.
+  geeves:
+  - rscadd: Added a guaranteed asteroid that spawns alongside Chandras in the Biesel
+      system.
+  - rscadd: EMSI service jack augments now have built-in retractable access cables.
+      Their action buttons use the same icon as the IPC access port.
+  - rscadd: IPC and EMSI access cables can plug into IPCs, prosthetic limbs, and EMSI
+      service jacks. Either connected person can use Check Cable Diagnostics in the
+      Abilities tab if they have a compatible interface. Humans need a working EMSI
+      jack or a pseudoneuron-assisted brain. IPC diagnostics respect the target IPC's
+      firewall.
+  - rscadd: Use Send Cable Message in the Abilities tab to exchange private messages
+      over the cable. Both people need a compatible interface, and receiving IPCs
+      must have Virtual Communication enabled.
+  - bugfix: Access cables between characters now follow both ends smoothly as the
+      characters move, including diagonally.
+  - rscadd: Added a Scarab sub-origin for Coalition offworlders. They get photosensitivity
+      and dark vision.
+  - rscadd: Added a crafting menu, allowing all crafts to happen from one TGUI window
+      instead of slapcrafting or sheetcrafting. Select 'Crafting' in the IC tab to
+      open it.
+  kano:
+  - bugfix: Fixed a runtime preventing non-staff storytellers from using dsay.
+2027-01-02:
+  TheGreyWolf:
+  - bugfix: Fixed an error that would cause people to stop spawning correctly at roundstart.

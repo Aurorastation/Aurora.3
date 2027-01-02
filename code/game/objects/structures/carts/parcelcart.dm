@@ -1,4 +1,5 @@
 /obj/structure/cart/storage/parcelcart
+	CRAFTING_RECIPE(parcel_cart, list(MATERIAL_STEEL), time = 120, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "parcel cart"
 	desc = "A cart for moving parcels and packages around."
 	icon = 'icons/obj/parcelcart.dmi'
