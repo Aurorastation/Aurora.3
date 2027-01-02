@@ -537,6 +537,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	/client/proc/storyteller_odyssey_panel,
 	/client/proc/storyteller_open_actor_slot,
 	/client/proc/storyteller_create_poll,
+	/client/proc/storyteller_disable_persistence_saving,
 	/client/proc/storyteller_event_manager_panel,
 	/client/proc/check_antagonists,
 	/client/proc/storyteller_edit_antagonist,

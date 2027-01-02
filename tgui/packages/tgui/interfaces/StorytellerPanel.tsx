@@ -6,7 +6,7 @@ export const StorytellerPanel = () => {
   const { act } = useBackend();
 
   return (
-    <Window theme="admin" width={440} height={220}>
+    <Window theme="admin" width={440} height={265}>
       <Window.Content scrollable>
         <Section title="Creation Tools">
           <Button
@@ -35,6 +35,14 @@ export const StorytellerPanel = () => {
             content="Close Actor Slot"
             icon="user-minus"
             onClick={() => act('close_actor_slot')}
+          />
+        </Section>
+        <Section title="Persistence">
+          <Button
+            content="Disable Persistence Saving"
+            color="bad"
+            icon="toggle-off"
+            onClick={() => act('disable_persistence_saving')}
           />
         </Section>
       </Window.Content>

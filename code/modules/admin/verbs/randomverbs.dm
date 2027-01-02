@@ -1176,6 +1176,13 @@ Traitors and the like can also be revived with the previous role mostly intact.
 
 	feedback_add_details("admin_verb", "PERSIST")
 
+/client/proc/storyteller_disable_persistence_saving()
+	set category = "Storyteller"
+	set name = "Disable Persistence Saving"
+
+	if(has_storyteller_access())
+		confirm_persistence_saving(enable_saving = FALSE)
+
 // Random radio transmissions
 /client/proc/toggle_random_radio_transmissions()
 	set category = "Special Verbs.Narration/Messaging"

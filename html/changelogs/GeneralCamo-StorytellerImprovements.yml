@@ -60,3 +60,5 @@ changes:
   - admin: "Storytellers can now modify the round canonicity of any round, not just odyssey rounds."
   - admin: "Storytellers can now create custom polls."
   - bugfix: "AI and Cyborg law panels, which Storytellers were previously granted, now work without a staff holder."
+  - bugfix: "Storytellers without staff rights can now properly view fax history."
+  - admin: "Storytellers can now disable persistence through either the storyteller panel or a dedicated verb. An administrator is required to re-enable it."

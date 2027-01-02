@@ -1,3 +1,31 @@
+/// Check whether the client can set the round-end saving state.
+/client/proc/can_set_persistence_saving(enable_saving)
+	return check_rights(R_ADMIN, FALSE, mob) || (!enable_saving && has_storyteller_access())
+
+/// Confirm and apply a change to round-end persistence saving.
+/client/proc/confirm_persistence_saving(enable_saving)
+	var/mob/requester = mob
+	if(usr != requester || !can_set_persistence_saving(enable_saving))
+		return
+
+	var/prevent_saving = !enable_saving
+	if(SSpersistence.prevent_saving == prevent_saving)
+		to_chat(src, SPAN_NOTICE("Persistence saving is already [enable_saving ? "enabled" : "disabled"] for this round."))
+		return
+
+	var/confirm_button = enable_saving ? "Re-enable saving" : "Prevent saving"
+	var/message = enable_saving ? "Re-enable persistence saving at the end of this round?" : "Prevent persistence saving at the end of this round? An administrator can re-enable it before the round ends."
+	if(tgui_alert(requester, message, "Toggle Persistence Saving", list(confirm_button, "Cancel")) != confirm_button)
+		return
+	if(mob != requester || !can_set_persistence_saving(enable_saving) || SSpersistence.prevent_saving == prevent_saving)
+		return
+
+	SSpersistence.prevent_saving = prevent_saving
+	var/status = enable_saving ? SPAN_GOOD("re-enabled") : SPAN_WARNING("disabled")
+	var/changed_by = check_rights(R_ADMIN, FALSE, requester) ? "an administrator" : "a storyteller"
+	to_world(FONT_LARGE(EXAMINE_BLOCK_RED("Persistence saving at the end of the round has been [SPAN_BOLD(status)] by [changed_by].")))
+	log_and_message_admins("has [enable_saving ? "re-enabled" : "disabled"] persistence saving at round end", requester)
+
 /datum/tgui_module/persistence_panel/ui_interact(mob/user, var/datum/tgui/ui)
 	if(!can_use_persistence_panel(user))
 		return
@@ -39,29 +67,12 @@
 		return FALSE
 
 	if(action == "toggle_saving") // Toggle persistence saving at round end
-		if(!check_rights(R_ADMIN))
+		if(usr != ui.user || !check_rights(R_ADMIN))
 			return FALSE
 
-		var/message = ""
-		var/options = list()
-		if(SSpersistence.prevent_saving)
-			message = "The persistence subsystem will NOT save at the end of the round. Do you want to re-enable it?"
-			options = list("Re-enable saving", "Cancel")
-		else
-			message = "The persistence subsystem will save at the end of the round. Do you want to prevent this? This can be un-done before the round ends."
-			options = list("Prevent saving", "Cancel")
-
-		var/confirm = tgui_alert(usr, message, "Toggle Persistence Saving", options)
-		if(confirm == "Prevent saving")
-			SSpersistence.prevent_saving = TRUE
-			to_world(FONT_LARGE(EXAMINE_BLOCK_RED("Persistence saving at the end of the round has been [SPAN_BOLD(SPAN_WARNING("disabled"))] by an administrator.")))
-			log_and_message_admins("has toggled persistence saving at round end, it is now disabled", usr)
-		else if (confirm == "Re-enable saving")
-			SSpersistence.prevent_saving = FALSE
-			to_world(FONT_LARGE(EXAMINE_BLOCK_RED("Persistence saving at the end of the round has been [SPAN_BOLD(SPAN_GOOD("re-enabled"))] by an administrator.")))
-			log_and_message_admins("has toggled persistence saving at round end, it is now re-enabled", usr)
-
-		ui.send_update()
+		usr.client.confirm_persistence_saving(enable_saving = SSpersistence.prevent_saving)
+		if(!QDELETED(ui))
+			ui.send_update()
 		return FALSE
 
 	if(action == "refresh") // Full data pull
