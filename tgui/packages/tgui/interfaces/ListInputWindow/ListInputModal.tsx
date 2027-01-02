@@ -17,13 +17,26 @@ type ListInputModalProps = {
   message: string;
   on_selected: (entry: string) => void;
   on_cancel: () => void;
+  onPreview: (entry: string) => void;
+  previewItems?: string[];
 };
 
 export const ListInputModal = (props: ListInputModalProps) => {
-  const { items = [], default_item, message, on_selected, on_cancel } = props;
+  const {
+    items = [],
+    default_item,
+    message,
+    on_selected,
+    on_cancel,
+    onPreview,
+    previewItems,
+  } = props;
 
   const [selected, setSelected] = useState(items.indexOf(default_item));
-  const [searchBarVisible, setSearchBarVisible] = useState(items.length > 9);
+  const visibleRows = previewItems?.length ? 10 : 9;
+  const [searchBarVisible, setSearchBarVisible] = useState(
+    items.length > visibleRows,
+  );
   const [searchQuery, setSearchQuery] = useState('');
 
   // User presses up or down on keyboard
@@ -142,6 +155,8 @@ export const ListInputModal = (props: ListInputModalProps) => {
             onClick={onClick}
             onDoubleClick={on_selected}
             onFocusSearch={onFocusSearch}
+            onPreview={onPreview}
+            previewItems={previewItems}
             searchBarVisible={searchBarVisible}
             selected={selected}
           />
@@ -174,6 +189,8 @@ interface ListDisplayProps {
   onClick: (itemIndex: number) => void;
   onDoubleClick: (entry: string) => void;
   onFocusSearch: () => void;
+  onPreview: (entry: string) => void;
+  previewItems?: string[];
   searchBarVisible: boolean;
   selected: number;
 }
@@ -188,6 +205,8 @@ const ListDisplay = (props: ListDisplayProps) => {
     onClick,
     onDoubleClick,
     onFocusSearch,
+    onPreview,
+    previewItems,
     searchBarVisible,
     selected,
   } = props;
@@ -195,31 +214,62 @@ const ListDisplay = (props: ListDisplayProps) => {
   return (
     <Section fill scrollable>
       <Autofocus />
-      {filteredItems.map((item, index) => (
-        <Button
-          className="candystripe"
-          color="transparent"
-          fluid
-          id={`${index}`}
-          key={index}
-          onClick={() => onClick(index)}
-          onDoubleClick={() => onDoubleClick(item)}
-          onKeyDown={(event) => {
-            const keyCode = window.event ? event.which : event.keyCode;
-            if (searchBarVisible && keyCode >= KEY_A && keyCode <= KEY_Z) {
-              event.preventDefault();
-              onFocusSearch();
-            }
-          }}
-          selected={index === selected}
-          style={{
-            animation: 'none',
-            transition: 'none',
-          }}
-        >
-          {item.replace(/^\w/, (c) => c.toUpperCase())}
-        </Button>
-      ))}
+      {filteredItems.map((item, index) => {
+        const option = (
+          <Button
+            className="candystripe"
+            color="transparent"
+            fluid
+            id={`${index}`}
+            key={item}
+            onClick={() => onClick(index)}
+            onDoubleClick={() => onDoubleClick(item)}
+            onKeyDown={(event) => {
+              const keyCode = window.event ? event.which : event.keyCode;
+              if (searchBarVisible && keyCode >= KEY_A && keyCode <= KEY_Z) {
+                event.preventDefault();
+                onFocusSearch();
+              }
+            }}
+            selected={index === selected}
+            style={{
+              animation: 'none',
+              transition: 'none',
+            }}
+          >
+            {item.replace(/^\w/, (c) => c.toUpperCase())}
+          </Button>
+        );
+        if (!previewItems?.includes(item)) {
+          return option;
+        }
+        return (
+          <Stack align="center" key={item}>
+            <Stack.Item grow>{option}</Stack.Item>
+            <Stack.Item>
+              <div
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onPreview(item);
+                  }
+                }}
+              >
+                <Button
+                  aria-label={`Preview ${item}`}
+                  captureKeys={false}
+                  compact
+                  icon="play"
+                  onClick={() => onPreview(item)}
+                  tooltip={`Preview ${item}`}
+                  tooltipPosition="left"
+                />
+              </div>
+            </Stack.Item>
+          </Stack>
+        );
+      })}
     </Section>
   );
 };

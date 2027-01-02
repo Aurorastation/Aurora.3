@@ -9,8 +9,9 @@
  * * items - The options that can be chosen by the user, each string is assigned a button on the UI.
  * * default - If an option is already preselected on the UI. Current values, etc.
  * * timeout - The timeout of the input box, after which the menu will close and qdel itself. Set to zero for no timeout.
+ * * preview_sounds - Optional map of choices to lists of sound files to audition in TGUI.
  */
-/proc/tgui_input_list(mob/user, message, title = "Select", list/items, default, timeout = 0, ui_state = GLOB.always_state)
+/proc/tgui_input_list(mob/user, message, title = "Select", list/items, default, timeout = 0, ui_state = GLOB.always_state, list/preview_sounds)
 	if (!user)
 		user = usr
 	if(!length(items))
@@ -28,7 +29,7 @@
 	/// Client does NOT have tgui_input on: Returns regular input
 	if(!user.client.prefs.tgui_inputs)
 		return input(user, message, title, default) as null|anything in items
-	var/datum/tgui_list_input/input = new(user, message, title, items, default, timeout, ui_state)
+	var/datum/tgui_list_input/input = new(user, message, title, items, default, timeout, ui_state, preview_sounds)
 	if(input.invalid)
 		qdel(input)
 		return
@@ -53,6 +54,8 @@
 	var/list/items
 	/// Buttons (strings specifically) mapped to the actual value (e.g. a mob or a verb)
 	var/list/items_map
+	/// Optional sound files keyed by choice.
+	var/list/preview_sounds
 	/// The button that the user has pressed, null if no selection has been made
 	var/choice
 	/// The default button to be selected
@@ -68,13 +71,14 @@
 	/// Whether the tgui list input is invalid or not (i.e. due to all list entries being null)
 	var/invalid = FALSE
 
-/datum/tgui_list_input/New(mob/user, message, title, list/items, default, timeout, ui_state)
+/datum/tgui_list_input/New(mob/user, message, title, list/items, default, timeout, ui_state, list/preview_sounds)
 	src.title = title
 	src.message = message
 	src.items = list()
 	src.items_map = list()
 	src.default = default
 	src.state = ui_state
+	src.preview_sounds = preview_sounds
 	var/list/repeat_items = list()
 	// Gets rid of illegal characters
 	var/static/regex/whitelistedWords = regex(@{"([^\u0020-\u8000]+)"})
@@ -126,6 +130,12 @@
 	var/list/data = list()
 	data["init_value"] = default || items[1]
 	data["items"] = items
+	if(length(preview_sounds))
+		var/list/preview_items = list()
+		for(var/entry in items)
+			if(length(preview_sounds[items_map[entry]]))
+				preview_items += entry
+		data["preview_items"] = preview_items
 	data["large_buttons"] = user.client.prefs.tgui_buttons_large
 	data["message"] = message
 	data["swapped_buttons"] = user.client.prefs.tgui_inputs_swapped
@@ -150,6 +160,13 @@
 			closed = TRUE
 			SStgui.close_uis(src)
 			return TRUE
+		if("preview")
+			var/entry = params["entry"]
+			if(!preview_sounds || !(entry in items))
+				return
+			var/list/clips = preview_sounds[items_map[entry]]
+			if(length(clips))
+				ui.user.playsound_local(null, pick(clips), 20, vary = FALSE)
 		if("cancel")
 			closed = TRUE
 			SStgui.close_uis(src)

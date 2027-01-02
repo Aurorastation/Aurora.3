@@ -35,6 +35,8 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	var/ui_scale = TRUE
 	var/lobby_music_vol = 85
 	var/looping_sound_volume = 100
+	/// Optional sound heard when nearby speech has no species vocalization.
+	var/speech_blip = "Typewriter"
 	//Style for popup tooltips
 	var/tooltip_style = "Midnight"
 
@@ -258,6 +260,12 @@ GLOBAL_LIST_EMPTY_TYPED(preferences_datums, /datum/preferences)
 	if(update_setup(loaded_preferences, loaded_character))
 		save_preferences()
 		save_character()
+
+/// Picks a clip from the selected speech blip set. Off has no clips.
+/datum/preferences/proc/pick_speech_blip()
+	var/list/clips = GLOB.speech_blip_sets[speech_blip]
+	if(length(clips))
+		return pick(clips)
 
 /datum/preferences/proc/getMinAge()
 	var/datum/species/mob_species = GLOB.all_species[species]
