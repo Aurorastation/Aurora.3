@@ -2,6 +2,9 @@
 // When the signal is called: (signal arguments)
 // All signals send the source datum of the signal as the first argument
 
+/// The initiating docking controller has received final confirmation of docking or undocking.
+#define COMSIG_DOCKING_COMPLETE "docking_complete"
+
 // /datum signals
 /// when a component is added to a datum: (/datum/component)
 #define COMSIG_COMPONENT_ADDED "component_added"

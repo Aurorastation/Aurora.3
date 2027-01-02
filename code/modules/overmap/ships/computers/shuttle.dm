@@ -48,6 +48,16 @@
 		LAZYREMOVE(connected.consoles, src)
 	. = ..()
 
+/obj/structure/machinery/computer/shuttle_control/explore/get_shuttle_status(datum/shuttle/autodock/shuttle)
+	switch(shuttle.process_state)
+		if(WAIT_LAUNCH)
+			return "Preparing to depart for [shuttle.get_destination_name()]."
+		if(FORCE_LAUNCH)
+			return "Forced departure for [shuttle.get_destination_name()]."
+		if(WAIT_FINISH)
+			return "At [shuttle.get_location_name()]. Awaiting docking confirmation."
+	return ..()
+
 /obj/structure/machinery/computer/shuttle_control/explore/ui_data(mob/user)
 	. = ..()
 
@@ -64,11 +74,14 @@
 			fuel_span = "bad"
 
 		. += list(
+			"ignition_seconds" = shuttle.warmup_timer ? max(0, CEILING(timeleft(shuttle.warmup_timer) / (1 SECOND), 1)) : 0,
+			"arrival_seconds" = shuttle.has_arrive_time() ? max(0, CEILING((shuttle.arrive_time - world.time) / (1 SECOND), 1)) : 0,
+			"docking_progress" = shuttle.get_docking_progress(),
 			"destination_name" = shuttle.get_destination_name(),
 			"destination_map_image" = shuttle.next_location ? SSholomap.minimaps_scan_base64[shuttle.next_location.z] : null,
 			"destination_x" = shuttle.next_location?.x,
 			"destination_y" = shuttle.next_location?.y,
-			"can_pick" = shuttle.moving_status == SHUTTLE_IDLE,
+			"can_pick" = shuttle.process_state == IDLE_STATE && shuttle.moving_status == SHUTTLE_IDLE,
 			"fuel_usage" = shuttle.fuel_consumption * 100,
 			"remaining_fuel" = round(total_gas, 0.01) * 100,
 			"fuel_span" = fuel_span

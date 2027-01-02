@@ -1,0 +1,7 @@
+author: geeves
+delete-after: True
+changes:
+  - qol: "Shuttles start their engines while undocking. Docking airlocks open sooner when the chamber is already safe and pressurized."
+  - balance: "Reduced travel times for the Intrepid, Canary, Quark and Spark."
+  - qol: "Shuttle consoles now show ignition and landing countdowns, airlock status and what's holding up docking."
+  - bugfix: "Fixed the Canary's hatch failing to open automatically when docking at the Horizon."

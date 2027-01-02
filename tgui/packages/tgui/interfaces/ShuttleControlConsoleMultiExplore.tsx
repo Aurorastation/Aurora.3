@@ -6,6 +6,9 @@ import { MinimapView } from './common/MinimapView';
 export type ShuttleControlConsoleMultiExploreData = {
   shuttle_status: string;
   shuttle_state: string;
+  ignition_seconds: number;
+  arrival_seconds: number;
+  docking_progress: string | null;
   has_docking: boolean;
   docking_status: string;
   docking_override: boolean;
@@ -36,9 +39,11 @@ export const ShuttleControlConsoleMultiExplore = (props) => {
                 {data.shuttle_state === 'idle'
                   ? 'Idle'
                   : data.shuttle_state === 'warmup'
-                    ? 'Starting Ignition'
+                    ? data.ignition_seconds
+                      ? `Ignition (${data.ignition_seconds} s)`
+                      : 'Ready'
                     : data.shuttle_state === 'in_transit'
-                      ? 'Engaged'
+                      ? `Landing in ${data.arrival_seconds} s`
                       : 'Error'}
               </LabeledList.Item>
               {data.has_docking ? (
@@ -58,6 +63,11 @@ export const ShuttleControlConsoleMultiExplore = (props) => {
                           : 'Error'}
                 </LabeledList.Item>
               ) : null}
+              {data.docking_progress && (
+                <LabeledList.Item label="Airlocks">
+                  {data.docking_progress}
+                </LabeledList.Item>
+              )}
             </LabeledList>
           </Box>
         </Section>

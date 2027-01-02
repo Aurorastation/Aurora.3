@@ -62,11 +62,18 @@
 
 	if(!receive_tag) return
 
-	if(receive_tag==tag_door)
+	if(receive_tag == tag_door && signal.data["door_status"])
 		memory["door_status"]["state"] = signal.data["door_status"]
 		memory["door_status"]["lock"] = signal.data["lock_status"]
+		if(signal.data["door_status"] == "closed" && signal.data["lock_status"] == "locked")
+			queue_docking_check()
 
 	..(signal, receive_method, receive_param)
+
+/datum/computer/file/embedded_program/docking/simple/get_port_status()
+	. = ..()
+	if(!.)
+		return get_hatch_status(tag_door)
 
 /datum/computer/file/embedded_program/docking/simple/receive_user_command(command)
 	switch(command)
@@ -117,15 +124,15 @@
 
 //we are docked, open the doors or whatever.
 /datum/computer/file/embedded_program/docking/simple/finish_docking()
-	open_door()
+	signal_door("secure_open")
 
 //tell the docking port to start getting ready for undocking - e.g. close those doors.
 /datum/computer/file/embedded_program/docking/simple/prepare_for_undocking()
-	close_door()
+	signal_door("secure_close")
 
 //are we ready for undocking?
 /datum/computer/file/embedded_program/docking/simple/ready_for_undocking()
-	return (memory["door_status"]["state"] == "closed" && memory["door_status"]["lock"] == "locked")
+	return memory["door_status"]["state"] == "closed" && memory["door_status"]["lock"] == "locked" && docking_doors_secured(tag_door)
 
 /*** DEBUG VERBS ***
 

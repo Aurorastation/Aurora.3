@@ -531,12 +531,16 @@
 	src.layer = open_layer
 	update_emissive_block()
 	explosion_resistance = 0
-	operating = FALSE
+	finish_operation()
 
 	if(autoclose && !QDELETED(src))
 		close_door_in(next_close_time())
 
 	return 1
+
+/// Called after the door finishes opening or closing and can be bolted again.
+/obj/structure/machinery/door/proc/finish_operation()
+	operating = FALSE
 
 /obj/structure/machinery/door/proc/next_close_time()
 	return (normalspeed ? open_duration : 5)
@@ -569,7 +573,7 @@
 	update_emissive_block()
 	if(visible && !glass)
 		set_opacity(1)	//caaaaarn!
-	operating = FALSE
+	finish_operation()
 
 	//I shall not add a check every x ticks if a door has closed over some fire.
 	var/obj/hotspot/fire = locate() in loc
