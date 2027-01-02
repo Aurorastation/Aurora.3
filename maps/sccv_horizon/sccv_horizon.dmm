@@ -104638,9 +104638,7 @@
 	pixel_y = -4
 	},
 /obj/structure/machinery/door/window/northright,
-/obj/effect/map_effect/marker/access/req_one/quark{
-	req_one_access = list(78)
-	},
+/obj/effect/map_effect/marker/access/req_one/canary,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/shuttle/canary)
 "nnk" = (
@@ -119858,9 +119856,7 @@
 /obj/item/rig/eva/pilot/equipped{
 	pixel_y = 8
 	},
-/obj/effect/map_effect/marker/access/req_one/quark{
-	req_one_access = list(78)
-	},
+/obj/effect/map_effect/marker/access/req_one/canary,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/hangar/control)
 "pkt" = (
