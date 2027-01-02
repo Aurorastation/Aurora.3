@@ -265,3 +265,6 @@
 			vv_update_display(thing, "vv-damtype", html_encode(uppertext("[thing.vars[variable]]")))
 		if("force")
 			vv_update_display(thing, "vv-force", html_encode("[thing.vars[variable]]"))
+
+#undef ICON_STATE_CHECKED
+#undef ICON_STATE_NULL
