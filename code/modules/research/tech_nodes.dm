@@ -1285,7 +1285,8 @@ GLOBAL_LIST_INIT(tech_nodes, init_tech_nodes())
 		/datum/design/item/weapon/stunshell/tracking,
 		/datum/design/item/weapon/chemsprayer,
 		/datum/design/item/weapon/rapidsyringe,
-		/datum/design/item/modular_weapon/firing_pin/access
+		/datum/design/item/modular_weapon/firing_pin/access,
+		/datum/design/item/modular_weapon/firing_pin/friendly_fire
 	)
 
 /datum/tech_node/security/exotic_weapons

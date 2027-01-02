@@ -431,7 +431,7 @@ ABSTRACT_TYPE(/obj/item/gun)
 		// Firing pins still apply, even when there is no mob operating the trigger.
 		if(QDELETED(controller) || !controller.can_operate_gun(src) || world.time < next_fire_time)
 			return FALSE
-		if(needspin && (!pin || (!pin.emagged && !pin.pin_auth())))
+		if(needspin && (!pin || (!pin.emagged && (!pin.pin_auth() || !pin.pin_target_auth(target, null, clickparams)))))
 			return FALSE
 		next_fire_time = world.time + get_appropriate_delay()
 		return TRUE
@@ -448,6 +448,11 @@ ABSTRACT_TYPE(/obj/item/gun)
 			return FALSE
 
 	if(!special_check(user))
+		return FALSE
+
+	if(needspin && pin && !pin.emagged && !pin.pin_target_auth(target, user, clickparams))
+		pin.auth_fail(user)
+		handle_click_empty(user)
 		return FALSE
 
 	if(world.time < next_fire_time)

@@ -144,7 +144,7 @@
 	damage = 10000
 	armor_penetration = 1000
 	penetrating = 100
-	hitscan = TRUE
+	speed = 0
 	impact_sounds = list(BULLET_IMPACT_MEAT = SOUNDS_LASER_MEAT, BULLET_IMPACT_METAL = SOUNDS_LASER_METAL)
 
 	muzzle_type = /obj/effect/projectile/muzzle/pulse

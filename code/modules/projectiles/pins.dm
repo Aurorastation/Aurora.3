@@ -93,6 +93,9 @@ Firing pins as a rule can't be removed without replacing them, blame a really sh
 /obj/item/firing_pin/proc/pin_auth(mob/living/user)
 	return 1
 
+/obj/item/firing_pin/proc/pin_target_auth(atom/target, mob/living/user, list/modifiers) //Used for IFF pins that check for friendly fire
+	return TRUE
+
 /obj/item/firing_pin/proc/auth_fail(mob/living/carbon/human/user)
 	to_chat(user, fail_message)
 	if(selfdestruct)//sound stolen from the lawgiver. todo, remove this from the lawgiver. there can only be one.
@@ -256,6 +259,76 @@ Pins Below.
 /obj/item/firing_pin/away_site/pin_auth(mob/living/user)
 	var/turf/T = get_turf(src)
 	return T && !is_station_level(T.z)
+
+
+/obj/item/firing_pin/friendly_fire
+	name = "IFF firing pin - Crew"
+	desc = "A safety pin that can check the target for an ID card and prevent friendly fire. It can be set to check for crew or security."
+	fail_message = SPAN_WARNING("IFF FAIL.")
+	var/protection_mode = "crew"
+
+/obj/item/firing_pin/friendly_fire/examine_info(mob/user)
+	to_chat(user, SPAN_NOTICE("The friendly-fire prevention pin is set to <b>[protection_mode]</b>."))
+
+/obj/item/firing_pin/friendly_fire/mechanics_hints(mob/user, distance, is_adjacent)
+	. = ..()
+	to_chat(user, SPAN_NOTICE("This pin checks for an ID card on the target and prevents friendly fire. It can be set to check for crew or security."))
+	to_chat(user, SPAN_NOTICE("You can change the mode by using the pin in hand or using an ID card on the gun containing it."))
+
+/obj/item/firing_pin/friendly_fire/attack_self(mob/user)
+	. = ..()
+	cycle_protection_mode(user)
+
+/obj/item/firing_pin/friendly_fire/proc/cycle_protection_mode(mob/user)
+	switch(protection_mode)
+		if("crew")
+			protection_mode = "security"
+		if("security")
+			protection_mode = "off"
+		else
+			protection_mode = "crew"
+	name = "IFF firing pin - [protection_mode]" //Change the name so it shows what mode it is in the gun's examine
+	to_chat(user, SPAN_NOTICE("You set [src] to [protection_mode] mode."))
+
+/obj/item/firing_pin/friendly_fire/attackby(obj/item/attacking_item, mob/user)
+	if(istype(attacking_item, /obj/item/card/id))
+		cycle_protection_mode(user)
+		return TRUE
+	return FALSE
+
+/obj/item/firing_pin/friendly_fire/pin_target_auth(atom/target, mob/living/user, list/modifiers)
+	if(protection_mode == "off")
+		return TRUE
+
+	var/atom/firer = user
+	if(!firer)
+		firer = gun
+	if(!firer)
+		return TRUE
+
+	for(var/atom/atom_in_fire_lane in check_trajectory(target, firer, modifiers = modifiers)) //Shoots a test projectile that travels the same path as the real one first
+		if(atom_in_fire_lane == user || !ishuman(atom_in_fire_lane)) //Not a human and not the shooter, shoot them
+			continue
+
+		var/mob/living/carbon/human/human_in_fire_lane = atom_in_fire_lane
+		var/obj/item/card/id/target_id = human_in_fire_lane.GetIdCard()
+		if(!target_id) //No ID, shoot them
+			continue
+
+		var/job_name = target_id.GetJobName() //Unset ID card, shoot them
+		if(!job_name)
+			continue
+
+		var/datum/job/target_job = SSjobs.GetJob(job_name) //If the job name isn't in the list of jobs, shoot them (Agent IDs)
+		if(!target_job)
+			continue
+
+		if(protection_mode == "crew" && target_job.faction == "Station") //If set to crew and it's a station job, don't shoot
+			return FALSE
+		if(protection_mode == "security" && target_job.departments[DEPARTMENT_SECURITY]) //If set to security and is a security job, don't shoot
+			return FALSE
+
+	return TRUE //Otherwise shoot
 
 ///A list of all initialized wireless firing pins. Used in the firearm tracking program in guntracker.dm
 GLOBAL_LIST_EMPTY_TYPED(wireless_firing_pins, /obj/item/firing_pin/wireless)
