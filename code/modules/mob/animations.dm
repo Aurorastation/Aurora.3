@@ -74,11 +74,9 @@ note dizziness decrements automatically in the mob's Life() proc.
 		if(istype(A) && A.has_gravity())
 			set_floating(FALSE)
 			return
-		else
-			var/shoegrip = Check_Shoegrip()
-			if(shoegrip)
-				set_floating(FALSE)
-				return
+		else if(Check_Shoegrip(grip_types = SHOE_GRIP_TRACTION | SHOE_GRIP_ZERO_GRAVITY, ground = turf))
+			set_floating(FALSE)
+			return
 	else
 		if(CanAvoidGravity())
 			set_floating(TRUE)

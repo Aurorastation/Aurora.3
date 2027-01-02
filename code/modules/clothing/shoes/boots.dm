@@ -83,6 +83,47 @@
 		BODYTYPE_VAURCA_BULWARK = 'icons/mob/species/bulwark/shoes.dmi' //depreceated, only used for bulwarks due to their size
 	)
 
+/obj/item/clothing/shoes/workboots/gravshoes
+	name = "gravshoes"
+	desc = "Steel-toed workboots with gravity soles that let you walk on solid decks in zero gravity."
+	action_button_name = "Toggle Gravshoes"
+	var/footing_enabled = FALSE
+
+/obj/item/clothing/shoes/workboots/gravshoes/feedback_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Its gravity soles are [footing_enabled ? "enabled" : "disabled"]."
+
+/obj/item/clothing/shoes/workboots/gravshoes/attack_self(mob/user)
+	footing_enabled = !footing_enabled
+	if(user.get_equipped_item(slot_shoes_str) == src)
+		set_footing(user, footing_enabled)
+		user.custom_emote(VISIBLE_MESSAGE, "clicks their heels together.")
+
+	to_chat(user, SPAN_NOTICE("You [footing_enabled ? "enable" : "disable"] the gravity soles."))
+	user.update_action_buttons()
+
+/obj/item/clothing/shoes/workboots/gravshoes/equipped(mob/user, slot, assisted_equip)
+	. = ..()
+	if(slot == slot_shoes_str)
+		set_footing(user, footing_enabled)
+
+/obj/item/clothing/shoes/workboots/gravshoes/dropped(mob/user)
+	set_footing(user, FALSE)
+	return ..()
+
+/obj/item/clothing/shoes/workboots/gravshoes/on_slotmove(mob/user, slot)
+	set_footing(user, FALSE)
+	return ..()
+
+/obj/item/clothing/shoes/workboots/gravshoes/proc/set_footing(mob/user, active)
+	if(!user || active == HAS_TRAIT_FROM(user, TRAIT_ZERO_GRAVITY_FOOTING, REF(src)))
+		return
+
+	if(active)
+		ADD_TRAIT(user, TRAIT_ZERO_GRAVITY_FOOTING, REF(src))
+	else
+		REMOVE_TRAIT(user, TRAIT_ZERO_GRAVITY_FOOTING, REF(src))
+
 /obj/item/clothing/shoes/workboots/toeless
 	name = "toe-less workboots"
 	desc = "A pair of toeless work boots designed for use in industrial settings. Modified for species whose toes have claws."

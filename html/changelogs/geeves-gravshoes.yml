@@ -1,0 +1,4 @@
+author: geeves
+delete-after: True
+changes:
+  - rscadd: "Added gravshoes to the loadout for Off-Worlder Humans from Coalition Offworlders or Reade. Gravshoes allow movement in zero gravity, but do not provide noslip or resistance to atmospheric movement."

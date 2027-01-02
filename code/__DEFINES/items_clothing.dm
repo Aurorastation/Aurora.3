@@ -26,6 +26,10 @@
 #define SLOT_S_STORE    BITFLAG(16)
 #define SLOT_PANTS      BITFLAG(17)
 
+// Grip modes for Check_Shoegrip().
+#define SHOE_GRIP_TRACTION BITFLAG(0)
+#define SHOE_GRIP_ZERO_GRAVITY BITFLAG(1)
+
 // Bitmasks for the flags_inv variable. These determine when a piece of clothing hides another, i.e. a helmet hiding glasses.
 #define HIDEGLOVES      0x1
 #define HIDESUITSTORAGE 0x2
