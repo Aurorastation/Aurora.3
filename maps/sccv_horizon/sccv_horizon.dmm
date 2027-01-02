@@ -2595,7 +2595,6 @@
 /obj/item/taperecorder{
 	pixel_y = 5
 	},
-/obj/item/portable_whiteboard,
 /obj/structure/machinery/newscaster/east,
 /turf/simulated/floor/lino,
 /area/horizon/security/investigators_office)
@@ -8180,11 +8179,6 @@
 /obj/random/junk,
 /turf/simulated/floor/tiled,
 /area/horizon/maintenance/deck_3/aft/holodeck)
-"bcn" = (
-/obj/effect/floor_decal/corner/beige/diagonal,
-/obj/structure/whiteboard,
-/turf/simulated/floor/tiled/white,
-/area/horizon/security/forensic_laboratory)
 "bcv" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -42358,7 +42352,6 @@
 "fqX" = (
 /obj/item/stack/material/cardboard,
 /obj/effect/floor_decal/industrial/hatch/red,
-/obj/item/portable_whiteboard,
 /obj/item/destTagger,
 /obj/item/hand_labeler,
 /obj/item/stack/packageWrap,
@@ -43526,11 +43519,6 @@
 /obj/structure/lattice/catwalk/indoor,
 /turf/simulated/floor/plating,
 /area/horizon/engineering/reactor/indra/smes)
-"fzh" = (
-/obj/effect/floor_decal/corner_wide/yellow/diagonal,
-/obj/structure/whiteboard,
-/turf/simulated/floor/tiled/dark,
-/area/horizon/engineering/break_room)
 "fzj" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -56791,10 +56779,6 @@
 	dir = 9
 	},
 /obj/structure/table/steel,
-/obj/item/portable_whiteboard{
-	pixel_x = 3;
-	pixel_y = 12
-	},
 /obj/item/camera{
 	pixel_y = 4;
 	pixel_x = -5
@@ -70338,7 +70322,6 @@
 	network = list("Service")
 	},
 /obj/item/toy/figure/chaplain,
-/obj/item/portable_whiteboard,
 /obj/item/clipboard,
 /obj/item/storage/stickersheet/religion,
 /obj/random/coin,
@@ -74968,7 +74951,6 @@
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
-/obj/structure/whiteboard,
 /turf/simulated/floor/wood,
 /area/horizon/rnd/xenoarch/presentation)
 "jAi" = (
@@ -83858,10 +83840,6 @@
 /obj/structure/machinery/recharger{
 	pixel_y = 10;
 	pixel_x = -8
-	},
-/obj/item/portable_whiteboard{
-	pixel_x = 2;
-	pixel_y = 1
 	},
 /turf/simulated/floor/wood,
 /area/horizon/command/heads/rd)
@@ -150987,9 +150965,6 @@
 /area/horizon/crew/media_office)
 "tdw" = (
 /obj/structure/table/reinforced/steel,
-/obj/item/portable_whiteboard{
-	pixel_x = 4
-	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/shuttle/intrepid/flight_deck)
 "tdC" = (
@@ -185416,9 +185391,6 @@
 	pixel_x = 9;
 	pixel_y = 3
 	},
-/obj/item/portable_whiteboard{
-	pixel_x = -4
-	},
 /turf/simulated/floor/carpet,
 /area/horizon/command/heads/chief)
 "xsc" = (
@@ -189300,7 +189272,6 @@
 /area/horizon/maintenance/deck_3/aft/starboard/far)
 "xSQ" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/whiteboard/portable,
 /obj/structure/machinery/alarm/north,
 /turf/simulated/floor/plating,
 /area/horizon/maintenance/deck_1/operations/starboard)
@@ -356465,7 +356436,7 @@ vxD
 aUX
 szv
 qRj
-fzh
+fyf
 bMq
 xZa
 pAZ
@@ -367270,7 +367241,7 @@ tmL
 aQy
 hSe
 uEk
-bcn
+hSe
 hSe
 tgN
 qDy

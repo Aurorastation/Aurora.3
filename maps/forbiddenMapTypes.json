@@ -15,7 +15,10 @@
 				"/obj/structure/reagent_dispensers/extinguisher",
 				"/obj/structure/reagent_dispensers/watertank",
 				"/obj/structure/reagent_dispensers/fueltank",
-				"/obj/structure/reagent_dispensers/cookingoil"
+				"/obj/structure/reagent_dispensers/cookingoil",
+				"/obj/structure/whiteboard",
+				"/obj/structure/whiteboard/portable",
+				"/obj/item/portable_whiteboard"
 			]
 		}
 	]
