@@ -1,9 +1,9 @@
 //Generic department roles for events where organization may be required.
 /datum/job/eventsec
 	title = "Security Personnel"
-	flag = EVENTSEC
+	flag = JOB_FLAG_EVENTSEC
 	departments = SIMPLEDEPT(DEPARTMENT_SECURITY)
-	department_flag = EVENTDEPT
+	department_flag = JOB_FLAG_EVENTDEPT
 	faction = "Station"
 	total_positions = -1
 	spawn_positions = -1
@@ -42,9 +42,9 @@
 
 /datum/job/eventmed
 	title = "Medical Personnel"
-	flag = EVENTMED
+	flag = JOB_FLAG_EVENTMED
 	departments = SIMPLEDEPT(DEPARTMENT_MEDICAL)
-	department_flag = EVENTDEPT
+	department_flag = JOB_FLAG_EVENTDEPT
 	faction = "Station"
 	total_positions = -1
 	spawn_positions = -1
@@ -92,9 +92,9 @@
 
 /datum/job/eventeng
 	title = "Engineering Personnel"
-	flag = EVENTENG
+	flag = JOB_FLAG_EVENTENG
 	departments = SIMPLEDEPT(DEPARTMENT_ENGINEERING)
-	department_flag = EVENTDEPT
+	department_flag = JOB_FLAG_EVENTDEPT
 	faction = "Station"
 	total_positions = -1
 	spawn_positions = -1
@@ -143,9 +143,9 @@
 
 /datum/job/eventsci
 	title = "Science Personnel"
-	flag = EVENTSCI
+	flag = JOB_FLAG_EVENTSCI
 	departments = SIMPLEDEPT(DEPARTMENT_SCIENCE)
-	department_flag = EVENTDEPT
+	department_flag = JOB_FLAG_EVENTDEPT
 	faction = "Station"
 	total_positions = -1
 	spawn_positions = -1
@@ -178,9 +178,9 @@
 
 /datum/job/eventops
 	title = "Operations Personnel"
-	flag = EVENTOPS
+	flag = JOB_FLAG_EVENTOPS
 	departments = SIMPLEDEPT(DEPARTMENT_CARGO)
-	department_flag = EVENTDEPT
+	department_flag = JOB_FLAG_EVENTDEPT
 	faction = "Station"
 	total_positions = -1
 	spawn_positions = -1
@@ -215,9 +215,9 @@
 
 /datum/job/eventsrv
 	title = "Service Personnel"
-	flag = EVENTSRV
+	flag = JOB_FLAG_EVENTSRV
 	departments = SIMPLEDEPT(DEPARTMENT_SERVICE)
-	department_flag = EVENTDEPT
+	department_flag = JOB_FLAG_EVENTDEPT
 	faction = "Station"
 	total_positions = -1
 	spawn_positions = -1

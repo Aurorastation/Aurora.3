@@ -1,3 +1,8 @@
+// On Linux/Unix systems the line endings are LF, on windows it's CRLF, admins that don't use notepad++
+// will get logs that are one big line if the system is Linux and they are using notepad.  This solves it by adding CR to every line ending
+// in the logs.  ascii character 13 = CR
+#define LOG_END (world.system_type == UNIX ? ascii2text(13) : "")
+
 #define SEVERITY_ALERT    1 //Alert: action must be taken immediately
 #define SEVERITY_CRITICAL 2 //Critical: critical conditions
 #define SEVERITY_ERROR    3 //Error: error conditions
@@ -26,38 +31,38 @@
 #if defined(MANUAL_UNIT_TEST)
 #define LOG_GITHUB_DEBUG(text)\
 SEND_TEXT(world.log, "DEBUG: [text]");\
-rustg_log_write(LOGPATH("condensed.log"), "[text][log_end]", "true")
+rustg_log_write(LOGPATH("condensed.log"), "[text][LOG_END]", "true")
 
 #define LOG_GITHUB_NOTICE(text)\
 SEND_TEXT(world.log, "NOTICE: [text] @@@ → [__FILE__]:[__LINE__]");\
-rustg_log_write(LOGPATH("condensed.log"), "[text][log_end]", "true")
+rustg_log_write(LOGPATH("condensed.log"), "[text][LOG_END]", "true")
 
 #define LOG_GITHUB_WARNING(text)\
 SEND_TEXT(world.log, "WARNING: [text] @@@ → [__FILE__]:[__LINE__]");\
-rustg_log_write(LOGPATH("condensed.log"), "[text][log_end]", "true")
+rustg_log_write(LOGPATH("condensed.log"), "[text][LOG_END]", "true")
 
 #define LOG_GITHUB_ERROR(text)\
 SEND_TEXT(world.log, "ERROR: [text] @@@ → [__FILE__]:[__LINE__]");\
-rustg_log_write(LOGPATH("condensed.log"), "[text][log_end]", "true")
+rustg_log_write(LOGPATH("condensed.log"), "[text][LOG_END]", "true")
 
 
 
 #else
 #define LOG_GITHUB_DEBUG(text)\
 SEND_TEXT(world.log, "::debug::[text]");\
-rustg_log_write(LOGPATH("condensed.log"), "[text][log_end]", "true")
+rustg_log_write(LOGPATH("condensed.log"), "[text][LOG_END]", "true")
 
 #define LOG_GITHUB_NOTICE(text)\
 SEND_TEXT(world.log, "::notice file=[__FILE__],line=[__LINE__]::[text]");\
-rustg_log_write(LOGPATH("condensed.log"), "[text][log_end]", "true")
+rustg_log_write(LOGPATH("condensed.log"), "[text][LOG_END]", "true")
 
 #define LOG_GITHUB_WARNING(text)\
 SEND_TEXT(world.log, "::warning file=[__FILE__],line=[__LINE__]::[text]");\
-rustg_log_write(LOGPATH("condensed.log"), "[text][log_end]", "true")
+rustg_log_write(LOGPATH("condensed.log"), "[text][LOG_END]", "true")
 
 #define LOG_GITHUB_ERROR(text)\
 SEND_TEXT(world.log, "::error file=[__FILE__],line=[__LINE__]::[text]");\
-rustg_log_write(LOGPATH("condensed.log"), "[text][log_end]", "true")
+rustg_log_write(LOGPATH("condensed.log"), "[text][LOG_END]", "true")
 
 #endif
 

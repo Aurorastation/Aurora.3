@@ -168,7 +168,7 @@
 	..()
 	character.disabilities |= NEARSIGHTED
 	if(character.dna)
-		character.dna.SetSEState(GLASSESBLOCK, 1, 0)
+		character.dna.SetSEState(GLOB.GLASSESBLOCK, 1, 0)
 
 /singleton/quirk/nearsighted/on_post_spawn(mob/living/carbon/human/character, selection)
 	if(character.glasses)

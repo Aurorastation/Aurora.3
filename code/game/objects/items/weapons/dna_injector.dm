@@ -131,7 +131,7 @@
 
 	// Used by admin log.
 	var/injected_with_monkey = ""
-	if((buf.types & DNA2_BUF_SE) && (block ? (GetState() && block == MONKEYBLOCK) : GetState(MONKEYBLOCK)))
+	if((buf.types & DNA2_BUF_SE) && (block ? (GetState() && block == GLOB.MONKEYBLOCK) : GetState(GLOB.MONKEYBLOCK)))
 		injected_with_monkey = SPAN_DANGER(" (MONKEY)")
 
 	target_mob.attack_log += "\[[time_stamp()]\] <font color='orange'>Has been injected with [name] by [user.name] ([user.ckey])</font>"
@@ -151,7 +151,7 @@
 	//block = 2
 
 /obj/item/dnainjector/hulkmut/New()
-	block = HULKBLOCK
+	block = GLOB.HULKBLOCK
 	..()
 
 /obj/item/dnainjector/antihulk
@@ -162,7 +162,7 @@
 	//block = 2
 
 /obj/item/dnainjector/antihulk/New()
-	block = HULKBLOCK
+	block = GLOB.HULKBLOCK
 	..()
 
 /obj/item/dnainjector/xraymut
@@ -173,7 +173,7 @@
 	//block = 8
 
 /obj/item/dnainjector/xraymut/New()
-	block = XRAYBLOCK
+	block = GLOB.XRAYBLOCK
 	..()
 
 /obj/item/dnainjector/antixray
@@ -184,7 +184,7 @@
 	//block = 8
 
 /obj/item/dnainjector/antixray/New()
-	block = XRAYBLOCK
+	block = GLOB.XRAYBLOCK
 	..()
 
 /obj/item/dnainjector/firemut
@@ -195,7 +195,7 @@
 	//block = 10
 
 /obj/item/dnainjector/firemut/New()
-	block = FIREBLOCK
+	block = GLOB.FIREBLOCK
 	..()
 
 /obj/item/dnainjector/antifire
@@ -206,7 +206,7 @@
 	//block = 10
 
 /obj/item/dnainjector/antifire/New()
-	block = FIREBLOCK
+	block = GLOB.FIREBLOCK
 	..()
 
 /obj/item/dnainjector/telemut
@@ -217,7 +217,7 @@
 	//block = 12
 
 /obj/item/dnainjector/telemut/New()
-	block = TELEBLOCK
+	block = GLOB.TELEBLOCK
 	..()
 
 /obj/item/dnainjector/antitele
@@ -228,7 +228,7 @@
 	//block = 12
 
 /obj/item/dnainjector/antitele/New()
-	block = TELEBLOCK
+	block = GLOB.TELEBLOCK
 	..()
 
 /obj/item/dnainjector/nobreath
@@ -239,7 +239,7 @@
 	//block = 2
 
 /obj/item/dnainjector/nobreath/New()
-	block = NOBREATHBLOCK
+	block = GLOB.NOBREATHBLOCK
 	..()
 
 /obj/item/dnainjector/antinobreath
@@ -250,7 +250,7 @@
 	//block = 2
 
 /obj/item/dnainjector/antinobreath/New()
-	block = NOBREATHBLOCK
+	block = GLOB.NOBREATHBLOCK
 	..()
 
 /obj/item/dnainjector/remoteview
@@ -261,7 +261,7 @@
 	//block = 2
 
 /obj/item/dnainjector/remoteview/New()
-	block = REMOTEVIEWBLOCK
+	block = GLOB.REMOTEVIEWBLOCK
 	..()
 
 /obj/item/dnainjector/antiremoteview
@@ -272,7 +272,7 @@
 	//block = 2
 
 /obj/item/dnainjector/antiremoteview/New()
-	block = REMOTEVIEWBLOCK
+	block = GLOB.REMOTEVIEWBLOCK
 	..()
 
 /obj/item/dnainjector/regenerate
@@ -283,7 +283,7 @@
 	//block = 2
 
 /obj/item/dnainjector/regenerate/New()
-	block = REGENERATEBLOCK
+	block = GLOB.REGENERATEBLOCK
 	..()
 
 /obj/item/dnainjector/antiregenerate
@@ -294,7 +294,7 @@
 	//block = 2
 
 /obj/item/dnainjector/antiregenerate/New()
-	block = REGENERATEBLOCK
+	block = GLOB.REGENERATEBLOCK
 	..()
 
 /obj/item/dnainjector/runfast
@@ -305,7 +305,7 @@
 	//block = 2
 
 /obj/item/dnainjector/runfast/New()
-	block = INCREASERUNBLOCK
+	block = GLOB.INCREASERUNBLOCK
 	..()
 
 /obj/item/dnainjector/antirunfast
@@ -316,7 +316,7 @@
 	//block = 2
 
 /obj/item/dnainjector/antirunfast/New()
-	block = INCREASERUNBLOCK
+	block = GLOB.INCREASERUNBLOCK
 	..()
 
 /obj/item/dnainjector/morph
@@ -327,7 +327,7 @@
 	//block = 2
 
 /obj/item/dnainjector/morph/New()
-	block = MORPHBLOCK
+	block = GLOB.MORPHBLOCK
 	..()
 
 /obj/item/dnainjector/antimorph
@@ -338,7 +338,7 @@
 	//block = 2
 
 /obj/item/dnainjector/antimorph/New()
-	block = MORPHBLOCK
+	block = GLOB.MORPHBLOCK
 	..()
 
 /* No COLDBLOCK on bay
@@ -373,7 +373,7 @@
 	//block = 2
 
 /obj/item/dnainjector/noprints/New()
-	block = NOPRINTSBLOCK
+	block = GLOB.NOPRINTSBLOCK
 	..()
 
 /obj/item/dnainjector/antinoprints
@@ -384,7 +384,7 @@
 	//block = 2
 
 /obj/item/dnainjector/antinoprints/New()
-	block = NOPRINTSBLOCK
+	block = GLOB.NOPRINTSBLOCK
 	..()
 
 /obj/item/dnainjector/insulation
@@ -395,7 +395,7 @@
 	//block = 2
 
 /obj/item/dnainjector/insulation/New()
-	block = SHOCKIMMUNITYBLOCK
+	block = GLOB.SHOCKIMMUNITYBLOCK
 	..()
 
 /obj/item/dnainjector/antiinsulation
@@ -406,7 +406,7 @@
 	//block = 2
 
 /obj/item/dnainjector/antiinsulation/New()
-	block = SHOCKIMMUNITYBLOCK
+	block = GLOB.SHOCKIMMUNITYBLOCK
 	..()
 
 /obj/item/dnainjector/midgit
@@ -417,7 +417,7 @@
 	//block = 2
 
 /obj/item/dnainjector/midgit/New()
-	block = SMALLSIZEBLOCK
+	block = GLOB.SMALLSIZEBLOCK
 	..()
 
 /obj/item/dnainjector/antimidgit
@@ -428,7 +428,7 @@
 	//block = 2
 
 /obj/item/dnainjector/antimidgit/New()
-	block = SMALLSIZEBLOCK
+	block = GLOB.SMALLSIZEBLOCK
 	..()
 
 /////////////////////////////////////
@@ -440,7 +440,7 @@
 	//block = 1
 
 /obj/item/dnainjector/antiglasses/New()
-	block = GLASSESBLOCK
+	block = GLOB.GLASSESBLOCK
 	..()
 
 /obj/item/dnainjector/glassesmut
@@ -451,7 +451,7 @@
 	//block = 1
 
 /obj/item/dnainjector/glassesmut/New()
-	block = GLASSESBLOCK
+	block = GLOB.GLASSESBLOCK
 	..()
 
 /obj/item/dnainjector/epimut
@@ -462,7 +462,7 @@
 	//block = 3
 
 /obj/item/dnainjector/epimut/New()
-	block = HEADACHEBLOCK
+	block = GLOB.HEADACHEBLOCK
 	..()
 
 /obj/item/dnainjector/antiepi
@@ -473,7 +473,7 @@
 	//block = 3
 
 /obj/item/dnainjector/antiepi/New()
-	block = HEADACHEBLOCK
+	block = GLOB.HEADACHEBLOCK
 	..()
 
 /obj/item/dnainjector/anticough
@@ -484,7 +484,7 @@
 	//block = 5
 
 /obj/item/dnainjector/anticough/New()
-	block = COUGHBLOCK
+	block = GLOB.COUGHBLOCK
 	..()
 
 /obj/item/dnainjector/coughmut
@@ -495,7 +495,7 @@
 	//block = 5
 
 /obj/item/dnainjector/coughmut/New()
-	block = COUGHBLOCK
+	block = GLOB.COUGHBLOCK
 	..()
 
 /obj/item/dnainjector/clumsymut
@@ -506,7 +506,7 @@
 	//block = 6
 
 /obj/item/dnainjector/clumsymut/New()
-	block = CLUMSYBLOCK
+	block = GLOB.CLUMSYBLOCK
 	..()
 
 /obj/item/dnainjector/anticlumsy
@@ -517,7 +517,7 @@
 	//block = 6
 
 /obj/item/dnainjector/anticlumsy/New()
-	block = CLUMSYBLOCK
+	block = GLOB.CLUMSYBLOCK
 	..()
 
 /obj/item/dnainjector/antitour
@@ -528,7 +528,7 @@
 	//block = 7
 
 /obj/item/dnainjector/antitour/New()
-	block = TWITCHBLOCK
+	block = GLOB.TWITCHBLOCK
 	..()
 
 /obj/item/dnainjector/tourmut
@@ -539,7 +539,7 @@
 	//block = 7
 
 /obj/item/dnainjector/tourmut/New()
-	block = TWITCHBLOCK
+	block = GLOB.TWITCHBLOCK
 	..()
 
 /obj/item/dnainjector/stuttmut
@@ -550,7 +550,7 @@
 	//block = 9
 
 /obj/item/dnainjector/stuttmut/New()
-	block = STUTTERBLOCK
+	block = GLOB.STUTTERBLOCK
 	..()
 
 /obj/item/dnainjector/antistutt
@@ -561,7 +561,7 @@
 	//block = 9
 
 /obj/item/dnainjector/antistutt/New()
-	block = STUTTERBLOCK
+	block = GLOB.STUTTERBLOCK
 	..()
 
 /obj/item/dnainjector/blindmut
@@ -572,7 +572,7 @@
 	//block = 11
 
 /obj/item/dnainjector/blindmut/New()
-	block = BLINDBLOCK
+	block = GLOB.BLINDBLOCK
 	..()
 
 /obj/item/dnainjector/antiblind
@@ -583,7 +583,7 @@
 	//block = 11
 
 /obj/item/dnainjector/antiblind/New()
-	block = BLINDBLOCK
+	block = GLOB.BLINDBLOCK
 	..()
 
 /obj/item/dnainjector/deafmut
@@ -594,7 +594,7 @@
 	//block = 13
 
 /obj/item/dnainjector/deafmut/New()
-	block = DEAFBLOCK
+	block = GLOB.DEAFBLOCK
 	..()
 
 /obj/item/dnainjector/antideaf
@@ -605,7 +605,7 @@
 	//block = 13
 
 /obj/item/dnainjector/antideaf/New()
-	block = DEAFBLOCK
+	block = GLOB.DEAFBLOCK
 	..()
 
 /obj/item/dnainjector/hallucination
@@ -616,7 +616,7 @@
 	//block = 2
 
 /obj/item/dnainjector/hallucination/New()
-	block = HALLUCINATIONBLOCK
+	block = GLOB.HALLUCINATIONBLOCK
 	..()
 
 /obj/item/dnainjector/antihallucination
@@ -627,7 +627,7 @@
 	//block = 2
 
 /obj/item/dnainjector/antihallucination/New()
-	block = HALLUCINATIONBLOCK
+	block = GLOB.HALLUCINATIONBLOCK
 	..()
 
 /obj/item/dnainjector/h2m
@@ -638,7 +638,7 @@
 	//block = 14
 
 /obj/item/dnainjector/h2m/New()
-	block = MONKEYBLOCK
+	block = GLOB.MONKEYBLOCK
 	..()
 
 /obj/item/dnainjector/m2h
@@ -649,5 +649,5 @@
 	//block = 14
 
 /obj/item/dnainjector/m2h/New()
-	block = MONKEYBLOCK
+	block = GLOB.MONKEYBLOCK
 	..()

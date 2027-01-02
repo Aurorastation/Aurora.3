@@ -477,7 +477,7 @@
 	if(istype(T))
 		var/datum/gas_mixture/plasma
 		for(var/reactant in reactants)
-			if(!gas_data.name[reactant])
+			if(!GLOB.gas_data.name[reactant])
 				continue
 			if(!plasma)
 				plasma = new

@@ -1,8 +1,8 @@
 /datum/job/hos
 	title = "Head of Security"
-	flag = HOS
+	flag = JOB_FLAG_HOS
 	departments = list(DEPARTMENT_SECURITY = JOBROLE_SUPERVISOR, DEPARTMENT_COMMAND)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -77,9 +77,9 @@
 
 /datum/job/warden
 	title = "Warden"
-	flag = WARDEN
+	flag = JOB_FLAG_WARDEN
 	departments = SIMPLEDEPT(DEPARTMENT_SECURITY)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -144,9 +144,9 @@
 
 /datum/job/investigator
 	title = "Investigator"
-	flag = FORENSICS
+	flag = JOB_FLAG_FORENSICS
 	departments = SIMPLEDEPT(DEPARTMENT_SECURITY)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
@@ -210,9 +210,9 @@
 
 /datum/job/officer
 	title = "Security Officer"
-	flag = OFFICER
+	flag = JOB_FLAG_OFFICER
 	departments = SIMPLEDEPT(DEPARTMENT_SECURITY)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 4
 	spawn_positions = 4
@@ -277,9 +277,9 @@
 
 /datum/job/intern_sec
 	title = "Security Cadet"
-	flag = INTERN_SEC
+	flag = JOB_FLAG_INTERN_SEC
 	departments = SIMPLEDEPT(DEPARTMENT_SECURITY)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	alt_titles = list("Investigator Intern", "Warden Cadet")
 	skeleton_parent_job = /datum/job/officer

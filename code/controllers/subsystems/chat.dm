@@ -1,4 +1,4 @@
-var/regex/is_http_protocol = regex("^https?://")
+GLOBAL_DATUM_INIT(is_http_protocol, /regex, new("^https?://"))
 
 /*!
  * Copyright (c) 2020 Aleksej Komarov

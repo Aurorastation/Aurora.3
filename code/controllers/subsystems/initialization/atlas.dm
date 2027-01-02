@@ -285,8 +285,8 @@ SUBSYSTEM_DEF(atlas)
 		"Supply"
 	)
 
-	priority_announcement = new(do_log = 0)
-	command_announcement = new(do_log = 0, do_newscast = 1)
+	GLOB.priority_announcement = new(do_log = 0)
+	GLOB.command_announcement = new(do_log = 0, do_newscast = 1)
 
 	log_subsystem_atlas("running [LAZYLEN(mapload_callbacks)] mapload callbacks.")
 	for (var/thing in mapload_callbacks)

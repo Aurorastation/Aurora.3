@@ -1,9 +1,9 @@
 /datum/job/hra
 	title = "Human Resources Assistant"
 	faction = "Station"
-	flag = HRA
+	flag = JOB_FLAG_HRA
 	departments = SIMPLEDEPT(DEPARTMENT_COMMAND_SUPPORT)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	total_positions = 2
 	spawn_positions = 0
 	supervisors = "SCC and the Internal Affairs department"

@@ -184,7 +184,7 @@
  */
 /proc/get_gas_hazard_tags(gas_id)
 	var/list/tags = list()
-	var/flags = gas_data.flags[gas_id]
+	var/flags = GLOB.gas_data.flags[gas_id]
 	if(flags & XGM_GAS_FUEL)
 		tags += "FLAMMABLE"
 	if(flags & XGM_GAS_OXIDIZER)

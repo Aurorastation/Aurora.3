@@ -43,7 +43,7 @@
 	for(var/mob/living/carbon/human/H in GLOB.living_mob_list)
 		if(H.stat == CONSCIOUS && H.client)
 			player_count++
-			if(H.mind.assigned_role in armory_positions)
+			if(H.mind.assigned_role in GLOB.armory_positions)
 				armory_access = TRUE
 				break
 
@@ -186,10 +186,10 @@
 
 /datum/event/infestation/announce()
 	if(two_spawnpoints)
-		command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]] and \
+		GLOB.command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]] and \
 			[pick("one other location", location_names[2])]. Clear them out before this starts to affect productivity.", event_name, new_sound = 'sound/AI/vermin.ogg', zlevels = affecting_z)
 	else
-		command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]]. \
+		GLOB.command_announcement.Announce("[chosen_scan_type] indicate that [chosen_mob] [chosen_verb] [location_names[1]]. \
 			Clear them out before this starts to affect productivity.", event_name, new_sound = 'sound/AI/vermin.ogg', \
 			zlevels = affecting_z)
 

@@ -1,4 +1,4 @@
-/var/singleton/overmap_event_handler/overmap_event_handler = new()
+GLOBAL_DATUM_INIT(overmap_event_handler, /singleton/overmap_event_handler, new())
 
 /singleton/overmap_event_handler
 	var/list/hazard_by_turf
@@ -224,7 +224,7 @@
 /obj/effect/overmap/event/Initialize()
 	. = ..()
 	icon_state = pick(event_icon_states)
-	overmap_event_handler.update_hazards(loc)
+	GLOB.overmap_event_handler.update_hazards(loc)
 	if(movable_event)
 		start_moving()
 	else if(prob(movable_event_chance))
@@ -268,22 +268,22 @@
 	var/turf/old_loc = loc
 	. = ..()
 	if(.)
-		overmap_event_handler.update_hazards(old_loc)
-		overmap_event_handler.update_hazards(loc)
+		GLOB.overmap_event_handler.update_hazards(old_loc)
+		GLOB.overmap_event_handler.update_hazards(loc)
 
 /obj/effect/overmap/event/forceMove(atom/destination)
 	var/old_loc = loc
 	. = ..()
 	if(.)
-		overmap_event_handler.update_hazards(old_loc)
-		overmap_event_handler.update_hazards(loc)
+		GLOB.overmap_event_handler.update_hazards(old_loc)
+		GLOB.overmap_event_handler.update_hazards(loc)
 
 /obj/effect/overmap/event/Destroy()//takes a look at this one as well, make sure everything is A-OK
 	if(movable_event)
 		STOP_PROCESSING(SSprocessing, src)
 	var/turf/T = loc
 	. = ..()
-	overmap_event_handler.update_hazards(T)
+	GLOB.overmap_event_handler.update_hazards(T)
 
 /obj/effect/overmap/event/meteor
 	name = "asteroid field"

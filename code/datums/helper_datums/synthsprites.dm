@@ -36,7 +36,7 @@ paiicon is the pai icon sprite name
 		LOG_DEBUG("Error: Warning: Could not load custom synth config, as customsynths.json is missing - [ej]")
 		return
 
-	robot_custom_icons = list()
+	GLOB.robot_custom_icons = list()
 	customsynthsprites = customsynthsprites["synths"]
 	for (var/synthsprite in customsynthsprites)
 		var/datum/custom_synth/synth = new()
@@ -46,7 +46,7 @@ paiicon is the pai icon sprite name
 		synth.aichassisicon = customsynthsprites[synthsprite]["aichassisicon"]
 		synth.aiholoicon = customsynthsprites[synthsprite]["aiholoicon"]
 		synth.paiicon = customsynthsprites[synthsprite]["paiicon"]
-		robot_custom_icons[synthsprite] = synth
+		GLOB.robot_custom_icons[synthsprite] = synth
 
 /proc/loadsynths_from_sql()
 	if(!GLOB.config.sql_enabled)
@@ -70,5 +70,5 @@ paiicon is the pai icon sprite name
 		synth.aichassisicon = customsynthsprites.item[4]
 		synth.aiholoicon = customsynthsprites.item[5]
 		synth.paiicon = customsynthsprites.item[6]
-		robot_custom_icons[synth.synthname] = synth
+		GLOB.robot_custom_icons[synth.synthname] = synth
 	qdel(customsynthsprites)

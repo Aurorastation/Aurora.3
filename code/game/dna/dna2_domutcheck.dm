@@ -11,7 +11,7 @@
 		if(H.species && H.species.flags & NO_SCAN)
 			return
 
-	for(var/datum/dna/gene/gene in dna_genes)
+	for(var/datum/dna/gene/gene in GLOB.dna_genes)
 		if(!M || !M.dna)
 			return
 		if(!gene.block)

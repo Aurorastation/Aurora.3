@@ -96,7 +96,7 @@
  * You can override it with an empty return if you don't want anything sent early on.
  */
 /singleton/scenario/proc/send_main_map_message(var/obj/effect/overmap/visitable/ship/horizon)
-	command_announcement.Announce(scenario_announcements.horizon_early_announcement_message, scenario_announcements.horizon_announcement_title, do_print = TRUE)
+	GLOB.command_announcement.Announce(scenario_announcements.horizon_early_announcement_message, scenario_announcements.horizon_announcement_title, do_print = TRUE)
 	var/obj/effect/overmap/odyssey_site = SSodyssey.get_odyssey_overmap_effect()
 	if(odyssey_site)
 		for(var/obj/structure/machinery/computer/ship/sensors/sensors in SSodyssey.main_map.consoles)
@@ -109,7 +109,7 @@
 /singleton/scenario/proc/unrestrict_landing_and_message_horizon(var/obj/effect/overmap/visitable/ship/horizon)
 	// We don't want to send the default announcement if there are Storytellers. Let them make their own.
 	if(!length(SSodyssey.storytellers))
-		command_announcement.Announce(scenario_announcements.horizon_unrestrict_landing_message, scenario_announcements.horizon_announcement_title, do_print = TRUE)
+		GLOB.command_announcement.Announce(scenario_announcements.horizon_unrestrict_landing_message, scenario_announcements.horizon_announcement_title, do_print = TRUE)
 		unrestrict_away_site_landing()
 	else
 		for(var/mob/storyteller in SSodyssey.storytellers)
@@ -130,7 +130,7 @@
 			continue
 
 		for(var/obj/structure/machinery/computer/ship/sensors/sensors in ship.consoles)
-			priority_announcement.Announce(scenario_announcements.offship_announcement_message, "[ship.name] Sensors Report", zlevels = ship.map_z)
+			GLOB.priority_announcement.Announce(scenario_announcements.offship_announcement_message, "[ship.name] Sensors Report", zlevels = ship.map_z)
 			sensors.add_contact(odyssey_site)
 
 /**

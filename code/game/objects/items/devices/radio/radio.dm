@@ -1,6 +1,6 @@
 // Access check is of the type "req_one_access".
 // These have been carefully selected to avoid allowing anyone with generic departmental access to see channels they should not.
-var/global/list/default_internal_channels = list(
+GLOBAL_LIST_INIT(default_internal_channels, list(
 	num2text(PUB_FREQ) = list(),
 	num2text(ENT_FREQ) = list(),
 	num2text(EXP_FREQ) = list(),
@@ -16,22 +16,22 @@ var/global/list/default_internal_channels = list(
 	num2text(SUP_FREQ) = list(/datum/access/horizon/cargo::id, /datum/access/horizon/robotics::id, /datum/access/horizon/mining::id),
 	num2text(HAIL_FREQ) = list(/datum/access/horizon/cargo::id, /datum/access/horizon/robotics::id, /datum/access/horizon/mining::id),
 	num2text(SRV_FREQ) = list(/datum/access/horizon/janitor::id, /datum/access/horizon/hydroponics::id)
-)
+))
 
-var/global/list/default_medbay_channels = list(
+GLOBAL_LIST_INIT(default_medbay_channels, list(
 	num2text(PUB_FREQ) = list(),
 	num2text(MED_FREQ) = list(/datum/access/horizon/medical_equip::id)
-)
+))
 
-var/global/list/default_expedition_channels = list(
+GLOBAL_LIST_INIT(default_expedition_channels, list(
 	num2text(PUB_FREQ) = list(),
 	num2text(EXP_FREQ) = list(),
 	num2text(HAIL_FREQ) = list()
-)
+))
 
-var/global/list/default_interrogation_channels = list(
+GLOBAL_LIST_INIT(default_interrogation_channels, list(
 	num2text(INT_FREQ) = list()
-)
+))
 
 //
 // Radios
@@ -157,7 +157,7 @@ var/global/list/default_interrogation_channels = list(
 
 /// By default copies default_internal_channels. Override on child for radios that need snowflake.
 /obj/item/radio/proc/set_internal_channels()
-	return default_internal_channels.Copy()
+	return GLOB.default_internal_channels.Copy()
 
 /obj/item/radio/Initialize()
 	. = ..()
@@ -171,7 +171,7 @@ var/global/list/default_interrogation_channels = list(
 		frequency = sanitize_frequency(frequency, RADIO_LOW_FREQ, RADIO_HIGH_FREQ)
 
 	for (var/ch_name in channels)
-		secure_radio_connections[ch_name] = SSradio.add_object(src, radiochannels[ch_name],  RADIO_CHAT)
+		secure_radio_connections[ch_name] = SSradio.add_object(src, GLOB.radiochannels[ch_name],  RADIO_CHAT)
 
 	set_listening(listening)
 	set_broadcasting(broadcasting)
@@ -329,7 +329,7 @@ var/global/list/default_interrogation_channels = list(
 	if(listening && on)
 		for(var/channel_name in channels)
 			if(channels[channel_name])
-				secure_radio_connections[channel_name] = SSradio.add_object(src, radiochannels[channel_name], RADIO_CHAT)
+				secure_radio_connections[channel_name] = SSradio.add_object(src, GLOB.radiochannels[channel_name], RADIO_CHAT)
 		radio_connection = SSradio.add_object(src, frequency, RADIO_CHAT)
 	else if(!listening)
 		SSradio.remove_object_all(src)
@@ -463,7 +463,7 @@ var/global/list/default_interrogation_channels = list(
 		if(channel_name == "0")
 			set_listening(!listening)
 		else
-			channel_name = reverseradiochannels[channel_name]
+			channel_name = GLOB.reverseradiochannels[channel_name]
 			if (channels[channel_name] & FREQ_LISTENING)
 				channels[channel_name] &= ~FREQ_LISTENING
 			else
@@ -516,7 +516,7 @@ var/global/list/default_interrogation_channels = list(
 		var/chan_stat = channels[ch_name]
 		var/listening = chan_stat & FREQ_LISTENING
 
-		dat.Add(list(list("chan" = radiochannels[ch_name], "display_name" = ch_name, "secure_channel" = 1, "sec_channel_listen" = listening, "chan_span" = frequency_span_class(radiochannels[ch_name]))))
+		dat.Add(list(list("chan" = GLOB.radiochannels[ch_name], "display_name" = ch_name, "secure_channel" = 1, "sec_channel_listen" = listening, "chan_span" = frequency_span_class(GLOB.radiochannels[ch_name]))))
 
 	return dat
 
@@ -756,7 +756,7 @@ var/global/list/default_interrogation_channels = list(
 	if (within_jamming_range(src))
 		return FALSE
 
-	if ((input_frequency in ANTAG_FREQS) && !syndie) //Checks to see if it's allowed on that frequency, based on the encryption keys
+	if ((input_frequency in GLOB.ANTAG_FREQS) && !syndie) //Checks to see if it's allowed on that frequency, based on the encryption keys
 		return FALSE
 
 	for (var/ch_name in channels)
@@ -849,7 +849,7 @@ var/global/list/default_interrogation_channels = list(
 
 
 			for(var/ch_name in channels)
-				SSradio.remove_object(src, radiochannels[ch_name])
+				SSradio.remove_object(src, GLOB.radiochannels[ch_name])
 				secure_radio_connections[ch_name] = null
 
 
@@ -908,7 +908,7 @@ var/global/list/default_interrogation_channels = list(
 		if(!SSradio)
 			name = "broken radio"
 			return
-		secure_radio_connections[ch_name] = SSradio.add_object(src, radiochannels[ch_name], RADIO_CHAT)
+		secure_radio_connections[ch_name] = SSradio.add_object(src, GLOB.radiochannels[ch_name], RADIO_CHAT)
 
 	setupRadioDescription()
 	return
@@ -947,12 +947,12 @@ var/global/list/default_interrogation_channels = list(
 /obj/item/radio/proc/config(op)
 	if(SSradio)
 		for (var/ch_name in channels)
-			SSradio.remove_object(src, radiochannels[ch_name])
+			SSradio.remove_object(src, GLOB.radiochannels[ch_name])
 	secure_radio_connections = list()
 	channels = op
 	if(SSradio)
 		for (var/ch_name in op)
-			secure_radio_connections[ch_name] = SSradio.add_object(src, radiochannels[ch_name],  RADIO_CHAT)
+			secure_radio_connections[ch_name] = SSradio.add_object(src, GLOB.radiochannels[ch_name],  RADIO_CHAT)
 	return
 
 //
@@ -1055,7 +1055,7 @@ var/global/list/default_interrogation_channels = list(
 /obj/item/radio/phone/medbay/Initialize()
 	. = ..()
 	set_frequency(MED_FREQ)
-	internal_channels = default_medbay_channels.Copy()
+	internal_channels = GLOB.default_medbay_channels.Copy()
 
 // All-channel Radio
 /obj/item/radio/all_channels
@@ -1064,5 +1064,5 @@ var/global/list/default_interrogation_channels = list(
 	shortwave_overlays = FALSE
 
 /obj/item/radio/all_channels/Initialize()
-	channels = ALL_RADIO_CHANNELS.Copy()
+	channels = GLOB.ALL_RADIO_CHANNELS.Copy()
 	. = ..()

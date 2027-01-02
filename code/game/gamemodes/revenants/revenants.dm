@@ -17,7 +17,7 @@
 	first_spawn_delay = rand(20 MINUTES, 30 MINUTES)
 
 /datum/game_mode/revenants/process_autoantag()
-	if(world.time - round_start_time < first_spawn_delay)
+	if(world.time - GLOB.round_start_time < first_spawn_delay)
 		return
 	var/datum/ghostspawner/revenant/R = SSghostroles.get_spawner(MODE_REVENANT)
 	var/datum/antagonist/A = GLOB.all_antag_types[MODE_REVENANT]

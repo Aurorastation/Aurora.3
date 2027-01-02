@@ -176,7 +176,7 @@
 	if(head)
 		new_sight = head.get_sight(powered)
 		see_invisible = head.get_invisible(powered)
-		lighting_cutoff = head.get_lighting_cutoff(power_profiled_time)
+		lighting_cutoff = head.get_lighting_cutoff(GLOB.power_profiled_time)
 	if(!hatch_closed || (body && (body.pilot_coverage < 100 || body.transparent_cabin)))
 		new_sight &= ~BLIND
 

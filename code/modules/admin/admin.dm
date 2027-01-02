@@ -1,6 +1,6 @@
 
-var/global/BSACooldown = 0
-var/global/enabled_spooking = 0
+GLOBAL_VAR_INIT(BSACooldown, 0)
+GLOBAL_VAR_INIT(enabled_spooking, 0)
 
 ////////////////////////////////
 /proc/message_admins(var/msg)
@@ -160,7 +160,7 @@ var/global/enabled_spooking = 0
 				for(var/block=1;block<=DNA_SE_LENGTH;block++)
 					if(((block-1)%5)==0)
 						body += "</tr><tr><th>[block-1]</th>"
-					bname = assigned_blocks[block]
+					bname = GLOB.assigned_blocks[block]
 					body += "<td>"
 					if(bname)
 						var/bstate=M.dna.GetSEState(block)
@@ -656,7 +656,7 @@ var/global/enabled_spooking = 0
 	if(!check_rights(0))	return
 
 	var/dat = "<B>The first rule of adminbuse is: you don't talk about the adminbuse.</B><HR>"
-	for(var/datum/admin_secret_category/category in admin_secrets.categories)
+	for(var/datum/admin_secret_category/category in GLOB.admin_secrets.categories)
 		if(!category.can_view(usr))
 			continue
 		dat += "<B>[category.name]</B><br>"
@@ -1379,9 +1379,9 @@ var/global/enabled_spooking = 0
 	set desc="Toggle the round spooky value."
 	set name="Toggle Round Spookyness"
 
-	enabled_spooking = !enabled_spooking
-	log_admin("[key_name(usr)] toggled the round spookyness to [enabled_spooking].")
-	message_admins("[key_name_admin(usr)] toggled the round spookyness [enabled_spooking ? "on" : "off"].", 1)
+	GLOB.enabled_spooking = !GLOB.enabled_spooking
+	log_admin("[key_name(usr)] toggled the round spookyness to [GLOB.enabled_spooking].")
+	message_admins("[key_name_admin(usr)] toggled the round spookyness [GLOB.enabled_spooking ? "on" : "off"].", 1)
 	feedback_add_details("admin_verb","SPOOKY") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /datum/admins/proc/ccannoucment()
@@ -1417,7 +1417,7 @@ var/global/enabled_spooking = 0
 		if(!melody)
 			return
 
-	command_announcement.Announce(message, title, new_sound = melody)
+	GLOB.command_announcement.Announce(message, title, new_sound = melody)
 	log_and_message_admins("made custom announcement with custom sound", usr)
 	feedback_add_details("admin_verb","ACS") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 

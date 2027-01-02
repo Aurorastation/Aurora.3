@@ -22,10 +22,10 @@
 
 	// If there's no AI, just make the announcement.
 	if(!found_ai)
-		command_announcement.Announce(alert, zlevels = affecting_z)
+		GLOB.command_announcement.Announce(alert, zlevels = affecting_z)
 	// If there is an AI, then give them a chance to announce or not announce the blackout.
 	else if(prob(30))
-		command_announcement.Announce(alert, zlevels = affecting_z)
+		GLOB.command_announcement.Announce(alert, zlevels = affecting_z)
 	return 1
 
 /datum/event/communications_blackout/start()

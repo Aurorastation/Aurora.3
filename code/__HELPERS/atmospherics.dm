@@ -26,7 +26,7 @@
 			var/unidentified_moles = 0
 			for(var/mix in mixture.gas)
 				if(is_basic_atmospheric_gas(mix))
-					results += SPAN_NOTICE("[gas_data.name[mix]]: [round((mixture.gas[mix] / total_moles) * 100)]%")
+					results += SPAN_NOTICE("[GLOB.gas_data.name[mix]]: [round((mixture.gas[mix] / total_moles) * 100)]%")
 				else
 					unidentified_moles += mixture.gas[mix]
 			if(unidentified_moles > 0)
@@ -36,7 +36,7 @@
 			results += SPAN_NOTICE("Pressure: [round(pressure,0.1)] kPa")
 			results += SPAN_NOTICE("Moles: [round(total_moles,0.1)]")
 			for(var/mix in mixture.gas)
-				results += SPAN_NOTICE("[gas_data.name[mix]]: [round((mixture.gas[mix] / total_moles) * 100)]%")
+				results += SPAN_NOTICE("[GLOB.gas_data.name[mix]]: [round((mixture.gas[mix] / total_moles) * 100)]%")
 			results += SPAN_NOTICE("Temperature: [round(mixture.temperature-T0C)]&deg;C")
 		else
 			results += SPAN_NOTICE("Pressure: [round(pressure,0.1)] kPa")
@@ -48,14 +48,14 @@
 				var/pct = round(fraction * 100, 0.1)
 				var/partial_kpa = round(fraction * pressure, 0.1)
 				var/hazard_tags = get_gas_hazard_tags(mix)
-				if(gas_data.flags[mix] & XGM_GAS_FUEL)
+				if(GLOB.gas_data.flags[mix] & XGM_GAS_FUEL)
 					has_fuel = TRUE
-				if(gas_data.flags[mix] & XGM_GAS_OXIDIZER)
+				if(GLOB.gas_data.flags[mix] & XGM_GAS_OXIDIZER)
 					has_oxidizer = TRUE
 				if(skill >= SKILL_LEVEL_PROFESSIONAL)
-					results += SPAN_NOTICE("[gas_data.name[mix]]: [pct]% ([partial_kpa] kPa | [round(mixture.gas[mix], 0.1)] mol)[hazard_tags]")
+					results += SPAN_NOTICE("[GLOB.gas_data.name[mix]]: [pct]% ([partial_kpa] kPa | [round(mixture.gas[mix], 0.1)] mol)[hazard_tags]")
 				else
-					results += SPAN_NOTICE("[gas_data.name[mix]]: [pct]% ([partial_kpa] kPa)[hazard_tags]")
+					results += SPAN_NOTICE("[GLOB.gas_data.name[mix]]: [pct]% ([partial_kpa] kPa)[hazard_tags]")
 			results += SPAN_NOTICE("Temperature: [round(mixture.temperature-T0C, 0.1)]&deg;C ([round(mixture.temperature, 0.1)] K)")
 			if(skill >= SKILL_LEVEL_PROFESSIONAL)
 				results += SPAN_NOTICE("Heat Capacity: [round(mixture.heat_capacity(), 0.1)] J/K")

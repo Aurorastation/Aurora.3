@@ -1,8 +1,8 @@
 /datum/job/bartender
 	title = "Bartender"
-	flag = BARTENDER
+	flag = JOB_FLAG_BARTENDER
 	departments = SIMPLEDEPT(DEPARTMENT_SERVICE)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
@@ -53,9 +53,9 @@
 
 /datum/job/chef
 	title = "Chef"
-	flag = CHEF
+	flag = JOB_FLAG_CHEF
 	departments = SIMPLEDEPT(DEPARTMENT_SERVICE)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
@@ -110,9 +110,9 @@
 
 /datum/job/hydro
 	title = "Gardener"
-	flag = BOTANIST
+	flag = JOB_FLAG_BOTANIST
 	departments = SIMPLEDEPT(DEPARTMENT_SERVICE)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
@@ -177,9 +177,9 @@
 
 /datum/job/janitor
 	title = "Janitor"
-	flag = JANITOR
+	flag = JOB_FLAG_JANITOR
 	departments = SIMPLEDEPT(DEPARTMENT_SERVICE)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2
@@ -221,9 +221,9 @@
 
 /datum/job/librarian
 	title = "Librarian"
-	flag = LIBRARIAN
+	flag = JOB_FLAG_LIBRARIAN
 	departments = SIMPLEDEPT(DEPARTMENT_SERVICE)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -288,9 +288,9 @@
 
 /datum/job/chaplain
 	title = "Chaplain"
-	flag = CHAPLAIN
+	flag = JOB_FLAG_CHAPLAIN
 	departments = SIMPLEDEPT(DEPARTMENT_SERVICE)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -365,9 +365,9 @@
 //Operations
 /datum/job/operations_manager
 	title = "Operations Manager"
-	flag = OPERATIONS_MANAGER
+	flag = JOB_FLAG_OPERATIONS_MANAGER
 	departments = list(DEPARTMENT_CARGO = JOBROLE_SUPERVISOR, DEPARTMENT_COMMAND)
-	department_flag = ENGSEC
+	department_flag = JOB_FLAG_ENGSEC
 	faction = "Station"
 	total_positions = 1
 	spawn_positions = 1
@@ -421,9 +421,9 @@
 
 /datum/job/hangar_tech
 	title = "Hangar Technician"
-	flag = CARGOTECH
+	flag = JOB_FLAG_CARGOTECH
 	departments = SIMPLEDEPT(DEPARTMENT_CARGO)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 4
 	spawn_positions = 4
@@ -481,9 +481,9 @@
 
 /datum/job/mining
 	title = "Shaft Miner"
-	flag = MINER
+	flag = JOB_FLAG_MINER
 	departments = SIMPLEDEPT(DEPARTMENT_CARGO)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = 3
 	spawn_positions = 3
@@ -548,9 +548,9 @@
 
 /datum/job/machinist
 	title = "Machinist"
-	flag = ROBOTICIST
+	flag = JOB_FLAG_ROBOTICIST
 	departments = SIMPLEDEPT(DEPARTMENT_CARGO)
-	department_flag = MEDSCI
+	department_flag = JOB_FLAG_MEDSCI
 	faction = "Station"
 	total_positions = 2
 	spawn_positions = 2

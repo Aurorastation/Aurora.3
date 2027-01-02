@@ -2,7 +2,7 @@
 //list(ckey = real_name,)
 //Since the ckey is used as the icon_state, the current system will only permit a single custom robot sprite per ckey.
 //While it might be possible for a ckey to use that custom sprite for several real_names, it seems rather pointless to support it.
-var/list/robot_custom_icons
+GLOBAL_LIST(robot_custom_icons)
 /hook/startup/proc/load_robot_custom_sprites()
 	if(GLOB.config.load_customsynths_from == "sql")
 		loadsynths_from_sql()
@@ -11,9 +11,9 @@ var/list/robot_custom_icons
 	return 1
 
 /mob/living/silicon/robot/proc/set_custom_sprite()
-	if(!(name in robot_custom_icons))
+	if(!(name in GLOB.robot_custom_icons))
 		return
-	var/datum/custom_synth/sprite = robot_custom_icons[name]
+	var/datum/custom_synth/sprite = GLOB.robot_custom_icons[name]
 	if(istype(sprite) && sprite.synthckey == ckey)
 		custom_sprite = 1
 		icon = CUSTOM_ITEM_SYNTH

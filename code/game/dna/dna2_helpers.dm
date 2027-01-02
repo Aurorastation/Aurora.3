@@ -4,7 +4,7 @@
 // DNA Gene activation boundaries, see dna2.dm.
 // Returns a list object with 4 numbers.
 /proc/GetDNABounds(var/block)
-	var/list/BOUNDS=dna_activity_bounds[block]
+	var/list/BOUNDS=GLOB.dna_activity_bounds[block]
 	if(!istype(BOUNDS))
 		return DNA_DEFAULT_BOUNDS
 	return BOUNDS
@@ -17,7 +17,7 @@
 		if(H.species && H.species.flags & NO_SCAN)
 			return
 	M.dna.check_integrity()
-	var/block = pick(GLASSESBLOCK,COUGHBLOCK,FAKEBLOCK,STUTTERBLOCK,CLUMSYBLOCK,TWITCHBLOCK,HEADACHEBLOCK,BLINDBLOCK,DEAFBLOCK)
+	var/block = pick(GLOB.GLASSESBLOCK,GLOB.COUGHBLOCK,GLOB.FAKEBLOCK,GLOB.STUTTERBLOCK,GLOB.CLUMSYBLOCK,GLOB.TWITCHBLOCK,GLOB.HEADACHEBLOCK,GLOB.BLINDBLOCK,GLOB.DEAFBLOCK)
 	M.dna.SetSEState(block, 1)
 
 // Give Random Good Mutation to M
@@ -28,7 +28,7 @@
 		if(H.species && H.species.flags & NO_SCAN)
 			return
 	M.dna.check_integrity()
-	var/block = pick(HULKBLOCK,XRAYBLOCK,FIREBLOCK,TELEBLOCK,REMOTETALKBLOCK,NOPRINTSBLOCK)
+	var/block = pick(GLOB.HULKBLOCK,GLOB.XRAYBLOCK,GLOB.FIREBLOCK,GLOB.TELEBLOCK,GLOB.REMOTETALKBLOCK,GLOB.NOPRINTSBLOCK)
 	M.dna.SetSEState(block, 1)
 
 // Random Appearance Mutation

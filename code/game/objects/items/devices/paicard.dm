@@ -101,7 +101,7 @@
 		if(!SSradio)
 			radio.name = "broken radio headset"
 			return
-		radio.secure_radio_connections[ch_name] = SSradio.add_object(radio, radiochannels[ch_name], RADIO_CHAT)
+		radio.secure_radio_connections[ch_name] = SSradio.add_object(radio, GLOB.radiochannels[ch_name], RADIO_CHAT)
 
 //This proc is called when the user scans their ID on the pAI card.
 //It registers their ID and copies their access to the pai, allowing it to use airlocks the owner can

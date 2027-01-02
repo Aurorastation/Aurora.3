@@ -318,7 +318,7 @@
 		//Custom_sprite check and entry
 
 		if(custom_sprite)
-			var/datum/custom_synth/sprite = robot_custom_icons[name]
+			var/datum/custom_synth/sprite = GLOB.robot_custom_icons[name]
 			var/list/valid_states = icon_states(CUSTOM_ITEM_SYNTH)
 			var/custom_iconpath = "[sprite.synthicon]-[mod_type]"
 			if(custom_iconpath in valid_states)

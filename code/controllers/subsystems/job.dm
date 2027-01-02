@@ -65,7 +65,7 @@ SUBSYSTEM_DEF(jobs)
 	if(!skeleton_crew)
 		if(crew_count <= GLOB.config.skeleton_crew_threshold)
 			skeleton_crew = TRUE
-			var/intro_time_remaining = round_start_time + 15 SECONDS - world.time
+			var/intro_time_remaining = GLOB.round_start_time + 15 SECONDS - world.time
 			if(intro_time_remaining > 0)
 				addtimer(CALLBACK(src, PROC_REF(announce_skeleton_access_enabled)), intro_time_remaining)
 			else
@@ -76,21 +76,21 @@ SUBSYSTEM_DEF(jobs)
 	if(crew_count < escape_threshold)
 		if(skeleton_access_expires)
 			clear_skeleton_access_timer()
-			command_announcement.Announce("Crew numbers have fallen. Extended departmental access will remain enabled.", "Extended Access Revocation Cancelled", new_sound = 'sound/AI/announcements/nightlight.ogg')
+			GLOB.command_announcement.Announce("Crew numbers have fallen. Extended departmental access will remain enabled.", "Extended Access Revocation Cancelled", new_sound = 'sound/AI/announcements/nightlight.ogg')
 		return
 
 	if(!skeleton_access_expires)
 		skeleton_access_expires = world.time + 2 MINUTES
 		skeleton_access_timer = addtimer(CALLBACK(src, PROC_REF(finish_skeleton_access_revocation)), 2 MINUTES, TIMER_STOPPABLE)
-		command_announcement.Announce("Crew numbers have recovered. Extended departmental access will be revoked from crew IDs in two minutes. Please leave areas you do not normally have access to.", "Extended Access Revocation", new_sound = 'sound/AI/announcements/notice_old.ogg')
+		GLOB.command_announcement.Announce("Crew numbers have recovered. Extended departmental access will be revoked from crew IDs in two minutes. Please leave areas you do not normally have access to.", "Extended Access Revocation", new_sound = 'sound/AI/announcements/notice_old.ogg')
 	else if(world.time >= skeleton_access_expires)
 		skeleton_crew = FALSE
 		clear_skeleton_access_timer()
-		command_announcement.Announce("Extended departmental access has been revoked from crew IDs.", "Extended Access Disabled")
+		GLOB.command_announcement.Announce("Extended departmental access has been revoked from crew IDs.", "Extended Access Disabled")
 
 /datum/controller/subsystem/jobs/proc/announce_skeleton_access_enabled()
 	if(SSjobs.skeleton_crew && GLOB.config.allow_skeleton_crew_access && SSticker.current_state == GAME_STATE_PLAYING)
-		command_announcement.Announce("Due to reduced crew numbers, extended departmental access has been enabled on crew IDs.", "Extended Access Enabled", new_sound = 'sound/AI/announcements/nightlight.ogg')
+		GLOB.command_announcement.Announce("Due to reduced crew numbers, extended departmental access has been enabled on crew IDs.", "Extended Access Enabled", new_sound = 'sound/AI/announcements/nightlight.ogg')
 
 /datum/controller/subsystem/jobs/proc/finish_skeleton_access_revocation()
 	skeleton_access_timer = null
@@ -216,7 +216,7 @@ SUBSYSTEM_DEF(jobs)
 ///This proc is called before the level loop of DivideOccupations() and will try to select a head, ignoring ALL non-head preferences for every level until it locates a head or runs out of levels to check
 /datum/controller/subsystem/jobs/proc/FillHeadPosition()
 	for(var/level = 1 to 3)
-		for(var/command_position in command_positions)
+		for(var/command_position in GLOB.command_positions)
 			var/datum/job/job = GetJob(command_position)
 			if(!job)
 				continue
@@ -233,7 +233,7 @@ SUBSYSTEM_DEF(jobs)
 
 ///This proc is called at the start of the level loop of DivideOccupations() and will cause head jobs to be checked before any other jobs of the same level
 /datum/controller/subsystem/jobs/proc/CheckHeadPositions(level)
-	for(var/command_position in command_positions)
+	for(var/command_position in GLOB.command_positions)
 		var/datum/job/job = GetJob(command_position)
 		if(!job)	continue
 		var/list/candidates = FindOccupationCandidates(job, level)
@@ -654,7 +654,7 @@ SUBSYSTEM_DEF(jobs)
 
 		if(spawnpos && istype(spawnpos))
 			if(spawnpos.check_job_spawning(rank))
-				if(istype(spawnpos, /datum/spawnpoint/cryo) && (rank in command_positions))
+				if(istype(spawnpos, /datum/spawnpoint/cryo) && (rank in GLOB.command_positions))
 					H.forceMove(pick(spawnpos.turfs))
 				else
 					H.forceMove(pick(spawnpos.turfs))

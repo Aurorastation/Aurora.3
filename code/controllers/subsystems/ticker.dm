@@ -705,8 +705,8 @@ SUBSYSTEM_DEF(ticker)
 	SSrecords.build_records()
 
 	Master.SetRunLevel(RUNLEVEL_GAME)
-	real_round_start_time = REALTIMEOFDAY
-	round_start_time = world.time
+	GLOB.real_round_start_time = REALTIMEOFDAY
+	GLOB.round_start_time = world.time
 	SSjobs.check_skeleton_crew()
 
 	callHook("roundstart")

@@ -1,8 +1,8 @@
 /datum/job/assistant
 	title = "Assistant"
-	flag = ASSISTANT
+	flag = JOB_FLAG_ASSISTANT
 	departments = SIMPLEDEPT(DEPARTMENT_CIVILIAN)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = -1
 	spawn_positions = -1
@@ -139,9 +139,9 @@
 
 /datum/job/visitor
 	title = "Off-Duty Crew Member"
-	flag = VISITOR
+	flag = JOB_FLAG_VISITOR
 	departments = SIMPLEDEPT(DEPARTMENT_CIVILIAN)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = -1
 	spawn_positions = -1
@@ -168,9 +168,9 @@
 
 /datum/job/passenger
 	title = "Passenger"
-	flag = PASSENGER
+	flag = JOB_FLAG_PASSENGER
 	departments = SIMPLEDEPT(DEPARTMENT_CIVILIAN)
-	department_flag = SERVICE
+	department_flag = JOB_FLAG_SERVICE
 	faction = "Station"
 	total_positions = -1
 	spawn_positions = -1

@@ -188,7 +188,7 @@
 
 /datum/category_item/player_setup_item/occupation/proc/get_job_ui_data(datum/job/job, mob/user, datum/faction/faction)
 	var/rank = job.title
-	var/head = (rank in command_positions) || (rank == "AI")
+	var/head = (rank in GLOB.command_positions) || (rank == "AI")
 	var/list/available = pref.GetValidTitles(job)
 	var/display_title = LAZYLEN(available) ? LAZYACCESS(available, 1) : rank
 	var/status
@@ -248,13 +248,13 @@
 					display_title = "\[[pref.GetPlayerAltTitle(job)]\]"
 					alt_title_ref = REF(job)
 
-				if((pref.job_civilian_low & ASSISTANT) && (rank != "Assistant"))
+				if((pref.job_civilian_low & JOB_FLAG_ASSISTANT) && (rank != "Assistant"))
 					status = null
 					status_tone = "never"
 				else
 					selectable = TRUE
 					if(rank == "Assistant")
-						if(pref.job_civilian_low & ASSISTANT)
+						if(pref.job_civilian_low & JOB_FLAG_ASSISTANT)
 							status = "Yes"
 							status_tone = "high"
 						else
@@ -447,7 +447,7 @@
 			pref.job_event_high = 0
 
 	switch(job.department_flag)
-		if(SERVICE)
+		if(JOB_FLAG_SERVICE)
 			switch(level)
 				if(2)
 					pref.job_civilian_high = job.flag
@@ -457,7 +457,7 @@
 					pref.job_civilian_low &= ~job.flag
 				else
 					pref.job_civilian_low |= job.flag
-		if(MEDSCI)
+		if(JOB_FLAG_MEDSCI)
 			switch(level)
 				if(2)
 					pref.job_medsci_high = job.flag
@@ -467,7 +467,7 @@
 					pref.job_medsci_low &= ~job.flag
 				else
 					pref.job_medsci_low |= job.flag
-		if(ENGSEC)
+		if(JOB_FLAG_ENGSEC)
 			switch(level)
 				if(2)
 					pref.job_engsec_high = job.flag
@@ -477,7 +477,7 @@
 					pref.job_engsec_low &= ~job.flag
 				else
 					pref.job_engsec_low |= job.flag
-		if(EVENTDEPT)
+		if(JOB_FLAG_EVENTDEPT)
 			switch(level)
 				if(2)
 					pref.job_event_high = job.flag
@@ -542,7 +542,7 @@
 	if(!job || !level)
 		return FALSE
 	switch(job.department_flag)
-		if(SERVICE)
+		if(JOB_FLAG_SERVICE)
 			switch(level)
 				if(1)
 					return job_civilian_high
@@ -550,7 +550,7 @@
 					return job_civilian_med
 				if(3)
 					return job_civilian_low
-		if(MEDSCI)
+		if(JOB_FLAG_MEDSCI)
 			switch(level)
 				if(1)
 					return job_medsci_high
@@ -558,7 +558,7 @@
 					return job_medsci_med
 				if(3)
 					return job_medsci_low
-		if(ENGSEC)
+		if(JOB_FLAG_ENGSEC)
 			switch(level)
 				if(1)
 					return job_engsec_high
@@ -566,7 +566,7 @@
 					return job_engsec_med
 				if(3)
 					return job_engsec_low
-		if(EVENTDEPT)
+		if(JOB_FLAG_EVENTDEPT)
 			switch(level)
 				if(1)
 					return job_event_high

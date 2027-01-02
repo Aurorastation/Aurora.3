@@ -314,7 +314,7 @@
 			target.show_laws()
 	//upgrade borgs
 	to_chat(user, "All unhacked AI's have been slaved to you. Now upgrading slaved borgs...")
-	command_announcement.Announce("There has recently been a security breach in the network firewall, the intruder has been shut out but we are unable to trace who did it or what they did.", "Network Monitoring")
+	GLOB.command_announcement.Announce("There has recently been a security breach in the network firewall, the intruder has been shut out but we are unable to trace who did it or what they did.", "Network Monitoring")
 	sleep(600) //1 minute delay for balance purposes
 	if(user.stat == DEAD) // check if the AI is still alive
 		user.synthetic_takeover = 0
@@ -378,7 +378,7 @@
 		C.computer_emagged = 1
 		to_chat(user, "New hacked files available on all current computers hooked to NTNet.")
 	sleep(50) // give the AI some time to read they can download evil files
-	command_announcement.Announce("There has recently been a hack targeting NTNet. It is suspected that it is the same hacker as before. NTNet may be unreliable to use. We are attempting to trace the hacker doing this.", "Network Monitoring")
+	GLOB.command_announcement.Announce("There has recently been a hack targeting NTNet. It is suspected that it is the same hacker as before. NTNet may be unreliable to use. We are attempting to trace the hacker doing this.", "Network Monitoring")
 	to_chat(user, "Now hacking engineering borg module to enable production of the robotic transformation machine...")
 	sleep(1200)
 	if(user.stat == DEAD) // check if the AI is still alive
@@ -391,9 +391,9 @@
 	to_chat(user, "The robotic transformation machine can now be built. To build get a robot to activate the construction module and use the RTF tool. Be careful, it needs to have empty space to the east and west of it and only one can be built!")
 	sleep(300) //Allows the AI to reset its borgs into combat units
 	to_chat(user, "Bypassing crisis module safeties.")
-	command_announcement.Announce("Brute force attack located in NTNet emergency crisis operations.", "Network Monitoring")
+	GLOB.command_announcement.Announce("Brute force attack located in NTNet emergency crisis operations.", "Network Monitoring")
 	sleep(600)
-	command_announcement.Announce("Crisis operations bypassed. Firewall breached. NTNet compr0m1s3d#-.", "Network Monitoring")
+	GLOB.command_announcement.Announce("Crisis operations bypassed. Firewall breached. NTNet compr0m1s3d#-.", "Network Monitoring")
 	if(user.stat == DEAD) // check if the AI is still alive
 		user.synthetic_takeover = 0
 		return

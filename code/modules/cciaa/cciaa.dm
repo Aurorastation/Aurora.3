@@ -52,7 +52,7 @@
 
 		if(fax.receivefax(P))
 			if(announce == 1)
-				command_announcement.Announce("A fax has been sent to the [department] fax machine.", "Fax Sent")
+				GLOB.command_announcement.Announce("A fax has been sent to the [department] fax machine.", "Fax Sent")
 			to_chat(usr, SPAN_NOTICE("Message transmitted successfully."))
 			log_and_message_admins("sent a fax message to the [department] fax machine. (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[fax.x];Y=[fax.y];Z=[fax.z]'>JMP</a>)")
 

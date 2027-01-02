@@ -1,8 +1,8 @@
 /datum/job/merchant
 	title = "Merchant"
 	faction = "Station"
-	flag = MERCHANT
-	department_flag = SERVICE
+	flag = JOB_FLAG_MERCHANT
+	department_flag = JOB_FLAG_SERVICE
 	total_positions = 0
 	spawn_positions = 0
 	supervisors = "yourself and the market"
