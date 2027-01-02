@@ -15,6 +15,8 @@ ABSTRACT_TYPE(/obj/structure/machinery/atmospherics/unary/temperature)
 
 	var/max_power_rating = 20000	//power rating when the usage is turned up to 100
 	var/power_setting = 100
+	/// Whether skill tuning has increased this machine's maximum power rating.
+	var/atmos_tuned = FALSE
 
 	var/set_temperature = T20C	//thermostat
 	var/is_modifying_gas = FALSE //mainly for icon updates
@@ -178,7 +180,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/atmospherics/unary/temperature)
 			manip_rating += part.rating
 
 	performance_multiplier = initial(performance_multiplier) * (bin_rating + manip_rating) / 2
-	max_power_rating = initial(max_power_rating) * cap_rating / 2
+	max_power_rating = round(initial(max_power_rating) * cap_rating / 2 * (atmos_tuned ? 1.2 : 1))
 	air_contents.volume = max(initial(internal_volume) - 200, 0) + 200 * bin_rating
 	if(upgrade_temperature_limit)
 		max_temperature = max(initial(max_temperature) - T20C, 0) * ((bin_rating * 4 + cap_rating) / 5) + T20C

@@ -32,6 +32,16 @@
 /obj/structure/machinery/atmospherics/unary/temperature/freezer/should_modify_gas()
 	return air_contents.temperature > set_temperature
 
+/obj/structure/machinery/atmospherics/unary/temperature/freezer/AltClick(mob/user)
+	var/tune_result = attempt_skill_tuning(user, ATMOSPHERICS_SYSTEMS_SKILL_COMPONENT, atmos_tuned, "calibrating the thermal exchangers of", "\the [src] for +20% cooling capacity")
+	if(isnull(tune_result))
+		return ..()
+	if(tune_result && !atmos_tuned)
+		atmos_tuned = TRUE
+		max_power_rating = round(max_power_rating * 1.2)
+		set_power_level(power_setting)
+	return TRUE
+
 /obj/structure/machinery/atmospherics/unary/temperature/freezer/modify_gas(seconds_per_tick)
 	var/heat_transfer = max(-air_contents.get_thermal_energy_change(set_temperature - 5), 0)
 
