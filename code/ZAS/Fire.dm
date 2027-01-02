@@ -194,8 +194,9 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 			else
 				enemy_tile.adjacent_fire_act(loc, air_contents, air_contents.temperature, air_contents.volume)
 
-	set_light(l_color = fire_color(air_contents.temperature, TRUE))
-	animate(src, color = fire_color(air_contents.temperature), 5)
+	var/flame_color = update_fire_color(air_contents.temperature)
+	set_light(l_color = flame_color)
+	animate(src, color = flame_color, 5)
 
 /obj/hotspot/Initialize(mapload, fl)
 	. = ..()
@@ -206,7 +207,7 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 	set_dir(pick(GLOB.cardinals))
 
 	var/datum/gas_mixture/air_contents = loc.return_air()
-	color = fire_color(air_contents.temperature)
+	color = update_fire_color(air_contents.temperature)
 	set_light(3, 1, color)
 
 	firelevel = fl
@@ -218,8 +219,11 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 		if(prob(30))
 			F.IgniteTurf(rand(8,22))
 
-/obj/hotspot/proc/fire_color(var/env_temperature)
+/// Sample the same flame temperature for visible light and thermal vision.
+/obj/hotspot/proc/update_fire_color(env_temperature)
 	var/temperature = max(4000*sqrt(firelevel/GLOB.vsc.fire_firelevel_multiplier), env_temperature)
+	// Use the air overlay's reference point so active flames stay visible when the gas reaches their temperature.
+	set_thermal_signature(temperature, T20C)
 	return heat2color(temperature)
 
 /obj/hotspot/Destroy()

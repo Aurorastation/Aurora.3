@@ -1,0 +1,4 @@
+author: geeves
+changes:
+  - balance: "Tweaked thermal vision to really be based on the temperature of mobs and objects."
+  - rscadd: "Added heat pits to Unathi, allowing them to see with thermals without needing goggles."

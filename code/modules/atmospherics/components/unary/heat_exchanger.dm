@@ -31,6 +31,7 @@
 /obj/structure/machinery/atmospherics/unary/heat_exchanger/process()
 	..()
 	if(QDELETED(partner))
+		set_gas_thermal_signature(air_contents)
 		return FALSE
 
 	if(!SSair || SSair.times_fired <= update_cycle)
@@ -52,6 +53,9 @@
 		var/new_temperature = combined_energy/combined_heat_capacity
 		air_contents.temperature = new_temperature
 		partner.air_contents.temperature = new_temperature
+
+	set_gas_thermal_signature(air_contents)
+	partner.set_gas_thermal_signature(partner.air_contents)
 
 	if(network)
 		if(abs(old_temperature-air_contents.temperature) > 1)

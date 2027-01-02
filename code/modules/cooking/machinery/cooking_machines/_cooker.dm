@@ -138,6 +138,7 @@
 	if(!stat)
 		heat_up()
 		update_cooking_power() // update!
+	set_thermal_signature(temperature)
 	for(var/cooking_obj in cooking_objs)
 		var/datum/cooking_item/CI = cooking_obj
 		if((CI.container.atom_flags && ATOM_FLAG_NO_REACT) || isemptylist(CI.container?.reagents.reagent_volumes))

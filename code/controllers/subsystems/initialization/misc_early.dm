@@ -13,7 +13,6 @@ SUBSYSTEM_DEF(misc_early)
 		GLOB.global_hud.blurry,
 		GLOB.global_hud.vimpaired,
 		GLOB.global_hud.nvg,
-		GLOB.global_hud.thermal,
 		GLOB.global_hud.meson,
 		GLOB.global_hud.science,
 	)

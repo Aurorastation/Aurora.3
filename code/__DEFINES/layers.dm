@@ -142,6 +142,13 @@
 /// Source plane for temperature haze/fog visuals before the game plate samples them.
 #define HEAT_EFFECT_PLANE 43
 
+/// Per-deck heat signatures, sampled by the main game plate for thermal viewers.
+#define THERMAL_PLANE 44
+#define THERMAL_RENDER_TARGET "*THERMAL_RENDER_TARGET"
+/// Per-viewer shadows cast by transparent barriers.
+#define THERMAL_GLASS_PLANE 45
+#define THERMAL_GLASS_RENDER_TARGET "*THERMAL_GLASS_RENDER_TARGET"
+
 // World source planes must remain below RENDER_PLANE_GAME; HUD planes draw directly above the master.
 
 //---------- Rendering -------------

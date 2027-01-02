@@ -1,5 +1,6 @@
 /mob/Logout()
 	SHOULD_CALL_PARENT(TRUE)
+	set_thermal_vision(FALSE)
 	SEND_SIGNAL(src, COMSIG_MOB_LOGOUT)
 
 	//TGUI

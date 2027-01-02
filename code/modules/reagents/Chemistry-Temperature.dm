@@ -59,6 +59,7 @@
 		if(!safety)
 			R.on_heat_change(energy_per_reagent, src)
 	thermal_energy += thermal_energy_to_add
+	update_container_heat()
 
 /singleton/reagent/proc/on_heat_change(energy_change, var/datum/reagents/holder)
 	return // stub for heat effects

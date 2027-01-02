@@ -112,6 +112,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 
 /obj/item/flame/match/proc/light()
 	lit = TRUE
+	set_thermal_signature(THERMAL_FLAME_TEMPERATURE)
 	damtype = "fire"
 	icon_state = "match_lit"
 	item_state = "match_lit"
@@ -931,6 +932,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 	base_state = icon_state
 
 /obj/item/flame/lighter/update_icon()
+	set_thermal_signature(lit ? THERMAL_FLAME_TEMPERATURE : null)
 	if(!base_state)
 		base_state = icon_state || initial(icon_state)
 	if(lit)
@@ -1042,6 +1044,7 @@ ABSTRACT_TYPE(/obj/item/clothing/mask/smokable)
 
 	if (istype(loc, /obj/item/storage))//A lighter shouldn't stay lit inside a closed container
 		lit = 0
+		set_thermal_signature(null)
 		icon_state = "[base_state]"
 		item_state = "[base_state]"
 		set_light_on(FALSE)

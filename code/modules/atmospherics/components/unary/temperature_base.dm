@@ -54,6 +54,7 @@ ABSTRACT_TYPE(/obj/structure/machinery/atmospherics/unary/temperature)
 	update_icon()
 
 /obj/structure/machinery/atmospherics/unary/temperature/update_icon()
+	set_gas_thermal_signature(air_contents)
 	ClearOverlays()
 	if(node && powered() && use_power)
 		if(is_modifying_gas)

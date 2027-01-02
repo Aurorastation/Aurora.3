@@ -297,6 +297,7 @@
 		return 0
 
 /obj/structure/machinery/portable_atmospherics/canister/update_icon()
+	set_gas_thermal_signature(destroyed ? null : air_contents)
 /*
 update_flag
 1 = holding
@@ -368,6 +369,7 @@ update_flag
 
 /obj/structure/machinery/portable_atmospherics/canister/process()
 	if (destroyed || (!air_contents.react() && !valve_open && !holding && !connected_port))
+		set_gas_thermal_signature(destroyed ? null : air_contents)
 		return PROCESS_KILL
 
 	if(valve_open)
@@ -398,6 +400,8 @@ update_flag
 	if(connected_port)
 		update_icon()
 		SStgui.update_uis(src)
+	else
+		set_gas_thermal_signature(air_contents)
 
 /obj/structure/machinery/portable_atmospherics/canister/return_air()
 	return air_contents

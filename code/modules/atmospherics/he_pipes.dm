@@ -59,6 +59,7 @@
 
 /obj/structure/machinery/atmospherics/pipe/simple/heat_exchanging/process()
 	if(!parent)
+		set_thermal_signature(null)
 		..()
 	else
 		var/datum/gas_mixture/pipe_air = return_air()
@@ -104,6 +105,8 @@
 
 			if(pipe_air.temperature > heat_limit + 1)
 				M.apply_damage(4 * log(pipe_air.temperature - heat_limit), DAMAGE_BURN, BP_CHEST, used_weapon = "Excessive Heat")
+
+		set_gas_thermal_signature(pipe_air)
 
 		//fancy radiation glowing
 		if(pipe_air.temperature && (icon_temperature > 500 || pipe_air.temperature > 500)) //start glowing at 500K

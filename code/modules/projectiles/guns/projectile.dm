@@ -198,7 +198,10 @@ ABSTRACT_TYPE(/obj/item/gun/projectile)
 
 /obj/item/gun/projectile/post_fire(mob/user)
 	..()
+	var/atom/movable/render_step/thermal/barrel = locate() in vis_contents
+	leave_thermal_trace(min(max(barrel?.sampled_temperature, T20C) + 14, T0C + 240), 45 SECONDS)
 	if(chambered)
+		chambered.leave_thermal_trace(T0C + 95, 14 SECONDS)
 		chambered.expend()
 		process_chambered(user)
 	if(persistent_chamber)

@@ -1240,6 +1240,24 @@
 	if(!length(dirs))
 		to_chat(src, SPAN_NOTICE("You detect no psionic signatures but your own."))
 
+/mob/living/carbon/human/proc/toggle_heat_pits()
+	set name = "Toggle Heat Pits"
+	set desc = "Sense heat and cold through the pits along your snout. Covering your snout blocks this sense."
+	set category = "Abilities"
+
+	if(stat != CONSCIOUS || !istype(species, /datum/species/unathi) || !has_organ(BP_HEAD))
+		return
+	if(!heat_pits_active && get_covering_equipped_item(FACE))
+		to_chat(src, SPAN_WARNING("Uncover your snout to use your heat pits."))
+		return
+
+	heat_pits_active = !heat_pits_active
+	update_sight()
+	if(heat_pits_active)
+		to_chat(src, SPAN_NOTICE("You focus on the heat pits along your snout."))
+	else
+		to_chat(src, SPAN_NOTICE("You stop focusing on your heat pits."))
+
 // flick tongue out to read gasses
 /mob/living/carbon/human/proc/tongue_flick()
 	set name = "Tongue-flick"

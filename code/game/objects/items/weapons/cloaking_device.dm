@@ -47,6 +47,7 @@
 
 /obj/item/cloaking_device/Destroy()
 	GLOB.cloaking_devices -= src
+	QDEL_NULL(cell)
 	return ..()
 
 /obj/item/cloaking_device/equipped(var/mob/user, var/slot)
@@ -119,7 +120,7 @@
 		stop_modifier()
 		owner = user
 
-	if (!modifier)
+	if(active && !modifier)
 		start_modifier()
 
 /obj/item/cloaking_device/proc/start_modifier()
@@ -176,6 +177,10 @@
 	..()
 	var/mob/living/L = target
 	L.cloaked = 1
+	L.update_thermal_signature()
+	if(ishuman(L))
+		var/mob/living/carbon/human/wearer = L
+		wearer.update_inv_hands(FALSE)
 	L.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	L.update_icon()
 
@@ -200,6 +205,10 @@
 		GLOB.cloaking_devices -= invalid_cloaking_devices
 	var/mob/living/L = target
 	L.cloaked = 0
+	L.update_thermal_signature()
+	if(ishuman(L))
+		var/mob/living/carbon/human/wearer = L
+		wearer.update_inv_hands(FALSE)
 	L.mouse_opacity = MOUSE_OPACITY_ICON
 	L.update_icon()
 

@@ -428,6 +428,10 @@
 	//Final step. Cook function just cooks batter for now.
 	for (var/obj/item/reagent_containers/food/snacks/S in CI.container)
 		S.cook()
+		if(istype(src, /obj/structure/machinery/appliance/cooker))
+			var/obj/structure/machinery/appliance/cooker/cooker = src
+			if(cooker.temperature > T20C)
+				S.leave_thermal_trace(min(cooker.temperature, T0C + 75), 2 MINUTES)
 
 	apply_cooking_skill(CI)
 

@@ -33,9 +33,16 @@
 		process_locks()
 		process_queued_alarms()
 		process_level_restrictions()
+	update_thermal_signature()
 	update_canmove()
 
 	return TRUE
+
+/mob/living/silicon/robot/update_body_signature(datum/gas_mixture/environment)
+	if(stat == DEAD || !cell?.charge || used_power_this_tick <= 0)
+		set_thermal_signature(null)
+		return
+	set_thermal_signature(T20C + 5 + min(used_power_this_tick / 8, 55), thermal_ambient(environment))
 
 /mob/living/silicon/robot/proc/clamp_values()
 	SetParalysis(min(paralysis, 30))
@@ -159,21 +166,20 @@
 	if(stat == DEAD || (mutations & XRAY) || (sight_mode & BORGXRAY))
 		set_sight(sight|SEE_TURFS|SEE_MOBS|SEE_OBJS)
 		set_see_invisible(SEE_INVISIBLE_LEVEL_TWO)
-	else if((sight_mode & BORGMESON) && (sight_mode & BORGTHERM))
-		set_sight(sight|SEE_TURFS|SEE_MOBS)
-		lighting_cutoff = LIGHTING_CUTOFF_ALMOST_FULLBRIGHT
-	else if(sight_mode & BORGMESON)
-		set_sight(sight|SEE_TURFS)
-		lighting_cutoff = LIGHTING_CUTOFF_ALMOST_FULLBRIGHT
-	else if(sight_mode & BORGMATERIAL)
-		set_sight(sight|SEE_OBJS)
-	else if(sight_mode & BORGTHERM)
-		set_sight(sight|SEE_MOBS)
-		set_see_invisible(SEE_INVISIBLE_LEVEL_TWO)
-	else if(stat != DEAD)
-		set_sight(sight&(~SEE_TURFS)&(~SEE_MOBS)&(~SEE_OBJS))
+	else
+		// Switching from X-ray to combined thermal and meson sensors must also clear SEE_MOBS.
+		var/sensor_sight = sight & ~(SEE_TURFS|SEE_MOBS|SEE_OBJS)
+		if(sight_mode & BORGMESON)
+			sensor_sight |= SEE_TURFS
+			lighting_cutoff = LIGHTING_CUTOFF_ALMOST_FULLBRIGHT
+		else if(sight_mode & BORGMATERIAL)
+			sensor_sight |= SEE_OBJS
+		set_sight(sensor_sight)
 		set_see_invisible(SEE_INVISIBLE_LIVING)
 
+	set_thermal_vision(stat != DEAD && (sight_mode & BORGTHERM) && (!client || client.eye == src))
+	if(thermal_vision)
+		lighting_cutoff = max(lighting_cutoff, LIGHTING_CUTOFF_MEDIUM)
 	sync_lighting_plane_cutoff()
 
 	switch(sensor_mode)

@@ -21,7 +21,7 @@
 
 /obj/item/borg/sight/thermal/antagonist_hints(mob/user, distance, is_adjacent)
 	. += ..()
-	. += "Having this device on your hotbar will allow you to see in enhanced thermal vision, which allows you to see heat signatures through solid walls."
+	. += "Keep this device on your hotbar to highlight living creatures and hot machinery in your line of sight."
 
 /obj/item/borg/sight/meson
 	name = "\proper meson vision"

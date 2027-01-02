@@ -110,6 +110,7 @@
 
 /obj/structure/machinery/atmospherics/unary/cryo_cell/process()
 	..()
+	set_gas_thermal_signature(air_contents)
 	if(!node)
 		return
 
