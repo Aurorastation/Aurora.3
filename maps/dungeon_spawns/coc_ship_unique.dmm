@@ -299,6 +299,11 @@
 	name = "Skipjack"
 	},
 /area/dungeon/crashed_ship)
+"gx" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/inflatable/door,
+/turf/simulated/floor/plating,
+/area/dungeon/crashed_ship)
 "gB" = (
 /obj/structure/machinery/door/airlock/external{
 	icon_state = "door_locked";
@@ -1625,10 +1630,6 @@
 /obj/structure/shuttle_part/raider{
 	icon_state = "9,1"
 	},
-/obj/effect/map_effect/airlock/long{
-	door_name = "ship airlock";
-	required_access = null
-	},
 /turf/simulated/floor/exoplanet/asteroid/ash/rocky,
 /area/dungeon/crashed_ship)
 "Id" = (
@@ -2488,10 +2489,10 @@ qn
 XY
 uw
 xj
+gx
 vO
 vO
-vO
-vO
+gx
 Yd
 Yd
 Yd

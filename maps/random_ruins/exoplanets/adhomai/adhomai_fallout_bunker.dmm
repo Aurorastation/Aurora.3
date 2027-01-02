@@ -28,6 +28,21 @@
 	temperature = 278.15
 	},
 /area/adhomai_fallout_bunker)
+"bc" = (
+/obj/structure/machinery/door/airlock/external,
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_adhomai_fallout_bunker";
+	name = null
+	},
+/obj/structure/machinery/access_button{
+	pixel_y = -27;
+	pixel_x = 23;
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/adhomai_fallout_bunker)
 "bo" = (
 /obj/effect/floor_decal/corner/red{
 	dir = 6
@@ -278,7 +293,22 @@
 /area/adhomai_fallout_bunker)
 "lo" = (
 /obj/structure/machinery/light/small{
-	dir = 8
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume,
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 8;
+	pixel_x = -20;
+	pixel_y = 8
+	},
+/obj/structure/machinery/airlock_sensor{
+	dir = 8;
+	pixel_x = -20;
+	pixel_y = -4
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_adhomai_fallout_bunker";
+	name = null
 	},
 /turf/simulated/floor{
 	temperature = 268.15
@@ -566,8 +596,17 @@
 	},
 /area/adhomai_fallout_bunker)
 "sn" = (
-/obj/effect/map_effect/airlock/s_to_n,
-/turf/simulated/wall/r_wall,
+/obj/structure/machinery/door/airlock/external,
+/obj/effect/map_effect/marker_helper/airlock/exterior,
+/obj/structure/machinery/access_button{
+	pixel_y = 9;
+	pixel_x = -29
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_adhomai_fallout_bunker";
+	name = null
+	},
+/turf/simulated/floor/plating,
 /area/adhomai_fallout_bunker)
 "sL" = (
 /obj/structure/bed/stool/chair/office/dark{
@@ -1282,9 +1321,6 @@
 /area/adhomai_fallout_bunker)
 "Sx" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden,
-/obj/structure/machinery/light{
-	dir = 4
-	},
 /obj/effect/floor_decal/industrial/warning/cee{
 	dir = 1
 	},
@@ -1925,7 +1961,7 @@ bU
 Ya
 bU
 bU
-sn
+bU
 SB
 SB
 SB
@@ -1955,9 +1991,9 @@ Kn
 EL
 RF
 nl
-nl
+sn
 lo
-nl
+bc
 Sx
 pt
 EM

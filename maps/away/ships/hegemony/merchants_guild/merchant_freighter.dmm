@@ -79,6 +79,16 @@
 /obj/effect/landmark/entry_point/aft{
 	name = "aft, starboard thruster"
 	},
+/obj/structure/machinery/door/airlock/external,
+/obj/effect/map_effect/marker_helper/airlock/exterior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_merchant_freighter_aft";
+	name = null
+	},
+/obj/structure/machinery/access_button{
+	pixel_y = 9;
+	pixel_x = -29
+	},
 /turf/simulated/floor/plating,
 /area/merchants_guild)
 "bx" = (
@@ -285,7 +295,7 @@
 	master_tag = "merchant_guild_shuttle";
 	name = "exterior access button";
 	pixel_x = 25;
-	pixel_y = -10;
+	pixel_y = -10
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/merchants_guild)
@@ -325,6 +335,28 @@
 /turf/simulated/floor/plating,
 /area/merchants_guild/portengine)
 "dO" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 4
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_merchant_freighter_aft";
+	name = null
+	},
+/turf/simulated/floor/plating,
+/area/merchants_guild)
+"dS" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 8
+	},
+/obj/structure/machinery/airlock_sensor{
+	dir = 8;
+	pixel_x = -20;
+	pixel_y = -4
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_merchant_freighter_aft";
+	name = null
+	},
 /turf/simulated/floor/plating,
 /area/merchants_guild)
 "dY" = (
@@ -400,6 +432,20 @@
 /obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/crew)
+"fi" = (
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/effect/floor_decal/corner/purple{
+	dir = 6
+	},
+/obj/structure/cable/green{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/structure/machinery/power/apc/east,
+/turf/simulated/floor/tiled,
+/area/merchants_guild)
 "fm" = (
 /obj/effect/floor_decal/corner/brown{
 	dir = 10
@@ -543,6 +589,12 @@
 /obj/item/storage/toolbox/electrical,
 /turf/simulated/floor/plating,
 /area/merchants_guild/starboardengine)
+"gN" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden{
+	dir = 4
+	},
+/turf/simulated/wall/shuttle/raider,
+/area/merchants_guild)
 "gO" = (
 /turf/simulated/wall/shuttle/raider,
 /area/merchants_guild/hangar)
@@ -855,7 +907,7 @@
 /turf/simulated/floor/tiled,
 /area/merchants_guild/armory)
 "kH" = (
-/obj/effect/map_effect/airlock/s_to_n/long/square,
+/obj/structure/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/wall/shuttle/raider,
 /area/merchants_guild/starboardengine)
 "kM" = (
@@ -1158,6 +1210,20 @@
 	},
 /turf/simulated/floor/carpet/orange,
 /area/merchants_guild/captain)
+"pW" = (
+/obj/structure/machinery/door/airlock/external,
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/structure/machinery/access_button{
+	pixel_x = 31;
+	dir = 1;
+	pixel_y = -2
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_merchant_freighter_aft";
+	name = null
+	},
+/turf/simulated/floor/plating,
+/area/merchants_guild)
 "qb" = (
 /obj/structure/machinery/atmospherics/portables_connector{
 	dir = 4
@@ -1400,6 +1466,9 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/merchants_guild)
 "sz" = (
@@ -1433,6 +1502,21 @@
 /obj/structure/sign/flag/hegemony/large/south,
 /turf/simulated/floor/tiled,
 /area/merchants_guild/canteen)
+"sQ" = (
+/obj/structure/machinery/atmospherics/unary/vent_pump/high_volume{
+	dir = 8
+	},
+/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller{
+	dir = 8;
+	pixel_x = -20;
+	pixel_y = 8
+	},
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_merchant_freighter_aft";
+	name = null
+	},
+/turf/simulated/floor/plating,
+/area/merchants_guild)
 "tf" = (
 /obj/structure/machinery/light,
 /turf/simulated/floor/plating,
@@ -1753,14 +1837,12 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden{
-	dir = 4
-	},
+/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden,
 /obj/structure/machinery/door/airlock/engineering{
 	name = "Starboard Engineering";
 	dir = 4
 	},
-/obj/effect/map_effect/marker/access/req_all/away/merchants_guild,
 /turf/simulated/floor/plating,
 /area/merchants_guild/starboardengine)
 "yh" = (
@@ -2376,13 +2458,6 @@
 	dir = 4
 	},
 /obj/structure/cable/green{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/obj/structure/machinery/power/apc/north{
-	req_access = list(113)
-	},
-/obj/structure/cable/green{
 	icon_state = "2-8"
 	},
 /obj/structure/machinery/light{
@@ -2390,6 +2465,9 @@
 	},
 /obj/effect/floor_decal/corner/purple{
 	dir = 6
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 9
 	},
 /turf/simulated/floor/tiled,
 /area/merchants_guild)
@@ -2738,6 +2816,10 @@
 	temperature = 278.15
 	},
 /area/merchants_guild/office)
+"JM" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden,
+/turf/simulated/wall/shuttle/raider,
+/area/merchants_guild)
 "Ku" = (
 /obj/structure/table/stone/marble,
 /obj/structure/machinery/chemical_dispenser/bar_alc/full{
@@ -2786,6 +2868,12 @@
 /obj/effect/floor_decal/corner_wide/purple/diagonal,
 /turf/simulated/floor/tiled,
 /area/shuttle/merchants_guild)
+"KM" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 10
+	},
+/turf/simulated/wall/shuttle/raider,
+/area/merchants_guild)
 "Lj" = (
 /turf/simulated/floor/lino,
 /area/merchants_guild/canteen)
@@ -3045,6 +3133,15 @@
 "NV" = (
 /turf/simulated/wall/shuttle/raider,
 /area/merchants_guild/canteen)
+"NX" = (
+/obj/structure/machinery/door/airlock/external,
+/obj/effect/map_effect/marker_helper/airlock/interior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_merchant_freighter_aft";
+	name = null
+	},
+/turf/simulated/floor/plating,
+/area/merchants_guild)
 "Oi" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/red{
 	dir = 4
@@ -3341,6 +3438,12 @@
 /obj/effect/floor_decal/corner/grey/diagonal,
 /turf/simulated/floor/lino,
 /area/merchants_guild/canteen)
+"TX" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 6
+	},
+/turf/simulated/wall/shuttle/raider,
+/area/merchants_guild/starboardengine)
 "Ue" = (
 /obj/structure/closet/cabinet,
 /obj/item/clothing/accessory/holster/hip/brown,
@@ -3436,6 +3539,15 @@
 	},
 /turf/simulated/floor/plating,
 /area/merchants_guild/warehouse)
+"UY" = (
+/obj/structure/machinery/door/airlock/external,
+/obj/effect/map_effect/marker_helper/airlock/exterior,
+/obj/effect/map_effect/marker/airlock/external{
+	master_tag = "airlock_merchant_freighter_aft";
+	name = null
+	},
+/turf/simulated/floor/plating,
+/area/merchants_guild)
 "Vb" = (
 /obj/item/gun/energy/pistol/hegemony,
 /obj/item/gun/energy/pistol/hegemony,
@@ -3527,11 +3639,11 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/structure/machinery/atmospherics/pipe/simple/hidden{
-	dir = 9
-	},
 /obj/effect/floor_decal/corner/purple{
 	dir = 9
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden{
+	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/merchants_guild)
@@ -3581,6 +3693,12 @@
 	temperature = 278.15
 	},
 /area/merchants_guild/office)
+"XN" = (
+/obj/structure/machinery/atmospherics/pipe/manifold/hidden{
+	dir = 8
+	},
+/turf/simulated/wall/shuttle/raider,
+/area/merchants_guild/starboardengine)
 "Yf" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -16046,8 +16164,8 @@ UP
 UP
 UP
 wC
-wC
-wC
+TX
+XN
 kH
 yg
 vW
@@ -16208,9 +16326,9 @@ UP
 UP
 UP
 bq
-dO
-dO
-dO
+dS
+sQ
+NX
 Wu
 Tj
 Tj
@@ -16369,10 +16487,10 @@ UP
 UP
 UP
 UP
+UY
 dO
 dO
-dO
-dO
+pW
 sx
 kg
 Yf
@@ -16532,12 +16650,12 @@ UP
 UP
 UP
 BS
-BS
-BS
-BS
+KM
+gN
+JM
 Fy
 Gt
-jk
+fi
 wf
 jk
 kN

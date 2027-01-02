@@ -69,8 +69,9 @@ const getWireButtonStyle = (color: string): WireButtonStyle => ({
 });
 
 export const Wires = (props) => {
-  const { data } = useBackend<Data>();
+  const { act, data } = useBackend<Data>();
   const { proper_name, status = [], wires = [] } = data;
+  const isAirlock = proper_name === 'Airlock';
   const dynamicHeight = 150 + wires.length * 30 + (proper_name ? 30 : 0);
 
   return (
@@ -79,9 +80,30 @@ export const Wires = (props) => {
         <Stack fill vertical>
           {!!proper_name && (
             <Stack.Item>
-              <NoticeBox textAlign="center">
-                {proper_name} Wire Configuration
-              </NoticeBox>
+              <Stack align="stretch">
+                <Stack.Item grow>
+                  <NoticeBox textAlign="center" mb={0}>
+                    {proper_name} Wire Configuration
+                  </NoticeBox>
+                </Stack.Item>
+                {isAirlock && (
+                  <Stack.Item>
+                    <Button
+                      fluid
+                      height="100%"
+                      px={1.5}
+                      color="good"
+                      icon="link"
+                      tooltip="Link this airlock to a controller"
+                      tooltipPosition="bottom-end"
+                      verticalAlignContent="middle"
+                      onClick={() => act('link_action')}
+                    >
+                      Link
+                    </Button>
+                  </Stack.Item>
+                )}
+              </Stack>
             </Stack.Item>
           )}
           <Stack.Item grow>

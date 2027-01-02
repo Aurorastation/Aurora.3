@@ -74,7 +74,7 @@
 
 /obj/structure/machinery/embedded_controller/radio/update_icon()
 	ClearOverlays()
-	if(on && program)
+	if(on && program && !panel_open)
 		if(program.memory["processing"])
 			icon_state = "airlock_control_process"
 		else

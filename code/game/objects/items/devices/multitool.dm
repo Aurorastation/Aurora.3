@@ -116,6 +116,7 @@
 	var/list/data = list()
 
 	data["tracking_apc"] = tracking_apc
+	data["buffer_name"] = get_buffer_name(TRUE) || buffer?.name || connecting?.name
 
 	if(selected_io)
 		data["selected_io"] = list("name" = selected_io.name, "type" = selected_io.io_type)
@@ -136,6 +137,12 @@
 			else
 				STOP_PROCESSING(SSprocessing, src)
 				QDEL_NULL(apc_indicator)
+			. = TRUE
+
+		if("clear_buffer")
+			set_buffer(null)
+			buffer = null
+			connecting = null
 			. = TRUE
 
 		if("clear_io")

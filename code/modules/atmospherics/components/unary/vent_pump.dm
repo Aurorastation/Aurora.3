@@ -50,6 +50,9 @@
 
 	var/broadcast_status_next_process = FALSE
 
+	/// String. Used for displaying the current airlock tag of the device in the description. These could be "Standard", "Out" and "Exterior".
+	var/current_tag_display
+
 /obj/structure/machinery/atmospherics/unary/vent_pump/mechanics_hints(mob/user, distance, is_adjacent)
 	. += ..()
 	. += "This pumps the contents of the attached pipe out into the atmosphere, if needed."
@@ -57,12 +60,34 @@
 
 /obj/structure/machinery/atmospherics/unary/vent_pump/feedback_hints(mob/user, distance, is_adjacent)
 	. += ..()
+	if(welded)
+		. += "It seems welded shut."
+
 	if(distance <= 1)
 		. += "A small gauge in the corner reads [round(last_flow_rate, 0.1)] L/s at [round(last_power_draw)] W."
 	else
 		. += "You are too far away to read the gauge."
-	if(welded)
-		. += "It seems welded shut."
+		return
+
+	if(!current_tag_display)
+		return
+
+	. += "<br><b>Current airlock component mode:</b> [current_tag_display]"
+
+	switch(current_tag_display)
+		if("Standard")
+			. += "<i>This pump will receive the standard cycling command, responsible for filling the chamber with breathable air supply when cycling in. \
+			And retrieving the air supply back to the air storage when cycling out.</i>"
+
+		if("Out")
+			. += "<i>This pump will receive the siphoning command, responsible for getting rid of unwanted exterior gases inside the chamber when cycling in. \
+			Air vents of this mode must be located <b>inside</b> the chamber, directly connected to a \"Exterior\" mode air vent from outside the chamber. \
+			Requires both \"Out\" and \"Exterior\" mode air vents exist and linked to the airlock controller for \"Cycle to External\" mode to work.</i>"
+
+		if("Exterior")
+			. += "<i>This pump will receive the venting command, responsible for venting out the gases delivered by \"Out\" mode air vents when cycling in. \
+			Air vents of this mode must be located <b>outside</b> the chamber, directly connected to a \"Out\" mode air vent from inside the chamber. \
+			Requires both \"Out\" and \"Exterior\" mode air vents exist and linked to the airlock controller for \"Cycle to External\" mode to work.</i>"
 
 /obj/structure/machinery/atmospherics/unary/vent_pump/on
 	use_power = POWER_USE_IDLE
@@ -406,7 +431,6 @@
 			to_chat(user, SPAN_WARNING("You need more welding fuel to complete this task."))
 		return TRUE
 
-
 	else if(istype(attacking_item, /obj/item/melee/arm_blade))
 		if(!welded)
 			to_chat(user, SPAN_WARNING("\The [attacking_item] can only be used to tear open welded air vents!"))
@@ -446,7 +470,40 @@
 				new /obj/item/pipe(loc, make_from=src)
 				qdel(src)
 
-		return ..()
+	return ..()
+
+/obj/structure/machinery/atmospherics/unary/vent_pump/multitool_act(mob/living/user, obj/item/tool)
+	if(get_atmospherics_skill(user) < SKILL_LEVEL_TRAINED)
+		to_chat(user, SPAN_WARNING("You lack the atmospherics training to link \the [src]!"))
+		return ITEM_INTERACT_SUCCESS
+
+	var/obj/item/multitool/MT = tool
+	var/obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/AC = MT?.get_buffer()
+	if(!istype(AC))
+		to_chat(user, SPAN_WARNING("Current device in the buffer isn't a compatible for linking!"))
+		return ITEM_INTERACT_SUCCESS
+
+	var/selection = tgui_input_list(user, "Select the role of this vent. \n\"Standard\": air repressure/depressure. \n\"Out\": siphons contaminant gases out. \
+	\n\"Exterior\": vents out contaminant gases.", "Air Vent Configuration", list("Standard", "Out", "Exterior"))
+
+	if(!selection)
+		return ITEM_INTERACT_SUCCESS
+
+	balloon_alert(user, "air vent linked")
+	unregister_radio(src, frequency)
+	frequency = AC.frequency
+	setup_radio()
+
+	if(selection == "Standard")
+		id_tag = "[AC.id_tag]_airpump_chamber"
+	else if(selection == "Out")
+		id_tag = "[AC.id_tag]_pump_out_internal"
+	else
+		id_tag = "[AC.id_tag]_pump_out_external"
+
+	current_tag_display = selection
+
+	return ITEM_INTERACT_SUCCESS
 
 /obj/structure/machinery/atmospherics/unary/vent_pump/power_change()
 	var/old_stat = stat

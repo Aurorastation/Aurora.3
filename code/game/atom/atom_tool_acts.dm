@@ -120,6 +120,8 @@
 			act_result = is_left_clicking ? welder_act(user, tool) : welder_act_alt(user, tool)
 		if(TOOL_ANALYZER)
 			act_result = is_left_clicking ? analyzer_act(user, tool) : analyzer_act_alt(user, tool)
+		if(TOOL_CABLECOIL)
+			act_result = is_left_clicking ? cable_act(user, tool) : cable_act_alt(user, tool)
 
 	if(!act_result)
 		return NONE
@@ -325,4 +327,12 @@
 
 /// Called on an object when a tool with analyzer capabilities is used to alt-left click an object
 /atom/proc/analyzer_act_alt(mob/living/user, obj/item/tool)
+	return
+
+/// Called on an object when a tool with cable capabilities is used to left click an object
+/atom/proc/cable_act(mob/living/user, obj/item/tool)
+	return
+
+/// Called on an object when a tool with cable capabilities is used to alt-left click an object
+/atom/proc/cable_act_alt(mob/living/user, obj/item/tool)
 	return

@@ -37,6 +37,15 @@
 		return FALSE
 	return TRUE
 
+/datum/wires/airlock/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	if(action == "link_action")
+		if(!interactable(usr))
+			return
+		var/obj/structure/machinery/door/airlock/A = holder
+		A.link_action(usr)
+		return TRUE
+	return ..()
+
 /datum/wires/airlock/get_status()
 	var/obj/structure/machinery/door/airlock/A = holder
 	var/haspower = A.arePowerSystemsOn() //If there's no power, then no lights will be on.

@@ -121,13 +121,6 @@
 	},
 /turf/simulated/floor/airless,
 /area/template_noop)
-"jI" = (
-/obj/structure/machinery/portable_atmospherics/canister/air/airlock,
-/obj/structure/machinery/atmospherics/portables_connector{
-	dir = 4
-	},
-/turf/simulated/floor/airless,
-/area/template_noop)
 "jJ" = (
 /obj/structure/table/rack,
 /obj/structure/trash_pile,
@@ -170,10 +163,6 @@
 	},
 /obj/effect/landmark/corpse/hideout/captain,
 /turf/simulated/floor/exoplanet/asteroid/ash,
-/area/template_noop)
-"oe" = (
-/obj/effect/map_effect/airlock/long/square/engine/reversed,
-/turf/simulated/wall,
 /area/template_noop)
 "pw" = (
 /obj/random/vendor,
@@ -300,12 +289,6 @@
 /obj/effect/gibspawner/robot,
 /turf/simulated/floor/tiled/airless,
 /area/template_noop)
-"Cq" = (
-/obj/structure/machinery/atmospherics/valve{
-	dir = 4
-	},
-/turf/simulated/floor/airless,
-/area/template_noop)
 "CB" = (
 /obj/structure/table/wood,
 /obj/random/medical,
@@ -419,12 +402,6 @@
 /obj/effect/gibspawner/robot,
 /turf/simulated/floor/airless,
 /area/template_noop)
-"Mw" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden{
-	dir = 10
-	},
-/turf/simulated/floor/airless,
-/area/template_noop)
 "MX" = (
 /obj/random/firstaid,
 /turf/simulated/floor/airless,
@@ -506,12 +483,6 @@
 /area/template_noop)
 "VS" = (
 /obj/effect/floor_decal/industrial/warning{
-	dir = 4
-	},
-/turf/simulated/floor/airless,
-/area/template_noop)
-"Wg" = (
-/obj/structure/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
 /turf/simulated/floor/airless,
@@ -1289,7 +1260,7 @@ Aq
 Rs
 Um
 gq
-jI
+zo
 PR
 dT
 dT
@@ -1323,7 +1294,7 @@ iX
 Iz
 xD
 tp
-Cq
+zo
 vK
 dT
 dT
@@ -1357,11 +1328,11 @@ OK
 Iz
 xD
 Dk
-Wg
+zo
 PR
 PR
 PR
-oe
+PR
 dT
 dT
 dT
@@ -1391,7 +1362,7 @@ CB
 Iz
 xD
 Rs
-Mw
+zo
 PR
 pI
 zo
