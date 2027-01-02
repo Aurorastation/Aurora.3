@@ -41,7 +41,15 @@
 
 	// Mob currently piloting the mech.
 	var/list/pilots
-	/// Whether the pilot commanding the current movement is trying to trample mobs and ram obstacles.
+	/// Whether the pilot commanding the current movement is running (allowing obstacle ramming).
+	var/running_on_move = FALSE
+	/// Whether an obstacle was rammed during the current movement step.
+	var/rammed_on_move = FALSE
+	/// Whether the mech has fallen over and must stand back up before moving.
+	var/fallen_over = FALSE
+	/// Whether a pilot is currently attempting to stand the mech back up.
+	var/standing_up = FALSE
+	/// Whether the pilot commanding the current movement is trying to trample mobs.
 	var/trample_on_move = FALSE
 	/// A collision knocked a target prone, allowing the current Move to retry once.
 	var/trample_retry = FALSE

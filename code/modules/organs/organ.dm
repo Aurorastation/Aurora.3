@@ -587,8 +587,8 @@ INITIALIZE_IMMEDIATE(/obj/item/organ)
 	damage = to_set
 	START_PROCESSING(SSprocessing, src)
 
-/obj/item/organ/add_damage(to_add)
+/obj/item/organ/add_damage(damage, damage_flags, damage_type, armor_penetration, obj/weapon)
 	START_PROCESSING(SSprocessing, src)
-	if (..(to_add))
+	if(..())
 		return
-	damage += to_add
+	src.damage += damage

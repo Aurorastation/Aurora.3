@@ -1,0 +1,8 @@
+author: Hellfirejag
+delete-after: True
+changes:
+  - rscadd: "Added functionality for Walk/Run/Ram(Run with Harm) intents for Mechs. Walking mechs allows unskilled pilots to move slowly without scrambling movement."
+  - rscadd: "Unskilled pilots will always ram with mechs when running, regardless of their Harm/Help intent."
+  - rscadd: "Psi-panic from psychic damage causes mech pilots to have a chance to Ram objects when moving into them."
+  - balance: "Reduced untrained mech movement scrambling to 5% per movement, down from 10%"
+  - bugfix: "Mechs can no longer move through modular computers."

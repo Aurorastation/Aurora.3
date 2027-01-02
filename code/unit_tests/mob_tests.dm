@@ -2172,7 +2172,7 @@
 	var/turf/start = get_turf(mech)
 	pilot.facedir(NORTH)
 	TEST_ASSERT(mech.dir == NORTH && mech.loc == start, "Facing north applied throttle or failed to turn.")
-	TEST_ASSERT_EQUAL(mech.next_mecha_turn, world.time + mech.legs.turn_delay, "Movement delay overrode the faster turn delay.")
+	TEST_ASSERT_EQUAL(mech.next_mecha_turn, world.time + mech.legs.turn_delay * (pilot.m_intent == M_WALK ? 2 : 1), "The turn delay did not respect the pilot's movement intent or was overridden by the movement delay.")
 	mech.next_mecha_turn = 0
 	pilot.facedir(SOUTH)
 	TEST_ASSERT(mech.dir == SOUTH && mech.loc == start, "Facing south applied reverse throttle or failed to turn.")
