@@ -144,12 +144,13 @@
 	id = /obj/item/card/id/syndicate
 	l_pocket = /obj/item/plastique
 	r_pocket = /obj/item/melee/energy/sword
-	hands = list(/obj/item/gun/energy/rifle/pulse)
+	hands = list(/obj/item/gun/projectile/automatic/smart_carbine)
 	accessory = /obj/item/clothing/accessory/holster/hip
 	accessory_contents = list(/obj/item/gun/projectile/revolver/mateba = 1)
 
 	belt_contents = list(
 		/obj/item/ammo_magazine/a454 = 2,
+		/obj/item/ammo_magazine/smart_carbine = 3,
 		/obj/item/melee/baton/loaded = 1,
 		/obj/item/shield/energy = 1,
 		/obj/item/grenade/flashbang = 2,

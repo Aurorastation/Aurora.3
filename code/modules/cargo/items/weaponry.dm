@@ -855,3 +855,30 @@
 	container_type = "crate"
 	groupable = TRUE
 	spawn_amount = 1
+
+/singleton/cargo_item/ee_smartpistol // used by idris/zeng reps, which is why they are available to order
+	category = "weaponry"
+	name = "EE-58 smart pistol"
+	supplier = "einstein"
+	description = "A smart pistol produced by Einstein Engines."
+	price = 1450
+	items = list(
+		/obj/item/gun/projectile/automatic/smart_pistol/zeng
+	)
+	access = list(/datum/access/horizon/weapons::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1
+
+/singleton/cargo_item/ee_smartpistol_ammo
+	name = "EE-58 smart pistol ammunition"
+	supplier = "einstein"
+	description = "A smart pistol produced by Einstein Engines."
+	price = 120
+	items = list(
+		/obj/projectile/bullet/smart/pistol
+	)
+	access = list(/datum/access/horizon/weapons::id)
+	container_type = "crate"
+	groupable = TRUE
+	spawn_amount = 1

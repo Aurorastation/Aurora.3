@@ -671,3 +671,56 @@
 		P.firer = src
 		P.fired_from = src
 		P.fire()
+
+// EE Smart Projectiles
+/obj/projectile/bullet/smart
+	range = 100 // need the extra range to have time to manoeuvre
+
+/obj/projectile/bullet/smart/fire(angle, atom/direct_target)
+	var/atom/target = direct_target || original
+	if(target)
+		set_homing_target(target)
+	return ..()
+
+/obj/projectile/bullet/smart/pistol
+	name = "small micromissile"
+	damage = 30
+	armor_penetration = 15
+	homing_turn_speed = 60
+
+	speed = 2.0 // higher is slower
+
+/obj/projectile/bullet/smart/pistol/low_velocity
+	damage = 8
+	armor_penetration = 5
+	agony = 25
+	speed = 3.0 // lower velocity
+
+/obj/projectile/bullet/smart/pistol/radioactive
+	damage = 10
+	armor_penetration = 15
+
+/obj/projectile/bullet/smart/pistol/radioactive/on_hit(atom/target, blocked, def_zone)
+	. = ..()
+	var/mob/living/M = target
+	if(ishuman(target) || isrobot(target))
+		var/mob/living/carbon/human/H = M
+		H.apply_damage(rand(40,60), DAMAGE_RADIATION, damage_flags = DAMAGE_FLAG_DISPERSED)
+		if(prob(8)) // low chance considering how many of these fit in a magazine
+			empulse(target, 1, 1)
+	else
+		return 1
+
+/obj/projectile/bullet/smart/carbine
+	name = "micromissile"
+	damage = 30
+	armor_penetration = 25
+	homing_turn_speed = 45
+	speed = 2.5
+
+/obj/projectile/bullet/smart/carbine/low_velocity
+	damage = 15
+	armor_penetration = 5
+	agony = 40
+	speed = 3.5
+
