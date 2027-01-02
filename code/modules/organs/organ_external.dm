@@ -142,7 +142,11 @@
 
 	var/damage_msg = SPAN_WARNING("You feel an intense pain!")
 	var/broken_description
+	/// Whether successful surgical sawing caused the fracture, with no subsequent non-saw fracture.
+	var/sawed_bone_fracture = FALSE
 	var/open = 0
+	/// Traumatic cut used in place of the initial incision.
+	var/datum/weakref/retracted_wound
 	var/stage = 0
 	var/cavity = 0
 
@@ -346,20 +350,27 @@
 
 	switch(stage)
 		if(0)
-			if(istype(attacking_item, /obj/item/surgery/scalpel))
+			if(attacking_item.sharp)
 				user.visible_message(SPAN_DANGER("<b>[user]</b> cuts [src] open with [attacking_item]!"))
 				stage++
 				return
 		if(1)
-			if(istype(attacking_item, /obj/item/surgery/retractor))
+			if(istype(attacking_item, /obj/item/surgery/retractor) || attacking_item.tool_behaviour == TOOL_CROWBAR)
 				user.visible_message(SPAN_DANGER("<b>[user]</b> cracks [src] open like an egg with [attacking_item]!"))
 				stage++
 				return
 		if(2)
-			if(istype(attacking_item, /obj/item/surgery/hemostat))
+			if(istype(attacking_item, /obj/item/surgery/hemostat) || attacking_item.sharp || attacking_item.tool_behaviour == TOOL_WIRECUTTER)
 				var/list/organs = get_contents_recursive()
 				if(length(organs))
-					var/obj/item/removing = pick(organs)
+					var/list/choices = list()
+					for(var/obj/item/organ_item as anything in organs)
+						var/image/choice = image(icon = organ_item.icon, icon_state = organ_item.icon_state)
+						choice.name = organ_item.name
+						choices[organ_item] = choice
+					var/obj/item/removing = show_radial_menu(user, src, choices, radius = 42, require_near = TRUE, use_labels = TRUE, tooltips = TRUE)
+					if(QDELETED(removing) || owner || !(removing in get_contents_recursive()))
+						return TRUE
 					var/obj/item/organ/external/current_child = removing.loc
 
 					current_child.implants.Remove(removing)
@@ -609,7 +620,10 @@
 
 	///The chance of a bone breaking increases linearly, up to 100% at max_damage * 4 (The most damage an organ can take)
 	var/fracture_chance_increase = min(100, max(0, (brute_dam * 100) / (max_damage * 4)))
-	if(brute_dam + brute > min_broken_damage && prob(fracture_chance_increase + ((brute / 2) * (1 + blunt)))) //Blunt hits have 2x chance to break bones.
+	var/fracture_threshold = min_broken_damage
+	if(owner && !BP_IS_ROBOTIC(src) && HAS_TRAIT(owner, TRAIT_BRITTLE_BONES))
+		fracture_threshold *= BRITTLE_BONES_FRACTURE_MULTIPLIER
+	if(brute_dam + brute > fracture_threshold && prob(fracture_chance_increase + ((brute / 2) * (1 + blunt)))) //Blunt hits have 2x chance to break bones.
 		if(blunt || brute > FRACTURE_AND_TENDON_DAM_THRESHOLD)
 			fracture()
 
@@ -1431,12 +1445,16 @@ Note that amputating the affected organ does in fact remove the infection from t
 	return rval
 
 /// Fractures the bone, so long as it isn't robotic or already broken. When the silent flag is set, no message or sound will be played, and there will be no pain effects
-/obj/item/organ/external/proc/fracture(var/silent = FALSE)
+/obj/item/organ/external/proc/fracture(var/silent = FALSE, surgical_saw = FALSE)
 	if(status & ORGAN_ROBOT)
 		return	//ORGAN_BROKEN doesn't have the same meaning for robot limbs
-	if((status & ORGAN_BROKEN) || !(limb_flags & ORGAN_CAN_BREAK))
+	if(!(limb_flags & ORGAN_CAN_BREAK))
 		return
 	if(QDELETED(owner))
+		return
+	if(status & ORGAN_BROKEN)
+		if(!surgical_saw)
+			sawed_bone_fracture = FALSE
 		return
 
 	START_PROCESSING(SSprocessing, src)
@@ -1452,6 +1470,7 @@ Note that amputating the affected organ does in fact remove the infection from t
 		playsound(src.loc, SFX_FRACTURE, 100, 1, -2)
 
 	status |= ORGAN_BROKEN
+	sawed_bone_fracture = surgical_saw
 	broken_description = pick("broken", "fracture", "hairline fracture")
 	perma_injury = brute_dam
 
@@ -1465,7 +1484,10 @@ Note that amputating the affected organ does in fact remove the infection from t
 /obj/item/organ/external/proc/mend_fracture()
 	if(status & ORGAN_ROBOT)
 		return 0	//ORGAN_BROKEN doesn't have the same meaning for robot limbs
-	if(brute_dam > min_broken_damage * GLOB.config.organ_health_multiplier)
+	var/fracture_threshold = min_broken_damage
+	if(owner && !BP_IS_ROBOTIC(src) && HAS_TRAIT(owner, TRAIT_BRITTLE_BONES))
+		fracture_threshold *= BRITTLE_BONES_FRACTURE_MULTIPLIER
+	if(brute_dam > fracture_threshold * GLOB.config.organ_health_multiplier)
 		return 0	//will just immediately fracture again
 
 	status &= ~ORGAN_BROKEN
@@ -1908,6 +1930,8 @@ Note that amputating the affected organ does in fact remove the infection from t
 		amount *= owner.species.pain_mod
 		if(HAS_TRAIT(owner, TRAIT_ORIGIN_PAIN_RESISTANCE))
 			amount = max(amount-1, 1)
+		else if(HAS_TRAIT(owner, TRAIT_PAIN_WEAKNESS))
+			amount += 1
 		amount -= (owner.chem_effects[CE_PAINKILLER]/3)
 		if(amount <= 0)
 			return

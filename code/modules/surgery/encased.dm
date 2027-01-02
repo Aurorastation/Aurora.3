@@ -4,6 +4,7 @@
 //////////////////////////////////////////////////////////////////
 /singleton/surgery_step/open_encased
 	name = "Saw Through Bone"
+	description = "Saw through the patient's bones to access their internal organs."
 	priority = 2
 	can_infect = TRUE
 	blood_level = 1
@@ -18,6 +19,8 @@
 
 
 /singleton/surgery_step/open_encased/saw
+	shock_level = 60
+	surgery_candidate_flags = SURGERY_NEEDS_RETRACTED
 	allowed_tools = list(
 	TOOL_SAW = 100,
 	/obj/item/melee/energy = 100,
@@ -50,6 +53,7 @@
 	user.visible_message("<b>[user]</b> has cut [target]'s [affected.encased] open with \the [tool].",		\
 		SPAN_NOTICE("You have cut [target]'s [affected.encased] open with \the [tool]."))
 	affected.open = ORGAN_ENCASED_OPEN
+	affected.fracture(surgical_saw = TRUE)
 
 /singleton/surgery_step/open_encased/saw/fail_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!ishuman(target))
@@ -65,6 +69,7 @@
 
 /singleton/surgery_step/open_encased/retract
 	name = "Retract Sawed Bone"
+	description = "Retract the sawed bone to expose the organs underneath."
 	allowed_tools = list(
 	TOOL_RETRACTOR = 100, 	\
 	TOOL_CROWBAR = 75
@@ -118,6 +123,7 @@
 
 /singleton/surgery_step/open_encased/close
 	name = "Bend Sawed Bone Closed"
+	description = "Move the sawed bone back into place so it can be mended."
 	allowed_tools = list(
 	TOOL_RETRACTOR = 100, 	\
 	TOOL_CROWBAR = 75
@@ -175,6 +181,7 @@
 
 /singleton/surgery_step/open_encased/mend
 	name = "Repair Sawed Bone"
+	description = "Mend the saw cut and repair the fracture if it was caused solely by that cut."
 	allowed_tools = list(
 	/obj/item/surgery/bone_gel = 100,	\
 	/obj/item/tape_roll = 60
@@ -210,4 +217,9 @@
 	target.custom_pain("Something hurts horribly in your [affected.name]!", 75)
 	..()
 
+	if(affected.sawed_bone_fracture && (affected.status & ORGAN_BROKEN))
+		affected.status &= ~(ORGAN_BROKEN | ORGAN_SPLINTED)
+		affected.stage = BONE_PRE_OP
+		affected.perma_injury = 0
+	affected.sawed_bone_fracture = FALSE
 	affected.open = ORGAN_OPEN_RETRACTED

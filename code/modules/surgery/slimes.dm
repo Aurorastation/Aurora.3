@@ -11,6 +11,7 @@
 
 /singleton/surgery_step/slime/cut_flesh
 	name = "Open Slime"
+	description = "Cut open a dead slime to expose its innards."
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
 	/obj/item/material/knife = 75,
@@ -38,6 +39,7 @@
 
 /singleton/surgery_step/slime/cut_innards
 	name = "Cut Innards"
+	description = "Cut through the slime's innards to expose its cores."
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
 	/obj/item/material/knife = 75,
@@ -65,6 +67,7 @@
 
 /singleton/surgery_step/slime/saw_core
 	name = "Detach Core"
+	description = "Remove the core from a slime."
 	allowed_tools = list(
 	TOOL_SAW = 100, \
 	/obj/item/material/hatchet = 75
@@ -87,6 +90,11 @@
 
 	if(target.cores >= 0)
 		new target.coretype(target.loc)
+		var/bonus_core_chance = 0
+		SEND_SIGNAL(user, COMSIG_XENOBIO_SLIME_EXTRACT, target, null, &bonus_core_chance, null)
+		if(bonus_core_chance && prob(bonus_core_chance))
+			new target.coretype(target.loc)
+			to_chat(user, SPAN_NOTICE("Your precision lets you salvage an intact bonus core from \the [target]!"))
 	if(target.cores < 0)
 		target.icon_state = "[target.colour] baby slime dead-nocore"
 

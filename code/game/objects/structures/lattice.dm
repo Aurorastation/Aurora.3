@@ -7,7 +7,8 @@
 	anchored = TRUE
 	opacity = FALSE
 	w_class = WEIGHT_CLASS_NORMAL
-	layer = ABOVE_TILE_LAYER
+	plane = FLOOR_PLANE
+	layer = LATTICE_LAYER
 	obj_flags = OBJ_FLAG_MOVES_UNSUPPORTED
 	supports_painting = TRUE
 	smoothing_flags = SMOOTH_MORE
@@ -122,10 +123,12 @@
 	AddComponent(/datum/component/large_transparency, 0, 0, 0, 0)
 
 /obj/structure/lattice/catwalk
+	crafting_category = CRAFTING_CATEGORY_FLOORING
 	name = "catwalk"
 	desc = "A catwalk for easier EVA maneuvering."
 	icon = 'icons/turf/flooring/walkways/catwalk.dmi'
 	icon_state = "catwalk"
+	blocks_emissive = EMISSIVE_BLOCK_NONE
 	smoothing_flags = SMOOTH_TRUE
 	canSmoothWith = list(
 		/obj/structure/lattice/catwalk,
@@ -135,9 +138,20 @@
 
 // Special catwalk that can be placed on regular flooring.
 /obj/structure/lattice/catwalk/indoor
+	CRAFTING_RECIPE(floor_mounted_catwalk, list(/obj/item/stack/rods = 4), title = "floor-mounted catwalk", time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH)
 	desc = "A floor-mounted catwalk designed to protect pipes & station wiring from passing feet."
 	can_be_unanchored = TRUE
 	layer = CATWALK_LAYER
+
+/obj/structure/lattice/catwalk/indoor/Initialize()
+	. = ..()
+	var/turf/turf = get_turf(src)
+	turf?.levelupdate()
+
+/obj/structure/lattice/catwalk/indoor/Destroy()
+	var/turf/turf = get_turf(src)
+	. = ..()
+	turf?.levelupdate()
 
 /obj/structure/lattice/catwalk/mechanics_hints(mob/user, distance, is_adjacent)
 	. = ..()
@@ -176,13 +190,13 @@
 		return FALSE
 
 	var/grate_type
-	var/cover_product = cover.type
+	var/cover_product = cover.type == /obj/item/stack/tile/floor/full_stack ? /obj/item/stack/tile/floor : cover.type
 	var/singleton/material/cover_material = cover.get_material()
 	if(cover_material && (cover_material.type in list(MATERIAL_TITANIUM, MATERIAL_PLASTEEL, MATERIAL_SHUTTLE)))
 		grate_type = /obj/structure/lattice/catwalk/indoor/grate/reinforced
 		cover_product = cover_material.stack_type ? cover_material.stack_type : /obj/item/stack/material/shuttle
 	else
-		switch(cover.type)
+		switch(cover_product)
 			if(/obj/item/stack/tile/floor, /obj/item/stack/tile/mono)
 				grate_type = /obj/structure/lattice/catwalk/indoor/grate
 			if(/obj/item/stack/tile/floor_light, /obj/item/stack/tile/floor_light/full)
@@ -273,17 +287,9 @@
 	if(isturf(surface))
 		surface.levelupdate()
 
-/obj/structure/lattice/catwalk/indoor/grate/Destroy()
-	var/turf/surface = loc
-	var/was_open = cover_open
-	cover_open = FALSE
-	. = ..()
-	if(was_open && isturf(surface))
-		surface.levelupdate()
-
 /obj/structure/lattice/catwalk/indoor/grate/Moved(atom/old_loc, movement_dir, forced, list/old_locs)
 	. = ..()
-	if(!cover_open || old_loc == loc)
+	if(old_loc == loc)
 		return
 	var/turf/old_surface = old_loc
 	if(isturf(old_surface))
@@ -328,7 +334,7 @@
 		new /obj/structure/lattice(surface)
 
 /obj/structure/lattice/catwalk/indoor/grate/attackby(obj/item/attacking_item, mob/user, params)
-	if(attacking_item.tool_behaviour == TOOL_CROWBAR)
+	if(attacking_item.tool_behaviour == TOOL_CROWBAR && user.a_intent != I_HURT)
 		var/was_open = cover_open
 		if(attacking_item.use_tool(src, user, 5, volume = 50) && !QDELETED(src) && cover_open == was_open)
 			cover_open = !cover_open
@@ -414,11 +420,13 @@
 	explosion_resistance = cover_open ? 0 : initial(explosion_resistance)
 
 /obj/structure/lattice/catwalk/indoor/grate/smooth
+	CRAFTING_RECIPE(smooth_iron_grate, list(/obj/item/stack/rods = 4), title = "smooth iron grate", time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = /obj/item/weldingtool, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "smooth grate"
 	icon_state = "grate_smooth_map"
 	base_icon_state = "grate_smooth"
 
 /obj/structure/lattice/catwalk/indoor/grate/smooth/light
+	CRAFTING_RECIPE(light_smooth_iron_grate, list(/obj/item/stack/rods = 4), title = "light smooth iron grate", time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = /obj/item/weldingtool, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "light smooth grate"
 	color = COLOR_GRAY70
 

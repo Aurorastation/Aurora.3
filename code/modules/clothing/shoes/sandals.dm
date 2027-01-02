@@ -1,4 +1,5 @@
 /obj/item/clothing/shoes/sandals
+	CRAFTING_RECIPE(wooden_sandals, list(MATERIAL_WOOD = 1), title = "wooden sandals", tool = CRAFTING_TOOL_BLADE)
 	desc = "A pair of rather plain wooden sandals."
 	name = "sandals"
 	icon = 'icons/obj/item/clothing/shoes/sandals.dmi'

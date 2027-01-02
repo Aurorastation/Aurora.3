@@ -110,6 +110,7 @@
 	plushies["plushie, Norinori"] = /obj/item/toy/plushie/norinori
 	plushies["plushie, space carp"] = /obj/item/toy/plushie/carp
 	plushies["plushie, Domadice"] = /obj/item/toy/plushie/domadice
+	plushies["plushie, hakhma"] = /obj/item/toy/plushie/hakhma
 	gear_tweaks += new /datum/gear_tweak/path(plushies)
 
 /datum/gear/toy/mecha
@@ -153,6 +154,7 @@
 	stickersheet["Hieroaetheria sticker sheet"] = /obj/item/storage/stickersheet/hieroaetheria
 	stickersheet["Uueoa-Esa sticker sheet"] = /obj/item/storage/stickersheet/hegemony
 	stickersheet["Anti-Establishment sticker sheet"] = /obj/item/storage/stickersheet/resistance
+	stickersheet["Trinarist Prayer Seal sheet"] = /obj/item/storage/stickersheet/prayer_seals
 	gear_tweaks += new /datum/gear_tweak/path(stickersheet)
 
 /datum/gear/toy/stickersheet_custom

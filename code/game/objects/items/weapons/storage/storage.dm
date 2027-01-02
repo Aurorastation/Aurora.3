@@ -13,6 +13,7 @@
 	layer = HUD_BASE_LAYER
 
 /obj/item/storage
+	crafting_category = CRAFTING_CATEGORY_STORAGE
 	name = "storage"
 	w_class = WEIGHT_CLASS_NORMAL
 
@@ -107,6 +108,9 @@
 	QDEL_LIST(storage_screens)
 	QDEL_NULL(closer)
 	return ..()
+
+/obj/item/storage/blocks_contained_overlay_light(atom/movable/contained_light_source)
+	return TRUE
 
 /obj/item/storage/resolve_attackby(atom/A, mob/user, click_parameters)
 	. = ..()
@@ -361,7 +365,7 @@
 	if(display_contents_with_number)
 		for(var/datum/numbered_display/ND in display_contents)
 			ND.sample_object.screen_loc = "[cx]:12,[cy]:16"
-			ND.sample_object.maptext = MAPTEXT_TINY_UNICODE("[(ND.number > 1)? "[ND.number]" : ""]")
+			ND.sample_object.maptext = MAPTEXT("[(ND.number > 1)? "[ND.number]" : ""]")
 			ND.sample_object.hud_layerise()
 			if(display_contents_initials)
 				ND.sample_object.ClearOverlays() // a limitation of this code is that overlays get blasted off the item, since we need to add one to add the second maptext. woe is me
@@ -821,6 +825,11 @@
 			for(var/i=0, i<starts_with[t], i++)
 				new t(src)
 	return
+
+/// Crafted containers start empty, even when the mapped variant comes stocked.
+/obj/item/storage/on_stack_crafted(quantity, mob/user)
+	for(var/obj/item/content in contents)
+		qdel(content)
 
 /obj/item/storage/Initialize(mapload, defer_shrinkwrap = FALSE)
 	. = ..()

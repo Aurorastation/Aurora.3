@@ -84,7 +84,6 @@
 
 // Detachable prosthetic interface states.
 #define PROSTHETIC_DETACHMENT_SECURED              0
-#define PROSTHETIC_DETACHMENT_HUB_OPEN             1
 #define PROSTHETIC_DETACHMENT_CONNECTION_DISABLED 2
 #define PROSTHETIC_DETACHMENT_SAFETIES_RELEASED   3
 #define PROSTHETIC_DETACHMENT_ANCHORS_RELEASED    4
@@ -102,6 +101,9 @@
 #define BLOOD_VOLUME_OKAY    70
 #define BLOOD_VOLUME_BAD     60
 #define BLOOD_VOLUME_SURVIVE 30
+
+/// Lowest healthy blood oxygenation that combined quirk modifiers may produce.
+#define QUIRK_MIN_OXYGENATION 86
 
 // These control the amount of blood lost from burns. The loss is calculated so
 // that dealing just enough burn damage to kill the player will cause the given

@@ -8,6 +8,7 @@
 	slot_flags = SLOT_BELT | SLOT_EARS
 	throwforce = 1
 	w_class = WEIGHT_CLASS_TINY
+	item_flags = ITEM_FLAG_PHORON_GUARD
 
 	var/leaves_residue = 1
 	var/caliber = ""					//Which kind of guns it can be loaded into
@@ -90,6 +91,7 @@
 
 //An item that holds casings and can be used to put them inside guns
 /obj/item/ammo_magazine
+	crafting_category = CRAFTING_CATEGORY_WEAPONS
 	name = "magazine"
 	desc = "A magazine for some kind of gun."
 	icon_state = "357"

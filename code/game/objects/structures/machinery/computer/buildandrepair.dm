@@ -1,6 +1,8 @@
 //This file was auto-corrected by findeclaration.exe on 25.5.2012 20:42:31
 
 /obj/structure/computerframe
+	CRAFTING_RECIPE(computer_frame, list(MATERIAL_STEEL), time = 10 SECONDS, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
+	crafting_category = CRAFTING_CATEGORY_MACHINES_DEVICES
 	density = 1
 	anchored = 0
 	name = "computer frame"

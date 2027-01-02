@@ -1,4 +1,5 @@
 /obj/structure/bed/stool
+	CRAFTING_RECIPE(stool, list(CRAFTING_STRUCTURAL), one_per_turf = TRUE, on_floor = TRUE, tool = CRAFTING_TOOL_ASSEMBLY, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "stool"
 	desc = "Apply butt."
 	icon = 'icons/obj/structure/chairs.dmi'
@@ -7,6 +8,7 @@
 	anchored = FALSE
 	buckle_dir = 0
 	buckle_lying = FALSE //force people to sit up in chairs when buckled
+	surface_height = 0
 	build_amt = 2
 	held_item = /obj/item/material/stool // if null it can't be picked up. Automatically applies materials.
 	var/withdraw_verb = "grab"  //Self explanatory. Replace if necessary.
@@ -326,6 +328,8 @@
 	..(newloc, new_material, new_padding_material, new_painted_colour)
 
 /obj/structure/flora/log_bench
+	CRAFTING_RECIPE(log_bench, list(MATERIAL_WOOD_LOG = 2), time = 20, one_per_turf = TRUE, on_floor = TRUE, tool = CRAFTING_TOOL_WOODCUT)
+	crafting_category = CRAFTING_CATEGORY_FURNITURE
 	name = "log bench"
 	desc = "Apply butt."
 	icon = 'icons/obj/wood.dmi'

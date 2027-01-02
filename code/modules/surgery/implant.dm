@@ -5,6 +5,8 @@
 //////////////////////////////////////////////////////////////////
 
 /singleton/surgery_step/cavity
+	shock_level = 40
+	surgery_candidate_flags = SURGERY_NEEDS_ENCASEMENT
 	priority = 1
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 
@@ -45,6 +47,7 @@
 
 /singleton/surgery_step/cavity/make_space
 	name = "Hollow Out Cavity"
+	description = "Make room for an item by moving organs apart in the patient's body cavity."
 	allowed_tools = list(
 	TOOL_DRILL = 100,	\
 	/obj/item/pen = 75,	\
@@ -74,6 +77,7 @@
 
 /singleton/surgery_step/cavity/close_space
 	name = "Close Cavity"
+	description = "Mend the walls of the patient's body cavity."
 	priority = 2
 	allowed_tools = list(
 	TOOL_CAUTERY = 100,			\
@@ -105,6 +109,7 @@
 
 /singleton/surgery_step/cavity/place_item
 	name = "Place Item in Cavity"
+	description = "Implant an item into a patient's body cavity. The item must fit in the remaining cavity space."
 	priority = 0
 	allowed_tools = list(/obj/item = 100)
 	base_surgery_time = 8 SECONDS
@@ -152,6 +157,7 @@
 
 /singleton/surgery_step/cavity/implant_removal
 	name = "Remove Foreign Body"
+	description = "Search the surgical site for an implant or other foreign object and remove it if found."
 	allowed_tools = list(
 	TOOL_HEMOSTAT = 100,	\
 	TOOL_WIRECUTTER = 75,	\

@@ -11,10 +11,10 @@
 
 /singleton/emote/human/deathgasp
 	key = "deathgasp"
-	emote_message_3p = "USER falls limp and stops moving..." //Fallback. Will be replaced with below proc but emotes won't show without a value in this variable
+	emote_message_3p = "falls limp and stops moving..." //Fallback. Will be replaced with below proc but emotes won't show without a value in this variable
 
 /singleton/emote/human/deathgasp/get_emote_message_3p(var/mob/living/carbon/human/user)
-	return "USER [user.species.death_message]"
+	return user.species.death_message
 
 /singleton/emote/human/swish
 	key = "swish"

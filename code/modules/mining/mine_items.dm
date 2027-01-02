@@ -287,6 +287,7 @@
 /*****************************Shovel********************************/
 
 /obj/item/shovel
+	crafting_category = CRAFTING_CATEGORY_TOOLS
 	name = "shovel"
 	desc = "A large tool for digging and moving dirt."
 	icon = 'icons/obj/tools.dmi'
@@ -310,10 +311,42 @@
 	pickup_sound = 'sound/items/pickup/shovel.ogg'
 	usesound = SFX_SHOVEL
 
+/singleton/crafting_tool/shovel
+	requirement = TOOL_SHOVEL
+
+/singleton/crafting_tool/shovel/matches(obj/item/item, datum/crafting_recipe/recipe)
+	return item.is_shovel()
+
 /obj/item/shovel/is_shovel()
 	return TRUE
 
+/obj/item/shovel/mechanics_hints(mob/user, distance, is_adjacent)
+	. += ..()
+	. += "Use in your hand while standing on snow to gather loose snow. Use the shovel on empty sandbags to fill them from loose ground."
+
+/obj/item/shovel/attack_self(mob/user)
+	if(..())
+		return TRUE
+	var/turf/T = get_turf(user)
+	if(!T || !T.is_fortification_snow())
+		balloon_alert(user, "needs snow-covered ground")
+		return TRUE
+	if(T.fortification_snow_remaining <= 0)
+		balloon_alert(user, "no loose snow left")
+		return TRUE
+	balloon_alert_to_viewers("gathering snow...")
+	if(!use_tool(T, user, 3 SECONDS, volume = 40) || get_turf(user) != T || !T.is_fortification_snow())
+		return TRUE
+	var/gathered = T.fortification_snow_remaining
+	if(gathered <= 0)
+		return TRUE
+	T.fortification_snow_remaining = 0
+	var/obj/item/stack/snow/snow = new(T, gathered)
+	snow.add_to_stacks(user)
+	return TRUE
+
 /obj/item/shovel/spade
+	CRAFTING_RECIPE(spade, list(/obj/item/stack/rods = 2), time = 12, tool = TOOL_HAMMER)
 	name = "spade"
 	desc = "A small tool for digging and moving dirt."
 	item_icons = list(
@@ -442,6 +475,7 @@
 // RRF refactored into RFD-M, found in RFD.dm
 
 /obj/structure/track
+	CRAFTING_RECIPE(mine_track, list(/obj/item/stack/rods = 3), time = 10, one_per_turf = TRUE, on_floor = TRUE, tool = TOOL_WRENCH)
 	name = "mine track"
 	desc = "Just like your grandpappy used to lay 'em in 1862."
 	icon = 'icons/obj/smoothtrack.dmi'
@@ -1362,12 +1396,14 @@ GLOBAL_LIST_INIT_TYPED(total_extraction_beacons, /obj/structure/extraction_point
 	user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	flick("[icon_state]2", src)
 	playsound(get_turf(src), SFX_SWING_HIT, 25, 1, -1)
+	SEND_SIGNAL(user, COMSIG_MELEE_PRACTICE)
 
 /obj/structure/punching_bag/attackby(obj/item/attacking_item, mob/user)
 	if(istype(attacking_item, /obj/item/holo/practicesword))
 		user.setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 		flick("[icon_state]2", src)
 		playsound(get_turf(src), 'sound/weapons/bladeparry.ogg', 25, 1, -1)
+		SEND_SIGNAL(user, COMSIG_MELEE_PRACTICE)
 
 /obj/item/gym_dumbbell
 	name = "10 kg dumbbell"

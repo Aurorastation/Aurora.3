@@ -663,6 +663,8 @@
 #define HEIGHT_CLASS_TALL 190
 #define HEIGHT_CLASS_HUGE 240
 #define HEIGHT_CLASS_GIGANTIC 300
+/// Additional centimetres beyond a species height limit allowed by a stature quirk.
+#define HEIGHT_QUIRK_EXTENSION 15
 
 #define UNBUCKLED 0
 #define PARTIALLY_BUCKLED 1
@@ -726,6 +728,8 @@
 #define DO_EXERCISE (DO_USER_UNIQUE_ACT | DO_USER_SAME_HAND)
 /// Flags for repair and construction steps.
 #define DO_REPAIR_CONSTRUCT (DO_DEFAULT | DO_TARGET_UNIQUE_ACT)
+/// Flags for surgery steps. Show progress, but we have our own system for showing failure messages. Require using the same hand. Don't allow either to turn.
+#define DO_SURGERY (DO_SHOW_PROGRESS | DO_USER_SAME_HAND | DO_USER_UNIQUE_ACT)
 /// Flags for held items that can be deployed.
 #define DO_DEPLOY (DO_DEFAULT | DO_TARGET_UNIQUE_ACT | DO_PLACE_PROGRESSBAR_ON_USER)
 /// Flags for equipping/unequipping mobs. Set to allow a mob to be targeted by multiple sources, but for a source to only be able to perform one action at a time.

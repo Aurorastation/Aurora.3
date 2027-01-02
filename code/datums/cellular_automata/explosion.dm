@@ -144,7 +144,7 @@
 		if(QDELETED(thing) || !thing.simulated || (thing in exploded_atoms))
 			continue
 		var/obj/object = thing
-		if(istype(object) && object.hides_under_flooring() && !in_turf.is_plating())
+		if(istype(object) && object.uses_undertile() && in_turf.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 			continue
 		thing.ex_act(severity, direction)
 		log_explosion_hit(thing)
@@ -251,7 +251,11 @@
 
 	message_admins("Cellular explosion with power [power] caused by [source_name][source_mob ? " ([key_name(source_mob)])" : ""] in [epicenter.loc.name] ([epicenter.x],[epicenter.y],[epicenter.z]) (<A href='byond://?_src_=holder;adminplayerobservecoodjump=1;X=[epicenter.x];Y=[epicenter.y];Z=[epicenter.z]'>JMP</a>)")
 	log_game("Cellular explosion with power [power] caused by [source_name][source_mob ? " ([key_name(source_mob)])" : ""] in [epicenter.loc.name] ([epicenter.x],[epicenter.y],[epicenter.z])")
-	playsound(epicenter, SFX_EXPLOSION, min(100, 20 + power * 3), TRUE)
+	var/sound_volume = min(100, 20 + power * 3)
+	var/blast_range = round(power / max(1, falloff))
+	if(max_damage_range > 0)
+		blast_range = min(blast_range, max_damage_range)
+	var/close_distance = round(blast_range + world.view - 2, 1)
 
 	if(power >= 150)
 		new /obj/effect/shockwave(epicenter, power / 60)
@@ -262,6 +266,7 @@
 		var/turf/player_turf = get_turf(player)
 		if(!player_turf || !AreConnectedZLevels(player_turf.z, epicenter.z))
 			continue
+		player.hear_explosion(epicenter, close_distance, sound_volume)
 		var/distance = get_dist(player_turf, epicenter) || 1
 		var/effect_range = round(power / max(1, falloff)) + world.view
 		if(distance > effect_range)
@@ -343,7 +348,7 @@
 			clamp(target.y + round(rand(-scatter, scatter)), 1, world.maxy),
 			target.z
 		)
-	throw_at(target, throw_distance, max(1, throw_distance * 2.5))
+	throw_at(target, throw_distance, max(1, throw_distance * 2.5), check_armor = BOMB)
 
 /mob/living/explosion_throw(power, direction)
 	if(anchored || !isturf(loc))

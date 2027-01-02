@@ -1,4 +1,5 @@
 /obj/item/material/twohanded/baseballbat
+	CRAFTING_RECIPE(baseball_bat, list(CRAFTING_SHAPED = 10), title = "baseball bat", time = 20, on_floor = TRUE, tool = CRAFTING_TOOL_SHAPING, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "bat"
 	desc = "HOME RUN!"
 	icon_state = "metalbat0"

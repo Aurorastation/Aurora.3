@@ -4,6 +4,8 @@
 //////////////////////////////////////////////////////////////////
 
 /singleton/surgery_step/generic/cut_face
+	name = "Make Facial Incision"
+	description = "Make an incision in the patient's face to begin facial reconstruction."
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
 	/obj/item/material/knife = 75,
@@ -33,6 +35,8 @@
 	target.losebreath += 10
 
 /singleton/surgery_step/robotics/face/synthskin
+	name = "Make Synthskin Facial Incision"
+	description = "Make an incision in the patient's synthskin to begin facial reconstruction."
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
 	/obj/item/material/knife = 75,

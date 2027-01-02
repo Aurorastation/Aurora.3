@@ -1,8 +1,9 @@
 // Internal surgeries.
-/singleton/surgery_step/internal
-	priority = 2
+ABSTRACT_TYPE(/singleton/surgery_step/internal)
 	can_infect = TRUE
 	blood_level = 1
+	shock_level = 40
+	surgery_candidate_flags = SURGERY_NEEDS_ENCASEMENT
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 	skill_diff_fail_modifier = SURGERY_DIFFICULTY_EXTREME
 
@@ -25,6 +26,7 @@
 //////////////////////////////////////////////////////////////////
 /singleton/surgery_step/internal/fix_organ
 	name = "Repair Internal Organs"
+	description = "Treat damaged organic organs exposed at the surgical site."
 	allowed_tools = list(
 	/obj/item/stack/medical/advanced/bruise_pack= 100,		\
 	/obj/item/stack/medical/bruise_pack = 20
@@ -111,6 +113,7 @@
 
 /singleton/surgery_step/internal/fix_organ_robotic //For artificial organs
 	name = "Repair Robotic Organ"
+	description = "Repair damaged robotic organs exposed at the surgical site."
 	allowed_tools = list(
 	/obj/item/stack/nanopaste = 100,
 	/obj/item/surgery/bone_gel = 30,
@@ -180,8 +183,9 @@
 			I.take_damage(rand(3,5),0)
 
 /singleton/surgery_step/internal/detach_organ
+	organ_radial_action = "Detach"
 	name = "Separate Organ"
-	priority = 1
+	description = "Separate an organ from its connections so it can be removed."
 	allowed_tools = list(
 	TOOL_SCALPEL = 100,
 	/obj/item/material/knife = 75,
@@ -196,44 +200,29 @@
 /singleton/surgery_step/internal/detach_organ/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!..())
 		return FALSE
-
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
+	return affected && !BP_IS_ROBOTIC(affected)
 
-	if(!(affected && !BP_IS_ROBOTIC(affected)))
-		return FALSE
-
-	target.op_stage.current_organ = null
-
-	var/list/attached_organs = list()
-	for(var/organ in target.internal_organs_by_name)
-		var/obj/item/organ/I = target.internal_organs_by_name[organ]
-		/// Zombie organs can't be removed. Mainly to stop the zombie parasite from being removed.
-		if(I && (I.status & ORGAN_ZOMBIFIED))
-			continue
-		if(I && !(I.status & ORGAN_CUT_AWAY) && I.parent_organ == target_zone)
-			attached_organs |= organ
-
-	var/organ_to_remove = tgui_input_list(user, "Which organ do you want to prepare for removal?", "Surgery", attached_organs)
-	if(!organ_to_remove)
-		return FALSE
-
-	target.op_stage.current_organ = organ_to_remove
-
-	return organ_to_remove
+/singleton/surgery_step/internal/detach_organ/get_organ_choices(mob/living/carbon/human/target, target_zone)
+	. = list()
+	for(var/organ_tag in target.internal_organs_by_name)
+		var/obj/item/organ/organ = target.internal_organs_by_name[organ_tag]
+		if(!QDELETED(organ) && organ.parent_organ == target_zone && !(organ.status & (ORGAN_ZOMBIFIED | ORGAN_CUT_AWAY)))
+			.[organ_tag] = organ
 
 /singleton/surgery_step/internal/detach_organ/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
 
-	user.visible_message("<b>[user]</b> starts to separate [target]'s [target.op_stage.current_organ] with \the [tool].", \
-		SPAN_NOTICE("You start to separate [target]'s [target.op_stage.current_organ] with \the [tool]." ))
+	user.visible_message("<b>[user]</b> starts to separate [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool].", \
+		SPAN_NOTICE("You start to separate [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool]." ))
 	target.custom_pain("The pain in your [affected.name] is living hell!", 75)
 	..()
 
 /singleton/surgery_step/internal/detach_organ/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("<b>[user]</b> has separated [target]'s [target.op_stage.current_organ] with \the [tool]." , \
-		SPAN_NOTICE("You have separated [target]'s [target.op_stage.current_organ] with \the [tool]."))
+	user.visible_message("<b>[user]</b> has separated [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool]." , \
+		SPAN_NOTICE("You have separated [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool]."))
 
-	var/obj/item/organ/I = target.internal_organs_by_name[target.op_stage.current_organ]
+	var/obj/item/organ/I = target.op_stage.selected_organs[target_zone]
 	if(I && istype(I))
 		I.status |= ORGAN_CUT_AWAY
 
@@ -249,7 +238,9 @@
 	target.apply_damage(rand(30, 50), DAMAGE_BRUTE, target_zone, 0, tool, damage_flags = tool.damage_flags())
 
 /singleton/surgery_step/internal/remove_organ
+	organ_radial_action = "Remove"
 	name = "Remove Organ"
+	description = "Extract a disconnected organ from the patient's body."
 	allowed_tools = list(
 	TOOL_HEMOSTAT = 100,	\
 	TOOL_WIRECUTTER = 75,	\
@@ -268,7 +259,7 @@
  */
 /singleton/surgery_step/internal/proc/get_internal_organ_removal_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, organ_must_be_cut_away, preferred_skill_component)
 	var/list/permitted_skills = list()
-	var/obj/item/organ/selected_organ = target.internal_organs_by_name[target.op_stage.current_organ]
+	var/obj/item/organ/selected_organ = target.op_stage.selected_organs[target_zone]
 
 	if(selected_organ \
 		&& selected_organ.parent_organ == target_zone \
@@ -287,41 +278,28 @@
 
 	return get_alternative_surgery_skill_requirements(user, permitted_skills, SKILL_LEVEL_TRAINED, preferred_skill_component)
 
-/singleton/surgery_step/internal/remove_organ/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!..())
-		return FALSE
-
-	target.op_stage.current_organ = null
-
-	var/list/removable_organs = list()
-	for(var/organ in target.internal_organs_by_name)
-		var/obj/item/organ/I = target.internal_organs_by_name[organ]
-		if((I.status & ORGAN_CUT_AWAY) && I.parent_organ == target_zone)
-			removable_organs |= organ
-
-	var/organ_to_remove = tgui_input_list(user, "Which organ do you want to remove?", "Surgery", removable_organs)
-	if(!organ_to_remove)
-		return FALSE
-
-	target.op_stage.current_organ = organ_to_remove
-	return ..()
+/singleton/surgery_step/internal/remove_organ/get_organ_choices(mob/living/carbon/human/target, target_zone)
+	. = list()
+	for(var/organ_tag in target.internal_organs_by_name)
+		var/obj/item/organ/organ = target.internal_organs_by_name[organ_tag]
+		if(!QDELETED(organ) && organ.parent_organ == target_zone && (organ.status & ORGAN_CUT_AWAY))
+			.[organ_tag] = organ
 
 /singleton/surgery_step/internal/remove_organ/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("[user] starts removing [target]'s [target.op_stage.current_organ] with \the [tool].", \
-		"You start removing [target]'s [target.op_stage.current_organ] with \the [tool].")
-	target.custom_pain("Someone's ripping out your [target.op_stage.current_organ]!", 75)
+	user.visible_message("[user] starts removing [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool].", \
+		"You start removing [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool].")
+	target.custom_pain("Someone's ripping out your [target.op_stage.selected_organs[target_zone]]!", 75)
 	..()
 
 /singleton/surgery_step/internal/remove_organ/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(SPAN_NOTICE("[user] has removed [target]'s [target.op_stage.current_organ] with \the [tool]."), \
-		SPAN_NOTICE("You have removed [target]'s [target.op_stage.current_organ] with \the [tool]."))
+	user.visible_message(SPAN_NOTICE("[user] has removed [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool]."), \
+		SPAN_NOTICE("You have removed [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool]."))
 
 	// Extract the organ!
-	if(target.op_stage.current_organ)
-		var/obj/item/organ/O = target.internal_organs_by_name[target.op_stage.current_organ]
+	if(target.op_stage.selected_organs[target_zone])
+		var/obj/item/organ/O = target.op_stage.selected_organs[target_zone]
 		if(O && istype(O))
 			O.removed(target, user)
-		target.op_stage.current_organ = null
 		if(!(O.status & ORGAN_ROBOT))
 			playsound(target.loc, 'sound/effects/squelch1.ogg', 15, 1)
 		else
@@ -339,6 +317,7 @@
 
 /singleton/surgery_step/internal/replace_organ
 	name = "Replace Organ"
+	description = "Insert a compatible organ into the patient's body so it can be connected."
 	allowed_tools = list(
 	/obj/item/organ = 100
 	)
@@ -444,7 +423,9 @@
 		I.take_damage(rand(3,5),0)
 
 /singleton/surgery_step/internal/attach_organ
+	organ_radial_action = "Attach"
 	name = "Attach Organ"
+	description = "Reconnect an organ so it can function in the patient's body."
 	allowed_tools = list(
 	/obj/item/surgery/fix_o_vein = 100, \
 	TOOL_CABLECOIL = 75
@@ -453,7 +434,7 @@
 	skill_requirements = alist(SURGERY_SKILL_COMPONENT = SKILL_LEVEL_TRAINED)
 
 /singleton/surgery_step/internal/attach_organ/get_surgery_skill_requirements(mob/living/user, mob/living/carbon/human/target, target_zone, preferred_skill_component, obj/item/tool)
-	var/obj/item/organ/selected_organ = target.internal_organs_by_name[target.op_stage.current_organ]
+	var/obj/item/organ/selected_organ = target.op_stage.selected_organs[target_zone]
 	if(selected_organ && (selected_organ.status & ORGAN_CUT_AWAY) && !BP_IS_ROBOTIC(selected_organ) && selected_organ.parent_organ == target_zone)
 		return get_organ_surgery_skill_requirements(user, selected_organ, SKILL_LEVEL_TRAINED, preferred_skill_component)
 
@@ -463,36 +444,24 @@
 			add_organ_surgery_skills(organ, permitted_skills)
 	return get_alternative_surgery_skill_requirements(user, permitted_skills, SKILL_LEVEL_TRAINED, preferred_skill_component)
 
-/singleton/surgery_step/internal/attach_organ/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	if(!..())
-		return FALSE
-
-	target.op_stage.current_organ = null
-
-	var/list/removable_organs = list()
-	for(var/organ in target.internal_organs_by_name)
-		var/obj/item/organ/I = target.internal_organs_by_name[organ]
-		if(I && (I.status & ORGAN_CUT_AWAY) && !BP_IS_ROBOTIC(I) && I.parent_organ == target_zone)
-			removable_organs |= organ
-
-	var/organ_to_replace = tgui_input_list(user, "Which organ do you want to reattach?", "Surgery", removable_organs)
-	if(!organ_to_replace)
-		return FALSE
-
-	target.op_stage.current_organ = organ_to_replace
-	return TRUE
+/singleton/surgery_step/internal/attach_organ/get_organ_choices(mob/living/carbon/human/target, target_zone)
+	. = list()
+	for(var/organ_tag in target.internal_organs_by_name)
+		var/obj/item/organ/organ = target.internal_organs_by_name[organ_tag]
+		if(!QDELETED(organ) && organ.parent_organ == target_zone && (organ.status & ORGAN_CUT_AWAY) && !BP_IS_ROBOTIC(organ))
+			.[organ_tag] = organ
 
 /singleton/surgery_step/internal/attach_organ/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message("[user] begins reattaching [target]'s [target.op_stage.current_organ] with \the [tool].", \
-		"You start reattaching [target]'s [target.op_stage.current_organ] with \the [tool].")
-	target.custom_pain("Someone's digging needles into your [target.op_stage.current_organ]!", 75)
+	user.visible_message("[user] begins reattaching [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool].", \
+		"You start reattaching [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool].")
+	target.custom_pain("Someone's digging needles into your [target.op_stage.selected_organs[target_zone]]!", 75)
 	..()
 
 /singleton/surgery_step/internal/attach_organ/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	user.visible_message(SPAN_NOTICE("[user] has reattached [target]'s [target.op_stage.current_organ] with \the [tool].") , \
-		SPAN_NOTICE("You have reattached [target]'s [target.op_stage.current_organ] with \the [tool]."))
+	user.visible_message(SPAN_NOTICE("[user] has reattached [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool].") , \
+		SPAN_NOTICE("You have reattached [target]'s [target.op_stage.selected_organs[target_zone]] with \the [tool]."))
 
-	var/obj/item/organ/I = target.internal_organs_by_name[target.op_stage.current_organ]
+	var/obj/item/organ/I = target.op_stage.selected_organs[target_zone]
 	if(I && istype(I))
 		I.status &= ~ORGAN_CUT_AWAY
 
@@ -508,6 +477,7 @@
 
 /singleton/surgery_step/internal/prepare
 	name = "Prepare Brain"
+	description = "Prepare the patient's brain for use in a man-machine interface."
 	allowed_tools = list(
 	/obj/item/surgery/scalpel/manager = 95,
 	TOOL_DRILL = 75,
@@ -528,18 +498,17 @@
 	if(!sponge.can_prepare || sponge.prepared)
 		return FALSE
 
-	target.op_stage.current_organ = sponge
 	return TRUE
 
 /singleton/surgery_step/internal/prepare/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/internal/brain/B = target.op_stage.current_organ
+	var/obj/item/organ/internal/brain/B = target.internal_organs_by_name[BP_BRAIN]
 	user.visible_message("[user] begins to modify [target]'s [B] to prepare it for Man-Machine-Interface compatibility with \the [tool].", \
 		"You start to modify [target]'s [B] to prepare it for Man-Machine-Interface compatibility with \the [tool].")
 	target.custom_pain("Someone's scraping away at your [B]!", 75)
 	..()
 
 /singleton/surgery_step/internal/prepare/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
-	var/obj/item/organ/internal/brain/B = target.op_stage.current_organ
+	var/obj/item/organ/internal/brain/B = target.internal_organs_by_name[BP_BRAIN]
 	user.visible_message(SPAN_NOTICE("[user] has modified [target]'s [B] to prepare it for Man-Machine-Interface compatibility with \the [tool].") , \
 		SPAN_NOTICE("You prepare \the [target]'s brain for Man-Machine-Interface compatibility with \the [tool]."))
 	B.prepared = TRUE

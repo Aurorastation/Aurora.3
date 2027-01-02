@@ -6,6 +6,7 @@ Contains:
 - Advanced Burn Kit
 */
 /obj/item/stack/medical
+	crafting_category = CRAFTING_CATEGORY_MEDICAL
 	name = "medical pack"
 	singular_name = "medical pack"
 	icon = 'icons/obj/item/stacks/medical.dmi'
@@ -24,6 +25,18 @@ Contains:
 	var/charge_x_offset = 2		//The spacing between each charge indicator. Should be 2 to leave a 1px gap between each blip.
 	var/apply_sounds
 	var/applied_sounds
+
+/obj/item/stack/medical/proc/is_bandage_site_closed(obj/item/organ/external/limb)
+	return !QDELETED(limb) && limb.open == 0
+
+/obj/item/stack/medical/proc/wait_to_bandage(mob/user, mob/target, delay, obj/item/organ/external/limb)
+	var/completed = do_mob(user, target, delay, extra_checks = CALLBACK(src, PROC_REF(is_bandage_site_closed), limb))
+	if(!is_bandage_site_closed(limb))
+		to_chat(user, SPAN_NOTICE("You can no longer bandage that limb."))
+		return FALSE
+	if(!completed)
+		to_chat(user, SPAN_NOTICE("You must stand still to bandage wounds."))
+	return completed
 
 /obj/item/stack/medical/attack(mob/living/target_mob, mob/living/user, target_zone)
 	if (!istype(target_mob) || istype(target_mob, /mob/living/silicon) || istype(target_mob, /mob/living/simple_animal/spiderbot))
@@ -154,8 +167,7 @@ Contains:
 						continue
 					if(used == amount)
 						break
-					if(!do_mob(user, target_mob, W.damage/(5 + (medicine_skill ? medicine_skill - SKILL_LEVEL_TRAINED : 0))))
-						to_chat(user, SPAN_NOTICE("You must stand still to bandage wounds."))
+					if(!wait_to_bandage(user, target_mob, W.damage/(5 + (medicine_skill ? medicine_skill - SKILL_LEVEL_TRAINED : 0)), affecting))
 						break
 					if (W.current_stage <= W.max_bleeding_stage)
 						user.visible_message(SPAN_NOTICE("\The [user] bandages \a [W.desc] on [target_mob]'s [affecting.name]."), \
@@ -283,8 +295,7 @@ Contains:
 					if(used == amount)
 						break
 					var/medicine_skill = user.GetComponent(MEDICINE_SKILL_COMPONENT)?.skill_level
-					if(!do_mob(user, target_mob, W.damage/(5 + (medicine_skill ? medicine_skill - SKILL_LEVEL_TRAINED : 0))))
-						to_chat(user, SPAN_NOTICE("You must stand still to bandage wounds."))
+					if(!wait_to_bandage(user, target_mob, W.damage/(5 + (medicine_skill ? medicine_skill - SKILL_LEVEL_TRAINED : 0)), affecting))
 						break
 					if (W.current_stage <= W.max_bleeding_stage)
 						user.visible_message(SPAN_NOTICE("\The [user] cleans \a [W.desc] on [target_mob]'s [affecting.name] and seals the edges with bioglue."), \
@@ -423,6 +434,7 @@ Contains:
 		return
 
 /obj/item/stack/medical/splint/makeshift
+	CRAFTING_RECIPE(splint, list(/obj/item/stack/rods = 1), tool = /obj/item/tape_roll, title = "Makeshift splint", assembly = TRUE)
 	name = "makeshift splints"
 	singular_name = "makeshift splint"
 	desc = "For holding your limbs in place with duct tape and scrap metal."

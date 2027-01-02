@@ -1,8 +1,10 @@
 /obj/structure/curtain
+	CRAFTING_RECIPE(white_curtain, list(MATERIAL_CLOTH), title = "white curtain", time = 10, tool = CRAFTING_TOOL_SHARP)
+	crafting_category = CRAFTING_CATEGORY_FURNITURE
 	name = "curtain"
 	icon = 'icons/obj/curtain.dmi'
 	icon_state = "closed"
-	layer = ABOVE_WINDOW_LAYER
+	layer = ABOVE_HUMAN_LAYER
 	opacity = 1
 	density = 0
 	anchored = TRUE //curtains start secured in place
@@ -17,7 +19,7 @@
 
 /obj/structure/curtain/open
 	icon_state = "open"
-	layer = ABOVE_HUMAN_LAYER
+	layer = ABOVE_WINDOW_LAYER
 	opacity = 0
 
 /obj/structure/curtain/bullet_act(obj/projectile/hitting_projectile, def_zone, piercing_hit)
@@ -70,8 +72,10 @@
 	else
 		icon_state = "open"
 		layer = ABOVE_WINDOW_LAYER
+	update_emissive_block()
 
 /obj/structure/curtain/black
+	CRAFTING_RECIPE(black_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
 	name = "black curtain"
 	color = "#222222"
 
@@ -98,35 +102,36 @@
 	curtain_material = MATERIAL_PLASTIC
 
 /obj/structure/curtain/open/bed
+	CRAFTING_RECIPE(bed_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
 	name = "bed curtain"
 	color = "#854636"
 
 /obj/structure/curtain/open/privacy
+	CRAFTING_RECIPE(privacy_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
 	name = "privacy curtain"
 	color = "#B8F5E3"
 	anchored = FALSE
 
 /obj/structure/curtain/open/shower
+	CRAFTING_RECIPE(shower_curtain, list(MATERIAL_CLOTH), time = 10, tool = CRAFTING_TOOL_SHARP)
 	name = "shower curtain"
 	color = "#ACD1E9"
 	alpha = 200
 
 /obj/structure/curtain/open/shower/engineering
+	CRAFTING_RECIPE(orange_shower_curtain, list(MATERIAL_CLOTH), title = "orange shower curtain", time = 10, tool = CRAFTING_TOOL_SHARP)
 	color = "#FFA500"
 
 /obj/structure/curtain/open/shower/security
+	CRAFTING_RECIPE(red_shower_curtain, list(MATERIAL_CLOTH), title = "red shower curtain", time = 10, tool = CRAFTING_TOOL_SHARP)
 	color = "#AA0000"
 
 /obj/structure/curtain/open/bar
 	name = "curtain"
 	color = "#792f27"
-	icon_state = "open"
+	layer = ABOVE_ABOVE_HUMAN_LAYER
 
 /obj/structure/curtain/open/bar/toggle()
-	src.set_opacity(!src.opacity)
-	if(opacity)
-		icon_state = "closed"
-		layer = ABOVE_ABOVE_HUMAN_LAYER
-	else
-		icon_state = "open"
-		layer = ABOVE_ABOVE_HUMAN_LAYER
+	set_opacity(!opacity)
+	icon_state = opacity ? "closed" : "open"
+	update_emissive_block()

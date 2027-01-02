@@ -41,7 +41,8 @@ By design, d1 is the smallest direction and d2 is the highest
 	anchored = TRUE
 	maxhealth = null //why is this even a structure?
 	obj_flags = OBJ_FLAG_MOVES_UNSUPPORTED
-	layer = EXPOSED_WIRE_LAYER
+	plane = FLOOR_PLANE
+	layer = WIRE_LAYER
 	color = COLOR_RED
 
 	var/datum/powernet/powernet
@@ -80,15 +81,16 @@ By design, d1 is the smallest direction and d2 is the highest
 /obj/structure/cable/Initialize(mapload)
 	. = ..()
 
-	var/turf/T = src.loc			// hide if turf is not intact
-	if(level == 1 && !T.is_hole)
-		hide(!T.underfloor_accessible() && !T.has_tent_floor())
+	var/turf/T = loc
+	AddElement(/datum/element/undertile, TRAIT_T_RAY_VISIBLE)
+	RegisterSignal(src, COMSIG_UNDERTILE_UPDATED, PROC_REF(on_undertile_updated))
+	update_underfloor_from_turf()
 
 	GLOB.cable_list += src
 
 	if(mapload)
 		var/image/I = image(icon, T, icon_state, dir, pixel_x, pixel_y)
-		I.plane = ABOVE_LIGHTING_PLANE
+		SET_PLANE_EXPLICIT(I, ABOVE_LIGHTING_PLANE, src)
 		I.alpha = 125
 		I.color = color
 		LAZYADD(T.blueprints, I)
@@ -103,14 +105,18 @@ By design, d1 is the smallest direction and d2 is the highest
 // General procedures
 ///////////////////////////////////
 
-//If underfloor, hide the cable
-/obj/structure/cable/hide(var/i)
-	if(istype(loc, /turf))
-		set_invisibility(i ? 101 : 0)
+/obj/structure/cable/proc/on_undertile_updated()
+	SIGNAL_HANDLER
 	update_icon()
 
-/obj/structure/cable/hides_under_flooring()
+/obj/structure/cable/uses_undertile()
 	return TRUE
+
+/obj/structure/cable/undertile_layer()
+	return WIRE_LAYER
+
+/obj/structure/cable/undertile_restored_layer()
+	return WIRE_LAYER
 
 /obj/structure/cable/update_icon()
 	icon_state = "[d1]-[d2]"
@@ -128,7 +134,7 @@ By design, d1 is the smallest direction and d2 is the highest
 /obj/structure/cable/attackby(obj/item/attacking_item, mob/user)
 
 	var/turf/T = src.loc
-	if(!T.can_have_cabling())
+	if(!T.can_have_cabling() || T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 		return
 
 	if(attacking_item.tool_behaviour == TOOL_WIRECUTTER || (attacking_item.sharp || attacking_item.edge))
@@ -635,7 +641,7 @@ By design, d1 is the smallest direction and d2 is the highest
 	update_held_icon()
 	ClearOverlays()
 	AddOverlays(overlay_image(icon, "[icon_state]_end", flags=RESET_COLOR))
-	check_maptext(MAPTEXT_TINY_UNICODE(get_amount()))
+	check_maptext(MAPTEXT(get_amount()))
 
 /obj/item/stack/cable_coil/attackby(obj/item/attacking_item, mob/user)
 	if(attacking_item.tool_behaviour == TOOL_MULTITOOL)
@@ -664,27 +670,6 @@ By design, d1 is the smallest direction and d2 is the highest
 	else
 		w_class = WEIGHT_CLASS_SMALL
 		slot_flags = SLOT_BELT
-
-/obj/item/stack/cable_coil/verb/make_restraint()
-	set name = "Make Cable Restraints"
-	set category = "Object"
-	set src in usr
-
-	if(ishuman(usr) && !usr.restrained() && !usr.stat && !usr.paralysis && ! usr.stunned)
-		if(!isturf(usr.loc))
-			return
-		if(src.amount <= 14)
-			to_chat(usr, SPAN_WARNING("You need at least 15 lengths to make restraints!"))
-			return
-		to_chat(usr, SPAN_NOTICE("You start winding some cable together to make some restraints."))
-		if(do_after(usr, 150))
-			var/obj/item/handcuffs/cable/cuffs = new /obj/item/handcuffs/cable(usr.loc, color)
-			to_chat(usr, SPAN_NOTICE("You wind some cable together to make some restraints."))
-			playsound(src.loc, 'sound/weapons/cablecuff.ogg', 30, 1, -2)
-			use(15)
-			usr.put_in_hands(cuffs)
-	else
-		to_chat(usr, SPAN_WARNING("You cannot do that."))
 
 /obj/item/stack/cable_coil/cyborg
 	name = "cable coil synthesizer"
@@ -842,7 +827,7 @@ By design, d1 is the smallest direction and d2 is the highest
 
 	var/turf/T = C.loc
 
-	if(!isturf(T) || !T.can_have_cabling())		// sanity checks, also stop use interacting with T-scanner revealed cable
+	if(!isturf(T) || !T.can_have_cabling() || T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
 		return
 
 	if(get_dist(C, user) > 1)		// make sure it's close enough
@@ -858,7 +843,7 @@ By design, d1 is the smallest direction and d2 is the highest
 
 	// one end of the clicked cable is pointing towards us
 	if(C.d1 == dirn || C.d2 == dirn)
-		if(!T.can_have_cabling())						// can't place a cable if the floor is complete
+		if(!T.can_lay_cable())
 			to_chat(user, "You can't lay cable there unless the floor tiles are removed.")
 			return
 		else
@@ -1031,6 +1016,7 @@ By design, d1 is the smallest direction and d2 is the highest
 /obj/structure/noose/Initialize(mapload, param_color = null)
 	. = ..()
 	can_buckle = list(/mob/living/carbon/human)
+	AddElement(/datum/element/elevation, 8, affects_walkers = FALSE)
 	pixel_y += 16 //Noose looks like it's "hanging" in the air
 	over = image(icon, "noose_overlay")
 	over.layer = MOB_LAYER + 0.1
@@ -1062,7 +1048,6 @@ By design, d1 is the smallest direction and d2 is the highest
 		layer = MOB_LAYER
 		AddOverlays(over)
 		START_PROCESSING(SSprocessing, src)
-		M.pixel_y = initial(M.pixel_y) + 8 //rise them up a bit
 		M.dir = SOUTH
 	else
 		reset_plane_and_layer()
@@ -1070,7 +1055,6 @@ By design, d1 is the smallest direction and d2 is the highest
 		STOP_PROCESSING(SSprocessing, src)
 		pixel_x = initial(pixel_x)
 		M.pixel_x = initial(M.pixel_x)
-		M.pixel_y = initial(M.pixel_y)
 
 /obj/structure/noose/user_unbuckle(mob/living/user)
 

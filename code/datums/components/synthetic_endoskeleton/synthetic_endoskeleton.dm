@@ -7,6 +7,8 @@
 	 * taken down nonlethally, or before they die.
 	 */
 	var/damage = 0
+	/// Progress through staged structural support repair.
+	var/repair_stage = 0
 	/// The maximum damage the endoskeleton can take before triggering the safety shutdown.
 	var/max_damage = 200
 
@@ -24,6 +26,7 @@
 		return COMPONENT_INCOMPATIBLE
 
 	RegisterSignal(owner, COMSIG_DAMAGE_TO_ENDOSKELETON, PROC_REF(receive_damage))
+	RegisterSignal(owner, COMSIG_LIVING_EMP_CONTENTS, PROC_REF(receive_emp))
 	RegisterSignal(owner, COMSIG_SYNTH_ENDOSKELETON_REPAIR, PROC_REF(heal_damage))
 	RegisterSignal(owner, COMSIG_SYNTH_ENDOSKELETON_FULL_REPAIR, PROC_REF(full_repair))
 
@@ -38,6 +41,17 @@
 	SIGNAL_HANDLER
 	damage = min(damage + amount, max_damage)
 	handle_exoskeleton_damage()
+
+/**
+ * Apply EMP damage once per pulse, independently of the number of installed organs.
+ */
+/datum/component/synthetic_endoskeleton/proc/receive_emp(atom/source, severity)
+	SIGNAL_HANDLER
+	switch(severity)
+		if(EMP_HEAVY)
+			receive_damage(source, 33.34)
+		if(EMP_LIGHT)
+			receive_damage(source, 16.67)
 
 /**
  * Signal handler called when the endoskeleton is repaired.
@@ -57,6 +71,7 @@
 			owner.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/endoskeleton, multiplicative_slowdown = 1.5)
 	SEND_SIGNAL(owner, COMSIG_SYNTH_SET_SELF_PRESERVATION, FALSE)
 	if(!damage)
+		repair_stage = initial(repair_stage)
 		STOP_PROCESSING(SSprocessing, src)
 
 /**

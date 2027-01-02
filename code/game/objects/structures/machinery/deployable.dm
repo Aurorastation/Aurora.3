@@ -9,6 +9,7 @@ Deployable Kits
 
 //Barricades!
 /obj/structure/blocker
+	CRAFTING_RECIPE(blocker, list(CRAFTING_STRUCTURAL), title = "blocker", time = 50, one_per_turf = TRUE, on_floor = TRUE, tool = CRAFTING_TOOL_ASSEMBLY, required_skills_soft = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_FAMILIAR))
 	name = "barricade"
 	desc = "This space is blocked off by a barricade."
 	icon = 'icons/obj/structures.dmi'
