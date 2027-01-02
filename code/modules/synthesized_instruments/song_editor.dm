@@ -78,7 +78,7 @@
 			var/num = round(text2num(params["value"]))
 			if(num < 1 || num > src.song.lines.len)
 				return TRUE
-			var/content = tgui_input_text(usr, "Enter your line:", "Edit Line", src.song.lines[num])
+			var/content = tgui_input_text(usr, "Enter your line:", "Edit Line", html_decode(src.song.lines[num]))
 			if(!content || num < 1 || num > src.song.lines.len)
 				return TRUE
 			if(length(content) > GLOB.musical_config.max_line_length)

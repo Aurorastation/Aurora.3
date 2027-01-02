@@ -461,7 +461,7 @@ GLOBAL_LIST_INIT(ai_verbs_default, list(
 	if((world.time - last_announcement_time) < AI_ANNOUNCEMENT_COOLDOWN)
 		to_chat(src, SPAN_WARNING("You need to wait <b>[DisplayTimeText(AI_ANNOUNCEMENT_COOLDOWN - (world.time - last_announcement_time))]</b> before you can make another announcement."))
 		return FALSE
-	var/input = tgui_input_text(usr, "Please write a message to announce to the [station_name(TRUE)] crew.", "A.I. Announcement", multiline = TRUE)
+	var/input = tgui_input_text(usr, "Please write a message to announce to the [station_name(TRUE)] crew.", "A.I. Announcement", multiline = TRUE, encode = FALSE)
 	if(!input)
 		return FALSE
 

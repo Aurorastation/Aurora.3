@@ -54,7 +54,6 @@
 	if(isnull(new_ambitions))
 		return
 
-	new_ambitions = sanitize(new_ambitions)
 	usr.mind.ambitions = new_ambitions
 
 	if(new_ambitions)

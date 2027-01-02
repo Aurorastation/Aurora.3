@@ -54,7 +54,7 @@
 		var/list/configuration = signal_configurations[i]
 		data["channels"] += list(list(
 			"index" = i,
-			"label" = configuration["label"],
+			"label" = html_decode(configuration["label"]),
 			"frequency" = configuration["frequency"],
 			"code" = configuration["code"],
 			"receiving" = i <= NTOS_SIGNALER_RECEIVE_CHANNELS,
@@ -82,10 +82,9 @@
 
 	switch(action)
 		if("rename")
-			var/new_label = tgui_input_text(usr, "Enter a new label for this [channel_index <= NTOS_SIGNALER_RECEIVE_CHANNELS ? "receiver" : "signaler"].", "Rename Signal", configuration["label"], NTOS_SIGNALER_MAX_LABEL_LENGTH)
+			var/new_label = tgui_input_text(usr, "Enter a new label for this [channel_index <= NTOS_SIGNALER_RECEIVE_CHANNELS ? "receiver" : "signaler"].", "Rename Signal", html_decode(configuration["label"]), NTOS_SIGNALER_MAX_LABEL_LENGTH)
 			if(isnull(new_label))
 				return TRUE
-			new_label = sanitize(new_label, NTOS_SIGNALER_MAX_LABEL_LENGTH)
 			configuration["label"] = length(new_label) ? new_label : default_label(channel_index)
 			. = TRUE
 		if("frequency")

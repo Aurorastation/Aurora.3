@@ -342,17 +342,23 @@ GLOBAL_LIST_INIT_TYPED(allConsoles, /obj/structure/machinery/requests_console, l
 		ui.open()
 
 /obj/structure/machinery/requests_console/ui_data(mob/user)
+	var/list/display_message_log = list()
+	for(var/list/entry as anything in message_log)
+		var/list/display_entry = entry.Copy()
+		display_entry["body"] = html_decode(entry["body"])
+		display_message_log += list(display_entry)
+
 	var/list/data = list(
 		"department" = department,
 		"screen" = screen,
-		"message_log" = message_log,
+		"message_log" = display_message_log,
 		"newmessagepriority" = newmessagepriority,
 		"silent" = silent,
 		"announcementConsole" = announcementConsole,
 		"assist_dept" = GLOB.req_console_assistance,
 		"supply_dept" = GLOB.req_console_supplies,
 		"info_dept" = GLOB.req_console_information,
-		"message" = message,
+		"message" = html_decode(message),
 		"recipient" = recipient,
 		"priority" = priority,
 		"msgStamped" = msgStamped,

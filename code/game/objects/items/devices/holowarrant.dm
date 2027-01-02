@@ -378,9 +378,9 @@
 			var/list/witnesses = fine_incident.arbiters["Witness"]
 			if(!(witness in witnesses))
 				return TRUE
-			var/new_notes = tgui_input_text(user, "Summarize what the witness said.", "Witness Report", witnesses[witness], MAX_PAPER_MESSAGE_LEN, TRUE)
+			var/new_notes = tgui_input_text(user, "Summarize what the witness said.", "Witness Report", html_decode(witnesses[witness]), MAX_PAPER_MESSAGE_LEN, TRUE)
 			if(!isnull(new_notes))
-				witnesses[witness] = sanitize(new_notes, MAX_PAPER_MESSAGE_LEN, extra = 0)
+				witnesses[witness] = new_notes
 			return TRUE
 
 		if("add_evidence")
@@ -406,9 +406,9 @@
 			var/obj/item/evidence_item = locate(params["ref"])
 			if(!(evidence_item in fine_incident.evidence))
 				return TRUE
-			var/new_notes = tgui_input_text(user, "Describe the relevance of this evidence.", "Evidence Report", fine_incident.evidence[evidence_item], MAX_PAPER_MESSAGE_LEN, TRUE)
+			var/new_notes = tgui_input_text(user, "Describe the relevance of this evidence.", "Evidence Report", html_decode(fine_incident.evidence[evidence_item]), MAX_PAPER_MESSAGE_LEN, TRUE)
 			if(!isnull(new_notes))
-				fine_incident.evidence[evidence_item] = sanitize(new_notes, MAX_PAPER_MESSAGE_LEN, extra = 0)
+				fine_incident.evidence[evidence_item] = new_notes
 			return TRUE
 
 		if("toggle_charge")
@@ -429,9 +429,9 @@
 			return TRUE
 
 		if("edit_notes")
-			var/new_notes = tgui_input_text(user, "Briefly describe the incident.", "Fine Incident Summary", fine_incident.notes, MAX_PAPER_MESSAGE_LEN, TRUE)
+			var/new_notes = tgui_input_text(user, "Briefly describe the incident.", "Fine Incident Summary", html_decode(fine_incident.notes), MAX_PAPER_MESSAGE_LEN, TRUE)
 			if(!isnull(new_notes))
-				fine_incident.notes = sanitize(new_notes, MAX_PAPER_MESSAGE_LEN, extra = 0)
+				fine_incident.notes = new_notes
 			return TRUE
 
 		if("issue_fine")

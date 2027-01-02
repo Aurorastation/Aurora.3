@@ -290,7 +290,7 @@
 	if(confirm != "Understood")
 		return
 
-	var/message = sanitize(tgui_input_text(src, "Enter your message for the Storyteller.", "Ping Storyteller", max_length = 256))
+	var/message = tgui_input_text(src, "Enter your message for the Storyteller.", "Ping Storyteller", max_length = 256)
 	if(!message)
 		to_chat(src, SPAN_WARNING("You must enter a message to ping a storyteller."))
 		return

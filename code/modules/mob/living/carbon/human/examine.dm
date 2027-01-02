@@ -78,7 +78,7 @@
 
 	msg += "<EM>[src.name]</EM>"
 
-	var/ipcmodel = isipc(src) ? ipc_custom_model : null
+	var/ipcmodel = isipc(src) ? html_encode(ipc_custom_model) : null
 	if(!species.hide_name || ipcmodel)
 		msg += ", a <b><font color='[species.examine_color || species.flesh_color]'>[ipcmodel ? "[ipcmodel] ":""][species.name]</font></b>"
 	msg += "!\n"

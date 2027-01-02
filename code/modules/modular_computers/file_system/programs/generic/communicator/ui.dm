@@ -148,7 +148,7 @@
 			var/datum/computer_file/program/communicator/contact_comm = has_service ? GLOB.active_communicator_apps[address] : null
 			var/contact_name = contact_comm?.get_user_name()
 			if(!contact_name)
-				contact_name = sanitize(tgui_input_text(usr, "Enter a name for this offline contact.", "Contact Name", address, MAX_NAME_LEN), MAX_NAME_LEN)
+				contact_name = tgui_input_text(usr, "Enter a name for this offline contact.", "Contact Name", address, MAX_NAME_LEN)
 			if(!contact_name)
 				return FALSE
 			friends[address] = contact_name

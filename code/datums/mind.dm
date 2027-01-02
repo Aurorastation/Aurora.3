@@ -247,10 +247,10 @@
 		memory = new_memo
 
 	else if (href_list["amb_edit"])
-		var/new_ambition = tgui_input_text("Enter a new ambition", "Memory", html_decode(ambitions))
+		var/new_ambition = tgui_input_text(usr, "Enter a new ambition", "Memory", html_decode(ambitions))
 		if(isnull(new_ambition))
 			return
-		src.ambitions = sanitize(new_ambition)
+		src.ambitions = new_ambition
 		to_chat(src.current, SPAN_WARNING("Your ambitions have been changed by higher powers, they are now: [src.ambitions]"))
 
 	else if (href_list["obj_edit"] || href_list["obj_add"])

@@ -111,7 +111,7 @@
 
 					var/datum/lore_console_entry/edit_datum = entry_titles[edit_choice]
 
-					var/edited_title = tgui_input_text(user, "Enter the title of the entry", "Entry Title", default = edit_datum.title)
+					var/edited_title = tgui_input_text(user, "Enter the title of the entry", "Entry Title", default = html_decode(edit_datum.title))
 					if(!isnull(edited_title))
 						edit_datum.title = edited_title
 

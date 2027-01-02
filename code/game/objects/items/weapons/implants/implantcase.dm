@@ -38,7 +38,7 @@
 
 /obj/item/implantcase/attackby(obj/item/attacking_item, mob/user)
 	if (attacking_item.tool_behaviour == TOOL_PEN)
-		var/t = tgui_input_text(user, "What would you like the label to be?", name, name, MAX_NAME_LEN)
+		var/t = tgui_input_text(user, "What would you like the label to be?", name, html_decode(name), MAX_NAME_LEN)
 		if (user.get_active_hand() != attacking_item)
 			return
 		if((!in_range(src, usr) && loc != user))

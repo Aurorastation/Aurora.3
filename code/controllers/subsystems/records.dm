@@ -234,10 +234,11 @@ SUBSYSTEM_DEF(records)
 	// by default, we use the physical status as our activity_state
 	var/activity_state = general_record.physical_status
 
-	// look if we possibly have a manifest record we can use instead
-	var/datum/record/shuttle_manifest/manifest = find_record("name", general_record.name, RECORD_SHUTTLE_MANIFEST)
-	if(manifest)
-		return "Away Mission: " + manifest.shuttle
+	// Compare decoded names: manually entered shuttle names are stored HTML-encoded.
+	var/crew_name = html_decode(general_record.name)
+	for(var/datum/record/shuttle_manifest/shuttle_record as anything in shuttle_manifests)
+		if(html_decode(shuttle_record.name) == crew_name)
+			return "Away Mission: " + shuttle_record.shuttle
 
 	return activity_state
 

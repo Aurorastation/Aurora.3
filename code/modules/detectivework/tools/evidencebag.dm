@@ -154,7 +154,7 @@
 			user,
 			"Enter [field] for [name]",
 			"Evidence Label",
-			current_value,
+			html_decode(current_value),
 			MAX_NAME_LEN
 		)
 

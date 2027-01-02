@@ -1,0 +1,4 @@
+author: TheGreyWolf
+
+changes:
+  - bugfix: "Fixed apostrophes in announcements, command reports and CCIA signatures, storyteller command reports and Odyssey landing messages, player pings to storytellers, IPC peer to peer and a few other spots."

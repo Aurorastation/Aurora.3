@@ -96,7 +96,7 @@
 			elevel = mod
 		interact(usr)
 	if(href_list["msg"])
-		var/msg = tgui_input_text(usr, "Set tampering message, or leave blank for no broadcasting.", "Anti-Tampering", warning_message)
+		var/msg = tgui_input_text(usr, "Set tampering message, or leave blank for no broadcasting.", "Anti-Tampering", html_decode(warning_message))
 		if(!isnull(msg))
 			warning_message = msg
 		interact(usr)

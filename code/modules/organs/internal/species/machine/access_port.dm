@@ -394,6 +394,7 @@
 
 	var/connection_id = chat_connection
 	var/message = tgui_input_text(user, "Enter a peer-to-peer message to send to [recipient.real_name].", "Virtual Communication", max_length = MAX_MESSAGE_LEN)
+	message = replace_characters(message, list("\n" = "#", "\t" = "#"))
 	if(!message || QDELETED(user) || user.incapacitated())
 		return FALSE
 

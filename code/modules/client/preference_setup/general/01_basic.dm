@@ -132,7 +132,10 @@
 		"ckey" = PREF_CLIENT_CKEY
 	)
 
-/datum/category_item/player_setup_item/general/basic/load_character_special()
+/datum/category_item/player_setup_item/general/basic/load_character_special(savefile/S)
+	// Older saves can contain multiple HTML-encoding layers from repeated sanitization.
+	pref.machine_custom_model = decode_legacy_machine_text(pref.machine_custom_model)
+	pref.machine_serial_number = decode_legacy_machine_text(pref.machine_serial_number)
 	pref.can_edit_name = TRUE
 	pref.can_edit_ipc_tag = TRUE
 
@@ -153,7 +156,18 @@
 		else
 			log_world("ERROR: SQL CHARACTER LOAD: Logic error, general/basic/load_character_special() didn't return any rows when it should have. Character ID: [pref.current_character].")
 
-/datum/category_item/player_setup_item/general/basic/sanitize_character()
+/// Decode legacy IPC preference values before enforcing their plain-text limits.
+/datum/category_item/player_setup_item/general/basic/proc/decode_legacy_machine_text(text)
+	if(!istext(text))
+		return
+
+	var/decoded_text = html_decode(text)
+	while(decoded_text != text)
+		text = decoded_text
+		decoded_text = html_decode(text)
+	return text
+
+/datum/category_item/player_setup_item/general/basic/sanitize_character(sql_load = FALSE)
 	if(!pref.species)
 		pref.species = SPECIES_HUMAN
 	var/is_in_playable_species = FALSE
@@ -190,7 +204,8 @@
 	if(!pref.real_name)
 		pref.real_name      = random_name(pref.gender, pref.species)
 	pref.spawnpoint         = sanitize_inlist(pref.spawnpoint, SSatlas.spawn_locations, initial(pref.spawnpoint))
-	pref.machine_custom_model = sanitize(pref.machine_custom_model)
+	pref.machine_custom_model = copytext_char(trim(replace_characters(pref.machine_custom_model, list("\n" = " ", "\t" = " "))), 1, 21)
+	pref.machine_serial_number = uppertext(copytext_char(trim(replace_characters(pref.machine_serial_number, list("\n" = " ", "\t" = " "))), 1, 21))
 	pref.machine_tag_status = text2num(pref.machine_tag_status) // SQL queries return as text, so make this a num
 	pref.hidden_shell_status = text2num(pref.hidden_shell_status) // this too
 	pref.floating_chat_color = sanitize_hexcolor(pref.floating_chat_color, get_random_colour(0, 160, 230))
@@ -418,9 +433,9 @@
 		return TOPIC_REFRESH
 
 	else if(href_list["custom_model"]) // Same max length as tags
-		var/custom_model = tgui_input_text(user, "Enter a custom model that will display on examine. This is purely flavor.", "IPC Custom Model", default = pref.machine_custom_model, max_length = 20)
+		var/custom_model = tgui_input_text(user, "Enter a custom model that will display on examine. This is purely flavor.", "IPC Custom Model", default = pref.machine_custom_model, max_length = 20, encode = FALSE)
 		if(!isnull(custom_model) && CanUseTopic(user))
-			pref.machine_custom_model = sanitize(custom_model)
+			pref.machine_custom_model = copytext_char(trim(replace_characters(custom_model, list("\n" = " ", "\t" = " "))), 1, 21)
 			return TOPIC_REFRESH
 
 	else if(href_list["ipc_tag"])
@@ -439,10 +454,10 @@
 		if(!pref.can_edit_ipc_tag)
 			to_chat(usr, SPAN_WARNING("You are unable to edit your IPC tag due to a timelock restriction. If you got here, it is either a hack or a bug."))
 			return
-		var/new_serial_number = sanitize(input(user, "Enter what you want to set your serial number to.", "IPC Serial Number", pref.machine_serial_number) as message|null)
-		new_serial_number = uppertext(dd_limittext(new_serial_number, 20))
+		var/new_serial_number = tgui_input_text(user, "Enter what you want to set your serial number to.", "IPC Serial Number", pref.machine_serial_number, max_length = 20, encode = FALSE)
+		new_serial_number = uppertext(copytext_char(trim(replace_characters(new_serial_number, list("\n" = " ", "\t" = " "))), 1, 21))
 		if(new_serial_number && CanUseTopic(user))
-			pref.machine_serial_number = sanitize(new_serial_number)
+			pref.machine_serial_number = new_serial_number
 			return TOPIC_REFRESH
 
 	else if(href_list["generate_serial"])

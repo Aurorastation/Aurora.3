@@ -19,7 +19,7 @@
 /obj/item/organ/internal/machine/ipc_tag/get_examine_text(mob/user, distance, is_adjacent, infix, suffix)
 	. = ..()
 	. += SPAN_NOTICE("Serial Autogeneration: [auto_generate ? "Yes" : "No"]")
-	. += SPAN_NOTICE("Serial Number: [serial_number]")
+	. += SPAN_NOTICE("Serial Number: [html_encode(serial_number)]")
 	. += SPAN_NOTICE("Ownership Info: [ownership_info]")
 	. += SPAN_NOTICE("Citizenship Info: [citizenship_info]")
 
@@ -66,8 +66,8 @@
 									auto_generate = FALSE
 
 							if(serial_selection == "Manual Input")
-								var/new_serial = tgui_input_text(user, "What do you wish for the new serial number to be? (Limit of 12 characters)", "Serial Number Modification", serial_number, 12)
-								new_serial = uppertext(dd_limittext(new_serial, 12))
+								var/new_serial = tgui_input_text(user, "What do you wish for the new serial number to be? (Limit of 12 characters)", "Serial Number Modification", serial_number, 12, encode = FALSE)
+								new_serial = uppertext(copytext_char(new_serial, 1, 13))
 								if(new_serial)
 									serial_number = new_serial
 									auto_generate = FALSE
@@ -105,9 +105,9 @@
 		citizenship_info = new_citizenship
 	else
 		citizenship_info = CITIZENSHIP_NONE
-	var/new_serial = tgui_input_text(owner, "Choose a serial number for your IPC tag, or leave blank for a random one.", "Serial Number")
+	var/new_serial = tgui_input_text(owner, "Choose a serial number for your IPC tag, or leave blank for a random one.", "Serial Number", max_length = 12, encode = FALSE)
 	if(!new_serial)
 		serial_number = uppertext(dd_limittext(md5(owner.real_name), 12))
 	else
-		serial_number = uppertext(dd_limittext(new_serial, 12))
+		serial_number = uppertext(copytext_char(new_serial, 1, 13))
 	to_chat(owner, SPAN_NOTICE("IPC tag data has been updated."))

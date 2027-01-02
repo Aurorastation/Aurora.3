@@ -7,6 +7,7 @@ import {
   Stack,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
+import { decodeHtmlEntities } from 'tgui-core/string';
 import { useBackend, useLocalState } from '../backend';
 import { NtosWindow } from '../layouts';
 import { sanitizeText } from '../sanitize';
@@ -283,7 +284,7 @@ export const MessageList = (props) => {
         .filter((message) => message.id === viewingMessage)
         .map((message) => (
           <Section
-            title={message.title}
+            title={decodeHtmlEntities(message.title)}
             key={message.id}
             buttons={
               <>
@@ -326,7 +327,7 @@ export const MessageList = (props) => {
         {data.messages.map((message) => (
           <Button
             key={message.id}
-            content={message.title}
+            content={decodeHtmlEntities(message.title)}
             onClick={() => setViewingMessage(message.id)}
           />
         ))}
