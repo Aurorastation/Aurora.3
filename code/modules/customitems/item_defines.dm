@@ -1765,3 +1765,29 @@ ABSTRACT_TYPE(/obj/item/clothing/suit/storage/fluff)
 	apply_description = TRUE
 	appearance_icon = 'icons/obj/custom_items/squidqueenrig_emissive.dmi'
 	appearance_state = "squidqueen_ce_rig"
+
+/obj/item/toy/plushie/fluff/asuka // Asuka commemorative plushie - Asuka Uyemura
+	name = "\improper vain machinist plushie"
+	desc = "A 'commemorative' plushie bearing a remarkable resemblance to a certain Konyanger machinist. \
+	It appears to have been handmade using aramid cloth and stuffed with ceramic fiber wool. The accessory on the hair is made of real gold."
+	icon = 'icons/obj/custom_items/asuka_plushie.dmi'
+	icon_state = "asuka"
+	phrases = list(
+		"Heyyo.",
+		"If it ain't broke, break it and then fix it.",
+		"I could really go for some ramen right now.",
+		"Careful. I deliver a mean right hook.",
+		"Collect my pages.",
+		"You call that a poke?!",
+		"I'm going to restructure your face.",
+		"Buy another one. I'm lonely.",
+		"I'm worth every credit.",
+		"I used to have bones, you know.",
+		"I'm five hundred years old. Show some respect.",
+		"I'm the original. The big one's the merchandise.",
+		"You can have three wishes! I've already used them all up though.",
+		"Wait 'til you see the full sized me.",
+		"Ain't I the cutest?",
+		"They turned me into a marketable plushie! And the worst part is, it's great!",
+		"If you're looking for machinist advice, don't ask me. I'm on sabbatical.",
+	)
