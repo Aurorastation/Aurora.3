@@ -6535,8 +6535,12 @@
 /obj/structure/machinery/light/small{
 	dir = 1
 	},
-/obj/structure/table/steel,
 /obj/item/radio/intercom/east,
+/obj/structure/table/steel,
+/obj/structure/machinery/recharger,
+/obj/item/storage/toolbox/mechanical{
+	pixel_y = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/horizon/hangar/control)
 "aQT" = (
@@ -33089,7 +33093,6 @@
 /obj/structure/machinery/computer/ship/sensors/cockpit/right{
 	pixel_x = 25
 	},
-/obj/item/rig/eva/pilot/equipped,
 /obj/item/clothing/head/helmet/pilot/scc{
 	pixel_y = 4
 	},
@@ -56401,6 +56404,18 @@
 	},
 /turf/simulated/floor/tiled/dark/full,
 /area/horizon/service/cafeteria)
+"hhr" = (
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/horizon/hangar/auxiliary)
 "hhs" = (
 /obj/structure/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -88089,7 +88104,6 @@
 	req_one_access = list(73,74);
 	req_access = null
 	},
-/obj/item/rig/eva/pilot/equipped,
 /obj/item/clothing/head/helmet/pilot/scc{
 	pixel_y = 4
 	},
@@ -104624,7 +104638,7 @@
 	pixel_y = -4
 	},
 /obj/structure/machinery/door/window/northright,
-/obj/effect/map_effect/marker/access/req_one/quark,
+/obj/effect/map_effect/marker/access/req_one/canary,
 /turf/simulated/floor/carpet/rubber,
 /area/horizon/shuttle/canary)
 "nnk" = (
@@ -119822,8 +119836,27 @@
 /obj/effect/floor_decal/corner/dark_blue{
 	dir = 5
 	},
-/obj/structure/machinery/computer/ship/navigation,
 /obj/structure/machinery/alarm/north,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/structure/machinery/door/window/northright{
+	dir = 2
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/item/rig/eva/pilot/equipped{
+	pixel_y = -3
+	},
+/obj/structure/table/rack,
+/obj/item/rig/eva/pilot/equipped{
+	pixel_y = 3
+	},
+/obj/item/rig/eva/pilot/equipped{
+	pixel_y = 8
+	},
+/obj/effect/map_effect/marker/access/req_one/canary,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/hangar/control)
 "pkt" = (
@@ -159318,11 +159351,9 @@
 /turf/simulated/wall,
 /area/horizon/crew/washroom/deck_2)
 "uif" = (
-/obj/structure/table/steel,
-/obj/item/storage/toolbox/mechanical{
-	pixel_y = 8
+/obj/structure/machinery/computer/ship/navigation{
+	dir = 8
 	},
-/obj/structure/machinery/recharger,
 /turf/simulated/floor/tiled/dark,
 /area/horizon/hangar/control)
 "uig" = (
@@ -231857,7 +231888,7 @@ ktX
 lSF
 wAp
 wpi
-nws
+hhr
 fqO
 xPM
 orc
