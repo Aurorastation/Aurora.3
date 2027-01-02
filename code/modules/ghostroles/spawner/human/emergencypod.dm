@@ -176,8 +176,8 @@
 /obj/outfit/admin/pod/smuggler
 	name = "RescuePod - Smuggler"
 
-	shoes = "shoe selection"
-	uniform = "pants selection"
+	shoes = /datum/gear/shoes/color::display_name
+	pants = /datum/gear/pants/trousers::display_name
 
 	backpack_contents = list(
 		/obj/item/reagent_containers/inhaler/space_drugs = 3,
@@ -203,7 +203,7 @@
 	hands = list(/obj/item/material/twohanded/spear/plasteel)
 	shoes = /obj/item/clothing/shoes/jackboots
 	id = /obj/item/card/id
-	uniform = "pants selection"
+	pants = /datum/gear/pants/trousers::display_name
 	back = /obj/item/rig/gunslinger
 
 /obj/outfit/admin/pod/hunter/get_id_assignment()

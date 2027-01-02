@@ -621,12 +621,22 @@
 
 	id_iff = IFF_BLUESPACE
 
+	/// Optional loadout rolled by the outfit picker.
+	var/chosen_loadout
+
 /obj/outfit/admin/syndicate/raider_techno/equip(mob/living/carbon/human/H, visualsOnly = FALSE)
+	set_loadout(chosen_loadout || pick_loadout(H))
+	return ..()
+
+/obj/outfit/admin/syndicate/raider_techno/proc/pick_loadout(mob/living/carbon/human/H)
 	var/list/loadouts = list("Nature", "Techno", "Cobra", "Brawler", "Shimmer")
 	if(H.gender in list(FEMALE, PLURAL, NEUTER))
 		loadouts += list("Storm", "Sorceress")
 
-	switch(pick(loadouts))
+	return pick(loadouts)
+
+/obj/outfit/admin/syndicate/raider_techno/proc/set_loadout(loadout)
+	switch(loadout)
 		if("Nature")
 			head = /obj/item/clothing/head/wizard/nature
 			suit = /obj/item/clothing/suit/wizrobe/nature
@@ -661,7 +671,6 @@
 			head = /obj/item/clothing/head/wizard/sorceress
 			suit = /obj/item/clothing/suit/wizrobe/sorceress
 			back = /obj/item/technomancer_core/summoner
-	return ..()
 
 /obj/outfit/admin/syndicate/raider_techno/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()

@@ -1,0 +1,4 @@
+author: geeves
+delete-after: True
+changes:
+  - admin: "Updated the Set Human Outfit admin verb to have a TGUI, which adds categories to the outfits and allows them to be previewed before selection."

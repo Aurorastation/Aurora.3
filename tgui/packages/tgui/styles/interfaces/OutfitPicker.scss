@@ -1,0 +1,52 @@
+.OutfitPicker {
+  &__category {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5em;
+
+    span:last-child {
+      font-variant-numeric: tabular-nums;
+      opacity: 0.75;
+    }
+  }
+
+  &__option.Button {
+    height: auto;
+    padding: 0.45em 0.6em;
+    line-height: 1.3;
+    white-space: normal;
+    text-align: left;
+  }
+
+  &__views {
+    display: flex;
+    gap: 0.5em;
+    text-align: center;
+
+    > div {
+      flex: 1;
+      padding: 0.6em;
+      background: radial-gradient(ellipse, #34424d, #171f26);
+    }
+
+    img {
+      display: block;
+      height: 128px;
+      width: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+      margin-bottom: 0.5em;
+    }
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 8em 1fr;
+    padding: 0.35em 0.5em;
+    gap: 0.5em;
+
+    &:nth-child(even) {
+      background: rgb(255 255 255 / 5%);
+    }
+  }
+}
