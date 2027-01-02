@@ -1,0 +1,5 @@
+author: geeves
+delete-after: True
+
+changes:
+  - qol: "Added markers to the edge of playable space, so you don't accidentally fall off the map on smaller maps."
