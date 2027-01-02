@@ -1,13 +1,21 @@
+import { type ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Box,
   Button,
   LabeledList,
+  NoticeBox,
   ProgressBar,
   Section,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import {
+  buildMidiTimeline,
+  encodeMidiChunk,
+  type ParsedMidi,
+  parseMidi,
+} from '../utils/midi';
 
 type SynthesizerData = {
   playback: {
@@ -44,32 +52,342 @@ type SynthesizerData = {
     max_channels: number;
     max_events: number;
   };
+  midi: {
+    loaded: BooleanLike;
+    name: string;
+    note_count: number;
+    duration_ms: number;
+    max_events: number;
+    max_duration_ms: number;
+    speed: number;
+    cooldown_remaining_ds: number;
+  };
 };
+
+type StagedMidi = {
+  fileName: string;
+  parsed: ParsedMidi;
+  enabledTracks: number[];
+  includeDrums: boolean;
+  transposeOctaves: number;
+};
+
+const MIDI_CHUNK_SIZE = 350;
+const MAX_MIDI_FILE_BYTES = 1024 * 1024; // 1MB
+
+function formatDuration(ms: number): string {
+  const totalSec = Math.max(0, Math.round(ms / 1000));
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
+}
 
 export const Synthesizer = (props) => {
   const { act, data } = useBackend<SynthesizerData>();
-  const { playback, basic_options, advanced_options, sustain, show, status } =
-    data;
+  const {
+    playback,
+    basic_options,
+    advanced_options,
+    sustain,
+    show,
+    status,
+    midi,
+  } = data;
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const cooldownEndRef = useRef(0);
+  const [stagedMidi, setStagedMidi] = useState<StagedMidi | null>(null);
+  const [parseError, setParseError] = useState<string | null>(null);
+  const [importProgress, setImportProgress] = useState<{
+    sent: number;
+    total: number;
+  } | null>(null);
+
+  useEffect(() => {
+    cooldownEndRef.current =
+      midi.cooldown_remaining_ds > 0
+        ? Date.now() + midi.cooldown_remaining_ds * 100
+        : 0;
+  }, [midi.cooldown_remaining_ds]);
+
+  const handleOpenMidiPicker = () => {
+    if (midi.cooldown_remaining_ds > 0 && Date.now() < cooldownEndRef.current) {
+      act('midi_cooldown_warn');
+      return;
+    }
+    fileInputRef.current?.click();
+  };
+
+  const timeline = useMemo(() => {
+    if (!stagedMidi) {
+      return null;
+    }
+    return buildMidiTimeline(stagedMidi.parsed, {
+      enabledTrackIndices: stagedMidi.enabledTracks,
+      includeDrums: stagedMidi.includeDrums,
+      transposeSemitones: stagedMidi.transposeOctaves * 12,
+      maxEvents: midi.max_events,
+      maxDurationMs: midi.max_duration_ms,
+    });
+  }, [stagedMidi, midi.max_events, midi.max_duration_ms]);
+
+  const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) {
+      return;
+    }
+
+    if (file.size > MAX_MIDI_FILE_BYTES) {
+      setParseError('MIDI file is too large (max allowed size is 1MB).');
+      setStagedMidi(null);
+      return;
+    }
+    setParseError(null);
+    try {
+      const buffer = await file.arrayBuffer();
+      const parsed = parseMidi(buffer);
+      if (parsed.notes.length === 0) {
+        setParseError('Selected MIDI file contains no playable notes.');
+        setStagedMidi(null);
+        return;
+      }
+      const melodicTracks = parsed.tracks
+        .filter((t) => t.noteCount > 0 && !t.onlyDrums)
+        .map((t) => t.index);
+      const fallbackTracks = parsed.tracks
+        .filter((t) => t.noteCount > 0)
+        .map((t) => t.index);
+      setStagedMidi({
+        fileName: file.name,
+        parsed,
+        enabledTracks:
+          melodicTracks.length > 0 ? melodicTracks : fallbackTracks,
+        includeDrums: melodicTracks.length === 0,
+        transposeOctaves: 0,
+      });
+    } catch (err) {
+      setParseError(
+        err instanceof Error ? err.message : 'Failed to parse MIDI file.',
+      );
+      setStagedMidi(null);
+    }
+  };
+
+  const handleConfirmMidi = async () => {
+    if (!stagedMidi || !timeline || timeline.events.length === 0) {
+      return;
+    }
+    const events = timeline.events;
+    const totalChunks = Math.max(1, Math.ceil(events.length / MIDI_CHUNK_SIZE));
+    const session = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    setImportProgress({ sent: 0, total: totalChunks });
+
+    for (let index = 0; index < totalChunks; index++) {
+      const chunk = encodeMidiChunk(
+        events,
+        index * MIDI_CHUNK_SIZE,
+        MIDI_CHUNK_SIZE,
+      );
+      act('import_midi', {
+        session,
+        index,
+        total: totalChunks,
+        name: stagedMidi.fileName,
+        data: chunk,
+      });
+      setImportProgress({ sent: index + 1, total: totalChunks });
+      if (index + 1 < totalChunks) {
+        await new Promise((resolve) => setTimeout(resolve, 60));
+      }
+    }
+
+    setImportProgress(null);
+    setStagedMidi(null);
+  };
+
+  const toggleTrack = (trackIndex: number) => {
+    setStagedMidi((prev) => {
+      if (!prev) {
+        return prev;
+      }
+      const exists = prev.enabledTracks.includes(trackIndex);
+      return {
+        ...prev,
+        enabledTracks: exists
+          ? prev.enabledTracks.filter((idx) => idx !== trackIndex)
+          : [...prev.enabledTracks, trackIndex],
+      };
+    });
+  };
 
   return (
     <Window width={520} height={680}>
       <Window.Content scrollable>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".mid,.midi"
+          style={{ display: 'none' }}
+          onChange={handleFileChange}
+        />
         <Section>
           <Button
             icon="file"
             content="Start new song"
-            onClick={() => act('newsong')}
+            disabled={!!importProgress}
+            onClick={() => {
+              setStagedMidi(null);
+              setParseError(null);
+              act('newsong');
+            }}
           />
           <Button
             ml={1}
             icon="file-import"
             content="Import song"
+            disabled={!!importProgress}
             onClick={() => act('import')}
           />
+          <Button
+            ml={1}
+            icon="music"
+            content="Import MIDI (.mid)"
+            disabled={!!importProgress}
+            onClick={handleOpenMidiPicker}
+          />
+          {!!parseError && (
+            <NoticeBox mt={1} danger>
+              {parseError}
+            </NoticeBox>
+          )}
         </Section>
+
+        {!!stagedMidi && !!timeline && (
+          <Section
+            title={`MIDI Import — ${stagedMidi.fileName}`}
+            buttons={
+              <Button
+                icon="times"
+                content="Cancel"
+                disabled={!!importProgress}
+                onClick={() => setStagedMidi(null)}
+              />
+            }
+          >
+            <LabeledList>
+              <LabeledList.Item label="Tracks">
+                {stagedMidi.parsed.tracks
+                  .filter((track) => track.noteCount > 0)
+                  .map((track) => {
+                    const selected = stagedMidi.enabledTracks.includes(
+                      track.index,
+                    );
+                    return (
+                      <Button.Checkbox
+                        key={track.index}
+                        mr={0.5}
+                        mb={0.5}
+                        checked={selected}
+                        disabled={!!importProgress}
+                        content={`${track.name} (${track.noteCount}${track.hasDrums ? ', drums' : ''})`}
+                        onClick={() => toggleTrack(track.index)}
+                      />
+                    );
+                  })}
+              </LabeledList.Item>
+              <LabeledList.Item label="Percussion">
+                <Button.Checkbox
+                  checked={stagedMidi.includeDrums}
+                  disabled={!!importProgress}
+                  content="Include MIDI Ch 10 drums"
+                  onClick={() =>
+                    setStagedMidi((prev) =>
+                      prev
+                        ? { ...prev, includeDrums: !prev.includeDrums }
+                        : prev,
+                    )
+                  }
+                />
+              </LabeledList.Item>
+              <LabeledList.Item label="Octave Shift">
+                <Button
+                  icon="minus"
+                  disabled={
+                    !!importProgress || stagedMidi.transposeOctaves <= -3
+                  }
+                  onClick={() =>
+                    setStagedMidi((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            transposeOctaves: Math.max(
+                              -3,
+                              prev.transposeOctaves - 1,
+                            ),
+                          }
+                        : prev,
+                    )
+                  }
+                />
+                <Box inline mx={1} width="32px" textAlign="center">
+                  {stagedMidi.transposeOctaves > 0
+                    ? `+${stagedMidi.transposeOctaves}`
+                    : stagedMidi.transposeOctaves}
+                </Box>
+                <Button
+                  icon="plus"
+                  disabled={!!importProgress || stagedMidi.transposeOctaves >= 3}
+                  onClick={() =>
+                    setStagedMidi((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            transposeOctaves: Math.min(
+                              3,
+                              prev.transposeOctaves + 1,
+                            ),
+                          }
+                        : prev,
+                    )
+                  }
+                />
+              </LabeledList.Item>
+              <LabeledList.Item label="Preview">
+                {timeline.events.length} / {midi.max_events} notes (
+                {formatDuration(timeline.durationMs)})
+              </LabeledList.Item>
+            </LabeledList>
+            {(timeline.truncatedByEvents || timeline.truncatedByDuration) && (
+              <NoticeBox mt={1}>
+                Song exceeds server MIDI limits ({midi.max_events} notes /{' '}
+                {formatDuration(midi.max_duration_ms)}) and was truncated.
+              </NoticeBox>
+            )}
+            <Box mt={1}>
+              <Button
+                icon="upload"
+                color="good"
+                disabled={timeline.events.length === 0 || !!importProgress}
+                content={
+                  importProgress
+                    ? `Uploading (${importProgress.sent}/${importProgress.total})...`
+                    : 'Confirm Import'
+                }
+                onClick={handleConfirmMidi}
+              />
+            </Box>
+          </Section>
+        )}
 
         {!!show.playback && (
           <Section title="Player">
+            {!!midi.loaded && (
+              <NoticeBox mb={1} info>
+                MIDI loaded: <b>{midi.name}</b> ({midi.note_count} notes,{' '}
+                {formatDuration(midi.duration_ms)})
+              </NoticeBox>
+            )}
             <LabeledList>
               <LabeledList.Item label="Playback">
                 <Button
@@ -141,13 +459,41 @@ export const Synthesizer = (props) => {
                 onClick={() => act('instrument')}
               />
             </LabeledList.Item>
-            <LabeledList.Item label="BPM">
-              <Button icon="minus" onClick={() => act('tempo', { value: 1 })} />
-              <Box inline mx={1} width="40px" textAlign="center">
-                {basic_options.bpm}
-              </Box>
-              <Button icon="plus" onClick={() => act('tempo', { value: -1 })} />
-            </LabeledList.Item>
+            {midi.loaded ? (
+              <LabeledList.Item label="Speed">
+                <Button
+                  icon="minus"
+                  onClick={() => act('midi_speed', { value: -0.05 })}
+                />
+                <Box inline mx={1} width="48px" textAlign="center">
+                  {Math.round(midi.speed * 100)}%
+                </Box>
+                <Button
+                  icon="plus"
+                  onClick={() => act('midi_speed', { value: 0.05 })}
+                />
+                <Button
+                  ml={1}
+                  content="100%"
+                  disabled={Math.round(midi.speed * 100) === 100}
+                  onClick={() => act('midi_speed', { reset: 1 })}
+                />
+              </LabeledList.Item>
+            ) : (
+              <LabeledList.Item label="BPM">
+                <Button
+                  icon="minus"
+                  onClick={() => act('tempo', { value: 1 })}
+                />
+                <Box inline mx={1} width="40px" textAlign="center">
+                  {basic_options.bpm}
+                </Box>
+                <Button
+                  icon="plus"
+                  onClick={() => act('tempo', { value: -1 })}
+                />
+              </LabeledList.Item>
+            )}
             <LabeledList.Item label="Transposition">
               <Button
                 icon="minus"
@@ -260,6 +606,12 @@ export const Synthesizer = (props) => {
             mb={0.5}
             icon="music"
             content="Open song editor"
+            disabled={!!midi.loaded}
+            tooltip={
+              midi.loaded
+                ? 'Song editor is only available for text sheets'
+                : undefined
+            }
             onClick={() => act('show_song_editor')}
           />
           <Button
