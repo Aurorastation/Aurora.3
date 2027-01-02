@@ -68,6 +68,8 @@
 			return FALSE
 		if(!owner.psi.spend_power(psi_cost))
 			return FALSE
+	if(cast_sound)
+		playsound(get_turf(user), cast_sound, 50, 1)
 	return TRUE
 
 // Proc: on_throw_cast()
@@ -80,6 +82,8 @@
 			return FALSE
 		if(!owner.psi.spend_power(psi_cost))
 			return FALSE
+	if(cast_sound)
+		playsound(get_turf(hit_atom), cast_sound, 50, 1)
 	return TRUE
 
 // Proc: on_ranged_cast()
@@ -92,6 +96,8 @@
 			return FALSE
 		if(!owner.psi.spend_power(psi_cost))
 			return FALSE
+	if(cast_sound)
+		playsound(get_turf(hit_atom), cast_sound, 50, 1)
 	return TRUE
 
 // Proc: on_melee_cast()
@@ -104,6 +110,8 @@
 			return FALSE
 		if(!owner.psi.spend_power(psi_cost))
 			return FALSE
+	if(cast_sound)
+		playsound(get_turf(hit_atom), cast_sound, 50, 1)
 	return TRUE
 
 // Proc: on_combine_cast()
@@ -116,6 +124,8 @@
 			return FALSE
 		if(!owner.psi.spend_power(psi_cost))
 			return FALSE
+	if(cast_sound)
+		playsound(get_turf(user), cast_sound, 50, 1)
 	return TRUE
 
 // Proc: on_innate_cast()
@@ -128,6 +138,8 @@
 			return FALSE
 		if(!owner.psi.spend_power(psi_cost))
 			return FALSE
+	if(cast_sound)
+		playsound(get_turf(user), cast_sound, 50, 1)
 	return TRUE
 
 // Proc: on_scepter_use_cast()
