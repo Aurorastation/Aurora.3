@@ -784,6 +784,7 @@
 			var/chosen_tag = show_radial_menu(usr, src, tags, radius = 42, tooltips = TRUE)
 			if(chosen_tag)
 				triage_tag = chosen_tag
+				triage_tag_is_automatic = FALSE
 			BITSET(hud_updateflag, HEALTH_HUD)
 			handle_hud_list()
 

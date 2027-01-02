@@ -136,7 +136,7 @@
 /turf/simulated/floor/tiled/steel/airless,
 /area/wrecked_nt_ship)
 "bC" = (
-/mob/living/bot/medbot,
+/mob/living/bot/medbot/prefilled,
 /turf/simulated/floor/tiled/white/airless,
 /area/wrecked_nt_ship)
 "bF" = (

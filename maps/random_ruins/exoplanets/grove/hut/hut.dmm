@@ -64,7 +64,7 @@
 /turf/simulated/floor/wood,
 /area/template_noop)
 "r" = (
-/mob/living/bot/medbot,
+/mob/living/bot/medbot/prefilled,
 /turf/simulated/floor/wood,
 /area/template_noop)
 "t" = (
