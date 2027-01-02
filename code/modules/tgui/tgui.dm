@@ -98,10 +98,6 @@
 		return FALSE
 	opened_at = world.time
 	window.acquire_lock(src)
-	if(preferred_window_index)
-		// The skin-defined Character Setup window guards against browse() making
-		// its background preload visible. The real open action removes that guard.
-		winset(user.client, window.id, "on-show=")
 	if(!window.is_ready() && !window.preloaded_hidden)
 		window.initialize(
 			strict_mode = TRUE,

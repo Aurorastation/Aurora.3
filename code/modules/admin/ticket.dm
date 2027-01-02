@@ -312,9 +312,9 @@ GLOBAL_LIST_EMPTY(ticket_panels)
 						usr.client.cmd_admin_pm(admin_client, ticket = ticket)
 						break
 				if(!admin_found)
-					usr.client.adminhelp(input(usr,"", "adminhelp \"text\"") as text)
+					usr.client.adminhelp()
 			else
-				usr.client.adminhelp(input(usr,"", "adminhelp \"text\"") as text)
+				usr.client.adminhelp()
 
 /client/verb/view_tickets()
 	set name = "View Tickets"

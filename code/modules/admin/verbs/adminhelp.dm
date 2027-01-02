@@ -1,6 +1,30 @@
 
 //This is a list of words which are ignored by the parser when comparing message contents for names. MUST BE IN LOWER CASE!
 GLOBAL_LIST_INIT(adminhelp_ignored_words, list("unknown","the","a","an","of","monkey","alien","as"))
+GLOBAL_DATUM_INIT(admin_help_ui_handler, /datum/admin_help_ui_handler, new)
+
+/datum/admin_help_ui_handler/ui_state(mob/user)
+	return GLOB.always_state
+
+/datum/admin_help_ui_handler/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "Adminhelp")
+		ui.open()
+		ui.set_autoupdate(FALSE)
+
+/datum/admin_help_ui_handler/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	if(action != "ahelp")
+		return FALSE
+	var/message = params["message"]
+	if(!istext(message) || !length(trim(message)))
+		return FALSE
+	ui.user.client.send_adminhelp(message)
+	ui.close()
+	return TRUE
 
 /proc/generate_ahelp_key_words(var/mob/mob, var/msg)
 	var/list/surnames = list()
@@ -62,9 +86,26 @@ GLOBAL_LIST_INIT(adminhelp_ignored_words, list("unknown","the","a","an","of","mo
 
 	return msg
 
-/client/verb/adminhelp(msg as text)
-	set category = "Admin"
+/client/verb/adminhelp()
 	set name = "Adminhelp"
+	set category = "Admin"
+
+	reset_held_keys()
+	GLOB.admin_help_ui_handler.ui_interact(mob)
+	to_chat(src, SPAN_NOTICE("<b>Adminhelp failing to open or work? <a href='byond://?src=[REF(src)];tguiless_adminhelp=1'>Click here</a></b>"))
+
+/client/verb/no_tgui_adminhelp(message as null|message)
+	set name = "NoTguiAdminhelp"
+	set hidden = TRUE
+
+	send_adminhelp(message)
+
+/client/proc/send_adminhelp(msg)
+	if(!istext(msg))
+		return
+	msg = trim(copytext_char(msg, 1, MAX_MESSAGE_LEN + 1))
+	if(!length(msg))
+		return
 
 	if(say_disabled)	//This is here to try to identify lag problems
 		to_chat(usr, SPAN_WARNING("Speech is currently admin-disabled."))

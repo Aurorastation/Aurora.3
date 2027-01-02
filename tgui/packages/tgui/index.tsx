@@ -36,7 +36,7 @@ import './styles/themes/vaurca.scss';
 import './styles/themes/amberpos.scss';
 import './styles/themes/dossier.scss';
 import './styles/themes/orion.scss';
-import { setupGlobalEvents } from 'tgui-core/events';
+import { globalEvents, setupGlobalEvents } from 'tgui-core/events';
 import { setupHotKeys } from 'tgui-core/hotkeys';
 import { captureExternalLinks } from 'tgui-core/links';
 import { setupHotReloading } from 'tgui-dev-server/link/client';
@@ -55,6 +55,7 @@ function setupApp() {
   window.__augmentStack__ = createStackAugmentor();
 
   setupGlobalEvents();
+  globalEvents.on('input-focus', () => Byond.command('reset-held-keys'));
   setupHotKeys({
     keyUpVerb: 'KeyUp',
     keyDownVerb: 'KeyDown',

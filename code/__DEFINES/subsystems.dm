@@ -233,6 +233,7 @@
 // The numbers just define the ordering, they are meaningless otherwise.
 
 #define INIT_ORDER_PROFILER 101
+#define INIT_ORDER_INPUT 100
 #define INIT_ORDER_GARBAGE 99
 #define INIT_ORDER_DBCORE 95
 #define INIT_ORDER_AUTH 94 //Admin permissions should be loaded early on
@@ -297,6 +298,7 @@
 #define FIRE_PRIORITY_SOUND_LOOPS 800
 #define FIRE_PRIORITY_SPEECH_CONTROLLER 900
 #define FIRE_PRIORITY_DELAYED_VERBS 950
+#define FIRE_PRIORITY_INPUT 1000 // This must always always be the max highest priority. Player input must never be lost.
 
 /**
 	Create a new timer and add it to the queue.

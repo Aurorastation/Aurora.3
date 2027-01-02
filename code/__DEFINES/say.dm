@@ -1,5 +1,14 @@
 /* Shared speech metadata and preparation results. */
 
+// Command names shared by verb declarations and keybinding commands.
+#define VERB_SAY "Say"
+#define VERB_WHISPER "Whisper"
+#define VERB_ME "Me"
+#define VERB_OOC "OOC"
+#define VERB_PRAY "Pray"
+#define VERB_RADIO "Radio"
+#define VERB_LOOC "LOOC"
+
 /// Speech attribution, such as says, asks, or transmits.
 #define SAY_MOD_VERB "say_mod_verb"
 /// Optional text appended after the resolved speaker name.

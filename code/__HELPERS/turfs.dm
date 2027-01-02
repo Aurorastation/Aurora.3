@@ -314,3 +314,54 @@
 	if(pressure < required_pressure)
 		return FALSE
 	return TRUE
+
+/proc/get_loc_from_mousepos(mousepos_x, mousepos_y, sizex, sizey, client/viewing_client)
+	if(sizex <= 0 || sizey <= 0) //contexts where this information is not availible should return 0 in size, aka tgui passthrough
+		return list(null, 0, 0)
+	var/turf/baseloc = get_turf(viewing_client?.eye)
+	if(!baseloc)
+		return list(null, 0, 0)
+	var/list/actual_view = getviewsize(viewing_client ? viewing_client.view : world.view)
+
+	var/screen_width = actual_view[1] * world.icon_size
+	var/screen_height = actual_view[2] * world.icon_size
+
+	//handle letterboxing to get the right sizes and mouseposes
+	var/size_ratio = sizex/sizey
+	var/screen_ratio = screen_width/screen_height
+	if(size_ratio < screen_ratio) //sizex too high, y has black banners
+		var/effective_height = sizex / screen_ratio
+		var/banner_height = (sizey - effective_height) / 2
+		mousepos_y -= banner_height
+		sizey -= (banner_height*2)
+	else if (size_ratio > screen_ratio) //sizey too high, x has black banners
+		var/effective_width = sizey * screen_ratio
+		var/banner_width = (sizex - effective_width) / 2
+		mousepos_x -= banner_width
+		sizex -= (banner_width*2)
+
+	// if its a black banner, just assume we clicked the turf
+	mousepos_x = max(mousepos_x, 0)
+	mousepos_y = max(mousepos_y, 0)
+
+	//fix ratios being off due to screen width/height
+	var/x_ratio = sizex/screen_width
+	var/y_ratio = sizey/screen_height
+	mousepos_x /= x_ratio
+	mousepos_y /= y_ratio
+
+	//relative to bottom left corner of turf in the middle of the screen
+	var/relative_x = mousepos_x - (screen_width / 2) + (world.icon_size/2) + viewing_client.pixel_x + viewing_client.pixel_w
+	var/relative_y = -(mousepos_y - (screen_height / 2))+ (world.icon_size/2) - 1 + viewing_client.pixel_y + viewing_client.pixel_z
+	var/turf_x_diff = FLOOR(relative_x / world.icon_size, 1)
+	var/turf_y_diff = FLOOR(relative_y / world.icon_size, 1)
+
+	var/click_turf_x = baseloc.x + turf_x_diff
+	var/click_turf_y = baseloc.y + turf_y_diff
+	var/click_turf_z = baseloc.z
+
+	var/turf/click_turf = locate(clamp(click_turf_x, 1, world.maxx), clamp(click_turf_y, 1, world.maxy), click_turf_z)
+
+	var/x_residual = relative_x % world.icon_size
+	var/y_residual = relative_y % world.icon_size
+	return list(click_turf, x_residual, y_residual)

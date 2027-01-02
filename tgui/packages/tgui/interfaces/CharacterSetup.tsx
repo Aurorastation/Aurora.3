@@ -17,6 +17,7 @@ import {
   type LoadoutPreferenceItem,
 } from './common/CharacterSetupLoadout';
 import { LoadingScreen } from './common/LoadingScreen';
+import { KeybindingsPage } from './PreferencesMenu/GamePreferences/KeybindingsPage';
 
 type Category = {
   name: string;
@@ -252,6 +253,7 @@ type CharacterSetupData = {
   items: PreferenceItem[];
   /** Static data, sent once */
   loadout_catalog?: LoadoutCatalog | null;
+  keybindings?: Record<string, string[]> | null;
 };
 
 const categoryIcons: Record<string, string> = {
@@ -336,6 +338,7 @@ const renderPencode = (text: string) => {
 
 export const CharacterSetup = () => {
   const { act, data } = useBackend<CharacterSetupData>();
+  const keybindingsOpen = !!data.keybindings;
 
   useEffect(() => {
     if (!data.loading) {
@@ -375,14 +378,14 @@ export const CharacterSetup = () => {
   }, [data.loading]);
 
   useEffect(() => {
-    if (data.loading) {
+    if (data.loading || keybindingsOpen) {
       return;
     }
     // Native map controls mount after the TGUI window becomes visible. Wait for
     // the full React tree before asking BYOND to attach the preview objects.
     const timer = setTimeout(() => act('preview_ready'), 0);
     return () => clearTimeout(timer);
-  }, [act, data.loading]);
+  }, [act, data.loading, keybindingsOpen]);
 
   const selectedCategory = data.categories.find(
     (category) => category.selected,
@@ -1375,6 +1378,33 @@ export const CharacterSetup = () => {
         item.kind === 'loadout',
     );
 
+  if (data.keybindings) {
+    return (
+      <Window
+        height={900}
+        theme="character-setup"
+        title="Keybindings"
+        width={1280}
+      >
+        <Window.Content fitted>
+          <Stack fill vertical>
+            <Stack.Item>
+              <Button
+                icon="arrow-left"
+                onClick={() => act('close_keybindings')}
+              >
+                Back to Character Setup
+              </Button>
+            </Stack.Item>
+            <Stack.Item grow>
+              <KeybindingsPage />
+            </Stack.Item>
+          </Stack>
+        </Window.Content>
+      </Window>
+    );
+  }
+
   return (
     <Window height={900} theme="character-setup" width={1280}>
       <Window.Content
@@ -1399,6 +1429,16 @@ export const CharacterSetup = () => {
                       &middot; {data.faction_name}
                     </Box>
                   </Box>
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    className="CharacterSetup__action"
+                    icon="keyboard"
+                    onClick={() => act('open_keybindings')}
+                    verticalAlignContent="middle"
+                  >
+                    Keybindings
+                  </Button>
                 </Stack.Item>
                 <Stack.Item>
                   <Button

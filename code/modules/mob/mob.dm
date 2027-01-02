@@ -45,6 +45,8 @@
 	mind?.handle_mob_deletion(src)
 	mind = null
 
+	focus = null
+
 	QDEL_NULL(ability_master)
 	QDEL_NULL(zone_sel)
 	if (istype(machine, /obj/structure) && length(machine.climbers))
@@ -130,6 +132,7 @@
 
 /mob/Initialize(mapload)
 	. = ..()
+	set_focus(src)
 	if(should_add_to_mob_list)
 		GLOB.mob_list += src
 		if(stat == DEAD)
