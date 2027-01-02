@@ -91,18 +91,21 @@
 	build_machine_type = /obj/structure/machinery/light_construct/spot
 
 /obj/item/frame/airlock_controller
+	CRAFTING_RECIPE(airlock_controller_frame, list(MATERIAL_STEEL = 2), tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "airlock controller frame"
 	icon = 'icons/obj/airlock_machines.dmi'
 	icon_state = "airlock_control_off"
 	build_machine_type = /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller
 
 /obj/item/frame/airlock_sensor
+	CRAFTING_RECIPE(airlock_sensor_frame, list(MATERIAL_STEEL = 2), tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "airlock sensor frame"
 	icon = 'icons/obj/airlock_machines.dmi'
 	icon_state = "airlock_sensor_off"
 	build_machine_type = /obj/structure/machinery/airlock_sensor
 
 /obj/item/frame/access_button
+	CRAFTING_RECIPE(access_button_frame, list(MATERIAL_STEEL = 2), tool = TOOL_SCREWDRIVER, required_skills_hard = alist(MECHANICAL_ENGINEERING_SKILL_COMPONENT = SKILL_LEVEL_TRAINED))
 	name = "access button frame"
 	icon = 'icons/obj/airlock_machines.dmi'
 	icon_state = "access_button_off"
