@@ -1,0 +1,3 @@
+author: kano
+changes:
+  - bugfix: "Added missing smooth icon states for windows/window frames/grilles in certain placements."
