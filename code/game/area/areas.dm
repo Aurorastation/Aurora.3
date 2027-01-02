@@ -124,9 +124,10 @@
 	/// This is intended for use with EVA areas of ships - such as the wings of the Horizon, for instance.
 	/// You probably shouldn't be setting this to true on any planet-based maps, or on any indoors areas.
 	var/needs_starlight = FALSE
+	var/city_lights = FALSE
 
 	/// defaults to TRUE, false disables hostile events (like drone uprising).
-	var/hostile_events = TRUE
+	var/hostile_events = FALSE
 
 	/// Amount and probability of dirt to spawn.
 	/// `null` or `<= 0`: No dirt generated.

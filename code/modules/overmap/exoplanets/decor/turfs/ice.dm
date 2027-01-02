@@ -12,6 +12,10 @@
 /turf/simulated/floor/exoplanet/ice/cold //temperature is -5 celsius
 	temperature = 268.15
 
+/turf/simulated/floor/exoplanet/ice/cold/slippery
+	wet_type = WET_TYPE_WATER
+	wet_amount = 100
+
 /turf/simulated/floor/exoplanet/ice/dark
 	icon_state = "icedark"
 
