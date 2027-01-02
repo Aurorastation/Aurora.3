@@ -698,6 +698,10 @@ SUBSYSTEM_DEF(ticker)
 	else
 		src.mode.announce()
 
+	// Announce only the final canonicity after setup succeeds. Odyssey announces its scenario separately.
+	if(!round_canon_admin_forced && !istype(mode, /datum/game_mode/odyssey))
+		announce_round_canon()
+
 	current_state = GAME_STATE_PLAYING
 	create_characters() //Create player characters and transfer them
 	collect_minds()
@@ -940,9 +944,13 @@ SUBSYSTEM_DEF(ticker)
 		round_canon.pre_game_setup()
 
 	if(announce)
-		var/announcement = SPAN_NOTICE("The round canonicity has been set to [SPAN_DANGER(round_canon.name)].<br> For more information, press the [round_canon.name] button in your Status panel. \
-			[round_canon.should_spawn_storyteller ? SPAN_DANGER("A storyteller will be present this round.") : SPAN_DANGER("A storyteller will not be present this round.")]")
-		to_world(EXAMINE_BLOCK_ODYSSEY(FONT_LARGE(announcement)))
+		announce_round_canon()
+
+/// Announces the current round canonicity and whether it calls for a storyteller.
+/datum/controller/subsystem/ticker/proc/announce_round_canon()
+	var/announcement = SPAN_NOTICE("The round canonicity has been set to [SPAN_DANGER(round_canon.name)].<br> For more information, press the [round_canon.name] button in your Status panel. \
+		[round_canon.should_spawn_storyteller ? SPAN_DANGER("A storyteller will be present this round.") : SPAN_DANGER("A storyteller will not be present this round.")]")
+	to_world(EXAMINE_BLOCK_ODYSSEY(FONT_LARGE(announcement)))
 
 #undef SETUP_OK
 #undef SETUP_REVOTE
