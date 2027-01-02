@@ -149,3 +149,20 @@
 	owner.adjustHalLoss(15)
 	owner.flash_pain(15)
 	owner.adjustBrainLoss(5)
+
+/obj/item/organ/internal/augment/language/eal
+	name = "Encoded Audio Language processing package"
+	desc = "A combination augment featuring a synthetic voice synthesiser and a language processing augment, all connected to a small brain-computer interface chip. \
+	The brain-computer chip is able to convert Encoded Audio Language into the appropriate neuronal impulses and vice versa, permitting rudimentary understanding and formation of the language. \
+	A synthetic voice synthesiser is wired in to allow EAL vocalisations."
+	organ_tag = BP_AUG_LANGUAGE_EAL
+	augment_languages = list(LANGUAGE_EAL)
+
+// Synthetic audible emotes are given to persons with the EAL language package in 'code/modules/emotes/definitions/synthetics.dm'
+/obj/item/organ/internal/augment/language/eal/replaced(var/mob/living/carbon/human/target, obj/item/organ/external/affected)
+	. = ..()
+	target.update_emotes()
+
+/obj/item/organ/internal/augment/language/eal/removed(var/mob/living/carbon/human/target, mob/living/user)
+	target.update_emotes()
+	..()
