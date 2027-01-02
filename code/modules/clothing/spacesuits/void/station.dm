@@ -197,6 +197,9 @@
 	refittable_species = list(BODYTYPE_HUMAN, BODYTYPE_TAJARA, BODYTYPE_IPC, BODYTYPE_UNATHI, BODYTYPE_SKRELL)
 
 	movement_sounds = SFX_ARMOURED_VOIDSUIT_FOOTSTEPS
+	breach_threshold = 28
+	resilience = 0.18
+	health_material_multiplier = 1.5
 
 //Atmospherics Rig
 /obj/item/clothing/head/helmet/space/void/atmos

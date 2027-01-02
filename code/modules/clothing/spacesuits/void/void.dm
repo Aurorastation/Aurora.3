@@ -20,6 +20,8 @@
 	siemens_coefficient = 0.5
 	contained_sprite = FALSE
 	icon = 'icons/obj/item/clothing/hats.dmi'
+	default_material = MATERIAL_STEEL
+	health_material_multiplier = 1
 
 	//Species-specific stuff.
 	species_restricted = list(BODYTYPE_HUMAN)
@@ -60,6 +62,8 @@
 	siemens_coefficient = 0.5
 	contained_sprite = FALSE
 	icon = 'icons/obj/item/clothing/suits.dmi'
+	default_material = MATERIAL_STEEL
+	health_material_multiplier = 1
 
 	species_restricted = list(BODYTYPE_HUMAN, BODYTYPE_SKRELL)
 	sprite_sheets_refit = list(
@@ -83,7 +87,7 @@
 
 	//Breach thresholds, should ideally be inherited by most (if not all) voidsuits.
 	//With 0.2 resiliance, will reach 10 breach damage after 3 laser carbine blasts or 8 smg hits.
-	breach_threshold = 18
+	breach_threshold = 22
 	can_breach = 1
 
 	//Inbuilt devices.
