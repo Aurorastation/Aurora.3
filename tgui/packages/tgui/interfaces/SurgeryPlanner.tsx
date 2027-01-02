@@ -46,7 +46,7 @@ type SurgeryProcedure = {
   estimated_time: number;
   skills: string[];
   tools: SurgeryTool[];
-  tool_note: string;
+  description?: string;
 };
 
 export type SurgeryPlannerData = ScannerData & {
@@ -789,6 +789,9 @@ export const SurgeryPlanner = (props: SurgeryPlannerProps) => {
                           </Flex.Item>
                         </Flex>
 
+                        {procedure.description && (
+                          <Box mt={0.5}>{procedure.description}</Box>
+                        )}
                         <Box mt={1}>
                           {procedure.tools.map((tool, index) => {
                             const palette = getSuitabilityPalette(
@@ -818,9 +821,6 @@ export const SurgeryPlanner = (props: SurgeryPlannerProps) => {
                               </Box>
                             );
                           })}
-                        </Box>
-                        <Box mt={0.25} color="label">
-                          {procedure.tool_note}
                         </Box>
                       </Box>
                     );

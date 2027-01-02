@@ -4,7 +4,9 @@
 //////////////////////////////////////////////////////////////////
 
 /singleton/surgery_step/glue_bone
+	shock_level = 20
 	name = "Repair Broken Bone"
+	description = "Apply bone gel to prepare a fracture for setting."
 	allowed_tools = list(
 	/obj/item/surgery/bone_gel = 100,	\
 	/obj/item/tape_roll = 60
@@ -18,7 +20,7 @@
 	if(!..())
 		return FALSE
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && !BP_IS_ROBOTIC(affected) && affected.open >= ORGAN_OPEN_RETRACTED && affected.open < ORGAN_ENCASED_RETRACTED && affected.stage == BONE_PRE_OP && (affected.status & ORGAN_BROKEN)
+	return affected && !BP_IS_ROBOTIC(affected) && affected.open == ORGAN_OPEN_RETRACTED && affected.stage == BONE_PRE_OP && (affected.status & ORGAN_BROKEN)
 
 /singleton/surgery_step/glue_bone/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
@@ -41,7 +43,9 @@
 	target.apply_damage(15, DAMAGE_PAIN)
 
 /singleton/surgery_step/set_bone
+	shock_level = 40
 	name = "Set Broken Bone"
+	description = "Set a fractured bone in place so it can be mended."
 	allowed_tools = list(
 	TOOL_BONESET = 100,	\
 	TOOL_WRENCH = 75		\
@@ -53,7 +57,7 @@
 	if(!..())
 		return FALSE
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && affected.name != BP_HEAD && !BP_IS_ROBOTIC(affected) && affected.open >= ORGAN_OPEN_RETRACTED && affected.stage == BONE_GLUED
+	return affected && affected.name != BP_HEAD && !BP_IS_ROBOTIC(affected) && affected.open == ORGAN_OPEN_RETRACTED && affected.stage == BONE_GLUED
 
 /singleton/surgery_step/set_bone/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
@@ -81,6 +85,7 @@
 
 /singleton/surgery_step/mend_skull
 	name = "Repair Broken Skull"
+	description = "Set a fractured skull in place so it can be mended."
 	allowed_tools = list(
 	TOOL_BONESET = 100,	\
 	TOOL_WRENCH = 75		\
@@ -92,7 +97,7 @@
 	if(!..())
 		return FALSE
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && affected.name == BP_HEAD && !BP_IS_ROBOTIC(affected) && affected.open >= ORGAN_OPEN_RETRACTED && affected.stage == BONE_GLUED
+	return affected && affected.name == BP_HEAD && !BP_IS_ROBOTIC(affected) && affected.open == ORGAN_OPEN_RETRACTED && affected.stage == BONE_GLUED
 
 /singleton/surgery_step/mend_skull/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	user.visible_message("[user] is beginning to piece together [target]'s skull with \the [tool]."  , \
@@ -114,7 +119,9 @@
 	h.disfigured = 1
 
 /singleton/surgery_step/finish_bone
+	shock_level = 20
 	name = "Finish Repairing Broken Bone"
+	description = "Mend a fracture after the bone has been set."
 	allowed_tools = list(
 	/obj/item/surgery/bone_gel = 100,	\
 	/obj/item/tape_roll = 60
@@ -128,7 +135,7 @@
 	if(!..())
 		return FALSE
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
-	return affected && affected.open >= ORGAN_OPEN_RETRACTED && affected.open < ORGAN_ENCASED_RETRACTED && !BP_IS_ROBOTIC(affected) && affected.stage == BONE_SET
+	return affected && affected.open == ORGAN_OPEN_RETRACTED && !BP_IS_ROBOTIC(affected) && affected.stage == BONE_SET
 
 /singleton/surgery_step/finish_bone/begin_step(mob/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/affected = target.get_organ(target_zone)
