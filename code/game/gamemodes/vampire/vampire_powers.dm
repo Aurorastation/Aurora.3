@@ -670,7 +670,7 @@
 			heal_organ_damage(50, 50)
 			blood_used += 3
 
-		var/missing_blood = species.blood_volume - REAGENT_VOLUME(vessel, /singleton/reagent/blood)
+		var/missing_blood = vessel.maximum_volume - REAGENT_VOLUME(vessel, /singleton/reagent/blood)
 		if(missing_blood)
 			to_heal = min(20, missing_blood)
 			vessel.add_reagent(/singleton/reagent/blood, to_heal)

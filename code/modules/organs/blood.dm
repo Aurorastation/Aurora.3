@@ -7,12 +7,13 @@
 	if(vessel)
 		return
 
-	vessel = new/datum/reagents(species.blood_volume, src)
+	var/con_mult = SEND_SIGNAL(src, COMSIG_ATTRIBUTE_GET_MULTIPLIER, ATTRIBUTE_CONSTITUTION)
+	vessel = new/datum/reagents(species.blood_volume * con_mult, src)
 
 	if(species && species.flags & NO_BLOOD) //We want the var for safety but we can do without the actual blood.
 		return
 
-	vessel.add_reagent(/singleton/reagent/blood, species.blood_volume, temperature = species?.body_temperature)
+	vessel.add_reagent(/singleton/reagent/blood, vessel.maximum_volume, temperature = species?.body_temperature)
 	fixblood()
 
 //Resets blood data

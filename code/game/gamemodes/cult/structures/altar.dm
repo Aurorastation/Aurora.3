@@ -35,7 +35,7 @@
 				O.update_damages()
 			if(!(H.species.flags & NO_BLOOD))
 				var/total_blood = REAGENT_VOLUME(H.vessel, /singleton/reagent/blood)
-				var/blood_to_add = H.species.blood_volume * 0.45
+				var/blood_to_add = H.vessel.maximum_volume * 0.45
 				if(total_blood < blood_to_add)
 					H.vessel.add_reagent(/singleton/reagent/blood, blood_to_add, temperature = H.species.body_temperature)
 		else

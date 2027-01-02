@@ -103,6 +103,8 @@
 	if(length(species.unarmed_attacks))
 		set_default_attack(species.unarmed_attacks[1])
 
+	AddComponent(/datum/component/attributes, attributes)
+
 /mob/living/carbon/human/Destroy(force)
 	invalidate_quirk_circulation_cache()
 	quirk_circulation_sources = null

@@ -111,6 +111,12 @@ SUBSYSTEM_DEF(statpanels)
 			if(!length(target.spell_tabs) && istype(target_mob.back, /obj/item/rig))
 				update_actions = TRUE
 
+			if(isliving(target_mob))
+				if(!("Attributes" in target.panel_tabs))
+					target.stat_panel.send_message("add_attributes")
+				if(num_fires % default_wait == 0)
+					update_attributes_tab(target, target_mob)
+
 			if(update_actions && num_fires % default_wait == 0)
 				set_action_tabs(target, target_mob)
 
@@ -145,6 +151,9 @@ SUBSYSTEM_DEF(statpanels)
 		"ping_str" = "Ping: [round(target.lastping, 1)]ms (Average: [round(target.avgping, 1)]ms)",
 		"other_str" = target.mob?.get_status_tab_items(),
 	))
+
+/datum/controller/subsystem/statpanels/proc/update_attributes_tab(client/target, mob/living/target_mob)
+	target.stat_panel.send_message("update_attributes", target_mob.get_attributes_tab_items())
 
 /datum/controller/subsystem/statpanels/proc/set_MC_tab(client/target)
 	var/turf/eye_turf = get_turf(target.eye)
