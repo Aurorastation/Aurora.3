@@ -590,3 +590,38 @@
 
 /proc/cmp_timer_data(list/a, list/b)
 	return b["count"] - a["count"]
+
+/client/proc/spawn_job_test_crew()
+	set category = "Debug"
+	set name = "Spawn Job Test Crew"
+	set desc = "Spawns one human test dummy per configured job at your location for testing purposes."
+
+	if(!check_rights(R_SPAWN|R_DEBUG))
+		return
+
+	var/turf/spawn_turf = get_turf(mob)
+	if(!spawn_turf)
+		to_chat(src, SPAN_WARNING("You must be on a turf to spawn test crew."))
+		return
+	if(!length(SSjobs.occupations))
+		to_chat(src, SPAN_WARNING("Jobs have not been set up yet."))
+		return
+
+	var/spawned_count = 0
+	for(var/datum/job/job in SSjobs.occupations)
+		var/mob/living/carbon/human/dummy/test_crew = new(spawn_turf)
+		test_crew.real_name = "Test [job.title]"
+		test_crew.name = test_crew.real_name
+		test_crew.job = job.title
+		test_crew.mind_initialize()
+		test_crew.mind.assigned_role = job.title
+		test_crew.mind.assigned_job = job
+		job.pre_equip(test_crew, visualsOnly = TRUE)
+		job.equip(test_crew, visualsOnly = TRUE, announce = FALSE)
+		test_crew.regenerate_icons()
+		spawned_count++
+		CHECK_TICK
+
+	log_admin("[key_name(src)] spawned [spawned_count] job test crew at [AREACOORD(spawn_turf)].")
+	message_admins("[key_name_admin(src)] spawned [spawned_count] job test crew at [AREACOORD(spawn_turf)] [ADMIN_JMP(spawn_turf)].")
+	to_chat(src, SPAN_NOTICE("Spawned [spawned_count] job test crew."))

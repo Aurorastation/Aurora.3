@@ -1,0 +1,46 @@
+.FollowMenu {
+  color: #f1f3f5;
+
+  .FollowMenu__group {
+    background-color: #1e2024;
+
+    .Button {
+      --button-background: #2a2d32;
+      --button-color: #f1f3f5;
+
+      &:hover,
+      &:focus-visible {
+        background-color: #3c424a;
+      }
+
+      &:active {
+        background-color: #17191c;
+      }
+    }
+  }
+
+  .FollowMenu__targets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .FollowMenu__header {
+    &:hover,
+    &:focus-visible {
+      filter: brightness(1.12);
+    }
+
+    &:active {
+      filter: brightness(0.9);
+    }
+  }
+
+  .FollowMenu__target {
+    max-width: 100%;
+    margin: 0;
+    padding: 0 0.5rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

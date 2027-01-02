@@ -1,0 +1,7 @@
+author: TheGreyWolf
+
+delete-after: True
+
+changes:
+  - rscadd: "Updated the ghost follow menu."
+  - rscadd: "Added a new admin command to spawn test characters for each job."

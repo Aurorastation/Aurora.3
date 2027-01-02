@@ -11,6 +11,7 @@ const departmentColorByName: Record<string, string> = {
   operations: COLORS.department.cargo,
   command: COLORS.department.command,
   commandsupport: COLORS.department.commandsupport,
+  'command-support': COLORS.department.commandsupport,
   security: COLORS.department.security,
   engineering: COLORS.department.engineering,
   medical: COLORS.department.medbay,
