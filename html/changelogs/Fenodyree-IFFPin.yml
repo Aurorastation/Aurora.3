@@ -51,5 +51,5 @@ author: Fenodyree
 # SCREW THIS UP AND IT WON'T WORK.
 # Please surround your changes in  double quotes ("). It works without them, but if you use certain characters it screws up compiling. The quotes will not show up in the changelog.
 changes:
-  - bugfix: "Fixes check_trajectory, so turrets won't shoot walls forever."
+  - bugfix: "Fixes check_trajectory, so turrets won't shoot walls forever, also now used in IFF pins."
   - rscadd: "Adds an IFF firing pin, that prevents shooting people wearing a set ID. Modes for crew, security and disabled. Can be cycled by clicking the pin or using an ID card on it. The warden gets one, R&D can print more."
