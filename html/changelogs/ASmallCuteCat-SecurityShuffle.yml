@@ -52,7 +52,6 @@ author: ASmallCuteCat
 # Please surround your changes in  double quotes ("). It works without them, but if you use certain characters it screws up compiling. The quotes will not show up in the changelog.
 changes:
   - rscadd: "Expands the Warden's Office."
-  - rscadd: "Evidence Storage is now much more compact."
-  - rscadd: "Adds a small Autopsy Observation room outside of the autopsy lab."
+  - rscadd: "Evidence Storage and Firing Range are now much more compact."
   - rscadd: "The Head of Security's office is now larger and situated on the third deck."
   - rscadd: "The Security janitor closet makes its triumphant return."
