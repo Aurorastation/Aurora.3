@@ -262,7 +262,7 @@ Pins Below.
 
 
 /obj/item/firing_pin/friendly_fire
-	name = "IFF firing pin - Crew"
+	name = "IFF firing pin - crew"
 	desc = "A safety pin that can check the target for an ID card and prevent friendly fire. It can be set to check for crew or security."
 	fail_message = SPAN_WARNING("IFF FAIL.")
 	var/protection_mode = "crew"
