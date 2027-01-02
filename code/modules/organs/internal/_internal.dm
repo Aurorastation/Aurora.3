@@ -172,6 +172,6 @@
 		return FALSE
 
 	var/repair_modifier = owner.chem_effects[CE_ORGANREPAIR] || organ_self_heal_per_second
-	if(damage < repair_modifier*max_damage)
+	if(damage * seconds_per_tick < repair_modifier*max_damage)
 		heal_damage(repair_modifier * seconds_per_tick)
 	return TRUE // regeneration is allowed

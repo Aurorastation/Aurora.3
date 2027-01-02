@@ -661,6 +661,7 @@
 
 		if(CE_PAINKILLER in chem_effects)
 			analgesic = chem_effects[CE_PAINKILLER]
+			adjustHalLoss(-chem_effects[CE_PAINKILLER]/100) //Reduce pain from stuns, pain from injuries is unaffected.
 
 		if(CE_TOXIN in chem_effects)
 			adjustToxLoss(chem_effects[CE_TOXIN])
@@ -826,7 +827,7 @@
 			if(!stat && !paralysis)
 				to_chat(src, SPAN_WARNING("[species.halloss_message_self]"))
 				src.visible_message("<B>[src]</B> [species.halloss_message]")
-			Paralyse(10)
+			Paralyse(50) //This needs to be longer than 1 second, because this only ticks once per second.
 
 		if(paralysis || sleeping || InStasis())
 			blinded = TRUE
@@ -877,11 +878,11 @@
 			dizziness = max(0, dizziness - 15)
 			jitteriness = max(0, jitteriness - 15)
 			drowsiness = max(0, drowsiness - 5)
-			adjustHalLoss(-0.3 * seconds_per_tick)
+			adjustHalLoss(-0.4 * seconds_per_tick)
 		else
 			dizziness = max(0, dizziness - 3)
 			jitteriness = max(0, jitteriness - 3)
-			adjustHalLoss(-0.1 * seconds_per_tick)
+			adjustHalLoss(-0.2 * seconds_per_tick)
 
 		//Other
 		handle_statuses()
@@ -1295,7 +1296,10 @@
 	if(isnull(traumatic_shock))
 		traumatic_shock = get_shock()
 
-	if(traumatic_shock >= max(30, 0.8*shock_stage))
+	if(traumatic_shock == 0 && shock_stage == 0) //If there is still no pain or shock after calculating it, return.
+		return
+
+	if(traumatic_shock >= max(30, shock_stage)) //If pain is over 30 and more than shock stage, increase shock stage.
 		shock_stage += 1
 		SEND_SIGNAL(src, COMSIG_HUMAN_SHOCK_CHECK, &shock_stage, null)
 	else if (!is_asystole)
@@ -1342,11 +1346,9 @@
 			custom_pain("[pick("You black out", "You feel like you could die any moment now", "You're about to lose consciousness")]!", shock_stage, nohalloss = TRUE)
 			Paralyse(5)
 
-	if(shock_stage == 150)
-		visible_message("<b>[src]</b> can no longer stand, collapsing!")
-		Weaken(20)
-
 	if(shock_stage >= 150)
+		if (!weakened)
+			visible_message("<b>[src]</b> can no longer stand, collapsing!")
 		Weaken(20)
 
 /mob/living/carbon/human/proc/trigger_heart_attack()

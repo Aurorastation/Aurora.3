@@ -378,11 +378,11 @@
 	var/message = null
 	if(eyes_covered)
 		if (!mouth_covered && (eyes_covered & EYES_PROTECTED))
-			message = SPAN_WARNING("Your [eye_protection] protects your eyes from the pepperspray!")
+			to_chat(M, SPAN_WARNING("Your [eye_protection] protects your eyes from the pepperspray!"))
 		else if (eyes_covered & EYES_MECH)
-			message = SPAN_WARNING("Your mechanical eyes are invulnerable to pepperspray!")
+			to_chat(M, SPAN_WARNING("Your mechanical eyes are invulnerable to pepperspray!"))
 	else
-		message = SPAN_WARNING("The pepperspray gets in your eyes!")
+		to_chat(M, SPAN_WARNING("The pepperspray gets in your eyes!"))
 		if(mouth_covered)
 			M.eye_blurry = max(M.eye_blurry, 15)
 			M.eye_blind = max(M.eye_blind, 5)
@@ -392,22 +392,32 @@
 
 	if(mouth_covered)
 		if(!message)
-			message = SPAN_WARNING("Your [face_protection] protects you from the pepperspray!")
+			to_chat(M, SPAN_WARNING("Your [face_protection] protects you from the pepperspray!"))
 	else if(!no_pain)
-		message = SPAN_DANGER("Your face and throat burn!")
-		if(prob(25))
-			M.visible_message("<b>[M]</b> [pick("coughs!","coughs hysterically!","splutters!")]")
-		M.apply_effect(30, DAMAGE_PAIN)
+		to_chat(M, SPAN_DANGER("Your face and throat burn!"))
+
+		if (ishuman(M))
+			var/mob/living/carbon/human/H = M
+			if(H.get_shock() < 200) //Cap the amount of pain it can cause to reduce the number of heart attacks.
+				H.apply_damage(15, DAMAGE_PAIN, BP_HEAD, armor_pen = 100)
+				H.apply_damage(15, DAMAGE_PAIN, BP_CHEST, armor_pen = 100)
+		else
+			M.apply_effect(30, DAMAGE_PAIN)
 
 /singleton/reagent/capsaicin/condensed/affect_ingest(var/mob/living/carbon/M, var/alien, var/removed, var/datum/reagents/holder)
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
 		if(!H.can_feel_pain())
 			return
-	M.apply_effect(10, DAMAGE_PAIN)
-	if(prob(5))
+		if (H.get_shock() < 200)  //Cap the amount of pain it can cause to reduce the number of heart attacks.
+			H.apply_damage(10, DAMAGE_PAIN, BP_HEAD, armor_pen = 100)
+	else
+		M.apply_effect(10, DAMAGE_PAIN)
+	if(prob(25))
 		M.visible_message(SPAN_WARNING("[M] [pick("dry heaves!","coughs!","splutters!")]"),
 							SPAN_DANGER("You feel like your insides are burning!"))
+		M.stamina -= 10
+		M.apply_damage(5, DAMAGE_OXY)
 	if(istype(M, /mob/living/carbon/slime))
 		M.bodytemperature += rand(15, 30)
 	holder.remove_reagent(/singleton/reagent/frostoil, 5)

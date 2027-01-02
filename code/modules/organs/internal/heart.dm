@@ -30,11 +30,18 @@
 	 */
 	var/heart_tachycardia_damage = 0.033333
 
-	/// The percent chance each tick that a heart in fibrillation will immediately stop
+	/**
+	 * The maximum percent chance each tick that a heart in fibrillation will immediately stop.
+	 * A healthy heart has 10% of this chance, up to 100% at the broken threshold.
+	 * A healthy heart has a heart attack on average after 200 seconds, a broken heart after 20.
+	 */
 	var/fibrillation_stop_risk = 5
 
-	/// How much pain is required for a heart attack to be possible.
-	var/shock_stage_for_fibrillation = 120
+	/**
+	 * How much shock stage is required for a heart attack to be possible. Shock stage ticks up over time from pain.
+	 * This is decreased by blood loss, heart damage and chemicals. Anything that makes the heart work hard while in shock.
+	 */
+	var/shock_stage_for_fibrillation = 160
 
 	/// Percent chance of a heart attack when above a certain amount of pain.
 	var/shock_risk_from_pain = 30
@@ -126,7 +133,7 @@
 		seconds_per_tick /= owner.stasis_value
 	handle_pulse()
 	if(pulse)
-		if(pulse == PULSE_2FAST)
+		if(pulse == PULSE_2FAST && damage < min_broken_damage) //At min_broken_damage, heart attack risk is at it's highest value. Damage continues in fibrillation.
 			take_internal_damage(heart_tachycardia_damage * seconds_per_tick)
 		if(pulse == PULSE_THREADY)
 			take_internal_damage(heart_fibrillation_damage * seconds_per_tick)
@@ -178,7 +185,7 @@
 	else //and if it's beating, let's see if it should
 		var/should_stop = prob(80) && circulation < BLOOD_VOLUME_SURVIVE //cardiovascular shock, not enough liquid to pump
 		should_stop = should_stop || prob(max(0, owner.getBrainLoss() - owner.maxhealth * 0.75)) //brain failing to work heart properly
-		should_stop = should_stop || (prob(fibrillation_stop_risk) && pulse == PULSE_THREADY) //erratic heart patterns, usually caused by oxyloss
+		should_stop = should_stop || (prob(fibrillation_stop_risk * clamp(damage/min_broken_damage, 1, 0.1)) && pulse == PULSE_THREADY) //erratic heart patterns, usually caused by oxyloss
 		should_stop = should_stop || owner.chem_effects[CE_NOPULSE]
 		if(should_stop) // The heart has stopped due to going into traumatic or cardiovascular shock.
 			to_chat(owner, SPAN_DANGER("Your heart has stopped!"))
@@ -190,6 +197,22 @@
 
 	// If fibrillation, then it can be PULSE_THREADY
 	var/fibrillation = oxy <= BLOOD_VOLUME_SURVIVE || (owner.shock_stage > shock_stage_for_fibrillation && prob(shock_risk_from_pain))
+	// Threshold of heart attack from pain is increased by low blood volume, blood thinners, drugs that increase the heart rate and by damage.
+	// This is to prevent guaranteed heart attacks from pain on otherwise healthy people.
+	var/fibrillation_stage_modifiers = owner.chem_effects[CE_BLOODTHIN] + (owner.chem_effects[CE_PULSE]*20) + (damage/max_damage * 50)
+	var/blood_volume = owner.get_blood_volume() //We use the true value of blood volume, not the one modified by heart rate to avoid compounding effects.
+	switch(blood_volume)
+		if (-INFINITY to BLOOD_VOLUME_SURVIVE)
+			fibrillation = TRUE
+		if (BLOOD_VOLUME_SURVIVE to BLOOD_VOLUME_BAD)
+			fibrillation = (owner.shock_stage > (shock_stage_for_fibrillation - fibrillation_stage_modifiers - 50) && prob(shock_risk_from_pain))
+		if (BLOOD_VOLUME_BAD to BLOOD_VOLUME_OKAY)
+			fibrillation = (owner.shock_stage > (shock_stage_for_fibrillation - fibrillation_stage_modifiers - 40) && prob(shock_risk_from_pain))
+		if (BLOOD_VOLUME_OKAY to BLOOD_VOLUME_SAFE)
+			fibrillation = (owner.shock_stage > (shock_stage_for_fibrillation - fibrillation_stage_modifiers - 20) && prob(shock_risk_from_pain))
+		if (BLOOD_VOLUME_SAFE to INFINITY) //With no blood loss, or complications, heart attacks from pain alone should be very unlikely.
+			fibrillation = (owner.shock_stage > (shock_stage_for_fibrillation - fibrillation_stage_modifiers) && prob(shock_risk_from_pain))
+
 	if(pulse && fibrillation)	//I SAID MOAR OXYGEN
 		pulse = PULSE_THREADY
 
@@ -199,6 +222,11 @@
 			pulse--
 		else
 			pulse++
+
+/obj/item/organ/internal/heart/handle_regeneration(seconds_per_tick)
+	if (pulse >= PULSE_2FAST && !owner.chem_effects[CE_ORGANREPAIR])
+		return FALSE
+	return ..()
 
 /obj/item/organ/internal/heart/proc/handle_heartbeat()
 	if(pulse >= PULSE_2FAST || owner.shock_stage >= palpitations_threshold)
@@ -360,7 +388,7 @@
 	icon_state = "boosted_heart"
 	max_damage = 80
 	min_broken_damage = 60
-	shock_stage_for_fibrillation = 140
+	shock_stage_for_fibrillation = 180
 	fibrillation_stop_risk = 3.5
 	base_pump_rate = 1.15
 	nutrition_cost_per_blood_regen = 4
@@ -379,10 +407,9 @@
 	max_damage = 45
 	min_broken_damage = 30
 	fibrillation_stop_risk = 7.5
-	shock_stage_for_fibrillation = 100
+	shock_stage_for_fibrillation = 120
 	blood_regen_modifier = 0.9
 	base_pump_rate = 0.9
-	thready_pump_modifier = 1.5
 	damage_from_chemicals = 0.7
 	blood_spray_distance = 1
 
