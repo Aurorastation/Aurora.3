@@ -8,8 +8,13 @@ import {
 import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import {
+  AirlockActivityItem,
+  type AirlockCycleData,
+  AirlockCycleModeButtons,
+} from './common/AirlockCycleControls';
 
-export type StandardAirlockConsoleData = {
+export type StandardAirlockConsoleData = AirlockCycleData & {
   chamber_pressure: number;
   controller_powered: BooleanLike;
   cycle_status: string;
@@ -71,6 +76,7 @@ export const AirlockConsoleStandard = (props) => {
               >
                 {data.cycle_status}
               </LabeledList.Item>
+              <AirlockActivityItem />
               <LabeledList.Item label="Pump">
                 {pumpStatus(data.pump_status)}
               </LabeledList.Item>
@@ -131,19 +137,26 @@ export const AirlockConsoleStandard = (props) => {
             />
           </Box>
           <Box>
-            <Button
-              content="Force Exterior Door"
+            <Button.Confirm
+              confirmContent="Confirm?"
               icon="circle-exclamation"
               color="yellow"
               onClick={() => act('command', { command: 'force_ext' })}
-            />
-            <Button
-              content="Force Interior Door"
+              confirmIcon="circle-question"
+            >
+              Force Exterior Door
+            </Button.Confirm>
+            <Button.Confirm
+              confirmContent="Confirm?"
               icon="circle-exclamation"
               color="yellow"
               onClick={() => act('command', { command: 'force_int' })}
-            />
+              confirmIcon="circle-question"
+            >
+              Force Interior Door
+            </Button.Confirm>
           </Box>
+          <AirlockCycleModeButtons />
         </Section>
       </Window.Content>
     </Window>

@@ -46,6 +46,31 @@
 		return FALSE
 	return ..()
 
+/// The program that actually runs the pressure cycle. Docking ports wrap it in a docking program, so they override this.
+/obj/structure/machinery/embedded_controller/radio/airlock/proc/get_airlock_program()
+	return program
+
+/**
+ * Adds the cycle mode and activity readout, shared by every airlock based controller panel, to the given ui data.
+ *
+ * * data - The ui data list being built by the caller's `ui_data()`, which is modified in place
+ */
+/obj/structure/machinery/embedded_controller/radio/airlock/proc/add_cycle_ui_data(list/data)
+	var/datum/computer/file/embedded_program/airlock/cycle_program = get_airlock_program()
+	data["fast_cycle"] = cycle_program.memory["fast_cycle"]
+	data["activity"] = cycle_program.memory["activity"]
+	data["fault"] = !!cycle_program.memory["fault"]
+
+/obj/structure/machinery/embedded_controller/radio/airlock/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+
+	if(action == "set_fast_cycle")
+		var/datum/computer/file/embedded_program/airlock/cycle_program = get_airlock_program()
+		cycle_program.memory["fast_cycle"] = !!text2num(params["fast"])
+		return TRUE
+
 //Advanced airlock controller for when you want a more versatile airlock controller - useful for turning simple access control rooms into airlocks
 /obj/structure/machinery/embedded_controller/radio/airlock/advanced_airlock_controller
 	name = "Advanced Airlock Controller"
@@ -53,7 +78,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/advanced_airlock_controller/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "AirlockConsoleAdvanced", name, ui_x=470, ui_y=390)
+		ui = new(user, src, "AirlockConsoleAdvanced", name, ui_x=470, ui_y=450)
 		ui.open()
 
 /obj/structure/machinery/embedded_controller/radio/airlock/advanced_airlock_controller/ui_data(mob/user)
@@ -76,6 +101,7 @@
 	data["processing"] = program.memory["processing"]
 	data["purge"] = program.memory["purge"]
 	data["secure"] = program.memory["secure"]
+	add_cycle_ui_data(data)
 
 	return data
 
@@ -96,7 +122,7 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "AirlockConsoleStandard", name, ui_x=470, ui_y=330)
+		ui = new(user, src, "AirlockConsoleStandard", name, ui_x=470, ui_y=390)
 		ui.open()
 
 /obj/structure/machinery/embedded_controller/radio/airlock/airlock_controller/ui_data(mob/user)
@@ -113,6 +139,7 @@
 	data["interior_door_power"] = program.memory["interior_status"]["power"]
 	data["pump_status"] = program.memory["pump_status"]
 	data["processing"] = program.memory["processing"]
+	add_cycle_ui_data(data)
 
 	return data
 

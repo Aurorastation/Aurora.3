@@ -54,11 +54,11 @@
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port_multi/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "DockingAirlockConsole", name, ui_x=470, ui_y=250)
+		ui = new(user, src, "DockingAirlockConsole", name, ui_x=470, ui_y=330)
 		ui.open()
 
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port_multi/ui_data(mob/user)
-	return list(
+	var/list/data = list(
 		"chamber_pressure" = round(airlock_program.memory["chamber_sensor_pressure"]),
 		"exterior_status" = airlock_program.memory["exterior_status"],
 		"interior_status" = airlock_program.memory["interior_status"],
@@ -67,6 +67,8 @@
 		"airlock_disabled" = (airlock_program.docking_enabled && !airlock_program.override_enabled),
 		"override_enabled" = airlock_program.override_enabled
 	)
+	add_cycle_ui_data(data)
+	return data
 
 /obj/structure/machinery/embedded_controller/radio/airlock/docking_port_multi/ui_act(action, params)
 	. = ..()
