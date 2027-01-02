@@ -258,6 +258,11 @@ export function parseMidi(buffer: ArrayBuffer): ParsedMidi {
   }
 
   const format = view.getUint16(8, false);
+  if (format !== 0 && format !== 1) {
+    throw new Error(
+      `Unsupported MIDI format (${format}). Only Format 0 and Format 1 MIDI files are supported.`,
+    );
+  }
   const declaredTracks = view.getUint16(10, false);
   const division = view.getUint16(12, false);
 
