@@ -56,6 +56,9 @@
 		if("close_actor_slot")
 			storyteller.close_actor_slot()
 			return TRUE
+		if("dispatch_response_team")
+			storyteller.client.response_team()
+			return TRUE
 		if("disable_persistence_saving")
 			storyteller.client.storyteller_disable_persistence_saving()
 			return TRUE

@@ -48,18 +48,23 @@ SUBSYSTEM_DEF(distress)
 	if(send_emergency_team)
 		return
 
+	picked_team = null
+	if(forced_choice && forced_choice != "Random")
+		for(var/datum/responseteam/team as anything in all_ert_teams)
+			if(team.name == forced_choice)
+				picked_team = team
+				break
+	else if(length(available_teams))
+		picked_team = pick_random_team()
+
+	if(!picked_team)
+		to_chat(usr, SPAN_WARNING("No response team is available for that selection."))
+		return
+
 	ert_count++
 	feedback_inc("responseteam_count")
 
 	command_announcement.Announce("An emergency response team has picked up the distress signal. A specialized relief team will arrive shortly.", "[SSatlas.current_map.station_name] Distress Suite", 'sound/ai/announcements/security_level_old.ogg')
-
-	if(forced_choice && forced_choice != "Random")
-		for(var/datum/responseteam/R in available_teams)
-			if(R.name == forced_choice)
-				picked_team = R
-				break
-	else
-		picked_team = pick_random_team()
 
 	feedback_set("responseteam[ert_count]",world.time)
 
@@ -125,8 +130,8 @@ SUBSYSTEM_DEF(distress)
 	set category = "Special Verbs"
 	set desc = "Send an emergency response team to the ship."
 
-	if(!holder)
-		to_chat(usr, SPAN_DANGER("Only administrators may use this command."))
+	var/mob/requester = mob
+	if(usr != requester || (!holder && !has_storyteller_access()))
 		return
 	if(!ROUND_IS_STARTED)
 		to_chat(usr, SPAN_DANGER("The round hasn't started yet!"))
@@ -134,18 +139,21 @@ SUBSYSTEM_DEF(distress)
 	if(SSdistress.send_emergency_team)
 		to_chat(usr, SPAN_DANGER("[SSatlas.current_map.boss_name] has already dispatched an emergency response team!"))
 		return
-	if(tgui_alert(usr, "Do you want to dispatch an Emergency Response Team?", , list("Yes", "No")) != "Yes")
+	if(tgui_alert(requester, "Do you want to dispatch an Emergency Response Team?", , list("Yes", "No")) != "Yes")
 		return
-	if(get_security_level() != "red") // Allow admins to reconsider if the alert level isn't Red
-		switch(tgui_alert(usr, "The ship is not on red alert. Do you still want to dispatch a response team?", , list("Yes", "No")))
-			if("No")
-				return
+	if(get_security_level() != "red")
+		if(tgui_alert(requester, "The ship is not on red alert. Do you still want to dispatch a response team?", , list("Yes", "No")) != "Yes")
+			return
 
-	var/list/plaintext_teams = list("Random")
-	for(var/datum/responseteam/A in SSdistress.all_ert_teams)
-		plaintext_teams += A.name
+	var/list/plaintext_teams = list()
+	if(length(SSdistress.available_teams))
+		plaintext_teams += "Random"
+	for(var/datum/responseteam/team as anything in SSdistress.all_ert_teams)
+		plaintext_teams += team.name
 
-	var/choice = input(usr, "Select the response team type.","Response Team Selection", plaintext_teams)
+	var/choice = tgui_input_list(requester, "Select the response team type.", "Response Team Selection", plaintext_teams)
+	if(!(choice in plaintext_teams) || mob != requester || (!holder && !has_storyteller_access()))
+		return
 
 	if(SSdistress.send_emergency_team)
 		to_chat(usr, SPAN_DANGER("Looks like somebody beat you to it!"))

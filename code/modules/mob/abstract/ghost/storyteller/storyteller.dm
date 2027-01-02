@@ -17,7 +17,7 @@
 	var/turf/storyteller_spawn_turf
 	/// Timer ID for releasing the slot after a disconnect.
 	var/disconnect_timer
-	/// The event mob currently controlled by this storyteller.
+	/// The event mob or post-death observer currently controlled by this storyteller.
 	var/datum/weakref/controlled_mob
 
 /mob/abstract/ghost/storyteller/Initialize()
@@ -225,15 +225,30 @@
 	SIGNAL_HANDLER
 	queue_slot_release()
 
+/// Keep the slot reserved when the controlled mob dies or is destroyed.
+/mob/abstract/ghost/storyteller/proc/watch_return_observer(mob/previous_body, mob/abstract/ghost/observer/observer)
+	var/client/storyteller_client = observer.client
+	// A body being destroyed can still ghostize after it stops resolving through the weakref.
+	if(!storyteller_client || !controlled_mob || controlled_mob != previous_body.weak_reference || storyteller_client.ckey != ckey(mind?.key))
+		return
+
+	clear_controlled_mob()
+	controlled_mob = WEAKREF(observer)
+	observer.can_reenter_corpse = FALSE
+	RegisterSignal(observer, COMSIG_MOB_LOGOUT, PROC_REF(on_controlled_mob_logout))
+	remove_verb(storyteller_client, GLOB.admin_verbs_storyteller)
+	storyteller_client.add_admin_verbs()
+	add_verb(storyteller_client, /client/proc/storyteller_return)
+
 /// Release the event mob's temporary account association after the client has left it.
 /mob/abstract/ghost/storyteller/proc/clear_controlled_mob()
-	var/mob/living/target = controlled_mob?.resolve()
+	var/mob/target = controlled_mob?.resolve()
 	controlled_mob = null
 	if(!target)
 		return
 
 	UnregisterSignal(target, COMSIG_MOB_LOGOUT)
-	if(target.client)
+	if(!isliving(target) || target.client)
 		return
 	var/storyteller_ckey = ckey(mind?.key)
 	if(storyteller_ckey && target.ckey == storyteller_ckey)

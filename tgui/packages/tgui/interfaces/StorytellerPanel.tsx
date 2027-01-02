@@ -10,7 +10,7 @@ export const StorytellerPanel = () => {
   const savingEnabled = !!data.persistence_saving_enabled;
 
   return (
-    <Window theme="admin" width={440} height={265}>
+    <Window theme="admin" width={440} height={330}>
       <Window.Content scrollable>
         <Section title="Creation Tools">
           <Button
@@ -39,6 +39,13 @@ export const StorytellerPanel = () => {
             content="Close Actor Slot"
             icon="user-minus"
             onClick={() => act('close_actor_slot')}
+          />
+        </Section>
+        <Section title="Response Teams">
+          <Button
+            content="Dispatch Response Team"
+            icon="users"
+            onClick={() => act('dispatch_response_team')}
           />
         </Section>
         <Section

@@ -539,6 +539,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	/client/proc/storyteller_create_poll,
 	/client/proc/storyteller_disable_persistence_saving,
 	/client/proc/storyteller_event_manager_panel,
+	/client/proc/response_team,
 	/client/proc/check_antagonists,
 	/client/proc/storyteller_edit_antagonist,
 	/client/proc/toggle_view_range,		/*changes how far we can see*/
@@ -616,8 +617,16 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	if(isstoryteller(mob))
 		return TRUE
 
+	return isliving(mob) && get_storyteller_return_slot()
+
+/// Find the storyteller slot reserved for this client and its current mob.
+/client/proc/get_storyteller_return_slot()
+	RETURN_TYPE(/mob/abstract/ghost/storyteller)
+	SHOULD_NOT_SLEEP(TRUE)
+
 	var/mob/abstract/ghost/storyteller/storyteller = storyteller_slot?.resolve()
-	return storyteller && mob && storyteller.controlled_mob?.resolve() == mob && ckey(storyteller.mind?.key) == ckey
+	if(storyteller && mob && storyteller.controlled_mob?.resolve() == mob && ckey(storyteller.mind?.key) == ckey)
+		return storyteller
 
 /client/proc/add_storyteller_verbs()
 	SHOULD_NOT_SLEEP(TRUE)
@@ -672,7 +681,7 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 	set name = "Return to Storyteller"
 	set category = "Storyteller"
 
-	if(usr != mob || !storyteller_slot || !has_storyteller_access())
+	if(usr != mob || !get_storyteller_return_slot())
 		return
 
 	var/mob/living/carbon/human/bst/technician = mob
@@ -689,8 +698,8 @@ GLOBAL_LIST_INIT(admin_verbs_storyteller, list(
 
 /// Return from an event mob to this client's reserved storyteller slot.
 /client/proc/return_to_storyteller()
-	var/mob/abstract/ghost/storyteller/storyteller = storyteller_slot?.resolve()
-	if(!storyteller || storyteller.client || !has_storyteller_access())
+	var/mob/abstract/ghost/storyteller/storyteller = get_storyteller_return_slot()
+	if(!storyteller || storyteller.client)
 		return FALSE
 
 	log_admin("[key] released storyteller control of [mob] ([mob.type]).")
