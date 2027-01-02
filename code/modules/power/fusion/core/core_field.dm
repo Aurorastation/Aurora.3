@@ -120,11 +120,11 @@
 	var/radius_add = round(percent_to_next_size * WORLD_ICON_SIZE, 1)
 	vfx_radius_visual = min(max(vfx_radius_actual + radius_add, vfx_radius_actual), vfx_radius_next)
 	*/
-	particles.position = generator("circle", vfx_radius_actual - size, vfx_radius_actual, NORMAL_RAND)
+	particles.position = generator(GEN_CIRCLE, vfx_radius_actual - size, vfx_radius_actual, NORMAL_RAND)
 
 	//Radiation affects drift
 	var/radiationfactor = clamp((radiation_avg * 0.001), 0, 0.75)
-	particles.drift = generator("circle", (0.2 + radiationfactor), NORMAL_RAND)
+	particles.drift = generator(GEN_CIRCLE, (0.2 + radiationfactor), NORMAL_RAND)
 	particles.spawning = last_reactants * 0.9 + Interpolate(0, 200, clamp(plasma_temperature / 70000, 0, 1))
 
 /obj/effect/fusion_em_field/New(loc, obj/structure/machinery/power/fusion_core/new_owned_core)
@@ -849,13 +849,13 @@
 	spawning = 260
 	lifespan = 0.85 SECONDS
 	fade = 0.95 SECONDS
-	position = generator("circle", 2.5 * 32 - 5, 2.5 * 32 + 5, NORMAL_RAND)
-	velocity = generator("circle", 0, 3, NORMAL_RAND)
+	position = generator(GEN_CIRCLE, 2.5 * 32 - 5, 2.5 * 32 + 5, NORMAL_RAND)
+	velocity = generator(GEN_CIRCLE, 0, 3, NORMAL_RAND)
 	friction = 0.15
 	gradient = list(0, COLOR_WHITE, 0.75, COLOR_BLUE_LIGHT)
 	color_change = 0.1
 	color = 0
-	drift = generator("circle", 0.2, NORMAL_RAND)
+	drift = generator(GEN_CIRCLE, 0.2, NORMAL_RAND)
 
 #undef FUSION_INSTABILITY_DIVISOR
 #undef FUSION_RUPTURE_THRESHOLD

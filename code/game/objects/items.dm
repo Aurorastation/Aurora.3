@@ -1542,3 +1542,13 @@ modules/mob/living/carbon/human/life.dm if you die, you will be zoomed out.
 
 /obj/item/proc/gives_weather_protection()
 	return FALSE
+
+/obj/item/vv_get_header()
+	. = ..()
+	if(check_rights(R_VAREDIT|R_DEV, FALSE))
+		. += {"
+			<font size='1'>
+				DAMTYPE: [VV_HREF_TARGET_1V(src, VV_HK_BASIC_EDIT, "<span id='vv-damtype'>[html_encode(uppertext(damtype))]</span>", "damtype")]
+				FORCE: [VV_HREF_TARGET_1V(src, VV_HK_BASIC_EDIT, "<span id='vv-force'>[force]</span>", "force")]
+			</font>
+		"}

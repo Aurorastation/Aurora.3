@@ -373,6 +373,41 @@
 
 	do_dressing(H)
 
+/mob/abstract/ghost/storyteller/verb/open_outfit_editor()
+	set name = "Outfit Editor"
+	set category = "Storyteller"
+
+	if(usr != src || !client)
+		return
+	var/client/storyteller_client = client
+	var/chosen_outfit = tgui_input_list(src, "Select an outfit to edit.", "Outfit Editor", GLOB.outfit_cache)
+	if(isnull(chosen_outfit) || storyteller_client.mob != src || QDELETED(src))
+		return
+	var/obj/outfit/outfit = GLOB.outfit_cache[chosen_outfit]
+	if(!QDELETED(outfit))
+		outfit.edit_outfit(storyteller_client)
+
+/mob/abstract/ghost/storyteller/verb/open_armor_editor(atom/target as obj|mob|turf in range(world.view))
+	set name = "Edit Armor"
+	set category = "Storyteller"
+
+	if(usr != src || !client || QDELETED(target))
+		return
+	var/datum/vv_armor_editor/editor = new(client, target)
+	editor.ui_interact(src)
+
+/mob/abstract/ghost/storyteller/verb/open_health_editor(mob/living/target as mob in range(world.view))
+	set name = "Edit Health"
+	set category = "Storyteller"
+
+	if(usr != src || !client || !istype(target) || QDELETED(target))
+		return
+	var/client/storyteller_client = client
+	var/static/list/damage_types = list("Brute" = "brute", "Burn" = "fire", "Toxin" = "toxin", "Oxygen" = "oxygen", "Brain" = BP_BRAIN, "Clone" = "clone")
+	var/choice = tgui_input_list(src, "Choose which damage to adjust on [target]. Current health: [target.health] / [target.maxhealth].", "Edit Health", damage_types)
+	if(choice && storyteller_client?.mob == src && !QDELETED(src))
+		storyteller_client.adjust_mob_damage(target, damage_types[choice])
+
 /mob/abstract/ghost/storyteller/proc/show_traitor_panel(var/mob/M)
 	set name = "Edit Antagonist"
 	set category = "Storyteller"

@@ -1114,20 +1114,20 @@
 		remove_verb(src, /mob/living/carbon/human/proc/morph)
 		return
 
-	var/new_facial = input("Please select facial hair color.", "Character Generation",rgb(r_facial,g_facial,b_facial)) as color
+	var/new_facial = input(usr, "Please select facial hair color.", "Character Generation",rgb(r_facial,g_facial,b_facial)) as color|null
 	if(new_facial)
 
 		r_facial = hex2num(copytext(new_facial, 2, 4))
 		g_facial = hex2num(copytext(new_facial, 4, 6))
 		b_facial = hex2num(copytext(new_facial, 6, 8))
 
-	var/new_hair = input("Please select hair color.", "Character Generation",rgb(r_hair,g_hair,b_hair)) as color
-	if(new_facial)
+	var/new_hair = input(usr, "Please select hair color.", "Character Generation",rgb(r_hair,g_hair,b_hair)) as color|null
+	if(new_hair)
 		r_hair = hex2num(copytext(new_hair, 2, 4))
 		g_hair = hex2num(copytext(new_hair, 4, 6))
 		b_hair = hex2num(copytext(new_hair, 6, 8))
 
-	var/new_eyes = input("Please select eye color.", "Character Generation",rgb(r_eyes,g_eyes,b_eyes)) as color
+	var/new_eyes = input(usr, "Please select eye color.", "Character Generation",rgb(r_eyes,g_eyes,b_eyes)) as color|null
 	if(new_eyes)
 		r_eyes = hex2num(copytext(new_eyes, 2, 4))
 		g_eyes = hex2num(copytext(new_eyes, 4, 6))
@@ -2348,3 +2348,271 @@
 		return speech_bubble_type
 	else
 		return ..()
+
+/mob/living/carbon/human/vv_get_dropdown()
+	. = ..()
+	VV_DROPDOWN_OPTION("", "--- /human ---")
+	if(check_rights(R_SPAWN, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_COPY_OUTFIT, "Copy Outfit")
+	if(check_rights(R_ADMIN, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_GIVE_ACCESS, "Give Access")
+	if(check_rights(R_FUN, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_MOD_MUTATIONS, "Add/Remove Mutation")
+		VV_DROPDOWN_OPTION(VV_HK_MOD_QUIRKS, "Add/Remove Quirks")
+		VV_DROPDOWN_OPTION(VV_HK_MARTIAL_ART, "Give Martial Arts")
+		VV_DROPDOWN_OPTION(VV_HK_MODIFY_BODYPART, "Modify bodypart")
+		VV_DROPDOWN_OPTION(VV_HK_TURN_INTO_MMI, "Turn into MMI")
+	VV_DROPDOWN_OPTION(VV_HK_SET_SPECIES, "Set Species")
+	VV_DROPDOWN_OPTION(VV_HK_MAKE_AI, "Make AI")
+	VV_DROPDOWN_OPTION(VV_HK_MAKE_ROBOT, "Make cyborg")
+	VV_DROPDOWN_OPTION(VV_HK_MAKE_MONKEY, "Make monkey")
+	VV_DROPDOWN_OPTION(VV_HK_MAKE_SLIME, "Make slime")
+
+/mob/living/carbon/human/vv_do_topic(client/admin, action)
+	switch(action)
+		if(VV_HK_SET_SPECIES)
+			var/new_species = input(admin.mob, "Please choose a new species.", "Species") as null|anything in GLOB.all_species
+			if(!new_species || QDELETED(src) || !check_rights(R_FUN, FALSE, admin.mob))
+				return
+			if(set_species(new_species))
+				to_chat(admin.mob, "Set species of [src] to [species].")
+			else
+				to_chat(admin.mob, "Failed! Something went wrong.")
+		if(VV_HK_MAKE_SKELETON)
+			ChangeToSkeleton()
+			admin.debug_variables_open(src)
+		if(VV_HK_GIVE_ACCESS)
+			admin.cmd_admin_grantfullaccess(src)
+		if(VV_HK_COPY_OUTFIT)
+			var/obj/outfit/outfit = new
+			outfit.name = "Outfit copied from [name]"
+			outfit.backpack = null
+			var/static/list/slots = list(
+				"uniform" = slot_w_uniform_str, "suit" = slot_wear_suit_str, "back" = slot_back_str,
+				"belt" = slot_belt_str, "gloves" = slot_gloves_str, "shoes" = slot_shoes_str,
+				"head" = slot_head_str, "mask" = slot_wear_mask_str, "glasses" = slot_glasses_str,
+				"id" = slot_wear_id_str, "wrist" = slot_wrists_str, "pants" = slot_pants_str,
+				"l_ear" = slot_l_ear_str, "r_ear" = slot_r_ear_str, "suit_store" = slot_s_store_str,
+				"l_pocket" = slot_l_store_str, "r_pocket" = slot_r_store_str,
+			)
+			for(var/field in slots)
+				var/obj/item/item = get_equipped_item(slots[field])
+				outfit.vars[field] = item?.type
+			outfit.hands = list()
+			for(var/slot in list(BP_L_HAND, BP_R_HAND))
+				var/obj/item/held_item = get_equipped_item(slot)
+				if(held_item)
+					outfit.hands += held_item.type
+			admin.holder.marked_datum = outfit
+			admin.debug_variables_open(outfit)
+			admin.vv_log_datum_action(src, "copied the outfit of")
+		if(VV_HK_MOD_MUTATIONS)
+			vv_modify_mutations(admin)
+		if(VV_HK_MOD_QUIRKS)
+			vv_modify_quirks(admin)
+		if(VV_HK_MARTIAL_ART)
+			var/path = tgui_input_list(admin.mob, "Choose a martial art", "Give Martial Arts", sortList(subtypesof(/datum/martial_art)))
+			if(ispath(path, /datum/martial_art) && !QDELETED(src) && check_rights(R_FUN, FALSE, admin.mob) && !(locate(path) in known_martial_arts))
+				var/datum/martial_art/art = new path
+				art.teach(src)
+				admin.vv_log_datum_action(src, "taught [art.name] to")
+		if(VV_HK_MODIFY_BODYPART)
+			vv_modify_bodypart(admin)
+		if(VV_HK_TURN_INTO_MMI)
+			if(!mind || !get_turf(src) || !internal_organs_by_name[BP_BRAIN])
+				to_chat(admin, SPAN_WARNING("This mob needs a mind, a brain, and a location."))
+				return
+			if(tgui_alert(admin.mob, "Transfer [src] into an MMI and delete the original body?", "Turn into MMI", list("Yes", "No")) != "Yes" || QDELETED(src) || !mind || !get_turf(src) || !internal_organs_by_name[BP_BRAIN] || !check_rights(R_FUN, FALSE, admin.mob))
+				return
+			var/obj/item/mmi/mmi = new(get_turf(src))
+			mmi.transfer_identity(src)
+			mind.transfer_to(mmi.brainmob)
+			admin.vv_log_datum_action(src, "transferred to an MMI")
+			qdel(src)
+		else
+			return ..()
+	return TRUE
+
+/mob/living/carbon/human/proc/vv_modify_quirks(client/admin)
+	var/static/source = "admin-vv"
+	var/list/options = list()
+	for(var/path in GET_SINGLETON_SUBTYPE_MAP(/singleton/quirk))
+		var/list/sources = background_quirk_sources[path]
+		if(length(sources) && !(source in sources))
+			continue
+		options["[path] ([length(sources) ? "Remove" : "Add"])"] = path
+	var/choice = tgui_input_list(admin.mob, "Choose a quirk to add or remove", "Add/Remove Quirks", options)
+	if(!choice || QDELETED(src) || !check_rights(R_FUN, FALSE, admin.mob))
+		return
+	var/path = options[choice]
+	var/list/sources = background_quirk_sources[path]
+	if(source in sources)
+		remove_background_quirk(path, source)
+	else if(!length(sources))
+		add_background_quirk(path, source)
+	admin.vv_log_datum_action(src, "modified [path] on")
+
+/mob/living/carbon/human/proc/vv_modify_mutations(client/admin)
+	if(!dna || (species?.flags & NO_SCAN))
+		return
+	var/list/options = list()
+	for(var/datum/dna/gene/gene in dna_genes)
+		if(gene.block && !(gene.flags & GENE_ALWAYS_ACTIVATE))
+			options["[gene.name] ([dna.GetSEState(gene.block) ? "Remove" : "Add"])"] = gene
+	var/choice = tgui_input_list(admin.mob, "Choose a mutation to add or remove", "Add/Remove Mutation", options)
+	var/datum/dna/gene/gene = options[choice]
+	if(!gene || QDELETED(src) || !dna || (species?.flags & NO_SCAN) || !check_rights(R_FUN, FALSE, admin.mob))
+		return
+	dna.SetSEState(gene.block, !dna.GetSEState(gene.block))
+	domutcheck(src)
+	admin.vv_log_datum_action(src, "toggled [gene.name] on")
+
+/mob/living/carbon/human/proc/vv_modify_bodypart(client/admin)
+	var/operation = tgui_alert(admin.mob, "What would you like to do?", "Modify Bodypart", list("Restore", "Heal", "Remove"))
+	if(!operation || QDELETED(src) || !check_rights(R_FUN, FALSE, admin.mob))
+		return
+	if(operation == "Restore")
+		var/list/missing = list()
+		for(var/zone in species.has_limbs)
+			if(!get_organ(zone))
+				missing += zone
+		var/zone = tgui_input_list(admin.mob, "Choose a missing bodypart", "Restore Bodypart", missing)
+		if(!zone || QDELETED(src) || get_organ(zone) || !(zone in species.has_limbs) || !check_rights(R_FUN, FALSE, admin.mob))
+			return
+		var/list/organ_data = species.has_limbs[zone]
+		var/obj/item/organ/external/limb_type = organ_data["path"]
+		if(!ispath(limb_type, /obj/item/organ/external))
+			return
+		var/parent_zone = initial(limb_type.parent_organ)
+		if(parent_zone && !get_organ(parent_zone))
+			to_chat(admin, SPAN_WARNING("Restore the parent bodypart first."))
+			return
+		new limb_type(src)
+		update_body()
+		updatehealth()
+		UpdateDamageIcon()
+		admin.vv_log_datum_action(src, "restored [zone] on")
+		return
+	var/obj/item/organ/external/limb = tgui_input_list(admin.mob, "Choose a bodypart", "Modify Bodypart", organs)
+	if(!istype(limb) || QDELETED(src) || QDELETED(limb) || limb.owner != src || !check_rights(R_FUN, FALSE, admin.mob))
+		return
+	switch(operation)
+		if("Heal")
+			limb.heal_damage(limb.max_damage)
+			limb.mend_fracture()
+		if("Remove")
+			limb.droplimb(TRUE, DROPLIMB_EDGE)
+		else
+			return
+	admin.vv_log_datum_action(src, "used [operation] bodypart on")
+
+/client/proc/vv_change_human_type(href, list/href_list)
+	if(href_list[VV_HK_MAKE_MONKEY])
+		if(!check_rights(R_FUN))	return
+
+		var/mob/living/carbon/human/H = GET_VV_TARGET
+		if(!istype(H))
+			to_chat(usr, "This can only be done to instances of type /mob/living/carbon/human")
+			return
+
+		if(tgui_alert(usr, "Confirm mob type change?", , list("Transform", "Cancel")) != "Transform")	return
+		if(!H)
+			to_chat(usr, "Mob doesn't exist anymore")
+			return
+		holder.Topic(href, list("monkeyone"=href_list[VV_HK_TARGET]))
+
+	else if(href_list[VV_HK_MAKE_ROBOT])
+		if(!check_rights(R_FUN))	return
+
+		var/mob/living/carbon/human/H = GET_VV_TARGET
+		if(!istype(H))
+			to_chat(usr, "This can only be done to instances of type /mob/living/carbon/human")
+			return
+
+		if(tgui_alert(usr, "Confirm mob type change?", , list("Transform", "Cancel")) != "Transform")	return
+		if(!H)
+			to_chat(usr, "Mob doesn't exist anymore")
+			return
+		holder.Topic(href, list("makerobot"=href_list[VV_HK_TARGET]))
+
+	else if(href_list[VV_HK_MAKE_SLIME])
+		if(!check_rights(R_FUN))	return
+
+		var/mob/living/carbon/human/H = GET_VV_TARGET
+		if(!istype(H))
+			to_chat(usr, "This can only be done to instances of type /mob/living/carbon/human")
+			return
+
+		if(tgui_alert(usr, "Confirm mob type change?", , list("Transform", "Cancel")) != "Transform")	return
+		if(!H)
+			to_chat(usr, "Mob doesn't exist anymore")
+			return
+		holder.Topic(href, list("makeslime"=href_list[VV_HK_TARGET]))
+
+	else if(href_list[VV_HK_MAKE_AI])
+		if(!check_rights(R_FUN))	return
+
+		var/mob/living/carbon/human/H = GET_VV_TARGET
+		if(!istype(H))
+			to_chat(usr, "This can only be done to instances of type /mob/living/carbon/human")
+			return
+
+		if(tgui_alert(usr, "Confirm mob type change?", , list("Transform", "Cancel")) != "Transform")	return
+		if(!H)
+			to_chat(usr, "Mob doesn't exist anymore")
+			return
+		holder.Topic(href, list("makeai"=href_list[VV_HK_TARGET]))
+
+	return TRUE
+
+/client/proc/vv_modify_organs(list/href_list)
+	if(href_list[VV_HK_ADD_ORGAN])
+		if(!check_rights(R_FUN))	return
+
+		var/mob/living/carbon/M = GET_VV_TARGET
+		if(!istype(M))
+			to_chat(usr, "This can only be done to instances of type /mob/living/carbon")
+			return
+
+		var/new_organ = tgui_input_list(usr, "Please choose an organ to add.", "Add Organ", (subtypesof(/obj/item/organ)))
+		if(!new_organ)
+			to_chat(usr, "No organs to add selected, aborting.")
+			return
+
+		if(!M)
+			to_chat(usr, "Mob doesn't exist anymore")
+			return
+
+		if(locate(new_organ) in M.internal_organs)
+			to_chat(usr, "Mob already has that organ.")
+			return
+
+		new new_organ(M)
+
+
+	else if(href_list[VV_HK_REMOVE_ORGAN])
+		if(!check_rights(R_FUN))	return
+
+		var/mob/living/carbon/M = GET_VV_TARGET
+		if(!istype(M))
+			to_chat(usr, "This can only be done to instances of type /mob/living/carbon")
+			return
+
+		var/obj/item/organ/rem_organ = tgui_input_list(usr, "Please choose an organ to remove.", "Remove Organ", M.internal_organs)
+
+		if(!istype(rem_organ))
+			to_chat(usr, "No organs to remove selected, aborting.")
+			return
+
+		if(!M)
+			to_chat(usr, "Mob doesn't exist anymore")
+			return
+
+		if(!(locate(rem_organ) in M.internal_organs))
+			to_chat(usr, "Mob does not have that organ.")
+			return
+
+		to_chat(usr, "Removed [rem_organ] from [M].")
+		rem_organ.removed()
+		qdel(rem_organ)
+	return TRUE

@@ -67,3 +67,17 @@
 		TEST_PASS("Each flooring construction stack matches exactly one floor.")
 
 	return TRUE
+
+/datum/unit_test/vv_cyclic_list
+	name = "VV: Cyclic list expansion"
+	groups = list("objects")
+
+/datum/unit_test/vv_cyclic_list/start_test()
+	var/list/outer = list(null)
+	var/list/inner = list(outer)
+	outer[1] = inner
+	var/result = make_view_variables_value(null, outer)
+	outer.Cut()
+	inner.Cut()
+	TEST_ASSERT(findtext(result, "Vars=[REF(outer)]"), "View Variables must render a recursive list reference as a link.")
+	return TRUE

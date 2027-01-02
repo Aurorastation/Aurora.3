@@ -10,9 +10,9 @@
 	lifespan = 0.8 SECONDS
 	fade = 0.5 SECONDS
 	fadein = 0.1 SECONDS
-	position = generator("box", list(-10, -12, 0), list(10, -8, 0))
-	velocity = generator("box", list(-0.4, -3, 0), list(0.4, -1.5, 0))
-	drift = generator("circle", 0, 0.25)
+	position = generator(GEN_BOX, list(-10, -12, 0), list(10, -8, 0))
+	velocity = generator(GEN_BOX, list(-0.4, -3, 0), list(0.4, -1.5, 0))
+	drift = generator(GEN_CIRCLE, 0, 0.25)
 	gravity = list(0, -0.15)
 	grow = 0.12
 	gradient = list(0, "#E9FAFF", 0.3, "#8AD8FF", 0.7, "#F3C280", 1, "#596775")
@@ -30,9 +30,9 @@
 	lifespan = 2.5 SECONDS
 	fade = 2 SECONDS
 	fadein = 0.2 SECONDS
-	position = generator("box", list(-10, -12, 0), list(10, -5, 0))
-	velocity = generator("circle", 0.5, 1.8)
-	drift = generator("circle", 0, 0.3)
+	position = generator(GEN_BOX, list(-10, -12, 0), list(10, -5, 0))
+	velocity = generator(GEN_CIRCLE, 0.5, 1.8)
+	drift = generator(GEN_CIRCLE, 0, 0.3)
 	friction = 0.12
 	grow = 0.03
 
@@ -46,11 +46,11 @@
 	spawning = 32
 	lifespan = 1.4 SECONDS
 	fade = 0.5 SECONDS
-	position = generator("box", list(-8, 0, 0), list(8, 20, 0))
-	velocity = generator("circle", 1.5, 4)
+	position = generator(GEN_BOX, list(-8, 0, 0), list(8, 20, 0))
+	velocity = generator(GEN_CIRCLE, 1.5, 4)
 	gravity = list(0, -0.35)
-	rotation = generator("num", 0, 360)
-	spin = generator("num", -12, 12)
+	rotation = generator(GEN_NUM, 0, 360)
+	spin = generator(GEN_NUM, -12, 12)
 
 /obj/effect/temp_visual/supply_pod_particles
 	icon = null

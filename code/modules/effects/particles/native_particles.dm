@@ -9,10 +9,10 @@
 	lifespan = 30	//in ticks
 	fade = 20
 	fadein = 5
-	position = generator("box", list(-12,16,0), list(12,-4,50)) //x,y,z bounding box, origin is in the center of the parent
+	position = generator(GEN_BOX, list(-12,16,0), list(12,-4,50)) //x,y,z bounding box, origin is in the center of the parent
 	gravity = list(0.1, 1)
 	friction = 0.3 //percentage
-	drift = generator("sphere", 0, 1.5)
+	drift = generator(GEN_SPHERE, 0, 1.5)
 	icon = 'icons/effects/native_particles.dmi'
 	icon_state = "cooking_smoke"
 
@@ -24,10 +24,10 @@
 	spawning = 12
 	lifespan = 20
 	fade = 12
-	position = generator("box", list(-24, -8, 0), list(24, 16, 48))
+	position = generator(GEN_BOX, list(-24, -8, 0), list(24, 16, 48))
 	gravity = list(0.5, 0)
 	friction = 0.2
-	drift = generator("sphere", 0, 1.5)
+	drift = generator(GEN_SPHERE, 0, 1.5)
 	icon = 'icons/effects/native_particles.dmi'
 	icon_state = "cooking_smoke"
 
@@ -39,10 +39,10 @@
 	lifespan = 60
 	fade = 30
 	fadein = 10
-	position = generator("box", list(-64,16,0), list(64,-16,50))
+	position = generator(GEN_BOX, list(-64,16,0), list(64,-16,50))
 	gravity = list(-0.05, 0)
 	friction = 0.1
-	drift = generator("sphere", 0, 0.1)
+	drift = generator(GEN_SPHERE, 0, 0.1)
 	icon = 'icons/effects/native_particles.dmi'
 	icon_state = "bar_smoke"
 
@@ -55,15 +55,15 @@
 	lifespan = 5 SECONDS
 	fade = 1 SECOND
 	fadein = 1 SECOND
-	velocity = generator("box", list(-0.5, -0.25, 0), list(0.5, 0.25, 0), NORMAL_RAND)
-	position = generator("box", list(-20, -16), list(20, -2), UNIFORM_RAND)
+	velocity = generator(GEN_BOX, list(-0.5, -0.25, 0), list(0.5, 0.25, 0), NORMAL_RAND)
+	position = generator(GEN_BOX, list(-20, -16), list(20, -2), UNIFORM_RAND)
 	friction = 0.2
 	grow = 0.0015
 
 /particles/mist/back
 	name = "mist_back"
 	spawning = 7
-	position = generator("box", list(-20, -1), list(20, 20), UNIFORM_RAND)
+	position = generator(GEN_BOX, list(-20, -1), list(20, 20), UNIFORM_RAND)
 	lifespan = 6 SECONDS
 	fadein = 1.5 SECONDS
 
@@ -76,14 +76,14 @@
 	spawning = 15
 	lifespan = 1.85 SECONDS
 	fade = 1.25 SECONDS
-	position = generator("box", list(-16, -16), list(16, 0), NORMAL_RAND)
+	position = generator(GEN_BOX, list(-16, -16), list(16, 0), NORMAL_RAND)
 	friction = 0.15
 	gradient = list(0, COLOR_WHITE, 0.75, COLOR_ORANGE)
 	color_change = 0.1
 	color = 0
 	gravity = list(0, 1)
-	drift = generator("circle", 0.4, NORMAL_RAND)
-	velocity = generator("circle", 0, 3, NORMAL_RAND)
+	drift = generator(GEN_CIRCLE, 0.4, NORMAL_RAND)
+	velocity = generator(GEN_CIRCLE, 0, 3, NORMAL_RAND)
 
 
 /particles/heat/high

@@ -103,7 +103,7 @@ SUBSYSTEM_DEF(icon_update)
  */
 /atom/proc/update_icon()
 	SHOULD_NOT_SLEEP(TRUE)
-	return
+	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_ICON)
 
 /**
  * DO NOT USE

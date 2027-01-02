@@ -19,6 +19,9 @@
 	/// Status traits attached to this datum. associative list of the form: list(trait name (string) = list(source1, source2, source3,...))
 	var/list/status_traits
 
+	var/list/filter_data
+	var/list/filter_cache
+
 	/**
 	 * Components attached to this datum
 	 *
@@ -229,6 +232,134 @@
 /// Can be called more then once per object, use harddel_deets_dumped to avoid duplicate calls (I am so sorry)
 /datum/proc/dump_harddel_info()
 	return
+
+/datum/proc/add_filter(name, priority, list/params, update = TRUE)
+	ASSERT(isatom(src) || istype(src, /image))
+	var/atom/appearance_owner = src
+	var/list/entry = params.Copy()
+	entry["name"] = name
+	entry["priority"] = priority
+	var/new_filter = convert_list_to_filter(entry)
+	if(!new_filter)
+		return FALSE
+
+	LAZYINITLIST(filter_data)
+	LAZYINITLIST(filter_cache)
+	var/index = get_filter_index(name)
+	if(index)
+		var/list/current = filter_data[index]
+		if(current["priority"] == priority)
+			filter_data[index] = entry
+			filter_cache[index] = new_filter
+			if(update)
+				appearance_owner.filters = filter_cache
+			return TRUE
+		filter_data.Cut(index, index + 1)
+		filter_cache.Cut(index, index + 1)
+
+	index = 1
+	while(index <= length(filter_data))
+		var/list/current = filter_data[index]
+		if(current["priority"] > priority)
+			break
+		index++
+	filter_data.Insert(index, list(entry))
+	filter_cache.Insert(index, new_filter)
+	if(update)
+		appearance_owner.filters = filter_cache
+	return TRUE
+
+/datum/proc/update_filters()
+	ASSERT(isatom(src) || istype(src, /image))
+	var/atom/appearance_owner = src
+	filter_cache = null
+	for(var/list/entry as anything in filter_data)
+		LAZYADD(filter_cache, convert_list_to_filter(entry))
+	appearance_owner.filters = filter_cache
+
+/datum/proc/modify_filter(name, list/new_params, overwrite = FALSE, update = TRUE)
+	ASSERT(isatom(src) || istype(src, /image))
+	var/index = get_filter_index(name)
+	if(!index || !set_filter_parameters(index, new_params, overwrite))
+		return FALSE
+	if(update)
+		var/atom/appearance_owner = src
+		appearance_owner.filters = filter_cache
+	return TRUE
+
+/datum/proc/set_filter_parameters(index, list/new_params, overwrite = FALSE)
+	var/list/current = filter_data[index]
+	var/list/entry = overwrite ? new_params.Copy() : current.Copy()
+	if(!overwrite)
+		for(var/key in new_params)
+			entry[key] = new_params[key]
+	entry["name"] = current["name"]
+	entry["priority"] = current["priority"]
+	var/new_filter = convert_list_to_filter(entry)
+	if(!new_filter)
+		return FALSE
+	filter_data[index] = entry
+	filter_cache[index] = new_filter
+	return TRUE
+
+/datum/proc/change_filter_priority(name, new_priority)
+	var/list/entry = get_filter_data(name, FALSE)
+	if(entry)
+		return add_filter(name, new_priority, entry)
+	return FALSE
+
+/datum/proc/transition_filter(name, list/new_params, time, easing, loop)
+	var/live_filter = get_filter(name)
+	var/index = get_filter_index(name)
+	if(!live_filter || !index)
+		return
+	var/list/params = new_params.Copy()
+	params -= list("type", "name", "priority")
+	if(set_filter_parameters(index, params))
+		animate(live_filter, params, time = time, easing = easing, loop = loop)
+
+/datum/proc/get_filter_index(name)
+	for(var/index in 1 to length(filter_data))
+		var/list/entry = filter_data[index]
+		if(entry["name"] == name)
+			return index
+	return 0
+
+/datum/proc/get_filter(name)
+	ASSERT(isatom(src) || istype(src, /image))
+	var/atom/appearance_owner = src
+	return appearance_owner.filters[name]
+
+/datum/proc/get_filter_data(name, copy_data = TRUE)
+	var/index = get_filter_index(name)
+	if(index)
+		var/list/entry = filter_data[index]
+		return copy_data ? entry.Copy() : entry
+
+/datum/proc/remove_filter(name_or_names, update = TRUE)
+	ASSERT(isatom(src) || istype(src, /image))
+	var/list/names = islist(name_or_names) ? name_or_names : list(name_or_names)
+	. = FALSE
+	for(var/index = length(filter_data); index >= 1; index--)
+		var/list/entry = filter_data[index]
+		if(!(entry["name"] in names))
+			continue
+		filter_data.Cut(index, index + 1)
+		filter_cache.Cut(index, index + 1)
+		. = TRUE
+	if(.)
+		UNSETEMPTY(filter_data)
+		UNSETEMPTY(filter_cache)
+		if(update)
+			var/atom/appearance_owner = src
+			appearance_owner.filters = filter_cache
+
+/datum/proc/clear_filters()
+	ASSERT(isatom(src) || istype(src, /image))
+	var/atom/appearance_owner = src
+	filter_data = null
+	filter_cache = null
+	appearance_owner.filters = null
 
 ///images are pretty generic, this should help a bit with tracking harddels related to them
 /image/dump_harddel_info()

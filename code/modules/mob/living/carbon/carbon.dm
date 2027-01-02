@@ -392,3 +392,18 @@
 
 /mob/living/carbon/get_equipped_speed_mod_items()
 	return ..() + get_equipped_items()
+
+/mob/living/carbon/vv_get_dropdown()
+	. = ..()
+	if(check_rights(R_FUN, FALSE))
+		VV_DROPDOWN_OPTION("", "--- /carbon ---")
+		VV_DROPDOWN_OPTION(VV_HK_MODIFY_ORGANS, "Modify organs")
+
+/mob/living/carbon/vv_do_topic(client/admin, action)
+	if(action != VV_HK_MODIFY_ORGANS)
+		return ..()
+	var/choice = tgui_alert(admin.mob, "Add or remove an organ?", "Modify Organs", list("Add", "Remove", "Cancel"))
+	if(!QDELETED(src) && (choice in list("Add", "Remove")) && check_rights(R_FUN, FALSE, admin.mob))
+		var/list/organ_action = list(VV_HK_TARGET = REF(src))
+		organ_action[choice == "Add" ? VV_HK_ADD_ORGAN : VV_HK_REMOVE_ORGAN] = TRUE
+		admin.vv_modify_organs(organ_action)

@@ -93,3 +93,18 @@
 /datum/weakref/proc/hard_resolve()
 	var/datum/D = locate(reference)
 	return (D?.weak_reference == src) ? D : null
+
+/datum/weakref/vv_get_dropdown()
+	. = ..()
+	VV_DROPDOWN_OPTION("", "--- /weakref ---")
+	if(check_rights(R_VAREDIT|R_DEV, FALSE))
+		VV_DROPDOWN_OPTION(VV_HK_WEAKREF_RESOLVE, "Go to reference")
+
+/datum/weakref/vv_do_topic(client/admin, action)
+	if(action != VV_HK_WEAKREF_RESOLVE)
+		return ..()
+	var/datum/target = resolve()
+	if(target)
+		admin.debug_variables_open(target)
+	else
+		to_chat(admin, SPAN_WARNING("The referenced datum has been deleted."))

@@ -462,6 +462,12 @@
 	if(!user.eyeobj || !istype(user.eyeobj, eye_type))
 		return TRUE
 
+/proc/vv_grantable_actions()
+	. = list()
+	for(var/datum/action/ability as anything in subtypesof(/datum/action))
+		if(initial(ability.action_type) in list(AB_INNATE, AB_GENERIC, AB_CALL_SELF))
+			. += ability
+
 #undef AB_WEST_OFFSET
 #undef AB_NORTH_OFFSET
 #undef AB_MAX_COLUMNS

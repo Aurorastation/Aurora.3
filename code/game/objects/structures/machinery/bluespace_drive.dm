@@ -787,7 +787,7 @@
 /datum/event/bluespace_jump/get_skybox_image()
 	var/image/res = overlay_image('icons/skybox/ionbox.dmi', "ions", color_matrix_rotate_hue(rand(-3,3)*5), RESET_COLOR|KEEP_TOGETHER)
 	res.blend_mode = BLEND_INSET_OVERLAY
-	res.add_filter("displace", 1, list("icon" = icon('icons/skybox/ionbox.dmi', "ions")))
+	res.add_filter("displace", 1, displacement_map_filter(icon = icon('icons/skybox/ionbox.dmi', "ions")))
 	res.alpha = 0
 	animate(res, alpha = 255, time = (5 SECONDS), easing = (CIRCULAR_EASING|EASE_OUT))
 	return res

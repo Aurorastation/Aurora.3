@@ -329,3 +329,23 @@
 
 #undef DEFAULT_SEED
 #undef VINE_GROWTH_STAGES
+
+/obj/effect/plant/vv_get_dropdown()
+	. = ..()
+	if(seed && GET_SEED_TRAIT(seed, TRAIT_SPREAD) == 2 && check_rights(R_DEBUG, FALSE))
+		VV_DROPDOWN_OPTION("", "--- /plant ---")
+		VV_DROPDOWN_OPTION(VV_HK_SPACEVINE_PURGE, "Delete Vines")
+
+/obj/effect/plant/vv_do_topic(client/admin, action)
+	if(action != VV_HK_SPACEVINE_PURGE)
+		return ..()
+	if(!seed || GET_SEED_TRAIT(seed, TRAIT_SPREAD) != 2)
+		return
+	var/datum/seed/target_seed = seed
+	if(tgui_alert(admin.mob, "Delete this spacevine cluster?", "Delete Vines", list("Yes", "No")) != "Yes" || !check_rights(R_DEBUG, FALSE, admin.mob))
+		return
+	admin.vv_log_datum_action(src, "purged the vine cluster for")
+	for(var/obj/effect/plant/vine in world)
+		if(vine.seed == target_seed)
+			qdel(vine)
+		CHECK_TICK
